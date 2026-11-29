@@ -10,10 +10,14 @@
 // to save. Sticker style (stickers.js) since edition 1 (16/10/2026). A Pokémon
 // edition, so the filled blocks take Pokémon's colour; up and down keep theirs.
 // The page's publication date for closing(): set window.PUB before rendering.
-window.PUB = window.PUB || '2026-10-20';
-const UP = '#5FD3A3', DOWN = '#F0899A', GAME = 'pokemon', GC = GAMES[GAME][1];
+window.PUB = window.PUB || '2026-12-01';
 const T = window.TOP;
-const euro = (v) => v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €';
+// Since edition 2 (One Piece, 01/12/2026) a top file may name its game and
+// its currency: TCGplayer market prices in dollars, through optcgapi as
+// mirrored by rarebox-data (prices/one-piece/latest.json, base prints).
+const UP = '#5FD3A3', DOWN = '#F0899A', GAME = T.jeu || 'pokemon', GC = GAMES[GAME][1];
+const MARKET = T.devise === 'USD' ? 'TCGplayer' : 'Cardmarket';
+const euro = (v) => v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (T.devise === 'USD' ? ' $' : ' €');
 const pct = (v) => (v > 0 ? '+' : '−') + Math.abs(v).toFixed(1).replace('.', ',') + ' %';
 const day = (iso) => iso.slice(8, 10) + '/' + iso.slice(5, 7);
 // The two prices being compared, named for what they are in each mode.
@@ -21,20 +25,22 @@ const SPAN = T.debut ? { a: `le ${day(T.debut)}`, b: `le ${day(T.fin)}` } : { a:
 // The 1st-16th rhythm gives 13 to 16 days: say the real count, not a round 15.
 const DAYS = T.debut ? Math.round((new Date(T.fin) - new Date(T.debut)) / 864e5) : 0;
 const PERIOD = T.debut ? `du ${day(T.debut)} au ${day(T.fin)}` : `au ${day(T.fin)}`;
-const SRC = T.debut
+const SRC = T.devise === 'USD'
+  ? `TCGplayer, prix de marché de la version de base (éditions anglaises, en dollars), via optcgapi.com, relevés du ${day(T.debut)} et du ${day(T.fin)}/${T.fin.slice(0, 4)}. Cartes à plus de ${T.seuil_usd} $.`
+  : T.debut
   ? `Cardmarket via TCGdex, prix de vente moyen sur 30 jours, relevés Boostz du ${day(T.debut)} et du ${day(T.fin)}/${T.fin.slice(0, 4)}. Cartes à plus de ${T.seuil_eur} € dont les quatre indicateurs Cardmarket vont dans le même sens, sans vente isolée.`
   : `Cardmarket via TCGdex au ${day(T.fin)}/${T.fin.slice(0, 4)} : prix de vente moyen des 7 derniers jours comparé à celui des 30 derniers jours. Cartes à plus de ${T.seuil_eur} €.`;
 // TCGdex has no scan for some cards: the Image workflow fetches the English
 // scan from pokemontcg.io into assets/cote-<id>.png, credited in the source line.
 const EXTRA = { 'col1-3': 'cote-col1-3.png', 'col1-12': 'cote-col1-12.png', 'cel25cc-CC022': 'cote-cel25cc-cc022.png' };
-const img = (c) => EXTRA[c.id] ? `assets/${EXTRA[c.id]}` : `../donnees/cotes/pokemon/images/${c.id}.png`;
-const IMGSRC = T.mouvements.some((c) => EXTRA[c.id]) ? ' Images : TCGdex, pokemontcg.io.' : ' Images : TCGdex.';
+const img = (c) => EXTRA[c.id] ? `assets/${EXTRA[c.id]}` : T.jeu === 'onepiece' ? `../donnees/cotes/onepiece/images/${c.id}.jpg` : `../donnees/cotes/pokemon/images/${c.id}.png`;
+const IMGSRC = T.jeu === 'onepiece' ? ' Images : visuels officiels Bandai (mention SAMPLE d’origine), via optcgapi.com.' : T.mouvements.some((c) => EXTRA[c.id]) ? ' Images : TCGdex, pokemontcg.io.' : ' Images : TCGdex.';
 const fit = (s, big, small, max) => s.length > max ? small : big;
 const RANKED = T.mouvements;
 const SLIDES = [];
 
 // 1 - Cover: the three biggest moves stuck on, the title, the period.
-SLIDES.push(['01-couverture', `${ghosts([[80, 1110, 80, -6], [930, 1080, 80, 8]])}${track(0, 1180, .5)}${head('LES COTES QUI BOUGENT', GAME, 'Cotes Cardmarket')}
+SLIDES.push(['01-couverture', `${ghosts([[80, 1110, 80, -6], [930, 1080, 80, 8]])}${track(0, 1180, .5)}${head('LES COTES QUI BOUGENT', GAME, `Cotes ${MARKET}`)}
   <div class="abs h" style="left:0;top:170px;width:1080px;text-align:center;font-size:92px">Les 10 cotes<br><span class="acc">qui ont le plus bougé</span></div>
   <div class="abs mut" style="left:0;top:395px;width:1080px;text-align:center;font-weight:600;font-size:36px">${T.debut ? `en ${DAYS} jours, ` + PERIOD : 'cette semaine, ' + PERIOD}</div>
   ${card(img(RANKED[2]), 150, 520, 290, -10)}${card(img(RANKED[1]), 640, 520, 290, 10)}${card(img(RANKED[0]), 380, 480, 320, 0, 3)}
@@ -48,7 +54,7 @@ RANKED.map((c, i) => [c, i + 1]).reverse().forEach(([c, rank], k) => {
   const delta = c.apres - c.avant;
   // A two-point slope: the honest chart for two records, nothing invented in between.
   const y0 = c.evolution > 0 ? 150 : 40, y1 = c.evolution > 0 ? 40 : 150;
-  SLIDES.push([`${String(12 - rank).padStart(2, '0')}-rang-${rank}`, `${track(k + 1, 820, .35)}${head('LES 10 COTES QUI BOUGENT', GAME, 'Cotes Cardmarket')}
+  SLIDES.push([`${String(12 - rank).padStart(2, '0')}-rang-${rank}`, `${track(k + 1, 820, .35)}${head('LES 10 COTES QUI BOUGENT', GAME, `Cotes ${MARKET}`)}
     ${card(img(c), 70, 190, 420, -3)}
     ${disc(560, 200, 190, GC, `<div class="h" style="font-size:118px;color:${DARK};line-height:1">${rank}</div>`, 6)}
     <div class="abs" style="left:560px;top:430px;width:450px">
@@ -67,9 +73,9 @@ RANKED.map((c, i) => [c, i + 1]).reverse().forEach(([c, rank], k) => {
 });
 
 // 12 - The whole list on one slide (the one people save), then Boostz.
-SLIDES.push(['12-recap', `${head('LE RÉCAP', GAME, 'Cotes Cardmarket')}
+SLIDES.push(['12-recap', `${head('LE RÉCAP', GAME, `Cotes ${MARKET}`)}
   <div class="abs h" style="left:70px;top:150px;font-size:64px">Les 10 cotes qui bougent</div>
-  <div class="abs mut" style="left:70px;top:232px;font-weight:600;font-size:30px">Pokémon · Cardmarket · ${PERIOD}</div>
+  <div class="abs mut" style="left:70px;top:232px;font-weight:600;font-size:30px">${{ pokemon: 'Pokémon', onepiece: 'One Piece' }[GAME]} · ${MARKET} · ${PERIOD}</div>
   ${st(70, 300, 940, 700, `<div style="padding:18px 34px">${RANKED.map((c, i) => `<div style="display:flex;align-items:center;gap:22px;height:66px;${i < 9 ? 'border-bottom:2px solid rgba(255,255,255,.08)' : ''}">
     <span class="h" style="width:56px;font-size:40px;color:${GC}">${i + 1}</span>
     <span class="ui" style="flex:1;font-size:29px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c.nom} <span class="mut" style="font-weight:600;font-size:23px">· ${c.set}</span></span>

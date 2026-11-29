@@ -42,7 +42,7 @@ Réorganisé deux fois le 07/10/2026 : selon le rythme ci-dessus, puis pour vari
 | \*dim. 22/11 | Reel | 11 Annonce | Rejoins la bêta, sur Android (3 étapes) et iPhone (TestFlight), refait le 20/10 | les 8 | ✅ programmé |
 | mer. 25/11 | carrousel | 35 Le radar des scellés | N° 1 : les coffrets Dresseur d’élite Écarlate et Violet, prix TCGplayer du 17/10 au 16/11, deux jours avant le Black Friday | Pokémon | ✅ programmé (produit le 18/11) |
 | \*ven. 27/11 | Reel | 16 Thème | Black Friday : « Promo ou pas ? » | les 8 | ✅ programmé |
-| mar. 01/12 | carrousel | 2 Cotes qui bougent | Édition n° 2 : du 16/11 au 30/11 | One Piece | brouillon dans Metricool, produit par le rappel du 29/11 |
+| mar. 01/12 | carrousel | 2 Cotes qui bougent | Édition n° 2 : du 16/11 au 28/11 (dernier relevé disponible le 29/11) | One Piece | ✅ programmé (produit le 29/11) |
 | \*jeu. 03/12 | Reel | 15 Sortie d'extension | Glorious Victors sort aujourd'hui | Yu-Gi-Oh! | ✅ programmé |
 | dim. 06/12 | carrousel | 33 Un mois après la sortie | N° 1 : Règne Delta, la courbe jour par jour de ses chase cards (relevé quotidien du 06/11 au 05/12) | Pokémon | brouillon dans Metricool, produit par le rappel du 05/12 (démarrage du relevé vérifié le 07/11) |
 | mer. 09/12 | Reel | 27 Plus cher ou moins cher ? | Épisode Dragon Ball : 5 manches, deux cartes, laquelle vaut le plus ? (échangé avec le 19/02 le 16/10) | Dragon Ball | brouillon dans Metricool, produit par le rappel du 04/12 |
@@ -217,6 +217,10 @@ Relevées le 05/10/2026, toutes reconfirmées le 07/10/2026 (Hyperia City : avan
 - Dragon Ball Fusion World FB11 le 16/10 ([db-fusionworld.com](https://db-fusionworld.com/en/articles/bandai-next-plan-report-upcoming-dragon-ball-super-fusion-world-releases)).
 - Lorcana Hyperia City le 23/10, One Piece EB05 le 30/10, Pokémon Delta Reign le 06/11, Magic × Star Trek le 13/11, OP18 le 20/11 ([pokezenith](https://www.pokezenith.com/content/51-calendrier-sorties-tcg-2026), [Maison du Booster](https://maisondubooster.com/pages/calendrier-sorties-tcg)).
 - Yu-Gi-Oh! Magnificent Maestros le 13/11 ([ICv2](https://icv2.com/articles/news/view/63153/new-yu-gi-oh-tcg-booster-set-revealed)).
+
+Check-in du 29/11/2026 :
+- Les 10 cotes qui bougent n° 2 (One Piece, 01/12) : `prices/one-piece/tcgplayer.json` de rarebox-data n'a pas bougé depuis le 16/11 (seul l'horodatage change), donc le top vient de `prices/one-piece/latest.json` (prix TCGplayer de la version de base, source optcgapi), du 16/11 au 28/11, cartes à plus de 10 $ (23 candidates). Les images d'optcgapi sont les visuels officiels Bandai, avec leur mention SAMPLE : la ligne de source le dit. Le gabarit `cotes-qui-bougent.html` accepte maintenant un jeu et le dollar (`jeu`, `devise` dans le top). Le relevé Pokémon du workflow Cotes n'était pas utile à ce post, il n'a pas été relancé.
+- Dates de décembre reconfirmées : Glorious Victors le 03/12 en Europe ([Yugipedia](https://yugipedia.com/wiki/Glorious_Victors), [HMV](https://hmv.com/store/pop-culture/trading-cards/glorious-victors-3-pack-tuckbox-yu-gi-oh!-trading)) ; FB12 Reach the God le 18/12 en anglais ([Shonen TCG](https://www.shonentcg.com/blog/dragon-ball-fusion-world-fb12-reach-the-god-release-date)) ; pas de set spécial Pokémon en anglais en décembre, seulement Unova Heavy Hitters Premium Collection et deux produits 30th Celebration le 04/12 ([ICv2](https://icv2.com/articles/news/view/63405/pokemon-tcg-unova-heavy-hitters-premium-collection-incoming)).
 
 27-28/11/2026 : le Reel Instagram du Black Friday (27/11, 10 h) a échoué (« Video download failed with: HTTP error code 504 », Instagram n'a pas pu télécharger la vidéo). TikTok, Facebook et la story sont partis. Il a été reprogrammé tel quel le sam. 28/11 à 10 h et publié : https://www.instagram.com/reel/DgR4_eilZ54/
 

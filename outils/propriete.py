@@ -35,6 +35,7 @@ POSTS = {  # date: (IPs, photo credit or '')
  '2026-11-22': (ALL, ''),
  '2026-11-25': ('P', "Photos des produits : TCGplayer."),
  '2026-11-27': (ALL, ''),
+ '2026-12-01': ('O', "Images des cartes : visuels officiels Bandai, via optcgapi.com."),
  '2026-12-03': ('Y', ''),
  '2027-02-16': ('O', "Photos des produits : chocobonplan.com, investcollect.com, espritjeu.com, play-in.com."),
  '2027-04-08': (ALL, ''),
