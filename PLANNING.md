@@ -45,7 +45,7 @@ Réorganisé deux fois le 07/10/2026 : selon le rythme ci-dessus, puis pour vari
 | mar. 01/12 | carrousel | 2 Cotes qui bougent | Édition n° 2 : du 16/11 au 28/11 (dernier relevé disponible le 29/11) | One Piece | ✅ programmé (produit le 29/11) |
 | \*jeu. 03/12 | Reel | 15 Sortie d'extension | Glorious Victors sort aujourd'hui | Yu-Gi-Oh! | ✅ programmé |
 | dim. 06/12 | carrousel | 33 Un mois après la sortie | N° 1 : Règne Delta, la courbe jour par jour de ses chase cards (relevé quotidien du 06/11 au 05/12) | Pokémon | brouillon dans Metricool, produit par le rappel du 05/12 (démarrage du relevé vérifié le 07/11) |
-| mer. 09/12 | Reel | 27 Plus cher ou moins cher ? | Épisode Dragon Ball : 5 manches, deux cartes, laquelle vaut le plus ? (échangé avec le 19/02 le 16/10) | Dragon Ball | brouillon dans Metricool, produit par le rappel du 04/12 |
+| mer. 09/12 | Reel | 27 Plus cher ou moins cher ? | Épisode Dragon Ball : 5 manches, deux cartes, laquelle vaut le plus ? (échangé avec le 19/02 le 16/10) | Dragon Ball | ✅ programmé (produit le 04/12) |
 | sam. 12/12 | carrousel | 25 Les raretés expliquées | Épisode Lorcana : 8 raretés, le vrai scan d’une carte et un zoom sur son repère | Lorcana | ✅ programmé |
 | \*lun. 14/12 | Reel | 11 Annonce | Lancement J-31 : « Dans un mois, Boostz sort » | les 8 | ✅ programmé |
 | mar. 15/12 | Reel | 24 Opening | Opening Collect Aura : les notes de nos cartes gradées (vidéo PokePotes montée par Julien Ardid, rebrandée Boostz) | Pokémon | ✅ programmé (Instagram, TikTok, Facebook) |
