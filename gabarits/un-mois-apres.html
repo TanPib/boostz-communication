@@ -2,57 +2,123 @@
 <html lang="fr"><head><meta charset="utf-8"><title>Boostz un mois apres</title>
 <link rel="stylesheet" href="fonts/local.css">
 <script src="posts-emblems.js"></script><script src="stickers.js"></script>
+<script src="un-mois-apres-donnees.js"></script>
 </head><body><script>
 // "Un mois après la sortie" (proposed on 16/10/2026, after pricecharting's
 // "One month later"): a set's chase cards one month after release, each with
-// its day-by-day curve. The curve needs a real point every day: a daily record
-// of the set's 10-15 chase cards from release day (to build). Until then this
-// page is a mockup with example figures, and says so on every slide.
+// its day-by-day curve, then the recap. The curves come from the daily
+// TCGplayer record of the set (outils/un-mois-apres.py writes
+// un-mois-apres-donnees.js): one point per real record, a day without one is a
+// gap. Episode 1, Règne Delta (06/12/2026). TCGdex's Cardmarket figures could
+// not be used: until 02/12 every illustration carried its regular print's price.
 window.PUB = window.PUB || '2026-12-06';
 const GAME = 'pokemon', GC = GAMES[GAME][1], UP = '#5FD3A3', DOWN = '#F0899A';
-const MOCK = true;
-const SET = 'Flammes Fantasmagoriques';
-// [id, name, rarity, 31 daily prices from release day]; EXAMPLE figures.
-const ex = (a, b, k) => Array.from({ length: 31 }, (_, d) => Math.round((b + (a - b) * Math.exp(-d / k) + Math.sin(d * 1.7) * a * .015) * 100) / 100);
-const CARDS = [
-  ['me02-125', 'Méga-Dracaufeu X-ex', 'Illustration spéciale rare', ex(1180, 720, 7)],
-  ['me02-127', 'Méga-Sharpedo-ex', 'Illustration spéciale rare', ex(64, 19, 5)],
+const SET = 'Règne Delta';
+const M = window.MOIS, DATES = M.dates, money = usd;
+const dm = (d) => d.slice(8, 10) + '/' + d.slice(5, 7);
+const D0 = dm(DATES[0]), D1 = dm(DATES[DATES.length - 1]);
+const MISSING = DATES.filter((d, i) => Object.values(M.cards).every((p) => p[i] == null)).map(dm);
+// [number, French name, rarity]; the first six get a slide each, the next six share one.
+const LIST = [
+  ['138', 'Méga-Rayquaza-ex', 'Illustration spéciale rare'],
+  ['141', 'Méga-Rayquaza-ex', 'Méga Hyper Rare'],
+  ['136', 'Raikou-ex', 'Illustration spéciale rare'],
+  ['135', 'Méga-Sarmuraï-ex', 'Illustration spéciale rare'],
+  ['140', 'Confiance d’Amaryllis', 'Illustration spéciale rare'],
+  ['137', 'Méga-Golemastoc-ex', 'Illustration spéciale rare'],
+  ['117', 'Kecleon', 'Illustration rare'],
+  ['114', 'Évoli', 'Illustration rare'],
+  ['139', 'Millepertuis', 'Illustration spéciale rare'],
+  ['111', 'Groudon', 'Illustration rare'],
+  ['106', 'Caninos', 'Illustration rare'],
+  ['105', 'Poussacha', 'Illustration rare'],
 ];
+const CARDS = LIST.map(([n, name, rar]) => { const p = M.cards[n], v = p.filter((x) => x != null);
+  return { n, name, rar, p, a: v[0], b: v[v.length - 1], move: (v[v.length - 1] - v[0]) / v[0] * 100 }; });
 const pct = (v) => (v > 0 ? '+' : '−') + Math.abs(v).toFixed(1).replace('.', ',') + ' %';
-const SRC = MOCK ? 'MAQUETTE · CHIFFRES D’EXEMPLE. Version réelle : relevé Boostz quotidien des cartes Cardmarket, du jour de la sortie à J+30.' : '';
-const mock = MOCK ? `<div class="abs lab" style="left:0;top:118px;width:1080px;text-align:center;font-size:24px;letter-spacing:5px;color:${PINK};z-index:6">MAQUETTE · CHIFFRES D’EXEMPLE</div>` : '';
-// The day-by-day curve: one point per real record, the first and last labelled.
-const chart = (p, x, y, w, h) => { const lo = Math.min(...p) * .9, hi = Math.max(...p) * 1.05, X = (i) => 40 + i * (w - 80) / (p.length - 1), Y = (v) => 30 + (h - 90) * (1 - (v - lo) / (hi - lo));
-  const col = p[p.length - 1] < p[0] ? DOWN : UP, pts = p.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
-  return st(x, y, w, h, `<svg width="${w - 12}" height="${h - 12}" style="display:block">
-    <polyline points="${pts}" fill="none" stroke="${col}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
-    ${p.map((v, i) => i % 5 === 0 || i === p.length - 1 ? `<circle cx="${X(i)}" cy="${Y(v)}" r="9" fill="${i === p.length - 1 ? col : '#1D1730'}" stroke="${INK}" stroke-width="4"/>` : '').join('')}
-    <text x="${X(0) + 14}" y="${Y(p[0]) - 16}" font-family="Outfit" font-weight="800" font-size="30" fill="${INK}">${eur(p[0])}</text>
-    <text x="${X(p.length - 1) - 10}" y="${Y(p[p.length - 1]) - 22}" text-anchor="end" font-family="Outfit" font-weight="800" font-size="30" fill="${col}">${eur(p[p.length - 1])}</text>
-    ${['J', 'J+10', 'J+20', 'J+30'].map((t, k) => `<text x="${X(k * 10)}" y="${h - 30}" text-anchor="middle" font-family="DM Sans" font-weight="700" font-size="22" fill="#A8A2B8">${t}</text>`).join('')}
+const colOf = (v) => v < 0 ? DOWN : UP;
+const img = (n) => `assets/delta-${n}.jpg`;
+const SRC = `Prix de marché TCGplayer (édition anglaise, en dollars), relevé BoostZ chaque jour du ${D0} au ${D1}/2026${MISSING.length ? ` ; pas de relevé le ${MISSING.join(', ')}` : ''}. Images des cartes : TCGplayer.`;
+const fmtShort = (v) => v >= 100 ? Math.round(v) + ' $' : money(v);
+
+// The day-by-day curve: one point per real record, a gap where a day has none.
+const curve = (p, w, h, o = {}) => { const v = p.filter((x) => x != null), lo = Math.min(...v), hi = Math.max(...v), pad = (hi - lo) * .12 || hi * .05;
+  const L = o.left || 30, R = o.right || 30, T = o.top || 60, B = o.bottom || 60;
+  const X = (i) => L + i * (w - L - R) / (p.length - 1), Y = (x) => T + (h - T - B) * (1 - (x - lo + pad) / (hi - lo + 2 * pad));
+  const segs = []; let cur = [];
+  p.forEach((x, i) => { if (x == null) { if (cur.length) segs.push(cur); cur = []; } else cur.push(`${X(i).toFixed(1)},${Y(x).toFixed(1)}`); });
+  if (cur.length) segs.push(cur);
+  const first = p.findIndex((x) => x != null), last = p.length - 1 - [...p].reverse().findIndex((x) => x != null), col = colOf(p[last] - p[first]);
+  return { X, Y, first, last, col, svg: segs.map((s) => `<polyline points="${s.join(' ')}" fill="none" stroke="${col}" stroke-width="${o.sw || 7}" stroke-linejoin="round" stroke-linecap="round"/>`).join('') };
+};
+const chart = (p, x, y, w, h) => { const c = curve(p, w - 12, h - 12, { left: 40, right: 40, top: 40, bottom: 70 }), iw = w - 12, ih = h - 12;
+  const ticks = [0, 10, 20, DATES.length - 1];
+  return st(x, y, w, h, `<svg width="${iw}" height="${ih}" style="display:block">
+    ${p.map((v, i) => v == null ? '' : `<circle cx="${c.X(i)}" cy="${c.Y(v)}" r="${i === c.first || i === c.last ? 11 : 4}" fill="${i === c.last ? c.col : i === c.first ? '#1D1730' : c.col}" ${i === c.first || i === c.last ? `stroke="${INK}" stroke-width="4"` : ''}/>`).join('')}
+    ${c.svg}
+    ${[c.first, c.last].map((i) => `<circle cx="${c.X(i)}" cy="${c.Y(p[i])}" r="11" fill="${i === c.last ? c.col : '#1D1730'}" stroke="${INK}" stroke-width="4"/>`).join('')}
+    ${ticks.map((i) => `<text x="${c.X(i)}" y="${ih - 22}" text-anchor="${i === 0 ? 'start' : i === DATES.length - 1 ? 'end' : 'middle'}" font-family="DM Sans" font-weight="700" font-size="22" fill="#A8A2B8">${dm(DATES[i])}</text>`).join('')}
   </svg>`, { r: 1, z: 3 }); };
 const SLIDES = [];
 
-// 1 - Cover: the set, "un mois après", the big arrow.
-SLIDES.push(['1-couverture', `${mock}${head('UN MOIS APRÈS', GAME, SET)}
-  <div class="abs h" style="left:0;top:170px;width:1080px;text-align:center;font-size:80px">${SET}<br><span style="color:${GC}">un mois après</span></div>
-  ${card(`assets/mur-${CARDS[0][0]}.png`, 345, 480, 390, -4)}
-  <svg class="abs" width="360" height="360" viewBox="0 0 100 100" style="left:690px;top:720px;z-index:4;filter:drop-shadow(10px 10px 0 ${SHADOW})"><path d="M10 25 L45 60 L60 45 L85 75 L85 55 L95 55 L95 92 L58 92 L58 82 L78 82 L60 62 L45 77 L4 36 Z" fill="${DOWN}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/></svg>
-  <div class="abs mut" style="left:0;top:1120px;width:1080px;text-align:center;font-weight:600;font-size:36px">Tu achètes maintenant, ou tu attends ?</div>
-  <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div><div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`]);
+// 1 - Cover: the set, "un mois après", three of its chase cards.
+const up = CARDS.reduce((m, c) => c.move > m.move ? c : m), down = CARDS.reduce((m, c) => c.move < m.move ? c : m);
+SLIDES.push(['1-couverture', `${track(0, 1118, .12)}${head('UN MOIS APRÈS', GAME, SET)}
+  <div class="abs h" style="left:0;top:160px;width:1080px;text-align:center;font-size:96px;line-height:1.05">${SET}<br><span style="color:${GC}">un mois après</span></div>
+  ${card(img('141'), 120, 470, 300, -9, 2)}
+  ${card(img('135'), 660, 470, 300, 9, 2)}
+  ${card(img('138'), 375, 430, 330, 0, 3)}
+  <div class="abs h" style="left:0;top:935px;width:1080px;text-align:center;font-size:54px">De <span style="color:${UP}">${pct(up.move)}</span> à <span style="color:${DOWN}">${pct(down.move)}</span> en un mois</div>
+  <div class="abs mut" style="left:0;top:1015px;width:1080px;text-align:center;font-weight:600;font-size:36px">Tu achètes maintenant, ou tu attends ?</div>
+  <div class="abs" style="left:70px;top:1160px">${wordmark(46)}</div><div class="abs ui mut" style="right:70px;top:1168px;font-size:30px">Swipe →</div>
+  <div class="src">${SRC}</div>`]);
 
-// 2 and on - One chase card: its scan, its curve, three figures.
-CARDS.forEach(([id, name, rar, p], i) => {
-  const move = (p[p.length - 1] - p[0]) / p[0] * 100, col = move < 0 ? DOWN : UP;
-  SLIDES.push([`${i + 2}-${id}`, `${mock}${head('UN MOIS APRÈS', GAME, SET)}
-    <div class="abs h" style="left:70px;top:160px;font-size:76px;color:${GC}">${name}</div>
-    <div class="abs mut" style="left:70px;top:250px;font-weight:600;font-size:28px">${rar}</div>
-    ${card(`assets/mur-${id}.png`, 70, 320, 360, -3)}
-    ${chart(p, 470, 320, 540, 520)}
-    ${st(70, 900, 940, 230, `<div style="display:flex;height:100%;align-items:center;justify-content:space-around">
-      ${[['LE JOUR DE LA SORTIE', eur(p[0]), INK], ['EN UN MOIS', pct(move), col], ['AUJOURD’HUI', eur(p[p.length - 1]), col]].map(([k, v, c]) => `<div style="text-align:center"><div class="lab mut" style="font-size:19px;letter-spacing:2px">${k}</div><div class="h" style="font-size:58px;margin-top:10px;color:${c};white-space:nowrap">${v}</div></div>`).join('')}</div>`, { r: -1, z: 3 })}
+// 2 to 7 - One chase card: its scan, its curve, three figures, its high and low.
+CARDS.slice(0, 6).forEach((c, i) => {
+  const col = colOf(c.move), vals = c.p.map((v, k) => [v, k]).filter(([v]) => v != null);
+  const hi = vals.reduce((m, x) => x[0] > m[0] ? x : m), lo = vals.reduce((m, x) => x[0] < m[0] ? x : m);
+  SLIDES.push([`${i + 2}-${c.n}`, `${head('UN MOIS APRÈS', GAME, SET)}
+    <div class="abs h" style="left:70px;top:150px;font-size:72px;color:${GC};white-space:nowrap">${c.name}</div>
+    <div class="abs mut" style="left:70px;top:240px;font-weight:600;font-size:30px">${c.rar} · ${c.n}/103</div>
+    ${card(img(c.n), 70, 330, 360, -3)}
+    ${chart(c.p, 470, 330, 540, 520)}
+    ${st(70, 900, 940, 220, `<div style="display:flex;height:100%;align-items:center;justify-content:space-around">
+      ${[[`LE ${D0}`, money(c.a), INK], ['EN UN MOIS', pct(c.move), col], [`LE ${D1}`, money(c.b), col]].map(([k, v, cc]) => `<div style="text-align:center"><div class="lab mut" style="font-size:20px;letter-spacing:2px">${k}</div><div class="h" style="font-size:56px;margin-top:10px;color:${cc};white-space:nowrap">${v}</div></div>`).join('')}</div>`, { r: -1, z: 3 })}
+    <div class="abs mut" style="left:0;top:1160px;width:1080px;text-align:center;font-weight:600;font-size:30px">Au plus haut : <b style="color:${INK}">${money(hi[0])}</b> le ${dm(DATES[hi[1]])} · au plus bas : <b style="color:${INK}">${money(lo[0])}</b> le ${dm(DATES[lo[1]])}</div>
     <div class="src">${SRC}</div>`]);
 });
+
+// 8 - The six next chase cards, a small curve each.
+SLIDES.push(['8-les-autres', `${head('UN MOIS APRÈS', GAME, SET)}
+  <div class="abs h" style="left:70px;top:150px;font-size:64px">Et les <span style="color:${GC}">six suivantes</span></div>
+  ${CARDS.slice(6).map((c, i) => { const x = 70 + (i % 2) * 480, y = 270 + Math.floor(i / 2) * 315, cv = curve(c.p, 210, 120, { left: 6, right: 6, top: 10, bottom: 10, sw: 5 });
+    return `${card(img(c.n), x, y, 150, i % 2 ? 2 : -2, 3)}
+      <div class="abs" style="left:${x + 180}px;top:${y - 4}px;width:280px">
+        <div class="h" style="font-size:32px;white-space:nowrap">${c.name}</div>
+        <div class="ui mut" style="font-size:19px;font-weight:600">${c.rar}</div>
+        <svg width="210" height="120" style="display:block;margin-top:6px">${cv.svg}</svg>
+        <div class="h" style="font-size:30px;white-space:nowrap">${money(c.a)} → <span style="color:${colOf(c.move)}">${money(c.b)}</span></div>
+        <div class="h" style="font-size:30px;color:${colOf(c.move)}">${pct(c.move)}</div></div>`; }).join('')}
+  <div class="src">${SRC}</div>`]);
+
+// 9 - The recap to save: the 12 chase cards, first record, last record, move.
+SLIDES.push(['9-recap', `${head('LE RÉCAP', GAME, SET)}
+  <div class="abs h" style="left:70px;top:150px;font-size:60px">Les 12 chase cards, <span style="color:${GC}">un mois après</span></div>
+  ${st(70, 270, 940, 960, `<div style="padding:22px 38px">
+    <div class="lab mut" style="display:flex;font-size:20px;letter-spacing:2px;padding-bottom:10px"><div style="flex:1">CARTE</div><div style="width:170px;text-align:right">LE ${D0}</div><div style="width:170px;text-align:right">LE ${D1}</div><div style="width:150px;text-align:right">ÉCART</div></div>
+    ${CARDS.map((c) => `<div style="display:flex;align-items:center;height:72px;border-top:2px solid rgba(255,255,255,.08)">
+      <div style="flex:1;min-width:0"><div class="h" style="font-size:29px;white-space:nowrap">${c.name} <span class="mut" style="font-size:20px">${c.n}</span></div><div class="ui mut" style="font-size:17px;font-weight:600">${c.rar}</div></div>
+      <div class="h" style="width:170px;text-align:right;font-size:29px">${money(c.a)}</div>
+      <div class="h" style="width:170px;text-align:right;font-size:29px;color:${colOf(c.move)}">${money(c.b)}</div>
+      <div class="h" style="width:150px;text-align:right;font-size:29px;color:${colOf(c.move)}">${pct(c.move)}</div></div>`).join('')}
+  </div>`, { r: 0, z: 3 })}
+  <div class="src">${SRC}</div>`]);
+
+// 10 - The question, then BoostZ.
+SLIDES.push(['10-fin', `${ghosts([[70, 590, 80, -6], [930, 590, 80, 8], [100, 1150, 70, 4], [910, 1150, 80, -6]])}${track(9, 760, .6)}
+  <div class="abs h" style="left:0;top:210px;width:1080px;text-align:center;font-size:96px">Tu achètes<br><span style="color:${GC}">ou tu attends ?</span></div>
+  <div class="abs mut" style="left:0;top:460px;width:1080px;text-align:center;font-weight:600;font-size:36px;line-height:1.4">Les cotes de tes cartes bougent chaque jour :<br>suis-les sur BoostZ.</div>
+  ${closing(820, 110)}`]);
 
 carousel(SLIDES);
 </script></body></html>

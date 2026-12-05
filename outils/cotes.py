@@ -175,14 +175,28 @@ def top():
 # release day to a month later (see gabarits/un-mois-apres.html). One set at a
 # time: the daily workflow runs every day, and this window decides whether it
 # records anything. The set is found by its French name, since TCGdex only
-# adds it around release day.
-QUOTIDIEN = {'nom': 'Règne Delta', 'du': '2026-11-06', 'au': '2026-12-06'}
+# adds it around release day; 'anglais' is its TCGplayer name, recorded the
+# same days by the workflow (`fenetre` prints it while today is in the window).
+# Règne Delta (06/11 to 06/12/2026) showed that TCGdex gives every illustration
+# its regular print's Cardmarket price for weeks after release: the post used
+# the TCGplayer record. Next: Flowing Fists (Mega Evolution, 06/02/2027 in
+# English); write its French name in 'nom' once it is announced.
+QUOTIDIEN = {'nom': None, 'anglais': 'Flowing Fists', 'du': '2027-02-06', 'au': '2027-03-08'}
+
+
+def fenetre():
+    today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    if QUOTIDIEN['du'] <= today <= QUOTIDIEN['au']:
+        print(QUOTIDIEN['anglais'])
 
 
 def quotidien():
     today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
     if not QUOTIDIEN['du'] <= today <= QUOTIDIEN['au']:
         print('outside', QUOTIDIEN, 'nothing to record')
+        return
+    if not QUOTIDIEN['nom']:
+        print('no French name yet for', QUOTIDIEN['anglais'], '- Cardmarket record skipped')
         return
     sets = get(f'{API}/sets') or []
     match = [s for s in sets if s.get('name', '').casefold() == QUOTIDIEN['nom'].casefold()]
@@ -209,4 +223,4 @@ def quotidien():
 
 
 if __name__ == '__main__':
-    {'releve': releve, 'top': top, 'quotidien': quotidien}[sys.argv[1]]()
+    {'releve': releve, 'top': top, 'quotidien': quotidien, 'fenetre': fenetre}[sys.argv[1]]()
