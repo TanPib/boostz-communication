@@ -38,7 +38,7 @@ Dis « fais-moi une publication » : Claude ouvre ce menu, te dit ce qui est ten
 | 30 | **Zoom mystère** | Reel, 26 s, 5 étapes | 🔥🔥🔥 | série (`zoom-mystere-reel.html`) | 09/11/2026 · Mickey Mouse, Brave Petit Tailleur (Lorcana) |
 | 31 | **Le détail caché** | carrousel, 5 slides | 🔥🔥 | série (`details-caches.html`) | 07/01/2027 · Givrali VMAX, Ectoplasma VMAX, Pikachu Van Gogh (Pokémon) |
 | 32 | **Le mur des prix** | carrousel, 5 slides | 🔥🔥🔥 | série (`mur-des-prix.html`) | à venir · 09/03/2027, un set Pokémon récent |
-| 33 | **Un mois après la sortie** | carrousel, 4 à 6 slides | 🔥🔥🔥 | série (`un-mois-apres.html`, relevé quotidien) | à venir · 06/12/2026, Règne Delta (Pokémon) |
+| 33 | **Un mois après la sortie** | carrousel, 10 slides | 🔥🔥🔥 | série (`un-mois-apres.html`, relevé quotidien) | 06/12/2026, Règne Delta (Pokémon) |
 | 34 | **Brute ou gradée ?** | carrousel, 4 slides | 🔥🔥 | série mensuelle (`brut-ou-gradee.html`) | à venir · 17/01/2027, Dracaufeu-ex 199/165 (Pokémon) |
 | 35 | **Le radar des scellés** | carrousel, 5 slides | 🔥🔥🔥 | série, toutes les 3 ou 4 semaines (`radar-scelles.html`) | 25/11/2026, coffrets Dresseur d’élite (Pokémon) |
 
@@ -201,7 +201,7 @@ Validé le 16/10/2026 (inspiré du « Top 60 » de gorilla.tcg) : les 15 cartes 
 
 ### 33 · Un mois après la sortie
 Validé le 16/10/2026 (inspiré du « One month later » de pricecharting) : les chase cards d'un set un mois après sa sortie, chacune avec sa courbe jour par jour, puis le récap (jour de la sortie, aujourd'hui, %). « Tu achètes maintenant, ou tu attends ? »
-- **Données :** un vrai point par jour, du jour de la sortie à un mois après : `python3 outils/cotes.py quotidien`, lancé chaque jour par le workflow « Cotes quotidiennes » pour le set de `QUOTIDIEN` (Règne Delta du 06/11 au 06/12/2026). Un jour sans relevé reste un trou, rien n'est interpolé. Le gabarit garde `MOCK = true` et « MAQUETTE · CHIFFRES D'EXEMPLE » tant qu'il n'a pas les vrais relevés.
+- **Données :** un vrai point par jour, du jour de la sortie à un mois après, lancé chaque jour par le workflow « Cotes quotidiennes » pour le set de `QUOTIDIEN` (`outils/cotes.py`) : le prix de marché TCGplayer (`donnees/sets/pokemon-<set>-<date>.json`), mis en courbes par `python3 outils/un-mois-apres.py pokemon <set> <numéros>`, et Cardmarket via TCGdex une fois le nom français connu. Pour Règne Delta, TCGdex a donné aux illustrations le prix de la carte normale jusqu'au 02/12 : vérifie-le avant de prendre Cardmarket. Un jour sans relevé reste un trou, rien n'est interpolé. Six chase cards ont chacune leur slide, les six suivantes partagent une slide, puis le récap des 12 et la fin BoostZ. Prochain : Flowing Fists, le 09/03/2027.
 
 ### 34 · Brute ou gradée ?
 Validé le 16/10/2026 (inspiré de double.holo × pokelytics, avec toutes les sociétés de gradation de l'appli, pas seulement PSA) : une carte, son prix brute, puis ce qu'elle vaut gradée chez chaque société (PSA, CGC, Beckett, PCA, CCC, Collect Aura…) avec le multiplicateur, et le scan d'état de Boostz en fin. Un épisode par mois, un jeu différent à chaque fois.
@@ -237,6 +237,7 @@ Pas un format fixe : une grosse actu d'un des 8 jeux (annonce, réédition, reco
 | mer. 25/11/2026, 10 h | Instagram (carrousel), TikTok (photos), Facebook, story vidéo Instagram et Facebook | 35 | Le radar des scellés n° 1 : coffrets Dresseur d’élite Écarlate et Violet, 5 sur 6 en baisse du 17/10 au 16/11 (Évolutions Prismatiques −8,9 %, Couronne Stellaire seule en hausse, +0,5 %) | Pokémon | `images/2026-11-25-radar-scelles-pokemon/` |
 | ven. 27/11/2026, 10 h | Instagram (Reel), TikTok, Facebook (Reel), story Instagram et Facebook | 16 | Black Friday : « Promo ou pas ? » | les 8 | `videos/2026-11-27-black-friday.mp4` |
 | mar. 01/12/2026, 10 h | Instagram (carrousel), TikTok (photos), Facebook, story vidéo Instagram et Facebook | 2 | Les 10 cotes qui bougent n° 2 : Nami EB02-017 +105,1 % (TCGplayer via optcgapi, 16/11 → 28/11) | One Piece | `images/2026-12-01-cotes-qui-bougent-2/` |
+| dim. 06/12/2026, 10 h | Instagram (carrousel), TikTok (photos), Facebook, story vidéo Instagram et Facebook | 33 | Un mois après la sortie n° 1 : Règne Delta, 12 chase cards du 07/11 au 05/12 (TCGplayer), de +84,9 % (Méga-Sarmuraï-ex) à −39,7 % (Méga-Rayquaza-ex Méga Hyper Rare) | Pokémon | `images/2026-12-06-un-mois-apres-regne-delta/` |
 | mer. 09/12/2026, 10 h | Instagram (Reel), TikTok, Facebook (Reel), story Instagram et Facebook | 27 | Plus cher ou moins cher ? n° 1 : 5 manches FB11 Brightness of Hope, prix TCGplayer du 04/12 (piège : Goku Black peu commune 29,02 $ contre Shallet rare secrète 21,54 $) | Dragon Ball | `videos/2026-12-09-plus-cher-dragon-ball.mp4` |
 | jeu. 03/12/2026, 10 h | Instagram (Reel), TikTok, Facebook (Reel), story Instagram et Facebook | 15 | Glorious Victors sort aujourd'hui | Yu-Gi-Oh! | `videos/2026-12-03-glorious-victors.mp4` |
 | mar. 16/02/2027, 10 h (déplacé du 06/12 le 16/10) | Instagram (carrousel), TikTok (photos), Facebook, story vidéo Instagram et Facebook | 21 | Épisode : One Piece | One Piece | `images/2027-02-16-guide-scelles-onepiece/` |

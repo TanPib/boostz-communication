@@ -54,6 +54,8 @@ Ce dépôt est public exprès : Metricool, qui programme les publications, récu
 | `videos/2026-11-21-story-sortie-op18-icons.mp4` | sam. 21/11/2026, 10 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
 | `images/2026-12-01-cotes-qui-bougent-2/` | mar. 01/12/2026, 10 h — Instagram, TikTok, Facebook | carrousel 4:5, 12 JPEG |
 | `videos/2026-12-01-story-cotes-qui-bougent-2.mp4` | mar. 01/12/2026, 10 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique Mixkit « Sweet September » |
+| `images/2026-12-06-un-mois-apres-regne-delta/` | dim. 06/12/2026, 10 h — Instagram, TikTok, Facebook | carrousel 4:5, 10 JPEG |
+| `videos/2026-12-06-story-un-mois-apres-regne-delta.mp4` | dim. 06/12/2026, 10 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique Mixkit « Lo-Fi 05 » |
 | `videos/2026-12-09-plus-cher-dragon-ball.mp4` | mer. 09/12/2026, 10 h — Instagram, TikTok, Facebook | Reel 9:16, 1080 × 1920, 32,7 s, musique Mixkit « Lo-Fi 01 » |
 | `videos/2026-12-09-story-plus-cher-dragon-ball.mp4` | mer. 09/12/2026, 10 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
 | `videos/2026-11-22-beta-rejoindre-v2.mp4` | dim. 22/11/2026, 10 h — Instagram, TikTok, Facebook | Reel 9:16, 1080 × 1920, 14,8 s, musique originale |

@@ -44,7 +44,7 @@ Réorganisé deux fois le 07/10/2026 : selon le rythme ci-dessus, puis pour vari
 | \*ven. 27/11 | Reel | 16 Thème | Black Friday : « Promo ou pas ? » | les 8 | ✅ programmé |
 | mar. 01/12 | carrousel | 2 Cotes qui bougent | Édition n° 2 : du 16/11 au 28/11 (dernier relevé disponible le 29/11) | One Piece | ✅ programmé (produit le 29/11) |
 | \*jeu. 03/12 | Reel | 15 Sortie d'extension | Glorious Victors sort aujourd'hui | Yu-Gi-Oh! | ✅ programmé |
-| dim. 06/12 | carrousel | 33 Un mois après la sortie | N° 1 : Règne Delta, la courbe jour par jour de ses chase cards (relevé quotidien du 06/11 au 05/12) | Pokémon | brouillon dans Metricool, produit par le rappel du 05/12 (démarrage du relevé vérifié le 07/11) |
+| dim. 06/12 | carrousel | 33 Un mois après la sortie | N° 1 : Règne Delta, la courbe jour par jour de ses 12 chase cards (relevé TCGplayer quotidien du 07/11 au 05/12) | Pokémon | ✅ programmé (produit le 05/12) |
 | mer. 09/12 | Reel | 27 Plus cher ou moins cher ? | Épisode Dragon Ball : 5 manches, deux cartes, laquelle vaut le plus ? (échangé avec le 19/02 le 16/10) | Dragon Ball | ✅ programmé (produit le 04/12) |
 | sam. 12/12 | carrousel | 25 Les raretés expliquées | Épisode Lorcana : 8 raretés, le vrai scan d’une carte et un zoom sur son repère | Lorcana | ✅ programmé |
 | \*lun. 14/12 | Reel | 11 Annonce | Lancement J-31 : « Dans un mois, Boostz sort » | les 8 | ✅ programmé |
@@ -79,7 +79,7 @@ Réorganisé deux fois le 07/10/2026 : selon le rythme ci-dessus, puis pour vari
 | \*dim. 28/02 | carrousel | 29 L'agenda TCG du mois | Mars dans les TCG : les sorties des 8 jeux, semaine par semaine | les 8 | brouillon dans Metricool, produit par le rappel du 23/02 |
 | mer. 03/03 | carrousel | 14 Tu préfères ? | La chase de FB11 contre celle de Magnificent Maestros | Dragon Ball, Yu-Gi-Oh! | brouillon dans Metricool, produit par le rappel du 28/02 |
 | sam. 06/03 | Reel | 8 Choisis ton combattant | Choisis tes encres : les 6 encres de Lorcana, « Tu joues lesquelles ? » | Lorcana | ✅ programmé |
-| mar. 09/03 | carrousel | 32 Le mur des prix | N° 1 : les 15 cartes les plus chères d’un set Pokémon récent (relevé du 01/03 ; déplacé du 25/11 le 17/10) | Pokémon | brouillon dans Metricool, produit par le rappel du 03/03 |
+| mar. 09/03 | carrousel | 33 Un mois après la sortie | N° 2 : Flowing Fists (Pokémon, sorti le 06/02 en anglais), la courbe jour par jour de ses chase cards (relevé quotidien du 06/02 au 08/03 ; a pris la place du mur des prix n° 1 le 05/12, qui passe en avril ou mai) | Pokémon | brouillon dans Metricool, produit par le rappel du 08/03 (17 h) |
 | ven. 12/03 | carrousel | 25 Les raretés expliquées | Épisode One Piece : 10 raretés, le vrai scan d’une carte et un zoom sur son repère | One Piece | ✅ programmé (visuels officiels « SAMPLE », validés par l’utilisateur) |
 | lun. 15/03 | Reel | 27 Plus cher ou moins cher ? | Épisode Lorcana | Lorcana | brouillon dans Metricool, produit par le rappel du 10/03 |
 | jeu. 18/03 | carrousel | 23 Zoom sur un artiste | Yuka Morii sculpte ses Pokémon | Pokémon | ✅ programmé |
@@ -217,6 +217,10 @@ Relevées le 05/10/2026, toutes reconfirmées le 07/10/2026 (Hyperia City : avan
 - Dragon Ball Fusion World FB11 le 16/10 ([db-fusionworld.com](https://db-fusionworld.com/en/articles/bandai-next-plan-report-upcoming-dragon-ball-super-fusion-world-releases)).
 - Lorcana Hyperia City le 23/10, One Piece EB05 le 30/10, Pokémon Delta Reign le 06/11, Magic × Star Trek le 13/11, OP18 le 20/11 ([pokezenith](https://www.pokezenith.com/content/51-calendrier-sorties-tcg-2026), [Maison du Booster](https://maisondubooster.com/pages/calendrier-sorties-tcg)).
 - Yu-Gi-Oh! Magnificent Maestros le 13/11 ([ICv2](https://icv2.com/articles/news/view/63153/new-yu-gi-oh-tcg-booster-set-revealed)).
+
+Check-in du 05/12/2026 :
+- Un mois après n° 1 (Règne Delta, 06/12) : le relevé Cardmarket de TCGdex est inutilisable pour les illustrations. Jusqu'au 02/12, chaque carte avait le prix de la version normale du même Pokémon (le Méga-Rayquaza-ex illustration spéciale à 6,72 € le 08/11, puis 253,80 € le 03/12). Les courbes viennent donc du relevé TCGplayer (prix de marché, édition anglaise, en dollars), produit par produit : 29 jours du 07/11 au 05/12, sans relevé le 01/12, laissé en trou. Le relevé du 05/12 a été lancé à la main à 09 h UTC. Instagram (le brouillon devenu carrousel), Facebook, TikTok (photos à finir dans l'appli, autoPublish false, sans autoAddMusic) et la story sont en place.
+- Relevé quotidien : il suit maintenant Flowing Fists (Mega Evolution, 06/02/2027 en anglais, [pokemon.com](https://www.pokemon.com/us/news/the-pokemon-tcg-mega-evolution-flowing-fists-expansion-arrives-february-6-2027)), du 06/02 au 08/03. Le workflow lit le set dans `QUOTIDIEN` (`outils/cotes.py fenetre`). Le relevé Cardmarket attend le nom français, à chercher au rappel du 16/01. Son « Un mois après » (n° 2) prend le mar. 09/03 ; le mur des prix n° 1 qui l'occupait sera placé en avril ou en mai par le rappel du 16/03. Rappels du 28/02, du 08/03 (ex-03/03), du 16/01 et du 16/03 mis à jour.
 
 Check-in du 01/12/2026 :
 - Glorious Victors (03/12) : sortie européenne le 03/12 reconfirmée ; les 4 posts sont en place. Seul nouveau prix français trouvé : le display à 99,99 € chez Micromania ([Chocobonplan](https://www.chocobonplan.com/bons-plans/precommandes-jeux-video-reserver-au-meilleur-prix/produits-derives-preco/display-yu-gi-oh-les-glorieux-vainqueurs)), une grande enseigne ; il ne contredit pas la fourchette des boutiques spécialisées relevée le 06/10 (79,90 € à 84,90 €), que la vidéo date. Vidéo inchangée.
