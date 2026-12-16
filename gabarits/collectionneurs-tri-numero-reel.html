@@ -1,216 +1,174 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><title>BoostZ types de collectionneurs, tri par numéro</title>
 <link rel="stylesheet" href="fonts/local.css">
-<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="collectionneurs.js"></script>
 </head><body><script>
 window.PUB = '2027-01-12';
 // "Les types de collectionneurs" (asked on 08/10/2026: animated, with little
 // characters "inspiré du style Animal Crossing"): each type is one of our own
 // characters acting out its habit. No licensed character, no realistic face.
 // Humour, so no figures and no source line. This episode (tue. 12/01/2027,
-// 18:00, copied from collectionneurs-noel-reel.html) brings the four types
-// TYPES.md listed as next: the number-order sorter, the multi-TCG collector
-// (juggling with the eight games, in their colours), the reseller and the one
-// who keeps every common. Same look: a big round head, a small body, shiny dot
-// eyes, pastel colours, thin outlines a shade darker than the fill, a soft
-// shadow on the ground. Every id is prefixed so a character can be drawn
-// twice; in the intro and end line-ups (lineup = true) a character is drawn
-// without its props, which would reach over its neighbours.
-const SKIN = '#FCE3CC', SKIN_D = '#E3B08F', WHITE = '#FFFFFF', EYE = '#3A2A2E';
-const C1 = '#B9A6F2', C2 = '#F59A8C', C3 = '#7FB8EE', C4 = '#8FD9A8', C5 = '#F7C873';
-const shade = { [C1]: '#8C76D6', [C2]: '#D9705F', [C3]: '#4F8FCF', [C4]: '#5DB07C', [C5]: '#D29A3A' };
-const sin = Math.sin, PI = Math.PI;
-const $ = (id) => document.getElementById(id);
-const lerp = (a, b, u) => a + (b - a) * clamp(u);
-const line = (c) => `stroke="${c}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`;
-const ground = `<ellipse cx="200" cy="548" rx="120" ry="20" fill="rgba(0,0,0,.28)"/>`;
-const legs = (pants) => `<path d="M172 430 V512 M228 430 V512" stroke="${pants}" stroke-width="34" stroke-linecap="round"/>
-  <ellipse cx="166" cy="526" rx="30" ry="18" fill="#6B4B3E" ${line('#4A322A')}/><ellipse cx="234" cy="526" rx="30" ry="18" fill="#6B4B3E" ${line('#4A322A')}/>`;
-const torso = (c) => `<path d="M138 300 Q200 286 262 300 Q284 380 270 440 Q200 452 130 440 Q116 380 138 300 Z" fill="${c}" ${line(shade[c])}/>
-  <path d="M176 296 L200 322 L224 296" fill="${WHITE}" ${line(shade[c])}/>`;
-const face = (p, hair, extra = '') => `<g id="${p}head">
-  <ellipse cx="200" cy="190" rx="128" ry="116" fill="${SKIN}" ${line(SKIN_D)}/>
-  <ellipse cx="72" cy="200" rx="16" ry="22" fill="${SKIN}" ${line(SKIN_D)}/><ellipse cx="328" cy="200" rx="16" ry="22" fill="${SKIN}" ${line(SKIN_D)}/>
-  ${hair}
-  <g id="${p}eyes"><ellipse cx="156" cy="206" rx="14" ry="18" fill="${EYE}"/><ellipse cx="244" cy="206" rx="14" ry="18" fill="${EYE}"/>
-    <circle cx="151" cy="199" r="5" fill="${WHITE}"/><circle cx="239" cy="199" r="5" fill="${WHITE}"/></g>
-  <ellipse cx="128" cy="240" rx="20" ry="11" fill="#F7A1A8" opacity=".7"/><ellipse cx="272" cy="240" rx="20" ry="11" fill="#F7A1A8" opacity=".7"/>
-  <path id="${p}mouth" d="M188 246 Q200 258 212 246" fill="none" stroke="${EYE}" stroke-width="5" stroke-linecap="round"/>${extra}</g>`;
-const arm = (p, side, c) => `<line id="${p}armo${side}" stroke="${shade[c]}" stroke-width="40" stroke-linecap="round"/><line id="${p}armi${side}" stroke="${c}" stroke-width="30" stroke-linecap="round"/>
-  <circle id="${p}hand${side}" r="19" fill="${SKIN}" ${line(SKIN_D)}/>`;
-const setArm = (p, side, sx, sy, hx, hy) => { for (const k of ['armo', 'armi']) { const l = $(p + k + side); l.setAttribute('x1', sx); l.setAttribute('y1', sy); l.setAttribute('x2', hx); l.setAttribute('y2', hy); }
-  $(p + 'hand' + side).setAttribute('cx', hx); $(p + 'hand' + side).setAttribute('cy', hy); };
-const HAIR = {
-  brown: `<path d="M74 196 Q62 66 200 60 Q338 66 326 196 Q312 132 262 120 Q250 150 210 138 Q186 156 150 132 Q100 136 74 196 Z" fill="#8A5A3C" ${line('#6A4229')}/>`,
-  cap: `<path d="M76 188 Q70 112 110 92 L290 92 Q330 112 324 188 Q300 150 200 146 Q100 150 76 188 Z" fill="#F2B04E" ${line('#C98A2E')}/>
-    <path d="M86 136 Q96 50 200 48 Q304 50 314 136 Q200 118 86 136 Z" fill="${C2}" ${line(shade[C2])}/><path d="M298 128 Q336 120 360 136 Q340 150 304 146 Z" fill="${C2}" ${line(shade[C2])}/><circle cx="200" cy="52" r="10" fill="${WHITE}" ${line(shade[C2])}/>`,
-  spiky: `<path d="M74 196 Q66 120 96 96 L92 54 L130 80 L150 36 L178 72 L206 30 L226 72 L258 40 L270 84 L306 62 L304 100 Q334 130 326 196 Q300 140 200 134 Q100 140 74 196 Z" fill="#E08A3C" ${line('#B4672A')}/>`,
-  bun: `<circle cx="200" cy="58" r="40" fill="#B8573A" ${line('#8E3F28')}/><path d="M72 214 Q60 74 200 70 Q340 74 328 214 Q318 140 276 124 Q200 150 124 124 Q82 140 72 214 Z" fill="#B8573A" ${line('#8E3F28')}/>`,
-  bob: `<path d="M70 230 Q52 70 200 62 Q348 70 330 230 Q320 250 304 246 Q312 160 280 130 Q200 160 120 130 Q88 160 96 246 Q80 250 70 230 Z" fill="#3C3346" ${line('#28212F')}/>`,
-};
-// A prop absent from a line-up figure: every setter becomes a no-op.
-const NOOP = { setAttribute() {} };
-const $$ = (id) => document.getElementById(id) || NOOP;
-const PASTEL = ['#B9A6F2', '#F59A8C', '#7FB8EE', '#8FD9A8', '#F7C873', '#F7A1A8', '#9FD3F5', '#C9A8F0', '#FFD66B'];
-const PASTEL_D = ['#8C76D6', '#D9705F', '#4F8FCF', '#5DB07C', '#D29A3A', '#E07A86', '#5FA7DA', '#9B76CF', '#C98A2E'];
-const pop = (u) => u <= 0 ? 0 : u >= 1 ? 1 : backEase(u);
+// 18:00) brings the four types TYPES.md listed as next: the number-order sorter,
+// the multi-TCG collector (juggling with the eight games, in their colours), the
+// reseller and the one who keeps every common. Reworked on 16/12/2026 after
+// TanPib's remark on the base template (« A revoir niveau animation et
+// explications, ça fait ultra cheap »): the stage, the rig and the timing are in
+// collectionneurs.js (see types-collectionneurs-reel.html for how an act is written).
 
-// 1 · The number-order sorter: files his cards into the binder page in set order, 001 to 009...
-// and the 006 is missing, so its slot stays empty. He stands a little to the left of his binder.
-const SLOT = (i) => [302 + (i % 3) * 76, 268 + Math.floor(i / 3) * 96];
-const FILL = [0, 1, 2, 3, 4, 6, 7, 8]; // the order the cards go in; slot 5 (the 006) stays empty
-const trieur = (p, lineup) => `<g transform="translate(${lineup ? 0 : -70} 0)">${ground}<g id="${p}all">${legs('#4E5D6E')}${torso(C3)}
-  ${arm(p, 'L', C3)}${arm(p, 'R', C3)}
-  ${lineup ? '' : `<g id="${p}pile">${[0, 1, 2].map((k) => `<rect x="${-32 + k * 2}" y="${-44 - k * 6}" width="64" height="88" rx="7" fill="${PASTEL[8 - k]}" ${line(PASTEL_D[8 - k])}/>`).join('')}</g>`}
-  ${face(p, HAIR.bun, `<g fill="none" stroke="#8E3F28" stroke-width="5"><rect x="124" y="180" width="64" height="50" rx="12"/><rect x="212" y="180" width="64" height="50" rx="12"/><path d="M188 200 H212"/></g>`)}
-  <path id="${p}sweat" d="M318 112 Q332 136 318 148 Q304 136 318 112 Z" fill="#9FD3F5" ${line('#5FA7DA')} opacity="0"/></g></g>
-  ${lineup ? '' : `<g id="${p}props"><rect x="286" y="250" width="244" height="308" rx="16" fill="#2B2340" stroke="${INK}" stroke-width="6"/>
-    ${Array.from({ length: 9 }, (_, i) => { const [x, y] = SLOT(i); return `<rect x="${x}" y="${y}" width="64" height="84" rx="7" fill="none" stroke="rgba(245,242,251,.35)" stroke-width="3" stroke-dasharray="7 6"/>`; }).join('')}
-    <text x="${SLOT(5)[0] + 32}" y="${SLOT(5)[1] + 52}" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="24" fill="${PINK}">006</text>
-    ${FILL.map((i) => `<g id="${p}c${i}" opacity="0"><rect x="-32" y="-42" width="64" height="84" rx="7" fill="${PASTEL[i]}" ${line(PASTEL_D[i])}/><rect x="-22" y="-32" width="44" height="34" rx="4" fill="rgba(255,255,255,.55)"/>
-      <text x="0" y="30" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="19" fill="${DARK}">00${i + 1}</text></g>`).join('')}
-    <circle id="${p}ring" cx="${SLOT(5)[0] + 32}" cy="${SLOT(5)[1] + 42}" r="50" fill="none" stroke="${SUN}" stroke-width="8" opacity="0"/></g>`}`;
-const trieurAt = (p, lt) => {
-  // A card every 0.26 s from the pile in his left hand into its slot, in number order.
-  FILL.forEach((i, k) => { const e = $$(p + 'c' + i), u = clamp((lt - .4 - k * .26) / .3), [x, y] = SLOT(i);
-    e.setAttribute('opacity', u > 0 ? 1 : 0);
-    e.setAttribute('transform', `translate(${lerp(12, x + 32, u)} ${lerp(400, y + 42, u) - sin(PI * u) * 120}) rotate(${(1 - u) * -30})`); });
-  const done = lt > .4 + 8 * .26, flick = done ? 0 : sin(PI * (((lt - .4) / .26) % 1));
-  setArm(p, 'L', 152, 330, 98, 404 - flick * 26);
-  $$(p + 'pile').setAttribute('transform', `translate(92 ${384 - flick * 26}) rotate(-8)`);
-  $$(p + 'pile').setAttribute('opacity', done ? 0 : 1);
-  // Then he sees the hole: points at it, the slot gets a ring, he sweats.
-  const point = clamp((lt - 2.6) / .25);
-  setArm(p, 'R', 248, 330, lerp(250, 340, point), lerp(410, 350, point));
-  $(p + 'eyes').setAttribute('transform', `translate(${point * 14} ${point * 2})`);
-  $$(p + 'ring').setAttribute('opacity', point * (lt < 4.2 ? (sin(lt * 9) > -.3 ? 1 : .35) : 1));
-  $(p + 'sweat').setAttribute('opacity', point);
-  $(p + 'sweat').setAttribute('transform', `translate(0 ${point ? (lt * 30) % 30 : 0})`);
-  $(p + 'mouth').setAttribute('d', point ? 'M184 252 Q192 244 200 252 Q208 260 216 252' : 'M188 246 Q200 258 212 246');
-  $(p + 'all').setAttribute('transform', point ? `rotate(${sin(lt * 34) * 1.8} 200 540)` : '');
+// Another person's arm coming in from the right edge (page px, hand at 0,0).
+const otherArm = (id, sleeve, dark) => `<g id="${id}" opacity="0"><path d="M380 10 Q200 -10 20 0" fill="none" ${ln(dark, 66)}/><path d="M380 10 Q200 -10 20 0" fill="none" ${ln(sleeve, 54)}/>
+  <ellipse cx="0" cy="2" rx="38" ry="31" fill="${SKIN}" ${ln(SKIN_D, 6)}/><ellipse cx="-12" cy="-26" rx="13" ry="18" fill="${SKIN}" ${ln(SKIN_D, 6)} transform="rotate(-30 -12 -26)"/>
+  <path d="M-28 -2 H-4 M-26 14 H-4" ${ln(SKIN_D, 5)}/></g>`;
+const cardNo = (i, w = 96) => pCard(PASTEL[i], PASTEL_D[i], `<text x="0" y="${w * .52}" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="${w * .24}" fill="${DARK}">00${i + 1}</text>`, w);
+
+// 1 · The number-order sorter: files his cards into the binder page, 001, 002, 003... with a
+// little nod each time; then he scans the page and freezes: the 006 is missing.
+const SLOT = (i) => [610 + 22 + 52 + (i % 3) * 126, 790 + 16 + 66 + Math.floor(i / 3) * 148];
+const FILL = [0, 1, 2, 3, 4, 6, 7, 8];
+const TR_X = 340;
+const trieur = {
+  look: { shirt: C3, hair: 'bun', glasses: GLASSES_SQUARE }, c: C3, cx: TR_X,
+  name: 'Le trieur *par numéro*', line: ['Il range tout *dans l’ordre du set*.', 'Il en manque une&nbsp;? Sa case reste vide.'],
+  bub: ['Il manque la 006&nbsp;!', 400, 600, 3.15], bubTo: [210, 66],
+  table: (p) => `<rect x="610" y="790" width="400" height="470" rx="20" fill="#2B2340" stroke="${INK}" stroke-width="6"/><rect x="622" y="802" width="376" height="446" rx="14" fill="none" stroke="rgba(245,242,251,.12)" stroke-width="3"/>
+    ${Array.from({ length: 9 }, (_, i) => { const [x, y] = SLOT(i); return `<rect x="${x - 52}" y="${y - 66}" width="104" height="132" rx="10" fill="rgba(0,0,0,.18)" stroke="rgba(245,242,251,.35)" stroke-width="3" stroke-dasharray="8 7"/>`; }).join('')}
+    <text x="${SLOT(5)[0]}" y="${SLOT(5)[1] + 12}" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="34" fill="${PINK}">006</text>
+    ${FILL.map((i) => `<g id="${p}c${i}" opacity="0">${cardNo(i, 92)}</g>`).join('')}
+    <circle id="${p}ring" cx="${SLOT(5)[0]}" cy="${SLOT(5)[1]}" r="82" fill="none" stroke="${SUN}" stroke-width="9" opacity="0"/>`,
+  under: (p) => `<g id="${p}pile">${[0, 1, 2].map((k) => `<g transform="translate(${k * 3} ${-k * 5})">${pCard(PASTEL[8 - k], PASTEL_D[8 - k], '', 72)}</g>`).join('')}</g>`,
+  over: (p) => `${fxDrop(p + 'dr')}${fxMark(p + 'mk', '!')}`,
+  act: (p, lt, P) => {
+    const t0 = .7, dt = .27, done = t0 + FILL.length * dt;
+    // Each card leaves his right hand and lands in its slot, in number order.
+    const [hx0, hy0] = toPage(TR_X, 300, 330);
+    FILL.forEach((i, k) => { const u = prog(lt, t0 + k * dt, t0 + k * dt + .34), [x, y] = SLOT(i);
+      opa(p + 'c' + i, u > 0 ? 1 : 0);
+      tf(p + 'c' + i, `translate(${mixv(hx0, x, EASE.out(u))} ${mixv(hy0, y, u) - Math.sin(Math.PI * u) * 110}) rotate(${(1 - u) * -25}) scale(${mixv(.8, 1, u)})`); });
+    const busy = lt > t0 && lt < done, k = Math.floor((lt - t0) / dt), f = busy ? ((lt - t0) / dt) % 1 : 0;
+    const flick = busy ? hump(f, 0, .6) : 0;
+    P.L = [118, 380]; tf(p + 'pile', `translate(${120} ${336}) rotate(-10)`); opa(p + 'pile', lt < done ? 1 : 0);
+    P.R = busy ? [mixv(150, 318, flick), mixv(360, 300, flick)] : [272, 410];
+    P.look = [busy ? 16 : 0, busy ? -2 : 0]; P.tilt += busy ? 4 * hump(f, .5, 1) : 0;
+    P.mouth = [.8, 0, 14]; P.happy = busy && f > .6 ? 1 : 0;
+    // He scans the page (eyes left to right), stops, freezes, points; the slot rings, he sweats.
+    const scan = prog(lt, done + .1, done + .6), stop = prog(lt, 2.95, 3.1);
+    if (lt > done) { P.look = [mixv(8, 24, scan), mixv(-6, 8, scan)]; P.happy = 0; }
+    if (stop > 0) {
+      const point = kf(lt, [[2.95, 0], [3.05, -.15, 'out'], [3.3, 1, 'back']]);
+      P.R = [mixv(272, 360, point), mixv(410, 300, point)]; P.bR = 8;
+      P.eye = 1 + .3 * stop; P.brow = [14 * stop, 12 * stop]; P.mouth = [-.6, .35 * stop, 16];
+      P.x += Math.sin(lt * 46) * 2.5 * stop * Math.exp(-(lt - 3) * .8); P.blink = 0;
+      P.sq += wob(lt, 3.0, .05, 3, 5);
+    }
+    opa(p + 'ring', stop * (.6 + .4 * Math.sin(lt * 9)));
+    markAt(p + 'mk', lt, 3.0, 5.1, 40, 110, -12);
+    opa(p + 'dr', stop); tf(p + 'dr', `translate(70 ${120 + ((lt - 3) * 40) % 38})`);
+  },
 };
 
-// 2 · The multi-TCG collector: juggles with the eight games, one binder per game in its colour,
-// one more every 0.3 s until all eight fly.
-const jongleur = (p, lineup) => `${ground}<g id="${p}all">${legs('#6A5A7E')}${torso(C5)}
-  ${arm(p, 'L', C5)}${arm(p, 'R', C5)}
-  ${face(p, HAIR.spiky)}
-  ${lineup ? '' : ALL8.map((g, i) => `<g id="${p}j${i}" opacity="0"><rect x="-30" y="-38" width="60" height="76" rx="9" fill="${GAMES[g][1]}" ${line('#2A2140')}/><rect x="-30" y="-38" width="12" height="76" rx="5" fill="rgba(0,0,0,.18)"/>
-    <g transform="translate(-14 -18)">${emblemSvg(g, '#FFFFFF', 36)}</g></g>`).join('')}</g>`;
-const jongleurAt = (p, lt) => {
-  const n = Math.min(8, Math.max(0, Math.floor((lt - .3) / .3) + 1)), spin = lt * 1.05;
-  ALL8.forEach((_, i) => { const e = $$(p + 'j' + i), th = 2 * PI * (spin - i / 8);
-    // Each binder enters at the bottom, between the hands, then rides the loop over his head.
-    const born = clamp((lt - .3 - i * .3) / .25);
-    e.setAttribute('opacity', i < n ? born : 0);
-    e.setAttribute('transform', `translate(${200 + 178 * Math.cos(th - PI / 2)} ${150 - 228 * Math.sin(th - PI / 2) * -1}) rotate(${sin(th) * 18}) scale(${.6 + .4 * born})`); });
-  const hop = (k) => Math.max(0, sin(lt * 2 * PI * 2.1 + k * PI));
-  setArm(p, 'L', 152, 330, 108, 392 - hop(0) * 40); setArm(p, 'R', 248, 330, 292, 392 - hop(1) * 40);
-  $(p + 'eyes').setAttribute('transform', `translate(${sin(lt * 6.6) * 10} -6)`);
-  const proud = clamp((lt - 2.8) / .3);
-  $(p + 'mouth').setAttribute('d', proud ? 'M184 242 Q200 268 216 242 Z' : 'M188 246 Q200 258 212 246');
-  $(p + 'mouth').setAttribute('fill', proud ? EYE : 'none');
-  $(p + 'all').setAttribute('transform', `translate(${sin(lt * 4.2) * 6 * proud} 0)`);
+// 2 · The multi-TCG collector: juggles with the eight games, one binder per game in its
+// colour, one more thrown in every 0.3 s, a loop around his head.
+const jongleur = {
+  look: { shirt: C5, hair: 'spiky' }, c: C5,
+  name: 'Le *multi-TCG*', line: ['Il suit *les 8&nbsp;jeux*, un classeur par jeu.', 'Et il ne lâche rien.'],
+  bub: ['Et de 8&nbsp;!', 840, 610, 3.05], bubTo: [330, 110],
+  over: (p) => ALL8.map((g, i) => `<g id="${p}j${i}" opacity="0"><rect x="-34" y="-44" width="68" height="88" rx="10" fill="${GAMES[g][1]}" ${ln('#2A2140', 5)}/><rect x="-34" y="-44" width="14" height="88" rx="6" fill="rgba(0,0,0,.2)"/>
+    <g transform="translate(-15 -22)">${emblemSvg(g, '#FFFFFF', 40)}</g></g>`).join(''),
+  act: (p, lt, P) => {
+    // Binder i is thrown from the right hand at 0.7 + 0.3 i s, then rides the loop.
+    const spin = (lt - .7) * .62;
+    let caught = 0;
+    ALL8.forEach((_, i) => { const born = .7 + i * .3, u = prog(lt, born, born + .25);
+      const th = 2 * Math.PI * (spin - i * .3 * .62) + Math.PI * .25;
+      if (u > 0) caught++;
+      opa(p + 'j' + i, u > 0 ? 1 : 0);
+      const x = 200 + 196 * Math.cos(th), y = 150 + 190 * Math.sin(th);
+      tf(p + 'j' + i, `translate(${mixv(292, x, u)} ${mixv(380, y, u)}) rotate(${Math.sin(th * 2) * 16}) scale(${.7 + .3 * u})`); });
+    // Hands bob in turn, catching and throwing.
+    const a = Math.max(0, Math.sin(lt * 2 * Math.PI * 1.25)), b = Math.max(0, Math.sin(lt * 2 * Math.PI * 1.25 + Math.PI));
+    const on = prog(lt, .6, .8);
+    P.L = [mixv(128, 96, on), mixv(410, 360 - 50 * a * on, on)]; P.R = [mixv(272, 304, on), mixv(410, 360 - 50 * b * on, on)];
+    // Eyes follow the loop; full of concentration, then proud.
+    const th0 = 2 * Math.PI * spin;
+    P.look = [12 * Math.cos(th0) * on, 10 * Math.sin(th0) * on];
+    const proud = prog(lt, 3.0, 3.2);
+    P.brow = proud ? [8, 0] : [4 * on, -8 * on]; P.mouth = proud ? [1, .55, 20] : [.3, .15 * on, 10];
+    P.sq += .02 * Math.sin(lt * 2 * Math.PI * 2.5) * on;
+    if (lt > 4.1) { P.blink = Math.max(P.blink, hump(lt, 4.1, 4.5)); }
+  },
 };
 
-// 3 · The reseller: checks every cote on his phone, prices his three cards on the stall, and the
-// price is not up for discussion. He stands to the left of his stall.
-const STALL = [287, 370, 453];
-const revendeur = (p, lineup) => `<g transform="translate(${lineup ? 0 : -70} 0)">${ground}<g id="${p}all">${legs('#4E6A8C')}${torso(C2)}
-  ${arm(p, 'R', C2)}
-  ${face(p, HAIR.cap)}
-  ${arm(p, 'L', C2)}
-  <g id="${p}phone"><rect x="-28" y="-50" width="56" height="96" rx="10" fill="#1A1424" stroke="${INK}" stroke-width="4"/><rect x="-21" y="-40" width="42" height="72" rx="5" fill="#2B2340"/>
-    <path d="M-16 18 L-6 6 L2 12 L16 -12" fill="none" stroke="${DONE}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 -12 H16 V-4" fill="none" stroke="${DONE}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>
-  ${lineup ? '' : `<g id="${p}props"><path d="M278 470 V548 M522 470 V548" stroke="#7E5235" stroke-width="14" stroke-linecap="round"/>
-    <rect x="252" y="446" width="296" height="30" rx="8" fill="#B07A52" stroke="#7E5235" stroke-width="5"/>
-    ${STALL.map((x, i) => `<g><rect x="${x - 4}" y="${350 - 4}" width="68" height="96" rx="8" fill="rgba(220,240,255,.25)" stroke="rgba(245,242,251,.8)" stroke-width="3"/><rect x="${x + 4}" y="${358}" width="52" height="80" rx="5" fill="${PASTEL[[0, 3, 6][i]]}" ${line(PASTEL_D[[0, 3, 6][i]])}/><rect x="${x + 12}" y="366" width="36" height="30" rx="3" fill="rgba(255,255,255,.55)"/></g>
-      <g id="${p}t${i}" opacity="0"><path d="M${x + 30} 346 L${x + 30} 316" stroke="${INK}" stroke-width="3"/><rect x="${x + 2}" y="282" width="56" height="36" rx="7" fill="${SUN}" ${line('#C98A2E')}/><text x="${x + 30}" y="309" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="24" fill="${DARK}">€</text></g>`).join('')}</g>`}`;
-const revendeurAt = (p, lt) => {
-  // Reads his phone until 1.5 s, then prices the cards one by one, then folds his arms in a grin.
-  const read = 1 - clamp((lt - 1.4) / .3);
-  setArm(p, 'L', 152, 330, lerp(150, 102, read), lerp(420, 334, read));
-  $(p + 'phone').setAttribute('transform', `translate(${lerp(150, 100, read)} ${lerp(470, 290, read)}) rotate(${lerp(-10, -14, read)})`);
-  $(p + 'phone').setAttribute('opacity', read > 0 ? 1 : 0);
-  const tags = STALL.map((_, i) => clamp((lt - 1.7 - i * .4) / .25));
-  tags.forEach((u, i) => { $$(p + 't' + i).setAttribute('opacity', u > 0 ? 1 : 0); $$(p + 't' + i).setAttribute('transform', `translate(0 ${(1 - pop(u)) * -40})`); });
-  const k = tags.filter((u) => u > 0).length, busy = lt > 1.6 && lt < 2.9;
-  setArm(p, 'R', 248, 330, busy ? 330 + 0 * k : 256, busy ? 330 + sin(lt * 16) * 10 : 412);
-  $(p + 'eyes').setAttribute('transform', read > .5 ? 'translate(-18 -8)' : `translate(${lt < 2.9 ? 16 : 0} 0)`);
-  const grin = clamp((lt - 2.9) / .25);
-  $(p + 'mouth').setAttribute('d', grin ? 'M180 240 Q200 266 220 240 Z' : 'M188 246 Q200 258 212 246');
-  $(p + 'mouth').setAttribute('fill', grin ? EYE : 'none');
-  $(p + 'all').setAttribute('transform', grin ? `translate(0 ${-Math.abs(sin((lt - 2.9) * 4)) * 10})` : '');
+// 3 · The reseller: checks the cote of everything on his phone, tags his stall, and when a
+// customer's hand comes in with an offer, wags a finger: the price is the price.
+const STALL = [660, 800, 940];
+const RV_X = 380;
+const revendeur = {
+  look: { shirt: C2, hair: 'cap' }, c: C2, cx: RV_X,
+  name: 'Le *revendeur*', line: ['Il connaît la cote *de chaque carte*.', 'Celle de la tienne aussi.'],
+  bub: ['Prix ferme&nbsp;!', 360, 600, 3.2], bubTo: [150, 66],
+  table: (p) => STALL.map((x, i) => `<g transform="translate(${x} ${TT - 64})"><rect x="-52" y="-70" width="104" height="142" rx="10" fill="rgba(220,240,255,.22)" stroke="rgba(245,242,251,.85)" stroke-width="4"/>
+      ${pCard(PASTEL[[0, 3, 6][i]], PASTEL_D[[0, 3, 6][i]], '', 84)}<rect x="-40" y="70" width="80" height="16" rx="6" fill="#7E5235"/></g>
+      <g id="${p}t${i}" opacity="0"><path d="M${x} ${TT - 136} V${TT - 166}" ${ln(INK, 4)}/><rect x="${x - 40}" y="${TT - 218}" width="80" height="54" rx="10" fill="${SUN}" stroke="${INK}" stroke-width="5"/>
+      <text x="${x}" y="${TT - 178}" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="34" fill="${DARK}">€</text></g>`).join(''),
+  under: (p) => `<g id="${p}ph"><rect x="-30" y="-52" width="60" height="100" rx="11" fill="#1A1424" stroke="${INK}" stroke-width="4"/><rect x="-23" y="-42" width="46" height="76" rx="6" fill="#2B2340"/>
+    <path d="M-17 20 L-7 6 L2 12 L17 -14" fill="none" ${ln(DONE, 5)}/><path d="M9 -14 H17 V-6" fill="none" ${ln(DONE, 5)}/></g>`,
+  top: (p) => otherArm(p + 'oh', '#B9E3C6', '#5DB07C'),
+  act: (p, lt, P) => {
+    // Phone up to his face until 1.5 s: he reads, his brows climb, a smug smile.
+    const read = kf(lt, [[.5, 0], [.8, 1, 'back'], [1.5, 1], [1.75, 0, 'in']]);
+    P.L = [mixv(128, 110, read), mixv(410, 300, read)];
+    tf(p + 'ph', `translate(${P.L[0] + 4} ${P.L[1] - 50}) rotate(${-10 * read})`); opa(p + 'ph', read > .02 ? 1 : 0);
+    P.look = [-14 * read, -4 * read]; P.brow = [10 * prog(lt, 1, 1.3) * read, 0];
+    // Tags pop on the three cards, his right arm ticking them off.
+    const tags = STALL.map((_, i) => prog(lt, 1.8 + i * .32, 2.05 + i * .32));
+    tags.forEach((u, i) => { opa(p + 't' + i, u > 0 ? 1 : 0); tf(p + 't' + i, `translate(0 ${(1 - EASE.back(u)) * -40})`); });
+    const tick = lt > 1.7 && lt < 2.8 ? hump(((lt - 1.7) / .32) % 1, 0, 1) : 0;
+    P.R = lt > 1.7 && lt < 2.8 ? [330 + 20 * tick, 360 - 30 * tick] : [272, 410];
+    P.look = lt > 1.7 && lt < 2.8 ? [18, 2] : P.look;
+    // A customer's hand comes in with an offer; he wags a finger, smug.
+    const reach = kf(lt, [[2.7, 0], [3.1, 1, 'io'], [3.7, 1], [4.0, 0, 'in']]);
+    opa(p + 'oh', reach > .01 ? 1 : 0); tf(p + 'oh', `translate(${1480 - 560 * reach} ${TT - 300}) rotate(${-6 + 3 * Math.sin(lt * 6) * reach})`);
+    const wag = prog(lt, 3.0, 3.15) * (1 - prog(lt, 4.1, 4.4));
+    if (wag > 0) { P.R = [mixv(272, 300 + Math.sin(lt * 16) * 22, wag), mixv(410, 212, wag)]; P.bR = 12; P.look = [16, -2];
+      P.blink = Math.max(P.blink, .45 * wag); P.brow = [4, -6 * wag]; P.mouth = [.6, 0, 16]; P.tilt += -6 * wag + Math.sin(lt * 8) * 2 * wag; }
+    else P.mouth = [mixv(.6, 1, read), .15 * read, 15];
+    if (lt > 4.3) { P.mouth = [1, .3, 18]; P.happy = 1; }
+  },
 };
 
-// 4 · The one who keeps every common: three shoeboxes full of commons, and he holds one up like a
-// treasure. He stands to the right of his boxes.
-const BOXES = [[-150, 440, 210, 104], [-136, 352, 186, 90], [-146, 276, 200, 78]];
-const gardeTout = (p, lineup) => `${lineup ? '' : `<g id="${p}props">${BOXES.map(([x, y, w, h], i) => `<g id="${p}x${i}" opacity="0">
-    ${[0, 1, 2, 3].map((k) => `<rect x="${x + 22 + k * (w - 60) / 3}" y="${y - 34 + (k % 2) * 10}" width="38" height="52" rx="5" fill="${PASTEL[(i * 3 + k) % 9]}" ${line(PASTEL_D[(i * 3 + k) % 9])} transform="rotate(${[-12, 6, -4, 14][k]} ${x + 41 + k * (w - 60) / 3} ${y})"/>`).join('')}
-    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#D9A066" ${line('#A8743E')}/><rect x="${x}" y="${y}" width="${w}" height="16" rx="6" fill="#C48A50"/>
-    <rect x="${x + w / 2 - 34}" y="${y + h / 2 - 8}" width="68" height="26" rx="5" fill="#F5F2FB" opacity=".85"/></g>`).join('')}</g>`}
-  <g transform="translate(${lineup ? 0 : 70} 0)">${ground}<g id="${p}all">${legs('#4E5D6E')}${torso(C4)}
-  ${arm(p, 'L', C4)}${arm(p, 'R', C4)}
-  ${face(p, HAIR.brown)}
-  <g id="${p}card"><rect x="-38" y="-52" width="76" height="104" rx="8" fill="#ECEAF2" ${line('#A8A2B8')}/><rect x="-28" y="-42" width="56" height="44" rx="4" fill="#C9C2DA"/><circle cx="0" cy="30" r="9" fill="${EYE}"/>
-    <path id="${p}shine" d="M44 -60 L50 -46 L64 -40 L50 -34 L44 -20 L38 -34 L24 -40 L38 -46 Z" fill="${SUN}" ${line('#C98A2E')} opacity="0"/></g>
-  ${[0, 1, 2].map((i) => `<path id="${p}heart${i}" d="M0 8 C-14 -8 -30 6 0 28 C30 6 14 -8 0 8 Z" fill="#F7A1A8" ${line('#E07A86')} opacity="0"/>`).join('')}</g></g>`;
-const gardeToutAt = (p, lt) => {
-  BOXES.forEach((_, i) => { const u = clamp((lt - .3 - i * .35) / .3);
-    $$(p + 'x' + i).setAttribute('opacity', u > 0 ? 1 : 0); $$(p + 'x' + i).setAttribute('transform', `translate(0 ${(1 - out3(u)) * -260})`); });
-  // From 1.5 s he raises the common card over his head, eyes shining.
-  // From 1.5 s he lifts one common card to his eyes like a treasure; it shines.
-  const up = clamp((lt - 1.5) / .4), cx = 200, cy = lerp(410, 372, up);
-  setArm(p, 'L', 152, 330, cx - 44, cy + 20); setArm(p, 'R', 248, 330, cx + 44, cy + 20);
-  $(p + 'card').setAttribute('transform', `translate(${cx} ${cy}) rotate(${sin(lt * 3) * 4 * up})`);
-  $(p + 'shine').setAttribute('opacity', up >= 1 ? .6 + .4 * sin(lt * 8) : 0);
-  $(p + 'eyes').setAttribute('transform', up ? `translate(0 ${10 * up})` : '');
-  $(p + 'mouth').setAttribute('d', up > .5 ? 'M184 242 Q200 268 216 242 Z' : 'M188 246 Q200 258 212 246');
-  $(p + 'mouth').setAttribute('fill', up > .5 ? EYE : 'none');
-  [0, 1, 2].forEach((i) => { const k = ((lt * .7 + i / 3) % 1), e = $(p + 'heart' + i);
-    e.setAttribute('opacity', up >= 1 ? sin(PI * k) : 0); e.setAttribute('transform', `translate(${110 + i * 90 + sin(lt * 3 + i) * 12} ${150 - k * 150}) scale(${.8 + k * .4})`); });
+// 4 · The keeper of everything: a fourth shoebox of commons lands on the stack, which
+// wobbles; he lifts one grey common to the light like a treasure, and hugs it.
+const BOXES = [[270, TT - 38, 300, 96], [262, TT - 128, 282, 86], [274, TT - 210, 296, 78], [266, TT - 286, 270, 74]];
+const GT_X = 680;
+const gardeTout = {
+  look: { shirt: C4, hair: 'brown' }, c: C4, cx: GT_X,
+  name: 'Le *garde-tout*', line: ['Il garde *même les communes*.', 'Des boîtes entières. Il ne jette rien.'],
+  bub: ['On ne sait jamais&nbsp;!', 560, 600, 2.75], bubTo: [150, 60],
+  table: (p) => `<g id="${p}stk">${BOXES.map(([x, y, w, h], i) => `<g id="${p}x${i}"><g transform="translate(${x} ${y})">
+    ${[0, 1, 2, 3].map((k) => `<g transform="translate(${-w / 2 + 40 + k * (w - 80) / 3} ${-h / 2 - 12 + (k % 2) * 10}) rotate(${[-12, 6, -4, 14][k]})">${pCard('#C9C2DA', '#A8A2B8', '', 50)}</g>`).join('')}
+    <rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="9" fill="#D9A066" stroke="${INK}" stroke-width="5"/><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="16" rx="7" fill="#C48A50"/>
+    <rect x="-40" y="-6" width="80" height="28" rx="6" fill="#F5F2FB" opacity=".9"/></g></g>`).join('')}</g>${fxPuff(p + 'pf')}`,
+  under: (p) => `<g id="${p}cd">${pCard('#C9C2DA', '#A8A2B8', '<circle cx="0" cy="40" r="9" fill="#3A2A2E"/>', 84)}</g>`,
+  over: (p) => `<g id="${p}sh" opacity="0">${star4(-62, -70, 22)}${star4(58, -84, 16)}${star4(70, 40, 13)}</g>${fxHearts(p, 3)}`,
+  act: (p, lt, P) => {
+    // The fourth box drops from above (0.6 s), lands, the stack squashes and wobbles.
+    const d = prog(lt, .55, .95), land = .95;
+    tf(p + 'x3', `translate(0 ${(1 - EASE.in(d)) * -700})`); opa(p + 'x3', d > 0 ? 1 : 0);
+    tf(p + 'stk', `translate(270 ${TT + 10}) rotate(${wob(lt, land, 3, 2.4, 3)}) scale(1 ${1 - wob(lt, land, .06, 3, 6)}) translate(-270 ${-(TT + 10)})`);
+    puffAt(p + 'pf', lt, land, 270, TT - 330);
+    P.look = [-18 * prog(lt, .4, .6), -14 * prog(lt, .4, .6) * (1 - prog(lt, 1, 1.2))];
+    P.eye = 1 + .15 * hump(lt, .9, 1.4);
+    // Then the common card goes up to the light, held in both hands; it shines, he melts.
+    const up = kf(lt, [[1.4, 0], [1.75, -.12, 'out'], [2.25, 1, 'back'], [3.6, 1], [4.0, .3, 'io']]);
+    const hold = [mixv(200, 300, up), mixv(395, 130, up)];
+    tf(p + 'cd', `translate(${hold[0]} ${hold[1] - 30}) rotate(${mixv(0, 8, up) + Math.sin(lt * 3) * 3 * up})`);
+    P.L = [hold[0] - 36, hold[1] + 12]; P.R = [hold[0] + 36, hold[1] + 12]; P.bL = 30; P.bR = 30;
+    opa(p + 'sh', up > .9 ? .6 + .4 * Math.sin(lt * 8) : 0); tf(p + 'sh', `translate(${hold[0]} ${hold[1] - 30}) rotate(${lt * 20})`);
+    if (up > .5) { P.look = [16, -16]; P.stars = up > .9 && lt < 3.6 ? 1 : 0; P.mouth = [1, .45, 20]; P.blush = 1; P.tilt += 6 * up; }
+    if (lt > 3.9) { P.happy = 1; P.mouth = [.9, .2, 18]; P.rot += Math.sin(lt * 3) * 4; }
+    fxHeartsAt(p, lt, lt > 3.9 ? 1 : 0, 200, 230, 3, 90);
+  },
 };
 
-const TYPES = [[trieur, trieurAt, C3, 'Le trieur par numéro', 'Son classeur suit l’ordre du set.<br>Il en manque une&nbsp;? Case vide.', 'Il manque la 006 !'],
-  [jongleur, jongleurAt, C5, 'Le multi-TCG', 'Un classeur par jeu, les 8&nbsp;jeux.<br>Et il jongle avec les&nbsp;8.', 'Et de 8 !'],
-  [revendeur, revendeurAt, C2, 'Le revendeur', 'Il connaît la cote de chaque carte. Celle de la tienne aussi.', 'Prix ferme !'],
-  [gardeTout, gardeToutAt, C4, 'Le garde-tout', 'Trois boîtes pleines de communes.<br>Il ne jette rien.', 'On ne sait jamais !']];
-const N = TYPES.length, I0 = 2.6, SD = 4.5, E0 = I0 + N * SD;
-// The pop-up line of each type: where it sits (page px), when it shows, its colour.
-const POPS = [[90, 470, 2.75, 4.35, SUN], [640, 1290, 2.9, 4.35, SUN], [600, 470, 3.0, 4.35, PINK], [540, 470, 2.1, 4.35, C4]];
-const fig = (p, x, y, s, inner, attrs = '') => `<svg class="abs" ${attrs} width="${400 * s}" height="${600 * s}" viewBox="0 0 400 600" style="left:${x}px;top:${y}px;overflow:visible;z-index:3">${inner}</svg>`;
-const scene = ([f, , c, name, text, popText], k) => {
-  const s = I0 + k * SD, o = s + SD - .15, [px, py, pa, po, pf] = POPS[k];
-  return `<div class="abs lab" style="left:0;top:180px;width:1080px;text-align:center;font-size:28px;color:${c}" ${A(s, o, 0, 'fade')}>TYPE ${k + 1}/${N}</div>
-  <div class="abs h" style="left:0;top:236px;width:1080px;text-align:center;font-size:${name.length > 18 ? 96 : 108}px" ${A(s + .05, o, 0, 'rise')}>${name}</div>
-  <div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(s + .15, o, 0, 'fade')}>${fig('s' + k, 240, 560, 1.5, f('s' + k, false))}</div>
-  ${st(px, py, popText.length > 16 ? 460 : 400, 110, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:${popText.length > 14 ? 44 : 52}px;color:${DARK};white-space:nowrap">${popText.replace(/ !/g, '&nbsp;!')}</div>`, { fill: pf, r: 6, z: 6, attrs: A(s + pa, s + po, 6) })}
-  ${st(90, 1490, 900, 210, `<div class="ui" style="display:flex;align-items:center;justify-content:center;text-align:center;height:100%;padding:0 50px;font-size:42px;line-height:1.25;color:${DARK}">${text}</div>`, { fill: c, r: -1.5, z: 6, attrs: A(s + .5, o, -1.5) })}`;
-};
-// #bonhommes draws the four characters alone, on a transparent ground, for the hook's image.
-const SOLO = location.hash === '#bonhommes';
-const LINE = (q, y, at) => TYPES.map(([f], i) => `<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${at(i)}>${fig(q + i, 40 + i * 250, y, .65, f(q + i, true))}</div>`).join('');
-reel(SOLO ? TYPES.map(([f], i) => fig('i' + i, 40 + i * 250, 40, .65, f('i' + i, true))).join('') : `${ghosts([[50, 760, 70, -8], [950, 380, 70, 7], [70, 1770, 70, 8], [930, 1770, 80, -6]])}
-  <div class="abs lab" style="left:0;top:220px;width:1080px;text-align:center;font-size:30px;color:${VSOFT}" ${A(0, I0 - .1, 0, 'fade')}>LES TYPES DE COLLECTIONNEURS</div>
-  <div class="abs h" style="left:0;top:290px;width:1080px;text-align:center;font-size:150px" ${A(0, I0 - .1, 0, 'rise')}>Tu es<br><span style="color:${SUN}">lequel ?</span></div>
-  ${LINE('i', 900, (i) => A(.3 + i * .2, I0 - .1, 0, 'rise'))}
-  ${TYPES.map(scene).join('')}
-  <div class="abs h" style="left:0;top:250px;width:1080px;text-align:center;font-size:104px" ${A(E0, null, 0, 'rise')}>Et toi,<br><span style="color:${SUN}">tu es lequel ?</span></div>
-  <div class="abs ui" style="left:0;top:520px;width:1080px;text-align:center;font-size:44px;color:${VSOFT}" ${A(E0 + .4, null, 0, 'rise')}>Tague celui qui se reconnaît</div>
-  ${LINE('e', 680, (i) => A(E0 + .2 + i * .15, null, 0))}
-  <div ${A(E0 + .9, null, 0, 'fade')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(1200)}</div>
-`, E0 + 4.5);
-if (SOLO) { document.body.style.background = 'transparent'; document.getElementById('stage').style.background = 'transparent'; }
-const IDLE = [.2, 3.5, .5, 3.6];
-const base = window.render;
-window.render = (t) => {
-  base(t);
-  TYPES.forEach(([, at], k) => {
-    if (!SOLO) at('s' + k, clamp((t - I0 - k * SD) / SD) * SD);
-    // Intro and end: the four idle, with a little bounce.
-    for (const q of SOLO ? ['i'] : ['i', 'e']) { at(q + k, IDLE[k]); $(q + k + 'all').setAttribute('transform', `translate(0 ${-Math.abs(sin(t * 3 + k)) * 20})`); }
-  });
-};
-window.render(0);
+collectorReel([trieur, jongleur, revendeur, gardeTout]);
 </script></body></html>
