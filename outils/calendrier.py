@@ -23,7 +23,9 @@ An état starting with « à valider » makes the post `a_valider`: produced,
 shown in the artifact for TanPib to review, not yet in Metricool. A saved
 JSON may carry `id`, `version_le` (ISO time of a new version after his
 « Retours à intégrer », which puts the post back to validate) and
-`version_note` (what that version changed).
+`version_note` (what that version changed), and `rafraichir` ({avant: ISO date,
+quoi: what to check again}) for a post whose figures or dates must be
+checked again just before it goes out (asked on 16/12/2026).
 """
 import datetime, glob, json, os, re, subprocess, sys
 
@@ -178,7 +180,7 @@ for f in sys.argv[2:]:
         k = saved.get('id') or saved.get('date')
         if k not in posts:
             continue
-        for src, dst in (('reseaux', 'legendes'), ('note', 'note'), ('version_le', 'version_le'), ('version_note', 'version_note')):
+        for src, dst in (('reseaux', 'legendes'), ('note', 'note'), ('version_le', 'version_le'), ('version_note', 'version_note'), ('rafraichir', 'rafraichir')):
             if saved.get(src):
                 posts[k][dst] = saved[src]
 

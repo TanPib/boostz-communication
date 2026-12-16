@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ 1 chance sur 288 One Piece</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// 1 chance sur N (mar. 22/12/2026, 18 h), One Piece: the Manga Rare of OP18
+// The Dominance of God, Nico Robin OP18-031 (the set's only Manga Rare, in the
+// TCGplayer card list of 16/12/2026). The booster grid of chance-reel-stickers.html
+// (boosters opened one by one, then the balance), rebuilt on stickers.js.
+// Pull rate searched on 16/12/2026: Bandai publishes none. The most common
+// community estimate is about one Manga Rare per case of 12 displays, i.e. 1 in
+// 288 boosters (Ripster's rarity guide, ripitgg.vercel.app, updated 26/11/2026);
+// others put it rarer (Foilkraken: about 1 in 40 boxes, Slab-z: 1 every 2 to 4
+// cases), and the slide says so. A display holds 24 boosters. Not pulling it in
+// 288 boosters: (1 - 1/288)^288 = 36.7 %.
+// Prices: TCGplayer market prices, English editions, in dollars, converted at
+// the ECB rate of their day (eurDu): the card from donnees/sets/
+// onepiece-the-dominance-of-god-2026-12-16.json (tcgcsv build of 15/12 20:10
+// UTC), the case of 12 displays (product 712902) from donnees/scelles/.
+// Card image: Bandai's official visual via TCGplayer, which carries « SAMPLE »
+// (no clean scan of this variant on 16/12; the official card list has the same).
+window.PUB = '2026-12-22';
+const OP = GAMES.onepiece[1];
+const N = 288;
+const CARD_USD = 1147.45, CARD_DAY = '2026-12-16';
+const CASE_USD = 1945.66, CASE_DAY = '2026-12-02';
+const CARD_EUR = eurDu(CARD_USD, CARD_DAY), CASE_EUR = eurDu(CASE_USD, CASE_DAY);
+const eu0 = (v) => Math.round(v).toLocaleString('fr-FR').replace(/ /g, ' ') + ' €';
+const dm = (d) => d.slice(8, 10) + '/' + d.slice(5, 7);
+const IMG = 'assets/carte-op18-031-robin-manga-tcgp.jpg';
+
+// The opening schedule: slow, then fast, then slow again on the last ones (the suspense).
+const OPEN0 = 3.3, T = [];
+let acc = OPEN0;
+for (let i = 0; i < N; i++) {
+  T.push(acc);
+  acc += i < 12 ? 0.26 - i * 0.015 : i < N - 12 ? 0.018 : 0.05 + (i - (N - 12)) * 0.03;
+}
+const END_OPEN = T[N - 1] + 0.25, S_RIEN = END_OPEN + 0.15, S_END = S_RIEN + 1.6, S_CMP = S_END + 3.0, S_FIN = S_CMP + 5.2;
+const TOTAL = S_FIN + 3.4;
+
+// 288 boosters, 16 x 18, each dressed in the app's One Piece card back with crimped edges.
+const COLS = 16, PW = 42, PH = 52, GX = 8, GY = 8, X0 = (1080 - (COLS * PW + (COLS - 1) * GX)) / 2, Y0 = 480;
+const CLIP = 'polygon(0% 0%, 16.67% 6%, 33.33% 0%, 50% 6%, 66.67% 0%, 83.33% 6%, 100% 0%, 100% 100%, 83.33% 94%, 66.67% 100%, 50% 94%, 33.33% 100%, 16.67% 94%, 0% 100%)';
+const OUTLINE = `drop-shadow(2px 0 0 ${INK}) drop-shadow(-2px 0 0 ${INK}) drop-shadow(0 2px 0 ${INK}) drop-shadow(0 -2px 0 ${INK}) drop-shadow(4px 4px 0 ${SHADOW})`;
+const packs = Array.from({ length: N }, (_, i) => `<div class="abs pk" style="left:${X0 + (i % COLS) * (PW + GX)}px;top:${Y0 + Math.floor(i / COLS) * (PH + GY)}px;width:${PW}px;height:${PH}px">
+  <div class="pw" style="filter:${OUTLINE}"><div class="pa" style="width:${PW}px;height:${PH}px;clip-path:${CLIP};background:#1C1533"><img src="assets/dos-onepiece.svg" style="width:100%;height:100%;object-fit:cover;display:block"></div></div>
+  <div class="fl" style="position:absolute;inset:-5px;border-radius:10px;background:${OP};opacity:0"></div></div>`).join('');
+// A display box, small, for the case on the balance.
+const displayMark = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 100 100"><path d="M22 36 L38 22 L80 22 L64 36 Z" fill="${INK}"/><path d="M64 36 L80 22 L80 66 L64 80 Z" fill="${VSOFT}"/><rect x="22" y="36" width="42" height="44" rx="5" fill="${OP}" stroke="${INK}" stroke-width="4"/></svg>`;
+
+const RATE_SRC = 'Taux : estimation de la communauté (Ripster, 2026), environ 1 Manga Rare<br>par carton de 12 displays de 24 boosters ; d’autres l’estiment plus rare.<br>Bandai ne publie pas ses taux.';
+reel(`${ghosts([[70, 300, 80, -8], [930, 330, 80, 6]])}
+  ${reelPath('M-20 1850 C160 1810 300 1900 520 1860 S860 1800 1100 1840')}
+  <div class="abs" ${A(.2, S_END - .3, 0, 'rise')} style="left:70px;top:150px;display:flex;align-items:center;gap:22px;z-index:6">${emblemDisc('onepiece', 84)}<div><div class="lab" style="font-size:26px;letter-spacing:6px;color:${OP}">ONE PIECE</div><div class="lab" style="font-size:24px;letter-spacing:5px;color:${VSOFT};margin-top:6px">OP18 · THE DOMINANCE OF GOD</div></div></div>
+  <div class="abs h" ${A(.4, OPEN0 - .4, 0, 'rise')} style="left:0;top:320px;width:1080px;text-align:center;font-size:118px">1 chance<br><span style="color:${OP}">sur ${N}.</span></div>
+  <div class="abs mut" ${A(.8, OPEN0 - .4, 0, 'rise')} style="left:0;top:590px;width:1080px;text-align:center;font-weight:600;font-size:40px">d’avoir la Nico Robin manga.</div>
+  ${card(IMG, 345, 690, 390, -3, 3, { h: 545, attrs: A(1.1, OPEN0 - .4, -3) })}
+  <div class="abs" ${A(1.5, OPEN0 - .4, 0, 'fade')} style="left:70px;right:70px;top:1290px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.5)">Manga Rare OP18-031, la seule du set.<br>Visuel officiel Bandai (marqué « SAMPLE »), via TCGplayer.</div>
+  <div id="counter" class="abs h" ${A(OPEN0 - .1, S_RIEN - .2, 0, 'fade')} style="left:0;top:285px;width:1080px;text-align:center;font-size:84px"></div>
+  <div id="sub" class="abs ui mut" ${A(OPEN0 - .1, S_RIEN - .2, 0, 'fade')} style="left:0;top:395px;width:1080px;text-align:center;font-size:36px"></div>
+  <div id="grid" class="abs" ${A(OPEN0 - .5, S_END - .3, 0, 'fade')} style="left:0;top:0;width:1080px;height:1920px">${packs}</div>
+  <div class="abs" ${A(OPEN0 - .2, S_END - .3, 0, 'fade')} style="left:70px;right:70px;top:1585px;text-align:center;font-family:Exo;font-size:22px;line-height:1.4;color:rgba(255,255,255,.45)">${RATE_SRC}</div>
+  <div class="abs h" ${A(S_RIEN, S_END - .3, 0, 'rise')} style="left:0;top:300px;width:1080px;text-align:center;font-size:100px">… rien.</div>
+  <div class="abs h" ${A(S_END + .1, S_CMP - .35, 0, 'rise')} style="left:0;top:520px;width:1080px;text-align:center;font-size:96px">Plus d’1 fois sur 3,<br><span style="color:${OP}">ça finit comme ça.</span></div>
+  ${st(170, 860, 740, 200, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;font-family:Exo;font-weight:600;font-size:40px;line-height:1.35;color:${DARK};text-align:center">Même après ${N} boosters,<br>37 % de chances de repartir sans.</div>`, { fill: OP, r: -2, z: 4, attrs: A(S_END + .9, S_CMP - .35, -2) })}
+  <div id="cmp" class="abs" ${A(S_CMP, S_FIN - .35, 0, 'fade')} style="left:0;top:0;width:1080px;height:1920px">
+    <div class="abs h" style="left:0;top:300px;width:1080px;text-align:center;font-size:96px">Et en <span style="color:${OP}">euros&nbsp;?</span></div>
+    <svg class="abs" width="1080" height="700" viewBox="0 0 1080 700" style="left:0;top:520px;overflow:visible">
+      <path d="M510 170 L540 120 L570 170 Z" fill="${INK}"/>
+      <rect x="532" y="168" width="16" height="380" rx="8" fill="${INK}" opacity=".35"/>
+      <g id="beam"><rect x="218" y="122" width="660" height="18" rx="9" fill="${SHADOW}"/><rect x="210" y="112" width="660" height="18" rx="9" fill="${INK}"/></g>
+      <path id="strL" d="" stroke="${INK}" stroke-width="6" stroke-dasharray="14 12"/>
+      <path id="strR" d="" stroke="${INK}" stroke-width="6" stroke-dasharray="14 12"/>
+    </svg>
+    <div id="plateL" class="st" style="left:70px;top:0;width:360px;padding:26px 0;text-align:center">
+      <div style="display:grid;grid-template-columns:repeat(6,46px);justify-content:center;gap:2px">${Array.from({ length: 12 }, () => displayMark(46)).join('')}</div>
+      <div class="h" style="font-size:72px;margin-top:10px;white-space:nowrap">${eu0(CASE_EUR)}</div>
+      <div style="font-family:Exo;font-weight:600;font-size:26px;line-height:1.3;color:rgba(255,255,255,.7)">un carton de 12 displays,<br>soit ${N} boosters</div>
+    </div>
+    <div id="plateR" class="st" style="left:630px;top:0;width:360px;padding:26px 0;text-align:center;background:${OP};color:${DARK}">
+      <div style="margin:0 auto;width:100px;height:140px;border-radius:10px;overflow:hidden;border:5px solid ${INK};box-shadow:8px 8px 0 ${SHADOW}"><img src="${IMG}" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+      <div class="h" style="font-size:72px;margin-top:12px;white-space:nowrap">${eu0(CARD_EUR)}</div>
+      <div class="ui" style="font-size:26px;line-height:1.3">la Nico Robin manga,<br>achetée seule</div>
+    </div>
+    <div id="punch" class="abs h" style="left:0;top:1290px;width:1080px;text-align:center;font-size:68px">La carte seule coûte<br><span style="color:${OP}">moins cher que le carton.</span></div>
+    <div id="srcC" class="abs" style="left:70px;right:70px;top:1500px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.5)">Prix de marché TCGplayer, éditions anglaises, relevés BoostZ :<br>carton OP18 de 12 displays, ${usd(CASE_USD)} le ${dm(CASE_DAY)} ;<br>Nico Robin manga, ${usd(CARD_USD)} le ${dm(CARD_DAY)}/2026.<br>Convertis au taux BCE : ${String(tauxDu(CASE_DAY)[1]).replace('.', ',')} € pour 1 $ le ${dm(tauxDu(CASE_DAY)[0])}, ${String(tauxDu(CARD_DAY)[1]).replace('.', ',')} € le ${dm(tauxDu(CARD_DAY)[0])}.</div>
+  </div>
+  <div class="abs h" ${A(S_FIN, null, 0, 'rise')} style="left:0;top:470px;width:1080px;text-align:center;font-size:88px">Avant d’ouvrir,<br><span style="color:${OP}">regarde sa cote.</span></div>
+  <div ${A(S_FIN + .5, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, TOTAL);
+
+// On top of reel()'s render: the counter, the boosters opening, the balance tipping.
+const pks = [...document.querySelectorAll('.pk')].map((el) => [el, el.querySelector('.fl'), el.querySelector('.pa'), el.querySelector('.pw')]);
+const $ = (id) => document.getElementById(id);
+const seg = (t, a, b) => out3((t - a) / (b - a));
+const base = window.render;
+window.render = (t) => {
+  base(t);
+  let opened = 0;
+  for (let i = 0; i < N; i++) if (t >= T[i]) opened = i + 1;
+  $('counter').innerHTML = `Booster <span style="color:${OP}">${opened}</span> / ${N}`;
+  $('sub').textContent = opened < N ? 'On les ouvre tous.' : `Les ${N} sont ouverts.`;
+  pks.forEach(([el, fl, pa, pw], i) => {
+    const appear = seg(t, OPEN0 - .5 + i * .003, OPEN0 - .2 + i * .003), isOpen = t >= T[i], since = t - T[i];
+    fl.style.opacity = isOpen ? Math.max(0, .6 - since * 8) : 0;
+    pa.style.filter = isOpen ? 'grayscale(1) brightness(.32)' : 'none';
+    pw.style.filter = isOpen ? 'none' : OUTLINE;
+    const pop = isOpen ? 1 - .08 * Math.max(0, 1 - since * 6) : 1;
+    el.style.transform = `translateY(${24 * (1 - appear)}px) scale(${pop})`;
+    el.style.opacity = appear;
+  });
+  // The balance: flat, then it tips (glide, no bounce) towards the boosters.
+  const tilt = -9 * seg(t, S_CMP + .8, S_CMP + 1.6), rad = tilt * Math.PI / 180;
+  $('beam').setAttribute('transform', `rotate(${tilt} 540 120)`);
+  const L = [540 - 300 * Math.cos(rad), 120 - 300 * Math.sin(rad)], R = [540 + 300 * Math.cos(rad), 120 + 300 * Math.sin(rad)];
+  $('strL').setAttribute('d', `M${L[0]} ${L[1]} V${L[1] + 110}`);
+  $('strR').setAttribute('d', `M${R[0]} ${R[1]} V${R[1] + 110}`);
+  $('plateL').style.left = (L[0] - 180) + 'px'; $('plateL').style.top = (520 + L[1] + 110) + 'px';
+  $('plateR').style.left = (R[0] - 180) + 'px'; $('plateR').style.top = (520 + R[1] + 110) + 'px';
+  const p = seg(t, S_CMP + 1.9, S_CMP + 2.3);
+  $('punch').style.opacity = p; $('punch').style.transform = `translateY(${30 * (1 - p)}px)`;
+  $('srcC').style.opacity = p;
+};
+window.render(0);
+</script></body></html>

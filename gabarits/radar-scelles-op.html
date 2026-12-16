@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Boostz radar des scelles</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// "Le radar des scellés" (asked on 17/10/2026, after spacetcg.fr's "ETB watch"):
+// six sealed products of one line, their price today and how it moved since
+// the record a month before, then the biggest rise and the biggest fall. One
+// game per episode. Prices: TCGplayer market price recorded by outils/scelles.py
+// (donnees/scelles/<date>.json, US dollars, English editions); French editions
+// from the app's eBay listing cache only with 3 listings or more. Product
+// photos: TCGplayer, fetched by the Image workflow into assets/scelle-<id>.jpg.
+// Episode 2 (lun. 28/12/2026): the displays (booster boxes) of the last six
+// main One Piece sets, OP13 to OP18. Euros first (16/12/2026): each dollar
+// price is converted at the ECB rate of its record's day (eurDu), and the move
+// is computed on those euro prices, so it includes the dollar's own move
+// (+1.5 % against the euro between the two days). No French edition: the
+// TCGplayer records hold English editions only.
+window.PUB = window.PUB || '2026-12-28';
+const GAME = 'onepiece', GC = GAMES[GAME][1], UP = '#5FD3A3', DOWN = '#F0899A';
+// Until two records exist the moves are example figures, and every slide says so.
+const MOCK = false;
+const LINE = 'Displays One Piece', SUBLINE = 'OP13 à OP18';
+const D0 = '16/11', D1 = '02/12', DAY0 = '2026-11-16', DAY1 = '2026-12-02';
+// [TCGplayer productId, short name, set name, price at D0, price at D1] in US
+// dollars: the real records of 16/11/2026 and 02/12/2026 (market prices,
+// tcgcsv builds of 15/11 and 01/12), product 'Booster Box' of each set.
+// OP18 came out in English on 20/11: its 16/11 price is a pre-order price.
+const P = [
+  [712901, 'OP18', 'The Dominance of God', 218.34, 186.32],
+  [704752, 'OP17', 'The World’s Strongest Warriors', 285.47, 264.57],
+  [689336, 'OP16', 'The Time of Battle', 208.77, 194.76],
+  [682057, 'OP15', 'Adventure on Kami’s Island', 239.63, 211.15],
+  [665598, 'OP14', 'The Azure Sea’s Seven', 250.98, 220.4],
+  [628352, 'OP13', 'Carrying On His Will', 413.93, 393.82],
+].map(([id, code, set, a, b]) => [id, code, set, eurDu(a, DAY0), eurDu(b, DAY1), a, b]);
+const img = (id) => `assets/scelle-${id}.jpg`;
+const dol = (v) => Math.round(v).toLocaleString('fr-FR').replace(/\u202f/g, ' ') + ' €';
+const rate = (d) => String(tauxDu(d)[1]).replace('.', ',');
+const pct = (a, b) => { const v = (b - a) / a * 100; return Math.abs(v) < .05 ? '0 %' : (v > 0 ? '+' : '−') + Math.abs(v).toFixed(1).replace('.', ',') + ' %'; };
+const col = (a, b) => Math.abs(b - a) / a < .0005 ? '#C9C3D9' : b > a ? UP : DOWN;
+const SRC = `TCGplayer, prix de marché des éditions anglaises, relevés BoostZ du ${D0} et du ${D1}/2026, en dollars convertis au taux BCE de chaque jour (${rate(DAY0)} puis ${rate(DAY1)} € pour 1 $). Photos : TCGplayer.`;
+const mock = MOCK ? `<div class="abs lab" style="left:0;top:118px;width:1080px;text-align:center;font-size:24px;letter-spacing:5px;color:${PINK};z-index:6">MAQUETTE · CHIFFRES D’EXEMPLE</div>` : '';
+// A sealed product: its photo on a white tile, like a shop shelf.
+const box = (id, x, y, w, h, r = 0, z = 3) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);background:#fff;border:7px solid ${INK};border-radius:22px;box-shadow:14px 14px 0 ${SHADOW};z-index:${z};display:flex;align-items:center;justify-content:center;overflow:hidden"><img src="${img(id)}" style="max-width:92%;max-height:92%;object-fit:contain;display:block"></div>`;
+const moves = P.map(([id, n, set, a, b]) => ({ id, n, set, a, b, v: (b - a) / a }));
+const up = [...moves].sort((x, y) => y.v - x.v)[0], down = [...moves].sort((x, y) => x.v - y.v)[0];
+// The cover's sticker counts the boxes that fell (or rose), never one box's move
+// next to another box's photo; slide 3 says « le seul en hausse » when only one
+// rose (16/11: five of six fell before Black Friday).
+const ups = moves.filter((m) => m.v > 0).length, downs = moves.filter((m) => m.v < 0).length;
+const S = [];
+
+// 1 - Cover: three boxes, the question.
+S.push(['1-couverture', `${mock}${head('LE RADAR DES SCELLÉS', GAME, SUBLINE)}
+  <div class="abs h" style="left:0;top:170px;width:1080px;text-align:center;font-size:92px">Le radar<br><span style="color:${GC}">des scellés</span></div>
+  <div class="abs mut" style="left:0;top:400px;width:1080px;text-align:center;font-weight:600;font-size:36px">${LINE} · du ${D0} au ${D1}</div>
+  ${box(P[1][0], 70, 560, 420, 420, -8, 2)}${box(P[2][0], 590, 560, 420, 420, 8, 2)}${box(P[0][0], 290, 510, 500, 500, 0, 4)}
+  ${st(620, 462, 400, 110, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:46px;color:${DARK};white-space:nowrap">${downs === 6 ? '6 sur 6 en baisse' : downs > ups ? `${downs} sur 6 en baisse` : `${ups} sur 6 en hausse`}</div>`, { fill: downs > ups ? DOWN : UP, r: 7, z: 5 })}
+  <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div><div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`]);
+
+// 2 - The grid to save: six boxes, price now, move, price before.
+S.push(['2-grille', `${mock}${head('LE RADAR DES SCELLÉS', GAME, SUBLINE)}
+  <div class="abs h" style="left:70px;top:150px;font-size:58px">${LINE}</div>
+  <div class="abs mut" style="left:70px;top:226px;font-weight:600;font-size:28px">Prix du ${D1}, et l’écart depuis le ${D0}</div>
+  ${P.map(([id, n, set, a, b], i) => { const x = 70 + (i % 3) * 320, y = 290 + Math.floor(i / 3) * 470;
+    return `${box(id, x + 10, y, 270, 270, 0, 3)}
+      <div class="abs" style="left:${x}px;top:${y + 284}px;width:290px;text-align:center">
+        <div class="ui" style="font-size:22px;color:${GC}">${n}</div>
+        <div class="ui mut" style="font-size:19px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${set.replace(/^The /, '')}</div>
+        <div class="h" style="font-size:52px;margin-top:2px">${dol(b)}</div>
+        <div class="h" style="font-size:34px;color:${col(a, b)}">${pct(a, b)}</div>
+        <div class="ui mut" style="font-size:20px">avant : ${dol(a)}</div></div>`; }).join('')}
+  <div class="src">${SRC}</div>`]);
+
+// 3 and 4 - The biggest rise and the biggest fall: two records, a two-point line.
+[[up, ups === 0 ? 'LA PLUS PETITE BAISSE' : ups === 1 ? 'LE SEUL EN HAUSSE' : 'LA PLUS FORTE HAUSSE'], [down, 'LA PLUS FORTE BAISSE']].forEach(([m, k], i) => {
+  // The slope follows the move (full height at 10 %), so +0,5 % does not look like a jump.
+  const c = col(m.a, m.b), amp = 110 * Math.min(1, Math.max(.08, Math.abs(m.v) / .1)), y0 = 95 + (m.b > m.a ? amp : -amp) / 2, y1 = 95 - (m.b > m.a ? amp : -amp) / 2;
+  S.push([`${i + 3}-${i ? 'baisse' : ups ? 'hausse' : 'resiste'}`, `${mock}${m.id === 712901 ? '' : track(i + 1, 1220, .25)}${head(k, GAME, SUBLINE)}
+    ${box(m.id, 190, 190, 700, 560, i ? 3 : -3, 3)}
+    <div class="abs h" style="left:0;top:790px;width:1080px;text-align:center;font-size:54px">${m.n} · <span style="color:${GC}">${m.set}</span></div>
+    ${m.id === 712901 ? `<div class="abs mut" style="left:0;top:1195px;width:1080px;text-align:center;font-weight:600;font-size:28px">Le ${D0}, c’était un prix de prévente : OP18 est sorti le 20/11.</div>` : ''}
+    ${st(70, 900, 940, 270, `<div style="display:flex;align-items:center;justify-content:space-between;height:100%;padding:0 46px">
+      <div><div class="lab mut" style="font-size:22px;letter-spacing:3px">LE ${D0}</div><div class="h" style="font-size:60px;margin-top:6px">${dol(m.a)}</div></div>
+      <svg width="230" height="190" viewBox="0 0 250 190"><line x1="20" y1="${y0}" x2="230" y2="${y1}" stroke="${c}" stroke-width="9" stroke-linecap="round"/><circle cx="20" cy="${y0}" r="14" fill="#1D1730" stroke="${INK}" stroke-width="6"/><circle cx="230" cy="${y1}" r="16" fill="${c}" stroke="${INK}" stroke-width="6"/></svg>
+      <div style="text-align:right"><div class="lab mut" style="font-size:22px;letter-spacing:3px">LE ${D1}</div><div class="h" style="font-size:60px;margin-top:6px;color:${c}">${dol(m.b)}</div><div class="h" style="font-size:40px;color:${c}">${pct(m.a, m.b)}</div></div></div>`, { r: -1, z: 4 })}
+    <div class="src">${SRC}</div>`]);
+});
+
+// 5 - The question, then Boostz.
+S.push(['5-fin', `${ghosts([[70, 590, 80, -6], [930, 590, 80, 8], [100, 1150, 70, 4], [910, 1150, 80, -6]])}${track(4, 760, .6)}
+  <div class="abs h" style="left:0;top:210px;width:1080px;text-align:center;font-size:96px">Tu l’ouvres<br><span style="color:${GC}">ou tu le gardes ?</span></div>
+  <div class="abs mut" style="left:0;top:460px;width:1080px;text-align:center;font-weight:600;font-size:36px;line-height:1.4">Tes scellés aussi ont une cote&nbsp;:<br>suis-la sur BoostZ.</div>
+  ${closing(820, 110)}`]);
+
+carousel(S);
+</script></body></html>
