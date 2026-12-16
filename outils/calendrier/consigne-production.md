@@ -48,3 +48,10 @@ Report, per post: id, final subject line (one sentence, for PLANNING.md), games,
 ## Added on 16/12/2026, after the first quality controls
 - **The app catalogues Dragon Ball Super Card Game Masters only, not Fusion World** (32 BT sets, no FB set). A Fusion World post may quote prices from our own TCGplayer records, but never « suis sa cote dans BoostZ » or « ajoute-la à ta collection BoostZ » about Fusion World cards.
 - Every euro figure to the cent when it comes from a conversion, and the slide says it is converted (« 293,13 $ convertis au taux BCE du jour »). Percentages rounded the normal way (−23,5 % is not −24 %).
+
+## Learned from the controls of 16/12/2026
+- A guessing post (Zoom mystère, quiz, Devine…) never shows the answer early: no card name, number, set code, artist or price on screen before the reveal (source lines appear with the reveal), none in the hook, the caption, the title or the hashtags.
+- Drifting ghost outlines fade out before any end text; check the last seconds of every Reel.
+- Check a Mixkit track has no silence at its start (`silencedetect`) and use `@<seconds>` to skip it.
+- Never claim more than the data shows: « chaque carte a sa cote » only if every card has one; « la dernière vente » only if it is the latest of all grades.
+- Counterfeit and misprint posts need real, credited photos of the actual cards (and dated sales when prices are quoted). When none exist, use the closest honest variant (genuine signs, publisher-acknowledged errors with their erratum) and say so.
