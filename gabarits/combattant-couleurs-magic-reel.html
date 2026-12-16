@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ choisis ta couleur Magic</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Choisis ton combattant", Magic: The Gathering edition (sat. 30/01/2027, 10:00):
+// which colour of mana? Copied from combattant-leaders-op-reel.html (five fighters).
+// One creature per colour, all from the same French printing so they read alike:
+// Foundations (FDN), French cards 740, 741, 757, 760 and 765 (© 2026 on the cards; Scryfall dates them 24/04/2026),
+// Scryfall's high-resolution French scans (744 x 1040), fetched with the Image workflow
+// on 16/12/2026 (search answers saved in donnees/pages/scry-fr-hires-fdn.json and -blue.json).
+// What each card does is read on the card itself (French text):
+// - Ange de Serra (white, 4/4): Vol, Vigilance.
+// - Arcanis l'omnipotent (blue, 3/4): {T} : Piochez trois cartes.
+// - Faucon de nuit vampire (black, 2/3): Vol, Contact mortel, Lien de vie.
+// - Drakuseth, gueule de flammes (red, 7/7): Vol; each time it attacks, 4 damage to any
+//   target and 3 to up to two others.
+// - Guivre de Pelakka (green, 7/7): Piétinement; you gain 7 life when it arrives.
+// The words for each colour: mtg.wiki, « Color » (core concepts of each colour, after
+// Mark Rosewater's colour-pie articles for Wizards of the Coast), read on 16/12/2026:
+// white peace, law, structure; blue knowledge, deceit, perfection; black power,
+// self-interest, sacrifice; red freedom, emotion, action; green nature, wildlife, connection, tradition.
+// The coloured discs are drawn in our sticker style, not the game's mana symbols.
+// None of these five cards is in another post of the six weeks around 30/01 (the Shivan
+// Dragon of 07/01 is left out on purpose).
+window.PUB = '2027-01-30';
+const C = GAMES.magic[1];
+// [image, colour, hex, card name, what the colour stands for, what the card does]
+const FIGHTERS = [
+  ['mana-blanc-ange-de-serra-fdn740.png', 'Blanc', '#F4EBD0', 'Ange de Serra', 'la paix, la loi<br>et l’ordre', 'Vol, vigilance'],
+  ['mana-bleu-arcanis-fdn741.png', 'Bleu', '#3AA9FF', 'Arcanis l’omnipotent', 'le savoir<br>et la ruse', 'Pioche trois cartes'],
+  ['mana-noir-faucon-nuit-fdn757.png', 'Noir', '#8E8A9C', 'Faucon de nuit vampire', 'le pouvoir,<br>à tout prix', 'Vol, contact mortel,<br>lien de vie'],
+  ['mana-rouge-drakuseth-fdn760.png', 'Rouge', '#E8485E', 'Drakuseth, gueule de flammes', 'la liberté<br>et l’émotion', '4 + 3 + 3 blessures<br>à chaque attaque'],
+  ['mana-vert-guivre-pelakka-fdn765.png', 'Vert', '#3DBE6C', 'Guivre de Pelakka', 'la nature<br>et la tradition', 'Piétinement, tu gagnes<br>7 points de vie'],
+];
+const S0 = 1.4, D = 2.5, ASK = S0 + FIGHTERS.length * D + .1, OUT = ASK + 3.4;
+const RW = 170, RH = 238, RY = 1170, RX = (i) => 60 + i * 196;
+const img = (f) => `assets/${f}`;
+const dot = (c, d) => `<span style="display:inline-block;width:${d}px;height:${d}px;border-radius:50%;background:${c};border:4px solid ${INK};box-shadow:5px 5px 0 ${SHADOW};vertical-align:middle"></span>`;
+
+// The preview: the hovered colour's creature in large, the colour and what it stands for.
+const preview = ([f, col, cc, name, idea, does], k) => {
+  const s = S0 + k * D, o = s + D - .05;
+  return `${card(img(f), 80, 420, 440, -3, 3, { h: 615, attrs: A(s, o, -3) })}
+  <div class="abs" style="left:580px;top:430px;width:440px" ${A(s + .15, o, 0, 'rise')}>
+    <div style="display:flex;align-items:center;gap:22px">${dot(cc, 66)}<div class="h" style="font-size:96px;color:${cc}">${col}</div></div>
+    <div class="ui" style="font-size:38px;line-height:1.25;margin-top:26px">${idea}</div>
+    <div class="mut" style="font-weight:600;font-size:27px;line-height:1.3;margin-top:30px">${name}</div>
+    <div class="ui" style="font-size:28px;line-height:1.3;margin-top:8px;color:rgba(245,242,251,.85)">${does}</div></div>`;
+};
+// The roster: the five creatures, always there; a disc in each colour.
+const roster = FIGHTERS.map(([f, col, cc], i) => `${card(img(f), RX(i), RY, RW, 0, 2, { h: RH, attrs: A(.5 + i * .1, null, 0) })}
+  <div class="abs ui" style="left:${RX(i) - 20}px;top:${RY + RH + 26}px;width:${RW + 40}px;text-align:center;font-size:30px;white-space:nowrap" ${A(.6 + i * .1, null, 0, 'rise')}>${col}</div>
+  <div class="abs" style="left:${RX(i) + RW / 2 - 40}px;top:${RY + RH + 76}px;width:80px;height:12px;border-radius:6px;background:${cc}" ${A(.6 + i * .1, null, 0, 'fade')}></div>`).join('');
+const cursor = FIGHTERS.map((_, k) => `<div class="abs" style="left:${RX(k) - 20}px;top:${RY - 20}px;width:${RW + 40}px;height:${RH + 40}px;border:10px solid ${C};border-radius:28px;z-index:1" ${A(S0 + k * D, S0 + (k + 1) * D - .05, 0, 'fade')}>
+  <div class="ui" style="position:absolute;left:-18px;top:-34px;background:${VIOLET};color:#fff;border:5px solid ${INK};border-radius:16px;padding:2px 14px;font-size:28px;box-shadow:6px 6px 0 ${SHADOW}">P1</div></div>`).join('');
+
+reel(`${ghosts([[960, 880, 70, 6]])}
+  ${reelPath('M-20 1840 C160 1790 300 1890 520 1850 S860 1780 1100 1820')}
+  ${head('CHOISIS TA COULEUR', 'magic', 'Les 5 couleurs de mana')}
+  <div class="abs h" style="left:70px;top:190px;width:940px;font-size:84px" ${A(.2, OUT, 0, 'rise')}>Ton mana&nbsp;?<br><span style="color:${C}">Choisis ta couleur.</span></div>
+  ${FIGHTERS.map(preview).join('')}
+  ${roster}${cursor}
+  ${st(120, 560, 840, 200, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:88px;color:${DARK}">Tu joues laquelle&nbsp;?</div>`, { fill: C, r: -2, z: 6, attrs: A(ASK, OUT, -2) })}
+  <div class="abs mut" style="left:0;top:820px;width:1080px;text-align:center;font-weight:600;font-size:40px" ${A(ASK + .5, OUT, 0, 'rise')}>Une couleur, réponds en commentaire</div>
+  <div class="abs" style="left:70px;right:70px;top:1610px;text-align:center;font-family:Exo;font-size:22px;line-height:1.35;color:rgba(255,255,255,.45)" ${A(.6, OUT, 0, 'fade')}>Cartes en version française de Foundations (FDN, n° 740, 741, 757, 760 et 765, impression de 2026). Images&nbsp;: Scryfall. Ce que représente chaque couleur&nbsp;: mtg.wiki, «&nbsp;Color&nbsp;», d’après Wizards of the Coast, relevé le 16/12/2026.</div>
+  <div class="abs h" style="left:0;top:500px;width:1080px;text-align:center;font-size:88px" ${A(OUT + .2, null, 0, 'rise')}>Range tes cartes<br><span style="color:${C}">dans ta collection.</span></div>
+  <div ${A(OUT + .7, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, OUT + 3.6);
+</script></body></html>

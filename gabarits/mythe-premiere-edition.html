@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ mythe ou réalité 1re édition</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// "Mythe ou réalité", Pokémon edition (wed. 20/01/2027, 18:00): « Les cartes 1re édition
+// valent toujours plus que les autres ». One claim, as in mythe-ou-realite.html, drawn with
+// the stickers.js helpers like mythe-yugioh.html.
+// One card, so the comparison is fair: Charizard (Dracaufeu), Base Set 4/102, English cards.
+// Prices: pokemonpricing.com, "Charizard Base Set 1st Edition PSA 10 Price History" and
+// "Charizard Base Set Unlimited PSA 10 Price History", the "Current prices by tier" block of
+// each page (from verified sold listings on eBay, Goldin and Fanatics Collect), read on
+// 16/12/2026 (pages saved in donnees/pages/pp-charizard-1st.html and pp-charizard-unl.html):
+// - 1st Edition: PSA 9 (average) 46,450 $, raw ungraded near mint 6,650 $. Its PSA 10 tier (343,098 $)
+//   was a single eBay sale of 23/06/2026 (the page's 1st Edition data stops in Aug 2026), a third of
+//   the market: quality control replaced it with the latest public auction, 990,000 $ at Fanatics
+//   Collect on 20/11/2026 (Card Ladder data, Sports Illustrated « $990K Charizard leads another big
+//   week for Pokémon TCG sales »). PriceCharting on 16/12 agrees on the rest (1st Ed. ungraded
+//   5,444 $, grade 9 46,340 $; Unlimited ungraded 300 $, grade 9 2,696 $, Goldin 26/10 PSA 10 32,940 $).
+// - Unlimited:   PSA 10 32,940 $ (the Goldin sale of 25-26/10/2026), PSA 9 (average) 2,426 $,
+//   raw ungraded near mint 342 $.
+// Converted at the ECB rate of 15/12/2026 (eurDu, change-donnees.js), to the cent.
+// Facts: the 1st Edition stamp marks the first print run of a Wizards of the Coast English set;
+// Neo Destiny (28/02/2002) is the last English expansion with it (Bulbapedia, "1st Edition (TCG)"
+// and "Neo Destiny (TCG)"; PSA, "Collecting 2002 Pokémon Neo Destiny 1st Edition").
+// Scans: TCGplayer product images, 1st Edition (Base Set Shadowless product, 610 x 835) and Unlimited (Base Set product, 631 x 874).
+window.PUB = '2027-01-20';
+const G = 'pokemon', GC = GAMES.pokemon[1];
+const DAY = '2026-12-16', [RDAY] = tauxDu(DAY);
+const fr = (d) => d.split('-').reverse().join('/');
+const eurc = (usdv) => eurDu(usdv, DAY).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €';
+const usdf = (v) => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' $';
+const P = { e10: 990000, e9: 46450, eRaw: 6650, u10: 32940, u9: 2426, uRaw: 342 };
+const ratio = (a, b) => (Math.round(a / b * 10) / 10).toFixed(1).replace('.', ',');
+const FIRST = 'assets/myth1e-dracaufeu-1st-tcgp.jpg', UNL = 'assets/myth1e-dracaufeu-unl-tcgp874.jpg';
+const pc = (img, x, y, w, r, z = 2) => card(img, x, y, w, r, z, { h: Math.round(w * 1.37) });
+const SRC_PRIX = `Prix&nbsp;: pokemonpricing.com, ventes vérifiées (eBay, Goldin, Fanatics Collect), relevé le 16/12/2026. Dracaufeu 4/102 du set de base, version anglaise. Dollars convertis au taux BCE du ${fr(RDAY)}.`;
+const SRC_IMG = 'Images&nbsp;: TCGplayer. Pokémon&nbsp;: ©&nbsp;Pokémon / Nintendo / Creatures / GAME FREAK.';
+const verdict = (real, x, y, r) => `<div class="abs" style="left:${x}px;top:${y}px;padding:14px 30px;background:${real ? DONE : PINK};border:6px solid ${INK};border-radius:28px;box-shadow:12px 12px 0 ${SHADOW};transform:rotate(${r}deg);z-index:6"><div class="h" style="font-size:66px;color:${DARK};white-space:nowrap;letter-spacing:0">${real ? 'RÉALITÉ' : 'MYTHE'}</div></div>`;
+// The stamp, cropped from the 1st Edition scan itself (never redrawn).
+const stamp = (x, y, w) => { const cx = 31, cy = 430, cw = 56, chh = 56, s = w / cw; return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${Math.round(chh * s)}px;border:8px solid ${INK};border-radius:50%;box-shadow:12px 12px 0 ${SHADOW};background:url(${FIRST}) ${-cx * s}px ${-cy * s}px/${610 * s}px ${835 * s}px no-repeat;z-index:5"></div>`; };
+// A price row: grade, 1st Edition price, Unlimited price, ratio.
+const row = (label, a, b, y) => `<div class="abs" style="left:70px;top:${y}px;width:940px;display:flex;align-items:center;gap:20px">
+  <div class="ui" style="width:180px;flex:none;font-size:34px">${label}</div>
+  ${st(0, 0, 300, 110, `<div style="display:flex;flex-direction:column;justify-content:center;height:100%;padding:0 22px;color:${DARK}"><div class="h" style="font-size:44px;white-space:nowrap">${eurc(a)}</div><div class="ui" style="font-weight:600;font-size:20px">${usdf(a)}</div></div>`, { fill: GC }).replace('class="st" style="', 'class="st" style="position:relative;flex:none;')}
+  ${st(0, 0, 270, 110, `<div style="display:flex;flex-direction:column;justify-content:center;height:100%;padding:0 22px"><div class="h" style="font-size:40px;white-space:nowrap">${eurc(b)}</div><div class="mut" style="font-weight:600;font-size:20px">${usdf(b)}</div></div>`).replace('class="st" style="', 'class="st" style="position:relative;flex:none;')}
+  <div class="h" style="font-size:52px;color:${DONE};white-space:nowrap">×${ratio(a, b)}</div></div>`;
+
+carousel([
+  ['1-couverture', `${ghosts([[60, 1000, 60, -6], [960, 1010, 60, 8]])}${track(0, 1170, .3)}${head('MYTHE OU RÉALITÉ ?', G, 'Le tampon 1re édition')}
+    ${pc(UNL, 150, 200, 340, -7, 2)}${pc(FIRST, 590, 200, 340, 7, 3)}<div class="abs lab" style="left:150px;top:690px;width:340px;text-align:center;font-size:24px;letter-spacing:4px;color:${VSOFT}">UNLIMITED</div><div class="abs lab" style="left:590px;top:690px;width:340px;text-align:center;font-size:24px;letter-spacing:4px;color:${GC}">1RE ÉDITION</div>
+    ${disc(450, 420, 180, VIOLET, `<div class="h" style="font-size:120px;color:#fff;line-height:1">?</div>`, -8)}
+    <div class="abs h" style="left:70px;top:770px;width:940px;text-align:center;font-size:68px;line-height:1.08">«&nbsp;Une carte 1re édition vaut<br><span style="color:${GC}">toujours plus que les autres.&nbsp;»</span></div>
+    <div class="abs mut" style="left:0;top:960px;width:1080px;text-align:center;font-weight:600;font-size:36px">Vrai ou faux&nbsp;? La réponse avec de vraies ventes.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ['2-le-tampon', `${track(1, 1180, .25)}${head('LE TAMPON', G, 'Mythe ou réalité ?')}
+    <div class="abs h" style="left:70px;top:170px;width:940px;font-size:84px">1re édition,<br>ça veut dire quoi&nbsp;?</div>
+    ${pc(FIRST, 70, 420, 380, -4, 2)}${stamp(320, 720, 180)}
+    <div class="abs ui" style="left:560px;top:430px;width:450px;font-size:32px;line-height:1.38">Ce petit tampon marque le <b>premier tirage</b> d’un set anglais de Wizards of the Coast. Les tirages suivants, dits <b>«&nbsp;Unlimited&nbsp;»</b>, n’en ont&nbsp;pas.</div>
+    ${st(560, 790, 450, 230, `<div style="padding:26px 30px;color:${DARK}"><div class="lab" style="font-size:20px;letter-spacing:3px">LE DERNIER</div><div class="ui" style="font-size:28px;line-height:1.3;margin-top:10px">Neo Destiny (2002) est la dernière extension anglaise à&nbsp;l’avoir.</div></div>`, { fill: GC, r: 1.5, z: 3 })}
+    ${src(`Sources&nbsp;: Bulbapedia («&nbsp;1st Edition (TCG)&nbsp;», «&nbsp;Neo Destiny (TCG)&nbsp;»), PSA, relevé le 16/12/2026. Carte&nbsp;: Dracaufeu 4/102, set de base, 1re édition, version anglaise. ${SRC_IMG}`)}`],
+  ['3-a-etat-egal', `${track(2, 1112, .2)}${head('À ÉTAT ÉGAL', G, 'Mythe ou réalité ?')}
+    <div class="abs h" style="left:70px;top:170px;width:940px;font-size:76px">Même carte, même état&nbsp;:<br><span style="color:${GC}">la 1re édition gagne.</span></div>
+    <div class="abs" style="left:70px;top:420px;width:940px;display:flex;gap:20px">
+      <div style="width:190px"></div><div class="lab" style="width:300px;font-size:22px;color:${GC}">1RE ÉDITION</div><div class="lab" style="width:270px;font-size:22px;color:${VSOFT}">UNLIMITED</div></div>
+    ${row('Brute', P.eRaw, P.uRaw, 480)}${row('PSA 9', P.e9, P.u9, 640)}${row('PSA 10', P.e10, P.u10, 800)}
+    <div class="abs" style="left:70px;top:980px;width:940px;font-weight:600;font-size:32px;line-height:1.35;color:rgba(245,242,251,.85)">Le Dracaufeu du set de base vaut <b class="ui" style="color:#fff">${ratio(P.e9, P.u9)} à ${ratio(P.e10, P.u10)} fois plus</b> avec son tampon, à état égal.</div>
+    ${src(`${SRC_PRIX} «&nbsp;Brute&nbsp;»&nbsp;: non gradée, presque neuve. PSA&nbsp;9&nbsp;: moyenne des ventes. PSA&nbsp;10&nbsp;: dernières ventes aux enchères, 1re édition chez Fanatics Collect le 20/11/2026 (données Card Ladder), Unlimited chez Goldin le&nbsp;26/10/2026.`)}`],
+  ['4-mais', `${ghosts([[950, 300, 60, 8]])}${track(3, 1128, .2)}${head('MAIS…', G, 'Mythe ou réalité ?')}
+    <div class="abs h" style="left:70px;top:170px;width:940px;font-size:76px">L’état compte<br><span style="color:${GC}">plus que le tampon.</span></div>
+    ${pc(FIRST, 110, 400, 300, -5)}${pc(UNL, 670, 400, 300, 5)}
+    ${disc(450, 520, 180, DONE, `<div style="text-align:center;color:${DARK}"><div class="h" style="font-size:64px;line-height:1">×${ratio(P.u10, P.eRaw)}</div><div class="ui" style="font-size:20px;margin-top:2px">pour<br>l’Unlimited</div></div>`, -6)}
+    ${st(70, 850, 450, 200, `<div style="padding:24px 30px;color:${DARK}"><div class="lab" style="font-size:20px;letter-spacing:2px">1RE ÉDITION · BRUTE</div><div class="h" style="font-size:58px;margin-top:6px;white-space:nowrap">${eurc(P.eRaw)}</div><div class="ui" style="font-weight:600;font-size:22px">${usdf(P.eRaw)}</div></div>`, { fill: PINK, r: -2, z: 3 })}
+    ${st(560, 850, 450, 200, `<div style="padding:24px 30px;color:${DARK}"><div class="lab" style="font-size:20px;letter-spacing:2px">UNLIMITED · PSA 10</div><div class="h" style="font-size:58px;margin-top:6px;white-space:nowrap">${eurc(P.u10)}</div><div class="ui" style="font-weight:600;font-size:22px">${usdf(P.u10)}</div></div>`, { fill: DONE, r: 2, z: 3 })}
+    ${src(`${SRC_PRIX} PSA&nbsp;10&nbsp;: la note parfaite (vente Goldin du 26/10/2026). ${SRC_IMG}`)}`],
+  ['5-verdict', `${ghosts([[90, 300, 70, -6], [950, 230, 70, 8]])}${track(4, 1200, .5)}${head('LE VERDICT', G, 'Mythe ou réalité ?')}
+    ${verdict(false, 330, 160, -3)}
+    <div class="abs" style="left:110px;top:340px;width:860px;text-align:center;font-weight:600;font-size:38px;line-height:1.35;color:rgba(245,242,251,.88)">À état égal, la 1re édition gagne.<br>Mais une Unlimited parfaite vaut<br><b class="ui" style="color:#fff">près de 5 fois une 1re édition brute.</b><br>Le «&nbsp;toujours&nbsp;» est faux.</div>
+    ${st(95, 640, 890, 120, `<div class="ui" style="display:flex;align-items:center;justify-content:center;height:100%;text-align:center;font-size:30px;padding:0 28px;white-space:nowrap;color:${DARK}">Et toi, tu as une 1re édition&nbsp;? Dis-le en&nbsp;commentaire.</div>`, { fill: GC, r: -2, z: 3 })}
+    ${closing(860, 96)}`],
+]);
+</script></body></html>

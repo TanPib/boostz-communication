@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ lexique TCG, épisode 4, Warcraft</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-01-21';
+// Lexique TCG, episode 4 (thu. 21/01/2027, 18:00): the words of the World of Warcraft TCG.
+// Copied from lexique-yugioh.html (episode 3). Facts checked on 16/12/2026:
+// - Hero: starts the game in play and is not part of the deck; a deck can't hold hero
+//   cards (WoW TCG Comprehensive Rules v7.4, 23/07/2013, warcraft.wiki.gg; official
+//   rulebook). Litori Frostburn: Heroes of Azeroth 5/361, Hero, Human Mage, Alliance,
+//   talent Frost, health 25 (read on the card and on warcraft.wiki.gg).
+// - Talent: Ice Block, Through the Dark Portal 51/319, "Instant Ability, Frost Talent",
+//   "Frost Hero Required" (the card).
+// - Faction: a card with faction icons can go in a deck only if it shares a faction icon
+//   with the hero; cards without one go in any deck (Comprehensive Rules v7.4). Master
+//   Mathias Shaw (Through the Dark Portal 181/319, Ally, Human Rogue, Alliance icon) and
+//   High Overlord Saurfang (Through the Dark Portal 214/319, Ally, Orc Warrior, Horde icon).
+// - Raid: Onyxia's Lair, the first raid deck (December 2006): one player as Onyxia against
+//   three to five raiders, who use their own decks and must share a faction; three stages,
+//   each its own Onyxia hero card (warcraft.wiki.gg, "Onyxia's Lair (TCG)", after the
+//   deck's rulebook). Onyxia, stage 1: Onyxia Raid 1/33, Hero, Black Dragon, health 20.
+// - Loot: special rare cards with a scratch-off 25-character code, redeemed for an item in
+//   World of Warcraft (warcraft.wiki.gg, "Loot card"). Gone Fishin', Fires of Outland Loot
+//   2/3, awards the Fishing Chair (warcraft.wiki.gg, "Gone Fishin' (Fires of Outland Loot)").
+// Scans: warcraft.wiki.gg (745 x 1040, Onyxia's stage card 341 x 486 and the deck box
+// 500 x 500), fetched with the Image workflow on 16/12/2026. None of these cards is in the
+// Warcraft posts of the six weeks around 21/01 (26/12, 04/01, 06/01, 09/01).
+const WC = GAMES.wow[1];
+const ALLY = '#4F8FE8', HORDE = '#E5484D';
+const CW = (img, x, y, w, r, z = 3) => card(`assets/${img}`, x, y, w, r, z, { h: Math.round(w * 1.396) });
+const boxImg = (x, y, w, r) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${w}px;transform:rotate(${r}deg);border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};background:#fff;z-index:2"><img src="assets/lxw-onyxia-raid-deck.png" style="width:100%;height:100%;display:block;object-fit:contain"></div>`;
+const WORDS = [
+  ['Héros', CW('lxw-litori.png', 90, 400, 380, -4), 'La carte qui te représente. Elle commence la partie en jeu, hors de ton deck, avec ses points de vie.', 'Exemple&nbsp;: Litori Frostburn (Heroes of Azeroth, 5/361), mage humaine de l’Alliance, 25 points de vie. Règles&nbsp;: Comprehensive Rules v7.4 (23/07/2013).', WC],
+  ['Talent', CW('lxw-litori.png', 58, 400, 290, -8, 2) + CW('lxw-ice-block.png', 232, 560, 290, 6, 4), 'La spécialité d’un héros&nbsp;: Givre, Feu, Sacré… Une carte Talent ne se joue qu’avec le bon héros.', 'Exemple&nbsp;: Ice Block (Through the Dark Portal, 51/319) exige un héros Givre («&nbsp;Frost Hero Required&nbsp;»)&nbsp;: Litori Frostburn en est un.', WC],
+  ['Alliance', CW('lxw-mathias-shaw.png', 90, 400, 380, -4), 'L’une des deux factions&nbsp;: humains, nains, elfes de la nuit… Ton deck ne prend que les cartes de la faction de ton héros.', 'Exemple&nbsp;: Master Mathias Shaw (Through the Dark Portal, 181/319), son blason de l’Alliance en haut à droite. Règles&nbsp;: Comprehensive Rules v7.4.', ALLY],
+  ['Horde', CW('lxw-saurfang.png', 90, 400, 380, -4), 'L’autre faction&nbsp;: orcs, taurens, trolls… Les cartes sans faction, elles, vont dans tous les decks.', 'Exemple&nbsp;: High Overlord Saurfang (Through the Dark Portal, 214/319), son blason de la Horde en haut à droite. Règles&nbsp;: Comprehensive Rules v7.4.', HORDE],
+  ['Raid', boxImg(70, 420, 330, -5) + CW('lxw-onyxia1.jpg', 260, 640, 250, 6, 4), 'Un deck de boss&nbsp;: un joueur joue le monstre, trois à cinq joueurs l’affrontent ensemble, chacun avec son deck.', 'Exemple&nbsp;: Onyxia’s Lair, le premier deck de raid (décembre 2006)&nbsp;: Onyxia se bat en trois phases, une carte héros par phase. Source et images&nbsp;: warcraft.wiki.gg.', WC],
+  ['Loot', CW('lxw-gone-fishin-loot.png', 90, 400, 380, -4), 'Une carte rare avec un code à gratter&nbsp;: il débloque un objet dans le jeu vidéo World of Warcraft.', 'Exemple&nbsp;: Gone Fishin’ (Fires of Outland, loot 2/3), dont le code donne une chaise de pêche. Source et images&nbsp;: warcraft.wiki.gg.', WC],
+];
+const N = WORDS.length;
+const CREDIT = ' Images&nbsp;: warcraft.wiki.gg. ©&nbsp;Blizzard Entertainment.';
+carousel([
+  ['1-couverture', `${ghosts([[40, 1000, 60, -6], [975, 1010, 60, 8]])}${track(0, 1150, .3)}${head('LEXIQUE TCG · ÉPISODE 4', 'wow', 'JCC World of Warcraft')}
+    ${CW('lxw-mathias-shaw.png', 150, 250, 250, -10, 2)}${CW('lxw-litori.png', 415, 210, 250, 0, 3)}${CW('lxw-saurfang.png', 680, 250, 250, 10, 2)}
+    <div class="abs h" style="left:0;top:640px;width:1080px;text-align:center;font-size:110px">Les mots<br>de Warcraft</div>
+    <div class="abs h" style="left:0;top:880px;width:1080px;text-align:center;font-size:56px;color:${WC}">${N} mots pour lire une carte du JCC.</div>
+    <div class="abs mut" style="left:0;top:980px;width:1080px;text-align:center;font-weight:600;font-size:36px">Enregistre-le avant d’ouvrir ton classeur.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ...WORDS.map(([w, visual, def, ex, fill], i) => [`${i + 2}-${w.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, '').replace(/ +/g, '-')}`,
+    `${track(i + 1, 1150, .35)}${head(`LEXIQUE · ${i + 1}/${N}`, 'wow', 'JCC World of Warcraft')}
+    <div class="abs h" style="left:70px;top:220px;width:940px;font-size:110px;line-height:1;color:${fill === WC ? INK : fill}">${w}</div>
+    <div class="abs" style="left:0;top:80px;width:1080px;height:1000px">${visual}</div>
+    ${st(520, 500, 490, 500, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 40px;font-size:36px;line-height:1.3;color:${DARK}">${def.replace(/« /g, '«&nbsp;').replace(/ ([»:!?])/g, '&nbsp;$1')}</div>`, { fill, r: 2, z: 3 })}
+    ${src(ex + (ex.includes('warcraft.wiki.gg') ? ' ©&nbsp;Blizzard Entertainment.' : CREDIT))}`]),
+  [`${N + 2}-fin`, `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(N + 1, 1200, .6)}${head('LEXIQUE TCG', 'wow', 'JCC World of Warcraft')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:92px"><span style="color:${ALLY}">Alliance</span> ou <span style="color:${HORDE}">Horde</span>&nbsp;?<br><span style="color:${WC}">Dis-le en commentaire.</span></div>
+    ${back('wow', 330, 470, 180, -8, 2)}${back('wow', 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>

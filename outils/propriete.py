@@ -95,6 +95,7 @@ POSTS = {  # date: (IPs, photo credit or '')
  '2027-01-22': (ALL, "Captures de l'appli BoostZ."),
  '2027-01-22-2': ('M', "Image de la carte : Scryfall. Le Seigneur des Anneaux : ™ Middle-earth Enterprises."),
  '2027-01-26-2': ('L', "Images des cartes : Ravensburger."),
+ '2027-01-28-2': ('S', "Star Wars Customizable Card Game : © 1995 Decipher Inc. Photo de la carte de 1995 : PriceCharting. Scans des cartes de 2024 : swu-db.com."),
  '2027-01-29-2': (ALL, "Personnages et dessins : BoostZ."),
  '2026-12-26': ('P', "Images des cartes : TCGdex, pokemontcg.io."),
  '2026-12-28-2': ('PLOM', "Captures de l'appli BoostZ."),

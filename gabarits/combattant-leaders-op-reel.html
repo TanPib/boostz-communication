@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ choisis ton leader One Piece</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Choisis ton combattant", One Piece Card Game edition (18/01/2027, 18:00):
+// which leader do you play? Copied from combattant-dragonball-reel.html, five
+// fighters instead of four. Planned with Luffy, Zoro, Nami, Law and Kaido; changed on
+// 16/12/2026 because every image of the Nami and Law leaders we could find (Bandai's card
+// list, TCGplayer, Limitless, the Japanese and Asian sites: OP01-002, ST10-001, OP10-022,
+// OP14-001, OP03-040, OP11-041 and their alternate arts) carries Bandai's SAMPLE watermark.
+// Ace and Sabo, Luffy's two brothers, take their places: their scans are clean.
+// Every figure on the screen is read on the cards themselves and on their TCGplayer
+// product data (tcgcsv, saved in donnees/pages/tcgcsv-68-*-products.json on 16/12/2026):
+// - Monkey.D.Luffy OP13-001, Leader, Green/Red, Life 4: [DON!! x1] [On Your Opponent's
+//   Attack] rest DON!! cards, +2000 power per DON!! rested. Colours in Bandai's order, as
+//   on the card frames (Red/Green, Red/Blue, Red/Black): fixed by quality control on 16/12.
+// - Roronoa Zoro OP01-001, Leader, Red, Life 5: [DON!! x1] [Your Turn] All of your
+//   Characters gain +1000 power.
+// - Portgas.D.Ace OP13-002, Leader, Blue/Red, Life 3, Power 6000: on the opponent's attack,
+//   trash a card to give -2000; draws when you take damage.
+// - Sabo OP13-004, Leader, Red/Black, Life 5: [DON!! x1] with a Character of cost 8 or
+//   more, the Leader and all Characters +1000.
+// - Kaido ST04-001, Leader, Purple, Life 5: [Activate: Main] [Once Per Turn] DON!! -7:
+//   trash 1 of the opponent's Life cards (the printed text; TCGplayer notes a later errata
+//   in the Revision Pack).
+// Release dates in English (TCGplayer): ST-04 Animal Kingdom Pirates and OP-01 Romance Dawn
+// 02/12/2022, OP-13 Carrying On His Will 07/11/2025.
+// Scans: TCGplayer product images of the English cards, 600 x 838 (Kaido 500 x 700).
+// None of these five cards is in another post of the six weeks around 18/01.
+window.PUB = '2027-01-18';
+const C = GAMES.onepiece[1];
+const RED = '#E8485E', GREEN = '#3DBE6C', OPBLUE = '#3AA9FF', PURPLE = '#A66FD1';
+// [image, short name, code, colours [[name, hex]], life, what the leader does]
+const FIGHTERS = [
+  ['cbt-op13-001-luffy-tcgp.jpg', 'Luffy', 'OP13-001', [['Rouge', RED], ['Vert', GREEN]], 4, '+2000 en défense<br>par DON!! reposée'],
+  ['cbt-op01-001-zoro-tcgp.jpg', 'Zoro', 'OP01-001', [['Rouge', RED]], 5, '+1000 à tous<br>tes Personnages'],
+  ['cbt-op13-002-ace-tcgp.jpg', 'Ace', 'OP13-002', [['Rouge', RED], ['Bleu', OPBLUE]], 3, '6000 de puissance,<br>pioche s’il encaisse'],
+  ['cbt-op13-004-sabo-tcgp.jpg', 'Sabo', 'OP13-004', [['Rouge', RED], ['Noir', '#8E8A9C']], 5, '+1000 à toute<br>l’équipe'],
+  ['cbt-st04-001-kaido-tcgp.jpg', 'Kaido', 'ST04-001', [['Violet', PURPLE]], 5, 'défausse une carte<br>Vie adverse'],
+];
+const S0 = 1.4, D = 2.5, ASK = S0 + FIGHTERS.length * D + .1, OUT = ASK + 3.4;
+const RW = 170, RH = 237, RY = 1170, RX = (i) => 60 + i * 196;
+const img = (f) => `assets/${f}`;
+const setOf = (code) => ({ OP13: 'Carrying On His Will (OP-13)', OP01: 'Romance Dawn (OP-01)', ST04: 'Deck Animal Kingdom Pirates (ST-04)' })[code.slice(0, 4)];
+
+// The preview: the hovered leader's card in large, its colours, life and effect.
+const preview = ([f, name, code, cols, life, eff], k) => {
+  const s = S0 + k * D, o = s + D - .05;
+  return `${card(img(f), 80, 420, 440, -3, 3, { h: 614, attrs: A(s, o, -3) })}
+  <div class="abs" style="left:580px;top:430px;width:440px" ${A(s + .15, o, 0, 'rise')}>
+    <div class="lab" style="font-size:26px;letter-spacing:5px;color:${C}">LEADER ${code}</div>
+    <div class="h" style="font-size:96px;margin-top:14px">${name}</div>
+    <div class="h" style="font-size:50px;margin-top:20px">${cols.map(([n, c]) => `<span style="color:${c}">${n}</span>`).join('<span class="mut"> / </span>')}</div>
+    <div class="ui" style="font-size:32px;margin-top:20px;color:rgba(245,242,251,.9)">${life} vies</div>
+    <div class="ui" style="font-size:32px;line-height:1.3;margin-top:18px;color:rgba(245,242,251,.85)">${eff}</div>
+    <div class="mut" style="font-weight:600;font-size:24px;margin-top:22px">${setOf(code)}</div></div>`;
+};
+// The roster: the five leaders, always there; a bar in each leader's colours.
+const bar = (cols) => cols.length === 1 ? cols[0][1] : `linear-gradient(90deg,${cols[0][1]} 50%,${cols[1][1]} 50%)`;
+const roster = FIGHTERS.map(([f, name, , cols], i) => `${card(img(f), RX(i), RY, RW, 0, 2, { h: RH, attrs: A(.5 + i * .1, null, 0) })}
+  <div class="abs ui" style="left:${RX(i) - 20}px;top:${RY + RH + 26}px;width:${RW + 40}px;text-align:center;font-size:30px;white-space:nowrap" ${A(.6 + i * .1, null, 0, 'rise')}>${name}</div>
+  <div class="abs" style="left:${RX(i) + RW / 2 - 40}px;top:${RY + RH + 76}px;width:80px;height:12px;border-radius:6px;background:${bar(cols)}" ${A(.6 + i * .1, null, 0, 'fade')}></div>`).join('');
+const cursor = FIGHTERS.map((_, k) => `<div class="abs" style="left:${RX(k) - 20}px;top:${RY - 20}px;width:${RW + 40}px;height:${RH + 40}px;border:10px solid ${C};border-radius:28px;z-index:1" ${A(S0 + k * D, S0 + (k + 1) * D - .05, 0, 'fade')}>
+  <div class="ui" style="position:absolute;left:-18px;top:-34px;background:${VIOLET};color:#fff;border:5px solid ${INK};border-radius:16px;padding:2px 14px;font-size:28px;box-shadow:6px 6px 0 ${SHADOW}">P1</div></div>`).join('');
+
+reel(`${ghosts([[960, 880, 70, 6]])}
+  ${reelPath('M-20 1840 C160 1790 300 1890 520 1850 S860 1780 1100 1820')}
+  ${head('CHOISIS TON LEADER', 'onepiece', 'One Piece Card Game')}
+  <div class="abs h" style="left:70px;top:190px;width:940px;font-size:84px" ${A(.2, OUT, 0, 'rise')}>Ton capitaine&nbsp;?<br><span style="color:${C}">Choisis ton leader.</span></div>
+  ${FIGHTERS.map(preview).join('')}
+  ${roster}${cursor}
+  ${st(120, 560, 840, 200, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:92px;color:${DARK}">Tu joues lequel&nbsp;?</div>`, { fill: C, r: -2, z: 6, attrs: A(ASK, OUT, -2) })}
+  <div class="abs mut" style="left:0;top:820px;width:1080px;text-align:center;font-weight:600;font-size:40px" ${A(ASK + .5, OUT, 0, 'rise')}>Un seul leader, réponds en commentaire</div>
+  <div class="abs" style="left:70px;right:70px;top:1610px;text-align:center;font-family:Exo;font-size:22px;line-height:1.35;color:rgba(255,255,255,.45)" ${A(.6, OUT, 0, 'fade')}>One Piece Card Game, cartes en version anglaise&nbsp;: Romance Dawn (OP-01) et le deck ST-04 (sortis le 02/12/2022), Carrying On His Will (OP-13, 07/11/2025). Couleurs, vies et effets lus sur les cartes, le 16/12/2026. Images&nbsp;: TCGplayer.</div>
+  <div class="abs h" style="left:0;top:500px;width:1080px;text-align:center;font-size:88px" ${A(OUT + .2, null, 0, 'rise')}>Range tes leaders<br><span style="color:${C}">dans ta collection.</span></div>
+  <div ${A(OUT + .7, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, OUT + 3.6);
+</script></body></html>
