@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ analyse de carte One Piece OP18</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// « Analyse de carte » (type 1), One Piece episode, sam. 02/01/2027 18:00:
+// Saint Shamrock OP18-119, the gold alternate art drawn by Yoshitaka Amano,
+// in OP18 The Dominance of God (English release 20/11/2026). Copied from
+// analyse-lorcana.html. The Nico Robin manga is the 22/12 Reel's subject and
+// Saint Gunko 065 tops the 01/01 price wall, hence this card. A One Piece post:
+// filled blocks take One Piece's colour.
+// Figures (all real, TCGplayer market prices of the English edition, in
+// dollars, from our records donnees/sets/onepiece-the-dominance-of-god-*.json,
+// tcgcsv builds of 19/11 20:04 UTC and 15/12 20:10 UTC), converted at the ECB
+// rate of the record's day (eurDu):
+// - 16/12: gold Amano 486,31 $ (lowest listing 469,01 $), Amano alt art
+//   39,03 $, regular SEC 19,06 $, Loki gold (OP17-119, Amano) 306,35 $.
+//   The gold version had no market price on 20/11, so its curve cannot be
+//   drawn yet: the refresh of 01/01 adds a second point.
+// - The ten dearest cards of the 20/11 record all fell by 16/12, from -23,5 %
+//   (Nico Robin manga, 1 500 $ -> 1 147,45 $) to -82 % (Vivi alt art).
+// - Ranking on 16/12: 3rd dearest card of the set, after Saint Gunko 065
+//   (2 618,91 $) and the Robin manga (1 147,45 $).
+// - Amano drew Saint Shamrock and Loki for OP18, each in an alt art and a
+//   gold alt art (Siliconera, « Yoshitaka Amano drew One Piece Trading Card
+//   Game art », and Samurai Sword Tokyo's OP18 parallel list). Bandai
+//   publishes no pull rate (Samurai Sword Tokyo, 18/11/2026).
+// Images: Bandai's official visuals via TCGplayer, which carry « SAMPLE ».
+window.PUB = '2027-01-02';
+const GAME = 'onepiece', GC = GAMES[GAME][1];
+const DAY0 = '2026-11-20', DAY = '2026-12-16';
+const IMG_OR = 'assets/carte-op18-119-shamrock-or-tcgp.jpg', IMG_AA = 'assets/carte-op18-119-shamrock-aa-tcgp.jpg', IMG_SEC = 'assets/carte-op18-119-shamrock-tcgp.jpg', IMG_LOKI = 'assets/carte-op17-119-loki-or-tcgp.jpg';
+const OR = { usd: 486.31, low: 469.01 }, AA = { usd: 39.03 }, SEC = { usd: 19.06, usd0: 25.22 }, LOKI = { usd: 306.35 };
+[OR, AA, SEC, LOKI].forEach((x) => { x.eur = eurDu(x.usd, DAY); });
+OR.lowEur = eurDu(OR.low, DAY);
+const TIMES_SEC = Math.round(OR.usd / SEC.usd), TIMES_AA = Math.round(OR.usd / AA.usd);
+const [rd, rr] = tauxDu(DAY);
+const e0 = (v) => Math.round(v).toLocaleString('fr-FR').replace(/ /g, ' ') + ' €';
+const ec = (v) => v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €';
+const frR = (r) => String(r).replace('.', ',');
+const TAUX = `au taux BCE du ${rd.slice(8, 10)}/${rd.slice(5, 7)} (1 $ = ${frR(rr)} €)`;
+const SRC_COTE = `Prix de marché TCGplayer de la version anglaise (486,31 $), plus bas prix affiché 469,01 $, relevé BoostZ du 16/12/2026 (TCGplayer via tcgcsv), ${TAUX}. Classement : relevé BoostZ du 16/12. Visuel officiel Bandai (marqué « SAMPLE »), via TCGplayer.`;
+const SRC_VERS = `Prix de marché TCGplayer des versions anglaises, relevé BoostZ du 16/12/2026 : 19,06 $, 39,03 $ et 486,31 $, ${TAUX}. Visuels officiels Bandai, via TCGplayer.`;
+const SRC_AMANO = `Illustrations : Siliconera (« Yoshitaka Amano Drew One Piece Trading Card Game Art ») et la liste des parallèles d’OP18 de Samurai Sword Tokyo. Loki OP17-119 doré : 306,35 $ (TCGplayer, version anglaise, 16/12/2026), ${TAUX}. Visuels officiels Bandai, via TCGplayer.`;
+const SRC_VERDICT = 'Les 10 cartes les plus chères d’OP18 au relevé BoostZ du 20/11/2026, comparées au relevé du 16/12/2026 (prix de marché TCGplayer, versions anglaises, en dollars). Nico Robin manga OP18-031 : 1&nbsp;500 $ → 1&nbsp;147,45 $. Vivi alternative OP18-011 : 45 $ → 8,08 $. Bandai ne publie pas ses taux de tirage.';
+const S = [];
+
+// 1 - Cover: the gold card stuck on, its name, the question.
+S.push(['a1-couverture', `${ghosts([[70, 330, 80, -6], [930, 800, 90, 8]])}${track(0, 520, .45)}${head('ANALYSE DE CARTE', GAME, 'OP18 · The Dominance of God')}
+  ${card(IMG_OR, 305, 170, 470, -4)}
+  ${st(680, 250, 340, 110, `<div class="ui" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:34px;color:${DARK}">Version dorée</div>`, { fill: GC, r: 7, z: 3 })}
+  <div class="abs h" style="left:0;top:880px;width:1080px;text-align:center;font-size:96px">Saint Shamrock</div>
+  <div class="abs mut" style="left:0;top:992px;width:1080px;text-align:center;font-weight:600;font-size:34px">OP18-119 · illustrée par Yoshitaka Amano</div>
+  <div class="abs h" style="left:0;top:1066px;width:1080px;text-align:center;font-size:76px">Elle vaut <span style="color:${GC}">combien&nbsp;?</span></div>
+  <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+  <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`]);
+
+// 2 - The cote: one big price in euros, its language, the lowest listing, its rank in the set.
+S.push(['a2-la-cote', `${track(1, 690, .12)}${head('LA COTE', GAME, 'OP18 · The Dominance of God')}
+  ${card(IMG_OR, 70, 180, 300, -5)}
+  ${st(420, 185, 590, 330, `<div style="padding:32px 40px"><div class="lab mut" style="font-size:21px;letter-spacing:3px">VERSION ANGLAISE · LE 16/12</div><div class="h" style="font-size:124px;margin-top:10px;white-space:nowrap">${e0(OR.eur)}</div><div class="ui mut" style="font-size:26px;font-weight:600;margin-top:6px">prix de marché TCGplayer</div></div>`, { r: 2, z: 3 })}
+  ${st(70, 760, 590, 230, `<div style="padding:30px 40px"><div class="lab mut" style="font-size:20px;letter-spacing:3px">LE PLUS BAS PRIX AFFICHÉ</div><div class="h" style="font-size:84px;margin-top:10px;white-space:nowrap">${e0(OR.lowEur)}</div><div class="ui mut" style="font-size:24px;font-weight:600;margin-top:4px">sur TCGplayer, le même jour</div></div>`, { r: -1.5, z: 3 })}
+  ${disc(720, 700, 290, GC, `<div style="text-align:center;color:${DARK}"><div class="h" style="font-size:104px;line-height:1">3<sup style="font-size:50px">e</sup></div><div class="ui" style="font-size:25px;margin-top:8px;line-height:1.2">carte la plus<br>chère du set</div></div>`, 6)}
+  <div class="abs" style="left:90px;top:1060px;width:900px;font-weight:600;font-size:33px;line-height:1.4;color:rgba(245,242,251,.88)">Seules la Saint&nbsp;Gunko&nbsp;065 en version spéciale et la Nico&nbsp;Robin manga coûtent plus cher dans&nbsp;OP18.</div>
+  ${src(SRC_COTE)}`]);
+
+// 3 - The same card, three versions: the regular SEC, Amano's alt art, Amano's gold.
+const ver = (img, x, y, w, r, lab, price, fill) => `${card(img, x, y, w, r, 3)}
+  ${st(x - 10, y + w * 1.4 + 40, w + 20, 130, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;${fill ? `color:${DARK}` : ''}"><div class="lab ${fill ? '' : 'mut'}" style="font-size:18px;letter-spacing:2px;white-space:nowrap">${lab}</div><div class="h" style="font-size:52px;margin-top:4px;white-space:nowrap">${price}</div></div>`, { fill, r: r / 2, z: 4 })}`;
+S.push(['a3-trois-versions', `${track(2, 1215, .05)}${head('MÊME CARTE, TROIS VERSIONS', GAME)}
+  <div class="abs h" style="left:70px;top:150px;width:940px;font-size:84px">Même Shamrock,<br><span style="color:${GC}">${TIMES_SEC} fois le prix.</span></div>
+  ${ver(IMG_SEC, 80, 430, 270, -4, 'RARE SECRÈTE', ec(SEC.eur))}
+  ${ver(IMG_AA, 405, 410, 270, 1, 'AMANO', ec(AA.eur))}
+  ${ver(IMG_OR, 730, 430, 270, 4, 'AMANO DORÉE', e0(OR.eur), GC)}
+  <div class="abs" style="left:90px;top:1000px;width:900px;text-align:center;font-weight:600;font-size:33px;line-height:1.4;color:rgba(245,242,251,.88)">Le même dessin d’Amano, en dorée,<br><b class="ui" style="color:#fff">vaut ${TIMES_AA} fois sa version simple.</b></div>
+  ${src(SRC_VERS)}`]);
+
+// 4 - Why it is sought: Yoshitaka Amano, and its twin Loki.
+S.push(['a4-pourquoi', `${track(3, 368, .03)}${head('POURQUOI ELLE EST RECHERCHÉE', GAME)}
+  <div class="abs h" style="left:70px;top:150px;width:940px;font-size:80px">Peinte par l’illustrateur<br><span style="color:${GC}">de Final Fantasy.</span></div>
+  ${card(IMG_OR, 110, 420, 340, -5)}
+  ${card(IMG_LOKI, 610, 440, 340, 4)}
+  ${st(90, 880, 380, 140, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:${DARK}"><div class="lab" style="font-size:20px;letter-spacing:3px">SHAMROCK DORÉE</div><div class="h" style="font-size:60px;margin-top:4px">${e0(OR.eur)}</div></div>`, { fill: GC, r: -3, z: 4 })}
+  ${st(600, 900, 400, 140, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%"><div class="lab mut" style="font-size:20px;letter-spacing:3px">LOKI DORÉ · OP17-119</div><div class="h" style="font-size:60px;margin-top:4px">${e0(LOKI.eur)}</div></div>`, { r: 3, z: 4 })}
+  <div class="abs" style="left:90px;top:1070px;width:900px;font-weight:600;font-size:31px;line-height:1.4;color:rgba(245,242,251,.88)"><b class="ui" style="color:#fff">Yoshitaka Amano</b> a peint Saint Shamrock et Loki pour OP18, chacun en version alternative et en version dorée.</div>
+  ${src(SRC_AMANO)}`]);
+
+// 5 - The verdict: in OP18's first month, every top card fell.
+S.push(['a5-le-verdict', `${ghosts([[60, 930, 70, -6], [950, 930, 70, 6]])}${track(4, 1190, .05)}${head('LE VERDICT', GAME)}
+  <div class="abs h" style="left:0;top:160px;width:1080px;text-align:center;font-size:100px">Tu la veux&nbsp;?<br><span style="color:${GC}">Prends ton temps.</span></div>
+  ${st(170, 440, 740, 370, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:${DARK};text-align:center"><div class="lab" style="font-size:22px;letter-spacing:3px">DU 20/11 AU 16/12</div><div class="h" style="font-size:150px;line-height:1;margin-top:10px">10 sur 10</div><div class="ui" style="font-size:31px;margin-top:12px;line-height:1.25">des cartes les plus chères d’OP18<br>ont baissé</div></div>`, { fill: GC, r: -2, z: 3 })}
+  <div class="abs" style="left:100px;top:880px;width:880px;text-align:center;font-weight:600;font-size:36px;line-height:1.4;color:rgba(245,242,251,.85)">De −24 % pour la Nico Robin manga<br>à −82 % pour la Vivi alternative.<br><b class="ui" style="color:#fff">Un set neuf, ça bouge&nbsp;:<br>suis sa cote avant d’acheter.</b></div>
+  ${src(SRC_VERDICT)}`]);
+
+// 6 - Follow it on BoostZ.
+S.push(['a6-suis-sa-cote', `${ghosts([[90, 300, 80, -6], [900, 360, 90, 8], [100, 1215, 70, 4], [910, 1215, 80, -6]])}${track(5, 930, .15)}
+  <div class="abs h" style="left:0;top:150px;width:1080px;text-align:center;font-size:104px">Suis sa cote<br><span style="color:${GC}">sur BoostZ.</span></div>
+  ${card(IMG_OR, 390, 420, 300, -3)}
+  ${closing(1000, 96)}`]);
+
+carousel(S);
+</script></body></html>
