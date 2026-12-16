@@ -429,6 +429,7 @@ function cardHtml(p) {
     <span class="ty">${esc(p.typeNom)}</span>
     <span class="t">${esc(p.sujet)}</span>
     <span class="m"><i>${esc((p.jeux || []).length === 8 ? 'Les 8 TCG' : (p.jeux || []).join(', '))}</i>${(() => { const c = (comms[p.id] || []).filter((x) => !x.fait).length; return c ? ` · ${c} commentaire${c > 1 ? 's' : ''}` : ''; })()}</span>
+    ${p.urgent && s !== 'publie' ? `<span class="m" style="color:var(--bad);font-weight:800">Actu : à valider vite</span>` : ''}
     ${p.rafraichir && s !== 'publie' ? `<span class="m">À rafraîchir le ${esc(p.rafraichir.avant.slice(8))}/${esc(p.rafraichir.avant.slice(5, 7))}</span>` : ''}
     <span class="st ${esc(s)}">${esc(p.heure ? p.heure.replace(':00', ' h') + ' · ' : '')}${esc(STL[s] || s)}</span></button>`;
 }
@@ -583,7 +584,7 @@ function render() {
   const stt = (k, n, l, who) => `<button class="sf st-${k}" data-sf="${k}" aria-pressed="${F.statut === k}"><b>${n}</b>${l}${who ? `<small>${who}</small>` : ''}</button>`;
   document.getElementById('stats').innerHTML = all.length ? `<button class="sf" data-sf="" aria-pressed="${!F.statut}"><b>${all.length}</b>tous les posts</button>${FLOW.map(([k, who]) => stt(k, cnt[k] || 0, STL[k], who)).join('')}${stt('rafraichir', nraf, 'à rafraîchir', 'chiffres revus la veille')}${stt('commente', ncom, 'commentés', 'avec tes commentaires')}` : '';
   const line = (p) => { const c = (comms[p.id] || []).filter((x) => !x.fait).length; return `<li><a href="#${esc(p.id)}">${esc(longDate(p.date))} à ${esc(p.heure)} · ${esc(p.sujet)}</a>${c ? ` · ${c} commentaire${c > 1 ? 's' : ''}` : ''}${avis[p.id]?.remarque ? ' : ' + esc(avis[p.id].remarque) : ''}</li>`; };
-  const rv = all.filter((p) => stat(p) === 'retours').sort(byTime), av = all.filter((p) => stat(p) === 'a_valider').sort(byTime);
+  const rv = all.filter((p) => stat(p) === 'retours').sort(byTime), av = all.filter((p) => stat(p) === 'a_valider').sort((x, y) => (y.urgent ? 1 : 0) - (x.urgent ? 1 : 0) || byTime(x, y));
   document.getElementById('todo').innerHTML = view === 'design' || view === 'gab' ? '' : (av.length ? `<div class="todo wait"><h2>À valider (${av.length})</h2><p class="note" style="margin:0 0 6px">Ouvre chaque post et regarde-le. Commente directement la slide (ou l’instant de la vidéo) qui ne va pas : le post passe « À modifier » et je m’en occupe. Si tout est bon, clique « Valider » : je le programme dans Metricool.</p><ul>${av.map(line).join('')}</ul></div>` : '')
     + (rv.length ? `<div class="todo"><h2>À modifier par Claude (${rv.length})</h2><p class="note" style="margin:0 0 6px">Je refais ces posts selon tes commentaires, puis ils reviennent dans « À valider ».</p><ul>${rv.map(line).join('')}</ul></div>` : '');
   document.getElementById('filters').hidden = view === 'design' || view === 'gab';
@@ -718,6 +719,8 @@ function showPost(k, keep) {
     <div class="pv"><div class="tabs" role="group" aria-label="Aperçu"><button data-pv="post" aria-pressed="${pv === 'post'}">${p.format === 'Reel' ? 'Le Reel' : 'Le carrousel'}</button>${safeMedia(m.story) ? `<button data-pv="story" aria-pressed="${pv === 'story'}">La story</button>` : ''}</div>${mediaHtml(p)}${commentBox(p)}</div>
     <div class="side">
       ${avail.length ? `<div class="tabs" role="group" aria-label="Réseau">${avail.map(([n, l]) => `<button data-n="${n}" aria-pressed="${tab === n}">${l}</button>`).join('')}</div>${netBox(p, nets, srcLine)}` : `<div class="box">${srcLine || '<p class="note">Pas encore de légende.</p>'}</div>`}
+      ${p.urgent ? `<p class="vnote" style="border-color:var(--bad)"><b>Post d’actu</b> : à valider vite, la news est du jour.</p>` : ''}
+      ${p.controle ? `<p class="note">Contrôle qualité du ${esc(new Date(p.controle.le).toLocaleDateString('fr-FR'))} : ${esc(p.controle.resume || '')}</p>` : ''}
       ${p.rafraichir ? `<p class="vnote"><b>À rafraîchir le ${esc(longDate(p.rafraichir.avant))}</b> : ${esc(p.rafraichir.quoi)} Je le fais avant la publication, même si le post est déjà validé.</p>` : ''}
       ${p.note ? `<p class="note">${esc(p.note)}</p>` : ''}
       ${p.etat ? `<p class="note">Planning : ${esc(p.etat)}</p>` : ''}

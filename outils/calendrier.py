@@ -180,7 +180,7 @@ for f in sys.argv[2:]:
         k = saved.get('id') or saved.get('date')
         if k not in posts:
             continue
-        for src, dst in (('reseaux', 'legendes'), ('note', 'note'), ('version_le', 'version_le'), ('version_note', 'version_note'), ('rafraichir', 'rafraichir')):
+        for src, dst in (('reseaux', 'legendes'), ('note', 'note'), ('version_le', 'version_le'), ('version_note', 'version_note'), ('rafraichir', 'rafraichir'), ('urgent', 'urgent'), ('controle', 'controle')):
             if saved.get(src):
                 posts[k][dst] = saved[src]
 
