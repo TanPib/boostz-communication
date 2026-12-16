@@ -16,6 +16,8 @@ ALL = 'PLMOYDSW'
 # Games and photo credits of the posts already scheduled, by publication date.
 # Add an entry for every new post.
 POSTS = {  # date: (IPs, photo credit or '')
+ '2027-01-07-2': ('M', "Images des cartes : Scryfall."),
+ '2027-01-06-2': ('W', "Images des cartes : warcraft.wiki.gg."),
  '2026-10-16': (ALL, ''),
  '2026-10-17': ('S', "Illustration et cartes : starwarsunlimited.com et swu-db.com."),
  '2026-10-23': (ALL, "Logo Discord : © Discord Inc."),

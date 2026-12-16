@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ mur des prix One Piece OP-18</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// "Le mur des prix", One Piece episode (01/01/2027 18:00): the 15 most valuable
+// cards found in OP-18 The Dominance of God boosters (English release
+// 20/11/2026, Bandai's product page), copied from mur-des-prix-swu.html.
+// Figures: our own TCGplayer record via tcgcsv, donnees/sets/
+// onepiece-the-dominance-of-god-2026-12-16.json (build 15/12/2026 20:10 UTC):
+// market price and lowest listing of the English cards, converted at the ECB
+// rate of 15/12/2026 (1 $ = 0.93171 EUR). The app has almost no One Piece
+// prices, so the app's cote is not used here.
+// TCGplayer's OP-18 group also holds the SP and gold cards inserted in OP-18
+// boosters with numbers from other sets (OP13-012, OP17-119...); Bandai's own
+// OP-18 card list shows them too. They are ranked with their own number.
+// Nico Robin manga (#2, the 22/12 Reel) and Saint Shamrock gold (#3, the
+// 02/01 analysis) stay on the wall (the ranking is the ranking) but get no
+// zoom here: the zooms go to Saint Gunko and to the reprints of other sets.
+// Scans: TCGplayer product images (Bandai's watermarked "SAMPLE" scans, the
+// only ones published for these cards).
+window.PUB = '2027-01-01';
+const GAME = 'onepiece', GC = GAMES[GAME][1];
+const SET = 'OP-18 The Dominance of God', DAY = '2026-12-15', OLD = '2026-11-19';
+const RATE = tauxDu(DAY)[1], RATE0 = tauxDu(OLD)[1];
+const fr = (r) => String(r).replace('.', ',');
+// [file, name, number, version, market USD, lowest listing USD, market USD on 19/11 or null]
+const WALL = [
+  ['065-gunko-super', 'Saint Gunko', 'OP18-065', 'super parallèle', 2618.91, 2000, null],
+  ['031-robin-manga-1000', 'Nico Robin', 'OP18-031', 'manga', 1147.45, 1037.51, 1500],
+  ['119-shamrock-gold', 'Saint Shamrock', 'OP18-119', 'parallèle dorée', 486.31, 469.01, null],
+  ['060-gunko-super', 'Saint Gunko', 'OP18-060', 'leader super parallèle', 480.27, 475, null],
+  ['op17-119-loki-gold', 'Loki', 'OP17-119', 'parallèle dorée', 306.35, 233.75, null],
+  ['084-gunko-sp', 'Saint Gunko', 'OP18-084', 'SP', 134.37, 100, null],
+  ['096-make-the-call-1000', 'I’ll Make the Call', 'OP18-096', 'parallèle', 121.5, 116.98, 199.99],
+  ['op13-012-vivi-sp', 'Nefeltari Vivi', 'OP13-012', 'SP', 93.71, 90, null],
+  ['st24-004-law-bepo-sp', 'Law & Bepo', 'ST24-004', 'SP', 70.18, 68.29, null],
+  ['op13-113-lilith-sp', 'Lilith', 'OP13-113', 'SP', 66.75, 65.49, null],
+  ['op17-040-newgate-sp', 'Edward.Newgate', 'OP17-040', 'SP', 65.74, 61.27, null],
+  ['st34-004-linlin-sp', 'Charlotte Linlin', 'ST34-004', 'SP', 50.95, 44, null],
+  ['060-gunko-aa', 'Saint Gunko', 'OP18-060', 'leader parallèle', 47.96, 44.48, 132.5],
+  ['041-all-sunday-aa', 'Ms. All Sunday', 'OP18-041', 'leader parallèle', 47.77, 45, 100],
+  ['021-franky-aa-1000', 'Franky', 'OP18-021', 'leader parallèle', 43.63, 41.94, 147.5],
+];
+const BOX_USD = 186.32, BOX_DAY = '2026-12-02';
+const img = (f) => `assets/mur-op18-${f}.jpg`;
+const E = (v) => eurDu(v, DAY), E0 = (v) => eurDu(v, OLD);
+const short = (v) => v >= 100 ? Math.round(v).toLocaleString('fr-FR').replace(/ /g, ' ') + ' €' : eur(v);
+const SRC = `Prix de marché TCGplayer des cartes en anglais, relevé BoostZ du 16/12/2026 (tcgcsv, prix du 15/12), au taux BCE du 15/12 (1&nbsp;$&nbsp;=&nbsp;${fr(RATE)}&nbsp;€). Images&nbsp;: Bandai, via TCGplayer.`;
+const SLIDES = [];
+
+// 1 - The wall: 15 cards, 5 x 3, each with its rank and its price in euros.
+const CW = 164, CH = 230, GX = 32;
+SLIDES.push(['1-couverture', `${head('LE MUR DES PRIX', GAME, SET)}
+  <div class="abs h" style="left:70px;top:140px;font-size:70px">Les 15 cartes<br><span style="color:${GC}">les plus chères</span></div>
+  ${WALL.map(([f, , , , m], i) => { const x = 64 + (i % 5) * (CW + GX), y = 316 + Math.floor(i / 5) * 312;
+    return `<div class="abs h" style="left:${x - 10}px;top:${y}px;width:${CW + 20}px;text-align:center;font-size:${E(m) >= 1000 ? 33 : 36}px;white-space:nowrap">${short(E(m))}</div>
+      ${card(img(f), x, y + 52, CW, 0, 2, { h: CH })}
+      <div class="abs h" style="left:${x + CW - 62}px;top:${y + 52 + CH - 60}px;width:66px;height:52px;border-radius:15px;background:${GC};color:${DARK};border:4px solid ${INK};font-size:30px;display:flex;align-items:center;justify-content:center;z-index:4">#${i + 1}</div>`; }).join('')}
+  <div class="src" style="bottom:22px">Cartes des boosters OP-18 (sortie en anglais le 20/11/2026). ${SRC}</div>`]);
+
+// 2 - The #1, worth more than a dozen booster boxes.
+const [f1, n1, num1, v1, m1, l1] = WALL[0], BOXES = Math.round(m1 / BOX_USD);
+SLIDES.push(['2-numero-1', `${track(1, 1010, .2)}${head('LE NUMÉRO 1', GAME, SET)}
+  ${card(img(f1), 70, 180, 450, -3)}
+  ${disc(600, 190, 180, GC, `<div class="h" style="font-size:96px;color:${DARK}">#1</div>`, 6)}
+  <div class="abs" style="left:600px;top:410px;width:420px"><div class="h" style="font-size:60px">${n1}</div>
+    <div class="mut" style="font-weight:600;font-size:28px;margin-top:10px;line-height:1.3">${num1} · ${v1}</div>
+    <div class="h" style="font-size:40px;margin-top:34px;line-height:1.15">Elle vaut<br><span style="color:${GC}">${BOXES} displays.</span></div></div>
+  ${st(70, 880, 940, 270, `<div style="display:flex;height:100%;align-items:center;justify-content:space-around;padding:0 24px">
+    ${[['PRIX DU MARCHÉ', E(m1), usd(m1), GC, 70], ['ANNONCE LA MOINS CHÈRE', E(l1), usd(l1), INK, 52], ['LE DISPLAY', eurDu(BOX_USD, BOX_DAY), usd(BOX_USD), INK, 52]].map(([k, v, s, c, z]) => `<div style="text-align:center"><div class="lab mut" style="font-size:18px;letter-spacing:2px">${k}</div><div class="h" style="font-size:${z}px;margin-top:10px;color:${c};white-space:nowrap">${short(v)}</div><div class="mut" style="font-weight:600;font-size:21px;margin-top:8px">${s}</div></div>`).join('')}</div>`, { r: -1, z: 3 })}
+  <div class="src">${SRC} Display de 24 boosters&nbsp;: prix TCGplayer du 02/12/2026 (relevé BoostZ des scellés), au taux BCE du ${tauxDu(BOX_DAY)[0].slice(8, 10)}/12.</div>`]);
+
+// 3 - Saint Gunko holds four places of the top 15.
+const GUNKO = WALL.map((c, i) => [c, i]).filter(([c]) => c[1] === 'Saint Gunko');
+SLIDES.push(['3-saint-gunko', `${track(2, 1226, .04)}${head('LE MUR DES PRIX', GAME, SET)}
+  <div class="abs h" style="left:70px;top:150px;width:940px;font-size:78px;line-height:1.08">Saint Gunko,<br><span style="color:${GC}">4 fois dans le top 15</span></div>
+  <div class="abs mut" style="left:70px;top:340px;width:940px;font-weight:600;font-size:31px;line-height:1.35">Nouveau personnage du jeu avec ce set, et une cote par version.</div>
+  ${GUNKO.map(([[f, , num, v, m], rank], k) => { const x = 70 + k * 240;
+    return `${card(img(f), x, 500, 210, k % 2 ? 3 : -3, 2, { h: 294 })}
+      <div class="abs h" style="left:${x - 10}px;top:830px;width:230px;text-align:center;font-size:${E(m) >= 1000 ? 42 : 46}px;white-space:nowrap;color:${k ? INK : GC}">${short(E(m))}</div>
+      <div class="abs" style="left:${x - 14}px;top:892px;width:238px;text-align:center;font-weight:700;font-size:23px;line-height:1.3;color:rgba(245,242,251,.8)">#${rank + 1} · ${num}<br><span class="mut" style="font-weight:600">${v}</span></div>`; }).join('')}
+  ${st(70, 1035, 940, 140, `<div style="display:flex;align-items:center;justify-content:center;height:100%;font-weight:700;font-size:34px;text-align:center;line-height:1.3;padding:0 30px">De la moins chère à la plus chère&nbsp;: <span class="h" style="color:${GC};margin:0 .3em">${Math.round(E(GUNKO[0][0][4]) / E(GUNKO[3][0][4]))} fois</span> le prix</div>`, { r: -1, z: 3 })}
+  <div class="src">${SRC}</div>`]);
+
+// 4 - Six of the top 15 carry another set's number: SP and gold reprints
+// listed in OP-18 by TCGplayer and on Bandai's OP-18 card list. (The fall of
+// the alt arts since the first record is left to the 02/01 Shamrock analysis.)
+const OTHER = WALL.map((c, i) => [c, i]).filter(([c]) => !c[2].startsWith('OP18'));
+SLIDES.push(['4-venues-d-ailleurs', `${track(3, 1196, .04)}${head('LE MUR DES PRIX', GAME, SET)}
+  <div class="abs h" style="left:70px;top:150px;width:940px;font-size:76px;line-height:1.08">${OTHER.length} cartes du top 15<br><span style="color:${GC}">viennent d’ailleurs</span></div>
+  <div class="abs mut" style="left:70px;top:335px;width:940px;font-weight:600;font-size:30px;line-height:1.35">Des SP et une dorée, avec le numéro de leur set d’origine.</div>
+  ${OTHER.map(([[f, n, num, v, m], rank], k) => { const x = 70 + (k % 3) * 320, y = 430 + Math.floor(k / 3) * 370;
+    return `${card(img(f), x + 20, y, 190, k % 2 ? 3 : -3, 2, { h: 266 })}
+      <div class="abs" style="left:${x + 205}px;top:${y + 8}px;z-index:4"><div class="h" style="width:66px;height:52px;border-radius:15px;background:${GC};color:${DARK};border:4px solid ${INK};font-size:30px;display:flex;align-items:center;justify-content:center">#${rank + 1}</div></div>
+      <div class="abs" style="left:${x - 10}px;top:${y + 282}px;width:290px;text-align:center"><div class="h" style="font-size:38px;white-space:nowrap">${short(E(m))}</div><div style="font-weight:700;font-size:22px;margin-top:4px;color:rgba(245,242,251,.8);white-space:nowrap">${num} · <span class="mut" style="font-weight:600">${v}</span></div></div>`; }).join('')}
+  <div class="src">${SRC} Cartes classées dans OP-18 par TCGplayer et sur la liste officielle de Bandai.</div>`]);
+
+// 5 - BoostZ.
+SLIDES.push(['5-fin', `${ghosts([[90, 300, 80, -6], [900, 360, 90, 8], [100, 1150, 70, 4], [910, 1150, 80, -6]])}${track(4, 760, .6)}
+  <div class="abs h" style="left:0;top:220px;width:1080px;text-align:center;font-size:100px">Elle est dans<br><span style="color:${GC}">ton classeur ?</span></div>
+  <div class="abs mut" style="left:0;top:470px;width:1080px;text-align:center;font-weight:600;font-size:36px">Dis-nous laquelle en commentaire</div>
+  ${closing(820, 110)}`]);
+
+carousel(SLIDES);
+</script></body></html>

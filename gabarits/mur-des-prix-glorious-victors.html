@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ mur des prix Yu-Gi-Oh! Glorious Victors</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// "Le mur des prix", Yu-Gi-Oh! episode (03/01/2027 10:00): the 15 most
+// valuable printings of Glorious Victors (GLVI, « Les Glorieux Vainqueurs » in
+// French; English edition out on 03/12/2026 in Europe, 04/12 in North America,
+// per Yugipedia and ICv2), copied from mur-des-prix-op18.html.
+// Figures: our own TCGplayer record via tcgcsv, recorded for this post on
+// 16/12/2026 by the Cotes workflow (etape set, « yugioh Glorious Victors »):
+// donnees/sets/yugioh-glorious-victors-2026-12-16.json, build 15/12/2026
+// 20:10 UTC, market price of the English 1st Edition cards, converted at the
+// ECB rate of 15/12/2026 (1 $ = 0.93171 EUR). The app has almost no Yu-Gi-Oh!
+// prices, so the app's cote is not used.
+// Booster box: 61.91 $ (TCGplayer, our sealed record of 02/12/2026, product 713238).
+// Card names stay English: these are the English cards that are priced.
+// Scans: TCGplayer product images.
+window.PUB = '2027-01-03';
+const GAME = 'yugioh', GC = GAMES[GAME][1];
+const SET = 'Glorious Victors', DAY = '2026-12-15';
+const RATE = tauxDu(DAY)[1];
+const fr = (r) => String(r).replace('.', ',');
+const R = { str: 'Rare Starlight', cr: 'Rare Collector', scr: 'Rare Secrète', ur: 'Ultra Rare', sr: 'Super Rare' };
+// [file, name, number, rarity, market USD]
+const WALL = [
+  ['021-squeeze-str', 'Squeeze, the New Moon of Raise Moon', 'GLVI-EN021', R.str, 96.14],
+  ['022-cielo-nobet-str', 'Cielo, the Night Sky of Raise Moon - No More Bets!', 'GLVI-EN022', R.str, 84.4],
+  ['017-carol-str', 'Carol, the Elegance of Raise Moon', 'GLVI-EN017', R.str, 58.14],
+  ['024-stars-str', 'Stars of Raise Moon', 'GLVI-EN024', R.str, 46.89],
+  ['016-cielo-veil-str', 'Cielo, the Veil of Raise Moon', 'GLVI-EN016', R.str, 44.91],
+  ['001-nefertari-str', 'Zenet Revelator Nefertari', 'GLVI-EN001', R.str, 42.53],
+  ['018-lapi-str', 'Lapi, the Wings of Raise Moon', 'GLVI-EN018', R.str, 40.57],
+  ['023-squeeze-cr', 'Squeeze, the Full Moon of Raise Moon - JACKPOT!', 'GLVI-EN023', R.cr, 28.52],
+  ['019-sharna-cr', 'Sharna, the Blade of Raise Moon', 'GLVI-EN019', R.cr, 28.29],
+  ['036-gorging-cr', 'Trirealm Rift Gorging Gorge', 'GLVI-EN036', R.cr, 26.46],
+  ['007-per-aarkh-str', 'Zenet Per Aarkh', 'GLVI-EN007', R.str, 24.7],
+  ['003-sphinx-str', 'Zenet-Nakhte Sphinx', 'GLVI-EN003', R.str, 23.51],
+  ['035-havocs-cr', 'Trirealm Rift Havocs', 'GLVI-EN035', R.cr, 20.5],
+  ['024-stars-ur', 'Stars of Raise Moon', 'GLVI-EN024', R.ur, 20.3],
+  ['008-return-cr', 'Return Journey to the Light "Zenet"', 'GLVI-EN008', R.cr, 17],
+];
+const BOX_USD = 61.91, BOX_DAY = '2026-12-02';
+// Same card, another rarity: [name, number, [file, rarity, USD] expensive, [file, rarity, USD] cheap]
+const PAIRS = [
+  ['Squeeze, the New Moon', 'GLVI-EN021', ['021-squeeze-str', R.str, 96.14], ['021-squeeze-scr', R.scr, 14.31]],
+  ['Cielo, the Night Sky', 'GLVI-EN022', ['022-cielo-nobet-str', R.str, 84.4], ['022-cielo-nobet-ur', R.ur, 10.99]],
+  ['Sharna, the Blade', 'GLVI-EN019', ['019-sharna-cr', R.cr, 28.29], ['019-sharna-sr', R.sr, 0.3]],
+];
+const img = (f) => `assets/mur-glvi-${f}.jpg`;
+const E = (v) => eurDu(v, DAY);
+const SRC = `Prix de marché TCGplayer des cartes en anglais, 1re édition, relevé BoostZ du 16/12/2026 (tcgcsv, prix du 15/12), au taux BCE du 15/12 (1&nbsp;$&nbsp;=&nbsp;${fr(RATE)}&nbsp;€). Images&nbsp;: Konami, via TCGplayer.`;
+const SLIDES = [];
+
+// 1 - The wall: 15 printings, 5 x 3, rank and price in euros.
+const CW = 164, CH = 233, GX = 32;
+SLIDES.push(['1-couverture', `${head('LE MUR DES PRIX', GAME, SET)}
+  <div class="abs h" style="left:70px;top:140px;font-size:70px">Les 15 cartes<br><span style="color:${GC}">les plus chères</span></div>
+  ${WALL.map(([f, , , , m], i) => { const x = 64 + (i % 5) * (CW + GX), y = 316 + Math.floor(i / 5) * 312;
+    return `<div class="abs h" style="left:${x - 10}px;top:${y}px;width:${CW + 20}px;text-align:center;font-size:36px;white-space:nowrap">${eur(E(m))}</div>
+      ${card(img(f), x, y + 52, CW, 0, 2, { h: CH })}
+      <div class="abs h" style="left:${x + CW - 62}px;top:${y + 52 + CH - 60}px;width:66px;height:52px;border-radius:15px;background:${GC};color:${DARK};border:4px solid ${INK};font-size:30px;display:flex;align-items:center;justify-content:center;z-index:4">#${i + 1}</div>`; }).join('')}
+  <div class="src" style="bottom:22px">Sortie en anglais le 03/12/2026 en Europe. ${SRC}</div>`]);
+
+// 2 - The #1 costs more than a whole booster box.
+const [f1, n1, num1, r1, m1] = WALL[0];
+SLIDES.push(['2-numero-1', `${track(1, 1010, .2)}${head('LE NUMÉRO 1', GAME, SET)}
+  ${card(img(f1), 70, 180, 450, -3, 2, { h: 640 })}
+  ${disc(600, 190, 180, GC, `<div class="h" style="font-size:96px;color:${DARK}">#1</div>`, 6)}
+  <div class="abs" style="left:600px;top:410px;width:420px"><div class="h" style="font-size:50px;line-height:1.08">Squeeze, the New Moon of Raise Moon</div>
+    <div class="mut" style="font-weight:600;font-size:28px;margin-top:14px;line-height:1.3">${num1} · ${r1}</div>
+    <div class="h" style="font-size:40px;margin-top:30px;line-height:1.15">Plus chère que<br><span style="color:${GC}">le display entier.</span></div></div>
+  ${st(70, 900, 940, 250, `<div style="display:flex;height:100%;align-items:center;justify-content:space-around;padding:0 24px">
+    ${[['LA CARTE', E(m1), usd(m1), GC, 70], ['LE DISPLAY DE 24 BOOSTERS', eurDu(BOX_USD, BOX_DAY), usd(BOX_USD), INK, 56]].map(([k, v, s, c, z]) => `<div style="text-align:center"><div class="lab mut" style="font-size:19px;letter-spacing:2px">${k}</div><div class="h" style="font-size:${z}px;margin-top:10px;color:${c};white-space:nowrap">${eur(v)}</div><div class="mut" style="font-weight:600;font-size:22px;margin-top:8px">${s}</div></div>`).join('')}</div>`, { r: -1, z: 3 })}
+  <div class="src">${SRC} Display&nbsp;: prix TCGplayer du 02/12/2026 (relevé BoostZ des scellés), au taux BCE du 02/12.</div>`]);
+
+// 3 - Same card, another rarity: what the foil is worth.
+SLIDES.push(['3-meme-carte', `${head('MÊME CARTE, AUTRE RARETÉ', GAME, SET)}
+  <div class="abs h" style="left:70px;top:150px;width:940px;font-size:72px;line-height:1.08">Le prix est<br><span style="color:${GC}">dans la rareté</span></div>
+  ${PAIRS.map(([n, num, [fa, ra, va], [fb, rb, vb]], k) => { const y = 380 + k * 270;
+    return `${card(img(fb), 70, y, 150, -3, 2, { h: 213 })}${card(img(fa), 240, y - 6, 150, 3, 3, { h: 213 })}
+      <div class="abs" style="left:440px;top:${y + 2}px;width:580px"><div class="h" style="font-size:38px;white-space:nowrap">${n}</div><div class="mut" style="font-weight:600;font-size:23px;margin-top:4px">${num}</div></div>
+      <div class="abs" style="left:440px;top:${y + 92}px;width:400px;font-weight:600;font-size:26px;line-height:1.5;color:rgba(245,242,251,.85)">${rb}&nbsp;: <b class="h">${eur(E(vb))}</b><br>${ra}&nbsp;: <b class="h" style="color:${GC}">${eur(E(va))}</b></div>
+      ${disc(870, y + 70, 140, GC, `<div class="h" style="font-size:${Math.round(va / vb) >= 10 ? 48 : 56}px;color:${DARK}">×${Math.round(E(va) / E(vb))}</div>`, k % 2 ? -5 : 5)}`; }).join('')}
+  <div class="src">${SRC}</div>`]);
+
+// 4 - BoostZ.
+SLIDES.push(['4-fin', `${ghosts([[90, 300, 80, -6], [900, 360, 90, 8], [100, 1150, 70, 4], [910, 1150, 80, -6]])}${track(4, 760, .6)}
+  <div class="abs h" style="left:0;top:220px;width:1080px;text-align:center;font-size:100px">Elle est dans<br><span style="color:${GC}">ton classeur ?</span></div>
+  <div class="abs mut" style="left:0;top:470px;width:1080px;text-align:center;font-weight:600;font-size:36px">Dis-nous laquelle en commentaire</div>
+  ${closing(820, 110)}`]);
+
+carousel(SLIDES);
+</script></body></html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ plus cher ou moins cher Star Wars Unlimited</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-01-11';
+// "Plus cher ou moins cher ?" n° 3, Star Wars Unlimited (11/01/2027 18:00):
+// five rounds of two real cards of Cendres de l'Empire (ASH), by the app's own
+// cote (CardPrice, game starwarsunlimited, language '' = TCGplayer market
+// price of the English cards via tcgcsv, converted by the app at the ECB rate
+// of 15/12/2026, 1 $ = 0.93171 EUR), refreshed on 15/12/2026 around 23:00 UTC,
+// read on 16/12. Only cards whose cote was refreshed that night (a TCGplayer
+// product id in CardPrice). None of the 20/12 price wall (Mondes Natals
+// Showcase leaders) nor the Boba Fett of 30/12.
+// Each card is shown in the printing that is priced (Standard, Hyperspace
+// Foil, Prestige Foil, numbered Prestige /250); the rarity is the card's own.
+// Round 3 is the trap: an uncommon (Sabine Wren) worth more than a legendary
+// in the same numbered Prestige printing; round 4 a second one (the Prestige
+// Foil Luke loses to a Hyperspace Foil).
+// Numbered Prestige prices (250, 150, 350 $ round) rest on few sales: refresh.
+// Scans: starwarsunlimited.com (French when the printing exists in French,
+// English for the Prestige printings, shown in English on the official site).
+const C = GAMES.starwarsunlimited[1];
+const money = eur;
+const W2 = (f) => `assets/pc-swu-ash-${f}.png`;
+const ROUNDS = [
+  [W2('chimaera-hf'), 'Chimaera, Hyperspace Foil, légendaire', 59.02, W2('neuvieme-soeur-hf'), 'La Neuvième Sœur, Hyperspace Foil, légendaire', 21.84],
+  [W2('oiseaux-std'), 'Oiseaux Siffleurs, Standard, légendaire', 7.64, W2('mando-std'), 'Le Mandalorien, Standard, légendaire', 14.2],
+  [W2('sabine-ser'), 'Sabine Wren, Prestige numérotée, peu commune', 232.93, W2('corsaire-ser'), 'Corsaire de Gorian Shard, Prestige numérotée, légendaire', 139.76],
+  [W2('luke-pf'), 'Luke Skywalker, Prestige Foil, légendaire', 28.63, W2('vizsla-hf'), 'Pre Vizsla, Hyperspace Foil, légendaire', 41.78],
+  [W2('vador-ser'), 'Dark Vador, Prestige numérotée, spéciale', 372.37, W2('thrawn-ser'), 'Grand Amiral Thrawn, Prestige numérotée, rare', 326.1],
+];
+const S0 = 1.4, RD = 5;
+const END = S0 + ROUNDS.length * RD;
+const W = 440, H = 616, Y = 500, XL = 50, XR = 590;
+const round = ([la, ln, lv, ra, rn, rv], k) => {
+  const s = S0 + k * RD, o = s + RD - .1, rev = s + 3, win = lv > rv ? XL : XR, lose = lv > rv ? XR : XL;
+  return `<div class="abs lab" style="left:0;top:${Y - 70}px;width:1080px;text-align:center;font-size:30px;color:${C}" ${A(s, o, 0, 'fade')}>MANCHE ${k + 1}/5</div>
+  ${card(la, XL, Y, W, -3, 3, { h: H, attrs: A(s + .1, o, -3) })}${card(ra, XR, Y, W, 3, 3, { h: H, attrs: A(s + .25, o, 3) })}
+  <div class="abs" style="left:${lose - 8}px;top:${Y - 8}px;width:${W + 16}px;height:${H + 16}px;border-radius:28px;background:rgba(11,8,18,.62);z-index:4" ${A(rev + .2, o, lose === XL ? -3 : 3, 'fade')}></div>
+  ${[[XL, ln], [XR, rn]].map(([x, n]) => { const [nm, ver, rk] = n.split(', ');
+    return `<div class="abs ui" style="left:${x - 30}px;top:${Y + H + 30}px;width:${W + 60}px;text-align:center;font-size:30px;line-height:1.25;white-space:nowrap;color:rgba(245,242,251,.85)" ${A(s + .4, o, 0, 'rise')}>${nm}<br><span style="font-size:25px;color:${VSOFT}">${ver} · <span style="color:${rk === 'peu commune' ? DONE : VSOFT}">${rk}</span></span></div>`; }).join('')}
+  ${[[XL, lv], [XR, rv]].map(([x, v]) => `<div class="abs h" style="left:${x}px;top:${Y + H + 116}px;width:${W}px;text-align:center;font-size:84px;color:${x === win ? C : 'rgba(245,242,251,.45)'}" ${A(rev, o, 0)}>${money(v)}</div>`).join('')}
+  ${st(win === XL ? XL + 10 : XR + W - 290, Y - 40, 280, 90, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:46px;color:${DARK}">+ cher !</div>`, { fill: C, r: win === XL ? -6 : 6, z: 6, attrs: A(rev + .3, o, win === XL ? -6 : 6) })}
+  ${[3, 2, 1].map((n, i) => `<div class="abs" style="left:${540 - 100}px;top:${Y + H / 2 - 100}px;z-index:7" ${A(s + 1.1 + i * .6, s + 1.65 + i * .6, 0)}>${`<div style="width:200px;height:200px;border-radius:50%;background:${C};border:7px solid ${INK};box-shadow:12px 12px 0 ${SHADOW};display:flex;align-items:center;justify-content:center"><span class="h" style="font-size:120px;color:${DARK}">${n}</span></div>`}</div>`).join('')}`;
+};
+reel(`${ghosts([[60, 1380, 80, -8], [940, 1400, 70, 7]])}${head('PLUS CHER OU MOINS CHER ?', 'starwarsunlimited', 'Cendres de l’Empire')}
+  <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:100px" ${A(0, END, 0, 'rise')}>Laquelle vaut<br><span style="color:${C}">le plus ?</span></div>
+  ${ROUNDS.map(round).join('')}
+  ${ROUNDS.map((_, k) => `<div class="abs" style="left:${540 - 5 * 46 + 10}px;top:1440px;display:flex;gap:28px" ${A(S0 + k * RD, S0 + (k + 1) * RD - .1, 0, 'fade')}>${[0, 1, 2, 3, 4].map((j) => `<div style="width:64px;height:64px;border-radius:50%;border:5px solid ${INK};background:${j <= k ? C : 'transparent'};${j <= k ? `box-shadow:6px 6px 0 ${SHADOW}` : 'opacity:.4'}"></div>`).join('')}</div>`).join('')}
+  <div class="abs src" style="left:70px;right:70px;bottom:215px;text-align:center;font-size:24px;color:rgba(255,255,255,.5)" ${A(.3, END, 0, 'fade')}>Cotes de l’appli BoostZ au 15/12/2026&nbsp;: prix de marché TCGplayer des cartes en anglais, convertis au taux BCE du jour (1&nbsp;$&nbsp;=&nbsp;0,93171&nbsp;€). Images&nbsp;: starwarsunlimited.com.</div>
+  <div class="abs h" style="left:0;top:520px;width:1080px;text-align:center;font-size:96px" ${A(END + .1, null, 0, 'rise')}>Ton score<br><span style="color:${C}">sur 5 ?</span></div>
+  <div class="abs ui" style="left:0;top:800px;width:1080px;text-align:center;font-size:44px;color:${VSOFT}" ${A(END + .6, null, 0, 'rise')}>Dis-le en commentaire</div>
+  <div class="abs ui mut" style="left:0;top:880px;width:1080px;text-align:center;font-size:36px" ${A(END + .9, null, 0, 'rise')}>Dans le doute, regarde la cote sur BoostZ.</div>
+  <div ${A(END + 1.3, null, 0, 'fade')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(1100)}</div>
+  ${reelPath('M-20 1830 C160 1780 300 1890 520 1840 S860 1760 1100 1820')}`, END + 4.5);
+</script></body></html>
