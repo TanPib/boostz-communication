@@ -207,7 +207,7 @@ Réorganisé deux fois le 07/10/2026 : selon le rythme ci-dessus, puis pour vari
 | jeu. 04/03 | carrousel | 2 Cotes qui bougent | Édition n° 7 : du 16/02 au 01/03 | Pokémon | à produire 3 jours avant, chiffres du jour (`cotes-qui-bougent-7`) |
 | jeu. 04/03, 18 h | Reel | 3 1 chance sur N | 1 chance sur N de tirer une épique dans un booster d'Into the Inkdark | Lorcana | à produire 3 jours avant, chiffres du jour (`chance-epique`) |
 | \*ven. 05/03 | carrousel | 15 Sortie d'extension | OP-19 Come In, World sort aujourd'hui en anglais : les cartes à chasser et le prix d'un booster | One Piece | à produire 3 jours avant, chiffres du jour (`sortie-op19`) |
-| ven. 05/03, 18 h | Reel | 12 Fonction à la loupe | Ta collection Dragon Ball Fusion World : leaders et rares secrètes, chacun avec sa cote | Dragon Ball | à produire, puis à valider (`fonction-collection-dragonball`) |
+| ven. 05/03, 18 h | Reel | 12 Fonction à la loupe | Ta collection Dragon Ball Masters : leaders et rares secrètes, chacun avec sa cote (BoostZ ne suit pas Fusion World) | Dragon Ball | à produire, puis à valider (`fonction-collection-dragonball`) |
 | sam. 06/03 | Reel | 8 Choisis ton combattant | Choisis tes encres : les 6 encres de Lorcana, « Tu joues lesquelles ? » | Lorcana | ✅ programmé |
 | sam. 06/03, 18 h | carrousel | 39 Les records du mois | N° 2 : les plus grosses ventes publiques de février dans les 8 jeux, chacune avec sa source et sa date | les 8 | à produire 3 jours avant, chiffres du jour (`records-fevrier`) |
 | dim. 07/03 | carrousel | 1 Analyse de carte | La carte la plus chère d'Immortal Phoenix, un mois après sa sortie | Yu-Gi-Oh! | à produire 3 jours avant, chiffres du jour (`analyse-immortal-phoenix`) |
