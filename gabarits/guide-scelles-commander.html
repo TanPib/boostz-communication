@@ -12,8 +12,9 @@
 //   borderless commanders, 98 non-foil cards including 10 new to Magic,
 //   10 double-sided tokens, a reference card and a deck box.
 // - Collector's Edition: Wizards, « Marvel Super Heroes buyer's guide »
-//   (magic.wizards.com): the same list as the regular deck, every card and
-//   token in surge foil.
+//   (magic.wizards.com) and « Marvel Super Heroes Commander Decklists »: the
+//   same list as the regular deck, all 100 cards in surge foil, the tokens
+//   surge foil on one side only (quality control, 16/12/2026).
 // - Codes: Scryfall's set list (donnees/pages/scryfall-sets.json, read on
 //   16/12/2026): each Commander release has its own code (EOC, ECC, SOC, MSC,
 //   FRC, TRC...), printed on its cards.
@@ -21,26 +22,29 @@
 //   (TCGplayer via tcgcsv). Themes: the words printed on each box (product
 //   photo), translated.
 // - Prices: the app's SealedProduct rows (English edition, TCGplayer market
-//   price via tcgcsv, priceUpdatedAt 12/12/2026), converted here with the ECB
-//   rate of that day (eurDu: the 11/12 rate, the last one published).
+//   price via tcgcsv, priceUpdatedAt 16/12/2026, the same figures as the
+//   relevé donnees/scelles/2026-12-16.json), converted here with the ECB
+//   rate of that day (eurDu: the 15/12 rate, the last one published), which
+//   gives the very euros the app shows. The quality control (16/12/2026)
+//   replaced the 12/12 figures, which no record kept.
 //   Product ids: 675567, 619676, 656354, 692989, 675631, 675630. Photos:
 //   TCGplayer, 1000 px.
 window.PUB = '2027-01-11';
-const DAY = '2026-12-12';
+const DAY = '2026-12-16';
 const MG = GAMES.magic[1];
 const SUB = 'Les decks Commander';
 const shot = (img, x, y, s, r, z = 3) => `<div class="abs" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;transform:rotate(${r}deg);background:#fff;border:8px solid ${INK};border-radius:40px;box-shadow:16px 16px 0 ${SHADOW};overflow:hidden;z-index:${z}"><img src="assets/${img}" style="width:100%;height:100%;object-fit:contain;padding:22px;box-sizing:border-box;display:block"></div>`;
 const price = (usd) => eur(eurDu(usd, DAY));
 const [RATE_DAY] = tauxDu(DAY);
 const RATE_FR = RATE_DAY.split('-').reverse().join('/');
-const SRC_PRICE = `Prix&nbsp;: cote de l’appli BoostZ (TCGplayer, édition anglaise, 12/12/2026, au taux BCE du ${RATE_FR}).`;
+const SRC_PRICE = `Prix&nbsp;: cote de l’appli BoostZ (TCGplayer, édition anglaise, 16/12/2026, au taux BCE du ${RATE_FR}).`;
 const SRC_END = 'Photo&nbsp;: TCGplayer. © Wizards of the Coast.';
 const sticker = (usd, label, x = 250, w = 580, r = 1.5) => st(x, 1098, w, 100, `<div style="height:100%;display:flex;align-items:center;justify-content:center;gap:16px;color:${DARK}"><span class="h" style="font-size:54px;white-space:nowrap">${price(usd)}</span><span class="ui" style="font-size:24px;line-height:1.15">${label},<br>édition anglaise</span></div>`, { fill: MG, r, z: 4 });
 // [file, deck, release, release date, decks in the release, box theme, usd]
 const DECKS = [
-  ['cmd-eoe-worldshaper.jpg', 'World Shaper', 'Edge of Eternities', '01/08/2025', 2, 'Sacrifie tes terrains,<br>reviens plus fort.', 48.72],
-  ['cmd-ecl-blight.jpg', 'Blight Curse', 'Lorwyn Eclipsed', '23/01/2026', 2, 'Des marqueurs −1/−1<br>et des combos de créatures.', 39.21],
-  ['cmd-fra-multiverse.jpg', 'Multiverse Reforged', 'Reality Fracture', '02/10/2026', 1, 'Crée des jetons,<br>déforme la réalité.', 49.08],
+  ['cmd-eoe-worldshaper.jpg', 'World Shaper', 'Edge of Eternities', '01/08/2025', 2, 'Sacrifie tes terrains,<br>reviens plus fort.', 53.65],
+  ['cmd-ecl-blight.jpg', 'Blight Curse', 'Lorwyn Eclipsed', '23/01/2026', 2, 'Des marqueurs −1/−1<br>et des combos de créatures.', 39.89],
+  ['cmd-fra-multiverse.jpg', 'Multiverse Reforged', 'Reality Fracture', '02/10/2026', 1, 'Crée des jetons,<br>déforme la réalité.', 53.3],
 ];
 const N = DECKS.length;
 carousel([
@@ -60,7 +64,7 @@ carousel([
       <div style="margin-top:22px">10 jetons recto verso</div>
       <div style="margin-top:22px">1 carte d’aide<br>et 1 boîte de rangement</div></div>
     <div class="abs ui" style="left:70px;right:70px;top:900px;font-size:36px;text-align:center;color:${MG}">Prêt à jouer, sans rien construire&nbsp;:<br>tu ouvres, tu joues.</div>
-    ${sticker(65.37, 'le deck')}
+    ${sticker(66.86, 'le deck')}
     ${src(`Contenu&nbsp;: Wizards of the Coast, « Secrets of Strixhaven Commander Decklists » (sortie le 24/04/2026). ${SRC_PRICE} ${SRC_END}`)}`],
   ['3-code', `${track(2, 1200, .1)}${head('SON CODE', 'magic', SUB)}
     <div class="abs h" style="left:70px;top:150px;font-size:88px">Un set à part,<br><span style="color:${MG}">avec son propre code</span></div>
@@ -83,9 +87,9 @@ carousel([
     ${shot('cmd-msh-doom.jpg', 90, 380, 400, -3)}${shot('cmd-msh-doom-ce.jpg', 590, 380, 400, 3)}
     <div class="abs ui" style="left:90px;top:810px;width:400px;text-align:center;font-size:28px;color:rgba(245,242,251,.75)">Normal</div>
     <div class="abs ui" style="left:590px;top:810px;width:400px;text-align:center;font-size:28px;color:${MG}">Collector’s Edition</div>
-    <div class="abs ui" style="left:70px;right:70px;top:880px;font-size:38px;line-height:1.28;text-align:center">La même liste de 100 cartes, mais toutes<br>brillantes (surge foil), jetons compris.</div>
-    ${st(110, 1098, 400, 100, `<div style="height:100%;display:flex;align-items:center;justify-content:center;color:${DARK}"><span class="h" style="font-size:52px;white-space:nowrap">${price(68.01)}</span><span class="ui" style="font-size:22px;line-height:1.1;margin-left:12px">édition<br>anglaise</span></div>`, { fill: VSOFT, r: -1.5, z: 4 })}
-    ${st(570, 1098, 400, 100, `<div style="height:100%;display:flex;align-items:center;justify-content:center;color:${DARK}"><span class="h" style="font-size:52px;white-space:nowrap">${price(147.73)}</span><span class="ui" style="font-size:22px;line-height:1.1;margin-left:12px">édition<br>anglaise</span></div>`, { fill: MG, r: 1.5, z: 4 })}
+    <div class="abs ui" style="left:70px;right:70px;top:880px;font-size:38px;line-height:1.28;text-align:center">Les mêmes 100 cartes, toutes brillantes<br>(surge foil), et des jetons brillants d’un côté.</div>
+    ${st(110, 1098, 400, 100, `<div style="height:100%;display:flex;align-items:center;justify-content:center;color:${DARK}"><span class="h" style="font-size:52px;white-space:nowrap">${price(70.82)}</span><span class="ui" style="font-size:22px;line-height:1.1;margin-left:12px">édition<br>anglaise</span></div>`, { fill: VSOFT, r: -1.5, z: 4 })}
+    ${st(570, 1098, 400, 100, `<div style="height:100%;display:flex;align-items:center;justify-content:center;color:${DARK}"><span class="h" style="font-size:52px;white-space:nowrap">${price(149.36)}</span><span class="ui" style="font-size:22px;line-height:1.1;margin-left:12px">édition<br>anglaise</span></div>`, { fill: MG, r: 1.5, z: 4 })}
     ${src(`Contenu&nbsp;: Wizards of the Coast, guide d’achat Marvel Super Heroes. ${SRC_PRICE} ${SRC_END} © MARVEL.`)}`],
   [`${N + 5}-boostz`, `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [110, 1120, 70, 4], [920, 1100, 80, -6]])}${track(N + 4, 1200, .6)}${head('SUR BOOSTZ', 'magic', 'Le guide des produits scellés')}
     <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:96px">Tes decks scellés aussi<br><span style="color:${MG}">ont une cote.</span></div>

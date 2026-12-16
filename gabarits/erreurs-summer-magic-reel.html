@@ -15,10 +15,14 @@
 // - How to tell: Summer Magic cards print « Illus. © 1994 » before the artist,
 //   Revised cards no year (Draftsim, « Summer Magic », 31/10/2025;
 //   threeforonetrading.com); visible on the Scryfall scans below.
-// - Sales (PriceCharting, eBay sales): Hurricane BGS 9, 15 000 $, 31/03/2025;
-//   Shivan Dragon ungraded NM, 3 915 $, 24/03/2025. Converted at the ECB rate
-//   of the sale's day (frankfurter.app, donnees/pages/fx-usd-eur-2025-03.json:
-//   0.92464 on 31/03/2025, 0.92387 on 24/03/2025).
+// - Sales (PriceCharting, eBay sales): Hurricane ungraded NM/MINT, 6 688 $,
+//   04/12/2026 (its latest sale, re-read by the quality control on 16/12/2026,
+//   which replaced the BGS 9 sale of 31/03/2025 at 15 000 $: an outlier, far
+//   above the 5 100-8 770 $ of its 15 other sales); Shivan Dragon ungraded NM,
+//   3 915 $, 24/03/2025 (its only ungraded sale; the only later one is a
+//   BGS 9.5 at 11 999 $ on 21/07/2026). Converted at the ECB rate of the sale's
+//   day: 0.92584 on 04/12/2026 (donnees/change/usd-eur.json), 0.92387 on
+//   24/03/2025 (frankfurter.app, donnees/pages/fx-usd-eur-2025-03.json).
 // - Revised Shivan Dragon: 10,28 € on Cardmarket, relayed by Scryfall's API
 //   on 16/12/2026 (donnees/pages/scry-revised.json): to check again the day
 //   before publication.
@@ -26,7 +30,7 @@
 // SUM and 3ED, fetched with the Image workflow on 16/12/2026.
 window.PUB = '2027-01-07';
 const MG = GAMES.magic[1];
-const SALE_H = Math.round(15000 * 0.92464 * 100) / 100, SALE_S = Math.round(3915 * 0.92387 * 100) / 100;
+const SALE_H = Math.round(6688 * 0.92584 * 100) / 100, SALE_S = Math.round(3915 * 0.92387 * 100) / 100;
 const T0 = 2.8, STEP = 4.4;
 const pair = (l, r, ll, rl, a) => `${card(`assets/${l}`, 110, 300, 380, -4, 3, { h: 530, attrs: a(-4) })}${card(`assets/${r}`, 590, 300, 380, 4, 4, { h: 530, attrs: a(4) })}`;
 const labels = (ll, rl, at, out) => `<div class="abs ui" ${A(at + .3, out, 0, 'rise')} style="left:80px;top:868px;width:440px;text-align:center;font-size:30px;color:rgba(245,242,251,.75)">${ll}</div>
@@ -38,8 +42,8 @@ const SCENES = [
     title: 'Revised sort délavé.', detail: 'Wizards le réimprime à l’été 1994, plus foncé.<br>Nom de code&nbsp;: «&nbsp;Edgar&nbsp;».',
     src: 'Shivan Dragon (Dragon de Shiva), les deux impressions.<br>Sources&nbsp;: Wikipedia, MTG Wiki. Scans&nbsp;: Scryfall.' },
   { visual: (at, out) => pair('sum-hurricane-revised.png', 'sum-hurricane.png', '', '', (r) => A(at, out, r)) + labels('Revised&nbsp;: cadre vert', 'Summer Magic&nbsp;: cadre bleu', at, out),
-    title: 'Nouvelle erreur&nbsp;: Hurricane,<br>carte verte, au cadre bleu.', price: eur(SALE_H), tag: 'BGS 9',
-    src: 'Hurricane (Ouragan) BGS 9 vendu 15 000 $ sur eBay le 31/03/2025 (PriceCharting),<br>au taux BCE du jour. Scans&nbsp;: Scryfall.' },
+    title: 'Nouvelle erreur&nbsp;: Hurricane,<br>carte verte, au cadre bleu.', price: eur(SALE_H), tag: 'non gradée',
+    src: 'Hurricane (Ouragan) non gradée, vendue 6&nbsp;688 $ sur eBay le 04/12/2026<br>(PriceCharting), au taux BCE du jour. Scans&nbsp;: Scryfall.' },
   { visual: (at, out) => card('assets/sum-shivan.png', 330, 300, 420, -3, 3, { h: 586, attrs: A(at, out, -3) }),
     title: 'Le tirage est rappelé<br>et détruit.', detail: 'Une quarantaine de boîtes y auraient échappé.', price: eur(SALE_S), tag: 'non gradée',
     src: 'Vendu 3 915 $ sur eBay le 24/03/2025 (PriceCharting), au taux BCE du jour.<br>En Revised&nbsp;: 10,28 € (Cardmarket via Scryfall, 16/12/2026).<br>Boîtes rescapées&nbsp;: témoignages non confirmés (MTG Wiki).' },

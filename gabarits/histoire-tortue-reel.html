@@ -13,7 +13,8 @@
 //  - warcraft.wiki.gg, Loot card: a scratch-off hiding a 25-digit code, redeemed in game at Booty Bay;
 //    the Riding Turtle "with normal run speed".
 //  - warcraft.wiki.gg, Riding Turtle: added in patch 1.12.0 (22/08/2006); no speed bonus on land,
-//    a swim speed bonus; mounts can swim since patch 3.1.0; sold at the Trading Post since June 2024.
+//    a swim speed bonus (its exact value is not on the wiki, so the Reel no longer says it beats
+//    the turtle's land speed: quality control, 16/12/2026); mounts can swim since patch 3.1.0; sold at the Trading Post since June 2024.
 //  - Engadget (Mike Schramm, 08/11/2007), from an Upper Deck forum thread: 1 pack in 96 for the
 //    tabard, 1 in 288 for the hippogryph, 1 in 566 for the turtle: players' figures, not Upper Deck's.
 //  - Price: the BoostZ database, CardPrice (game wow), read on 16/12/2026: the regular Saltwater
@@ -26,7 +27,7 @@ const BEATS = [
   { k: '25/10/2006 · HEROES OF AZEROTH', t: 'Une carte<br>à gratter.', b: 'Le premier set du JCC World of Warcraft<br>cache 3 cartes « loot » : sous la case,<br>un code pour le jeu vidéo.' },
   { k: '1 BOOSTER SUR 566', t: 'La plus rare<br>des trois.', b: 'Le tabard : 1 sur 96, le bébé hippogriffe :<br>1 sur 288, la tortue : 1 sur 566.<br><span style="font-size:30px">Estimation des joueurs, 2007.</span>' },
   { k: 'DANS LE JEU', t: 'La Tortue<br>de monte.', b: 'Une vraie monture… qui avance<br>à la vitesse d’un joueur à pied.', mount: true },
-  { k: 'DEPUIS 2009', t: 'Elle a appris<br>à nager.', b: 'Les montures nagent depuis le patch 3.1 :<br>dans l’eau, la tortue va plus vite<br>que sur la terre ferme.', mount: true },
+  { k: 'DEPUIS 2009', t: 'Elle a appris<br>à nager.', b: 'Les montures nagent depuis le patch 3.1,<br>et la tortue nage plus vite<br>qu’un joueur à la nage.', mount: true },
   { k: 'AUJOURD’HUI', t: 'Sans le code,<br>la même carte vaut…', price: eur(0.18), b: 'sa version normale (rare, en anglais), le 15/12' },
 ];
 const beat = (e, i) => {
