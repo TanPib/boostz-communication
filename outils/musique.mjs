@@ -103,6 +103,12 @@ const STYLES = {
   // Fonction à la loupe, l'alerte de prix (28/12/2026): calm and watchful, vibes over brushes, broken chords.
   alerte:      { bpm: 78, prog: ['Ebmaj9', 'Cm9', 'Abmaj9', 'Bb13'], lead: 'vibes', kit: 'brushes', swing: .22, cut: 5000, dust: .5, comp: 'arp' },
   nouvelan:    { bpm: 82, prog: ['Gmaj9', 'Bm9', 'Cmaj9', 'D13'], lead: 'vibes', kit: 'boombap', swing: .2, cut: 5600, dust: .6, comp: 'arp' },
+  // Les types de collectionneurs, épisode 2 (12/01/2027): playful and clean, pizzicato on a written tune, brushes.
+  typestri:    { bpm: 98, prog: ['F', 'Dm', 'Bb', 'C'], lead: 'pizz', kit: 'brushes', swing: .1, cut: 11000, dust: 0, comp: 'arp', clean: true, melody: 'typestri' },
+  // Fonction à la loupe, la collection des 8 jeux (14/01/2027, story): warm lo-fi, Rhodes broken chords.
+  collection8: { bpm: 84, prog: ['Cmaj9', 'Am9', 'Fmaj9', 'G13'], lead: 'rhodes', kit: 'boombap', swing: .2, cut: 5600, dust: .45, comp: 'arp' },
+  // Pub BoostZ « disponible » (15/01/2027): cheerful and clean like the launch, strummed, a written glockenspiel tune.
+  disponible:  { bpm: 102, prog: ['C', 'Em', 'F', 'G'], lead: 'glock', kit: 'pop', swing: .06, cut: 12500, dust: 0, comp: 'strum', clean: true, melody: 'disponible' },
 };
 const S = STYLES[style];
 if (!S) throw new Error(`unknown style ${style}: ${Object.keys(STYLES).join(', ')}`);
@@ -196,6 +202,28 @@ const uke = (f, vel) => {
 // phrase (06/10/2026: the launch track sounded aimless): per chord bar, a list of
 // [16th step, MIDI note, length in 16ths]; the second phrase answers the first.
 const MELODIES = {
+  // Les types de collectionneurs, épisode 2: a pizzicato tune in F that hops up and down like the characters.
+  typestri: [
+    [[0, 77, 1], [2, 76, 1], [4, 77, 1], [6, 81, 2], [10, 79, 1], [12, 77, 2]],
+    [[0, 74, 1], [2, 77, 1], [4, 81, 2], [8, 79, 1], [10, 77, 1], [12, 74, 2]],
+    [[0, 70, 1], [2, 74, 1], [4, 77, 2], [8, 81, 1], [10, 79, 1], [12, 77, 2]],
+    [[0, 72, 1], [2, 76, 1], [4, 79, 2], [8, 76, 1], [10, 74, 1], [12, 72, 1], [14, 76, 1]],
+    [[0, 81, 1], [2, 79, 1], [4, 77, 1], [6, 81, 1], [8, 84, 2], [12, 81, 2]],
+    [[0, 77, 1], [2, 74, 1], [4, 77, 1], [6, 81, 1], [8, 79, 2], [12, 77, 2]],
+    [[0, 74, 1], [2, 77, 1], [4, 82, 2], [8, 81, 1], [10, 79, 1], [12, 77, 2]],
+    [[0, 79, 1], [2, 76, 1], [4, 72, 1], [6, 76, 1], [8, 77, 4]],
+  ],
+  // Pub BoostZ « disponible »: a bright tune over C Em F G, climbing in the answer.
+  disponible: [
+    [[0, 72, 2], [2, 76, 2], [4, 79, 3], [8, 76, 2], [10, 77, 2], [12, 76, 4]],
+    [[0, 71, 2], [2, 76, 2], [4, 79, 4], [8, 83, 2], [10, 81, 2], [12, 79, 4]],
+    [[0, 77, 2], [2, 81, 2], [4, 84, 3], [8, 81, 2], [10, 79, 2], [12, 77, 4]],
+    [[0, 74, 2], [2, 79, 2], [4, 83, 2], [6, 81, 2], [8, 79, 6], [14, 74, 2]],
+    [[0, 76, 2], [2, 79, 2], [4, 84, 3], [8, 83, 2], [10, 81, 2], [12, 79, 4]],
+    [[0, 79, 2], [2, 76, 2], [4, 71, 2], [6, 76, 2], [8, 79, 4], [12, 83, 4]],
+    [[0, 84, 2], [2, 81, 2], [4, 77, 2], [6, 81, 2], [8, 84, 4], [12, 81, 2], [14, 79, 2]],
+    [[0, 79, 2], [2, 77, 2], [4, 74, 2], [6, 71, 2], [8, 74, 6], [14, 79, 2]],
+  ],
   // Sneaky minor pizzicato with chromatic steps down, a detective's tiptoe (asked on 08/10/2026: "mode enquête / Sherlock Holmes").
   enquete: [
     [[0, 69, 1], [3, 72, 1], [6, 76, 1], [8, 75, 1], [10, 74, 1], [12, 72, 2]],

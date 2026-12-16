@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ fonction collection 8 jeux</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-01-14';
+// Fonction à la loupe (thu. 14/01/2027, 18:00, launch day): the 8 games in one
+// collection, each card with its cote. Only real captures of the app
+// (shots/app-*.jpg, taken during the beta on a test account: the cotes on them
+// are that account's, at the time of the capture, and the slides say so). The
+// captures show three games (Pokémon, Lorcana, One Piece); the eight games are
+// drawn with the app's own card backs. The offer is the launch offer of
+// CLAUDE.md: without the Pass, 3 games plus Magic and Lorcana; the Pass
+// « relève quatre plafonds », the 8 games among them.
+const NAMES = { pokemon: 'Pokémon', yugioh: 'Yu-Gi-Oh!', onepiece: 'One Piece', lorcana: 'Lorcana', magic: 'Magic', starwarsunlimited: 'Star Wars Unlimited', dragonball: 'Dragon Ball', wow: 'Warcraft' };
+const ORDER = ['pokemon', 'yugioh', 'onepiece', 'lorcana', 'magic', 'starwarsunlimited', 'dragonball', 'wow'];
+// A crop of a 585 x 1266 capture, [x0, y0, x1, y1] in capture pixels, drawn w px wide.
+const SHOT_W = 585, SHOT_H = 1266;
+const crop = (shot, [x0, y0, x1, y1], x, y, w, r = 0, rings = '') => {
+  const k = w / (x1 - x0), h = Math.round((y1 - y0) * k);
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};z-index:3;background:#0B0812;box-sizing:content-box">
+    <img src="shots/app-${shot}.jpg" style="position:absolute;left:${-x0 * k}px;top:${-y0 * k}px;width:${SHOT_W * k}px;height:${SHOT_H * k}px;max-width:none">
+    ${rings.split(';').filter(Boolean).map((q) => { const [rx0, ry0, rx1, ry1] = q.split(',').map(Number); return `<div style="position:absolute;left:${(rx0 - x0) * k}px;top:${(ry0 - y0) * k}px;width:${(rx1 - rx0) * k}px;height:${(ry1 - ry0) * k}px;border:7px solid ${SUN};border-radius:22px;box-shadow:0 0 0 4px ${SHADOW}"></div>`; }).join('')}</div>`;
+};
+const phone = (shot, x, y, w, r) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${Math.round((w - 16) * 2.164) + 16}px;border-radius:${w * .13}px;background:#131020;border:8px solid ${INK};box-shadow:14px 14px 0 ${SHADOW};overflow:hidden;transform:rotate(${r}deg);z-index:4"><img src="shots/app-${shot}.jpg" style="width:100%;display:block"></div>`;
+const note = (x, y, w, h, html, fill, r = 0, size = 40) => st(x, y, w, h, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 44px;font-size:${size}px;line-height:1.28;color:${DARK}">${html}</div>`, { fill, r, z: 5 });
+const title = (html, size = 96, top = 200) => `<div class="abs h" style="left:70px;top:${top}px;width:940px;font-size:${size}px">${html}</div>`;
+const SRC = 'Captures réelles de l’appli BoostZ, prises pendant la bêta sur un compte de test : les cotes sont celles de ce compte au moment de la capture.';
+const N = 7;
+carousel([
+  ['1-couverture', `${ghosts([[90, 640, 70, -6], [930, 640, 70, 8]])}${track(0, 640, .2)}${head('FONCTION À LA LOUPE', 'all')}
+    <div class="abs h" style="left:0;top:190px;width:1080px;text-align:center;font-size:118px">Tes 8 jeux,<br><span style="color:${SUN}">une seule<br>collection.</span></div>
+    <div class="abs" style="left:0;top:0;width:1080px;height:1350px">${ORDER.map((g, i) => { const a = -42 + i * 12, rad = a * Math.PI / 180; return back(g, 540 + 520 * Math.sin(rad) - 85, 1360 - 520 * Math.cos(rad) - 119, 170, a, 2 + (i < 4 ? i : 7 - i)); }).join('')}</div>
+    ${st(300, 1125, 480, 100, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:52px;color:${DARK}">Dès aujourd’hui</div>`, { fill: SUN, r: -2, z: 9 })}
+    <div class="abs" style="left:70px;top:1250px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1258px;font-size:30px">Swipe →</div>`],
+  ['2-les-8-jeux', `${track(1, 1150, .3)}${head(`FONCTION À LA LOUPE · 1/${N - 2}`, 'all')}
+    ${title(`Une collection,<br><span style="color:${SUN}">les 8 jeux.</span>`, 100)}
+    <div class="abs" style="left:70px;top:440px;width:940px;display:grid;grid-template-columns:repeat(4,1fr);row-gap:30px;column-gap:20px">${ORDER.map((g) => `<div style="display:flex;flex-direction:column;align-items:center;gap:14px">
+      <div style="position:relative;width:150px;height:210px">${back(g, 0, 0, 150, 0, 1)}</div>
+      <div class="ui" style="font-size:26px;line-height:1.15;text-align:center;color:${GAMES[g][1]};height:62px">${NAMES[g]}</div></div>`).join('')}</div>
+    ${note(70, 1100, 940, 130, 'Tes cartes de chaque jeu, rangées au même endroit.', SUN, -1, 40)}
+    ${src('Les dos de cartes de l’appli BoostZ, un par jeu.')}`],
+  ['3-chaque-carte-sa-cote', `${track(2, 1180, .25)}${head(`FONCTION À LA LOUPE · 2/${N - 2}`, 'all')}
+    ${title(`Chaque carte<br><span style="color:${SUN}">avec sa cote.</span>`, 100)}
+    ${crop('vitrine', [27, 352, 558, 837], 120, 440, 840, -1, '208,556,375,586')}
+    ${note(70, 1075, 940, 150, 'Sur chaque carte de ta vitrine : sa cote, et le drapeau de sa langue.', SUN, 1, 38)}
+    ${src(SRC)}`],
+  ['4-la-valeur', `${track(3, 1180, .25)}${head(`FONCTION À LA LOUPE · 3/${N - 2}`, 'all')}
+    ${title(`Toute ta collection,<br><span style="color:${SUN}">en un chiffre.</span>`, 92)}
+    ${crop('accueil', [0, 96, 585, 410], 90, 430, 900, 1, '180,140,405,215')}
+    ${note(70, 1000, 940, 220, 'Sa valeur totale, et sa courbe sur 7&nbsp;jours, 30&nbsp;jours, 6&nbsp;mois, 1&nbsp;an ou depuis le début.', SUN, -1, 40)}
+    ${src(SRC)}`],
+  ['5-par-jeu', `${track(4, 1180, .25)}${head(`FONCTION À LA LOUPE · 4/${N - 2}`, 'all')}
+    ${title(`Ce que pèse<br><span style="color:${SUN}">chaque jeu.</span>`, 100)}
+    ${crop('invest', [27, 322, 558, 656], 130, 440, 820, -1)}
+    ${note(70, 1010, 940, 210, 'Dans Invest’, ta collection répartie par jeu… et aussi par langue.', SUN, 1, 40)}
+    ${src(SRC)}`],
+  ['6-offre', `${track(5, 1230, .2)}${head(`FONCTION À LA LOUPE · 5/${N - 2}`, 'all')}
+    ${title(`Combien de jeux<br><span style="color:${SUN}">dans ton compte ?</span>`, 92)}
+    ${crop('pass', [28, 918, 557, 1021], 90, 430, 900, 0)}
+    ${note(70, 690, 450, 260, '<div><div class="h" style="font-size:50px">Sans le Pass</div><div style="margin-top:10px">3 jeux au choix, plus Magic et Lorcana.</div></div>', VSOFT, -2, 34)}
+    ${note(560, 690, 450, 260, '<div><div class="h" style="font-size:50px">Avec le Pass</div><div style="margin-top:10px">Les 8 jeux.</div></div>', SUN, 2, 34)}
+    <div class="abs ui" style="left:70px;top:1010px;width:940px;font-size:32px;line-height:1.35;color:${INK}">Le BoostZ Pass relève quatre plafonds : les 8&nbsp;jeux, 30&nbsp;alertes de prix, 15&nbsp;pré-estimations d’état tous les 30&nbsp;jours et une wishlist de 30&nbsp;cartes.</div>
+    ${src('L’offre de lancement de BoostZ. Capture réelle de l’appli, prise pendant la bêta.')}`],
+  ['7-fin', `${ghosts([[100, 560, 80, -6], [900, 560, 90, 8], [110, 1140, 70, 4], [920, 1120, 80, -6]])}${track(6, 1230, .35)}${head('FONCTION À LA LOUPE', 'all')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:88px">Tu collectionnes<br>combien de jeux ?<br><span style="color:${SUN}">Dis-le en commentaire.</span></div>
+    ${back('onepiece', 250, 560, 170, -10, 2)}${back('pokemon', 455, 540, 170, 0, 3)}${back('magic', 660, 560, 170, 10, 2)}
+    ${closing(870)}`],
+]);
+</script></body></html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ pub disponible</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-01-15';
+// Pub BoostZ (fri. 15/01/2027, 18:00), the day after the launch: one promise,
+// one action. « Avant d'ouvrir, de vendre ou d'échanger : regarde la cote. »
+// Three beats (a booster, a card for sale, two cards swapped: our own drawings
+// and the app's card backs, no named card), then the promise on a real capture
+// of the app (shots/app-vitrine.jpg, a test account during the beta: the cote
+// ringed is that account's, so the Reel shows no price in its text), then the
+// app in a fan of three real captures, then the end card. No store badge, no
+// Apple logo, no price. Copied from lancement-j-14-reel.html.
+const center = (top, size, html, at, out, kind = 'rise') => `<div class="abs h" ${A(at, out, 0, kind)} style="left:60px;right:60px;top:${top}px;text-align:center;font-size:${size}px;z-index:5">${html}</div>`;
+const kick = (text, at, out) => `<div class="abs lab" ${A(at, out, 0, 'fade')} style="left:0;top:290px;width:1080px;text-align:center;font-size:30px;letter-spacing:8px;color:${PINK};z-index:5">${text}</div>`;
+// A phone with a real capture of the app, the frame of beta-reel.html.
+const phone = (shot, x, y, w, r, z, at, out) => `<div class="abs" ${A(at, out, r)} style="left:${x}px;top:${y}px;width:${w}px;height:${Math.round((w - 16) * 2.164) + 16}px;border-radius:${w * .13}px;background:#131020;border:8px solid ${INK};box-shadow:14px 14px 0 ${SHADOW};overflow:hidden;z-index:${z}"><img src="shots/app-${shot}.jpg" style="width:100%;display:block"></div>`;
+// A crop of a 585 x 1266 capture, [x0, y0, x1, y1] in capture pixels, w px wide, with one ring.
+const shotCrop = (shot, [x0, y0, x1, y1], x, y, w, r, ring, at, out) => {
+  const k = w / (x1 - x0), h = Math.round((y1 - y0) * k), [rx0, ry0, rx1, ry1] = ring;
+  return `<div class="abs" ${A(at, out, r)} style="left:${x}px;top:${y}px;width:${w + 16}px;height:${h + 16}px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};z-index:4;background:#0B0812">
+    <img src="shots/app-${shot}.jpg" style="position:absolute;left:${-x0 * k}px;top:${-y0 * k}px;width:${585 * k}px;height:${1266 * k}px;max-width:none">
+    <div style="position:absolute;left:${(rx0 - x0) * k}px;top:${(ry0 - y0) * k}px;width:${(rx1 - rx0) * k}px;height:${(ry1 - ry0) * k}px;border:8px solid ${SUN};border-radius:24px;box-shadow:0 0 0 4px ${SHADOW}"></div></div>`;
+};
+// Our own booster (the drawing of lexique-opening.html), no game's product.
+const pack = (x, y, w, r, at, out) => `<div class="abs" ${A(at, out, r)} style="left:${x}px;top:${y}px;width:${w}px;height:${w * 1.55}px;z-index:3;filter:drop-shadow(16px 16px 0 ${SHADOW})">
+  <svg width="100%" height="100%" viewBox="0 0 100 155"><path d="M8 6 L92 6 L96 14 L92 22 L96 30 L92 38 L92 125 L96 133 L92 141 L96 149 L8 149 L4 141 L8 133 L4 125 L8 38 L4 30 L8 22 L4 14 Z" fill="${VIOLET}" stroke="${INK}" stroke-width="3"/>
+  <rect x="8" y="22" width="84" height="8" fill="${INK}" opacity=".9"/><rect x="8" y="125" width="84" height="8" fill="${INK}" opacity=".9"/>
+  <text x="50" y="84" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="40" fill="${INK}">?</text></svg></div>`;
+const tag = (x, y, w, text, fill, r, at, out, size = 76) => st(x, y, w, 150, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:${size}px;color:${DARK};white-space:nowrap">${text}</div>`, { fill, r, z: 6, attrs: A(at, out, r) });
+// Two arrows, one each way, between the two swapped cards.
+const swap = (at, out) => `<svg class="abs" ${A(at, out, 0)} width="220" height="200" viewBox="0 0 220 200" style="left:430px;top:1110px;z-index:6;overflow:visible;filter:drop-shadow(8px 8px 0 ${SHADOW})">
+  <path d="M20 70 H170 M140 40 L180 70 L140 100" fill="none" stroke="${SUN}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M200 140 H50 M80 110 L40 140 L80 170" fill="none" stroke="${DONE}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const B1 = .3, B2 = 2.1, B3 = 3.9, B4 = 5.7, S2 = 9.6, END = 14.2;
+const lineAt = (top, size, html, at) => center(top, size, html, at, S2 - .2);
+const end = (at, line) => `<div class="abs" ${A(at, null, 0, 'rise')} style="left:0;top:0;width:1080px;height:1920px;z-index:5">${closing(620, 120)}
+  <div class="abs h" style="left:60px;right:60px;top:1080px;text-align:center;font-size:56px;line-height:1.2">${line}</div></div>`;
+reel(`${ghosts([[60, 160, 90, -8], [930, 200, 80, 6], [70, 1760, 90, 10], [900, 1780, 100, -6]])}
+  ${reelPath('M-20 1800 C160 1750 300 1870 520 1820 S860 1740 1100 1790')}
+  ${kick('BOOSTZ EST SORTI', .1, S2 - .2)}
+  ${lineAt(360, 92, 'Avant d’ouvrir,', B1)}
+  ${lineAt(470, 92, 'de vendre', B2)}
+  ${lineAt(580, 92, 'ou d’échanger&nbsp;:', B3)}
+  ${lineAt(700, 132, '<span class="grad">regarde la cote.</span>', B4)}
+  ${pack(390, 900, 300, -6, B1 + .2, B2 - .1)}
+  ${back('pokemon', 400, 940, 280, 4, 3, A(B2 + .2, B3 - .1, 4))}${tag(560, 1240, 330, '? €', SUN, -6, B2 + .5, B3 - .1, 96)}
+  ${back('onepiece', 150, 980, 260, -8, 3, A(B3 + .2, B4 - .1, -8))}${back('lorcana', 670, 980, 260, 8, 3, A(B3 + .3, B4 - .1, 8))}${swap(B3 + .6, B4 - .1)}
+  ${shotCrop('vitrine', [27, 352, 558, 600], 100, 930, 864, -1.5, [208, 556, 375, 586], B4 + .4, S2 - .2)}
+  ${tag(180, 1420, 720, 'Sur chaque carte, sa cote', SUN, 2, B4 + 1.2, S2 - .2, 58)}
+  <div class="abs" ${A(B4 + 1.4, S2 - .2, 0, 'fade')} style="left:70px;right:70px;top:1620px;text-align:center;font-family:Exo;font-size:26px;color:rgba(255,255,255,.5);z-index:5">Capture réelle de l’appli BoostZ (compte de test)</div>
+  ${center(340, 96, 'Tes 8 jeux,<br><span class="acc">une seule appli.</span>', S2, END - .2)}
+  ${phone('invest', 70, 720, 330, -8, 6, S2 + .5, END - .2)}${phone('vitrine', 680, 720, 330, 8, 6, S2 + 1, END - .2)}
+  ${phone('accueil', 335, 620, 410, -1, 7, S2 + 1.5, END - .2)}
+  ${center(1560, 34, '<span class="mut">Captures réelles de l’appli BoostZ</span>', S2 + 2, END - .2)}
+  ${end(END, 'Sur Android et sur iPhone.')}`, END + 4);
+</script></body></html>
