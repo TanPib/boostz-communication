@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ 1 chance sur N, cinq propositions</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// Design exploration for type 3 « 1 chance sur N » (16/12/2026): TanPib does
+// not like the casino wheel and asked for five proposals for the « hasard et
+// chance au tirage » part. Each proposal is two Reel stills (1080x1920): its key
+// frame (the moment of tension) and its reveal (the miss, « 1 chance sur 288 »).
+// The top and bottom bands are review notes, not part of the Reel.
+//
+// Example data, real, the same as chance-one-piece-reel.html: Nico Robin manga
+// rare OP18-031, about 1 in 288 boosters (community estimate, Ripster, 2026;
+// Bandai publishes none). Not pulling it in 288 boosters: (1 - 1/288)^288 = 37 %.
+// Each model that shows a fixed structure (a wall of 288 boosters, a ticket of
+// 288 cells) says that even the whole of it can come out empty, so no frame
+// suggests better odds than 1 in 288, nor that a whole case guarantees the card.
+// Prices: TCGplayer market prices (English editions), converted at the ECB rate.
+window.PUB = '2026-12-22';
+const IMG = 'assets/carte-op18-031-robin-manga-tcgp.jpg', PACK = 'assets/sortie-op18-booster.jpg';
+const COL = GAMES.onepiece[1], N = 288;
+// French typography: non-breaking spaces before : ; ? ! % € and inside guillemets.
+const fr = (t) => t.replace(/ ([:;?!%»€])/g, '&nbsp;$1').replace(/« /g, '«&nbsp;').replace(/n° /g, 'n°&nbsp;');
+const CARD_USD = 1147.45, CARD_DAY = '2026-12-16', CASE_USD = 1945.66, CASE_DAY = '2026-12-02';
+const eu0 = (v) => Math.round(v).toLocaleString('fr-FR').replace(/\u202f/g, ' ') + ' €';
+const MISE = fr(eu0(eurDu(CASE_USD, CASE_DAY))), LOT = fr(eu0(eurDu(CARD_USD, CARD_DAY)));
+const MISS = Math.round(100 * Math.pow(1 - 1 / N, N));
+const dm = (d) => d.slice(8, 10) + '/' + d.slice(5, 7);
+const rateFr = (d) => String(tauxDu(d)[1]).replace('.', ',');
+document.head.insertAdjacentHTML('beforeend', `<style>
+  .p { height: 1920px; }
+  .gc { color: ${COL}; }
+</style>`);
+
+// Seeded random, so the heaps and crowds are the same at every render.
+let seed = 7;
+const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+
+// ---- Shared pieces ----
+const note = (n, name, key) => `<div class="abs" style="left:0;top:0;width:1080px;height:108px;background:#0B0812;border-bottom:4px solid rgba(196,181,253,.3);z-index:20"></div>
+  <div class="abs ui" style="left:70px;top:32px;font-size:32px;color:${INK};z-index:21">Proposition ${n} <span class="acc">— ${name}</span></div>
+  <div class="abs lab" style="right:70px;top:42px;font-size:22px;color:${key ? SUN : DONE};z-index:21">${key ? 'IMAGE CLÉ' : 'RÉVÉLATION'}</div>`;
+const motion = (text) => `<div class="abs" style="left:0;top:1712px;width:1080px;height:208px;background:#0B0812;border-top:4px solid rgba(196,181,253,.3);z-index:20"></div>
+  <div class="abs lab" style="left:70px;top:1742px;font-size:20px;color:${VSOFT};z-index:21">LE MOUVEMENT</div>
+  <div class="abs" style="left:70px;right:70px;top:1778px;font-family:Exo;font-weight:600;font-size:29px;line-height:1.35;color:rgba(245,242,251,.86);z-index:21">${fr(text)}</div>`;
+const hdr = () => `<div class="abs" style="left:70px;top:146px;display:flex;align-items:center;gap:22px;z-index:6">${emblemDisc('onepiece', 84)}<div><div class="lab" style="font-size:26px;letter-spacing:6px;color:${COL}">ONE PIECE</div><div class="lab" style="font-size:24px;letter-spacing:5px;color:${VSOFT};margin-top:6px">OP18 · THE DOMINANCE OF GOD</div><div class="lab" style="font-size:21px;letter-spacing:4px;color:rgba(245,242,251,.6);margin-top:6px">MANGA RARE OP18-031 · LA SEULE DU SET</div></div></div>`;
+const line = (top, html, size = 100) => `<div class="abs h" style="left:0;top:${top}px;width:1080px;text-align:center;font-size:${size}px;z-index:6">${fr(html)}</div>`;
+const sub = (top, html, size = 40) => `<div class="abs mut" style="left:0;top:${top}px;width:1080px;text-align:center;font-weight:600;font-size:${size}px;z-index:6">${fr(html)}</div>`;
+const srcAt = (top, html) => `<div class="abs" style="left:70px;right:70px;top:${top}px;text-align:center;font-family:Exo;font-size:22px;line-height:1.4;color:rgba(255,255,255,.5);z-index:6">${fr(html)}</div>`;
+const RATE_SHORT = 'Taux : estimation de la communauté (Ripster, 2026), environ 1 Manga Rare<br>par carton de 12 displays de 24 boosters. Bandai ne publie pas ses taux.';
+const RATE_SRC = 'Taux : estimation de la communauté (Ripster, 2026), environ 1 Manga Rare par carton<br>de 12 displays de 24 boosters ; d’autres l’estiment plus rare. Bandai ne publie pas ses taux.';
+const PRICE_SRC = `Prix de marché TCGplayer, éditions anglaises : carton de 12 displays, ${usd(CASE_USD)} le ${dm(CASE_DAY)} ;<br>Nico Robin manga, ${usd(CARD_USD)} le ${dm(CARD_DAY)}/2026. Taux BCE : ${rateFr(CASE_DAY)} et ${rateFr(CARD_DAY)} € pour 1 $.<br>Visuels officiels Bandai (carte marquée « SAMPLE », via TCGplayer).`;
+// The bottom of every reveal: the stake against the lot, then the sources.
+const money = (top = 1400) => `<div class="abs" style="left:0;top:${top}px;width:1080px;text-align:center;font-family:Exo;font-weight:600;font-size:30px;color:${INK};z-index:6">La mise <span class="h" style="font-size:40px">${MISE}</span> <span class="mut">(288 boosters)</span> · le lot <span class="h gc" style="font-size:40px">${LOT}</span> <span class="mut">(carte anglaise)</span></div>
+  ${srcAt(top + 70, RATE_SRC + '<br>' + PRICE_SRC)}`;
+
+// White sticker outline around any shape (clip-path or transparent PNG): stacked drop shadows.
+const outline = (b) => `drop-shadow(${b}px 0 0 ${INK}) drop-shadow(-${b}px 0 0 ${INK}) drop-shadow(0 ${b}px 0 ${INK}) drop-shadow(0 -${b}px 0 ${INK})`;
+// The real OP18 booster (Bandai's visual). o.clip cuts it (the torn pack).
+const PH = 1000 / 602;
+const pack = (x, y, w, r = 0, z = 2, o = {}) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${w * PH}px;transform:rotate(${r}deg);z-index:${z};filter:${outline(o.b || 6)} drop-shadow(${o.s || 12}px ${o.s || 12}px 0 ${SHADOW})${o.dim ? ' brightness(.45) saturate(.4)' : ''}"><img src="${PACK}" style="width:100%;height:100%;display:block;border-radius:${w * .025}px;${o.clip ? 'clip-path:' + o.clip : ''}"></div>`;
+// The torn edge, as two complementary polygons (percent of the pack).
+const TEETH = 14, tear = (k) => (k % 2 ? 10.5 : 13.5);
+const zig = Array.from({ length: TEETH + 1 }, (_, k) => `${(100 * k / TEETH).toFixed(2)}% ${tear(k)}%`);
+const BOTTOM = `polygon(${zig.join(',')},100% 100%,0 100%)`;
+const TOP = `polygon(0 0,100% 0,${zig.slice().reverse().join(',')})`;
+// A common: a blank grey face, never a named card. stamp: « RATÉ » across its art.
+const commune = (x, y, w, r = 0, z = 2, stamp = false) => { const b = w > 150 ? 8 : 4, s = w > 150 ? 16 : 6; return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${w * 1.4}px;transform:rotate(${r}deg);border:${b}px solid ${INK};border-radius:${w * .06}px;box-shadow:${s}px ${s}px 0 ${SHADOW};background:#3A3150;z-index:${z};overflow:hidden">
+  <div style="position:absolute;left:8%;right:8%;top:7%;height:52%;border-radius:${w * .03}px;background:#4A3F63"></div>
+  <div style="position:absolute;left:8%;right:30%;top:65%;height:6%;border-radius:${w * .02}px;background:#5A4E78"></div>
+  <div style="position:absolute;left:8%;right:14%;top:76%;height:4%;border-radius:${w * .02}px;background:#4A3F63"></div>
+  <div style="position:absolute;left:8%;right:40%;top:84%;height:4%;border-radius:${w * .02}px;background:#4A3F63"></div>
+  ${stamp ? `<div class="h" style="position:absolute;left:0;right:0;top:22%;text-align:center;font-size:${w * .26}px;color:${COL};transform:rotate(-14deg)">RATÉ</div>` : ''}</div>`; };
+const raté = (x, y, w, h, r, size = 100) => st(x, y, w, h, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:${size}px;color:${DARK}">Raté.</div>`, { fill: COL, r, z: 9 });
+// A sticker block in the game colour, for the honest figure.
+const block = (x, y, w, h, html, r = -2, size = 38) => st(x, y, w, h, `<div style="display:flex;align-items:center;justify-content:center;height:100%;font-family:Exo;font-weight:600;font-size:${size}px;line-height:1.32;color:${DARK};text-align:center;padding:0 20px">${fr(html)}</div>`, { fill: COL, r, z: 8 });
+// Speed marks, drawn in empty space only.
+const arcs = (list) => list.map(([x, y, w, h, d]) => `<svg class="abs" width="${w}" height="${h}" style="left:${x}px;top:${y}px;overflow:visible;z-index:3"><path d="${d}" fill="none" stroke="rgba(245,242,251,.55)" stroke-width="8" stroke-linecap="round"/></svg>`).join('');
+const gh = ghosts([[935, 140, 64, 8]]);
+
+// ======================= 1. L'ouverture =======================
+const fan = [-26, -12, 2, 16].map((a, i) => `<div class="abs" style="left:${195}px;top:${760}px;width:230px;height:322px;transform-origin:50% 100%;transform:rotate(${a}deg);z-index:1">${commune(0, 0, 230, 0, 1)}</div>`).join('');
+const s1a = `${note(1, 'L’ouverture', true)}${gh}${hdr()}
+  ${line(290, `Booster <span class="gc">1</span> sur 288.`)}
+  ${sub(410, 'La dernière carte, c’est la case rare.')}
+  ${fan}
+  ${pack(130, 880, 360, -4, 3, { clip: BOTTOM })}
+  <div class="abs" style="left:150px;top:720px;width:360px;height:${360 * PH}px;transform:rotate(-16deg);z-index:3">${pack(0, 0, 360, 0, 3, { clip: TOP })}</div>
+  <div class="abs" style="left:640px;top:610px;width:330px;height:462px;perspective:1300px;z-index:4"><div style="width:100%;height:100%;transform:rotateY(-62deg) rotateZ(5deg);border:8px solid ${INK};border-radius:20px;overflow:hidden;box-shadow:0 0 0 12px ${COL},16px 16px 0 ${SHADOW}"><img src="assets/dos-onepiece.svg" style="width:100%;height:100%;display:block;object-fit:cover"></div></div>
+  ${arcs([[960, 640, 80, 400, 'M10 20 Q70 200 10 380'], [585, 700, 60, 300, 'M50 10 Q0 150 50 290']])}
+  <div class="abs lab" style="left:600px;top:1130px;width:410px;text-align:center;font-size:24px;color:${COL};z-index:6">LA CASE RARE…</div>
+  ${srcAt(1580, RATE_SHORT)}
+  ${motion('Le vrai booster OP18 se déchire, les cartes sortent en éventail, la dernière se retourne… commune. Puis le même geste en accéléré, 288 fois, avec le compteur des boosters.')}`;
+
+// The heap of 287 torn wrappers (a few dozen drawn, the count says the rest).
+seed = 11;
+const heap = Array.from({ length: 38 }, () => {
+  const x = 60 + rnd() * 380, rel = (x + 55 - 300) / 260, top = 1110 - (1 - rel * rel) * 380;
+  const y = top + rnd() * (1110 - top) - 120;
+  return [x, y, (rnd() - .5) * 90];
+}).sort((a, b) => a[1] - b[1]).map(([x, y, r]) => pack(x, y, 110, r, 2, { clip: BOTTOM, b: 4, s: 6 })).join('');
+const s1b = `${note(1, 'L’ouverture', false)}${gh}${hdr()}
+  ${line(290, `1 chance <span class="gc">sur 288.</span>`)}
+  ${sub(410, 'Booster 288 sur 288… toujours pas.')}
+  ${heap}
+  <div class="abs h" style="left:60px;top:1230px;width:500px;text-align:center;font-size:44px;z-index:6">288 <span class="mut" style="font-family:Exo;font-weight:600;font-size:32px">boosters ouverts</span></div>
+  ${commune(640, 560, 330, 4, 3)}
+  <div class="abs lab" style="left:660px;top:520px;width:310px;text-align:center;font-size:22px;color:${VSOFT};z-index:6">LA CASE RARE</div>
+  ${raté(610, 960, 380, 150, -5)}
+  ${block(560, 1150, 470, 190, `Et ça finit comme ça<br>${MISS} % du temps.`, 2, 36)}
+  ${money(1400)}
+  ${motion('Le compteur file de 1 à 288, les emballages s’empilent à gauche ; la toute dernière carte se retourne au ralenti : commune. « Raté. » se colle dessus.')}`;
+
+// ======================= 2. Le mur de boosters =======================
+const COLS = 24, ROWS = 12, TW = 36, TH = 60, GX = 3, GY = 5, X0 = (1080 - (COLS * (TW + GX) - GX)) / 2, Y0 = 560;
+const PICK = [7, 13], NEXT = [7, 12], WIN = [2, 20];
+const cell = (r, c) => [X0 + c * (TW + GX), Y0 + r * (TH + GY)];
+const tile = (r, c, o = {}) => { const [x, y] = cell(r, c); return `<div class="abs" style="left:${x}px;top:${y}px;width:${TW}px;height:${TH}px;border:2px solid ${o.ring || 'rgba(245,242,251,.7)'};border-radius:4px;overflow:hidden;z-index:${o.z || 2};transform:${o.tf || 'none'};box-shadow:${o.sh || 'none'};${o.dim ? 'filter:brightness(.35) saturate(.3);' : ''}"><img src="${PACK}" style="width:100%;height:100%;display:block;object-fit:cover"></div>`; };
+const wall = (fn) => { let h = ''; for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) h += fn(r, c); return h; };
+// A pointing hand, drawn as a sticker (glove), fingertip at its top-left corner + (38, 0).
+const hand = (x, y, s, r = 0) => `<svg class="abs" width="${s}" height="${s * 1.3}" viewBox="0 0 100 130" style="left:${x}px;top:${y}px;overflow:visible;transform:rotate(${r}deg);transform-origin:38% 0;filter:drop-shadow(10px 10px 0 ${SHADOW});z-index:9"><g stroke="${INK}" stroke-width="5" stroke-linejoin="round">
+  <rect x="28" y="2" width="22" height="70" rx="11" fill="${VSOFT}"/>
+  <rect x="48" y="44" width="20" height="38" rx="10" fill="${VSOFT}"/><rect x="64" y="50" width="19" height="34" rx="9.5" fill="${VSOFT}"/>
+  <path d="M20 66 Q20 52 30 56 L84 66 Q90 70 88 86 L84 104 Q80 114 68 114 L36 114 Q22 114 18 100 Z" fill="${VSOFT}"/>
+  <path d="M28 76 Q8 66 6 80 Q8 92 26 98" fill="${VSOFT}"/>
+  <rect x="26" y="108" width="58" height="22" rx="5" fill="${VIOLET}"/></g></svg>`;
+const s2a = (() => {
+  const [px, py] = cell(...PICK), [nx, ny] = cell(...NEXT);
+  return `${note(2, 'Le mur de boosters', true)}${gh}${hdr()}
+  ${line(290, `Lequel <span class="gc">tu prends ?</span>`)}
+  ${sub(410, '12 displays de 24 : le carton entier, 288 boosters.')}
+  ${wall((r, c) => (r === PICK[0] && (c === PICK[1] || c === NEXT[1])) ? '' : tile(r, c))}
+  ${tile(...NEXT, { z: 5, tf: 'translateY(-14px) scale(1.6) rotate(-5deg)', ring: INK, sh: `6px 6px 0 ${SHADOW}` })}
+  ${tile(...PICK, { z: 6, tf: 'translateY(-30px) scale(2.4) rotate(6deg)', ring: INK, sh: `8px 8px 0 ${SHADOW}` })}
+  <svg class="abs" width="1080" height="1920" style="left:0;top:0;z-index:7;overflow:visible"><path d="M${nx + 4} ${ny - 40} Q${nx - 20} ${py - 190} ${px + 18} ${py - 100}" fill="none" stroke="rgba(196,181,253,.8)" stroke-width="8" stroke-dasharray="14 16" stroke-linecap="round"/></svg>
+  ${hand(px + 18 - .39 * 170, py + 96, 170, -10)}
+  ${srcAt(1420, 'À l’échelle : un carton OP18, 12 displays de 24 boosters.<br>' + RATE_SHORT)}
+  ${motion('La caméra glisse sur le mur des 288 boosters (le vrai visuel OP18). La main hésite, revient, change d’avis, puis tire le voisin du booster qu’elle visait.')}`;
+})();
+const s2b = (() => {
+  const [px, py] = cell(...PICK), [wx, wy] = cell(...WIN);
+  return `${note(2, 'Le mur de boosters', false)}${gh}${hdr()}
+  ${line(290, `1 chance <span class="gc">sur 288.</span>`)}
+  ${sub(410, 'Ton booster : raté. Elle était ailleurs.')}
+  ${wall((r, c) => (r === PICK[0] && c === PICK[1]) || (r === WIN[0] && c === WIN[1]) ? '' : tile(r, c, { dim: true }))}
+  ${tile(...WIN, { z: 5, ring: COL, sh: `0 0 0 6px ${COL},6px 6px 0 ${SHADOW}`, tf: 'scale(1.25)' })}
+  ${card(IMG, wx - 190, wy - 70, 150, -6, 8)}
+  ${commune(px - 30, py - 70, 100, 6, 8, true)}
+  ${st(px - 310, py - 50, 250, 90, `<div class="ui" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:36px;color:${INK}">Toi&nbsp;: raté</div>`, { fill: '#1D1730', r: 3, z: 9 })}
+  ${st(wx - 470, wy + 10, 250, 90, `<div class="ui" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:36px;color:${COL}">Elle&nbsp;: là</div>`, { fill: '#1D1730', r: -3, z: 9 })}
+  ${block(150, 1160, 780, 150, `Et même le mur entier : ${MISS} % de chances<br>qu’elle n’y soit pas.`, -1, 36)}
+  ${money(1385)}
+  ${motion('Le booster choisi s’ouvre : une commune, « RATÉ ». Le mur s’assombrit d’un coup, un seul booster s’allume, loin, et la Robin en sort. Le mur entier reste en fond pour l’échelle.')}`;
+})();
+
+// ======================= 3. La pince =======================
+// The machine's glass box, the pile of 288 cards face down (a few dozen drawn).
+const MX = 150, MY = 500, MW = 780, MH = 790, GXX = MX + 34, GYY = MY + 120, GW = MW - 68, GHH = MH - 154;
+seed = 23;
+const pile = Array.from({ length: 46 }, () => {
+  const x = GXX + 10 + rnd() * (GW - 140), rel = (x + 60 - (GXX + GW / 2)) / (GW / 2), top = GYY + GHH - 60 - (1 - rel * rel * .8) * 190;
+  return [x, top + rnd() * (GYY + GHH - top - 120), (rnd() - .5) * 110];
+}).sort((a, b) => a[1] - b[1]).map(([x, y, r]) => back('onepiece', x, y, 112, r, 2)).join('');
+const machine = (inner) => `${st(MX, MY, MW, MH, '', { fill: '#2A1F48', z: 1 })}
+  <div class="abs lab" style="left:${MX + 44}px;top:${MY + 46}px;font-size:24px;color:${INK};z-index:3">288 CARTES <span class="mut">· À L’ÉCHELLE</span></div>
+  <div class="abs" style="left:${GXX}px;top:${GYY}px;width:${GW}px;height:${GHH}px;background:#120E1E;border:5px solid ${INK};border-radius:20px;overflow:hidden;z-index:2">
+    <div style="position:absolute;left:0;top:${GHH - 26}px;width:100%;height:26px;background:#2A1F48"></div></div>
+  <div class="abs" style="left:${GXX}px;top:${GYY}px;width:${GW}px;height:${GHH}px;border-radius:20px;overflow:hidden;z-index:2">${pile.replace(/left:(\d+(\.\d+)?)px;top:(\d+(\.\d+)?)px/g, (m, x, _, y) => `left:${x - GXX}px;top:${y - GYY}px`)}${inner}</div>
+  <div class="abs" style="left:${GXX + 30}px;top:${GYY + 20}px;width:${GW - 60}px;height:16px;background:${INK};border-radius:8px;box-shadow:6px 6px 0 ${SHADOW};z-index:4"></div>
+`;
+// The claw (local coordinates inside the glass): carriage on the rail, cable, head, three prongs.
+const claw = (cx, headY, open, held = '') => `<svg class="abs" width="${GW}" height="${GHH}" style="left:0;top:0;overflow:visible;z-index:6;filter:drop-shadow(8px 8px 0 ${SHADOW})"><g stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="${cx - 46}" y="20" width="92" height="44" rx="10" fill="${VIOLET}"/>
+  <line x1="${cx}" y1="64" x2="${cx}" y2="${headY}" stroke-width="7"/>
+  <path d="M${cx - 18} ${headY + 40} L${cx - 22 - open} ${headY + 96} L${cx - 6 - open * .6} ${headY + 140}" fill="none" stroke="${INK}" stroke-width="13"/>
+  <path d="M${cx + 18} ${headY + 40} L${cx + 22 + open} ${headY + 96} L${cx + 6 + open * .6} ${headY + 140}" fill="none" stroke="${INK}" stroke-width="13"/>
+  <path d="M${cx - 18} ${headY + 40} L${cx - 22 - open} ${headY + 96} L${cx - 6 - open * .6} ${headY + 140}" fill="none" stroke="${VSOFT}" stroke-width="5"/>
+  <path d="M${cx + 18} ${headY + 40} L${cx + 22 + open} ${headY + 96} L${cx + 6 + open * .6} ${headY + 140}" fill="none" stroke="${VSOFT}" stroke-width="5"/>
+  <rect x="${cx - 40}" y="${headY}" width="80" height="48" rx="14" fill="${VSOFT}"/><circle cx="${cx}" cy="${headY + 24}" r="9" fill="${VIOLET}"/></g></svg>${held}`;
+const lot = (x, y) => `${card(IMG, x, y, 130, 7, 10)}<div class="abs lab" style="left:${x - 200}px;top:${MY + 48}px;width:180px;text-align:right;font-size:24px;color:${COL};z-index:10">LE LOT</div>`;
+const s3a = `${note(3, 'La pince', true)}${gh}${hdr()}
+  ${line(290, `Elle est <span class="gc">là-dedans.</span>`)}
+  ${sub(410, 'Une Robin, 287 communes. 1 essai = 1 booster.')}
+  ${machine(claw(GW / 2 + 40, 330, 26, `<div class="abs" style="left:${GW / 2 + 40 - 52}px;top:${450}px;z-index:5">${back('onepiece', 0, 0, 104, -12, 5)}</div>`))}
+  ${lot(830, 486)}
+  ${srcAt(1350, RATE_SHORT)}
+  ${motion('La pince glisse sur son rail au-dessus du tas de 288 cartes face cachée, hésite, descend, se referme sur une carte… et la remonte en tremblant.')}`;
+const s3b = `${note(3, 'La pince', false)}${gh}${hdr()}
+  ${line(290, `1 chance <span class="gc">sur 288.</span>`)}
+  ${sub(410, 'En moyenne, 288 essais pour la sortir.')}
+  ${machine(claw(GW / 2 - 60, 90, 6, `<div class="abs" style="left:${GW / 2 - 60 - 84}px;top:${200}px;z-index:5">${commune(0, 0, 168, 6, 5, true)}</div>`))}
+  ${raté(570, 780, 330, 136, -5, 90)}
+  ${lot(830, 486)}
+  ${block(170, 1255, 740, 130, `Même après 288 essais :<br>${MISS} % de chances de repartir sans.`, -1, 34)}
+  ${money(1420)}
+  ${motion('La pince remonte, la carte pivote face à nous : une commune, « RATÉ ». Le compteur « Essai 1 / 288 » se met à défiler, la pince replonge en accéléré.')}`;
+
+// ======================= 4. La carte à gratter =======================
+const GC = 18, GR = 16, CS = 40, CG = 3, TX = 114, TY = 500, TWD = GC * (CS + CG) - CG + 80, GX0 = TX + 40, GY0 = TY + 150;
+const ME = [7, 10];   // case 137 (7 x 18 + 10 + 1)
+const foil = 'linear-gradient(135deg,#ADA6BF 0%,#E8E5F0 45%,#9F98B3 55%,#D5D1E0 100%)';
+const cellAt = (r, c) => [GX0 + c * (CS + CG), GY0 + r * (CS + CG)];
+const ticket = (fn, head) => { let h = ''; for (let r = 0; r < GR; r++) for (let c = 0; c < GC; c++) h += fn(r, c, ...cellAt(r, c)); return `${st(TX, TY, TWD, 150 + GR * (CS + CG) - CG + 40, '', { fill: COL, z: 1, r: 0 })}${head}${h}`; };
+const tHead = `<div class="abs" style="left:${TX + 40}px;top:${TY + 30}px;width:${TWD - 260}px;z-index:3;color:${DARK}">
+  <div class="h" style="font-size:56px">Carte à gratter</div>
+  <div class="lab" style="font-size:20px;letter-spacing:3px;margin-top:8px">288 CASES · 1 CASE = 1 BOOSTER</div></div>
+  ${card(IMG, TX + TWD - 180, TY - 14, 136, 6, 6)}
+  <div class="abs lab" style="left:${TX + TWD - 350}px;top:${TY + 104}px;width:150px;text-align:right;font-size:20px;letter-spacing:3px;color:${DARK};z-index:3">LE LOT</div>`;
+const scratched = (x, y, c = 'rgba(245,242,251,.32)') => `<div class="abs" style="left:${x}px;top:${y}px;width:${CS}px;height:${CS}px;border-radius:7px;background:#241C38;border:2px solid ${DARK};z-index:2;display:flex;align-items:center;justify-content:center;font-family:'DM Sans';font-weight:700;font-size:28px;color:${c}">×</div>`;
+const foilCell = (x, y) => `<div class="abs" style="left:${x}px;top:${y}px;width:${CS}px;height:${CS}px;border-radius:7px;background:${foil};border:2px solid ${DARK};z-index:2"></div>`;
+seed = 31;
+const flakes = (cx, cy) => Array.from({ length: 14 }, () => { const a = rnd() * 6.28, d = 40 + rnd() * 110, s = 8 + rnd() * 12; return `<div class="abs" style="left:${cx + Math.cos(a) * d}px;top:${cy + Math.sin(a) * d * .7}px;width:${s}px;height:${s * .7}px;background:${foil};border:2px solid ${DARK};border-radius:3px;transform:rotate(${rnd() * 90}deg);z-index:7"></div>`; }).join('');
+const coin = (x, y, d, r) => `<svg class="abs" width="${d}" height="${d}" viewBox="0 0 100 100" style="left:${x}px;top:${y}px;overflow:visible;transform:rotate(${r}deg);filter:drop-shadow(10px 10px 0 ${SHADOW});z-index:9"><g stroke="${INK}" stroke-width="4">
+  <ellipse cx="50" cy="50" rx="46" ry="40" fill="#E0B92E"/><ellipse cx="50" cy="44" rx="46" ry="40" fill="${SUN}"/><ellipse cx="50" cy="44" rx="32" ry="27" fill="none" stroke="#C99A1E" stroke-width="4"/></g>
+  <text x="50" y="58" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="40" fill="#B5861A">€</text></svg>`;
+const s4a = (() => {
+  const [mx, my] = cellAt(...ME);
+  return `${note(4, 'La carte à gratter', true)}${gh}${hdr()}
+  ${line(290, `Gratte <span class="gc">une case.</span>`)}
+  ${sub(410, 'Chaque case : 1 chance sur 288.')}
+  ${ticket((r, c, x, y) => r === ME[0] && c === ME[1] ? '' : foilCell(x, y), tHead)}
+  <div class="abs" style="left:${mx - 9}px;top:${my - 9}px;width:${CS + 18}px;height:${CS + 18}px;border-radius:9px;background:#241C38;border:4px solid ${INK};z-index:6;overflow:hidden;transform:scale(1.5)">
+    <div style="position:absolute;left:0;top:0;width:100%;height:100%;background:${foil};clip-path:polygon(55% 0,100% 0,100% 100%,30% 100%)"></div>
+    <div class="h" style="position:absolute;left:4px;top:12px;font-size:22px;color:${INK}">RA</div></div>
+  ${flakes(mx + 20, my + 20)}
+  ${coin(mx + 40, my - 40, 170, 24)}
+  ${srcAt(1440, RATE_SHORT)}
+  ${motion('Une pièce gratte la case 137 en gros plan, la pellicule argentée s’arrache par éclats ; on devine des lettres sous l’argent… La caméra tient le suspense une seconde de trop.')}`;
+})();
+const s4b = (() => {
+  const [mx, my] = cellAt(...ME);
+  return `${note(4, 'La carte à gratter', false)}${gh}${hdr()}
+  ${line(290, `1 chance <span class="gc">sur 288.</span>`)}
+  ${sub(410, '288 cases grattées. Rien.')}
+  ${ticket((r, c, x, y) => scratched(x, y), tHead)}
+  <div class="abs" style="left:${mx - 9}px;top:${my - 9}px;width:${CS + 18}px;height:${CS + 18}px;border-radius:9px;border:5px solid ${INK};z-index:6;transform:scale(1.4)"></div>
+  ${st(150, 1000, 380, 170, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%"><div class="lab" style="font-size:22px;color:${VSOFT}">TA CASE</div><div class="h" style="font-size:96px;color:${COL}">RATÉ</div></div>`, { fill: '#1D1730', r: -4, z: 9 })}
+  ${block(160, 1196, 760, 140, `Tout gratter ne suffit pas :<br>ça finit comme ça ${MISS} % du temps.`, -1, 34)}
+  ${money(1410)}
+  ${motion('« RATÉ » sous ta case. Puis les 287 autres se grattent toutes seules en vague, de haut en bas, avec le son de la pièce : que des croix. Le ticket entier ne garantit rien.')}`;
+})();
+
+// ======================= 5. La file d'attente =======================
+// A pawn: a collector seen from the side, flat fill, white outline, hard shadow.
+const PAWN = ['#8E7FC9', '#6E86C9', '#B07AA8', '#5E9C8C', '#A38F6E', '#7A6FA8'];
+const pawn = (x, y, h, fill, o = {}) => { const w = h * .62; return `<svg class="abs" width="${w}" height="${h}" viewBox="0 0 62 100" style="left:${x}px;top:${y}px;overflow:visible;z-index:${o.z || 3};${o.sh === false ? '' : `filter:drop-shadow(${h / 22}px ${h / 22}px 0 ${SHADOW})`};${o.op ? 'opacity:' + o.op : ''}"><g stroke="${INK}" stroke-width="${o.sw || 4}" stroke-linejoin="round">
+  <path d="M8 98 Q8 50 31 46 Q54 50 54 98 Z" fill="${fill}"/><circle cx="31" cy="25" r="19" fill="${fill}"/>${o.hold || ''}</g></svg>`; };
+const s5a = (() => {
+  // Two rows behind (smaller, fainter) zig-zag away between the belts; the front row reaches the counter.
+  let back = '';
+  [[630, 80, .45, 15, 70], [730, 115, .7, 11, 40]].forEach(([y, h, op, n, x0], k) => { for (let i = 0; i < n; i++) back += pawn(x0 + i * (930 / n), y, h, PAWN[(i + k) % 6], { op, z: 2, sw: 4 }); });
+  const belt = (y) => `<div class="abs" style="left:60px;top:${y}px;width:960px;height:10px;background:${VIOLET};border:3px solid ${INK};border-radius:5px;z-index:2"></div>`;
+  // A queue number on each body, like a ticket.
+  const bib = (x, y, h, html, fill, color) => `<div class="abs" style="left:${x + .15 * h}px;top:${y + .6 * h}px;width:${.32 * h}px;height:${.2 * h}px;background:${fill};border:4px solid ${INK};border-radius:10px;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;color:${color}">${html}</div>`;
+  let front = '';
+  [140, 139, 138, 137].forEach((n, i) => {
+    const me = n === 137, h = me ? 360 : 320, x = 50 + i * 190, y = 1210 - h;
+    front += pawn(x, y, h, me ? COL : PAWN[i % 6], { z: me ? 6 : 4, sw: 3 });
+    front += me ? bib(x, y, h, `<div class="h" style="font-size:44px">TOI</div><div class="lab" style="font-size:18px;letter-spacing:2px">N° 137</div>`, INK, DARK)
+      : bib(x, y, h, `<div class="h" style="font-size:34px">${n}</div>`, '#2A1F48', 'rgba(245,242,251,.75)');
+  });
+  return `${note(5, 'La file d’attente', true)}${gh}${hdr()}
+  ${line(290, `288 <span class="gc">collectionneurs.</span>`)}
+  ${sub(410, 'Un booster chacun. Toi, t’es le n° 137.')}
+  ${back}${belt(715)}${belt(855)}
+  ${front}
+  ${st(850, 830, 180, 380, `<div style="display:flex;flex-direction:column;align-items:center;height:100%;padding-top:24px"><div class="lab" style="font-size:18px;letter-spacing:3px;color:${VSOFT}">COMPTOIR</div></div>`, { fill: '#2A1F48', z: 5 })}
+  ${pack(888, 900, 100, 6, 7, { b: 4, s: 6 })}
+  <div class="abs" style="left:0;top:1214px;width:1080px;height:8px;background:rgba(245,242,251,.25);z-index:2"></div>
+  ${srcAt(1300, RATE_SHORT)}
+  ${motion('Plan serré : la file avance d’un pas à chaque booster ouvert au comptoir, on entend « raté… raté… ». Toi, n° 137, tu arrives au comptoir. Puis la caméra recule pour montrer les 288.')}`;
+})();
+const s5b = (() => {
+  // Wide shot: the 288 in a serpentine, 12 rows of 24, each holding a grey card; one holds her.
+  const R5 = 12, C5 = 24, PW = 30, PHh = 48, SX = 66, SY = 560, DX = 39.5, DY = 62;
+  const pos = (k) => { const r = Math.floor(k / C5), i = k % C5, c = r % 2 ? C5 - 1 - i : i; return [SX + c * DX, SY + r * DY]; };
+  const WINK = 57, MEK = 136;
+  let h = '';
+  for (let r = 0; r < R5 - 1; r++) h += `<div class="abs" style="left:${SX - 10}px;top:${SY + r * DY + PHh + 4}px;width:${C5 * DX - 10}px;height:6px;background:${VIOLET};opacity:.7;border-radius:3px;z-index:2"></div>`;
+  for (let k = 0; k < 288; k++) {
+    const [x, y] = pos(k);
+    if (k === WINK || k === MEK) continue;
+    h += pawn(x, y, PHh, PAWN[k % 6], { z: 3, sw: 5, sh: false, op: .55 });
+  }
+  const [wx, wy] = pos(WINK), [mx, my] = pos(MEK);
+  h += pawn(wx - 8, wy - 14, 64, COL, { z: 6, sw: 5, hold: '' });
+  h += pawn(mx - 8, my - 14, 64, INK, { z: 6, sw: 5 });
+  return `${note(5, 'La file d’attente', false)}${gh}${hdr()}
+  ${line(290, `1 chance <span class="gc">sur 288.</span>`)}
+  ${sub(410, 'Sur 288, en moyenne un seul repart avec.')}
+  ${h}
+  ${card(IMG, wx + 40, wy - 150, 120, 8, 8)}
+  ${st(wx - 380, wy - 120, 340, 100, `<div class="ui" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:36px;color:${COL}">${fr('Le n° 58 l’a eue.')}</div>`, { fill: '#1D1730', r: -3, z: 9 })}
+  ${st(mx - 140, my + 90, 330, 110, `<div class="ui" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:38px;color:${INK}">${fr('Toi, n° 137 : raté')}</div>`, { fill: '#1D1730', r: -3, z: 9 })}
+  ${block(170, 1320, 740, 120, `Et ${MISS} % du temps, personne ne l’a.`, -1, 36)}
+  ${money(1470)}
+  ${motion('Dézoom : la file entière serpente, chacun ouvre son booster : que des communes… sauf un point, loin devant : le n° 58 brandit la Robin. Ta silhouette blanche s’éteint avec les autres.')}`;
+})();
+
+carousel([['1-ouverture-cle', s1a], ['1-ouverture-revelation', s1b], ['2-mur-cle', s2a], ['2-mur-revelation', s2b],
+  ['3-pince-cle', s3a], ['3-pince-revelation', s3b], ['4-gratter-cle', s4a], ['4-gratter-revelation', s4b],
+  ['5-file-cle', s5a], ['5-file-revelation', s5b]]);
+</script></body></html>
