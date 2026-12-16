@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ protège ta collection, les pochettes</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-02-11';
+// Protège ta collection, the sleeves (thu. 11/02/2027, 18:00): single (play)
+// sleeve, perfect fit (inner) sleeve, double sleeving, the Japanese size for
+// Yu-Gi-Oh!, and which one for what. Copied from protege-yugioh.html (the
+// redesigned type 18). Every card and sleeve is drawn at its true proportions
+// with the app's own card backs; no product shown, no brand recommended (the
+// makers are only quoted for their sizes). Sources read on 16/12/2026:
+// - card sizes: standard about 63 x 88 mm (Pokémon, One Piece, Dragon Ball...),
+//   small 59 x 86 mm (Yu-Gi-Oh!): torecamap.co.jp, « トレカのサイズまとめ »;
+//   tcgstacked.com, « Yu-Gi-Oh! Sleeves and Card Sizes » (2026); Magic,
+//   Pokémon and Lorcana in standard sleeves: dragonshield.com (standard sleeves).
+//   Makers' sizes differ by a millimetre (66 x 91 or 66 x 92 for a standard
+//   sleeve), hence the « environ » and the tip to read the box.
+// - standard (play) sleeve 66 x 91 mm, for cards up to 64 x 89 mm; inner sleeve
+//   64 x 89 mm, an exact fit for standard cards: Gamegenic product sheets
+//   (Prime Sleeves, Inner Sleeves, Prime Double Sleeving Pack), as listed by
+//   miniaturemarket.com and asmodee.co.uk.
+// - double sleeving: the card goes into the inner sleeve with the sleeve's
+//   opening down, then into the outer sleeve opening up, so dust entering the
+//   top never reaches the card: draftsim.com, « How to Double Sleeve » (updated
+//   06/04/2026); ultimateguard.com, « Everything you need to know about
+//   Double-Sleeving ».
+// - Yu-Gi-Oh!: Japanese size sleeve 62 x 89 mm (gamegenic.com), inner sleeve
+//   60 x 87 mm (ultimateguard.com), as in the Yu-Gi-Oh! episode (10/01/2027).
+// - soft « penny » sleeves: up to 2-5/8 x 3-5/8 in (66,7 x 92,1 mm), clear
+//   polypropylene, no PVC, fit a toploader: ultrapro.com (Soft Trading Card
+//   Penny Sleeves, 81126), asmodee.ca. The sleeve first, then the toploader:
+//   ultrapro.com toploader guide, as in the base template.
+// - grading: each card in a clear penny sleeve, then a semi-rigid holder; no
+//   toploader, no opaque sleeve: psacard.com, « PSA Shipping Guide ».
+const K = 4.4; // px per millimetre on the size slides
+const backMm = (game, x, y, wmm, hmm, k, r = 0, z = 2) => `<div class="abs" style="left:${x}px;top:${y}px;width:${wmm * k}px;height:${hmm * k}px;transform:rotate(${r}deg);border:6px solid ${INK};border-radius:${wmm * k * .06}px;overflow:hidden;box-shadow:12px 12px 0 ${SHADOW};z-index:${z}"><img src="assets/dos-${game}.svg" style="width:100%;height:100%;display:block;object-fit:cover"></div>`;
+// A sleeve drawn around a card of cw x ch mm, the sleeve sw x sh mm, its
+// opening (top or bottom) left as a gap in the outline.
+const sleeveMm = (x, y, cw, ch, sw, sh, k, color, z, open = 'top') => sleevePx(x - (sw - cw) / 2 * k, y - (sh - ch) / 2 * k, sw * k, sh * k, color, z, open);
+// The sleeve itself: an outline open on one short side (the sleeve's mouth).
+const sleevePx = (L, T, W, H, color, z, open) => { const r = 18, o = 2.5;
+  const d = open === 'top'
+    ? `M${o} ${o} L${o} ${H - r} Q${o} ${H - o} ${r} ${H - o} L${W - r} ${H - o} Q${W - o} ${H - o} ${W - o} ${H - r} L${W - o} ${o}`
+    : `M${o} ${H - o} L${o} ${r} Q${o} ${o} ${r} ${o} L${W - r} ${o} Q${W - o} ${o} ${W - o} ${r} L${W - o} ${H - o}`;
+  return `<svg class="abs" width="${W}" height="${H}" style="left:${L}px;top:${T}px;overflow:visible;z-index:${z}"><path d="${d}" fill="${color}" fill-opacity=".16" stroke="${color}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`; };
+// A dimension line, as on a technical drawing: ticks at both ends, its label.
+const dimH = (x, y, w, label, color) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:4px;background:${color};z-index:8"><div class="abs" style="left:-2px;top:-12px;width:4px;height:28px;background:${color}"></div><div class="abs" style="right:-2px;top:-12px;width:4px;height:28px;background:${color}"></div>
+  <div class="abs ui" style="left:0;width:${w}px;top:-50px;text-align:center;font-size:28px;color:${color};white-space:nowrap">${label}</div></div>`;
+const dimV = (x, y, h, label, color, side = 'right') => `<div class="abs" style="left:${x}px;top:${y}px;width:4px;height:${h}px;background:${color};z-index:8"><div class="abs" style="left:-12px;top:-2px;width:28px;height:4px;background:${color}"></div><div class="abs" style="left:-12px;bottom:-2px;width:28px;height:4px;background:${color}"></div>
+  <div class="abs ui" style="${side === 'right' ? 'left:22px' : 'right:22px'};top:${h / 2 - 22}px;font-size:28px;color:${color};white-space:nowrap">${label}</div></div>`;
+const tip = (y, h, text, fill, r = 1, size = 35) => st(70, y, 940, h, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 46px;font-size:${size}px;line-height:1.3;color:${DARK}">${text}</div>`, { fill, r, z: 3 });
+const lab = (x, y, text, color, size = 24, align = 'left', w = 0) => `<div class="abs lab" style="left:${x}px;top:${y}px;${w ? `width:${w}px;` : ''}text-align:${align};white-space:nowrap;font-size:${size}px;color:${color};z-index:9">${text}</div>`;
+const side = (x, y, rows) => `<div class="abs" style="left:${x}px;top:${y}px;z-index:9">${rows.map(([k, v, c], i) => `<div class="lab" style="font-size:24px;color:${c};margin-top:${i ? 40 : 0}px">${k}</div><div class="h" style="font-size:46px;margin-top:6px">${v}</div>`).join('')}</div>`;
+// The cover (the redesigned type 18): a sleeved card in a rigid toploader, a
+// binder page behind, a shield sticker.
+const shield = (x, y, s, fill, r = 0) => `<svg class="abs" width="${s}" height="${s * 1.12}" viewBox="0 0 100 112" style="left:${x}px;top:${y}px;overflow:visible;transform:rotate(${r}deg);filter:drop-shadow(12px 12px 0 ${SHADOW});z-index:6">
+  <path d="M50 5 L90 19 L90 52 Q90 86 50 106 Q10 86 10 52 L10 19 Z" fill="${fill}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M50 16 L80 26.5 L80 52 Q80 78 50 94 Z" fill="#fff" opacity=".22"/>
+  <path d="M31 55 L45 69 L71 41" fill="none" stroke="${DARK}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const toploader = (x, y, w, game, r) => { const h = w * 1.36, cw = w - 64, ch = cw * 1.4;
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);z-index:4">
+  <div class="abs" style="inset:0;border:6px solid ${INK};border-radius:22px;background:rgba(196,181,253,.20);box-shadow:14px 14px 0 ${SHADOW}"></div>
+  <div class="abs" style="left:${w / 2 - 34}px;top:-2px;width:68px;height:24px;border-radius:0 0 34px 34px;background:#131020;border:6px solid ${INK};border-top:none"></div>
+  <div class="abs" style="left:24px;top:30px;width:${cw + 16}px;height:${ch + 26}px;border:4px solid ${SUN};border-radius:14px;background:rgba(252,211,77,.14)"></div>
+  ${back(game, 32, 50, cw, 0, 2)}
+  <div class="abs" style="left:-6px;top:${h * .18}px;width:${w + 12}px;height:46px;background:rgba(255,255,255,.22);transform:rotate(-28deg);z-index:3"></div>
+  <div class="abs" style="left:-6px;top:${h * .18 + 64}px;width:${w + 12}px;height:16px;background:rgba(255,255,255,.18);transform:rotate(-28deg);z-index:3"></div></div>`; };
+const binderPage = (x, y, w, games, r) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;padding:20px 20px 20px 54px;border:6px solid ${INK};border-radius:26px;background:#1D1730;box-shadow:14px 14px 0 ${SHADOW};display:grid;grid-template-columns:repeat(3,1fr);gap:12px;transform:rotate(${r}deg);z-index:2">
+  ${[0, 1, 2].map((i) => `<div class="abs" style="left:18px;top:${70 + i * ((w * 1.25 - 140) / 2)}px;width:20px;height:20px;border-radius:50%;background:#131020;border:4px solid ${INK}"></div>`).join('')}
+  ${games.map((g) => `<div style="aspect-ratio:.714;border-radius:10px;overflow:hidden;border:3px solid rgba(255,255,255,.55)"><img src="assets/dos-${g}.svg" style="width:100%;height:100%;object-fit:cover;display:block"></div>`).join('')}</div>`;
+const SRC_PG = 'fiches Gamegenic (Prime 66 × 91 mm, Inner 64 × 89 mm) sur miniaturemarket.com';
+carousel([
+  ['1-couverture', `${track(0, 1140, .35)}${head('PROTÈGE TA COLLECTION', 'all')}
+    ${binderPage(575, 205, 350, ['onepiece', 'magic', 'yugioh', 'pokemon', 'dragonball', 'starwarsunlimited', 'wow', 'lorcana', 'onepiece'], 7)}
+    ${toploader(225, 175, 330, 'lorcana', -6)}
+    ${shield(455, 420, 200, SUN, 6)}
+    <div class="abs h" style="left:0;top:720px;width:1080px;text-align:center;font-size:104px">Les pochettes,</div>
+    <div class="abs h" style="left:0;top:840px;width:1080px;text-align:center;font-size:88px;color:${SUN}">lesquelles choisir&nbsp;?</div>
+    <div class="abs mut" style="left:0;top:975px;width:1080px;text-align:center;font-weight:600;font-size:36px">Simple, perfect fit, double&nbsp;: les vraies tailles.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ['2-la-taille', `${track(1, 1232, .08)}${head('1 · LA TAILLE DES CARTES', 'all')}
+    <div class="abs h" style="left:70px;top:170px;font-size:96px">Deux formats<br><span style="color:${SUN}">pour 8 jeux.</span></div>
+    ${lab(110, 418, 'LES 7 AUTRES JEUX', SUN, 24)}
+    ${backMm('pokemon', 110, 462, 63, 88, K, 0, 3)}
+    <div class="abs h" style="left:40px;top:866px;width:${63 * K + 140}px;text-align:center;font-size:50px;white-space:nowrap;color:${SUN}">≈ 63 × 88 mm</div>
+    ${lab(600, 427, 'YU-GI-OH!', GAMES.yugioh[1], 24)}
+    ${backMm('yugioh', 600, 471, 59, 86, K, 0, 3)}
+    <div class="abs h" style="left:600px;top:866px;width:${59 * K}px;text-align:center;font-size:50px;color:${GAMES.yugioh[1]}">59 × 86 mm</div>
+    ${tip(975, 215, 'Pokémon, Magic, Lorcana, One Piece, Dragon&nbsp;Ball, Star&nbsp;Wars&nbsp;Unlimited et Warcraft&nbsp;: format standard. Yu-Gi-Oh!&nbsp;: petit format japonais.', SUN, -1, 32)}
+    ${src('Sources : torecamap.co.jp, tcgstacked.com, dragonshield.com ; pochettes officielles SWU (Gamegenic) et Warcraft (Upper Deck) en taille standard. Relevé le 16/12/2026. À l’échelle.')}`],
+  ['3-la-simple', `${track(2, 1232, .08)}${head('2 · LA POCHETTE SIMPLE', 'all')}
+    <div class="abs h" style="left:70px;top:170px;font-size:96px">La simple,<br><span style="color:${SUN}">66 × 91 mm.</span></div>
+    ${sleeveMm(150, 500, 63, 88, 66, 91, K, SUN, 4, 'top')}${backMm('magic', 150, 500, 63, 88, K, 0, 3)}
+    ${dimH(150 - 1.5 * K, 460, 66 * K, '66 mm', SUN)}
+    ${dimV(150 + 64.5 * K + 22, 500 - 1.5 * K, 91 * K, '91 mm', SUN)}
+    ${side(610, 560, [['POUR', 'Jouer ton deck', SUN], ['LA CARTE', '1,5 mm de jeu<br>de chaque côté', VSOFT]])}
+    ${tip(975, 215, 'La pochette de jeu&nbsp;: une couche, souvent un dos coloré. Les tailles varient d’un millimètre selon les marques&nbsp;: lis la boîte.', SUN, 1, 33)}
+    ${src(`Sources : ${SRC_PG}, dragonshield.com (66 × 91 ou 92 mm), relevé le 16/12/2026. À l’échelle.`)}`],
+  ['4-la-perfect-fit', `${track(3, 1232, .08)}${head('3 · LA PERFECT FIT', 'all')}
+    <div class="abs h" style="left:70px;top:170px;font-size:96px">La perfect fit,<br><span style="color:${DONE}">64 × 89 mm.</span></div>
+    ${sleeveMm(150, 500, 63, 88, 64, 89, K, DONE, 4, 'top')}${backMm('onepiece', 150, 500, 63, 88, K, 0, 3)}
+    ${dimH(150 - .5 * K, 460, 64 * K, '64 mm', DONE)}
+    ${dimV(150 + 63.5 * K + 22, 500 - .5 * K, 89 * K, '89 mm', DONE)}
+    ${side(610, 560, [['AUSSI DITE', 'Pochette ajustée', DONE], ['LA CARTE', '0,5 mm de jeu<br>de chaque côté', VSOFT]])}
+    ${tip(975, 215, 'Transparente et fine, elle épouse la carte au demi-millimètre. C’est une pochette intérieure&nbsp;: elle se glisse dans une simple.', DONE, -1, 33)}
+    ${src(`Sources : ${SRC_PG}, relevé le 16/12/2026. À l’échelle.`)}`],
+  ['5-la-double', `${track(4, 1232, .08)}${head('4 · LA DOUBLE POCHETTE', 'all')}
+    <div class="abs h" style="left:70px;top:170px;font-size:96px">La double&nbsp;:<br><span style="color:${SUN}">tête-bêche.</span></div>
+    ${backMm('dragonball', 150, 520, 63, 88, 3.3, 0, 3)}${sleevePx(150 - 14, 520 - 14, 63 * 3.3 + 28, 88 * 3.3 + 28, DONE, 4, 'bottom')}
+    <div class="abs h" style="left:440px;top:640px;font-size:90px;color:${VSOFT}">→</div>
+    ${backMm('dragonball', 640, 520, 63, 88, 3.3, 0, 3)}${sleevePx(640 - 14, 520 - 14, 63 * 3.3 + 28, 88 * 3.3 + 28, DONE, 4, 'bottom')}${sleevePx(640 - 36, 520 - 36, 63 * 3.3 + 72, 88 * 3.3 + 72, SUN, 5, 'top')}
+    <div class="abs" style="left:60px;top:850px;width:380px;text-align:center;z-index:9"><div class="lab" style="font-size:22px;color:${DONE}">1 · PERFECT FIT</div><div class="ui" style="font-size:30px;margin-top:6px">ouverte en bas</div></div>
+    <div class="abs" style="left:560px;top:850px;width:380px;text-align:center;z-index:9"><div class="lab" style="font-size:22px;color:${SUN}">2 · SIMPLE PAR-DESSUS</div><div class="ui" style="font-size:30px;margin-top:6px">ouverte en haut</div></div>
+    ${tip(975, 215, 'La carte entre dans la perfect fit par le bas, puis dans la simple par le haut&nbsp;: la poussière qui passe par le haut n’atteint plus la carte.', SUN, 1, 33)}
+    ${src('Sources : draftsim.com (« How to Double Sleeve », mis à jour le 06/04/2026), ultimateguard.com (guide de la double pochette), relevé le 16/12/2026. Schéma, marges agrandies.')}`],
+  ['6-yu-gi-oh', `${track(5, 1232, .08)}${head('5 · ET YU-GI-OH!', 'all')}
+    <div class="abs h" style="left:70px;top:170px;font-size:96px">Yu-Gi-Oh!&nbsp;: tout<br><span style="color:${GAMES.yugioh[1]}">en taille japonaise.</span></div>
+    ${backMm('yugioh', 150, 500, 59, 86, K, 0, 3)}
+    ${sleeveMm(150, 500, 59, 86, 60, 87, K, DONE, 4, 'bottom')}
+    ${sleeveMm(150, 500, 59, 86, 62, 89, K, GAMES.yugioh[1], 5, 'top')}
+    ${side(560, 540, [['DEDANS', 'Ajustée, 60 × 87 mm', DONE], ['PAR-DESSUS', 'Japonaise, 62 × 89 mm', GAMES.yugioh[1]]]).replace(/font-size:46px/g, 'font-size:44px')}
+    ${tip(975, 215, 'Dans une pochette standard de 66 × 91&nbsp;mm, une carte Yu-Gi-Oh! flotte&nbsp;: cherche «&nbsp;Japanese size&nbsp;» ou «&nbsp;small size&nbsp;».', GAMES.yugioh[1], -1, 33)}
+    ${src('Sources : gamegenic.com (Japanese size, 62 × 89 mm), ultimateguard.com (intérieure Japanese size, 60 × 87 mm), tcgstacked.com, relevé le 16/12/2026. À l’échelle.')}`],
+  ['7-lesquelles-pour-quoi', `${track(6, 1150, .12)}${head('6 · LESQUELLES POUR QUOI', 'all')}
+    <div class="abs h" style="left:70px;top:170px;font-size:96px">Lesquelles<br><span style="color:${SUN}">pour quoi&nbsp;?</span></div>
+    ${[['Jouer ton deck', 'Une simple', SUN], ['Jouer une carte chère', 'La double', DONE], ['Ranger en étui rigide', 'Une pochette fine d’abord', VSOFT], ['L’envoyer à PSA', 'Pochette fine + étui semi-rigide', PINK]].map(([k, v, c], i) => st(70, 405 + i * 165, 940, 140, `<div style="display:flex;align-items:center;gap:28px;height:100%;padding:0 40px">${disc(0, 0, 80, c, `<div class="h" style="font-size:42px;color:${DARK}">${i + 1}</div>`).replace('class="abs" style="left:0px;top:0px;', 'style="position:relative;flex:none;')}<div><div class="ui mut" style="font-size:28px">${k}</div><div class="h" style="font-size:44px;color:${c};margin-top:4px;white-space:nowrap">${v}</div></div></div>`, { r: [-1, 1, -1, 1][i], z: 3 })).join('')}
+    ${src('La pochette fine (≈ 67 × 92 mm, polypropylène sans PVC) entre dans un étui rigide : ultrapro.com. PSA : pochette transparente puis étui semi-rigide, jamais d’étui rigide ni de pochette opaque (psacard.com, guide d’envoi). Relevé le 16/12/2026.')}`],
+  ['8-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [120, 1090, 70, 4], [910, 1070, 80, -6]])}${track(7, 1290, .25)}${head('PROTÈGE TA COLLECTION', 'all')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:96px">Et dans BoostZ,<br><span style="color:${SUN}">suis leur valeur.</span></div>
+    ${back('magic', 330, 470, 180, -8, 2)}${back('yugioh', 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>

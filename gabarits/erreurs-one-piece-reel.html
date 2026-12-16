@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ erreurs d'impression One Piece</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// Erreurs d'impression, One Piece (24/02/2027, 18:00), copied from
+// erreurs-summer-magic-reel.html (the redesigned type 20 opening). The planned
+// subject, miscut or foil-less One Piece cards, was impossible: no credited
+// photo of a real miscut or foil-less One Piece card with a dated sale was
+// found on 16/12/2026. Closest variant: the misprint Bandai itself
+// acknowledged in OP-13. Facts read on 16/12/2026:
+// - OP13-119 Portgas.D.Ace, Wanted Poster version only: its [On Play] text is
+//   wrong; Bandai's « Before » text is « If your Leader is multicolored, set
+//   up to 4 of your DON!! cards as active... » (en.onepiece-cardgame.com,
+//   topics/notice_op13-119.php, 30/10/2025, donnees/pages/op-notice-op13-119
+//   .html), word for word the [On Play] of Monkey.D.Luffy OP13-118 (TCGplayer
+//   product texts, tcgcsv group 24303, donnees/pages/tcgcsv-68-24303-products
+//   .json).
+// - Exchange: a corrected card plus two boosters for the shipping, by post in
+//   North America, Europe and Oceania, applications until 31/10/2026, cards
+//   shipped by 30/11/2026; OP-13 went on sale on 07/11/2025 (topics/023.php,
+//   07/11/2025, donnees/pages/op-exchange-op13-119.html).
+// - OP13-077 Go All the Way to the Top!!: « during this turn » instead of
+//   « during this battle »; the corrected card is a Store Tournament 2025
+//   Vol. 4 participation prize (topics/notice_op13.php, 24/10/2025).
+// - Prices: TCGplayer market prices of 16/12/2026 (tcgcsv, donnees/pages/
+//   tcgcsv-68-24303-prices.json): Ace Wanted Poster 270,23 $, Luffy Wanted
+//   Poster 236,49 $, Go All the Way to the Top!! 0,08 $; PriceCharting PSA 10
+//   of the Ace Wanted Poster: 356,78 $ (donnees/pages/pc-op13-console-
+//   wanted.json). Converted at the ECB rate of 15/12/2026 (0,93171, the last
+//   one published on 16/12). To check again the day before publication.
+// Images: official Bandai visuals through TCGplayer (600 x 838), and the
+// misprinted Go All the Way to the Top!! from Bandai's notice (its red frame is
+// Bandai's), fetched with the Image workflow on 16/12/2026.
+window.PUB = '2027-02-24';
+const OPC = GAMES.onepiece[1];
+const DAY = '2026-12-16';
+const ACE = eurDu(270.23, DAY), LUF = eurDu(236.49, DAY), PSA = eurDu(356.78, DAY), GO = eurDu(0.08, DAY);
+const T0 = 3.8, STEP = 4.6;
+const RED = '#F2545B', GREEN = '#5FD3A3';
+const ringMark = (cx, cy, rx, ry, rot, attrs = '') => `<svg ${attrs} class="abs" width="${2 * rx + 60}" height="${2 * ry + 60}" style="left:${cx - rx - 30}px;top:${cy - ry - 30}px;overflow:visible;z-index:7;filter:drop-shadow(6px 6px 0 ${SHADOW})">${[[INK, 17], [RED, 9]].map(([c, w]) => `<ellipse cx="${rx + 30}" cy="${ry + 30}" rx="${rx}" ry="${ry}" transform="rotate(${rot} ${rx + 30} ${ry + 30})" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`).join('')}</svg>`;
+const arrowMark = (x1, y1, x2, y2, bend, attrs = '') => {
+  const mx = (x1 + x2) / 2 - (y2 - y1) * bend, my = (y1 + y2) / 2 + (x2 - x1) * bend;
+  const a = Math.atan2(y2 - my, x2 - mx), L = 34, W = .55;
+  const tip = `${x2},${y2} ${x2 - L * Math.cos(a - W)},${y2 - L * Math.sin(a - W)} ${x2 - L * Math.cos(a + W)},${y2 - L * Math.sin(a + W)}`;
+  return `<svg ${attrs} class="abs" width="1080" height="1920" style="left:0;top:0;overflow:visible;z-index:7;filter:drop-shadow(6px 6px 0 ${SHADOW})">${[[INK, 17], [RED, 9]].map(([c, w]) => `<path d="M${x1} ${y1} Q${mx} ${my} ${x2 - 14 * Math.cos(a)} ${y2 - 14 * Math.sin(a)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/><polygon points="${tip}" fill="${c}" stroke="${c}" stroke-width="${w - 9}" stroke-linejoin="round"/>`).join('')}</svg>`;
+};
+// The misprint composition (also the hook, accroche.html#erreursop); a(at, r)
+// gives each piece its entrance.
+const misprint = (a) => `${card('assets/err-op13-119-ace-tcgp.jpg', 700, 1060, 280, 6, 2, { h: 391, attrs: a(.5, 6) })}
+  <div class="abs ui" ${a(.7, 0, 'rise')} style="left:660px;top:975px;width:360px;text-align:center;font-size:30px;line-height:1.15;color:${GREEN}">La bonne&nbsp;:<br>le texte d’Ace</div>
+  ${card('assets/err-op13-119-wanted-tcgp.jpg', 90, 600, 480, -3, 3, { h: 670, attrs: a(0, -3), over: `<div ${a(1.2, 0, 'fade')} class="abs" style="left:1.5%;top:75.5%;width:97%;height:9.9%;background:rgba(242,84,91,.30);border-left:12px solid ${RED};border-radius:6px;mix-blend-mode:multiply"></div>` })}
+  ${st(130, 850, 400, 126, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:80px;letter-spacing:6px;color:${INK}">ERREUR</div>`, { fill: RED, r: -9, z: 8, attrs: a(.9, -9) })}
+  <div class="abs ui" ${a(1.3, 0, 'rise')} style="left:610px;top:640px;font-size:40px;color:${INK}">Ce texte…</div>
+  <div class="abs ui" ${a(1.6, 0, 'rise')} style="left:610px;top:705px;font-size:44px;color:${OPC}">…c’est celui<br>de Luffy&nbsp;!</div>
+  ${arrowMark(690, 840, 575, 1095, -.25, a(1.7, 0, 'fade'))}`;
+const pair = (l, r, a) => `${card(`assets/${l}`, 110, 300, 380, -4, 3, { h: 531, attrs: a(-4) })}${card(`assets/${r}`, 590, 300, 380, 4, 4, { h: 531, attrs: a(4) })}`;
+const labels = (ll, rl, lc, rc, at, out) => `<div class="abs ui" ${A(at + .3, out, 0, 'rise')} style="left:80px;top:868px;width:440px;text-align:center;font-size:30px;color:${lc}">${ll}</div>
+  <div class="abs ui" ${A(at + .3, out, 0, 'rise')} style="left:560px;top:868px;width:440px;text-align:center;font-size:30px;color:${rc}">${rl}</div>`;
+const tag = (x, val, sub, fill, r, at, out) => st(x, 1290, 420, 150, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:${DARK}"><span class="h" style="font-size:72px;white-space:nowrap">${val}</span><span class="ui" style="font-size:24px;line-height:1.1;margin-top:2px">${sub}</span></div>`, { fill, r, z: 6, attrs: A(at, out, r) });
+const SCENES = [
+  { visual: (at, out) => pair('err-op13-119-wanted-tcgp.jpg', 'err-op13-118-luffy-wanted-tcgp.jpg', (r) => A(at, out, r)) + labels('Ace, OP13-119', 'Luffy, OP13-118', RED, OPC, at, out),
+    title: 'Sous sa 1re ligne,<br>l’effet de Luffy.', detail: 'Mot pour mot&nbsp;: «&nbsp;If your Leader<br>is multicolored…&nbsp;»',
+    src: 'Textes&nbsp;: avis de Bandai du 30/10/2025, fiches TCGplayer des deux cartes.<br>Seul l’Ace «&nbsp;Wanted Poster&nbsp;» est touché. Visuels officiels Bandai (TCGplayer).' },
+  { visual: (at, out) => card('assets/err-op13-119-bandai-notice.png', 330, 300, 420, -3, 3, { h: 587, attrs: A(at, out, -3) }),
+    title: 'Bandai s’excuse<br>et l’échange.', detail: 'Une carte corrigée et 2 boosters&nbsp;:<br>l’échange a fermé le 31/10/2026.',
+    src: 'L’image de l’avis de Bandai du 30/10/2025 (cadre rouge de Bandai), page d’échange<br>du 07/11/2025 (onepiece-cardgame.com). OP-13 est sorti le 07/11/2025 en anglais.' },
+  { visual: (at, out) => pair('err-op13-119-wanted-tcgp.jpg', 'err-op13-118-luffy-wanted-tcgp.jpg', (r) => A(at, out, r)) + labels('Ace, avec l’erreur', 'Luffy, sans erreur', RED, OPC, at, out),
+    title: 'Ce qu’en disent<br>les ventes.', detail: 'Sur TCGplayer, l’Ace à l’erreur<br>vaut 14,3&nbsp;% de plus.',
+    prices: (at, out) => tag(90, eur(ACE), 'carte anglaise, non gradée', OPC, -2, at, out) + tag(570, eur(LUF), 'carte anglaise, non gradée', INK, 2, at, out),
+    src: `Prix de marché TCGplayer (sur les ventes récentes), 16/12/2026&nbsp;: 270,23 $ et 236,49 $<br>convertis au taux BCE du 15/12. En PSA 10, l’Ace&nbsp;: 356,78 $ (${eur(PSA)}), PriceCharting.` },
+  { visual: (at, out) => pair('err-op13-077-bandai-notice.png', 'err-op13-077-tcgp.jpg', (r) => A(at, out, r)) + labels('«&nbsp;during this turn&nbsp;»', 'Corrigée&nbsp;: «&nbsp;this battle&nbsp;»', RED, GREEN, at, out),
+    title: 'Pas la seule faute<br>d’OP-13.', detail: 'La version corrigée a été offerte<br>en tournoi boutique, dès novembre 2025.',
+    prices: (at, out) => tag(330, eur(GO), 'l’erreur, carte anglaise', OPC, -2, at, out),
+    src: 'Go All the Way to the Top!! (OP13-077)&nbsp;: avis de Bandai du 24/10/2025 (son cadre rouge),<br>visuel corrigé officiel (TCGplayer). Prix de marché TCGplayer&nbsp;: 0,08 $ le 16/12/2026, au taux BCE du 15/12.' },
+];
+const scene = (e, i) => {
+  const at = T0 + i * STEP, out = at + STEP - .3;
+  return `${e.visual(at, out)}
+  <div class="abs" ${A(at + .4, out, 0, 'rise')} style="left:0;top:960px;width:1080px;text-align:center;z-index:5">
+    <div class="h" style="font-size:64px">${e.title}</div>
+    ${e.detail ? `<div class="mut" style="font-weight:600;font-size:34px;line-height:1.3;margin-top:18px">${e.detail}</div>` : ''}</div>
+  ${e.prices ? e.prices(at + 1, out) : ''}
+  <div class="abs" ${A(at + 1.3, out, 0, 'fade')} style="left:50px;right:50px;top:1490px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.5)">${e.src}</div>`;
+};
+const END = T0 + SCENES.length * STEP;
+reel(`${ghosts([[930, 230, 80, 6], [50, 1650, 60, -8], [950, 1650, 60, 8]])}
+  ${reelPath('M-20 1800 C160 1750 300 1870 520 1820 S860 1740 1100 1790')}
+  <div class="abs lab" ${A(.1, T0 - .3, 0, 'rise')} style="left:0;top:290px;width:1080px;text-align:center;font-size:28px;letter-spacing:8px;color:${OPC}">ERREUR D’IMPRESSION · ONE PIECE</div>
+  <div class="abs h" ${A(.1, T0 - .3, 0, 'rise')} style="left:60px;right:60px;top:350px;text-align:center;font-size:96px">Le Wanted d’Ace,<br>avec <span style="color:${OPC}">le texte de Luffy</span>.</div>
+  ${misprint((at, r, kind) => A(at * .2, T0 - .3, r, kind))}
+  <div class="abs" ${A(.7, T0 - .3, 0, 'rise')} style="left:70px;right:70px;top:1480px;text-align:center">
+    <div class="h" style="font-size:56px">OP-13, novembre 2025&nbsp;:</div>
+    <div class="h" style="font-size:56px;color:${OPC};margin-top:8px">Bandai a dû l’échanger.</div></div>
+  ${SCENES.map(scene).join('')}
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:470px;width:1080px;text-align:center;font-size:86px">Vérifie le texte<br><span style="color:${OPC}">de tes cartes OP-13.</span></div>
+  <div ${A(END + .5, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, END + 3.4);
+</script></body></html>

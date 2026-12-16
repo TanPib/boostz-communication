@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ lexique TCG, épisode 5, Pokémon</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-02-22';
+// Lexique TCG, episode 5 (mon. 22/02/2027, 18:00): the words of Pokémon. Copied
+// from lexique-yugioh.html (episode 3, the redesigned dictionary cover). French
+// rarity names as printed by TCGdex's French data (donnees/cotes/pokemon/
+// cartes.json: « Double rare », « Illustration rare », « Illustration spéciale
+// rare », « Méga Hyper Rare ») and as in the rarities post (raretes.html).
+// Facts checked on 16/12/2026:
+// - ex and VMAX: the rule printed on the cards themselves (« Lorsque votre
+//   Pokémon-ex est mis K.O., l'adversaire récupère 2 cartes Récompense », the
+//   VMAX rule: 3 cartes), visible on the scans below. VMAX: the Épée et Bouclier
+//   era, first in the Épée et Bouclier set (2020)
+//   (Bulbapedia, « Pokémon VMAX (TCG) »).
+// - Illustration rare: one gold star, the illustration over the whole card;
+//   Illustration spéciale rare: two gold stars (Bulbapedia, « Illustration rare
+//   card (TCG) »; raretes.html, 17/11/2026).
+// - Méga Hyper Rare: the gold card of the Méga-Évolution era (raretes.html).
+// - Reverse: everything shines but the illustration; holo: the illustration
+//   shines; since Écarlate et Violet every Rare of a booster is holo
+//   (Bulbapedia, « Holofoil »; PokéBeach). The shine is drawn over the scan
+//   (scans never show it), and the slide says so.
+// Scans: TCGdex French high-resolution images (600 x 825), fetched with the
+// Image workflow on 16/12/2026. No card of this post appears in the posts
+// planned from 01/02 to 15/03/2027 (checked in PLANNING.md).
+const PK = GAMES.pokemon[1];
+const CT = (img, x, y, w, r, z = 3, over = '') => card(`assets/${img}`, x, y, w, r, z, { h: Math.round(w * 1.375), over });
+// A drawn reflection over the part of the card that shines (never on a scan
+// without saying so). zone: [x0, y0, x1, y1] in % of the card; inverse: the
+// whole card but that zone.
+const shine = ([x0, y0, x1, y1], inverse) => {
+  const clip = inverse
+    ? `polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, ${x0}% ${y0}%, ${x0}% ${y1}%, ${x1}% ${y1}%, ${x1}% ${y0}%, ${x0}% ${y0}%)`
+    : `polygon(${x0}% ${y0}%, ${x1}% ${y0}%, ${x1}% ${y1}%, ${x0}% ${y1}%)`;
+  return `<div style="position:absolute;inset:0;clip-path:${clip};background:linear-gradient(118deg, rgba(255,255,255,0) 12%, rgba(255,255,255,.85) 24%, rgba(255,255,255,0) 34%, rgba(255,255,255,0) 58%, rgba(255,255,255,.7) 66%, rgba(255,255,255,0) 74%), linear-gradient(135deg, rgba(255,90,170,.5), rgba(255,220,90,.45) 25%, rgba(90,230,170,.45) 50%, rgba(90,170,255,.5) 75%, rgba(190,110,255,.5))"></div>`;
+};
+// The cover as a dictionary page (TanPib, 16/12/2026: « La première slide il doit
+// y avoir un aspect "dictionnaire" vu qu'on est sur du lexique »): a stack of
+// paper, a running head, the headword under a highlighter stroke, its phonetics
+// and part of speech, numbered definitions, « Voir aussi » with the episode's
+// words, and a thumb index cut into the edge. The phonetics use DejaVu Sans: the
+// web fonts are Latin subsets without the IPA letters.
+const DICO_TABS = ['A B', 'C D', 'E G', 'H K', 'L N', 'O Q', 'R S', 'T Z'];
+const dico = (o) => {
+  const X = 105, Y = o.top || 290, W = 850, H = o.h || 750, hl = o.color || SUN, DK = '#2A2238', size = o.size || 132;
+  const l0 = o.word.normalize('NFD')[0].toUpperCase();
+  const tab = DICO_TABS.findIndex((t) => { const [a, b] = t.split(' '); return l0 >= a && l0 <= b; });
+  const sheet = (dx, dy, fill, z, extra = '') => `<div class="abs" style="left:${X + dx}px;top:${Y + dy}px;width:${W}px;height:${H}px;border:6px solid ${INK};border-radius:30px;background:${fill};transform:rotate(-1.5deg);z-index:${z};${extra}">`;
+  const tabs = DICO_TABS.map((t, i) => `<div class="abs" style="left:${W - 86}px;top:${92 + i * 80}px;width:120px;height:64px;border-radius:32px;background:${i === tab ? hl : DK}"><div class="ui" style="position:absolute;left:16px;top:0;line-height:64px;font-size:20px;color:${i === tab ? DARK : 'rgba(245,242,251,.85)'}">${t.replace(' ', '‑')}</div></div>`).join('');
+  return `${sheet(24, 22, '#B3A9CC', 2, `box-shadow:12px 12px 0 ${SHADOW}`)}</div>${sheet(12, 11, '#D9D2E8', 3)}</div>
+  ${sheet(0, 0, '#F6F4FA', 4, `overflow:hidden;color:${DARK}`)}
+    ${tabs}
+    <div class="abs" style="left:56px;right:130px;top:34px">
+      <div class="lab" style="display:flex;justify-content:space-between;font-size:20px;color:${VIOLET}"><span>${o.word.toUpperCase()}</span><span>${o.run}</span></div>
+      <div style="height:3px;background:${DARK};opacity:.18;margin-top:12px"></div>
+      <div style="margin-top:${o.gap || 18}px;white-space:nowrap"><span class="h" style="position:relative;display:inline-block;font-size:${size}px;letter-spacing:-2px;padding:0 12px;margin-left:-12px"><span style="position:absolute;left:0;right:0;bottom:6%;height:42%;background:${hl};transform:skewX(-8deg) rotate(-1deg);border-radius:6px"></span><span style="position:relative">${o.word}</span></span></div>
+      <div style="display:flex;align-items:baseline;gap:22px;margin-top:14px"><span style="font-family:'DejaVu Sans';font-size:36px;color:${VIOLET}">${o.phon}</span><span class="ui" style="font-size:34px;color:${VIOLET}">${o.cat}</span></div>
+      <div style="font-family:Exo;font-weight:600;font-size:28px;color:#6B6380;margin-top:6px">${o.ety}</div>
+      ${o.defs.map((d, i) => `<div style="display:flex;gap:16px;margin-top:${i ? 12 : 24}px;font-family:Exo;font-weight:600;font-size:35px;line-height:1.26"><span class="ui" style="color:${VIOLET}">${i + 1}.</span><span>${d}</span></div>`).join('')}
+      <div style="height:3px;background:${DARK};opacity:.12;margin-top:28px"></div>
+      <div class="lab" style="font-size:20px;color:${VIOLET};margin-top:20px">VOIR AUSSI</div>
+      <div class="ui" style="font-size:31px;line-height:1.4;margin-top:8px">${o.see.join(', ')}.</div>
+    </div>
+  </div>`;
+};
+const WORDS = [
+  ['ex', CT('lxp-miaouss-ex-me03-062.png', 90, 400, 380, -4), 'Un Pokémon plus puissant, «&nbsp;ex&nbsp;» après son nom. Mis K.O., il rapporte 2&nbsp;cartes Récompense à l’adversaire.', 'Exemple&nbsp;: Miaouss-ex (062/088, Équilibre Parfait), une Double rare, deux étoiles noires. La règle est écrite en bas de la carte.'],
+  ['IR', CT('lxp-brindibou-me03-090.png', 90, 400, 380, -4), 'Illustration rare&nbsp;: une étoile dorée, et le dessin couvre toute la carte.', 'Exemple&nbsp;: Brindibou (090/088, Équilibre Parfait). Son numéro dépasse le total du set&nbsp;: c’est une rare secrète. Source&nbsp;: Bulbapedia.'],
+  ['SIR', CT('lxp-miaouss-ex-me03-121.png', 90, 400, 380, -4), 'Illustration spéciale rare&nbsp;: deux étoiles dorées, une scène inédite, souvent pour un Pokémon-ex ou un Dresseur.', 'Exemple&nbsp;: le même Miaouss-ex, en 121/088 (Équilibre Parfait). Source&nbsp;: Bulbapedia.'],
+  ['Méga Hyper Rare', CT('lxp-mega-zygarde-ex-me03-124.png', 90, 400, 380, -4), 'La carte toute dorée de l’ère Méga-&#8288;Évolution, la plus rare d’un set.', 'Exemple&nbsp;: Méga-Zygarde-ex (124/088, Équilibre Parfait), la Méga Hyper Rare du set.'],
+  ['Reverse', CT('lxp-mystherbe-me025-001.png', 90, 400, 380, -4, 3, shine([4, 8.5, 96, 48.5], true)), 'Toute la carte brille, sauf l’illustration. N’importe quelle Commune, Peu commune ou Rare existe en reverse.', 'Exemple&nbsp;: Mystherbe d’Erika (001/217, Héros Transcendants), une Commune. Le reflet est dessiné sur le scan&nbsp;: un scan ne montre pas la brillance.'],
+  ['Holo', CT('lxp-togekiss-sv08-072.png', 90, 400, 380, -4, 3, shine([4, 8, 96, 49.5], false)), 'L’illustration brille. Depuis Écarlate et Violet, toutes les cartes Rare des boosters sont holo.', 'Exemple&nbsp;: Togekiss (072/191, Étincelles Déferlantes), une Rare. Reflet dessiné sur le scan. Sources&nbsp;: Bulbapedia, PokéBeach.'],
+  ['VMAX', CT('lxp-noctali-vmax-swsh7-95.png', 90, 400, 380, -4), 'Un Pokémon-V en Dynamax ou Gigamax, de l’ère Épée et Bouclier, dès 2020. Mis K.O., il rapporte 3&nbsp;cartes Récompense.', 'Exemple&nbsp;: Noctali VMAX (095/203, Évolution Céleste, 2021). La règle VMAX est écrite en bas de la carte. Source&nbsp;: Bulbapedia.'],
+];
+const N = WORDS.length;
+carousel([
+  ['1-couverture', `${track(0, 1182, .2)}${head('LEXIQUE TCG · ÉPISODE 5', 'pokemon')}
+    <div class="abs h" style="left:0;top:156px;width:1080px;text-align:center;font-size:90px">Les mots de Pokémon</div>
+    ${dico({ word: 'dresseur', color: PK, run: `${N} MOTS`, phon: '[dʁɛ.sœʁ]', cat: 'n. m.', ety: 'De dresser.', defs: ['Joueur ou joueuse du JCC Pokémon&nbsp;: on y affronte d’autres Dresseurs.', 'Carte Dresseur&nbsp;: un Objet, un Supporter ou un Stade.'], see: WORDS.map(([w]) => w) })}
+    <div class="abs mut" style="left:0;top:1106px;width:1080px;text-align:center;font-weight:600;font-size:36px">Enregistre-le avant ton prochain booster.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ...WORDS.map(([w, visual, def, ex], i) => [`${i + 2}-${w.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, '').replace(/ +/g, '-')}`,
+    `${track(i + 1, 1150, .35)}${head(`LEXIQUE · ${i + 1}/${N}`, 'pokemon')}
+    <div class="abs h" style="left:70px;top:220px;width:940px;font-size:${w.length > 12 ? 96 : 110}px;line-height:1">${w}</div>
+    <div class="abs" style="left:0;top:80px;width:1080px;height:1000px">${visual}</div>
+    ${st(520, 500, 490, 500, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 40px;font-size:36px;line-height:1.3;color:${DARK}">${def.replace(/« /g, '«&nbsp;').replace(/ ([»:!?])/g, '&nbsp;$1')}</div>`, { fill: PK, r: 2, z: 3 })}
+    ${src(ex)}`]),
+  [`${N + 2}-fin`, `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [110, 1080, 70, 4], [920, 1060, 80, -6]])}${track(N + 1, 1250, .3)}${head('LEXIQUE TCG', 'pokemon')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:92px">Ta plus belle SIR&nbsp;?<br><span style="color:${PK}">Dis-le en commentaire.</span></div>
+    ${back('pokemon', 330, 470, 180, -8, 2)}${back('pokemon', 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>

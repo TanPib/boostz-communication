@@ -17,6 +17,9 @@ ALL = 'PLMOYDSW'
 # Add an entry for every new post.
 POSTS = {  # date: (IPs, photo credit or '')
  '2027-03-01-2': ('W', "Images des cartes : warcraft.wiki.gg."),
+ '2027-03-08-2': ('W', "Images des cartes : warcraft.wiki.gg."),
+ '2027-03-10-2': ('P', "Photos des produits : TCGplayer."),
+ '2027-03-11-2': (ALL, ''),
  '2027-03-02-2': ('M', "Images des cartes : Scryfall (éditions françaises)."),
  '2027-03-05-2': ('D', "Images des cartes : visuels officiels Bandai (dbs-cardgame.com et via TCGplayer). Captures de l'appli BoostZ."),
  '2027-03-08': ('S', "Images des cartes : starwarsunlimited.com (éditions françaises)."),
