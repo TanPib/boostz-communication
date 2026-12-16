@@ -89,6 +89,8 @@ const STYLES = {
   enquete:     { bpm: 96, prog: ['Am9', 'Fmaj7', 'Dm9', 'E7b9'], lead: 'pizz', kit: 'brushes', swing: .12, cut: 5200, dust: .4, comp: 'sparse', melody: 'enquete' },
   enquetedb:   { bpm: 102, prog: ['Dm9', 'Bbmaj7', 'Gm9', 'A7b9'], lead: 'pizz', kit: 'bounce', swing: .14, cut: 5600, dust: .35, comp: 'arp', melody: 'enquetedb' },
   enqueteswu:  { bpm: 84, prog: ['Em9', 'Cmaj7', 'Am9', 'B7b9'], lead: 'felt', kit: 'halftime', swing: .16, cut: 4800, dust: .45, comp: 'hold', melody: 'enqueteswu' },
+  enquetelor:  { bpm: 90, prog: ['Fmaj9', 'Dm9', 'Bbmaj9', 'C7b9'], lead: 'musicbox', kit: 'brushes', swing: .18, cut: 5000, dust: .35, comp: 'arp', melody: 'enquetelor' },
+  enqueteobiwan: { bpm: 88, prog: ['Gm9', 'Ebmaj7', 'Cm9', 'D7b9'], lead: 'guitar', kit: 'brushes', swing: .2, cut: 4600, dust: .45, comp: 'sparse', melody: 'enqueteobiwan' },
   analyselorcana: { bpm: 78, prog: ['Fmaj9', 'Am9', 'Dm9', 'Bbmaj9'], lead: 'musicbox', kit: 'brushes', swing: .22, cut: 5000, dust: .5, comp: 'arp' },
   detail:      { bpm: 82, prog: ['Dmaj9', 'Bm9', 'Em9', 'A13'], lead: 'vibes', kit: 'brushes', swing: .22, cut: 5200, dust: .5, comp: 'arp' },
   records:     { bpm: 86, prog: ['Fmaj9', 'Dm9', 'Gm9', 'C13'], lead: 'rhodes', kit: 'boombap', swing: .2, cut: 5600, dust: .5, comp: 'sparse' },
@@ -244,6 +246,20 @@ const MELODIES = {
     [[0, 67, 2], [4, 72, 2], [8, 71, 2], [12, 67, 3]],
     [[0, 69, 2], [3, 72, 1], [6, 76, 2], [10, 75, 1], [12, 74, 3]],
     [[0, 71, 2], [4, 72, 1], [6, 71, 1], [8, 70, 1], [10, 71, 4]],
+  ],
+  // Zoom mystère n° 4 (Lorcana, Winnie, 05/01/2027): the tiptoe on a music box, in F, sweeter, a honey-pot tiptoe.
+  enquetelor: [
+    [[0, 72, 1], [3, 76, 1], [6, 77, 1], [8, 76, 1], [10, 74, 1], [12, 72, 2]],
+    [[0, 74, 1], [3, 77, 1], [6, 81, 1], [8, 80, 1], [10, 79, 1], [12, 77, 2]],
+    [[0, 70, 1], [2, 74, 1], [4, 77, 1], [6, 81, 2], [10, 79, 1], [12, 77, 1], [14, 74, 1]],
+    [[0, 76, 1], [2, 77, 1], [4, 76, 1], [6, 75, 1], [8, 76, 3], [12, 73, 1], [14, 70, 1]],
+  ],
+  // Zoom mystère n° 5 (Star Wars Unlimited, Obi-Wan, 16/01/2027): plucked guitar in G minor, a patient Jedi's stalk.
+  enqueteobiwan: [
+    [[0, 67, 1], [3, 70, 1], [6, 74, 2], [10, 72, 1], [12, 70, 2]],
+    [[0, 70, 1], [3, 74, 1], [6, 79, 2], [10, 77, 1], [12, 75, 2]],
+    [[0, 72, 1], [2, 75, 1], [4, 79, 1], [6, 77, 1], [8, 75, 1], [10, 74, 1], [12, 72, 2]],
+    [[0, 74, 1], [2, 75, 1], [4, 74, 1], [6, 73, 1], [8, 74, 3], [12, 78, 1], [14, 81, 1]],
   ],
   // Les types de collectionneurs, Noël: an original bell tune over C Am F G, the second half climbing higher.
   typesnoel: [

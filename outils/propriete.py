@@ -16,6 +16,7 @@ ALL = 'PLMOYDSW'
 # Games and photo credits of the posts already scheduled, by publication date.
 # Add an entry for every new post.
 POSTS = {  # date: (IPs, photo credit or '')
+ '2027-01-11': ('M', "Photos des produits : TCGplayer. Marvel Super Heroes : © MARVEL."),
  '2027-01-07-2': ('M', "Images des cartes : Scryfall."),
  '2027-01-06-2': ('W', "Images des cartes : warcraft.wiki.gg."),
  '2026-10-16': (ALL, ''),
@@ -47,7 +48,7 @@ POSTS = {  # date: (IPs, photo credit or '')
  '2026-12-15': ('P', "Cartes gradées par Collect Aura (@collectaura). Vidéo montée par Julien Ardid."),
  '2026-12-18': ('D', ''),
  '2026-12-19': ('P', "Images des cartes : TCGdex, TCGplayer."),
- '2026-12-19-2': ('PL', "Images des cartes : TCGdex, Lorcast. Photo du coffret : TCGplayer."),
+ '2026-12-19-2': ('PL', "Images des cartes : TCGdex, Ravensburger. Photo du coffret : TCGplayer."),
  '2026-12-20': ('S', "Images des cartes : TCGplayer."),
  '2026-12-20-2': ('D', "Image de la carte : visuel officiel Bandai (dbs-cardgame.com)."),
  '2026-12-23': ('L', "Images des cartes : Ravensburger, TCGplayer."),
@@ -65,6 +66,10 @@ POSTS = {  # date: (IPs, photo credit or '')
  '2026-12-25-2': ('LS', "Images des cartes : Lorcast, TCGplayer."),
  '2026-12-28': ('O', "Photos des produits : TCGplayer."),
  '2026-12-21': ('PL', ''),
+ '2027-01-05-2': ('L', "Image de la carte : Ravensburger."),
+ '2027-01-06': ('D', "Images des cartes et des produits : visuels officiels Bandai (dbs-cardgame.com, et via TCGplayer), scan TCGplayer de la carte Panini."),
+ '2027-01-13-2': ('Y', "Images : Yugipedia (scans du Perfect Master BOOK et de la réimpression de 2024), visuel Konami via Yugipedia."),
+ '2027-01-16-2': ('S', "Image de la carte : swu-db.com."),
  '2026-12-21-2': ('Y', "Images des cartes : TCGplayer."),
  '2026-12-22': ('M', "Image de la carte : Scryfall. Photo de la carte gradée : Goldin."),
  '2026-12-29': ('Y', "Images des cartes : TCGplayer."),
