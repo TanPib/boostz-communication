@@ -38,3 +38,9 @@ Report, per post: id, final subject line (one sentence, for PLANNING.md), games,
 ## Added on 16/12/2026 (TanPib: « des posts ultra précis, sharp sur la data et sur les images »)
 - Every figure exact, dated, sourced on the slide; every image the real card or product named, sharp (high resolution, never a blurry upscale; if only a low-resolution image exists, say so in `note`).
 - For any figure that ages (prices, gaps, dates still unconfirmed), add to the captions JSON `"rafraichir": {"avant": "<day before publication, YYYY-MM-DD>", "quoi": "<exactly what to check again>"}`. A check-in redoes it on that day.
+
+## Added on 16/12/2026, wave 2 (January 2027)
+- The subjects of the 2027 rows were written by a planning agent, partly from memory (card numbers, prices, anniversaries, artists, histories). **Verify every fact of the subject before using it**; when it is wrong, fix the subject and say so in your report.
+- **No card twice in a short span**: before choosing the card(s) of a post, grep `PLANNING.md` and `donnees/calendrier/legendes/` for it. A card already featured in the previous or next three weeks (for example the Nico Robin manga OP18-031 on 22/12, the Elsa enchantée already planned on 10/01 and 30/01, the Mickey iconique on 23/12) is replaced by another one of the same set or game.
+- After 14/01/2027 the app is out: `window.PUB` gives « disponible sur ton téléphone » and « Télécharge BoostZ, lien en bio », and captions carry no beta line. Screenshots from `gabarits/shots/` are beta screenshots: label them « captures de l'appli » without claiming a store version.
+- A counterfeit post needs real photos of actual fakes from a named source (like JustInBasil for Pokémon). If none can be found, say so and propose the closest feasible post of another evergreen type instead of drawing a fake.
