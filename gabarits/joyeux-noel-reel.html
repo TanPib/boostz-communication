@@ -36,7 +36,7 @@ const SNOW = Array.from({ length: 46 }, (_, i) => [sr(i, 1) * 1080, sr(i, 2) * 2
 const center = (top, size, html, at, out, z = 6) => `<div class="abs h" ${A(at, out, 0, 'rise')} style="left:60px;right:60px;top:${top}px;text-align:center;font-size:${size}px;z-index:${z}">${html}</div>`;
 reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse 900px 900px at 540px 1150px,#3A1530 0%,#1E1028 45%,#131020 75%)"></div>
   ${SNOW.map((_, i) => `<div id="sn${i}" class="abs" style="border-radius:50%;background:#fff"></div>`).join('')}
-  ${ghosts([[60, 160, 90, -8], [930, 230, 80, 6], [70, 1760, 90, 10], [900, 1780, 100, -6]])}
+  ${ghosts([[310, 120, 80, -8], [930, 230, 80, 6], [70, 1760, 90, 10], [900, 1780, 100, -6]])}
   ${deco([['sapin', 110, 120, 120, -6]])}
   <div class="abs lab" ${A(.2, SCENE2, 0, 'fade')} style="left:0;top:340px;width:1080px;text-align:center;font-size:30px;letter-spacing:8px;color:${GOLD};z-index:6">25 DÉCEMBRE</div>
   ${center(410, 92, 'Un cadeau<br><span style="color:' + RED + '">pour toi…</span>', .4, WISH - .3)}
