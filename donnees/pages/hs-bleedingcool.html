@@ -1,0 +1,601 @@
+<!doctype html><html lang='en' class='optml_no_js' prefix='og: https://ogp.me/ns#'><head>
+<meta charset='utf-8'>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="/bc_rum.js?v=1" defer></script>
+<link href="https://mlpnk72yciwc.i.optimole.com" rel="preconnect">
+<style>
+    #sidebar, #test_sidebar {min-height:1750px;}
+    #breadcrumbs {min-height:24px;}
+    section.main-content {min-height:3000px;}
+    #article {min-height:1500px;}
+    @media only screen and (min-width: 64em) {
+        #sidebar, #test_sidebar {min-height:3000px;}
+    }
+    .bc-author-box{ min-height: 250px; }
+    #bc_sharing_is_caring{ min-height: 144px; }
+    #read_more section { min-height: 1445px;}
+    @media only screen and (min-width: 64em) {
+        #read_more section {min-height:712px;}
+    }
+    nav#keywords_banner { height: 19px;}
+  /*  #header-wrapper { height: 47px; }*/
+    .latest-headline {
+        color: black;
+        font-size: 1em;
+        margin: 0 2px 5px 2px;
+    }
+  /*  [data-spotim-module=spotlight] {
+        min-height: 375px;
+        overflow: hidden;
+    }
+    .main-menu, .main-menu li{
+        background-color: #060606;
+        z-index: 3000;
+        opacity: 1;
+    }*/
+
+    #top_spacer, #bottom_spacer {
+        height: 100px;
+        background-color: #DDDDDD;
+        overflow: hidden;
+    }
+    .sidebar_spacer {
+        height: 250px;
+        background-color: #DDDDDD;
+        overflow:hidden;
+    }
+
+    .post_content_spacer {
+        height: 400px;
+        overflow: clip;
+    }
+
+    @media only screen and (max-width: 64em) {
+  /*      #search_box {
+        width: 95% !important;
+        height: 30px !important;
+        box-sizing: border-box;
+        margin: auto;
+        display: block;
+        margin-bottom: 5px;
+        }*/
+    }
+
+    @media only screen and (min-width: 64em) {
+        #top_spacer, #bottom_spacer {
+        height: 250px;
+        }
+        .sidebar_spacer {
+        height: 600px;
+        }
+    }
+
+   </style>
+
+<link rel='stylesheet' href='/pure-min.css' />
+<link rel='stylesheet' href='/grids-responsive-min.css' />
+<link rel='stylesheet' href='/theme.css?version=22' />
+<script>
+  // Initialize a variable to hold the timeout ID
+  var timeoutId;
+
+  function loadScripts() {
+    // Clear the timeout to prevent multiple executions
+    clearTimeout(timeoutId);
+    // Initialize window.ramp object and queue
+    window.ramp = window.ramp || {};
+    window.ramp.que = window.ramp.que || [];
+    // Treatment-only listeners use the exact existing RAMP trigger. Event
+    // support or a treatment failure must never block ordinary RAMP startup.
+    try {
+      window.dispatchEvent(new Event('bc:ramp:before-load'));
+    } catch (eventError) {}
+    // Load the first script
+    var pw_main1 = document.createElement('script');
+    pw_main1.type = 'text/javascript';
+    pw_main1.async = true;
+    pw_main1.src = '//cdn.intergient.com/1002214/46776/ramp_config.js';
+    document.getElementsByTagName('head')[0].appendChild(pw_main1);
+    // Add tags to the ramp queue
+    window.ramp.que.push(function() {
+      window.ramp.addTag("bottom_medium_rectangle");
+      window.ramp.addTag("bottom_medium_rectangle1");
+      window.ramp.addTag("bottom_leaderboard");
+      window.ramp.addTag("bottom_leaderboard2");
+    });
+    // Load the second script
+    var pw_main2 = document.createElement('script');
+    pw_main2.type = 'text/javascript';
+    pw_main2.async = true;
+    pw_main2.src = '//cdn.intergient.com/ramp_core.js';
+    document.getElementsByTagName('footer')[0].appendChild(pw_main2);
+    // Remove event listeners since the scripts have been loaded
+    window.removeEventListener('scroll', cancelTimeout);
+    window.removeEventListener('click', cancelTimeout);
+  }
+
+  function cancelTimeout() {
+    // Clear the timeout to prevent the scripts from loading
+    clearTimeout(timeoutId);
+    // Load the scripts immediately upon user interaction
+    loadScripts();
+    // Remove these event listeners as they are no longer needed
+    window.removeEventListener('scroll', cancelTimeout);
+    window.removeEventListener('click', cancelTimeout);
+  }
+  // Attach the function to both 'scroll' and 'click' events
+  // These will cancel the timeout if triggered
+  window.addEventListener('scroll', cancelTimeout);
+  window.addEventListener('click', cancelTimeout);
+  // Add a 3-second timeout to load the scripts if no user interaction occurs
+  timeoutId = setTimeout(loadScripts, 3000);
+</script>
+
+<style>
+    #test_sidebar, #sidebar {
+        display: flex;
+        flex-direction: column;
+    }
+    .med_rect_wrapper {
+        height: 600px;
+        background-color: #DDDDDD;
+    }
+    body:has(.flex-skin-docked) .pw-sticky {
+        top:100px;
+    }
+    body {
+      padding-bottom: 100px
+    }
+</style>
+
+<script>
+  document.addEventListener('scroll', init_ga4_on_event);
+  document.addEventListener('mousemove', init_ga4_on_event);
+  document.addEventListener('touchstart', init_ga4_on_event);
+  document.addEventListener('DOMContentLoaded', () => { setTimeout(init_ga4, 5000); });
+  function init_ga4_on_event(event) {
+    event.currentTarget.removeEventListener(event.type, init_ga4_on_event);
+    init_ga4();
+  }
+  function init_ga4() {
+    if (window.ga4_did_init) {
+      return false;
+    }
+    window.ga4_did_init = true;
+    const ga_script = document.createElement('script');
+    ga_script.type = 'text/javascript';
+    ga_script.id = 'bc_ga4_script';
+    ga_script.onload = () => {
+      console.log('Starting custom GA4.');
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('set', {
+        "permalink" : "https://bleedingcool.com/games/magic-the-gathering-rarities-japans-shichifukujin-dragon-card/",
+        "is_article" : "1",
+        "post_id" : "1425890",
+        "page_title" : "Magic: The Gathering Rarities: Japan's \"Shichifukujin Dragon\" Card | 1425890",
+        "author": "Joshua Nelson",
+        "categories": "Card Games,Games,Magic: The Gathering,Tabletop,Wizards of the Coast",
+        "tags": "DCI,japan,magic,MTG,Shichifukujin Dragon,WotC",
+        "publish_time": "1627247472",
+        "publish_day": "20210725",
+        "publish_hour": "16",
+        "primary_category": "Games",
+      });
+      gtag('config', 'G-F25QJ8TZYF');
+      console.log('Done custom GA4.');
+(function () {
+  var script = document.createElement('script');
+  script.src =
+    'https://unpkg.com/web-vitals@3/dist/web-vitals.attribution.iife.js';
+  script.onload = function () {
+    // When loading `web-vitals` using a classic script, all the public
+    // methods can be found on the `webVitals` global namespace.
+    function sendToGoogleAnalytics({name, delta, value, id, attribution}) {
+      const eventParams = {
+        // Built-in params:
+        value: delta, // Use 'delta' so the value can be summed.
+        // Custom params:
+        metric_id: id, // Needed to aggregate events.
+      };
+    
+      switch (name) {
+        case 'CLS':
+          eventParams.debug_target = attribution.largestShiftTarget;
+          break;
+        case 'INP':
+          eventParams.debug_target = attribution.eventTarget;
+          break;
+        case 'LCP':
+          eventParams.debug_target = attribution.element;
+          break;
+      }
+    
+      // Assumes the global `gtag()` function exists, see:
+      // https://developers.google.com/analytics/devguides/collection/ga4
+      console.log(eventParams);
+      gtag('event', name, eventParams);
+    }
+    webVitals.onCLS(sendToGoogleAnalytics);
+    webVitals.onCLS(console.log);
+    webVitals.onINP(sendToGoogleAnalytics);
+    webVitals.onFID(console.log);
+    webVitals.onLCP(sendToGoogleAnalytics);
+    webVitals.onLCP(console.log);
+    console.log("Web vitals loaded.");
+  };
+  document.head.appendChild(script);
+})();;
+      console.log('Done web_vitals attribution.');
+      console.log('Now sending Playwire GA4.');
+      window._pwGA4PageviewId = ''.concat(Date.now());
+      gtag('js', new Date());
+      gtag('config', 'G-QRMCX9VK2M', { 'send_page_view': false });
+      gtag(
+        'event',
+        'ramp_js',
+        {
+          'send_to': 'G-QRMCX9VK2M',
+          'pageview_id': window._pwGA4PageviewId
+        }
+      );
+;
+    }
+    ga_script.src = 'https://www.googletagmanager.com/gtag/js?id=G-F25QJ8TZYF';
+    ga_script.async = true;
+    document.body.appendChild(ga_script);
+  }
+</script>
+<link rel="alternate" type="application/rss+xml" href="https://bleedingcool.com/feed/" />
+<link rel="alternate" type="application/rss+xml" href="https://bleedingcool.com/games/feed/" />
+         <meta name='generator' content='Optimole 2.3.1'>
+
+		<script type='application/javascript'>
+					document.documentElement.className += ' optimole_has_js';
+					(function(w, d){
+						var b = d.getElementsByTagName('head')[0];
+						var s = d.createElement('script');
+						var v = ('IntersectionObserver' in w && 'isIntersecting' in w.IntersectionObserverEntry.prototype) ? '_no_poly' : '';
+						s.async = true;
+						s.src = 'https://bleedingcool.com/optimole_lib' + v  + '.min.js';
+						b.appendChild(s);
+						w.optimoleData = {
+							lazyloadOnly: 'optimole-lazy-only',
+							backgroundReplaceClasses: [],
+							watchClasses: [],
+							backgroundLazySelectors: '',
+							network_optimizations: true,
+							ignoreDpr: true,
+							quality: 75
+						}
+
+					}(window, document));
+
+					document.addEventListener( 'DOMContentLoaded', function() { document.body.className = document.body.className.replace('optimole-no-script',''); } );
+		</script>
+<!-- This site is optimized with the Yoast SEO Premium plugin v15.5 - https://yoast.com/wordpress/plugins/seo/ --><title>Magic: The Gathering Rarities: Japan's "Shichifukujin Dragon" Card</title>
+<meta name="description" content="Let's discuss Shichifukujin Dragon, a one-of-a-kind Magic: The Gathering card that can only be found in one place in Japan.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://bleedingcool.com/games/magic-the-gathering-rarities-japans-shichifukujin-dragon-card/">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Magic: The Gathering Rarities: Japan's &quot;Shichifukujin Dragon&quot; Card">
+<meta property="og:description" content="Let's discuss Shichifukujin Dragon, a one-of-a-kind Magic: The Gathering card that can only be found in one place in Japan.">
+<meta property="og:url" content="https://bleedingcool.com/games/magic-the-gathering-rarities-japans-shichifukujin-dragon-card/">
+<meta property="og:site_name" content="Bleeding Cool News And Rumors">
+<meta property="article:publisher" content="https://www.facebook.com/bleedingcoolnews">
+<meta property="article:published_time" content="2021-07-25T16:11:12-05:00">
+<meta property="article:modified_time" content="2021-07-25T16:11:12-05:00">
+<meta property="og:image" content="https://bleedingcool.com/wp-content/uploads/2021/07/Shichifukujin-Dragon-art-mtg-artist-Christopher-Rush-1200x628.jpg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="628">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@bleedingcool">
+<meta name="twitter:site" content="@bleedingcool">
+<meta name="twitter:label1" content="Est. reading time">
+	<meta name="twitter:data1" content="2 minutes">
+<!-- / Yoast SEO Premium plugin. -->
+
+<script type='application/ld+json'>{
+    "publisher": {
+        "url": "https:\/\/bleedingcool.com",
+        "name": "Bleeding Cool News",
+        "@type": "Organization",
+        "logo": {
+            "url": "https:\/\/www.bleedingcool.com\/wp-content\/uploads\/2019\/05\/cropped-bccircle.jpg",
+            "@context": "http:\/\/schema.org",
+            "@type": "ImageObject"
+        }
+    },
+    "datePublished": "2021-07-25T16:11:12-05:00",
+    "author": {
+        "name": "Joshua Nelson",
+        "url": "https:\/\/bleedingcool.com\/authorjoshuanelson\/",
+        "@context": "http:\/\/schema.org",
+        "@type": "Person"
+    },
+    "mainEntityOfPage": "https:\/\/bleedingcool.com\/games\/magic-the-gathering-rarities-japans-shichifukujin-dragon-card\/",
+    "description": "Hello and welcome, players, collectors, and fans of Wizards of the Coast's premier trading card game,&nbsp;Magic: The Gathering! Through this showcase series, we have discussed a lot of quirky and rare, sometimes even sentimental, cards from Magic's rich history. The card we will be going over today may be one of the most well-known rare [&hellip;]\n",
+    "dateModified": "2021-07-25T16:11:12-05:00",
+    "headline": "Magic: The Gathering Rarities: Japan's \"Shichifukujin Dragon\" Card",
+    "keywords": "DCI,japan,magic,MTG,Shichifukujin Dragon,WotC",
+    "speakable": {
+        "cssSelector": [
+            ".headline",
+            ".excerpt"
+        ],
+        "@context": "http:\/\/schema.org",
+        "@type": "SpeakableSpecification"
+    },
+    "inLanguage": "en-US",
+    "isAccessibleForFree": "http:\/\/schema.org\/True",
+    "image": [
+        "https:\/\/bleedingcool.com\/wp-content\/uploads\/2021\/07\/Shichifukujin-Dragon-art-mtg-artist-Christopher-Rush-1200x675.jpg",
+        "https:\/\/bleedingcool.com\/wp-content\/uploads\/2021\/07\/Shichifukujin-Dragon-art-mtg-artist-Christopher-Rush-1200x900.jpg",
+        "https:\/\/bleedingcool.com\/wp-content\/uploads\/2021\/07\/Shichifukujin-Dragon-art-mtg-artist-Christopher-Rush-900x900.jpg"
+    ],
+    "articleBody": "\nHello and welcome, players, collectors, and fans of Wizards of the Coast's premier trading card game,&nbsp;Magic: The Gathering! Through this showcase series, we have discussed a lot of quirky and rare, sometimes even sentimental, cards from Magic's rich history. The card we will be going over today may be one of the most well-known rare cards that Wizards has ever created. We are talking, of course, about Shichifukujin Dragon, a card that was made as a one-off to commemorate the creation of the DCI Tournament Center in Japan.\nThe full art for Shichifukujin Dragon, a completely unique Magic: The Gathering card created by Wizards of the Coast to celebrate the opening of the DCI Tournament Center in Japan. Illustrated by the late Christopher Rush.\nThe story of this amazingly rare card goes like this: The Shichifukujin Dragon was designed by Wizards Senior Lead Designer Mark Rosewater to commemorate the opening of the Duelists' Convocation International Tournament Center in Tokyo, Japan. Rosewater was also the designer to create the rules for the 1996 World Champion, another unique card.&nbsp;Christopher Rush, the late, great master illustrator of many pieces of iconic Magic: The Gathering's art, illustrated both the 1996 World Champion and the Shichifukujin Dragon as well.\nRosewater had heard that the \"actual\", mythological Shichifukujin was a seven-headed dragon deity and as such, he wanted to incorporate that idea into the card's design. So, taking design notes from a few Hydra creatures, he created a card that would lose heads and be made vulnerable for a time, before regrowing even more of them soon thereafter.\nShichifukujin Dragon, a one-of-a-kind Magic: The Gathering card made by Wizards of the Coast to celebrate the opening of the DCI Tournament Center in Tokyo, Japan.\nThe DCI Tournament Center shut its doors for the final time on February 28th, 2003, but the card and its artwork were moved to the Head Office of Hobby Japan. This is its current location.\nWhat do you think about this story? Do you think the Shichifukujin Dragon is an interesting addition to&nbsp;Magic: The Gathering's extensive history? Is it underpowered by today's standards? Let us know what you think in the comments below!\n\n",
+    "dateCreated": "2021-07-25T16:11:12-05:00",
+    "copyrightYear": "2021",
+    "articleSection": "Games",
+    "url": "https:\/\/bleedingcool.com\/games\/magic-the-gathering-rarities-japans-shichifukujin-dragon-card\/",
+    "@context": "http:\/\/schema.org",
+    "@type": "NewsArticle"
+}</script>
+
+</head>
+<body><div id='wrapper' style='min-height: 1000px; max-width:1024px !important;'><nav id="keywords_banner">
+<span>Breaking:</span> <a href="https://bleedingcool.com/tv/aew-dynamite-collision-preview-hangman-faces-brody-king/" rel="bookmark">AEW Dynamite & Collision</a> | <a href="https://bleedingcool.com/comics/absolute-justice-blind-bags-with-jim-lee-dan-mora-mark-brooks-more/" rel="bookmark">Absolute Justice Blind Bags</a> | <a href="https://bleedingcool.com/tv/jimmy-kimmel-abc-sign-deal-for-2027-2028-season-summer-hosts-cut/" rel="bookmark">Jimmy Kimmel</a> | <a href="https://bleedingcool.com/comics/marvel-reveals-hulk-1-blind-bag-covers-for-free-comic-book-day-2027/" rel="bookmark">Hulk Blind Bags</a> | <a href="https://bleedingcool.com/tv/ted-the-animated-series-mooney-richman-on-apollo-ruth-and-more/" rel="bookmark">Ted</a> | <a href="https://bleedingcool.com/comics/tom-kings-a-once-crowded-sky-becomes-a-superhero-comic-in-2027/" rel="bookmark">Tom King's Once Crowded Sky</a> | <a href="https://bleedingcool.com/tv/wwe-worlds-collide-doomsday-preview-cody-rhodes-faces-two-rivals/" rel="bookmark">WWE Worlds Collide: Doomsday</a> | <a href="https://bleedingcool.com/tv/afterlife-with-archie-disney-adapt-casts-12-as-recurring-guest-stars/" rel="bookmark">Afterlife with Archie</a> | <a href="https://bleedingcool.com/comics/binc-awards-eight-scholarships-to-2027-comicspro-industry-meeting/" rel="bookmark">Binc Scholarships</a> | <a href="https://bleedingcool.com/tv/the-rookie-season-9-trailer-chenford-rescue-a-new-rookie-more/" rel="bookmark">The Rookie</a> | <a href="https://bleedingcool.com/collectibles/mattel-brings-scarab-powered-action-to-life-with-new-blue-beetle/" rel="bookmark">blue beetle</a> | <a href="https://bleedingcool.com/tv/snl-promo-jeremy-culhane-goes-dune-gifting-for-timothee-chalamet/" rel="bookmark">SNL</a> | <a href="https://bleedingcool.com/comics/full-list-of-marvel-special-thanks-credits-for-avengers-doomsday/" rel="bookmark">Avengers: Doomsday Credits</a> | <a href="https://bleedingcool.com/tv/oba-femi-remembers-a-polaroid-with-bronson-reed/" rel="bookmark">Oba Femi</a></nav>
+<div id="header-wrapper">
+  <header id="bc-masthead" class="pure-g" role="banner">
+    <div class="pure-u-1-5 pure-u-md-1-6 pure-u-lg-3-24">
+      <a href="https://bleedingcool.com/">
+	     <img class="pure-img bc-logos" src="/bc-logo-headless-white-min.png" alt="Bleeding Cool News and Rumors" width='76px' height='32px'>
+      </a>
+    </div>
+    <div class="pure-u-3-5 pure-u-md-4-6 pure-u-lg-18-24">
+    <nav id="menu" class="pure-u-1-1">
+  <label for="tm" id="toggle-menu">
+    <div class='hamburger'></div>
+    <div class='hamburger'></div>
+    <div class='hamburger'></div>
+    <span class="drop-icon menu-top-level">▾</span></label>
+  <input type="checkbox" id="tm">
+  <ul class="main-menu clearfix">
+    <li><a href="#"><label class='menu-dropdown-label' title="Toggle Dropdown" for="sm1">Comics <span class="drop-icon">▾</span></label></a>
+      <input type="checkbox" id="sm1">
+      <ul class="sub-menu">
+        <li><a href="/comics/">Comics</a></li>
+        <li><a href="/comics/vintage-paper/">Vintage Paper</a></li>
+        <li><a href="/sponsored/heritage-sponsored/">Heritage Auctions</a></li>
+        <li><a href="/sponsored/comic-connect-sponsored/">ComicConnect Auctions</a></li>
+        <li><a href="/comics/comics-publishers/marvel-comics/">Marvel</a></li>
+        <li><a href="/comics/comics-publishers/dc-comics/">DC Comics</a></li>
+	<li><a href="/comics/comics-publishers/image/">Image</a></li>
+        <li><a href="/comics/comics-publishers/dark-horse-comics/">Dark Horse Comics</a></li>
+        <li><a href="/comics/comics-publishers/idw/">IDW</a></li>
+        <li><a href="/comics/comics-publishers/boom/">Boom! Studios</a></li>
+        <li><a href="/comics/comics-publishers/dynamite/">Dynamite</a></li>
+        <li><a href="/comics/comics-publishers/titan/">Titan Comics</a></li>
+	<li><a href="/tag/penguin-random-house/">Penguin Random House</a></li>
+      </ul>
+    </li>
+    <li><a href="#" ><label class='menu-dropdown-label' title="Toggle Dropdown" for="sm2">Film<span class="drop-icon">▾</span></label></a>
+      <input type="checkbox" id="sm2">
+      <ul class="sub-menu">
+        <li><a href="/movies/">Movies</a></li>
+	<li><a href="/movies/blumhouse/">Blumhouse</a></li>
+        <li><a href="/movies/disney-film/">Disney</a></li>
+	<li><a href="/movies/fox-film/">Fox</a></li>
+	<li><a href="/movies/hbo-film/">HBO</a></li>
+	<li><a href="/movies/marvel-studios/">Marvel Studios</a></li>
+        <li><a href="/movies/netflix-film/">Netflix</a></li>
+	<li><a href="/movies/paramount-pictures/">Paramount Pictures</a></li>
+        <li><a href="/movies/sony/">Sony</a></li>
+	<li><a href="/movies/star-wars/">Star Wars</a></li>
+        <li><a href="/movies/universal/">Universal</a></li>
+        <li><a href="/movies/warner-bros/">Warner Bros</a></li>
+      </ul>
+    </li>
+    <li><a href="#"><label class='menu-dropdown-label' title="Toggle Dropdown" for="sm3">TV <span class="drop-icon">▾</span></label></a>
+      <input type="checkbox" id="sm3">
+      <ul class="sub-menu">
+        <li><a href="/tv/">TV</a></li>
+        <li><a href="/tv/abc/">ABC</a></li>
+	<li><a href="/tv/comedy-central/">Adult Swim</a></li>
+        <li><a href="/tv/amazon/">Amazon Prime</a></li>
+        <li><a href="/tv/amc/">AMC</a></li>
+	<li><a href="/tv/apple/">Apple</a></li>
+        <li><a href="/tv/cbs/">CBS</a></li>
+        <li><a href="/tv/cw/">The CW</a></li>
+        <li><a href="/tv/disney-tv/">Disney+</a></li>
+        <li><a href="/tv/fox/">Fox</a></li>
+        <li><a href="/tv/hbo/">HBO/HBO Max</a></li>
+	<li><a href="/tv/hulu/">Hulu</a></li>
+	<li><a href="/tv/nbc/">NBC</a></li>
+	<li><a href="/tv/netflix/">Netflix</a></li>
+      </ul>
+    </li>
+    <li><a href="#"><label class='menu-dropdown-label' title="Toggle Dropdown" for="sm4">Games <span class="drop-icon">▾</span></label></a>
+      <input type="checkbox" id="sm4">
+      <ul class="sub-menu">
+	<li><a href="https://bleedingcool.com/games/">Video Games</a></li>
+	<li><a href="https://bleedingcool.com/games/tabletop/">Tabletop</a></li>
+	<li><a href="https://bleedingcool.com/games/mobile-games/">Mobile</a></li>
+	<li><a href="https://bleedingcool.com/games/review-games/">Reviews</a></li>
+	<li><a href="https://bleedingcool.com/games/video-games-2/esports/">Esports</a></li>
+	<li><a href="https://bleedingcool.com/games/video-games-2/arcade/">Arcade</a></li>
+      </ul>
+    </li>
+    <!--<li><a href="/collectibles/">Collectibles</a></li>-->
+    <li><a href="#"><label class='menu-dropdown-label' title="Toggle Dropdown" for="sm5">Collect<span class="drop-icon">▾</span></label></a>
+      <input type="checkbox" id="sm5">
+      <ul class="sub-menu">
+	<li><a href="/collectibles/">Collectibles</a></li>
+	<li><a href="/collectibles/lego/">LEGO</a></li>
+	<li><a href="/collectibles/hasbro/">Hasbro</a></li>
+	<li><a href="/collectibles/funko/">Funko</a></li>
+	<li><a href="/collectibles/mattel/">Mattel</a></li>
+      </ul>
+    </li>
+    <li><a href="/tag/wrestling/">Wrestling</a></li>
+    <li><a href="/trends/">Trends</a></li>
+    <li><a href="/contact/">Contact</a></li>
+    <li><form method='GET' action='/search/' target='_self'><input id='search_box' name='s' placeholder='Search...' type='text'/></form></li>
+  </ul>
+</nav>
+
+    </div>
+    <div class="pure-u-1-5 pure-u-md-1-6 pure-u-lg-3-24">
+      <a rel="nofollow" style="float:right" href="https://www.cgccomics.com">
+	     <img class="pure-img bc-logos" src="/cgc-logo-headless-min.png" alt="CGC" width='72px' height='32px'>
+      </a>
+    </div>
+  </header>
+</div>
+<div id='main' class='pure-g'><ol id="breadcrumbs" class="breadcrumbs" style="padding:0;" itemscope itemtype="http://schema.org/BreadcrumbList">
+  <li style="display:inline-block;" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+    <a itemprop="item" itemscope itemtype="http://schema.org/WebPage" href="https://bleedingcool.com/" itemid="https://bleedingcool.com/">
+      <span itemprop="name">Home</span>
+    </a>
+    <meta itemprop="position" content="1" />
+  </li>
+  <li class="breadcrumb-spacer" style="margin: 0 9px 0 5px;">»</li>
+  <li style="display:inline-block;" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+    <a itemprop="item" itemscope itemtype="http://schema.org/WebPage" href="https://bleedingcool.com/games/" itemid="https://bleedingcool.com/games/">
+      <span itemprop="name">Games</span>
+    </a>
+    <meta itemprop="position" content="2" />
+  </li>
+  <li class="breadcrumb-spacer" style="margin: 0 9px 0 5px;">»</li>
+  <li style="display: inline-block" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+    <span itemprop="item" itemscope itemtype="http://schema.org/WebPage" itemid="https://bleedingcool.com/games/magic-the-gathering-rarities-japans-shichifukujin-dragon-card/">
+      <span itemprop="name">Magic: The Gathering Rarities: Japan's "Shichifukujin Dragon" Card</span>
+    </span>
+    <meta itemprop="position" content="3" />
+  </li>
+</ol>
+<section class='main-content pure-u-1-2'><article id='article' data-post-id='1425890' itemscope itemtype='http://schema.org/Article'><p class="taxonomy">Posted in: <a href='/games/tabletop/card-games/' rel='category'>Card Games</a>, <a href='/games/' rel='category'>Games</a>, <a href='/games/tabletop/tabletop-publishers/wizards-of-the-coast/magic-the-gathering/' rel='category'>Magic: The Gathering</a>, <a href='/games/tabletop/' rel='category'>Tabletop</a>, <a href='/games/tabletop/tabletop-publishers/wizards-of-the-coast/' rel='category'>Wizards of the Coast</a> | Tagged: <a href='/tag/dci/' rel='tag'>DCI</a>, <a href='/tag/japan/' rel='tag'>japan</a>, <a href='/tag/magic/' rel='tag'>magic</a>, <a href='/tag/mtg/' rel='tag'>MTG</a>, <a href='/tag/shichifukujin-dragon/' rel='tag'>Shichifukujin Dragon</a>, <a href='/tag/wotc/' rel='tag'>WotC</a></p><hr><h1 class='headline' style='margin-top: 0;' itemprop='headline'>Magic: The Gathering Rarities: Japan's "Shichifukujin Dragon" Card</h1><div class="byline">Published <time itemprop="datePublished" datetime="2021-07-25T16:11:12-05:00" title="Sun, 25 Jul 2021 16:11:12 -0500">Sun, 25 Jul 2021 16:11:12 -0500</time> <address class="author">by <a rel='author' href='https://bleedingcool.com/author/joshuanelson/'>Joshua Nelson</a></address><div class="byline-separator"> | </div><div class="comments-link"><a id="jump_to_comments" href="#comments-placeholder">Comments</a></div></div></header><p>Hello and welcome, players, collectors, and fans of Wizards of the Coast's premier trading card game,&nbsp;<em>Magic: The Gathering</em>! Through this showcase series, we have discussed a lot of quirky and rare, sometimes even sentimental, cards from <em>Magic</em>'s rich history. The card we will be going over today may be one of the most well-known rare cards that Wizards has ever created. We are talking, of course, about <a href="https://scryfall.com/card/pcel/2/shichifukujin-dragon">Shichifukujin Dragon</a>, a card that was made as a one-off to commemorate the creation of the DCI Tournament Center in Japan.</p>
+<figure id="attachment_1425897" aria-describedby="caption-attachment-1425897" style="width: 600px" class="wp-caption aligncenter"><a href="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:auto/h:auto/q:75/https://bleedingcool.com/wp-content/uploads/2021/07/Shichifukujin-Dragon-art-mtg-artist-Christopher-Rush.jpg"><img data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:600/h:338/q:75/https://bleedingcool.com/wp-content/uploads/2021/07/Shichifukujin-Dragon-art-mtg-artist-Christopher-Rush.jpg" class="wp-image-1425897 size-large" title="The full art for Shichifukujin Dragon, a completely unique Magic: The Gathering card created by Wizards of the Coast to celebrate the opening of the DCI Tournament Center in Japan. Illustrated by the late Christopher Rush." src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20600%20338%22%20width%3D%22600%22%20height%3D%22338%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="The full art for Shichifukujin Dragon, a completely unique Magic: The Gathering card created by Wizards of the Coast to celebrate the opening of the DCI Tournament Center in Japan. Illustrated by the late Christopher Rush." width="600" height="338"><noscript><img class="wp-image-1425897 size-large" title="The full art for Shichifukujin Dragon, a completely unique Magic: The Gathering card created by Wizards of the Coast to celebrate the opening of the DCI Tournament Center in Japan. Illustrated by the late Christopher Rush." src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:600/h:338/q:75/https://bleedingcool.com/wp-content/uploads/2021/07/Shichifukujin-Dragon-art-mtg-artist-Christopher-Rush.jpg" alt="The full art for Shichifukujin Dragon, a completely unique Magic: The Gathering card created by Wizards of the Coast to celebrate the opening of the DCI Tournament Center in Japan. Illustrated by the late Christopher Rush." width="600" height="338"></noscript></a><figcaption id="caption-attachment-1425897" class="wp-caption-text">The full art for Shichifukujin Dragon, a completely unique <em>Magic: The Gathering</em> card created by Wizards of the Coast to celebrate the opening of the DCI Tournament Center in Japan. Illustrated by the late <strong>Christopher Rush</strong>.</figcaption></figure>
+<p>The story of this amazingly rare card goes like this: The Shichifukujin Dragon was designed by Wizards Senior Lead Designer <strong>Mark Rosewater</strong> to commemorate the opening of the Duelists' Convocation International Tournament Center in Tokyo, Japan. Rosewater was also the designer to create the rules for the 1996 World Champion, another unique card.&nbsp;<strong>Christopher Rush</strong>, the late, great master illustrator of many pieces of iconic <em>Magic: The Gathering</em>'s art, illustrated both the 1996 World Champion and the Shichifukujin Dragon as well.</p>
+<p>Rosewater had heard that the "actual", mythological Shichifukujin was a seven-headed dragon deity and as such, he wanted to incorporate that idea into the card's design. So, taking design notes from a few Hydra creatures, he created a card that would lose heads and be made vulnerable for a time, before regrowing even more of them soon thereafter.</p>
+<figure id="attachment_1425954" aria-describedby="caption-attachment-1425954" style="width: 600px" class="wp-caption aligncenter"><a href="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:auto/h:auto/q:75/https://bleedingcool.com/wp-content/uploads/2021/07/Shichifukujin-Dragon-mtg-card.jpg"><img data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:600/h:836/q:75/https://bleedingcool.com/wp-content/uploads/2021/07/Shichifukujin-Dragon-mtg-card.jpg" class="wp-image-1425954 size-large" title="Shichifukujin Dragon, a one-of-a-kind Magic: The Gathering card made by Wizards of the Coast to celebrate the opening of the DCI Tournament Center in Tokyo, Japan." src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20600%20836%22%20width%3D%22600%22%20height%3D%22836%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Shichifukujin Dragon, a one-of-a-kind Magic: The Gathering card made by Wizards of the Coast to celebrate the opening of the DCI Tournament Center in Tokyo, Japan." width="600" height="836"><noscript><img class="wp-image-1425954 size-large" title="Shichifukujin Dragon, a one-of-a-kind Magic: The Gathering card made by Wizards of the Coast to celebrate the opening of the DCI Tournament Center in Tokyo, Japan." src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:600/h:836/q:75/https://bleedingcool.com/wp-content/uploads/2021/07/Shichifukujin-Dragon-mtg-card.jpg" alt="Shichifukujin Dragon, a one-of-a-kind Magic: The Gathering card made by Wizards of the Coast to celebrate the opening of the DCI Tournament Center in Tokyo, Japan." width="600" height="836"></noscript></a><figcaption id="caption-attachment-1425954" class="wp-caption-text">Shichifukujin Dragon, a one-of-a-kind <em>Magic: The Gathering</em> card made by Wizards of the Coast to celebrate the opening of the DCI Tournament Center in Tokyo, Japan.</figcaption></figure>
+<p>The DCI Tournament Center shut its doors for the final time on February 28th, 2003, but the card and its artwork were moved to the Head Office of Hobby Japan. This is its current location.</p>
+<p>What do you think about this story? Do you think the Shichifukujin Dragon is an interesting addition to&nbsp;<em>Magic: The Gathering</em>'s extensive history? Is it underpowered by today's standards? Let us know what you think in the comments below!</p>
+<hr><div style="margin-bottom: 10px" id="bc_sharing_is_caring"><center><p><strong>Enjoyed this? Please share on social media!</strong></p><a class='social_link' style='margin: 0 10px;' href='https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbleedingcool.com%2Fgames%2Fmagic-the-gathering-rarities-japans-shichifukujin-dragon-card%2F' target='_blank' onClick='open_social_link(this);return false;'><img class='social_icon' style='width:100px;height:100px;' loading='lazy' alt='facebook' src='https://mlpnk72yciwc.i.optimole.com/w:auto/h:auto/q:auto/id:aecc72ca531213e21832d4dca9228961/directUpload/social-1_square-facebook.svg' width='100' height='100'/></a><a class='social_link' style='margin: 0 10px;' href='https://twitter.com/share?url=https%3A%2F%2Fbleedingcool.com%2Fgames%2Fmagic-the-gathering-rarities-japans-shichifukujin-dragon-card%2F&text=Magic%3A+The+Gathering+Rarities%3A+Japan%27s+%22Shichifukujin+Dragon%22+Card&via=bleedingcool' target='_blank' onClick='open_social_link(this);return false;'><img class='social_icon' style='width:100px;height:100px;' loading='lazy' alt='twitter' src='https://mlpnk72yciwc.i.optimole.com/w:auto/h:auto/q:auto/id:a82df8e436e61305c1f23ad120032ba6/directUpload/social-1_square-twitter.svg' width='100' height='100'/></a><a class='social_link' style='margin: 0 10px;' href='http://pinterest.com/pin/create/button/?url=https%3A%2F%2Fbleedingcool.com%2Fgames%2Fmagic-the-gathering-rarities-japans-shichifukujin-dragon-card%2F&description=Magic%3A+The+Gathering+Rarities%3A+Japan%27s+%22Shichifukujin+Dragon%22+Card' target='_blank' onClick='open_social_link(this);return false;'><img class='social_icon' style='width:100px;height:100px;' loading='lazy' alt='pinterest' src='https://mlpnk72yciwc.i.optimole.com/w:auto/h:auto/q:auto/id:5fd4a46f993aa7edbc0a05be17dce7fd/directUpload/social-1_square-pinterest.svg' width='100' height='100'/></a><a class='social_link' style='margin: 0 10px;' href='https://reddit.com/submit?url=https%3A%2F%2Fbleedingcool.com%2Fgames%2Fmagic-the-gathering-rarities-japans-shichifukujin-dragon-card%2F&title=Magic%3A+The+Gathering+Rarities%3A+Japan%27s+%22Shichifukujin+Dragon%22+Card' target='_blank' onClick='open_social_link(this);return false;'><img class='social_icon' style='width:100px;height:100px;' loading='lazy' alt='reddit' src='https://mlpnk72yciwc.i.optimole.com/w:auto/h:auto/q:auto/id:0fb560188fbd3a7bb57c829b74b7e900/directUpload/social-1_square-reddit.svg' width='100' height='100'/></a></center></div><script type='text/javascript'>
+function open_social_link(e) {
+  var href = e.getAttribute('href');
+  window.open(href, 'Share the Joy of Bleeding Cool', 'height=450, width=550, top=' + (window.innerHeight / 2 - 275) + ', left=' + (window.innerWidth / 2 - 225) + ', toolbar=0, location=0, menubar=0, directories=0, scrollbars=0');
+  return false;
+}
+</script>
+    <a style="
+            display: flex;
+            margin-top: 15px;
+            margin-bottom: 10px; 
+            text-decoration: none;
+        "
+        id="google_follow"
+        href="https://news.google.com/publications/CAAqBwgKMPHflgsw1IauAw?hl=en-US&gl=US&ceid=US:en">
+        <div
+            class="pure-u-1-4 align-center"
+        >
+            <img width=100 height=81" src="https://mlpnk72yciwc.i.optimole.com/w:auto/h:auto/q:auto/id:fdbfc74deb152a0223ed74df75ffb662/directUpload/Google_News_icon.png"/>
+        </div>
+        <div
+            class="pure-u-3-4"
+            style="
+            text-align: center;
+            font-size: 1.5em;
+            vertical-align: text-top;
+            color: #24292e;
+            text-decoration: none;
+        "
+        >
+            Stay up-to-date and support the site by following Bleeding Cool on Google News today!
+        </div>
+    </a></article><section class='bc-author-box'><h2 class='bc-author-name'><img class='bc-author-avatar' data-opt-src='https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:150/h:150/q:75/https://www.gravatar.com/avatar/3ddd60be7b4bdc190c55a8967c6c93f5?s=150' src='data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20150%20150%22%20width%3D%22150%22%20height%3D%22150%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E' width='150px' height='150px' alt='Joshua Nelson' />About <a href='/author/joshuanelson/'>Joshua Nelson</a></h2>Josh Nelson is a Magic: The Gathering deckbuilding savant, a self-proclaimed scholar of all things Sweeney Todd, and, of course, a writer for Bleeding Cool. In their downtime, Josh can be found painting models, playing Magic, or possibly preaching about the horrors and merits of anthropophagy. You can find them on Twitter at @Burning_Inquiry for all your burning inquiries.</section><div id="comments-placeholder" style="height:758px;overflow:scroll;"><div id="comments-message"><em>Comments will load 20 seconds after page.</em> <a id="load_spot" href="#comments-section">Click here</a> to load them now.</div><div id="comments-section" style="display:none;"></div></div><script type='text/javascript' defer>
+  document.addEventListener('DOMContentLoaded', function(){
+      function makecommentsvisible() {
+          var commentssection = document.querySelector('#comments-section');
+          commentssection.setAttribute('style', 'display:block;');
+          console.log('DEBUG: making comments visible.');
+      }
+      function nogtmloadspot() {
+    	  var commentssection = document.querySelector('#comments-section');
+	      if (commentssection)
+	        var loaded = commentssection.getAttribute('data-loaded');
+	      if (!loaded) {
+              commentssection.innerHTML = '';
+	          commentssection.setAttribute('data-loaded', true);
+              console.log('DEBUG: Injecting Spot.IM script in no GTM mode.');
+              var s = document.createElement('script');
+              s.setAttribute('type', 'text/javascript');
+              s.setAttribute('src', 'https://launcher.spot.im/spot/sp_2NZshbIg');
+              s.setAttribute('data-spotim-module', 'spotim-launcher');
+              s.setAttribute('data-messages-count', '1');
+              s.setAttribute('data-post-url', 'https://bleedingcool.com/games/magic-the-gathering-rarities-japans-shichifukujin-dragon-card/');
+              s.setAttribute('data-article-tags', 'DCI,japan,magic,MTG,Shichifukujin Dragon,WotC');
+              s.setAttribute('data-post-id', '1425890');
+              s.setAttribute('data-disqus-url', 'https://bleedingcool.com/games/magic-the-gathering-rarities-japans-shichifukujin-dragon-card/');
+              s.setAttribute('data-disqus-identifier', '1425890 https://www.bleedingcool.com/?p=1425890');
+              document.getElementById('comments-section').appendChild(s);
+              console.log('DEBUG: Injected Spot.IM script.');
+              setTimeout(makecommentsvisible, 12000);
+          }
+      }
+      var loadspotlink = document.getElementById('load_spot');
+      loadspotlink.addEventListener('click',function(e){
+         e.preventDefault();
+         nogtmloadspot();
+      },false);
+      var jumptocomments = document.getElementById('jump_to_comments');
+      jumptocomments.addEventListener('click',function(e){
+         nogtmloadspot();
+      },false);
+      setTimeout(nogtmloadspot, 8000);
+  });
+  </script></section><aside id='test_sidebar' class='sidebar pure-u-1-2' role='complementary' data-nosnippet><div class="med_rect_wrapper"><div class="med_rect_unit"><div id="bottom_medium_rectangle" data-pw-desk="med_rect_atf" data-pw-mobi="med_rect_atf"></div></div></div><div class='google-news-source' style='padding-top:5px;text-align:center;'><a href='https://www.google.com/preferences/source?q=bleedingcool.com'><img title='Add Bleeding Cool as a preferred source in Google to support the site and see more BC results in your searches. May not be available in some regions.' src='https://mlpnk72yciwc.i.optimole.com/w:auto/h:auto/q:auto/id:25a99f8019c782d8784708b7db573400/directUpload/google_preferred_source_badge_light_bc_2x.png'/></a></div><h2 class='sidebar-header'>Popular Now</h2><ol id="popular_now">
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/angry-birds-launches-a-plethora-of-new-updates-crossovers/' rel='bookmark'><span>Angry Birds Launches a Plethora of New Updates &#038; Crossovers</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/doctor-doom-takes-over-magic-the-gatherings-latest-secret-lair/' rel='bookmark'><span>Doctor Doom Takes Over Magic: The Gathering's Latest Secret Lair</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/beyblade-x-releases-chaos-clash-beystadium-arena/' rel='bookmark'><span>Beyblade X Releases Chaos Clash Beystadium Arena</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/marvel-contest-of-champions-launches-2026-summoners-choice-event/' rel='bookmark'><span>Marvel Contest of Champions Launches 2026 Summoner's Choice Event</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/doctor-doom-arrives-in-fortnite-reload-for-avengers-doomsday/' rel='bookmark'><span>Doctor Doom Arrives in Fortnite Reload for Avengers: Doomsday</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/finding-metal-for-my-pedal-we-review-logitechs-g29-driving-force/' rel='bookmark'><span>Finding Metal For My Pedal: We Review Logitech's G29 Driving Force</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/fortnite-infinite-launches-today-after-record-setting-drake-show/' rel='bookmark'><span>Fortnite Infinite Launches Today After Record-Setting Drake Show</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/kyogre-groudon-return-to-pokemon-go-for-april-2026-raids/' rel='bookmark'><span>Kyogre &#038; Groudon Return to Pokémon GO For April 2026 Raids</span></a></li></ol><div class="med_rect_wrapper"><div class="med_rect_unit"><div id="bottom_medium_rectangle1" data-pw-desk="med_rect_btf" data-pw-mobi="med_rect_btf"></div></div></div><h2 class='sidebar-header'>Popular Now</h2><ol id="popular_next">
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/listing-every-trailer-shown-during-the-game-awards-2026/' rel='bookmark'><span>Listing Every Trailer Shown During The Game Awards 2026</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/magic-the-gathering-officially-announced-multi-year-star-wars-deal/' rel='bookmark'><span>Magic: The Gathering Officially Announced Multi-Year Star Wars Deal</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/marvel-contest-of-champions-announces-summer-of-spider-man-content/' rel='bookmark'><span>Marvel Contest of Champions Announces Summer of Spider-Man Content</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/nighthawks-brand-new-vampire-rpg-officially-launches-september-22/' rel='bookmark'><span>Nighthawks: Brand-New Vampire RPG Officially Launches September 22</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/nintendo-switch-sports-adds-gold-in-latest-free-update/' rel='bookmark'><span>Nintendo Switch Sports Adds Gold In Latest Free Update</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/pubg-battlegrounds-mobile-reveals-new-event-with-k-pop-group-ive/' rel='bookmark'><span>PUBG: Battlegrounds &#038; Mobile Reveals New Event With K-Pop Group IVE</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/pokemon-go-teams-with-duolingo-for-a-new-event/' rel='bookmark'><span>Pokémon GO Teams With Duolingo For a New Event</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/pokemon-tcg-product-review-galarian-rapidash-v-box/' rel='bookmark'><span>Pokémon TCG Product Review: Galarian Rapidash V Box</span></a></li></ol></aside><div id="read_more" data-nosnippet><section><div class='hub_section pure-u-1'><h2 class="hub_section_title"><a href="https://bleedingcool.com/author/joshuanelson/" rel="bookmark">Latest by Joshua Nelson</a></h2><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/magic-the-gathering-top-five-cards-we-would-100-eat-no-cap/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2022/11/Fat-Ass-art-mtg-Jeremy-Jarvis-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Magic: The Gathering: Top" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2022/11/Fat-Ass-art-mtg-Jeremy-Jarvis-350x350.jpg" alt="Magic: The Gathering: Top" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/magic-the-gathering-top-five-cards-we-would-100-eat-no-cap/"><h3 class="latest-headline" rel="bookmark">Magic: The Gathering: Top Five Cards We Would 100% Eat, No Cap</h3></a></div><div class="latest-article-excerpt">There are many Magic: The Gathering cards we would love to get a bite of, but these ones are the most delectable in our opinion!</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/magic-the-gathering-deckbuilder-moxfield-announces-social-network/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2022/11/Moxfield-Dragon-art-Andre-Garcia-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Magic: The Gathering Deckbuilder Moxfield Announces Social Network" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2022/11/Moxfield-Dragon-art-Andre-Garcia-350x350.jpg" alt="Magic: The Gathering Deckbuilder Moxfield Announces Social Network" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/magic-the-gathering-deckbuilder-moxfield-announces-social-network/"><h3 class="latest-headline" rel="bookmark">Magic: The Gathering Deckbuilder Moxfield Announces Social Network</h3></a></div><div class="latest-article-excerpt">A Magic: The Gathering deckbuilding website called Moxfield has announced a new social networking platform strictly for Magic players.</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/magic-the-gathering-archenemy-nicol-bolas-pt-1-ive-willed-it/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2022/11/Behold-My-Grandeur-art-mtg-Zack-Stella-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Magic: The Gathering: Archenemy Nicol Bolas, Pt.1: I&#039;ve Willed It" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2022/11/Behold-My-Grandeur-art-mtg-Zack-Stella-350x350.jpg" alt="Magic: The Gathering: Archenemy Nicol Bolas, Pt.1: I&#039;ve Willed It" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/magic-the-gathering-archenemy-nicol-bolas-pt-1-ive-willed-it/"><h3 class="latest-headline" rel="bookmark">Magic: The Gathering: Archenemy Nicol Bolas, Pt.1: I've Willed It</h3></a></div><div class="latest-article-excerpt">In this first official part of our series on Magic: The Gathering's Archenemy: Nicol Bolas schemes, we analyze how the first two work.</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/magic-the-gathering-the-brothers-war-exclusive-preview-card/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2022/10/Fauna-Shaman-art-mtg-Nicholas-Elias-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Magic: The Gathering: The Brothers&#039; War Exclusive Preview Card" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2022/10/Fauna-Shaman-art-mtg-Nicholas-Elias-350x350.jpg" alt="Magic: The Gathering: The Brothers&#039; War Exclusive Preview Card" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/magic-the-gathering-the-brothers-war-exclusive-preview-card/"><h3 class="latest-headline" rel="bookmark">Magic: The Gathering: The Brothers' War Exclusive Preview Card</h3></a></div><div class="latest-article-excerpt">We were offered a chance to preview a card from The Brothers' War, Magic: The Gathering's next set. Here it is!</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/magic-the-gathering-archenemy-nicol-bolas-pt-0-bow-down/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2022/10/Nicol-Bolas-Planeswalker-art-mtg-Chris-Rahn-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Magic: The Gathering: Archenemy: Nicol Bolas, Pt. 1: Bow Down!" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2022/10/Nicol-Bolas-Planeswalker-art-mtg-Chris-Rahn-350x350.jpg" alt="Magic: The Gathering: Archenemy: Nicol Bolas, Pt. 1: Bow Down!" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/magic-the-gathering-archenemy-nicol-bolas-pt-0-bow-down/"><h3 class="latest-headline" rel="bookmark">Magic: The Gathering: Archenemy: Nicol Bolas, Pt. 0: Bow Down!</h3></a></div><div class="latest-article-excerpt">In this first of eleven installments in our series on Magic: The Gathering's Archenemy: Nicol Bolas set, we discuss the release's history.</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/magic-the-gathering-the-brothers-war-preview-season-kicks-off/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2022/10/BRO-Key-Art-Magali-Villeneuve-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Magic: The Gathering: The Brothers&#039; War Preview Season Kicks Off!" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2022/10/BRO-Key-Art-Magali-Villeneuve-350x350.jpg" alt="Magic: The Gathering: The Brothers&#039; War Preview Season Kicks Off!" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/magic-the-gathering-the-brothers-war-preview-season-kicks-off/"><h3 class="latest-headline" rel="bookmark">Magic: The Gathering: The Brothers' War Preview Season Kicks Off!</h3></a></div><div class="latest-article-excerpt">Preview season for The Brothers' War, Magic: The Gathering's newest set, has kicked off at last. Let's take a look!</div></div></a></article></div></section><div id="bottom_leaderboard2" class="center" data-pw-desk="leaderboard_btf" data-pw-mobi="leaderboard_btf"></div><section><div class='hub_section pure-u-1'><h2 class="hub_section_title"><a href="https://bleedingcool.com/games/" rel="bookmark">Latest in Games</a></h2><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/squadron-42-officially-set-for-release-on-june-30-2027/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Squadron-42-Main-Banner-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Squadron 42 Officially Set For Release on June 30, 2027" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Squadron-42-Main-Banner-350x350.jpg" alt="Squadron 42 Officially Set For Release on June 30, 2027" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/squadron-42-officially-set-for-release-on-june-30-2027/"><h3 class="latest-headline" rel="bookmark">Squadron 42 Officially Set For Release on June 30, 2027</h3></a></div><div class="latest-article-excerpt">Squadron 42 has a blast-off date as Cloud Imperium Games officially confirmed the game will launch on June 30, 2027.</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/angry-birds-launches-a-plethora-of-new-updates-crossovers/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Angry-Birds-Tower-Defense-002-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Angry Birds Launches a Plethora of New Updates &amp; Crossovers" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Angry-Birds-Tower-Defense-002-350x350.jpg" alt="Angry Birds Launches a Plethora of New Updates &amp; Crossovers" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/angry-birds-launches-a-plethora-of-new-updates-crossovers/"><h3 class="latest-headline" rel="bookmark">Angry Birds Launches a Plethora of New Updates &#038; Crossovers</h3></a></div><div class="latest-article-excerpt">December is a big month for Angry Birds as the franchise has several activations happening, as well as that third film coming out.</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/nintendo-switch-online-closes-out-2026-with-three-snes-titles/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Nintendo-Switch-Online-SNES-December-2026-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Nintendo Switch Online Closes Out 2026 With Three SNES Titles" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Nintendo-Switch-Online-SNES-December-2026-350x350.jpg" alt="Nintendo Switch Online Closes Out 2026 With Three SNES Titles" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/nintendo-switch-online-closes-out-2026-with-three-snes-titles/"><h3 class="latest-headline" rel="bookmark">Nintendo Switch Online Closes Out 2026 With Three SNES Titles</h3></a></div><div class="latest-article-excerpt">Nintendo Switch Online adds SNES games Mr. Nutz and Dragon View, as well as the Super Famicom title Umihara Kawase to the retro library.</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/total-war-aired-a-special-show-tell-livestream-to-close-out-2026/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Total-War-Show-Tell-2026-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Total War Aired a Special Show &amp; Tell Livestream to Close Out 2026" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Total-War-Show-Tell-2026-350x350.jpg" alt="Total War Aired a Special Show &amp; Tell Livestream to Close Out 2026" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/total-war-aired-a-special-show-tell-livestream-to-close-out-2026/"><h3 class="latest-headline" rel="bookmark">Total War Aired a Special Show &#038; Tell Livestream to Close Out 2026</h3></a></div><div class="latest-article-excerpt">The Total War: Show & Tell - End of Year 2026 livestream took place today, showing fans what's to come across three different titles.</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/eve-frontier-has-officially-launched-cycle-8-sigils/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/EVE-Frontier-Cycle-8-Sigils-2-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="EVE Frontier Has Launched Cycle 8: Sigils" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/EVE-Frontier-Cycle-8-Sigils-2-350x350.jpg" alt="EVE Frontier Has Launched Cycle 8: Sigils" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/eve-frontier-has-officially-launched-cycle-8-sigils/"><h3 class="latest-headline" rel="bookmark">EVE Frontier Has Officially Launched Cycle 8: Sigils</h3></a></div><div class="latest-article-excerpt">EVE Frontier has a new update out now as the game has officially launched Cycle 8: Sigils, providing players with fully modular ships.</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/digimon-story-time-stranger-releases-official-expansion-trailer/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Digimon-Story-Time-Stranger-A-Heos-Eternal-Legacy-social-art-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Digimon Story Time Stranger Releases Official Expansion Trailer" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Digimon-Story-Time-Stranger-A-Heos-Eternal-Legacy-social-art-350x350.jpg" alt="Digimon Story Time Stranger Releases Official Expansion Trailer" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/digimon-story-time-stranger-releases-official-expansion-trailer/"><h3 class="latest-headline" rel="bookmark">Digimon Story Time Stranger Releases Official Expansion Trailer</h3></a></div><div class="latest-article-excerpt">Check out the latest trailer for Digimon Story Time Stranger: A Hero's Eternal Legacy, as the expansion will be released sometime in 2027</div></div></a></article></div></section></div><div id="bottom_spacer"><div id="bottom_leaderboard" class="center" data-pw-desk="leaderboard_btf" data-pw-mobi="leaderboard_btf"></div></div>
+</div><div id="footer-wrapper">
+  <footer id="colophon" class="pure-u-1-1 align-center" role="contentinfo">
+    <div id="ownership_statement">Bleeding Cool is owned and operated by Avatar Press, Inc.  For more information, visit our <a href='/contact/'>contact page</a>.</div>
+     &copy; 2021 <a href ="/">Bleeding Cool</a> | <a href='/contact/'>Contact Us</a> | <a href='/about/'>About Us</a> | <a href='/privacy-policy/'>Privacy Policy</a>
+  </footer>
+</div>
+</div><script>
+  setTimeout(function() {
+      if (document.querySelector('.gallery')) {
+          var css = document.createElement("link");
+          css.rel = "stylesheet";
+          css.type = "text/css";
+          css.href = "/simpleLightbox.min.css";
+          document.getElementsByTagName("head")[0].appendChild(css);
+          var js = document.createElement("script");
+          js.src = "/simpleLightbox.min.js";
+          document.getElementsByTagName("head")[0].appendChild(js);
+          setTimeout(function() {
+              new SimpleLightbox({elements: '.gallery a'});
+              console.log("Created lightbox for gallery.");
+              new SimpleLightbox({elements: 'figure a'});
+              console.log("Created lightbox for all images w/ captions.");
+          }, 2000);
+      }
+  }, 5000);
+</script>
+</body></html>

@@ -1,0 +1,1113 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html data-bs-theme='light' data-skip-ads='false' lang='en' xmlns='http://www.w3.org/1999/xhtml'>
+<head>
+<script async='' src='https://www.googletagmanager.com/gtag/js?id=G-PS4ZC64YQQ'></script>
+<script>
+  (function () {
+    window.MTGGoldfish = window.MTGGoldfish || {};
+    if (window.MTGGoldfish.ga4InteractionInstalled) return;
+    window.MTGGoldfish.ga4InteractionInstalled = true;
+  
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    var automation = navigator.webdriver ? 'webdriver' : 'none';
+    window.gtag('js', new Date());
+    var expMeta = typeof document === 'undefined' ? null : document.querySelector('meta[name="mtg-exp"]');
+    var formatMeta = typeof document === 'undefined' ? null : document.querySelector('meta[name="mtg-format"]');
+    var exp = expMeta ? expMeta.content : '';
+    var config = { automation: automation };
+    window.gtag('set', 'user_properties', { exp: exp || null });
+    if (exp) config.exp = exp;
+    if (formatMeta && formatMeta.content) config.deck_format = formatMeta.content;
+    window.gtag('config', 'G-PS4ZC64YQQ', config);
+  
+    function partnerClick(event) {
+      if ((event.type === 'click' && event.button !== 0) || (event.type === 'auxclick' && event.button !== 1)) return;
+      var anchor = event.target && event.target.closest ? event.target.closest('a[data-exp]') : null;
+      if (!anchor || !exp) return;
+      var marker = anchor.dataset.exp;
+      if (exp.split('-').indexOf(marker) === -1 || !/^x4q7\.[ab]$/.test(marker)) return;
+      var vendor = anchor.dataset.action;
+      var url;
+      try { url = new URL(anchor.href); } catch (_) { return; }
+      var tag;
+      if (vendor === 'cardkingdom' && url.hostname === 'www.cardkingdom.com') tag = url.searchParams.get('partner_args');
+      if (vendor === 'tcgplayer' && url.hostname === 'partner.tcgplayer.com') tag = url.searchParams.get('sharedid');
+      if (!tag) return;
+      var parts = tag.split(',');
+      if (parts.length !== 4 || parts[0] !== 'deck' || parts[3] !== (marker === 'x4q7.a' ? 'p' : 'np')) return;
+      var data = { exp: exp, automation: automation, send_to: 'G-PS4ZC64YQQ' };
+      if (formatMeta && formatMeta.content) data.deck_format = formatMeta.content;
+      window.gtag('event', vendor, data);
+    }
+    if (typeof document !== 'undefined') {
+      document.addEventListener('click', partnerClick);
+      document.addEventListener('auxclick', partnerClick);
+    }
+  
+    // One attempt per document, not proof of a human or a unique visitor.
+    var types = ['pointerdown', 'pointermove', 'keydown', 'touchstart', 'wheel'];
+    var sent = false;
+    function onInput(event) {
+      if (sent || event.isTrusted !== true) return;
+      sent = true;
+      types.forEach(function (type) { window.removeEventListener(type, onInput, true); });
+      window.gtag('event', 'human_interaction', {
+        interaction_type: event.type,
+        automation: automation,
+        send_to: 'G-PS4ZC64YQQ'
+      });
+    }
+    types.forEach(function (type) {
+      window.addEventListener(type, onInput, { capture: true, passive: true });
+    });
+  })();
+</script>
+
+<title>Five MTG Promos You Didn&#39;t Know Existed</title>
+<meta name="description" content="Ricardo goes over some of the coolest promotional cards in Magic history.">
+<meta name="keywords" content="five mtg promos you didn&#39;t know existed, article, mtg, mtgo, magic the gathering, magic the gathering online, collectors">
+<meta property="og:image" content="https://cards.mtggoldfish.com/images/019ce2ef-6634-7090-85a8-22a6713625bb/variants/265/370/card_image.webp">
+<meta property="og:title" content="Five MTG Promos You Didn&#39;t Know Existed">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.mtggoldfish.com/articles/five-mtg-promos-you-didn-t-know-existed">
+<meta property="og:description" content="Ricardo goes over some of the coolest promotional cards in Magic history.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@mtggoldfish">
+<link rel="alternate" type="application/atom+xml" title="ATOM" href="https://www.mtggoldfish.com/feed" />
+<link rel="alternate" type="application/rss+xml" title="RSS" href="https://www.mtggoldfish.com/feed.rss" />
+<link href='https://assets1.mtggoldfish.com/assets/goldfish-32-921a4c78.png' rel='apple-touch-icon'>
+<link href='https://assets1.mtggoldfish.com/assets/goldfish-72-20ed8757.png' rel='apple-touch-icon' sizes='72x72'>
+<link href='https://assets1.mtggoldfish.com/assets/goldfish-114-5f1ede8f.png' rel='apple-touch-icon' sizes='114x114'>
+<link href='https://assets1.mtggoldfish.com/assets/goldfish-144-ca2cdea7.png' rel='apple-touch-icon' sizes='144x144'>
+<link href='https://assets1.mtggoldfish.com/assets/goldfish-64-2bca3035.png' rel='apple-touch-icon-precomposed'>
+<link href='https://assets1.mtggoldfish.com/assets/goldfish-32-921a4c78.png' rel='shortcut icon' type='image/png'>
+<link href='https://fonts.googleapis.com/css?family=Montserrat|Open+Sans:400,700,800|Roboto' rel='stylesheet'>
+<link href='https://fonts.googleapis.com/css?family=Lato:400,900' rel='stylesheet' type='text/css'>
+<link href='https://use.fontawesome.com/releases/v5.5.0/css/all.css' rel='stylesheet'>
+<link href='//cdn.jsdelivr.net/npm/mana-font@latest/css/mana.css' rel='stylesheet' type='text/css'>
+<link href='https://cdn.jsdelivr.net/npm/keyrune@latest/css/keyrune.css' rel='stylesheet' type='text/css'>
+<link href='https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.48.4/codemirror.min.css' rel='stylesheet'>
+<!-- Editor's Style -->
+<link href='https://uicdn.toast.com/editor/2.5.2/toastui-editor.min.css' rel='stylesheet'>
+<meta content='text/html; charset=utf-8' http-equiv='Content-Type'>
+<meta content='width=device-width, initial-scale=1' name='viewport'>
+<meta content='no-cache' name='turbo-cache-control'>
+<meta content='false' name='turbo-prefetch'>
+
+<meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="FAV4KyVqSdzGwkROwOgPnBgxYxoQtS7mfX8EYSJzvFRrkdGcuPeL9gvLFvkSqCU4D2XnsfIZFyYfmxSDiJscsA" />
+<link rel="stylesheet" href="https://assets1.mtggoldfish.com/assets/application-d931c4e7.css" media="all" data-turbo-track="reload" />
+<link rel="stylesheet" href="https://assets1.mtggoldfish.com/assets/print-66dc6231.css" media="print" data-turbo-track="reload" />
+<script>
+  window.MTGGoldfish = window.MTGGoldfish || {};
+  window.MTGGoldfish.features = window.MTGGoldfish.features || {};
+  window.MTGGoldfish.features.cardTray = true;
+  (function () {
+    var q = [];
+    // Queue functions to run AFTER your app is interactive
+    window.__onAppBoot = function (fn) { q ? q.push(fn) : fn(); };
+    // Call this once your app is ready (end of your init)
+    window.__markAppBootReady = function () {
+      if (!q) return;
+      var run = q; q = null;
+      for (var i = 0; i < run.length; i++) { try { run[i](); } catch (_) {} }
+    };
+    // Failsafe: if your app never signals ready, run queued tasks anyway
+    setTimeout(function () { if (q) window.__markAppBootReady(); }, 8000);
+  })();
+</script>
+<link crossorigin='true' href='https://hb.vntsm.com' rel='preconnect'>
+<script src="https://assets1.mtggoldfish.com/assets/application-70634e68.js" crossorigin="anonymous" defer="defer" type="module" data-turbo-track="reload" data-app-bundle="1"></script>
+<script>
+  (function () {
+    var tabulatorSrc   = "https://assets1.mtggoldfish.com/assets/tabulator_controllers-4220c19d.js";
+    var spoilerSrc     = "https://assets1.mtggoldfish.com/assets/spoiler_page-faa14d91.js";
+    var deckTechsSrc   = "https://assets1.mtggoldfish.com/assets/deck_techs_admin-e7b0a2e3.js";
+    function loadModule(src) {
+      if (document.querySelector('script[src="' + src + '"]')) return;
+      var s = document.createElement('script');
+      s.type = 'module';
+      s.src = src;
+      document.head.appendChild(s);
+    }
+    function detectAndLoad() {
+      if (document.querySelector('[data-controller~="tabulator"],[data-controller~="tabulator-set-completion"],[data-controller~="tablesorter-super-brew"],[data-controller~="tablesorter-price-table"]')) {
+        loadModule(tabulatorSrc);
+      }
+      if (document.querySelector('#spoiler-card-filters, .spoiler-set-pill')) {
+        loadModule(spoilerSrc);
+      }
+      if (document.querySelector('.deck-techs-form')) {
+        loadModule(deckTechsSrc);
+      }
+    }
+    document.addEventListener('DOMContentLoaded', detectAndLoad, { once: true });
+    document.addEventListener('turbo:before-stream-render', function (event) {
+      var orig = event.detail.render;
+      event.detail.render = function (streamElement) { orig(streamElement); detectAndLoad(); };
+    });
+  })();
+</script>
+<script src="https://assets1.mtggoldfish.com/assets/google_analytics-1e6b6677.js" defer="defer"></script>
+<script>
+  (function () {
+    function loadVNTSM() {
+      var s = document.createElement('script');
+      s.src = "https://hb.vntsm.com/v4/live/vms/sites/mtggoldfish.com/index.js";
+      s.async = true;
+      s.crossOrigin = "anonymous";
+      document.head.appendChild(s);
+    }
+    if (window.__onAppBoot) {
+      __onAppBoot(loadVNTSM);
+    } else if (document.readyState !== "loading") {
+      setTimeout(loadVNTSM, 0);
+    } else {
+      addEventListener("DOMContentLoaded", function () { setTimeout(loadVNTSM, 0); }, { once: true });
+    }
+  })();
+</script>
+</head>
+<body class=''>
+<script>
+  window.__keyruneUnsupportedSvgMap = {"trk":"https://images1.mtggoldfish.com/uploads/mtg_sets/svg/TRK__2_.svg","trc":"https://images1.mtggoldfish.com/uploads/mtg_sets/svg/TRC.svg","sds":"https://images1.mtggoldfish.com/uploads/mtg_sets/svg/SDS.svg","mdd":"https://images1.mtggoldfish.com/uploads/mtg_sets/svg/MDD-symbol.svg","nau":"https://images1.mtggoldfish.com/uploads/mtg_sets/svg/nau..svg"};
+</script>
+<img alt="MTGGoldfish" class="layout-print-logo" src="https://assets1.mtggoldfish.com/assets/print-logo-dea946e2.png" />
+<header class='layout-v3' data-mobile-scroll-nav='true'>
+<nav class='primary-navigation navbar navbar-expand-xl navbar-light' data-bs-theme='light'>
+<div class='navbar-logo-container'>
+<a href="/"><img class="layout-brand-image layout-brand-circle img-circle" alt="MTGGoldfish Icon" src="https://assets1.mtggoldfish.com/assets/mtggoldfish-mobile-nav-icon-a82857eb.png" />
+<img class="layout-header-banner-logo-img layout-brand-long" alt="MTGGoldfish Logo" src="https://assets1.mtggoldfish.com/assets/mtggoldfish-website-logo-b633b084.png" />
+</a></div>
+<button aria-controls='navbarSupportedContent' aria-expanded='false' aria-label='Toggle navigation' class='navbar-toggler' data-bs-target='#navbarSupportedContent' data-bs-toggle='collapse' type='button'>
+<img src="https://assets1.mtggoldfish.com/assets/svg/navbar-toggler-icon-207db56e.svg" />
+</button>
+<form class="layout-searchbar-mobile" role="search" data-controller="nav-search-mode" data-action="focusin-&gt;nav-search-mode#expand focusout-&gt;nav-search-mode#handleFocusOut pointerdown-&gt;nav-search-mode#markPointerDown pointerdown@window-&gt;nav-search-mode#outsidePointerDown keydown@window-&gt;nav-search-mode#closeWithKeyboard" action="/q" accept-charset="UTF-8" method="get"><div class='layout-search-backdrop' data-action='click-&gt;nav-search-mode#collapse' data-nav-search-mode-target='backdrop'></div>
+<div class='layout-header-search-menu'>
+<a aria-label="Home" href="/"><img class="layout-header-search-menu-logo" alt="MTGGoldfish Home" src="https://assets1.mtggoldfish.com/assets/logo-with-type-d0226f6f.png" />
+</a><div class='input-group layout-navbar-input-group'>
+<button aria-expanded='false' aria-haspopup='listbox' class='btn btn-outline-secondary nav-search-mode-btn' data-action='pointerdown-&gt;nav-search-mode#toggle click-&gt;nav-search-mode#toggle' data-nav-search-mode-target='modeButton' title='Choose search mode' type='button'>
+<span data-nav-search-mode-target='modeLabel'>
+Printings
+</span>
+<span aria-hidden='true' class='fa fa-caret-down nav-search-mode-caret'></span>
+</button>
+<div aria-hidden='true' aria-label='Search mode' class='nav-search-mode-sheet' data-nav-search-mode-target='modeSheet' role='listbox'>
+<button class='nav-search-mode-option' data-action='pointerdown-&gt;nav-search-mode#select click-&gt;nav-search-mode#select' data-nav-search-mode-mode-param='cards' data-nav-search-mode-target='modeOption' role='option' type='button'>
+<span>Card Names</span>
+<span aria-hidden='true' class='nav-search-mode-radio'></span>
+</button>
+<button class='nav-search-mode-option' data-action='pointerdown-&gt;nav-search-mode#select click-&gt;nav-search-mode#select' data-nav-search-mode-mode-param='specific' data-nav-search-mode-target='modeOption' role='option' type='button'>
+<span>Printings</span>
+<span aria-hidden='true' class='nav-search-mode-radio'></span>
+</button>
+<button class='nav-search-mode-option' data-action='pointerdown-&gt;nav-search-mode#select click-&gt;nav-search-mode#select' data-nav-search-mode-mode-param='decks' data-nav-search-mode-target='modeOption' role='option' type='button'>
+<span>Decks</span>
+<span aria-hidden='true' class='nav-search-mode-radio'></span>
+</button>
+<button class='nav-search-mode-option' data-action='pointerdown-&gt;nav-search-mode#select click-&gt;nav-search-mode#select' data-nav-search-mode-mode-param='articles' data-nav-search-mode-target='modeOption' role='option' type='button'>
+<span>Articles</span>
+<span aria-hidden='true' class='nav-search-mode-radio'></span>
+</button>
+<button class='nav-search-mode-option' data-action='pointerdown-&gt;nav-search-mode#select click-&gt;nav-search-mode#select' data-nav-search-mode-mode-param='tournaments' data-nav-search-mode-target='modeOption' role='option' type='button'>
+<span>Tournaments</span>
+<span aria-hidden='true' class='nav-search-mode-radio'></span>
+</button>
+</div>
+<input type="hidden" name="search_mode" id="search_mode" value="specific" data-nav-search-mode-target="modeField" autocomplete="off" />
+<input type="search" name="query_string" id="query_string" class="form-control layout-search-input autocomplete-card-id-submit autocomplete-submit-current" placeholder="Search cards, decks, articles ..." data-nav-search-mode-target="input" />
+<label class='sr-only' for='query_string'>Search Bar</label>
+<button aria-label='Search Submit' class='fa fa-search btn btn-secondary layout-navbar-search-btn' type='submit'></button>
+</div>
+</div>
+</form><div class='collapse navbar-collapse' id='navbarSupportedContent'>
+<ul class='navbar-nav'>
+<li class='nav-item dropdown'>
+<a class='nav-link dropdown-toggle' data-bs-auto-close='false' data-bs-toggle='dropdown' href='#'>
+Cards
+</a>
+<ul class='dropdown-menu' role='menu'>
+<li>
+<a class="dropdown-item dropdown-item-set" href="/spoilers/Nauctis+The+Sunken+Realm"><span aria-hidden='true' class='dropdown-item-set-icon'>
+<span class='set-symbol ss-mythic ss-grad set-symbol-svg' style='mask-image: url(https://images1.mtggoldfish.com/uploads/mtg_sets/svg/nau..svg); -webkit-mask-image: url(https://images1.mtggoldfish.com/uploads/mtg_sets/svg/nau..svg);' title='Nauctis: The Sunken Realm'></span>
+</span>
+<span class='dropdown-item-set-label'>Nauctis: The Sunken Realm</span>
+</a></li>
+<li>
+<a class="dropdown-item dropdown-item-set" href="/spoilers/Star+Trek"><span aria-hidden='true' class='dropdown-item-set-icon'>
+<span class='set-symbol ss-mythic ss-grad set-symbol-svg' style='mask-image: url(https://images1.mtggoldfish.com/uploads/mtg_sets/svg/TRK__2_.svg); -webkit-mask-image: url(https://images1.mtggoldfish.com/uploads/mtg_sets/svg/TRK__2_.svg);' title='Star Trek'></span>
+</span>
+<span class='dropdown-item-set-label'>Star Trek</span>
+</a></li>
+<li>
+<a class="dropdown-item dropdown-item-set" href="/spoilers/Marvel+Darkhold+Destiny"><span aria-hidden='true' class='dropdown-item-set-icon'>
+<span class='set-symbol ss-mythic ss-grad set-symbol-svg' style='mask-image: url(https://images1.mtggoldfish.com/uploads/mtg_sets/svg/MDD-symbol.svg); -webkit-mask-image: url(https://images1.mtggoldfish.com/uploads/mtg_sets/svg/MDD-symbol.svg);' title='Marvel: Darkhold Destiny'></span>
+</span>
+<span class='dropdown-item-set-label'>Marvel: Darkhold Destiny</span>
+</a></li>
+<li class='dropdown-divider' role='presentation'></li>
+
+<li><a class="dropdown-item" href="/prices/select">Sets</a></li>
+<li><a class="dropdown-item" href="/format-staples/standard">Popular</a></li>
+<li class='dropdown-divider' role='presentation'></li>
+<li><a class="dropdown-item" href="/prices/standard">Prices</a></li>
+<li><a class="dropdown-item" href="/movers/standard">Movers and Shakers</a></li>
+<li class='dropdown-divider' role='presentation'></li>
+<li><a class="dropdown-item" href="/proxies/new">Create Proxies</a></li>
+</ul>
+</li>
+<li class='nav-item dropdown'>
+<a class='nav-link dropdown-toggle' data-bs-auto-close='false' data-bs-toggle='dropdown' href='#'>
+Decks
+</a>
+<ul class='dropdown-menu' role='menu'>
+<li><a class="dropdown-item" href="/metagame/standard">Popular Decks / Metagame</a></li>
+<li><a class="dropdown-item" href="/deck/custom/standard">User Submitted Decks</a></li>
+<li class='dropdown-divider' role='presentation'></li>
+<li><a class="dropdown-item" href="/decks/new">Create a Deck</a></li>
+<li><a class="dropdown-item" href="/tools/deck_pricer">Price a Deck</a></li>
+<li class='dropdown-divider' role='presentation'></li>
+<li><a class="dropdown-item" href="/deck_searches/new">Deck Search</a></li>
+<li><a class="dropdown-item" href="/tournament_searches/new">Tournaments</a></li>
+<li class='dropdown-divider' role='presentation'></li>
+<li><a class="dropdown-item" href="/superbrew">SuperBrew</a></li>
+<li class='dropdown-divider' role='presentation'></li>
+<li><a rel="nofollow" class="dropdown-item" href="/decks">My Decks</a></li>
+</ul>
+</li>
+<li class='nav-item'>
+<a class="nav-link" href="/articles">Articles</a>
+</li>
+<li class='nav-item dropdown'>
+<a class='nav-link dropdown-toggle' data-bs-auto-close='false' data-bs-toggle='dropdown' href='#'>
+Tools
+</a>
+<ul class='dropdown-menu' role='menu'>
+<li><a rel="nofollow" class="dropdown-item" href="/portfolio">My Collection</a></li>
+<li><a rel="nofollow" class="dropdown-item" href="/decks">My Decks</a></li>
+<li><a rel="nofollow" class="dropdown-item" href="/price_alerts">My Price Alerts</a></li>
+<li class='dropdown-divider' role='presentation'></li>
+<li><a class="dropdown-item" href="/premium">Premium Membership</a></li>
+</ul>
+</li>
+<li class='nav-item'>
+<a class="nav-link" href="https://www.mtggoldfishmerch.com">Store</a>
+</li>
+<li class='nav-item dropdown'>
+<a class='nav-link dropdown-toggle' data-bs-target='#login-modal' data-bs-toggle='modal' href='#'>
+Login
+</a>
+</li>
+</ul>
+</div>
+</nav>
+</header>
+<main class='cd-main-content'>
+<div class='container-fluid layout-container-fluid'>
+<div class='layout-affiliate-disclosure'>
+MTGGoldfish is supported by its audience. When you buy through links on our site, we may earn a commission.
+<div class='layout-ads-top-container'>
+<div id='ad-layout-header'></div>
+</div>
+</div>
+<div id='error'>
+
+</div>
+
+<div class='layout-breadcrumb'>
+<strong>Browse &gt;</strong>
+<a href="/">Home</a> / Strategy /
+<a href="/articles">Articles</a> /
+Five MTG Promos You Didn&#39;t Know Existed
+</div>
+<div class='deck-display'>
+<div class='deck-display-left-contents'>
+<div class='article-contents' id='article-body'>
+<h1 class='article-title'>Five MTG Promos You Didn&#39;t Know Existed</h1>
+<div class='article-author'>
+by <a href="/articles/search?author=2">Ricardo Segundo</a> //  Feb 3, 2015
+</div>
+<hr>
+<p>What sets Magic the Gathering apart from other card games is the <em>collectable</em> aspect of it. Over the years, Wizards of the Coast has produced many special occasion promotional cards and today we're going to look at some of the most awesome collectables ever created!</p>
+
+<p> </p>
+
+<h3>Comic Con Blacked-Out Planeswalkers</h3>
+
+<p>These are pretty recent, so perhaps you've heard of them. Perhaps you were even one of those lucky few who managed to hit refresh at the right time on the Hasbro website. These were available at San Diego Comic Con (2013 and 2014) and on the Hasbro website for a limited time. The good news? Some of these are still Standard legal! Time to pimp out your deck for FNM.</p>
+
+<p> </p>
+
+<h4>San Diego Comic Con 2013 Series</h4>
+
+<p><ins class="widget-price-compact-placeholder" data-card="Ajani%2C%20Caller%20of%20the%20Pride%20%5BPRM-SDCC13%5D%20(F)"><img class="widget-price-compact-placeholder-preview" src="http://cdn1.mtggoldfish.com/images/gf/Ajani%252C%2BCaller%2Bof%2Bthe%2BPride%2B%255BPRM-SDCC13%255D.jpg"><span class="clearfix widgetPriceCompact-prices"><span class="widgetPriceCompact-prices-paper"> $ 0.00 </span><span class="widgetPriceCompact-prices-online"> $ 0.00 </span></span></ins><ins class="widget-price-compact-placeholder" data-card="Chandra%2C%20Pyromaster%20%5BPRM-SDCC13%5D%20(F)"><img class="widget-price-compact-placeholder-preview" src="http://cdn1.mtggoldfish.com/images/gf/Chandra%252C%2BPyromaster%2B%255BPRM-SDCC13%255D.jpg"><span class="clearfix widgetPriceCompact-prices"><span class="widgetPriceCompact-prices-paper"> $ 0.00 </span><span class="widgetPriceCompact-prices-online"> $ 0.00 </span></span></ins><ins class="widget-price-compact-placeholder" data-card="Garruk%2C%20Caller%20of%20Beasts%20%5BPRM-SDCC13%5D%20(F)"><img class="widget-price-compact-placeholder-preview" src="http://cdn1.mtggoldfish.com/images/gf/Garruk%252C%2BCaller%2Bof%2BBeasts%2B%255BPRM-SDCC13%255D.jpg"><span class="clearfix widgetPriceCompact-prices"><span class="widgetPriceCompact-prices-paper"> $ 0.00 </span><span class="widgetPriceCompact-prices-online"> $ 0.00 </span></span></ins><ins class="widget-price-compact-placeholder" data-card="Jace%2C%20Memory%20Adept%20%5BPRM-SDCC13%5D%20(F)"><img class="widget-price-compact-placeholder-preview" src="http://cdn1.mtggoldfish.com/images/gf/Jace%252C%2BMemory%2BAdept%2B%255BPRM-SDCC13%255D.jpg"><span class="clearfix widgetPriceCompact-prices"><span class="widgetPriceCompact-prices-paper"> $ 0.00 </span><span class="widgetPriceCompact-prices-online"> $ 0.00 </span></span></ins><ins class="widget-price-compact-placeholder" data-card="Liliana%20of%20the%20Dark%20Realms%20%5BPRM-SDCC13%5D%20(F)"><img class="widget-price-compact-placeholder-preview" src="http://cdn1.mtggoldfish.com/images/gf/Liliana%2Bof%2Bthe%2BDark%2BRealms%2B%255BPRM-SDCC13%255D.jpg"><span class="clearfix widgetPriceCompact-prices"><span class="widgetPriceCompact-prices-paper"> $ 0.00 </span><span class="widgetPriceCompact-prices-online"> $ 0.00 </span></span></ins></p>
+
+<p> </p>
+
+<h4>San Diego Comic Con 2014 Series</h4>
+
+<p><ins class="widget-price-compact-placeholder" data-card="Ajani%20Steadfast%20%5BPRM-SDCC14%5D%20(F)"><img class="widget-price-compact-placeholder-preview" src="http://cdn1.mtggoldfish.com/images/gf/Ajani%2BSteadfast%2B%255BPRM-SDCC14%255D.jpg"><span class="clearfix widgetPriceCompact-prices"><span class="widgetPriceCompact-prices-paper"> $ 0.00 </span><span class="widgetPriceCompact-prices-online"> $ 0.00 </span></span></ins><ins class="widget-price-compact-placeholder" data-card="Chandra%2C%20Pyromaster%20%5BPRM-SDCC14%5D%20(F)"><img class="widget-price-compact-placeholder-preview" src="http://cdn1.mtggoldfish.com/images/gf/Chandra%252C%2BPyromaster%2B%255BPRM-SDCC14%255D.jpg"><span class="clearfix widgetPriceCompact-prices"><span class="widgetPriceCompact-prices-paper"> $ 0.00 </span><span class="widgetPriceCompact-prices-online"> $ 0.00 </span></span></ins><ins class="widget-price-compact-placeholder" data-card="Garruk%2C%20Apex%20Predator%20%5BPRM-SDCC14%5D%20(F)"><img class="widget-price-compact-placeholder-preview" src="http://cdn1.mtggoldfish.com/images/gf/Garruk%252C%2BApex%2BPredator%2B%255BPRM-SDCC14%255D.jpg"><span class="clearfix widgetPriceCompact-prices"><span class="widgetPriceCompact-prices-paper"> $ 0.00 </span><span class="widgetPriceCompact-prices-online"> $ 0.00 </span></span></ins><ins class="widget-price-compact-placeholder" data-card="Jace%2C%20the%20Living%20Guildpact%20%5BPRM-SDCC14%5D%20(F)"><img class="widget-price-compact-placeholder-preview" src="http://cdn1.mtggoldfish.com/images/gf/Jace%252C%2Bthe%2BLiving%2BGuildpact%2B%255BPRM-SDCC14%255D.jpg"><span class="clearfix widgetPriceCompact-prices"><span class="widgetPriceCompact-prices-paper"> $ 0.00 </span><span class="widgetPriceCompact-prices-online"> $ 0.00 </span></span></ins><ins class="widget-price-compact-placeholder" data-card="Liliana%20Vess%20%5BPRM-SDCC14%5D%20(F)"><img class="widget-price-compact-placeholder-preview" src="http://cdn1.mtggoldfish.com/images/gf/Liliana%2BVess%2B%255BPRM-SDCC14%255D.jpg"><span class="clearfix widgetPriceCompact-prices"><span class="widgetPriceCompact-prices-paper"> $ 0.00 </span><span class="widgetPriceCompact-prices-online"> $ 0.00 </span></span></ins></p>
+
+<p> </p>
+
+<h3>Holiday Series</h3>
+
+<p>Every year (well, at least since 2006), Wizards of the Coast produces a Holiday promotional card for its employees and their family and friends. These Holiday promos are parodies of actual Magic cards; can you figure out the original versions? These cards are all silver-bordered, meaning they aren't tournament legal (think Unglued and Unhinged). Booo! Oh well, who wants to play some sweet cube?</p>
+
+<p> </p>
+
+<p><ins class="widget-price-compact-placeholder" data-card="Fruitcake%20Elemental%20%5BPRM-SPO%5D%20(F)"><img class="widget-price-compact-placeholder-preview" src="http://cdn1.mtggoldfish.com/images/gf/Fruitcake%2BElemental%2B%255BPRM-SPO%255D.jpg"><span class="clearfix widgetPriceCompact-prices"><span class="widgetPriceCompact-prices-paper"> $ 0.00 </span><span class="widgetPriceCompact-prices-online"> $ 0.00 </span></span></ins><ins class="widget-price-compact-placeholder" data-card="Gifts%20Given%20%5BPRM-SPO%5D%20(F)"><img class="widget-price-compact-placeholder-preview" src="http://cdn1.mtggoldfish.com/images/gf/Gifts%2BGiven%2B%255BPRM-SPO%255D.jpg"><span class="clearfix widgetPriceCompact-prices"><span class="widgetPriceCompact-prices-paper"> $ 0.00 </span><span class="widgetPriceCompact-prices-online"> $ 0.00 </span></span></ins><ins class="widget-price-compact-placeholder" data-card="Evil%20Presents%20%5BPRM-SPO%5D%20(F)"><img class="widget-price-compact-placeholder-preview" src="http://cdn1.mtggoldfish.com/images/gf/Evil%2BPresents%2B%255BPRM-SPO%255D.jpg"><span class="clearfix widgetPriceCompact-prices"><span class="widgetPriceCompact-prices-paper"> $ 0.00 </span><span class="widgetPriceCompact-prices-online"> $ 0.00 </span></span></ins><ins class="widget-price-compact-placeholder" data-card="Season%27s%20Beatings%20%5BPRM-SPO%5D%20(F)"><img class="widget-price-compact-placeholder-preview" src="http://cdn1.mtggoldfish.com/images/gf/Season%2527s%2BBeatings%2B%255BPRM-SPO%255D.jpg"><span class="clearfix widgetPriceCompact-prices"><span class="widgetPriceCompact-prices-paper"> $ 0.00 </span><span class="widgetPriceCompact-prices-online"> $ 0.00 </span></span></ins><ins class="widget-price-compact-placeholder" data-card="Snow%20Mercy%20%5BPRM-SPO%5D%20(F)"><img class="widget-price-compact-placeholder-preview" src="http://cdn1.mtggoldfish.com/images/gf/Snow%2BMercy%2B%255BPRM-SPO%255D.jpg"><span class="clearfix widgetPriceCompact-prices"><span class="widgetPriceCompact-prices-paper"> $ 0.00 </span><span class="widgetPriceCompact-prices-online"> $ 0.00 </span></span></ins><ins class="widget-price-compact-placeholder" data-card="Yule%20Ooze%20%5BPRM-SPO%5D%20(F)"><img class="widget-price-compact-placeholder-preview" src="http://cdn1.mtggoldfish.com/images/gf/Yule%2BOoze%2B%255BPRM-SPO%255D.jpg"><span class="clearfix widgetPriceCompact-prices"><span class="widgetPriceCompact-prices-paper"> $ 0.00 </span><span class="widgetPriceCompact-prices-online"> $ 0.00 </span></span></ins><ins class="widget-price-compact-placeholder" data-card="Naughty%20%2F%2F%20Nice%20%5BPRM-SPO%5D%20(F)"><img class="widget-price-compact-placeholder-preview" src="http://cdn1.mtggoldfish.com/images/gf/Naughty%2B%252F%252F%2BNice%2B%255BPRM-SPO%255D.jpg"><span class="clearfix widgetPriceCompact-prices"><span class="widgetPriceCompact-prices-paper"> $ 0.00 </span><span class="widgetPriceCompact-prices-online"> $ 0.00 </span></span></ins><ins class="widget-price-compact-placeholder" data-card="Stocking%20Tiger%20%5BPRM-SPO%5D%20(F)"><img class="widget-price-compact-placeholder-preview" src="http://cdn1.mtggoldfish.com/images/gf/Stocking%2BTiger%2B%255BPRM-SPO%255D.jpg"><span class="clearfix widgetPriceCompact-prices"><span class="widgetPriceCompact-prices-paper"> $ 0.00 </span><span class="widgetPriceCompact-prices-online"> $ 0.00 </span></span></ins><ins class="widget-price-compact-placeholder" data-card="Mishra%27s%20Toy%20Workshop%20%5BPRM-SPO%5D%20(F)"><img class="widget-price-compact-placeholder-preview" src="http://cdn1.mtggoldfish.com/images/gf/Mishra%2527s%2BToy%2BWorkshop%2B%255BPRM-SPO%255D.jpg"><span class="clearfix widgetPriceCompact-prices"><span class="widgetPriceCompact-prices-paper"> $ 0.00 </span><span class="widgetPriceCompact-prices-online"> $ 0.00 </span></span></ins></p>
+
+<p> </p>
+
+<h3>You Compleat Me</h3>
+
+<p>Flavor judge! Oh my, this <span class='card_id card_name'><a data-card-id="Elesh Norn, Grand Cenobite [MB1]" data-card-uuid="019ce2ef-988a-7f0b-881c-8b9573d646f0" data-full-image="https://cards.mtggoldfish.com/images/019ce2ef-988a-7f0b-881c-8b9573d646f0/variants/265/370/card_image.webp" data-full-image-rotation="FALSE" rel="popover" data-turbo-frame="_top" href="/price/mystery-booster/88/elesh-norn-grand-cenobite#paper">Elesh Norn, Grand Cenobite</a></span> is absolutely stunning. Forget your pimped-out Japanese foil deck, this Praetor is in Phyrexian! These were given out as part of the Judge Rewards Program in 2014.</p>
+
+<p><ins class="widget-price-compact-placeholder" data-card="Elesh%20Norn%2C%20Grand%20Cenobite%20%5BPRM-JUD%5D%20(F)"><img class="widget-price-compact-placeholder-preview" src="http://cdn1.mtggoldfish.com/images/gf/Elesh%2BNorn%252C%2BGrand%2BCenobite%2B%255BPRM-JUD%255D.jpg"><span class="clearfix widgetPriceCompact-prices"><span class="widgetPriceCompact-prices-paper"> $ 0.00 </span><span class="widgetPriceCompact-prices-online"> $ 0.00 </span></span></ins></p>
+
+<p> </p>
+
+<h3>The Richard Garfield Series</h3>
+
+<p>What happens when the creator of Magic: the Gathering wants to celebrate a special event? He makes a card! These three promotional cards were created by Richard Garfield to commemorate his proposal to his wife, the birth of his first child, and the birth of his second child. These were given to his family and close friends.</p>
+
+<p><ins class="widget-price-compact-placeholder" data-card="Proposal%20%5BPRM-SPO%5D"><img class="widget-price-compact-placeholder-preview" src="http://cdn1.mtggoldfish.com/images/gf/Proposal%2B%255BPRM-SPO%255D.jpg"><span class="clearfix widgetPriceCompact-prices"><span class="widgetPriceCompact-prices-paper"> $ 0.00 </span><span class="widgetPriceCompact-prices-online"> $ 0.00 </span></span></ins><ins class="widget-price-compact-placeholder" data-card="Splendid%20Genesis%20%5BPRM-SPO%5D"><img class="widget-price-compact-placeholder-preview" src="http://cdn1.mtggoldfish.com/images/gf/Splendid%2BGenesis%2B%255BPRM-SPO%255D.jpg"><span class="clearfix widgetPriceCompact-prices"><span class="widgetPriceCompact-prices-paper"> $ 0.00 </span><span class="widgetPriceCompact-prices-online"> $ 0.00 </span></span></ins><ins class="widget-price-compact-placeholder" data-card="Fraternal%20Exaltation%20%5BPRM-SPO%5D"><img class="widget-price-compact-placeholder-preview" src="http://cdn1.mtggoldfish.com/images/gf/Fraternal%2BExaltation%2B%255BPRM-SPO%255D.jpg"><span class="clearfix widgetPriceCompact-prices"><span class="widgetPriceCompact-prices-paper"> $ 0.00 </span><span class="widgetPriceCompact-prices-online"> $ 0.00 </span></span></ins></p>
+
+<h3>The One-ofs</h3>
+
+<p>And now we get to the rarest of Magic: the Gathering cards. These cards are literally priceless as there is only one copy of each in existence. <span class='card_id card_name'><a data-card-id="1996 World Champion [PRM-SPO]" data-card-uuid="019ce2ef-6634-7090-85a8-22a6713625bb" data-full-image="https://cards.mtggoldfish.com/images/019ce2ef-6634-7090-85a8-22a6713625bb/variants/265/370/card_image.webp" data-full-image-rotation="FALSE" rel="popover" data-turbo-frame="_top" href="/price/special-occasion/1996-world-champion#paper">1996 World Champion</a></span> was awarded to Australia's Tom Chanpheng for winning the 1996 World Championship. It was sold to a private collector in 2001, and no one has heard of it since. <span class='card_id card_name'><a data-card-id="Shichifukujin Dragon [PRM-SPO]" data-card-uuid="019ce2ef-6634-7521-88c8-f353c7a6b1d1" data-full-image="https://cards.mtggoldfish.com/images/019ce2ef-6634-7521-88c8-f353c7a6b1d1/variants/265/370/card_image.webp" data-full-image-rotation="FALSE" rel="popover" data-turbo-frame="_top" href="/price/special-occasion/shichifukujin-dragon#paper">Shichifukujin Dragon</a></span> was created to celebrate the opening of the Japan DCI Tournament Center in Tokyo, Japan. The single copy was on display at the Tournament Center until it closed down on February 28, 2003. It has since been moved to the Hobby Japan head office where it currently resides.</p>
+
+<p><ins class="widget-price-compact-placeholder" data-card="1996%20World%20Champion%20%5BPRM-SPO%5D"><img class="widget-price-compact-placeholder-preview" src="http://cdn1.mtggoldfish.com/images/gf/1996%2BWorld%2BChampion%2B%255BPRM-SPO%255D.jpg"><span class="clearfix widgetPriceCompact-prices"><span class="widgetPriceCompact-prices-paper"> $ 0.00 </span><span class="widgetPriceCompact-prices-online"> $ 0.00 </span></span></ins><ins class="widget-price-compact-placeholder" data-card="Shichifukujin%20Dragon%20%5BPRM-SPO%5D"><img class="widget-price-compact-placeholder-preview" src="http://cdn1.mtggoldfish.com/images/gf/Shichifukujin%2BDragon%2B%255BPRM-SPO%255D.jpg"><span class="clearfix widgetPriceCompact-prices"><span class="widgetPriceCompact-prices-paper"> $ 0.00 </span><span class="widgetPriceCompact-prices-online"> $ 0.00 </span></span></ins></p>
+
+<p> </p>
+
+</div>
+<hr>
+<div class='article-tags-share-container'>
+<div class='article-tags'>
+<a class="badge article-tag" href="/articles/search?tag=collectors">collectors</a>
+</div>
+<div class='article-social-shares'>
+
+<div class="social-shares">
+  <div class="social-share social-share-reddit">
+    <a href="http://www.reddit.com/r/magicTCG/submit" onclick="window.location = 'http://www.reddit.com/r/magicTCG/submit?url=' + encodeURIComponent(window.location); return false"> <img class="social-share-reddit-img" src="//www.reddit.com/static/spreddit8.gif" alt="submit to reddit" border="0" /> </a>
+  </div>
+
+  <div class="social-share social-share-facebook">
+      <div class="fb-share-button" data-href="http://www.mtggoldfish.com/articles/five-mtg-promos-you-didn-t-know-existed" data-layout="button_count"></div>
+  </div>
+
+  <div class="social-share social-share-twitter">
+    <a href="https://twitter.com/share" class="twitter-share-button" data-via="mtggoldfish">Tweet</a>
+    <script>!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0],p=/^http:/.test(d.location)?'http':'https';if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src=p+'://platform.twitter.com/widgets.js';fjs.parentNode.insertBefore(js,fjs);}}(document, 'script', 'twitter-wjs');</script>
+  </div>
+
+</div>
+
+<div id="fb-root"></div>
+<script>(function(d, s, id) {
+  var js, fjs = d.getElementsByTagName(s)[0];
+  if (d.getElementById(id)) return;
+  js = d.createElement(s); js.id = id;
+  js.src = "//connect.facebook.net/en_US/sdk.js#xfbml=1&appId=570403826319284&version=v2.0";
+  fjs.parentNode.insertBefore(js, fjs);
+}(document, 'script', 'facebook-jssdk'));</script>
+
+</div>
+</div>
+<div class='article-more-on-footer'>
+<hr>
+<h3 class='article-more-on-footer-title'>More on MTGGoldfish ...</h3>
+<div class='articles-container'>
+<div class='article-tile'>
+<div class='article-tile-image'>
+<a href="/articles/against-the-odds-when-my-life-total-hits-zero-you-die"><picture>
+<source srcset='https://images1.mtggoldfish.com/featured_images/11840/life_swap_webp.webp' type='image/webp'>
+<source srcset='https://images1.mtggoldfish.com/featured_images/11840/life_swap.jpg' type='image/jpeg'>
+<img alt="Image for Against the Odds: When My Life Total Hits Zero, YOU Die!" class="article-tile-thumbnail" src="https://images1.mtggoldfish.com/featured_images/11840/life_swap.jpg" />
+</picture>
+</a><a class="label article-tile-super-tag" href="/articles/search?tag=against+the+odds">against the odds</a>
+</div>
+<div class='article-tile-contents'>
+<div class='article-tile-title'>
+<a class="stealth-link" href="/articles/against-the-odds-when-my-life-total-hits-zero-you-die">Against the Odds: When My Life Total Hits Zero, YOU Die!</a>
+</div>
+<p class='article-tile-abstract'>It&#39;s life-swapping time!</p>
+</div>
+<div class='article-tile-author'>
+<strong>Dec 16</strong>
+| by <a href="/articles/search?author=26">SaffronOlive</a>
+</div>
+</div>
+
+<div class='article-tile'>
+<div class='article-tile-image'>
+<a href="/articles/this-week-in-legacy-top-5-legacy-cards-of-2026"><picture>
+<source srcset='https://images1.mtggoldfish.com/featured_images/11849/top5_legacy_cards_webp.webp' type='image/webp'>
+<source srcset='https://images1.mtggoldfish.com/featured_images/11849/top5_legacy_cards.jpg' type='image/jpeg'>
+<img alt="Image for This Week in Legacy: Top 5 Legacy Cards of 2026" class="article-tile-thumbnail" src="https://images1.mtggoldfish.com/featured_images/11849/top5_legacy_cards.jpg" />
+</picture>
+</a><a class="label article-tile-super-tag" href="/articles/search?tag=this+week+in+legacy">this week in legacy</a>
+</div>
+<div class='article-tile-contents'>
+<div class='article-tile-title'>
+<a class="stealth-link" href="/articles/this-week-in-legacy-top-5-legacy-cards-of-2026">This Week in Legacy: Top 5 Legacy Cards of 2026</a>
+</div>
+<p class='article-tile-abstract'>Joe Dyer talks about the Top 5 Legacy Cards of 2026!</p>
+</div>
+<div class='article-tile-author'>
+<strong>Dec 16</strong>
+| by <a href="/articles/search?author=90">Joe Dyer</a>
+</div>
+</div>
+
+<div class='article-tile'>
+<div class='article-tile-image'>
+<a href="/articles/single-scoop-eye-ve-got-my-eye-on-pioneer"><picture>
+<source srcset='https://images1.mtggoldfish.com/featured_images/11845/oculus_webp.webp' type='image/webp'>
+<source srcset='https://images1.mtggoldfish.com/featured_images/11845/oculus.jpg' type='image/jpeg'>
+<img alt="Image for Single Scoop: Eye&#39;ve got my EYE on Pioneer" class="article-tile-thumbnail" src="https://images1.mtggoldfish.com/featured_images/11845/oculus.jpg" />
+</picture>
+</a><a class="label article-tile-super-tag" href="/articles/search?tag=single+scoop">single scoop</a>
+</div>
+<div class='article-tile-contents'>
+<div class='article-tile-title'>
+<a class="stealth-link" href="/articles/single-scoop-eye-ve-got-my-eye-on-pioneer">Single Scoop: Eye&#39;ve got my EYE on Pioneer</a>
+</div>
+<p class='article-tile-abstract'>Its been a blast jamming more and more pioneer to prep for 2027 and this deck is a sight to behold!</p>
+</div>
+<div class='article-tile-author'>
+<strong>Dec 15</strong>
+| by <a href="/articles/search?author=93">TheAsianAvenger</a>
+</div>
+</div>
+
+<div class='article-tile'>
+<div class='article-tile-image'>
+<a href="/articles/commander-clash-podcast-282-we-react-to-griselbrand-and-sylvan-primordial-unbannings"><picture>
+<source srcset='https://images1.mtggoldfish.com/featured_images/11860/Commander_BnR_2_webp.webp' type='image/webp'>
+<source srcset='https://images1.mtggoldfish.com/featured_images/11860/Commander_BnR_2.jpg' type='image/jpeg'>
+<img alt="Image for Commander Clash Podcast 282: We React to Griselbrand and Sylvan Primordial Unbannings" class="article-tile-thumbnail" src="https://images1.mtggoldfish.com/featured_images/11860/Commander_BnR_2.jpg" />
+</picture>
+</a><a class="label article-tile-super-tag" href="/articles/search?tag=commander+clash+podcast">commander clash podcast</a>
+</div>
+<div class='article-tile-contents'>
+<div class='article-tile-title'>
+<a class="stealth-link" href="/articles/commander-clash-podcast-282-we-react-to-griselbrand-and-sylvan-primordial-unbannings">Commander Clash Podcast 282: We React to Griselbrand and Sylvan Primordial Unbannings</a>
+</div>
+<p class='article-tile-abstract'>And brackets get a refresh!</p>
+</div>
+<div class='article-tile-author'>
+<strong>Dec 15</strong>
+| by <a href="/articles/search?author=1">mtggoldfish</a>
+</div>
+</div>
+
+</div>
+</div>
+<hr class='no-print'>
+<div class='article_vert'></div>
+</div>
+<div class='deck-display-right-contents'>
+<div aria-labelledby='article-sidebar-label' class='article-sidebar'>
+<h2 class='sr-only' id='article-sidebar-label'>Articles Sidebar</h2>
+<h3 class='article-sidebar-header'>Recent Articles</h3>
+<ul class='list-group'>
+<li class='list-group-item clearfix'>
+<div class='article-sidebar-article-tile'>
+<div class='card-tile'>
+<div class='card-image-tile card-image-tile-thumbnail-sm' style='background-image: url(&#39;https://images1.mtggoldfish.com/featured_images/11840/thumbnail_life_swap.jpg&#39;);'>
+<a class='card-image-tile-link-overlay' href='/articles/against-the-odds-when-my-life-total-hits-zero-you-die'>
+<span class='sr-only'>Against the Odds: When My Life Total Hits Zero, YOU Die!</span>
+</a>
+</div>
+</div>
+</div>
+<a class="article-sidebar-article-title" href="/articles/against-the-odds-when-my-life-total-hits-zero-you-die">Against the Odds: When My Life Total Hits Zero, YOU Die!</a>
+
+</li>
+<li class='list-group-item clearfix'>
+<div class='article-sidebar-article-tile'>
+<div class='card-tile'>
+<div class='card-image-tile card-image-tile-thumbnail-sm' style='background-image: url(&#39;https://images1.mtggoldfish.com/featured_images/11849/thumbnail_top5_legacy_cards.jpg&#39;);'>
+<a class='card-image-tile-link-overlay' href='/articles/this-week-in-legacy-top-5-legacy-cards-of-2026'>
+<span class='sr-only'>This Week in Legacy: Top 5 Legacy Cards of 2026</span>
+</a>
+</div>
+</div>
+</div>
+<a class="article-sidebar-article-title" href="/articles/this-week-in-legacy-top-5-legacy-cards-of-2026">This Week in Legacy: Top 5 Legacy Cards of 2026</a>
+
+</li>
+<li class='list-group-item clearfix'>
+<div class='article-sidebar-article-tile'>
+<div class='card-tile'>
+<div class='card-image-tile card-image-tile-thumbnail-sm' style='background-image: url(&#39;https://images1.mtggoldfish.com/featured_images/11845/thumbnail_oculus.jpg&#39;);'>
+<a class='card-image-tile-link-overlay' href='/articles/single-scoop-eye-ve-got-my-eye-on-pioneer'>
+<span class='sr-only'>Single Scoop: Eye&#39;ve got my EYE on Pioneer</span>
+</a>
+</div>
+</div>
+</div>
+<a class="article-sidebar-article-title" href="/articles/single-scoop-eye-ve-got-my-eye-on-pioneer">Single Scoop: Eye&#39;ve got my EYE on Pioneer</a>
+
+</li>
+</ul>
+<div class='article-sidebar-newsletter'>
+<h3 class='article-sidebar-header'>Article Search</h3>
+<form class="form" action="/articles/search" accept-charset="UTF-8" method="get"><div class='input-group'>
+<label class='sr-only' for='q'>Article Search</label>
+<input type="text" name="q" id="q" value="" class="form-control" />
+<input type="submit" name="commit" value="Search" class="btn btn-secondary" data-disable-with="Search" />
+</div>
+</form></div>
+<div class='article-sidebar-rect-ad'>
+<div id="ad-layout-content-primary"></div>
+
+</div>
+<h3 class='article-sidebar-header'>Popular</h3>
+<ul class='list-group'>
+<li class='list-group-item clearfix'>
+<div class='article-sidebar-article-tile'>
+<div class='card-tile'>
+<div class='card-image-tile card-image-tile-thumbnail-sm' style='background-image: url(&#39;https://images1.mtggoldfish.com/featured_images/11833/thumbnail_weekly-update-featured.jpg&#39;);'>
+<a class='card-image-tile-link-overlay' href='/articles/weekly-update-dec-06-pioneer-bannings-shake-up'>
+<span class='sr-only'>Weekly Update (Dec 06): Pioneer Bannings Shake Up</span>
+</a>
+</div>
+</div>
+</div>
+<a class="article-sidebar-article-title" href="/articles/weekly-update-dec-06-pioneer-bannings-shake-up">Weekly Update (Dec 06): Pioneer Bannings Shake Up</a>
+
+</li>
+<li class='list-group-item clearfix'>
+<div class='article-sidebar-article-tile'>
+<div class='card-tile'>
+<div class='card-image-tile card-image-tile-thumbnail-sm' style='background-image: url(&#39;https://images1.mtggoldfish.com/featured_images/11838/thumbnail_Podcast_Thumb_617.jpg&#39;);'>
+<a class='card-image-tile-link-overlay' href='/articles/podcast-617-everything-magic-players-got-mad-about-in-2026'>
+<span class='sr-only'>Podcast 617: Everything Magic Players Got Mad About in 2026</span>
+</a>
+</div>
+</div>
+</div>
+<a class="article-sidebar-article-title" href="/articles/podcast-617-everything-magic-players-got-mad-about-in-2026">Podcast 617: Everything Magic Players Got Mad About in 2026</a>
+
+</li>
+<li class='list-group-item clearfix'>
+<div class='article-sidebar-article-tile'>
+<div class='card-tile'>
+<div class='card-image-tile card-image-tile-thumbnail-sm' style='background-image: url(&#39;https://images1.mtggoldfish.com/featured_images/11839/thumbnail_Popular_Commanders_Ranked.jpg&#39;);'>
+<a class='card-image-tile-link-overlay' href='/articles/commander-clash-podcast-281-we-rank-popular-commanders-by-how-much-it-sucks-to-play-against-them'>
+<span class='sr-only'>Commander Clash Podcast 281: We Rank Popular Commanders (By How Much It Sucks To Play Against Them)</span>
+</a>
+</div>
+</div>
+</div>
+<a class="article-sidebar-article-title" href="/articles/commander-clash-podcast-281-we-rank-popular-commanders-by-how-much-it-sucks-to-play-against-them">Commander Clash Podcast 281: We Rank Popular Commanders (By How Much It Sucks To Play Against Them)</a>
+
+</li>
+</ul>
+<h3 class='article-sidebar-header'>More from this Author</h3>
+<ul class='list-group'>
+<li class='list-group-item clearfix'>
+<div class='article-sidebar-article-tile'>
+<div aria-label='Image of Sarkhan the Mad' class='card-tile' role='img'>
+<div class='card-image-tile card-image-tile-sm' style='background-image: url(&#39;https://cards.mtggoldfish.com/images/019ce2ef-221e-7381-8fab-e89665bf2d79/variants/672/938/card_image.webp&#39;);'></div>
+<a class='card-image-tile-link-overlay' href='/articles/magic-the-gathering-pax-pins'>
+<span class='sr-only'>Sarkhan the Mad</span>
+</a>
+</div>
+
+</div>
+<a class="article-sidebar-article-title" href="/articles/magic-the-gathering-pax-pins">Magic the Gathering PAX Pins</a>
+
+</li>
+<li class='list-group-item clearfix'>
+<div class='article-sidebar-article-tile'>
+<div aria-label='Image of Lightning Helix' class='card-tile' role='img'>
+<div class='card-image-tile card-image-tile-sm' style='background-image: url(&#39;https://cards.mtggoldfish.com/images/019ce2ef-357d-71cb-bf08-36dfd93c8011/variants/672/938/card_image.webp&#39;);'></div>
+<a class='card-image-tile-link-overlay' href='/articles/epic-moments-in-professional-magic'>
+<span class='sr-only'>Lightning Helix</span>
+</a>
+</div>
+
+</div>
+<a class="article-sidebar-article-title" href="/articles/epic-moments-in-professional-magic">Epic Moments in Professional Magic</a>
+
+</li>
+<li class='list-group-item clearfix'>
+<div class='article-sidebar-article-tile'>
+<div aria-label='Image of Tromokratis' class='card-tile' role='img'>
+<div class='card-image-tile card-image-tile-sm' style='background-image: url(&#39;https://cards.mtggoldfish.com/images/019ce2ef-4286-7420-8613-0ee7c273d0fc/variants/672/938/card_image.webp&#39;);'></div>
+<a class='card-image-tile-link-overlay' href='/articles/upgrading-c14-blue-release-the-kraken'>
+<span class='sr-only'>Tromokratis</span>
+</a>
+</div>
+
+</div>
+<a class="article-sidebar-article-title" href="/articles/upgrading-c14-blue-release-the-kraken">Upgrading C14 Blue: Release the Kraken</a>
+
+</li>
+</ul>
+<div class='article-sidebar-rect-ad'>
+<div id="ad-layout-content-secondary"></div>
+
+</div>
+<br>
+<h3>More Great Content</h3>
+<div class='article-sidebar-series'>
+<div class='articles-highlight-series'>
+<a class="articles-highlight-link" aria-label="Against the Odds. Building janky brews based on your votes." href="/series/against-the-odds"><img class="articles-highlight-series-icon" alt="Against the Odds Icon" src="//images1.mtggoldfish.com/article_series/thumbnails/1/againsttheodds.png" />
+<h3>Against the Odds</h3>
+<p>Building janky brews based on your votes.</p>
+</a></div>
+
+<div class='articles-highlight-series'>
+<a class="articles-highlight-link" aria-label="Budget Magic. Building FNM-worthy decks without breaking the bank." href="/series/budget-magic"><img class="articles-highlight-series-icon" alt="Budget Magic Icon" src="//images1.mtggoldfish.com/article_series/thumbnails/2/budget_magic.png" />
+<h3>Budget Magic</h3>
+<p>Building FNM-worthy decks without breaking the bank.</p>
+</a></div>
+
+<div class='articles-highlight-series'>
+<a class="articles-highlight-link" aria-label="Playing Pauper. Highlighting the Pauper format where only Commons are allowed." href="/series/playing-pauper"><img class="articles-highlight-series-icon" alt="Playing Pauper Icon" src="//images1.mtggoldfish.com/article_series/thumbnails/3/playing-pauper.png" />
+<h3>Playing Pauper</h3>
+<p>Highlighting the Pauper format where only Commons are allowed.</p>
+</a></div>
+
+<div class='articles-highlight-series'>
+<a class="articles-highlight-link" aria-label="Commander Clash. Four-player Commander battles featuring a new theme every week." href="/series/commander-clash"><img class="articles-highlight-series-icon" alt="Commander Clash Icon" src="//images1.mtggoldfish.com/article_series/thumbnails/4/commander-clash.png" />
+<h3>Commander Clash</h3>
+<p>Four-player Commander battles featuring a new theme every week.</p>
+</a></div>
+
+<div class='articles-highlight-series'>
+<a class="articles-highlight-link" aria-label="Budget Commander. Build awesome Commander decks on a 20 tix budget." href="/series/budget-commander"><img class="articles-highlight-series-icon" alt="Budget Commander Icon" src="//images1.mtggoldfish.com/article_series/thumbnails/5/budget_commander.png" />
+<h3>Budget Commander</h3>
+<p>Build awesome Commander decks on a 20 tix budget.</p>
+</a></div>
+
+<div class='articles-highlight-series'>
+<a class="articles-highlight-link" aria-label="Vintage 101. Learn about the most powerful format that spans Magic&#39;s entire history." href="/series/vintage-101"><img class="articles-highlight-series-icon" alt="Vintage 101 Icon" src="//images1.mtggoldfish.com/article_series/thumbnails/6/vintage_101.png" />
+<h3>Vintage 101</h3>
+<p>Learn about the most powerful format that spans Magic&#39;s entire history.</p>
+</a></div>
+
+<div class='articles-highlight-series'>
+<a class="articles-highlight-link" aria-label="MTGGoldfish Podcast. Join Crim (TheAsianAvenger), Seth (SaffronOlive) and Richard (BlackTuna) as they discuss the weekly news and answer user submitted questions." href="/series/mtggoldfish-podcast"><img class="articles-highlight-series-icon" alt="MTGGoldfish Podcast Icon" src="//images1.mtggoldfish.com/article_series/thumbnails/7/podcast-icon.png" />
+<h3>MTGGoldfish Podcast</h3>
+<p>Join Crim (TheAsianAvenger), Seth (SaffronOlive) and Richard (BlackTuna) as they discuss the weekly news and answer user submitted questions.</p>
+</a></div>
+
+<div class='articles-highlight-series'>
+<a class="articles-highlight-link" aria-label="Much Abrew About Nothing. Showcasing offbeat brews from around the internet." href="/series/much-abrew-about-nothing"><img class="articles-highlight-series-icon" alt="Much Abrew About Nothing Icon" src="//images1.mtggoldfish.com/article_series/thumbnails/8/much-abrew-icon2.jpg" />
+<h3>Much Abrew About Nothing</h3>
+<p>Showcasing offbeat brews from around the internet.</p>
+</a></div>
+
+<div class='articles-highlight-series'>
+<a class="articles-highlight-link" aria-label="Rough Drafts. Weekly drafts featuring a variety of formats new and old." href="/series/rough-drafts"><img class="articles-highlight-series-icon" alt="Rough Drafts Icon" src="//images1.mtggoldfish.com/article_series/thumbnails/9/rought-drafts.png" />
+<h3>Rough Drafts</h3>
+<p>Weekly drafts featuring a variety of formats new and old.</p>
+</a></div>
+
+</div>
+</div>
+
+</div>
+</div>
+<div id='disqus_thread'></div>
+<script>
+  var disqus_shortname = 'mtggoldfish'; // required: replace example with your forum shortname
+  var disqus_identifier = 'article-110';
+  var disqus_title = 'Five MTG Promos You Didn\'t Know Existed';
+  (function() {
+  var dsq = document.createElement('script'); dsq.type = 'text/javascript'; dsq.async = true;
+  dsq.src = '//' + disqus_shortname + '.disqus.com/embed.js';
+  (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
+  })();
+</script>
+<noscript>
+Please enable JavaScript to view the
+<a href='http://disqus.com/?ref_noscript'>comments powered by Disqus.</a>
+</noscript>
+
+<script>
+  window.MTGGoldfish = window.MTGGoldfish || {};
+  window.MTGGoldfish.onDocumentReadyArray = window.MTGGoldfish.onDocumentReadyArray || [];
+  window.MTGGoldfish.onDocumentReadyArray.push(function() {
+  
+    var params = new URLSearchParams({ utm_tracking_id: "five-mtg-promos-you-didn-t-know-existed", target: "" });
+    fetch("/articles/footer/js?" + params.toString(), { headers: { 'Accept': 'text/javascript', 'X-Requested-With': 'XMLHttpRequest' } })
+      .then(function(r) { return Promise.all([r, r.text()]); })
+      .then(function(result) {
+        var res = result[0], js = result[1];
+        var contentType = (res.headers.get('content-type') || '').toLowerCase();
+        if (!res.ok || contentType.indexOf('javascript') === -1) {
+          var err = new Error('Expected JavaScript from ' + res.url + ' but received ' + (contentType || 'unknown content type'));
+          if (window.Bugsnag) {
+            var userIdMeta = document.querySelector('meta[name="bugsnag-user-id"]');
+            window.Bugsnag.notify(err, function(event) {
+              event.severity = 'warning';
+              event.addMetadata('fetch', {
+                url: res.url,
+                status: res.status,
+                cfRay: res.headers.get('cf-ray'),
+                userId: userIdMeta ? userIdMeta.content : null
+              });
+            });
+          } else {
+            console.error(err);
+          }
+          return;
+        }
+        var script = document.createElement('script');
+        script.textContent = js;
+        document.head.appendChild(script);
+      })
+      .catch(function(error) { console.error(error); });
+  });
+</script>
+
+</div>
+</main>
+<div class='layout-bottom-ad'>
+<div id='ad-layout-footer-content'></div>
+</div>
+<div class='layout-bottom-banner'>
+<div class='layout-bottom-contents'>
+<h2 class='sr-only'>Layout Footer</h2>
+<div class='layout-newsletter-panel'>
+<p class='layout-newsletter-cta'>Never miss important MTG news again!</p>
+<form class="form layout-newsletter-form" action="/subscriptions/new" accept-charset="UTF-8" method="get"><label class='sr-only' for='footer-subscription_email'>Email for Newsletter Subscription</label>
+<input type="text" name="email" id="footer-subscription_email" value="" class="form-control layout-newsletter-input" placeholder="Email Address" autocomplete="off" />
+<input type="submit" name="commit" value="Join!" class="btn btn-secondary btn-orange layout-newsletter-btn" data-disable-with="Join!" />
+</form><p class='small' style='margin-top: 5px;'>All emails include an <a href="/subscriptions/unsubscribe">unsubscribe</a> link. You may opt-out at any time. See our <a href="/policies/privacy">privacy policy</a>.</p>
+<h3>Follow Us</h3>
+<ul class='list-inline'>
+<li class='layout-social-item'><a href="https://www.facebook.com/mtggoldfish"><img alt="Facebook" src="https://assets1.mtggoldfish.com/assets/layout-icons/social-icon-facebook-6afbb272.svg" /></a></li>
+<li class='layout-social-item'><a href="https://twitter.com/mtggoldfish"><img alt="Twitter" src="https://assets1.mtggoldfish.com/assets/layout-icons/social-icon-twitter-4d23b719.svg" /></a></li>
+<li class='layout-social-item'><a href="https://www.twitch.tv/mtggoldfish"><img alt="Twitch" src="https://assets1.mtggoldfish.com/assets/layout-icons/social-icon-twitch-23de18bc.svg" /></a></li>
+<li class='layout-social-item'><a href="https://instagram.com/mtggoldfish/"><img alt="Instagram" src="https://assets1.mtggoldfish.com/assets/layout-icons/social-icon-instagram-566d057f.svg" /></a></li>
+<li class='layout-social-item'><a href="https://mtggoldfish.tumblr.com/"><img alt="Tumblr" src="https://assets1.mtggoldfish.com/assets/layout-icons/social-icon-tumblr-2d4964a1.svg" /></a></li>
+<li class='layout-social-item'><a href="/feed"><img alt="RSS" src="https://assets1.mtggoldfish.com/assets/layout-icons/social-icon-rss-ca1fe7d2.svg" /></a></li>
+<li class='layout-social-item'><a href="/cdn-cgi/l/email-protection#1e7d71706a7f7d6a5e736a797971727a78776d76307d7173"><img alt="Email" src="https://assets1.mtggoldfish.com/assets/layout-icons/social-icon-email-ea893673.svg" /></a></li>
+<li class='layout-social-item'><a href="https://discord.gg/mtggoldfish"><img alt="Discord" src="https://assets1.mtggoldfish.com/assets/layout-icons/social-icon-discord-6bf08e74.svg" /></a></li>
+<li class='layout-social-item'><a href="https://www.youtube.com/c/mtggoldfish"><img alt="YouTube" src="https://assets1.mtggoldfish.com/assets/layout-icons/social-icon-youtube-09d70a44.svg" /></a></li>
+</ul>
+<h3 class='footer-toggle-dark-mode'>
+<span class='me-3'>Toggle Dark Mode</span>
+<input id='btn-toggle-dark' type='checkbox'>
+<label for='btn-toggle-dark'>
+<i></i>
+<span class='sr-only' data-text-false='Light' data-text-true='Dark'>
+Toggle Dark Mode
+</span>
+</label>
+</h3>
+<h3 class='layout-type-switcher-header'>Price Preference</h3>
+<fieldset class='layout-type-switcher'>
+<legend class='sr-only'>Default Price Switcher</legend>
+<div class='btn-group'>
+<button class='btn btn-paper-muted' id='default-toggle-paper' type='button'>Tabletop</button>
+<button class='btn btn-arena-muted' id='default-toggle-arena' type='button'>Arena</button>
+<button class='btn btn-online-muted' id='default-toggle-online' type='button'>MTGO</button>
+</div>
+</fieldset>
+</div>
+<div class='layout-footer-panel'>
+<div class='layout-footer-panel-container'>
+<h3>Company</h3>
+<ul class='layout-footer-panel-menu'>
+<li><a href="/policies/privacy">Privacy Policy</a></li>
+<li><a href="/policies/terms-of-use">Terms of Use</a></li>
+<li><a href="/contact">Contact</a></li>
+<li>
+<a data-bs-target='#privacy-modal' data-bs-toggle='modal' href='#'>
+Do Not Sell My Personal Information
+</a>
+</li>
+</ul>
+</div>
+<div class='layout-footer-panel-container'>
+<h3>Contribute</h3>
+<ul class='layout-footer-panel-menu'>
+<li><a rel="nofollow" href="/tournaments/new">Submit Tournament Results</a></li>
+</ul>
+</div>
+</div>
+<div class='layout-social-panel'>
+<div id='ad-layout-footer-nav'></div>
+</div>
+</div>
+</div>
+<div class='bottom-shelf'>
+<div class='layout-container-fluid container-fluid'>
+<div class='banner-contents'>
+<p class='layout-copyright-notice'>
+All original content on this page is © 2012-2026 MTGGoldfish, Inc. and may not be used or reproduced without consent.  Wizards of the Coast, Magic: The Gathering, and their logos are trademarks of Wizards of the Coast LLC. © 1995-2026 Wizards. All rights reserved. MTGGoldfish, Inc. is not affiliated with Wizards of the Coast LLC.
+<br class='mt-2'>
+When you click on links to various merchants on this site and make a purchase, this can result in this site earning a commission. Affiliate programs and affiliations include, but are not limited to, the eBay Partner Network, TCGplayer.com, CardKingdom.com, CardConduit.com, Cardhoarder.com.
+</p>
+</div>
+</div>
+</div>
+<div class='hidden' data-value='1' id='ab-test-flag'></div>
+<div id='ad-layout-desktop-sticky'></div>
+<div aria-labelledby='Login Dialog' class='modal fade' id='login-modal' role='dialog' tabindex='-1'>
+<div class='modal-dialog modal-lg'>
+<div class='modal-content'>
+<div class='modal-header'>
+<h2 class='modal-title'>Sign in Using an Existing Account</h2>
+<button aria-label='Close' class='btn-close' data-bs-dismiss='modal' type='button'>
+<span aria-hidden='true'>×</span>
+<span class='sr-only'>Close Login Popup</span>
+</button>
+</div>
+<div class='modal-body'>
+<div class='existing-account'>
+<div class='row'>
+<div class='col-md-6'>
+<form class="layout-auth-oauth-form layout-auth-oauth-form-facebook" data-turbo="false" data-provider="facebook" action="/auth/facebook" accept-charset="UTF-8" method="post"><input type="hidden" name="authenticity_token" value="L13sy3Sg_5P7E_ahJNn-oTDQZuRt0sCpSxq7VHa-nT5QyUV86T09uTYapBb2mdQFJ4TiT49--Wkp_qu23FY92g" autocomplete="off" /><input type="hidden" name="override_origin" value="" class="login-override_origin" autocomplete="off" />
+<input type="hidden" name="display" value="touch" class="login-facebook-display" disabled="disabled" autocomplete="off" />
+<button class='btn login-btn' data-provider='facebook' type='submit'>
+<img alt="Sign in with Facebook" src="https://assets1.mtggoldfish.com/assets/login-facebook-0a5ef53b.jpg" />
+</button>
+<fieldset>
+<legend class='sr-only'>Remember Facebook Login</legend>
+<div class='checkbox'>
+<label class='text-muted' for='layout-modal-facebook-remember-me'>
+<input type="checkbox" name="remember_me" id="layout-modal-facebook-remember-me" value="remember_me" aria-label="Remember Facebook Login" />
+Remember me
+</label>
+</div>
+</fieldset>
+</form></div>
+<div class='col-md-6'>
+<form class="layout-auth-oauth-form layout-auth-oauth-form-twitter" data-turbo="false" data-provider="twitter" action="/auth/twitter" accept-charset="UTF-8" method="post"><input type="hidden" name="authenticity_token" value="cjhdg1AqxDXDVJTRZj26fr89cTWli2AyM6HcclkvL9MNrPQ0zbcGHw5dxma0fZDaqGn1nkcnWfJRRcyQ88ePNw" autocomplete="off" /><input type="hidden" name="override_origin" value="" class="login-override_origin" autocomplete="off" />
+<button class='btn login-btn' data-provider='twitter' type='submit'>
+<img alt="Sign in with Twitter" src="https://assets1.mtggoldfish.com/assets/login-twitter-9184056a.jpg" />
+</button>
+<fieldset>
+<legend class='sr-only'>Remember Twitter Login</legend>
+<div class='checkbox'>
+<label class='text-muted' for='layout-modal-twitter-remember-me'>
+<input type="checkbox" name="remember_me" id="layout-modal-twitter-remember-me" value="remember_me" aria-label="Remember Twitter Login" />
+Remember me
+</label>
+</div>
+</fieldset>
+</form></div>
+<div class='col-md-6' style='margin-top: 10px;'>
+<form class="layout-auth-oauth-form layout-auth-oauth-form-twitch" data-turbo="false" data-provider="twitch" action="/auth/twitch" accept-charset="UTF-8" method="post"><input type="hidden" name="authenticity_token" value="mblG9ViPl7qarkhpHhfTVKVFFnJBXP_VNThtfHGDPGnmLe9CxRJVkFenGt7MV_nwshGS2aPwxhVX3H2e22ucjQ" autocomplete="off" /><input type="hidden" name="override_origin" value="" class="login-override_origin" autocomplete="off" />
+<button class='btn login-btn login-btn-twitch' data-provider='twitch' type='submit'>
+<img style="height: 20px;" alt="Sign in with Twitch.tv" src="https://assets1.mtggoldfish.com/assets/GlitchIcon_White_48px-130c0dda.png" />
+&nbsp;Sign-in with Twitch.tv
+</button>
+<fieldset>
+<legend class='sr-only'>Remember Twitch.tv Login</legend>
+<div class='checkbox'>
+<label class='text-muted' for='layout-modal-twitch-remember-me'>
+<input type="checkbox" name="remember_me" id="layout-modal-twitch-remember-me" value="remember_me" aria-label="Remember Twitch.tv Login" />
+Remember me
+</label>
+</div>
+</fieldset>
+</form></div>
+</div>
+</div>
+<hr>
+<h2 class='modal-title'>Sign in Using an MTGGoldfish Email Account</h2>
+<form class="form layout-auth-identity-form" action="/auth/identity/callback" accept-charset="UTF-8" method="post"><input type="hidden" name="authenticity_token" value="cHIJyLp-1CIEANf3zTWW18PIzwxAbDNuNXWK5Q4jevgP5qB_J-MWCMkJhUAfdbxz1JxLp6LACq5XkZoHpMvaHA" autocomplete="off" /><input type="hidden" name="override_origin" value="" class="login-override_origin" autocomplete="off" />
+<div class='form-group'>
+<label for='layout-modal-email-email'>Email Address</label>
+<input type="text" name="auth_key" id="layout-modal-email-email" value="" class="form-control layout-auth-identity-form-email" />
+</div>
+<div class='form-group'>
+<label for='layout-modal-email-password'>Password</label>
+<input type="password" name="password" id="layout-modal-email-password" value="" class="form-control" />
+<div class='clearfix'>
+<fieldset>
+<legend class='sr-only'>Remember Email Login</legend>
+<div class='checkbox pull-left'>
+<label class='text-muted' for='layout-modal-email-remember-me'>
+<input type="checkbox" name="remember_me" id="layout-modal-email-remember-me" value="remember_me" aria-label="Remember Email Login" />
+Remember me
+</label>
+</div>
+</fieldset>
+<p class='help-block pull-right' style='margin-top: 10px;'>Forgot your password? <a href="/password/reset/new">Reset it here</a>.</p>
+</div>
+<input type="submit" name="commit" value="Log In" class="btn btn-primary" data-disable-with="Log In" />
+</div>
+</form><p></p>
+<form id="layout-modal-layout-login-signup-form" action="/identity/new" accept-charset="UTF-8" method="get"><input type="hidden" name="override_origin" value="" class="login-override_origin" autocomplete="off" />
+<p>Don't have an account? <a id="layout-modal-layout-login-signup-btn" href="/identity/new">Sign Up for free!</a></p>
+</form>
+</div>
+</div>
+</div>
+</div>
+
+<div aria-hidden='true' aria-labelledby='Important Updates' class='modal fade' id='conditions-modal' role='dialog' tabindex='-1'>
+<div class='modal-dialog'>
+<div class='modal-content'>
+<div class='modal-header'>
+<h4 class='modal-title'>Important Updates</h4>
+</div>
+<div class='modal-body clearfix'>
+<p>We've updated our <a href="/policies/terms-of-use">Terms of Use</a> and <a href="/policies/privacy">Privacy Policy</a>. Please take a moment to review them and accept to continue.</p>
+<p class='text-center'>
+<form data-turbo="true" data-turbo-stream="true" class="button_to" method="post" action="/account/accept_conditions"><input class="btn btn-primary" type="submit" value="I Agree to the Terms of Use and Privacy Policy" /><input type="hidden" name="authenticity_token" value="85GqCMrKC0SCRpw0-sxwGpKDXrXoGqAO51QbNlLaG_WMBQO_V1fJbk9PzoMojFq-hdfaHgq2mc6FsAvU-DK7EQ" autocomplete="off" /></form>
+</p>
+</div>
+</div>
+</div>
+</div>
+
+<div aria-labelledby='Privacy Act Popup' class='modal fade' id='privacy-modal' role='dialog' tabindex='-1'>
+<div class='modal-dialog'>
+<div class='modal-content'>
+<div class='modal-header'>
+<h1 class='modal-title'>California Consumer Privacy Act (CCPA)</h1>
+<button aria-label='Close Privacy Act Popup' class='btn-close' data-bs-dismiss='modal' type='button'>
+<span aria-hidden='true'>×</span>
+<span class='sr-only'>Close Privacy Popup</span>
+</button>
+</div>
+<div class='modal-body clearfix'>
+<h3 style='margin-top: 0px;'>
+Exercising Your Rights
+</h3>
+<p>If you are a resident of California, you have the right under the CCPA to opt out of the sale of personal information to third parties. Use the options below to exercise this right, and please review our privacy policy for complete information on how your data is used and stored.</p>
+<hr>
+<label for='do_not_sell_my_information_no'>
+<input type="radio" name="do_not_sell_my_information" id="do_not_sell_my_information_no" value="no" />
+<span style='font-weight: normal'>
+My personal information may be used for the purposes defined in the privacy policy.
+</span>
+</label>
+<label for='do_not_sell_my_information_yes'>
+<input type="radio" name="do_not_sell_my_information" id="do_not_sell_my_information_yes" value="yes" />
+<span style='font-weight: normal'>
+Do not sell my personal information.
+</span>
+</label>
+<p id='privacy_modal_message'></p>
+</div>
+</div>
+</div>
+</div>
+
+<div aria-hidden='true' aria-labelledby='Card Popup' class='modal fade' id='card-popup-modal' role='dialog' tabindex='-1'>
+<div class='modal-dialog'>
+<div class='modal-content'>
+<div class='modal-header text-center'>
+<h4 id='card-popup-modal-title'>Card</h4>
+<button aria-label='Close' class='btn-close' data-bs-dismiss='modal' type='button'></button>
+</div>
+<div class='modal-body'>
+<p class='text-center' data-back-src='https://cdn1.mtggoldfish.com/images/gf/back.jpg' id='card-popup-modal-image-container'>
+<a id="card-popup-modal-image-link" href=""><img id="card-popup-modal-image" class="price-card-image-image" alt="Generic Card Back" src="https://cdn1.mtggoldfish.com/images/gf/back.jpg" />
+</a></p>
+<div class='d-flex align-items-center justify-content-center gap-2 mt-2'>
+<button aria-label='Previous card' class='btn btn-outline-secondary d-none' id='card-popover-prev-btn'>
+<span class='fa fa-chevron-left'></span>
+</button>
+<a class="btn btn-secondary" id="card-popup-modal-link" href="">Card Details</a>
+<button aria-label='Next card' class='btn btn-outline-secondary d-none' id='card-popover-next-btn'>
+<span class='fa fa-chevron-right'></span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div aria-labelledby='card-tray-title' class='card-tray offcanvas offcanvas-end' data-card-tray-card-kingdom-url='/card_tray/card_kingdom' data-card-tray-collection-url='/card_tray/collection' data-card-tray-new-deck-url='/decks/new?from_tray=1' data-card-tray-tcgplayer-url='/card_tray/tcgplayer' data-card-tray-validate-url='/card_tray/validate' id='card-tray' tabindex='-1'>
+<div class='offcanvas-header card-tray-panel-head'>
+<div class='card-tray-panel-head-main'>
+<div class='card-tray-title-row'>
+<h5 class='offcanvas-title' id='card-tray-title'>
+<span aria-hidden='true' class='fas fa-layer-group'></span>
+Card Tray
+</h5>
+<button aria-label='Close' class='btn-close card-tray-close' data-bs-dismiss='offcanvas' type='button'></button>
+</div>
+<div class='card-tray-subrow'>
+<span class='card-tray-count-text'>
+<strong class='card-tray-total-quantity'>0</strong>
+<span class='card-tray-total-label'>cards total</span>
+</span>
+<div aria-label='Card Tray view' class='btn-group card-tray-view-toggle' role='group'>
+<button aria-pressed='true' class='btn active' data-card-tray-view='list' type='button'>
+<span aria-hidden='true' class='fas fa-list'></span>
+<span>List</span>
+</button>
+<button aria-pressed='false' class='btn' data-card-tray-view='grid' type='button'>
+<span aria-hidden='true' class='fas fa-th-large'></span>
+<span>Visual</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class='offcanvas-body card-tray-body'>
+<div class='card-tray-empty'>
+<span aria-hidden='true' class='fas fa-layer-group'></span>
+<p class='card-tray-empty-title'>Your tray is empty</p>
+<p>Add cards from search, decklists, or any card action menu.</p>
+</div>
+<div class='card-tray-items'></div>
+<div class='card-tray-message alert d-none' role='status'></div>
+</div>
+<div class='card-tray-footer'>
+<div class='card-tray-body-actions d-none'>
+<button class='btn btn-link card-tray-clear' data-card-tray-action='clear' type='button'>Clear Tray</button>
+</div>
+<div class='card-tray-actions'>
+<button class='btn card-tray-primary-action' data-card-tray-action='decklist' type='button'>
+<span aria-hidden='true' class='fas fa-plus'></span>
+Create New Deck
+</button>
+<div class='dropdown card-tray-collect'>
+<button aria-expanded='false' class='btn btn-secondary card-tray-secondary-action dropdown-toggle' data-bs-toggle='dropdown' type='button'>
+Add to Collection
+</button>
+<div class='dropdown-menu card-tray-collection-menu'>
+<button class='dropdown-item' data-card-tray-action='collection' data-card-tray-collection-type='paper' type='button'>Tabletop</button>
+<button class='dropdown-item' data-card-tray-action='collection' data-card-tray-collection-type='online' type='button'>Magic Online</button>
+<button class='dropdown-item' data-card-tray-action='collection' data-card-tray-collection-type='arena' type='button'>Arena</button>
+</div>
+</div>
+<div class='card-tray-vendor-label'>Buy this tray</div>
+<div aria-label='Vendor checkout' class='card-tray-vendors' role='group'>
+<button class='btn btn-shop btn-paper deck-view-purchase-button card-tray-vendor' data-card-tray-action='card_kingdom' type='button'>
+<span class='btn-shop-label card-tray-vendor-name'>
+<img alt="Shopping Cart Icon" src="https://assets1.mtggoldfish.com/assets/shopping-cart-muted-26500464.svg" />
+Card Kingdom
+</span>
+</button>
+<button class='btn btn-shop btn-paper deck-view-purchase-button card-tray-vendor' data-card-tray-action='tcgplayer' type='button'>
+<span class='btn-shop-label card-tray-vendor-name'>
+<img alt="Shopping Cart Icon" src="https://assets1.mtggoldfish.com/assets/shopping-cart-muted-26500464.svg" />
+TCGplayer
+</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<button aria-controls='card-tray' aria-label='Open Card Tray' class='btn btn-primary card-tray-toggle' data-bs-target='#card-tray' data-bs-toggle='offcanvas' id='card-tray-toggle' type='button'>
+<span aria-hidden='true' class='fas fa-layer-group'></span>
+<span class='card-tray-toggle-label'>Tray</span>
+<span class='card-tray-toggle-count'>0</span>
+</button>
+
+
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b108073a7cf5ac',t:'MTc5NzQ1OTE2NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b108073a7cf5ac',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"f7d6ca91073547b9aed6f40fb623e032","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
