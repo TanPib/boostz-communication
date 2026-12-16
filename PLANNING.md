@@ -52,7 +52,7 @@ Réorganisé deux fois le 07/10/2026 : selon le rythme ci-dessus, puis pour vari
 | \*lun. 14/12 | Reel | 11 Annonce | Lancement J-31 : « Dans un mois, Boostz sort » | les 8 | ✅ programmé |
 | mar. 15/12 | Reel | 24 Opening | Opening Collect Aura : les notes de nos cartes gradées (vidéo PokePotes montée par Julien Ardid, rebrandée Boostz) | Pokémon | ✅ programmé (Instagram, TikTok, Facebook) |
 | sam. 19/12 | Reel | 5 Même carte, trois langues | Épisode 1 : Méga-Rayquaza-ex 138/103 (Règne Delta), 763 € en français (eBay France), 268 € toutes langues (Cardmarket), 237 € en anglais (TCGplayer) | Pokémon | à valider (`meme-carte-langues`, produit le 16/12, cotes de l'appli au 15 et 16/12) |
-| sam. 19/12, 18 h | carrousel | 17 Lexique TCG | Épisode 2 : les mots de l'opening (booster, hit, chase, pull, god pack…) | les 8 | à produire, puis à valider (`lexique-opening`) |
+| sam. 19/12, 18 h | carrousel | 17 Lexique TCG | Épisode 2 : les mots de l'opening (hit, pull, reverse, bulk, pack fresh, ETB, god pack) | Pokémon, Lorcana | à valider (`lexique-opening`, produit le 16/12) |
 | dim. 20/12 | carrousel | 32 Le mur des prix | Épisode One Piece : les cartes les plus chères de OP13, avec la cote de l'appli | One Piece | à produire, puis à valider (`mur-des-prix-op`) |
 | dim. 20/12, 18 h | Reel | 30 Zoom mystère | Épisode 2 : une carte Magic en 5 étapes de Légende à Noob | Magic | à produire, puis à valider (`zoom-mystere-magic`) |
 | \*ven. 18/12 | carrousel | 15 Sortie d'extension | FB12 Reach the God sort aujourd'hui | Dragon Ball | ✅ programmé |

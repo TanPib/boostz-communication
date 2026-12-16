@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ lexique TCG, épisode 2</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2026-12-19';
+// Lexique TCG, episode 2 (sat. 19/12/2026, 18:00): the words of an opening.
+// Definitions checked on 16/12/2026: Poképédia and Bulbapedia (reverse, as in
+// raretes.html), pokepedia.fr (ETB contents, as in produits-scelles.html),
+// luniversdelacarte.ca (bulk), pokebundles.ie (pack fresh), snkrdunk.com
+// (god pack: no official rate, about 1 in 600 in the Japanese sets that have them).
+const booster = (x, y, w, r) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${w * 1.55}px;transform:rotate(${r}deg);z-index:2;filter:drop-shadow(16px 16px 0 ${SHADOW})">
+  <svg width="100%" height="100%" viewBox="0 0 100 155"><path d="M8 6 L92 6 L96 14 L92 22 L96 30 L92 38 L92 125 L96 133 L92 141 L96 149 L8 149 L4 141 L8 133 L4 125 L8 38 L4 30 L8 22 L4 14 Z" fill="${VIOLET}" stroke="${INK}" stroke-width="3"/>
+  <rect x="8" y="22" width="84" height="8" fill="${INK}" opacity=".9"/><rect x="8" y="125" width="84" height="8" fill="${INK}" opacity=".9"/>
+  <circle cx="50" cy="78" r="22" fill="none" stroke="${INK}" stroke-width="4"/><path d="M28 78 H72" stroke="${INK}" stroke-width="4"/></svg></div>`;
+const grid = (x, y, w, n, hit) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;display:grid;grid-template-columns:repeat(${Math.sqrt(n)},1fr);gap:8px;z-index:2">${Array.from({ length: n }, (_, i) => `<div style="aspect-ratio:1;border-radius:6px;${i === hit ? `background:${SUN};outline:4px solid ${INK};box-shadow:6px 6px 0 ${SHADOW}` : 'background:rgba(196,181,253,.16)'}"></div>`).join('')}</div>`;
+const photo = (img, x, y, w, r) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg);z-index:2;border:8px solid #fff;border-radius:22px;overflow:hidden;background:#fff;filter:drop-shadow(16px 16px 0 ${SHADOW})"><img src="${img}" style="display:block;width:100%"></div>`;
+const allHits = (x, y, w) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;z-index:2">${Array.from({ length: 9 }, (_, i) => `<div style="aspect-ratio:.72;border-radius:10px;background:${[SUN, PINK, VSOFT][i % 3]};outline:4px solid ${INK};box-shadow:6px 6px 0 ${SHADOW};display:grid;place-items:center;font:800 44px Sora;color:${DARK}">★</div>`).join('')}</div>`;
+const WORDS = [
+  ['Hit', card('assets/delta-138-fr.png', 90, 380, 380, -4), 'La carte rare qu’on espère trouver en ouvrant un booster. « Gros hit ! » : la carte qui fait crier.', 'Exemple : Méga-Rayquaza-ex, Règne Delta 138/103, illustration spéciale rare. Scan : TCGdex.'],
+  ['Pull', booster(60, 400, 230, -10) + card('assets/rar-lo-enchantee.avif', 210, 360, 300, 6, 3), 'Tirer une carte d’un booster. « J’ai pull une enchantée » : je l’ai trouvée en ouvrant mon booster.', 'Exemple : Mike Wazowski enchantée, Lorcana 226/207. Scan : Lorcast.'],
+  ['Reverse', card('assets/rar-pk-reverse.png', 90, 380, 380, -4), 'Une carte qui brille partout, sauf sur l’illustration. Une Commune, une Peu commune ou une Rare peuvent exister en reverse.', 'Exemple : Kirlia, Méga-Évolution 059/132, en reverse. Sources : Poképédia, Bulbapedia. Scan : TCGdex.'],
+  ['Bulk', card('assets/rar-lo-commune.avif', 60, 470, 280, -12, 2) + card('assets/rar-pk-peucommune.png', 150, 420, 280, -2, 3) + card('assets/rar-pk-commune.png', 230, 380, 280, 9, 4), 'Les cartes communes, de faible valeur, qu’on range ou qu’on revend en vrac, au lot.', 'Exemples : Isabela Madrigal (Lorcana 3/207), Caratroc et Tarsal (Pokémon 011 et 058/132). Source : luniversdelacarte.ca. Scans : Lorcast, TCGdex.'],
+  ['Pack fresh', booster(90, 420, 260, -6) + back('pokemon', 250, 360, 230, 10, 3), 'Une carte sortie du booster et protégée tout de suite : jamais jouée, jamais manipulée. Ce n’est pas une note officielle.', 'Le mot sert surtout dans les annonces de vente. Source : pokebundles.ie.'],
+  ['Coffret Dresseur d’élite', photo('assets/scelle-503313.jpg', 60, 440, 440, -4), 'Le coffret Pokémon qu’on appelle « ETB » : 9 boosters, 65 protège-cartes, 45 Énergies et une boîte de rangement.', 'Exemple : le coffret Dresseur d’élite 151. Source : pokepedia.fr. Photo : TCGplayer.'],
+  ['God pack', allHits(80, 400, 400), 'Un booster rarissime dont presque toutes les cartes sont des raretés hautes. Il n’existe aucun taux officiel.', 'SNKRDUNK l’estime à environ 1 booster sur 600 dans les sets japonais qui en contiennent (2025).'],
+];
+const N = WORDS.length;
+carousel([
+  ['1-couverture', `${ghosts([[90, 300, 80, -6], [920, 340, 90, 8]])}${track(0, 1110, .45)}${head('LEXIQUE TCG · ÉPISODE 2', 'all')}
+    <div class="abs h" style="left:0;top:330px;width:1080px;text-align:center;font-size:120px">Les mots<br>de l’opening</div>
+    <div class="abs h acc" style="left:0;top:650px;width:1080px;text-align:center;font-size:66px">${N} mots pour suivre<br>une ouverture de boosters.</div>
+    <div class="abs mut" style="left:0;top:900px;width:1080px;text-align:center;font-weight:600;font-size:36px">Enregistre-le avant ton prochain opening.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ...WORDS.map(([w, visual, def, ex], i) => [`${i + 2}-${w.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, '').replace(/ +/g, '-')}`,
+    `${track(i + 1, 1150, .35)}${head(`LEXIQUE · ${i + 1}/${N}`, 'all')}
+    <div class="abs h" style="left:70px;top:220px;width:940px;font-size:${w.length > 14 ? 84 : 110}px;line-height:1">${w}</div>
+    <div class="abs" style="left:0;top:80px;width:1080px;height:1000px">${visual}</div>
+    ${st(520, 500, 490, 500, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 40px;font-size:36px;line-height:1.3;color:${DARK}">${def.replace(/« /g, '«&nbsp;').replace(/ ([»:!?])/g, '&nbsp;$1')}</div>`, { fill: [SUN, VSOFT, DONE, PINK, SUN, VSOFT, DONE][i], r: 2, z: 3 })}
+    ${src(ex)}`]),
+  ['9-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [110, 1120, 70, 4], [920, 1100, 80, -6]])}${track(8, 1200, .6)}${head('LEXIQUE TCG', 'all')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:92px">Ton plus beau pull ?<br><span class="acc">Dis-le en commentaire.</span></div>
+    ${back('pokemon', 330, 470, 180, -8, 2)}${back('lorcana', 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>

@@ -45,6 +45,7 @@ POSTS = {  # date: (IPs, photo credit or '')
  '2026-12-15': ('P', "Cartes gradées par Collect Aura (@collectaura). Vidéo montée par Julien Ardid."),
  '2026-12-18': ('D', ''),
  '2026-12-19': ('P', "Images des cartes : TCGdex, TCGplayer."),
+ '2026-12-19-2': ('PL', "Images des cartes : TCGdex, Lorcast. Photo du coffret : TCGplayer."),
  '2026-12-21': ('PL', ''),
  '2026-12-24': (ALL, ''),
  '2026-12-27': ('P', "Photos des contrefaçons : justinbasil.com."),
