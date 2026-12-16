@@ -35,6 +35,24 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .filters input{width:220px}
 .filters .today{border:0;background:var(--ink);color:var(--bg);border-radius:10px;min-height:44px;padding:0 14px;font-weight:700}
 .filters .count{color:var(--mute);font-size:14px}
+.stats .sf{display:grid;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:8px 12px;min-height:44px;font-weight:700;font-size:14px;line-height:1.25}
+.stats .sf b{font:800 26px/1 'Outfit',sans-serif;display:block}
+.stats .sf small{font-weight:500;color:var(--mute);font-size:12px}
+.stats .sf[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.st-a_valider b{color:var(--wait)}.st-retours b{color:var(--bad)}.st-valide b,.st-publie b{color:var(--ok)}.st-programme b{color:var(--acc)}
+.cbox{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--panel);display:grid;gap:8px}
+.cbox h4{margin:0;font:800 16px 'Outfit',sans-serif}
+.cbox .ct{font-size:14px;font-weight:700;color:var(--acc)}
+.cbox textarea{min-height:64px}
+.cbox .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cbox .row button{border:0;background:var(--acc);color:var(--acc-ink);border-radius:10px;min-height:44px;padding:0 16px;font-weight:800}
+.clist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.clist li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:start;font-size:14px;border-top:1px solid var(--line);padding-top:6px}
+.clist li.fait{opacity:.6}.clist li.fait .tx{text-decoration:line-through}
+.clist .go{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:2px 8px;font-weight:800;font-size:13px;white-space:nowrap;min-height:32px}
+.clist .tx{white-space:pre-wrap;overflow-wrap:anywhere}
+.clist .tx small{display:block;color:var(--mute);font-size:12px}
+.clist .del{border:0;background:none;color:var(--mute);font-size:18px;min-width:32px;min-height:32px}
 .todo{border:2px solid var(--bad);border-radius:14px;padding:12px 16px;margin:16px 0;background:color-mix(in srgb,var(--bad) 8%,var(--panel))}
 .todo h2{font:800 18px 'Outfit',sans-serif;margin:0 0 6px}
 .todo ul{margin:0;padding-left:20px}.todo li{margin:4px 0}
@@ -230,7 +248,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:1
 <div class="pad"><div class="wrap">
 <header>
   <h1>Calendrier <span>BoostZ</span></h1>
-  <p class="lead">Tous les posts d’Instagram, TikTok et Facebook, deux par jour, avec leurs vrais visuels et leurs légendes. Chaque nouveau post arrive « À valider » : ouvre-le, puis choisis « Validé » ou « Retours à intégrer » avec ta remarque. Filtre par type, par jeu ou par statut. L’onglet Gabarits montre le gabarit de base de chaque type, pour me dire ce qu’il faut y changer ; Design par type, c’est notre atelier pour donner à chaque famille de posts son propre style.</p>
+  <p class="lead">Tous les posts d’Instagram, TikTok et Facebook, deux par jour, avec leurs vrais visuels et leurs légendes. Chaque nouveau post arrive « À valider » : ouvre-le, commente la slide ou l’instant de la vidéo qui ne va pas (il passe « À modifier » et je le refais), ou clique « Valider » (je le programme, il devient « Prêt dans Metricool »). Clique sur un statut ci-dessous pour ne voir que ces posts. L’onglet Gabarits montre le gabarit de base de chaque type, pour me dire ce qu’il faut y changer.</p>
   <div class="stats" id="stats"></div>
 </header>
 </div></div>
@@ -248,7 +266,7 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:1
     <select id="fType" aria-label="Type de post"><option value="">Tous les types</option></select>
     <select id="fGame" aria-label="Jeu"><option value="">Tous les TCG</option></select>
     <select id="fFormat" aria-label="Format"><option value="">Reels et carrousels</option><option>Reel</option><option>Carrousel</option></select>
-    <select id="fStatut" aria-label="Statut"><option value="">Tous les statuts</option><option value="a_valider">À valider</option><option value="retours">Retours à intégrer</option><option value="valide">Validés, à programmer</option><option value="programme">Programmés</option><option value="publie">Publiés</option><option value="a_produire">À produire</option><option value="rafraichir">À rafraîchir avant publication</option></select>
+    <select id="fStatut" aria-label="Statut"><option value="">Tous les statuts</option><option value="a_valider">À valider</option><option value="retours">À modifier (par Claude)</option><option value="valide">Validé, à programmer</option><option value="programme">Prêt dans Metricool</option><option value="publie">Publié</option><option value="a_produire">À produire</option><option value="rafraichir">À rafraîchir avant publication</option><option value="commente">Avec des commentaires</option></select>
     <input id="fText" type="search" placeholder="Chercher un sujet" aria-label="Chercher un sujet">
     <button class="today" id="goToday">Aujourd’hui</button>
     <span class="count" id="fCount"></span>
@@ -362,7 +380,9 @@ const IDEAS = {
  11:'Dégradé plein cadre, compte à rebours, le téléphone.',
  16:'La marque et une ou deux icônes de saison, pas plus.',
 };
-const STL = {publie:'Publié', programme:'Programmé', a_produire:'À produire', a_valider:'À valider', retours:'Retours à intégrer', valide:'Validé, à programmer'};
+const STL = {a_produire:'À produire', a_valider:'À valider', retours:'À modifier (par Claude)', valide:'Validé, à programmer', programme:'Prêt dans Metricool', publie:'Publié'};
+// The workflow, in order: what each status means and who acts next.
+const FLOW = [['a_produire', 'Claude le produit'], ['a_valider', 'à toi de le relire'], ['retours', 'Claude intègre tes commentaires'], ['valide', 'Claude le programme'], ['programme', 'il part tout seul'], ['publie', 'en ligne']];
 const NETS = [['instagram','Instagram'],['tiktok','TikTok'],['facebook','Facebook'],['story','Story']];
 const JOURS = ['lun.','mar.','mer.','jeu.','ven.','sam.','dim.'];
 const MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
@@ -377,7 +397,7 @@ const longDate = (k) => { const d = parse(k); return `${JOURS[(d.getDay() + 6) %
 const today = iso(new Date());
 const monday = (d) => { const m = new Date(d); m.setDate(m.getDate() - ((m.getDay() + 6) % 7)); return m; };
 
-let posts = {}, types = {}, avis = {}, design = {}, gabs = {}, db = null, mcp = null, me = null;
+let posts = {}, types = {}, avis = {}, design = {}, gabs = {}, comms = {}, db = null, mcp = null, me = null;
 let view = 'cal', open = null, tab = 'instagram', pv = 'post', extraWeeks = 0, live = {}, firstScroll = true;
 const F = {type: '', game: '', format: '', statut: '', text: ''};
 
@@ -397,7 +417,7 @@ const gcol = (p) => GC[scope(p)] || '#8B5CF6';
 const match = (p) => (!F.type || (F.type.startsWith('f:') ? p.famille === F.type.slice(2) : String(p.typeNum) === F.type))
   && (!F.game || targets(p, F.game))
   && (!F.format || p.format === F.format)
-  && (!F.statut || (F.statut === 'rafraichir' ? !!p.rafraichir && stat(p) !== 'publie' : stat(p) === F.statut))
+  && (!F.statut || (F.statut === 'rafraichir' ? !!p.rafraichir && stat(p) !== 'publie' : F.statut === 'commente' ? (comms[p.id] || []).length > 0 : stat(p) === F.statut))
   && (!F.text || (p.sujet + ' ' + p.typeNom).toLowerCase().includes(F.text.toLowerCase()));
 
 function cardHtml(p) {
@@ -408,7 +428,7 @@ function cardHtml(p) {
     <div class="thumb">${cover ? `<img src="${esc(cover)}" alt="" loading="lazy">` : `<span class="ph">${p.statut === 'a_produire' ? 'À produire' : 'Visuel à venir'}</span>`}<span class="fmt">${esc(p.format)}</span>${av ? `<span class="av ${av[0]}" title="${av[2]}">${av[1]}</span>` : ''}</div>
     <span class="ty">${esc(p.typeNom)}</span>
     <span class="t">${esc(p.sujet)}</span>
-    <span class="m"><i>${esc((p.jeux || []).length === 8 ? 'Les 8 TCG' : (p.jeux || []).join(', '))}</i></span>
+    <span class="m"><i>${esc((p.jeux || []).length === 8 ? 'Les 8 TCG' : (p.jeux || []).join(', '))}</i>${(() => { const c = (comms[p.id] || []).filter((x) => !x.fait).length; return c ? ` · ${c} commentaire${c > 1 ? 's' : ''}` : ''; })()}</span>
     ${p.rafraichir && s !== 'publie' ? `<span class="m">À rafraîchir le ${esc(p.rafraichir.avant.slice(8))}/${esc(p.rafraichir.avant.slice(5, 7))}</span>` : ''}
     <span class="st ${esc(s)}">${esc(p.heure ? p.heure.replace(':00', ' h') + ' · ' : '')}${esc(STL[s] || s)}</span></button>`;
 }
@@ -559,12 +579,13 @@ function render() {
   const all = Object.values(posts);
   const n = (f) => all.filter(f).length;
   const cnt = {}; all.forEach((p) => { const k = stat(p); cnt[k] = (cnt[k] || 0) + 1; });
-  const stt = (k, cls, l) => `<span class="${cls}"><b>${cnt[k] || 0}</b>${l}</span>`;
-  document.getElementById('stats').innerHTML = all.length ? `<span><b>${all.length}</b>posts au planning</span>${stt('a_valider', 'wait', 'à valider')}${stt('retours', 'bad', 'retours à intégrer')}${stt('valide', 'ok', 'validés, à programmer')}${stt('programme', '', 'programmés')}${stt('publie', 'ok', 'publiés')}${stt('a_produire', '', 'à produire')}` : '';
-  const line = (p) => `<li><a href="#${esc(p.id)}">${esc(longDate(p.date))} à ${esc(p.heure)} · ${esc(p.sujet)}</a>${avis[p.id]?.remarque ? ' : ' + esc(avis[p.id].remarque) : ''}</li>`;
+  const nraf = all.filter((p) => p.rafraichir && stat(p) !== 'publie').length, ncom = all.filter((p) => (comms[p.id] || []).length).length;
+  const stt = (k, n, l, who) => `<button class="sf st-${k}" data-sf="${k}" aria-pressed="${F.statut === k}"><b>${n}</b>${l}${who ? `<small>${who}</small>` : ''}</button>`;
+  document.getElementById('stats').innerHTML = all.length ? `<button class="sf" data-sf="" aria-pressed="${!F.statut}"><b>${all.length}</b>tous les posts</button>${FLOW.map(([k, who]) => stt(k, cnt[k] || 0, STL[k], who)).join('')}${stt('rafraichir', nraf, 'à rafraîchir', 'chiffres revus la veille')}${stt('commente', ncom, 'commentés', 'avec tes commentaires')}` : '';
+  const line = (p) => { const c = (comms[p.id] || []).filter((x) => !x.fait).length; return `<li><a href="#${esc(p.id)}">${esc(longDate(p.date))} à ${esc(p.heure)} · ${esc(p.sujet)}</a>${c ? ` · ${c} commentaire${c > 1 ? 's' : ''}` : ''}${avis[p.id]?.remarque ? ' : ' + esc(avis[p.id].remarque) : ''}</li>`; };
   const rv = all.filter((p) => stat(p) === 'retours').sort(byTime), av = all.filter((p) => stat(p) === 'a_valider').sort(byTime);
-  document.getElementById('todo').innerHTML = view === 'design' || view === 'gab' ? '' : (av.length ? `<div class="todo wait"><h2>À valider (${av.length})</h2><p class="note" style="margin:0 0 6px">Ouvre chaque post, regarde-le, puis choisis « Validé » ou « Retours à intégrer » avec ta remarque. Je ne programme dans Metricool que les posts validés.</p><ul>${av.map(line).join('')}</ul></div>` : '')
-    + (rv.length ? `<div class="todo"><h2>Retours à intégrer (${rv.length})</h2><ul>${rv.map(line).join('')}</ul></div>` : '');
+  document.getElementById('todo').innerHTML = view === 'design' || view === 'gab' ? '' : (av.length ? `<div class="todo wait"><h2>À valider (${av.length})</h2><p class="note" style="margin:0 0 6px">Ouvre chaque post et regarde-le. Commente directement la slide (ou l’instant de la vidéo) qui ne va pas : le post passe « À modifier » et je m’en occupe. Si tout est bon, clique « Valider » : je le programme dans Metricool.</p><ul>${av.map(line).join('')}</ul></div>` : '')
+    + (rv.length ? `<div class="todo"><h2>À modifier par Claude (${rv.length})</h2><p class="note" style="margin:0 0 6px">Je refais ces posts selon tes commentaires, puis ils reviennent dans « À valider ».</p><ul>${rv.map(line).join('')}</ul></div>` : '');
   document.getElementById('filters').hidden = view === 'design' || view === 'gab';
   document.getElementById('fCount').textContent = view === 'design' || view === 'gab' ? '' : `${list.length} post${list.length > 1 ? 's' : ''}`;
   const main = document.getElementById('main');
@@ -656,9 +677,29 @@ function mediaHtml(p) {
   return `<div class="empty-state" style="margin:0">${p.statut === 'a_produire' ? 'Ce post n’est pas encore produit : ses visuels apparaîtront ici dès qu’il sera fait.' : 'Pas encore de visuel dans le calendrier pour ce post.'}</div>`;
 }
 
+const fmtT = (t) => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+let cslide = 0, vtime = 0;
+// Comments on one slide of a carousel, or one instant of a video (commentaires/<id>), so a remark points at what it is about.
+function commentBox(p) {
+  const m = p.media || {}, story = pv === 'story' && safeMedia(m.story);
+  const kind = story || safeMedia(m.video) ? 'video' : safeMedia(m.slides) ? 'slides' : null;
+  if (!kind) return '';
+  const cible = story ? 'story' : 'post';
+  const list = (comms[p.id] || []).filter((c) => (c.cible || 'post') === cible)
+    .sort((x, y) => (x.slide || 0) - (y.slide || 0) || (x.temps || 0) - (y.temps || 0) || String(x.le).localeCompare(String(y.le)));
+  const lab = (c) => c.slide ? `Slide ${c.slide}` : c.temps != null ? `À ${fmtT(c.temps)}` : 'Général';
+  const when = (c) => { const d = new Date(c.le); return isNaN(d) ? '' : d.toLocaleString('fr-FR', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}); };
+  return `<div class="cbox"><h4>${kind === 'slides' ? 'Commenter cette slide' : 'Commenter cet instant de la vidéo'}</h4>
+    <span class="ct" id="ctgt">${kind === 'slides' ? 'Slide ' + (cslide + 1) : 'À ' + fmtT(vtime)}</span>
+    <textarea id="ctext" aria-label="Ton commentaire" placeholder="${kind === 'slides' ? 'Ce qui ne va pas sur cette slide : un texte, une image, un chiffre…' : 'Mets la vidéo en pause au bon moment, puis écris ce qui ne va pas.'}"></textarea>
+    <div class="row"><button id="cadd">Ajouter le commentaire</button><small id="cmsg" class="note"></small></div>
+    ${list.length ? `<ul class="clist">${list.map((c) => `<li class="${c.fait ? 'fait' : ''}"><button class="go" data-go-s="${c.slide || ''}" data-go-t="${c.temps ?? ''}">${esc(lab(c))}</button><span class="tx">${esc(c.texte)}<small>${c.fait ? 'Intégré par Claude · ' : ''}${esc(when(c))}</small></span>${c.fait ? '<span></span>' : `<button class="del" data-cdel="${esc(c.id)}" aria-label="Supprimer ce commentaire">×</button>`}</li>`).join('')}</ul>` : ''}</div>`;
+}
+
 function showPost(k, keep) {
   const p = posts[k]; if (!p) return;
   open = k;
+  if (!keep) { cslide = 0; vtime = 0; }
   if (!keep && mcp && !live[k] && p.statut !== 'a_valider') loadLive(k);
   const lv = p.statut === 'a_valider' ? null : live[k], saved = p.legendes || {};
   const nets = lv?.state === 'ok' && Object.keys(lv.nets).length ? lv.nets : saved;
@@ -672,9 +713,9 @@ function showPost(k, keep) {
   const a = avis[k] || {}, f = fam(p), m = p.media || {};
   const cur = a.etat === 'ok' ? 'valide' : a.etat === 'revoir' ? 'retours' : a.etat || null;
   const body = document.getElementById('dbody');
-  const draft = keep ? body.querySelector('#rem')?.value : null;
+  const draft = keep ? body.querySelector('#rem')?.value : null, cdraft = keep ? body.querySelector('#ctext')?.value : null;
   body.innerHTML = `<div class="dh"><h3 id="dtitle">${esc(p.sujet)}<span class="sub">${esc(longDate(p.date))} à ${esc(p.heure)} · ${esc(p.format)} · <span style="color:${f.f};font-weight:700">${p.typeNum} · ${esc(p.typeNom)}</span> (${esc(f.nom)}) · ${esc((p.jeux || []).length === 8 ? 'les 8 TCG' : (p.jeux || []).join(', '))} · <span class="st ${esc(stat(p))}">${esc(STL[stat(p)] || stat(p))}</span></span></h3><button class="x" id="close" aria-label="Fermer">×</button></div>
-    <div class="pv"><div class="tabs" role="group" aria-label="Aperçu"><button data-pv="post" aria-pressed="${pv === 'post'}">${p.format === 'Reel' ? 'Le Reel' : 'Le carrousel'}</button>${safeMedia(m.story) ? `<button data-pv="story" aria-pressed="${pv === 'story'}">La story</button>` : ''}</div>${mediaHtml(p)}</div>
+    <div class="pv"><div class="tabs" role="group" aria-label="Aperçu"><button data-pv="post" aria-pressed="${pv === 'post'}">${p.format === 'Reel' ? 'Le Reel' : 'Le carrousel'}</button>${safeMedia(m.story) ? `<button data-pv="story" aria-pressed="${pv === 'story'}">La story</button>` : ''}</div>${mediaHtml(p)}${commentBox(p)}</div>
     <div class="side">
       ${avail.length ? `<div class="tabs" role="group" aria-label="Réseau">${avail.map(([n, l]) => `<button data-n="${n}" aria-pressed="${tab === n}">${l}</button>`).join('')}</div>${netBox(p, nets, srcLine)}` : `<div class="box">${srcLine || '<p class="note">Pas encore de légende.</p>'}</div>`}
       ${p.rafraichir ? `<p class="vnote"><b>À rafraîchir le ${esc(longDate(p.rafraichir.avant))}</b> : ${esc(p.rafraichir.quoi)} Je le fais avant la publication, même si le post est déjà validé.</p>` : ''}
@@ -682,22 +723,22 @@ function showPost(k, keep) {
       ${p.etat ? `<p class="note">Planning : ${esc(p.etat)}</p>` : ''}
       <div class="box rev"><h4>Ton avis</h4>
         ${p.version_note ? `<p class="vnote">${esc(p.version_note)}</p>` : ''}
-        <div class="btns"><button class="valide" data-e="valide" aria-pressed="${cur === 'valide'}">Validé</button><button class="retours" data-e="retours" aria-pressed="${cur === 'retours'}">Retours à intégrer</button></div>
-        <label for="rem" class="note">Remarque (ce qu’il faut changer : texte, slide, musique, date…)</label>
-        <textarea id="rem" placeholder="Ex. : changer la musique, la slide 3 est trop chargée…">${esc(draft ?? a.remarque ?? '')}</textarea>
+        <div class="btns"><button class="valide" data-e="valide" aria-pressed="${cur === 'valide'}">Valider</button><button class="retours" data-e="retours" aria-pressed="${cur === 'retours'}">À modifier</button></div>
+        <label for="rem" class="note">Remarque générale (la légende, la musique, la date…). Pour une slide précise, commente-la sous l’aperçu.</label>
+        <textarea id="rem" placeholder="Ex. : la légende est trop longue, change la musique…">${esc(draft ?? a.remarque ?? '')}</textarea>
         <div class="save"><button id="save">Enregistrer</button><small id="saved">${a.le ? 'Enregistré le ' + esc(new Date(a.le).toLocaleString('fr-FR', {day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'})) : ''}</small></div>
       </div>
     </div>`;
   let etat = cur;
   body.querySelector('#close').onclick = () => dlg.close();
-  body.querySelectorAll('[data-pv]').forEach((b) => b.onclick = () => { pv = b.dataset.pv; showPost(k, true); });
+  body.querySelectorAll('[data-pv]').forEach((b) => b.onclick = () => { pv = b.dataset.pv; cslide = 0; vtime = 0; showPost(k, true); });
   body.querySelectorAll('[data-n]').forEach((b) => b.onclick = () => { tab = b.dataset.n; showPost(k, true); });
   body.querySelectorAll('[data-e]').forEach((b) => b.onclick = () => { etat = etat === b.dataset.e ? null : b.dataset.e; body.querySelectorAll('[data-e]').forEach((x) => x.setAttribute('aria-pressed', x.dataset.e === etat)); });
   body.querySelector('#save').onclick = async () => {
     const out = body.querySelector('#saved');
     if (!db) { out.textContent = 'La base n’est pas disponible ici : rien n’a été enregistré.'; return; }
     out.textContent = 'Enregistrement…';
-    try { await db.doc('avis/' + k).set({etat, remarque: body.querySelector('#rem').value.trim(), le: new Date().toISOString(), par: me || ''}); out.textContent = etat === 'retours' ? 'Enregistré. J’intègre tes retours et je te remets le post à valider.' : etat === 'valide' ? 'Enregistré. Je le programme dans Metricool.' : 'Enregistré.'; }
+    try { await db.doc('avis/' + k).set({etat, remarque: body.querySelector('#rem').value.trim(), le: new Date().toISOString(), par: me || ''}); out.textContent = etat === 'retours' ? 'Enregistré. Je modifie le post et je te le remets à valider.' : etat === 'valide' ? 'Enregistré. Je le programme dans Metricool.' : 'Enregistré.'; }
     catch (e) { out.textContent = 'Échec de l’enregistrement (' + (e?.code || 'erreur') + ').'; }
   };
   const sl = body.querySelector('#slides');
@@ -707,9 +748,44 @@ function showPost(k, keep) {
     const go = (i) => sl.children[Math.max(0, Math.min(n - 1, i))]?.scrollIntoView({behavior: 'smooth', block: 'nearest', inline: 'start'});
     body.querySelector('#prev').onclick = () => go(cur() - 1);
     body.querySelector('#next').onclick = () => go(cur() + 1);
-    sl.onscroll = () => { pos.textContent = (cur() + 1) + ' / ' + n; };
+    sl.onscroll = () => { cslide = cur(); pos.textContent = (cslide + 1) + ' / ' + n; const t = body.querySelector('#ctgt'); if (t) t.textContent = 'Slide ' + (cslide + 1); };
     sl.onkeydown = (e) => { if (e.key === 'ArrowRight') go(cur() + 1); if (e.key === 'ArrowLeft') go(cur() - 1); };
+    if (cslide) requestAnimationFrame(() => { sl.scrollLeft = cslide * sl.clientWidth; pos.textContent = (cslide + 1) + ' / ' + n; });
   }
+  const vid = body.querySelector('.pv video');
+  if (vid) {
+    vid.ontimeupdate = () => { vtime = vid.currentTime; const t = body.querySelector('#ctgt'); if (t) t.textContent = 'À ' + fmtT(vtime); };
+    if (vtime) vid.addEventListener('loadedmetadata', () => { vid.currentTime = vtime; }, {once: true});
+  }
+  const ct = body.querySelector('#ctext');
+  if (ct) {
+    if (cdraft) ct.value = cdraft;
+    ct.onfocus = () => vid?.pause();
+    body.querySelector('#cadd').onclick = async () => {
+      const msg = body.querySelector('#cmsg'), texte = ct.value.trim();
+      if (!texte) { msg.textContent = 'Écris d’abord ton commentaire.'; return; }
+      if (!db) { msg.textContent = 'La base n’est pas disponible ici.'; return; }
+      const story = pv === 'story' && safeMedia(m.story), le = new Date().toISOString();
+      const id = k + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      msg.textContent = 'Enregistrement…';
+      try {
+        await db.doc('commentaires/' + id).set({post: k, cible: story ? 'story' : 'post', slide: vid ? null : cslide + 1, temps: vid ? Math.round(vid.currentTime * 10) / 10 : null, texte, le, par: me || '', fait: false});
+        ct.value = '';
+        // A comment means the post needs a change: it moves to « À modifier » unless it is already out.
+        if (stat(p) !== 'publie' && rev(p) !== 'retours') await db.doc('avis/' + k).set({etat: 'retours', remarque: (avis[k] || {}).remarque || '', le, par: me || ''});
+        msg.textContent = 'Commentaire ajouté. Le post passe « À modifier » : je m’en occupe.';
+      } catch (e) { msg.textContent = 'Échec de l’enregistrement (' + (e?.code || 'erreur') + ').'; }
+    };
+  }
+  body.querySelectorAll('[data-go-s],[data-go-t]').forEach((b) => b.onclick = () => {
+    const sI = +b.dataset.goS, tI = b.dataset.goT;
+    if (sI && sl) sl.children[sI - 1]?.scrollIntoView({behavior: 'smooth', block: 'nearest', inline: 'start'});
+    else if (tI !== '' && vid) { vid.currentTime = +tI; vid.pause(); }
+  });
+  body.querySelectorAll('[data-cdel]').forEach((b) => b.onclick = async () => {
+    if (!db) return;
+    try { await db.doc('commentaires/' + b.dataset.cdel).delete(); } catch (e) { b.title = 'Échec (' + (e?.code || 'erreur') + ')'; }
+  });
   if (!dlg.open) dlg.showModal();
   if (location.hash !== '#' + k) history.replaceState(null, '', '#' + k);
 }
@@ -762,6 +838,12 @@ function zoomOpen(el) {
   zoom.showModal();
 }
 zoom.addEventListener('click', () => zoom.close());
+document.getElementById('stats').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-sf]'); if (!b) return;
+  F.statut = F.statut === b.dataset.sf ? '' : b.dataset.sf;
+  document.getElementById('fStatut').value = F.statut;
+  if (view === 'design' || view === 'gab') setView('cal'); else render();
+});
 document.querySelectorAll('[data-view]').forEach((b) => b.onclick = () => setView(b.dataset.view));
 document.getElementById('goToday').onclick = () => goToday(true);
 const bind = (id, key) => document.getElementById(id).addEventListener('input', (e) => { F[key] = e.target.value; render(); });
@@ -791,6 +873,12 @@ window.addEventListener('hashchange', fromHash);
   }, () => { clearTimeout(timer); main.innerHTML = '<div class="empty-state">Impossible de lire le calendrier pour l’instant.</div>'; });
   db.collection('types').onSnapshot((s) => { types = {}; s.docs.forEach((d) => { const v = d.data(); if (v) types[v.num] = v; }); fillTypes(); render(); });
   db.collection('avis').onSnapshot((s) => { avis = {}; s.docs.forEach((d) => { avis[d.id] = d.data() || {}; }); render(); });
+  db.collection('commentaires').onSnapshot((s) => {
+    comms = {};
+    s.docs.forEach((d) => { const v = d.data(); if (v && v.post) (comms[v.post] = comms[v.post] || []).push({...v, id: d.id}); });
+    if (open && !['ctext', 'rem'].includes(document.activeElement?.id)) showPost(open, true);
+    render();
+  });
   db.collection('gabarits').onSnapshot((s) => { gabs = {}; s.docs.forEach((d) => { gabs[d.id] = d.data() || {}; }); if (view === 'gab' && !document.activeElement?.closest?.('.gfb')) render(); });
   db.collection('design').onSnapshot((s) => { design = {}; s.docs.forEach((d) => { design[d.id] = d.data() || {}; }); if (view === 'design' && !document.activeElement?.closest?.('.fb')) render(); });
 })();
