@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ édito collectionner</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// Édito (type 10, fri. 22/01/2027, 10:00): « Collectionner, ce n'est pas spéculer. »
+// The type's sheet (TYPES.md): one sentence very large, one word boxed, then a wall of the
+// app's objects (maquette m4 of maquettes-references.html, Kinkai style), here in the sticker
+// look of every other post. The objects are only real captures of the app (shots/app-*.jpg,
+// taken during the beta on a test account: the slides say so): the showcase, the languages
+// followed in the progression, the week of missions, the forums. No figure, no price claim, no
+// feature the app does not have. Several games, so the filled blocks are yellow (SUN).
+window.PUB = '2027-01-22';
+// A crop of a capture, [x0, y0, x1, y1] in 585 x 1266 capture pixels, drawn w px wide.
+const SHOTS = { vitrine: 1, langues: 1, missions: 1, communaute: 2 };
+const crop = (shot, [x0, y0, x1, y1], x, y, w, r = 0, z = 3) => {
+  const k = w / (x1 - x0), h = Math.round((y1 - y0) * k), n = SHOTS[shot];
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};z-index:${z};background:#0B0812;box-sizing:content-box">
+    <img src="shots/app-${shot}.jpg" style="position:absolute;left:${-x0 * k}px;top:${-y0 * k}px;width:${585 * k}px;height:${1266 * k}px;max-width:none"></div>`;
+};
+const CROP = { vitrine: [20, 340, 565, 1090], langues: [10, 290, 575, 590], missions: [10, 80, 575, 300], forum: [8, 235, 577, 1000],
+  // Slides 3 to 5: the showcase with its Cartes / Scellés switch (what the note claims), the
+  // game page whose languages are followed, and the three forum cards that fit whole.
+  vitrine3: [20, 160, 565, 840], langues4: [10, 80, 575, 590], forum5: [8, 235, 577, 826] };
+const title = (html, size = 96, top = 190) => `<div class="abs h" style="left:70px;top:${top}px;width:940px;font-size:${size}px">${html}</div>`;
+const note = (x, y, w, h, html, r = 0, size = 38) => st(x, y, w, h, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 44px;font-size:${size}px;line-height:1.3;color:${DARK}">${html}</div>`, { fill: SUN, r, z: 5 });
+const SRC = 'Captures réelles de l’appli BoostZ, prises pendant la bêta sur un compte de test.';
+// The boxed word: yellow sticker, dark text.
+const boxed = (word, size) => `<span style="display:inline-block;background:${SUN};color:${DARK};border:7px solid ${INK};border-radius:28px;box-shadow:12px 12px 0 ${SHADOW};padding:0 34px 14px;transform:rotate(-2deg);line-height:1.05">${word}</span>`;
+carousel([
+  ['1-couverture', `${track(0, 690, .1)}${head('ÉDITO', 'all')}
+    <div class="abs h" style="left:0;top:190px;width:1080px;text-align:center;font-size:120px;line-height:1.12">${boxed('Collectionner,', 120)}<br>ce n’est pas<br><span style="color:${SUN}">spéculer.</span></div>
+    ${crop('vitrine', CROP.vitrine, 60, 760, 300, -6, 3)}
+    ${crop('langues', CROP.langues, 390, 790, 330, 3, 4)}
+    ${crop('communaute', CROP.forum, 760, 770, 260, 6, 3)}
+    ${crop('missions', CROP.missions, 400, 1010, 300, -3, 5)}
+    <div class="abs" style="left:70px;top:1250px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1258px;font-size:30px">Swipe →</div>`],
+  ['2-pourquoi', `${track(1, 1200, .2)}${head('ÉDITO', 'all')}
+    ${title(`Spéculer, c’est<br>regarder un prix.<br><span style="color:${SUN}">Collectionner, c’est<br>regarder une carte.</span>`, 84)}
+    <div class="abs ui" style="left:70px;right:70px;top:600px;font-size:36px;line-height:1.42">La carte de ton premier booster. Celle qu’on t’a échangée dans la cour. Celle que tu cherches depuis des mois. Une collection, c’est une histoire, pas un placement.</div>
+    <div class="abs" style="left:0;top:0;width:1080px;height:1350px">${ALL8.map((g, i) => back(g, 120 + i * 105, 930 + (i % 2) * 20, 130, -12 + i * 3.4, 2 + i)).join('')}</div>
+    ${src('Les dos de cartes de l’appli BoostZ, un par jeu.')}`],
+  ['3-vitrine', `${track(2, 150, .04)}${head('ÉDITO · 1/3', 'all')}
+    ${title(`Une vitrine,<br><span style="color:${SUN}">pour la regarder.</span>`, 96)}
+    ${crop('vitrine', CROP.vitrine3, 90, 440, 540, -2, 3)}
+    ${note(600, 1090, 410, 160, 'Tes cartes et tes scellés, rangés.', 3, 36)}
+    ${src(SRC)}`],
+  ['4-progression', `${track(3, 150, .04)}${head('ÉDITO · 2/3', 'all')}
+    ${title(`Tes langues,<br><span style="color:${SUN}">ta progression.</span>`, 96)}
+    ${crop('langues', CROP.langues4, 210, 440, 640, 1, 3)}
+    ${note(70, 1060, 940, 150, 'Tu choisis les langues que tu collectionnes, jeu par&nbsp;jeu.', -1, 36)}
+    ${src(SRC)}`],
+  ['5-communaute', `${track(4, 150, .04)}${head('ÉDITO · 3/3', 'all')}
+    ${title(`Et des gens<br><span style="color:${SUN}">avec qui en parler.</span>`, 96)}
+    ${crop('communaute', CROP.forum5, 90, 440, 580, -2, 3)}
+    ${note(590, 1070, 420, 160, 'Les forums de ta région, pour échanger.', 3, 34)}
+    ${src(SRC)}`],
+  ['6-fin', `${ghosts([[100, 560, 80, -6], [900, 580, 90, 8]])}${track(5, 1200, .6)}${head('ÉDITO', 'all')}
+    <div class="abs h" style="left:0;top:180px;width:1080px;text-align:center;font-size:92px">Et toi, tu collectionnes<br><span style="color:${SUN}">pourquoi&nbsp;?</span></div>
+    <div class="abs mut" style="left:0;top:420px;width:1080px;text-align:center;font-weight:600;font-size:36px">Dis-le en commentaire.</div>
+    ${back('pokemon', 330, 510, 170, -8, 2)}${back('lorcana', 455, 500, 170, 0, 3)}${back('magic', 580, 510, 170, 8, 2)}
+    ${closing(820)}`],
+]);
+</script></body></html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ histoire de l'Anneau Unique</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// L'histoire d'une carte, in a Reel (fri. 22/01/2027, 18:00): The One Ring 001/001, the
+// serialized card of The Lord of the Rings: Tales of Middle-earth (Le Seigneur des Anneaux :
+// chroniques de la Terre du Milieu). Copied from histoire-tortue-reel.html. Facts checked on 16/12/2026:
+//  - Scryfall (ltr 0): The One Ring, serialized, released 23/06/2023, art by Veli Nyström; the
+//    scan reads 001/001 and "1 of 1 Ring".
+//  - Wizards of the Coast, "Collecting The Lord of the Rings: Tales of Middle-earth" and the product
+//    page: a traditional foil printed in the Black Speech of Sauron (Tengwar letters), the only
+//    one of its kind, in a single English Collector Booster; found as of 30/06/2023. MTG wiki: found
+//    in Canada, revealed on 30/06/2023.
+//  - PC Gamer / Fox Business: Dave & Adam's Card World (Buffalo, USA) offered a 1 million dollar
+//    bounty on 07/06/2023, before the release.
+//  - NPR (03/08/2023), CBC, BlogTO: Brook Trafton, a collector from the Toronto area, sold it to
+//    Post Malone, announced on 01/08/2023; 2 million dollars according to The Notable Group, the
+//    agency representing the seller (the buyer never confirmed the price; 2.6 million was rumoured).
+//  - Euros: 2,000,000 USD at the ECB reference rate of 01/08/2023, 1 EUR = 1.0970 USD
+//    (api.frankfurter.app, ECB), = 1,823,154.06 EUR. change-donnees.js starts in 2026, so the rate is
+//    written here.
+// Image: Scryfall (cards.scryfall.io, PNG 745 x 1040). No photo of any person.
+window.PUB = '2027-01-22';
+const C = GAMES.magic[1];
+const USD = 2000000, RATE = 1.0970, EUROS = Math.round(USD / RATE * 100) / 100;
+const STEP = 3.6, T0 = 3;
+const BEATS = [
+  { k: '07/06/2023 · AVANT LA SORTIE', t: 'Une prime<br>d’un million.', b: 'Une boutique américaine offre<br>1 million de dollars<br>à qui la trouvera.' },
+  { k: '23/06/2023 · LA TERRE DU MILIEU', t: 'Écrite en<br>Noir Parler.', b: 'Un seul exemplaire, dans la langue<br>du Mordor, caché dans un booster<br>Collector anglais.' },
+  { k: '30/06/2023 · TROUVÉE', t: 'Une semaine<br>après la sortie.', b: 'Un collectionneur de la région<br>de Toronto, au Canada,<br>l’a dans son booster.' },
+  { k: '01/08/2023 · VENDUE', t: 'Au rappeur<br>Post Malone.', b: 'Grand collectionneur de Magic,<br>il l’achète 2 millions de dollars,<br>selon l’agence du vendeur.' },
+  { k: 'EN EUROS', t: '2 millions de dollars,<br>soit…', price: eur(EUROS), b: '2 000 000 $ convertis au taux BCE<br>du 01/08/2023 (1 € = 1,0970 $)' },
+];
+const beat = (e, i) => {
+  const at = T0 + i * STEP, out = at + STEP - .3;
+  return `<div class="abs lab" ${A(at, out, 0, 'rise')} style="left:0;top:930px;width:1080px;text-align:center;font-size:28px;letter-spacing:7px;color:${C}">${e.k}</div>
+  <div class="abs h" ${A(at + .2, out, 0, 'rise')} style="left:0;top:990px;width:1080px;text-align:center;font-size:84px">${e.t}</div>
+  ${e.price ? st(150, 1220, 780, 170, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:96px;color:${DARK};white-space:nowrap">${e.price}</div>`, { fill: C, r: -2, z: 6, attrs: A(at + .9, out, -2) })
+    + `<div class="abs mut" ${A(at + 1.3, out, 0, 'rise')} style="left:0;top:1420px;width:1080px;text-align:center;font-weight:600;font-size:34px;line-height:1.35">${e.b}</div>`
+    : `<div class="abs mut" ${A(at + .8, out, 0, 'rise')} style="left:60px;right:60px;top:1225px;text-align:center;font-weight:600;font-size:40px;line-height:1.35">${e.b}</div>`}`;
+};
+const END = T0 + BEATS.length * STEP;
+reel(`${ghosts([[920, 140, 80, 6], [60, 300, 80, -8]])}
+  ${reelPath('M-20 1840 C160 1800 300 1890 520 1850 S860 1790 1100 1830')}
+  <div class="abs" ${A(.2, END - .3, 0, 'rise')} style="left:70px;top:130px;display:flex;align-items:center;gap:22px">${emblemDisc('magic', 84)}<div><div class="lab" style="font-size:26px;letter-spacing:6px;color:${C}">MAGIC</div><div class="lab" style="font-size:24px;letter-spacing:5px;color:${VSOFT};margin-top:6px">L’HISTOIRE D’UNE CARTE</div></div></div>
+  ${card('assets/anneau-unique-ltr-0-1sur1.png', 330, 280, 420, -3, 3, { h: 586, attrs: A(.4, END - .3, -3) })}
+  <div class="abs h" ${A(.9, T0 - .3, 0, 'rise')} style="left:0;top:950px;width:1080px;text-align:center;font-size:104px">Une seule<br><span style="color:${C}">au monde.</span></div>
+  <div class="abs mut" ${A(1.5, T0 - .3, 0, 'rise')} style="left:0;top:1200px;width:1080px;text-align:center;font-weight:600;font-size:40px">L’Anneau Unique, numérotée 001/001.</div>
+  ${BEATS.map(beat).join('')}
+  <div class="abs" ${A(T0, END - .3, 0, 'fade')} style="left:70px;right:70px;top:1560px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.45)">Sources : Wizards of the Coast et Scryfall (carte, sortie le 23/06/2023), PC Gamer (prime, 07/06/2023), NPR et CBC (vente, prix annoncé par l’agence du vendeur, The Notable Group), relevé le 16/12/2026. Taux BCE du 01/08/2023. Image : Scryfall. Magic: The Gathering © Wizards of the Coast. Le Seigneur des Anneaux ™ Middle-earth Enterprises.</div>
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:470px;width:1080px;text-align:center;font-size:88px">Et toi, tu l’aurais<br><span style="color:${C}">vendue ?</span></div>
+  <div ${A(END + .5, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, END + 3.6);
+</script></body></html>

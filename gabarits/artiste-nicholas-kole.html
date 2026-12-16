@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ zoom Nicholas Kole</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Zoom sur un artiste", Lorcana, tue. 26/01/2027 (18:00): Nicholas Kole (copied from
+// artiste-samwise-didier.html). Facts checked on 16/12/2026:
+//  - Playgrounds (weareplaygrounds.nl, his agency's artist page): illustrator and character
+//    designer, character designs of Spyro Reignited Trilogy and Crash Bandicoot 4; Promised Land
+//    festival (2017): production designer on the animated series The Wingfeather Saga.
+//  - LaughingPlace, 05/08/2023 (interview at Gen Con 2023): Mickey Mouse, Brave Little Tailor is
+//    the card that surprised him most; he found the brief to paint Mickey that way intimidating.
+//  - LaughingPlace, Lightbox Expo 2024 recap: the card started from Julian Vandois' first sketch,
+//    Kole added the details such as the engravings on Mickey's scissors; a card that helped set
+//    the game's look.
+//  - Stitch, Rock Star 30/P1: the Set Championship prize of Into the Inklands (Les Terres
+//    d'Encres), April 2024 (DigitalTQ, StarCityGames).
+// Cards: the BoostZ catalogue (CatalogCard, game lorcana, attributes.artists), read on
+// 16/12/2026: 37 cards credit him (7 of them with John Loren), from the Premier Chapitre (2023)
+// to Invasion Épineuse ! (2026). Each card's own scan reads "Nicholas Kole". Scans: Ravensburger
+// (api.lorcana.ravensburger.com, French, 1468 x 2048).
+// Prices: the BoostZ database, CardPrice (game lorcana, language '', TCGplayer market price via
+// tcgcsv, English cards, already in euros), read on 16/12/2026: Stitch Rock Star 30/P1 223.47 €,
+// M. Indestructible enchantée 234 72.03 €, Mickey Brave petit tailleur 115 9.80 €.
+// Portrait: none (no freely licensed photo of him on Wikimedia Commons, searched 16/12/2026).
+window.PUB = '2027-01-26';
+const G = 'lorcana', GC = GAMES[G][1], SUB = 'Zoom sur un artiste';
+const IMG = {
+  mickey: 'assets/kole-mickey-tailleur-115.jpg', stitch: 'assets/kole-stitch-rockstar-p1-30.jpg',
+  incr: 'assets/kole-indestructible-234.jpg', mime: 'assets/kole-mime-dragon-208.jpg',
+  scar: 'assets/kole-scar-125.jpg', cruella: 'assets/kole-cruella-72.jpg',
+};
+const CRED = 'Images des cartes : Ravensburger. Disney Lorcana : © Disney, édité par Ravensburger.';
+// One row of the price slide: the card, its name and set, then its price with its language and source.
+const row = (y, img, name, set, prices) => `${card(img, 90, y, 150, -3, 3)}
+  <div class="abs" style="left:290px;top:${y - 6}px;width:720px">
+    <div class="ui" style="font-size:36px;white-space:nowrap">${name}</div><div class="mut" style="font-weight:600;font-size:24px;margin-top:2px;white-space:nowrap">${set}</div>
+    <div style="margin-top:8px">${prices.map(([v, l, s]) => `<div style="display:flex;align-items:center;gap:22px;margin-top:8px"><span class="h" style="font-size:46px;color:${GC};min-width:230px;white-space:nowrap">${eur(v)}</span><div style="white-space:nowrap"><div class="ui" style="font-size:24px;line-height:1.15">${l}</div><div class="mut" style="font-size:20px;font-weight:600;line-height:1.2">${s}</div></div></div>`).join('')}</div></div>`;
+carousel([
+  ['1-couverture', `${ghosts([[80, 1000, 70, -6], [930, 1000, 70, 8]])}${track(0, 1180, .4)}${head('ZOOM SUR UN ARTISTE', G, 'Nicholas Kole')}
+    ${card(IMG.mime, 110, 230, 290, -9, 2)}${card(IMG.stitch, 680, 230, 290, 9, 2)}${card(IMG.mickey, 380, 190, 320, 0, 3)}
+    <div class="abs h" style="left:0;top:700px;width:1080px;text-align:center;font-size:82px">Nicholas Kole,<br><span style="color:${GC}">il a peint Mickey en héros.</span></div>
+    <div class="abs mut" style="left:0;top:920px;width:1080px;text-align:center;font-weight:600;font-size:34px">Il illustre Lorcana depuis le Premier Chapitre.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ['2-qui', `${ghosts([[100, 1010, 70, -6], [910, 1010, 70, 8]])}${track(1, 1185, .3)}${head('QUI EST-CE ?', G, SUB)}
+    <div class="abs h" style="left:70px;top:186px;font-size:76px">Du jeu vidéo<br><span style="color:${GC}">à Lorcana.</span></div>
+    <div class="abs ui" style="left:70px;right:70px;top:400px;font-size:35px;line-height:1.4">Illustrateur et character designer, il a travaillé sur les personnages de Spyro Reignited Trilogy et de Crash Bandicoot&nbsp;4, et sur la série animée The&nbsp;Wingfeather Saga.</div>
+    ${st(70, 700, 940, 215, `<div style="padding:36px 46px;color:${DARK}"><div class="lab" style="font-size:22px;letter-spacing:3px">LE SAVAIS-TU ?</div><div class="ui" style="font-size:34px;line-height:1.35;margin-top:14px">Peindre Mickey en héros l’intimidait, a-t-il confié en&nbsp;2023. Swipe pour voir la carte.</div></div>`, { fill: GC, r: -1.5, z: 3 })}
+    ${src('Sources : Playgrounds (son agence), festival Promised Land (2017), LaughingPlace (entretien du 05/08/2023), relevé le 16/12/2026. Pas de portrait&nbsp;: aucune photo de lui sous licence libre sur Wikimedia Commons.')}`],
+  ['3-mickey', `${track(2, 1200, .15)}${head('SA CARTE PHARE', G, SUB)}
+    ${card(IMG.mickey, 70, 190, 420, -3, 3)}
+    <div class="abs h" style="left:560px;top:200px;width:460px;font-size:70px">Mickey,<br><span style="color:${GC}">Brave petit tailleur.</span></div>
+    <div class="abs mut" style="left:560px;top:460px;width:460px;font-weight:600;font-size:27px;line-height:1.35">Légendaire, Premier Chapitre, 115/204.</div>
+    <div class="abs ui" style="left:560px;top:560px;width:450px;font-size:31px;line-height:1.4">Le croquis de départ est de Julian Vandois. Nicholas Kole ajoute les détails, jusqu’aux gravures des ciseaux.</div>
+    ${st(70, 860, 940, 190, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 46px;font-size:34px;line-height:1.35;color:${DARK}">Une des cartes qui ont fixé<br>le style de Lorcana, en&nbsp;2023.</div>`, { fill: GC, r: 1, z: 4 })}
+    ${src('Source : LaughingPlace, compte rendu de la Lightbox Expo 2024, relevé le 16/12/2026. ' + CRED)}`],
+  ['4-mechants', `${track(3, 1190, .2)}${head('SES MÉCHANTS', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:92px">Et des méchants<br><span style="color:${GC}">qui ont du style.</span></div>
+    ${card(IMG.cruella, 80, 420, 290, -4, 3)}${card(IMG.scar, 395, 400, 290, 0, 4)}${card(IMG.mime, 710, 420, 290, 4, 3)}
+    <div class="abs mut" style="left:40px;width:360px;top:845px;font-weight:600;font-size:24px;text-align:center">Cruella d’Enfer<br>Premier Chapitre</div>
+    <div class="abs mut" style="left:360px;width:360px;top:845px;font-weight:600;font-size:24px;text-align:center">Scar, légendaire<br>L’Ascension des Floodborn</div>
+    <div class="abs mut" style="left:680px;width:360px;top:845px;font-weight:600;font-size:24px;text-align:center">Madame Mime, enchantée<br>L’Ascension des Floodborn</div>
+    <div class="abs ui" style="left:70px;right:70px;top:960px;font-size:36px;line-height:1.35;text-align:center">37 cartes de Lorcana portent son nom<br>dans le catalogue de l’appli BoostZ.</div>
+    ${src('Catalogue de l’appli BoostZ, relevé le 16/12/2026&nbsp;: 37 cartes de 2023 à 2026, dont 7 cosignées avec John Loren. Cruella d’Enfer 72/204, Scar 125/204, Madame Mime 208/204, en français. ' + CRED)}`],
+  ['5-cote', `${track(4, 1200, .1)}${head('LEUR COTE', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:80px">Ses cartes,<br><span style="color:${GC}">à quel prix ?</span></div>
+    ${row(400, IMG.stitch, 'Stitch, Rock Star 30/P1', 'Promo des championnats, avril 2024', [[223.47, 'Version anglaise', 'TCGplayer, le 16/12']])}
+    ${row(660, IMG.incr, 'M. Indestructible 234/204', 'Contrées Inconnues, enchantée', [[72.03, 'Version anglaise', 'TCGplayer, le 16/12']])}
+    ${row(920, IMG.mickey, 'Mickey Mouse 115/204', 'Premier Chapitre, légendaire, non brillante', [[9.8, 'Version anglaise', 'TCGplayer, le 16/12']])}
+    ${src('Cotes de l’appli BoostZ, le 16/12/2026 : prix TCGplayer (239,85&nbsp;$, 77,31&nbsp;$, 10,52&nbsp;$) convertis au taux BCE du 15/12. Stitch&nbsp;: lot des championnats des Terres d’Encres (DigitalTQ). Scans français. ' + CRED)}`],
+  ['6-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(5, 1200, .6)}${head('SUR BOOSTZ', G, SUB)}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:96px">Tu as une carte<br><span style="color:${GC}">de Nicholas Kole ?</span></div>
+    ${back(G, 330, 470, 180, -8, 2)}${back(G, 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>
