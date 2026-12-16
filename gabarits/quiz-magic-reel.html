@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ quiz Magic</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-02-08';
+// « Le quiz TCG » (type 37), Magic, mon. 08/02/2027 18:00, copied from
+// quiz-pokemon-1-reel.html (the series' base template, 24/01): only GAME,
+// EPISODE, Q, SOURCE and the title's game name change.
+// « 33 ans de cartes »: Alpha came out on 05/08/1993. Every answer read on
+// 16/12/2026 in Scryfall's data (donnees/pages/qm-*.json: set, date, rarity,
+// artist, French printed name) and checked against a second source:
+//  1. Lightning Bolt, Alpha (Limited Edition Alpha, 05/08/1993), common,
+//     illus. Christopher Rush (printed on the card; also the Black Lotus
+//     artist, MTG Wiki). Wrong answers: Mark Poole and Douglas Shuler, two
+//     other Alpha artists.
+//  2. Sol Ring, Alpha, uncommon, illus. Mark Tedin (Scryfall, MTG Wiki).
+//     Alpha prints no rarity on the card, so no mask.
+//  3. Liliana Vess, Lorwyn (12/10/2007), one of the « Lorwyn Five », the
+//     first five planeswalker cards (Wizards « The Lorwyn Five », MTG Wiki).
+//     The mask hides the copyright line (« 1993-2007 »).
+//  4. Jace, le sculpteur de l'esprit, Worldwake (05/02/2010), mythic, illus.
+//     Jason Chan (printed on the card). Aleksi Briclot (Liliana Vess) and Chris
+//     Rahn are two other planeswalker artists.
+//  5. Ragavan, habile chapardeur, Modern Horizons 2 (18/06/2021), mythic
+//     (orange-red set symbol, « M » after the number), illus. Simon Dominic.
+// No card of the Magic posts of 22/01-26/02 (L'Anneau Unique, the mana
+// colours' Fondations cards, the Hiver page, the raretés episode's Fracture
+// de la réalité cards, Sheoldred, the Black Lotus zoom of 26/02).
+const GAME = 'magic', EPISODE = 'Quiz n° 1', C = GAMES[GAME][1];
+// Scans: Scryfall PNG, 745 x 1040; the two Alpha cards exist only in English,
+// the other three are their French printings.
+const IMG = {
+  bolt: 'assets/qz-mg-bolt-lea.png', solring: 'assets/qz-mg-solring-lea.png', liliana: 'assets/qz-mg-liliana-lrw-fr.png',
+  jace: 'assets/qz-mg-jace-wwk-fr.png', ragavan: 'assets/qz-mg-ragavan-mh2-fr.png',
+};
+// Masks over the clue, in % of the card: [left, top, width, height, font px].
+const MASK = {
+  bolt: [[7, 88.6, 58, 6, 24]],                     // « Illus. © Christopher Rush »
+  liliana: [[8, 94.2, 76, 3.8, 18]],                // the copyright line, « 1993-2007 »
+  jace: [[27, 92.2, 34, 3.6, 18]],                  // « Jason Chan »
+  ragavan: [[79, 56.2, 15, 6, 24], [2.5, 93.4, 19, 3.8, 18]], // set symbol, « 138/303 M »
+};
+const SRC_LINE = 'Réponses vérifiées le 16/12/2026&nbsp;: Scryfall, MTG Wiki, Wizards of the Coast. Scans&nbsp;: Scryfall (Alpha en anglais, les trois autres en VF).';
+// [scan, kind, question, [three answers], index of the right one, full answer,
+//  mask over the clue in % of the card [left, top, width, height] or null]
+const Q = [
+  [IMG.bolt, 'QUI L’A DESSINÉE ?', 'Qui a dessiné ce Lightning&nbsp;Bolt d’Alpha (1993)&nbsp;?', ['Mark Poole', 'Christopher Rush', 'Douglas Shuler'], 1,
+    'Lightning Bolt, Alpha (1993)&nbsp;: Christopher Rush, aussi l’illustrateur du Black&nbsp;Lotus.', MASK.bolt],
+  [IMG.solring, 'QUELLE RARETÉ ?', 'Dans Alpha (1993), le Sol&nbsp;Ring était…', ['Commune', 'Peu commune', 'Rare'], 1,
+    'Sol Ring, Alpha (1993)&nbsp;: peu commune. Illustration&nbsp;: Mark&nbsp;Tedin.', null],
+  [IMG.liliana, 'QUELLE ANNÉE ?', 'Les premiers planeswalkers sont sortis en quelle&nbsp;année&nbsp;?', ['2003', '2007', '2011'], 1,
+    'Liliana Vess, Lorwyn (octobre 2007)&nbsp;: un des 5&nbsp;premiers planeswalkers. Illustration&nbsp;: Aleksi&nbsp;Briclot.', MASK.liliana],
+  [IMG.jace, 'QUI L’A DESSINÉ ?', 'Qui a dessiné Jace, le sculpteur de&nbsp;l’esprit&nbsp;?', ['Aleksi Briclot', 'Chris Rahn', 'Jason Chan'], 2,
+    'Jace, le sculpteur de l’esprit, Worldwake (2010), mythique&nbsp;: Jason&nbsp;Chan.', MASK.jace],
+  [IMG.ragavan, 'QUELLE RARETÉ ?', 'Quelle est la rareté de Ragavan, habile&nbsp;chapardeur&nbsp;?', ['Rare', 'Mythique', 'Peu commune'], 1,
+    'Ragavan, Modern Horizons 2 (2021)&nbsp;: mythique, le symbole rouge-orangé. Illustration&nbsp;: Simon&nbsp;Dominic.', MASK.ragavan],
+];
+const SOURCE = SRC_LINE;
+// Timing (slow enough to read, asked twice): 2.6 s of title, then QD s a
+// question: question and answers by +1.0, 3-2-1 from +1.7 (0.8 s each),
+// the answer at +4.2, the next question at +QD.
+const S0 = 2.6, QD = 6.6, END = S0 + Q.length * QD;
+const CW = 500, CH = Math.round(CW * 1.396), CX = 540 - CW / 2, CY = 390;
+const OY = CY + CH + 52, OH = 104, OG = 22;
+const quiz = ([img, kind, text, answers, right, full, mask], k) => {
+  const s = S0 + k * QD, o = s + QD - .45, rev = s + 4.2;
+  const over = (mask || []).map((m) => `<div ${A(s + .1, rev, 0, 'fade')} style="position:absolute;left:${m[0]}%;top:${m[1]}%;width:${m[2]}%;height:${m[3]}%;background:${DARK};border:3px solid ${C};border-radius:8px;display:flex;align-items:center;justify-content:center"><span class="h" style="font-size:${m[4]}px;color:${C}">?</span></div>`).join('');
+  return `<div class="abs lab" style="left:70px;top:178px;font-size:28px;color:${C}" ${A(s, o, 0, 'fade')}>QUESTION ${k + 1}/5 · ${kind}</div>
+  <div class="abs h" style="left:70px;top:226px;width:940px;font-size:62px;line-height:1.08" ${A(s + .05, o, 0, 'rise')}>${text}</div>
+  ${card(img, CX, CY, CW, k % 2 ? 2 : -2, 3, { h: CH, attrs: A(s + .15, o, k % 2 ? 2 : -2), over })}
+  ${answers.map((a, j) => {
+    const y = OY + j * (OH + OG), ok = j === right;
+    const box = (fill, ink, letter) => `<div style="display:flex;align-items:center;gap:26px;height:100%;padding:0 34px"><span class="h" style="font-size:46px;color:${letter}">${'ABC'[j]}</span><span class="ui" style="font-size:40px;color:${ink}">${a}</span></div>`;
+    return st(110, y, 860, OH, box(), { r: 0, z: 4, attrs: A(s + .5 + j * .15, ok ? rev + .3 : o, 0, 'rise') })
+      + (ok ? st(110, y, 860, OH, box(0, DARK, DARK), { fill: C, r: -1, z: 5, attrs: A(rev, o, -1) })
+        : `<div class="abs" style="left:100px;top:${y - 10}px;width:890px;height:${OH + 20}px;border-radius:40px;background:rgba(11,8,18,.66);z-index:6" ${A(rev + .1, o, 0, 'fade')}></div>`);
+  }).join('')}
+  <div class="abs ui" style="left:90px;top:${OY + 3 * (OH + OG) + 10}px;width:900px;text-align:center;font-size:30px;line-height:1.3;color:${INK}" ${A(rev + .3, o, 0, 'rise')}>${full}</div>
+  ${[3, 2, 1].map((n, i) => `<div class="abs" style="left:${CX + CW - 100}px;top:${CY + 20}px;z-index:8" ${A(s + 1.7 + i * .8, s + 2.45 + i * .8, 0)}><div style="width:170px;height:170px;border-radius:50%;background:${C};border:7px solid ${INK};box-shadow:12px 12px 0 ${SHADOW};display:flex;align-items:center;justify-content:center"><span class="h" style="font-size:104px;color:${DARK}">${n}</span></div></div>`).join('')}`;
+};
+// The ghosts drift right 5 px/s: by the end screen the left one would cross
+// « Dis-le en commentaire » (seen in control, 16/12), so they leave at END.
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[70, 760, 70, -8], [945, 900, 64, 7]])}</div>${head('LE QUIZ TCG', GAME, EPISODE)}
+  <div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(0, S0 - .1, 0, 'fade')}>
+    <div class="abs h" style="left:0;top:520px;width:1080px;text-align:center;font-size:120px">Le quiz<br><span style="color:${C}">Magic</span></div>
+    <div class="abs ui" style="left:0;top:810px;width:1080px;text-align:center;font-size:46px;color:${INK}">33 ans de cartes, 5 questions.</div>
+    ${back(GAME, 330, 950, 190, -10, 2)}${back(GAME, 560, 930, 190, 8, 2)}
+  </div>
+  ${Q.map(quiz).join('')}
+  <div class="abs src" style="left:70px;right:70px;bottom:225px;text-align:center;font-size:23px;color:rgba(255,255,255,.5)" ${A(.3, END, 0, 'fade')}>${SOURCE}</div>
+  <div class="abs h" style="left:0;top:500px;width:1080px;text-align:center;font-size:110px" ${A(END + .1, null, 0, 'rise')}>Ton score<br><span style="color:${C}">sur 5 ?</span></div>
+  <div class="abs ui" style="left:0;top:800px;width:1080px;text-align:center;font-size:44px;color:${VSOFT}" ${A(END + .6, null, 0, 'rise')}>Dis-le en commentaire</div>
+  <div class="abs ui mut" style="left:0;top:880px;width:1080px;text-align:center;font-size:36px" ${A(END + .9, null, 0, 'rise')}>Et retrouve chaque carte avec sa cote dans BoostZ.</div>
+  <div ${A(END + 1.3, null, 0, 'fade')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(1100)}</div>
+  ${reelPath('M-20 1830 C160 1780 300 1890 520 1840 S860 1760 1100 1820')}`, END + 4.5);
+</script></body></html>

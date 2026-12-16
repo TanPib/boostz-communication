@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Boostz détail caché Dragon Ball</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-02-09';
+// "Le détail caché" episode 3 (type 31), Dragon Ball Super Card Game Fusion
+// World, tue. 09/02/2027 18:00, copied from detail-manga-rare.html (episode 2,
+// One Piece, 24/01). Subject: Akira Toriyama's own manga illustrations in the
+// two MANGA BOOSTER sets of Fusion World (SB01, 27/06/2025 in English; SB02,
+// 14/11/2025), whose alt-art cards Bandai says « are illustrated by Akira
+// Toriyama himself ». BoostZ catalogues Dragon Ball Masters only: no price, no
+// « dans BoostZ » here.
+// Facts, from Bandai's two official articles (en.dragon-ball-official.com,
+// news 01_3514 of 28/06/2025 and 01_3820 of 08/11/2025, in donnees/pages/):
+//  - Son Goku SB01-023, its two alt versions: « two variations on an
+//    illustration specially drawn for the "Akira Toriyama the World" artbook,
+//    released in 1990 » (the dinosaur is green on one, red on the other: read
+//    on the scans);
+//  - Son Goku : Childhood SB01-018: « the full roster of characters who
+//    participated in the 21st Tenkaichi Budokai »; Muten Roshi entered as
+//    Jackie Chun and beat Goku in that final (Comicvine, Wikipedia);
+//  - Piccolo SB02-043: « the title page illustrations drawn as a pair for two
+//    chapters released simultaneously in Weekly Shonen Jump » (car n° 1 on one
+//    version, n° 2 on the other: read on the scans);
+//  - Son Gohan : Childhood FB01-140 (SCR, back in SB02): « gracing the cover of
+//    a past issue of V Jump with a combined father-son Kamehameha »;
+//  - Son Goku : Childhood FB06-119 (alt art in SB02): « Goku and all his friends
+//    gathered at the conclusion of the 22nd Tenkaichi Budokai »; Tien Shinhan
+//    won it against Goku (Wikipedia « Tien Shinhan », mein-mmo).
+// Scans: Bandai's official images through TCGplayer (600 x 838 or 640 x 893,
+// the largest that exist; Bandai prints « SAMPLE » across them), so the
+// magnifiers stay at 2 to 2.6x, soft but readable.
+const C = GAMES.dragonball[1];
+const T = (id) => `assets/dt-db-tcgp-${id}.jpg`;
+// [id, image, width / height, x and y of the detail (fractions of the card), zoom, name, set, text, source, loupe image (optional)]
+const DETAILS = [
+  ['artbook', T(640236), 600 / 838, .7, .56, 2.4, 'Son Goku', 'SB01-023 · Manga&nbsp;Booster&nbsp;01',
+    'Même dessin, deux couleurs&nbsp;: le dinosaure est <b>vert</b> ici, <b>rouge</b> sur l’autre version (dans la loupe). Un dessin fait pour l’artbook <b>Akira Toriyama The World</b> (1990).', 'Artbook de 1990&nbsp;: Bandai, 28/06/2025.', T(638983)],
+  ['jackie-chun', T(638981), 640 / 893, .64, .17, 2.4, 'Son Goku : Childhood', 'SB01-018 · Manga&nbsp;Booster&nbsp;01',
+    'En haut, <b>Tortue Géniale</b>. Le dessin réunit les combattants du <b>21<sup>e</sup> Tenkaichi Budokai</b>&nbsp;: il s’y inscrit déguisé en Jackie Chun et bat Goku en finale.', 'Combattants du 21<sup>e</sup> tournoi&nbsp;: Bandai, 28/06/2025. Jackie Chun&nbsp;: Comicvine.'],
+  ['chapitres', T(666256), 600 / 838, .4, .62, 2.3, 'Piccolo', 'SB02-043 · Manga&nbsp;Booster&nbsp;02',
+    'Voiture <b>n°&nbsp;2</b> ici, <b>n°&nbsp;1</b> sur l’autre version (dans la loupe)&nbsp;: deux pages de titre dessinées en paire pour <b>deux chapitres parus le même jour</b>.', 'Pages de titre en paire&nbsp;: Bandai, 08/11/2025.', T(660098)],
+  ['v-jump', T(660107), 600 / 838, .5, .12, 2.2, 'Son Gohan : Childhood', 'FB01-140 · secrète,<br>Manga&nbsp;Booster&nbsp;02',
+    'Derrière Gohan, en transparence&nbsp;: <b>Goku</b>. Un Kamehameha père-fils, repris d’une <b>couverture du magazine V&nbsp;Jump</b>.', 'Couverture du V Jump&nbsp;: Bandai, 08/11/2025.'],
+  ['tenshinhan', T(660118), 600 / 838, .28, .12, 2.4, 'Son Goku : Childhood', 'FB06-119 · Manga&nbsp;Booster&nbsp;02',
+    '<b>Ten Shin Han</b> et son troisième œil&nbsp;: le vainqueur du <b>22<sup>e</sup> Tenkaichi Budokai</b>, contre Goku en finale. La carte montre la fin de ce tournoi.', 'Fin du 22<sup>e</sup> tournoi&nbsp;: Bandai, 08/11/2025. Vainqueur&nbsp;: Wikipédia.'],
+];
+const N = DETAILS.length, CW = 470, D = 440;
+const loupe = (img, ratio, fx, fy, z, x, y, d) => `<div class="abs" style="left:${x}px;top:${y}px;width:${d}px;height:${d}px;border-radius:50%;overflow:hidden;border:9px solid ${C};box-shadow:14px 14px 0 ${SHADOW};z-index:5;background:#000">
+      <img src="${img}" style="position:absolute;width:${CW * z * d / D}px;height:${CW / ratio * z * d / D}px;left:${d / 2 - fx * CW * z * d / D}px;top:${d / 2 - fy * (CW / ratio) * z * d / D}px"></div>`;
+const slide = ([id, img, ratio, fx, fy, z, name, set, txt, source, limg], i) => {
+  const CH = CW / ratio, cx = 80, cy = 250, rx = cx + fx * CW, ry = cy + fy * CH, rr = D / (2 * z);
+  const ix = 580, iy = 270;
+  return [`${i + 2}-${id}`, `${head(`LE DÉTAIL CACHÉ · ${i + 1}/${N}`, 'dragonball')}
+    ${card(img, cx, cy, CW, 0, 2, { h: CH })}
+    <svg class="abs" width="1080" height="1350" style="left:0;top:0;z-index:4;overflow:visible"><line x1="${rx + rr * .7}" y1="${ry - rr * .7}" x2="${ix + D * .15}" y2="${iy + D * .85}" stroke="${C}" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="${rx}" cy="${ry}" r="${rr}" fill="none" stroke="${C}" stroke-width="9"/></svg>
+    ${loupe(limg || img, ratio, fx, fy, z, ix, iy, D)}
+    <div class="abs" style="left:600px;top:735px;width:410px">
+      <div class="h" style="font-size:46px;line-height:1.05">${name}</div><div class="ui mut" style="font-size:28px;margin-top:8px">${set}</div></div>
+    ${st(70, 945, 940, 250, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 44px;font-size:33px;line-height:1.28;font-weight:600;color:${DARK}"><span>${txt}</span></div>`, { fill: C, r: -1, z: 6 })}
+    ${src(`Image&nbsp;: visuel officiel Bandai via TCGplayer (marqué SAMPLE), version anglaise. ${source} Dragon&nbsp;Ball Super Card&nbsp;Game&nbsp;: © Bird Studio / Shueisha, Toei Animation, Bandai.`)}`];
+};
+carousel([
+  ['1-couverture', `${ghosts([[90, 300, 80, -6], [930, 280, 80, 8]])}${track(0, 1215, .15)}${head('LE DÉTAIL CACHÉ', 'dragonball')}
+    <div class="abs h" style="left:0;top:180px;width:1080px;text-align:center;font-size:104px">Tu l’avais<br><span style="color:${C}">déjà vu&nbsp;?</span></div>
+    <div class="abs ui mut" style="left:0;top:425px;width:1080px;text-align:center;font-size:34px;font-weight:600">Les dessins d’Akira Toriyama cachés dans Fusion&nbsp;World</div>
+    ${card(T(666256), 230, 520, 430, -3, 2, { h: 430 / (600 / 838) })}
+    <div class="abs" style="left:560px;top:640px;width:400px;height:400px;border-radius:50%;overflow:hidden;border:9px solid ${C};box-shadow:14px 14px 0 ${SHADOW};z-index:5;background:#000">
+      <img src="${T(660098)}" style="position:absolute;width:${430 * 2.3}px;left:${200 - .4 * 430 * 2.3}px;top:${200 - .62 * (430 / (600 / 838)) * 2.3}px"></div>
+    <div class="abs" style="left:70px;top:1250px">${wordmark(46)}</div><div class="abs ui mut" style="right:70px;top:1258px;font-size:30px">Swipe →</div>`],
+  ...DETAILS.map(slide),
+  [`${N + 2}-fin`, `${ghosts([[110, 600, 80, -6], [900, 610, 90, 8]])}${track(N + 1, 1200, .6)}${head('LE DÉTAIL CACHÉ', 'dragonball')}
+    <div class="abs h" style="left:0;top:220px;width:1080px;text-align:center;font-size:92px">Tu connais un autre<br><span style="color:${C}">détail caché ?</span></div>
+    <div class="abs ui mut" style="left:0;top:470px;width:1080px;text-align:center;font-size:38px;line-height:1.3">Dis-le en commentaire,<br>on le met dans le prochain&nbsp;👇</div>
+    ${closing(800)}`],
+]);
+</script></body></html>
