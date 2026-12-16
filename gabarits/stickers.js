@@ -91,6 +91,11 @@ const closing = (top, size = 100) => `<div class="abs" style="left:0;top:${top}p
   <div class="abs ui" style="left:0;top:${top + size * 1.35 + 95}px;width:1080px;text-align:center;font-size:34px;color:${VSOFT}">${CALL()}</div>`;
 const eur = (v) => (Number.isInteger(v) ? String(v) : v.toFixed(2).replace('.', ',')).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €';
 const usd = (v) => (Number.isInteger(v) ? String(v) : v.toFixed(2).replace('.', ',')).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' $';
+// Euros first (TanPib, 16/12/2026): a dollar price recorded on `day` becomes
+// euros at the ECB reference rate of that day, or of the last day before it
+// with one (window.CHANGE, from change-donnees.js, see outils/change.py).
+const tauxDu = (day) => { const t = (window.CHANGE || {}).taux || {}; const d = Object.keys(t).filter((k) => k <= day).sort().pop(); if (!d) throw new Error('no ECB rate for ' + day); return [d, t[d]]; };
+const eurDu = (v, day) => Math.round(v * tauxDu(day)[1] * 100) / 100;
 
 // Carousel: slides is a list of [id, html].
 const carousel = (slides) => { document.body.innerHTML = slides.map(([id, html]) => `<div class="p" id="${id}">${html}</div>`).join(''); };

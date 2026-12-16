@@ -2,6 +2,7 @@
 
   python3 outils/change.py            update donnees/change/usd-eur.json
   python3 outils/change.py 2026-12-05 print the rate that applies to a date
+  python3 outils/change.py js         write gabarits/change-donnees.js for the templates
 
 Prices are shown in euros first (asked by TanPib on 16/12/2026). Cardmarket
 gives euros; a TCGplayer price (US market, dollars) is converted at the ECB
@@ -42,8 +43,16 @@ def rate(day):
     return max(past), taux[max(past)]
 
 
+def js(out='gabarits/change-donnees.js'):
+    # The templates read the rates as window.CHANGE (eurDu() in stickers.js).
+    open(out, 'w').write('window.CHANGE = ' + json.dumps(load()) + ';\n')
+    print('wrote', out)
+
+
 if __name__ == '__main__':
-    if len(sys.argv) > 1:
+    if sys.argv[1:] == ['js']:
+        js()
+    elif len(sys.argv) > 1:
         print(*rate(sys.argv[1]))
     else:
         update()

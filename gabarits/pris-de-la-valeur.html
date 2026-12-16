@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Boostz pris de la valeur</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+<script src="un-mois-apres-donnees.js"></script>
+</head><body><script>
+// « Ça a pris de la valeur » (proposed on 16/12/2026, after Collect Aura's
+// « Ventes réussies » story that TanPib liked): one card per frame, its price
+// on release day, its price today and the gain, the real day-by-day curve as
+// the proof, then the three cards fanned out and the question. Story / Reel
+// 9:16, in the « terminal » look proposed for the Cotes et marché family.
+// Mock-up: the frames are stills; the Reel animates each figure.
+window.PUB = window.PUB || '2026-12-18';
+const M = window.MOIS, DATES = M.dates;
+const UP = '#5FD3A3', GC = GAMES.pokemon[1];
+const dm = (d) => d.slice(8, 10) + '/' + d.slice(5, 7);
+const money = (v) => v.toFixed(2).replace('.', ',') + ' $';
+const CARDS = [['135', 'Méga-Sarmuraï-ex', 'Illustration spéciale rare'], ['117', 'Kecleon', 'Illustration rare'], ['139', 'Millepertuis', 'Illustration spéciale rare']]
+  .map(([n, name, rar]) => { const p = M.cards[n], v = p.filter((x) => x != null); return { n, name, rar, p, a: v[0], b: v[v.length - 1] }; });
+const D0 = dm(DATES[0]), D1 = dm(DATES[DATES.length - 1]);
+const SRC = `Prix de marché TCGplayer (édition anglaise, en dollars), relevé BoostZ chaque jour du ${D0} au ${D1}/2026. Images : TCGplayer.`;
+document.head.insertAdjacentHTML('beforeend', `<style>
+  .p { height: 1920px; background: #0B0812; background-image: linear-gradient(rgba(196,181,253,.06) 2px, transparent 2px), linear-gradient(90deg, rgba(196,181,253,.06) 2px, transparent 2px); background-size: 72px 72px; }
+  .tick { position: absolute; left: 0; right: 0; top: 0; height: 74px; background: #151024; border-bottom: 3px solid #2A2140; font: 700 30px/74px 'DM Sans'; color: ${UP}; white-space: nowrap; padding-left: 40px; letter-spacing: 1px; overflow: hidden; }
+  .row { display: flex; flex-direction: column; gap: 6px; padding: 26px 34px; border-bottom: 3px dashed #2A2140; }
+  .row:last-child { border-bottom: 0; }
+  .row .k { font: 700 22px 'DM Sans'; letter-spacing: 3px; color: #A49BBA; }
+  .row .v { font: 800 66px/1 Sora; color: #fff; }
+</style>`);
+const ticker = `<div class="tick">${CARDS.map((c) => `${c.name.toUpperCase()} +${((c.b - c.a) / c.a * 100).toFixed(1).replace('.', ',')} %`).join('   ·   ')}   ·   RÈGNE DELTA</div>`;
+const title = (top) => `<div class="abs h" style="left:70px;top:${top}px;font-size:96px;line-height:1">Ça a pris<br><span style="color:${UP}">de la valeur</span></div>
+  <svg class="abs" width="140" height="140" viewBox="0 0 100 100" style="right:70px;top:${top + 20}px;filter:drop-shadow(8px 8px 0 ${SHADOW})"><path d="M8 78 L38 48 L54 62 L80 34 L80 52 L94 52 L94 14 L56 14 L56 28 L72 28 L54 46 L38 32 L0 70 Z" fill="${UP}" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>`;
+const curve = (p, w, h) => { const v = p.filter((x) => x != null), lo = Math.min(...v), hi = Math.max(...v), pad = (hi - lo) * .12;
+  const X = (i) => 20 + i * (w - 40) / (p.length - 1), Y = (x) => 20 + (h - 70) * (1 - (x - lo + pad) / (hi - lo + 2 * pad));
+  const segs = []; let cur = []; p.forEach((x, i) => { if (x == null) { if (cur.length) segs.push(cur); cur = []; } else cur.push(`${X(i).toFixed(1)},${Y(x).toFixed(1)}`); }); if (cur.length) segs.push(cur);
+  const last = p.length - 1 - [...p].reverse().findIndex((x) => x != null);
+  return `<svg width="${w}" height="${h}">${segs.map((s) => `<polyline points="${s.join(' ')}" fill="none" stroke="${UP}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>`).join('')}
+    <circle cx="${X(0)}" cy="${Y(p[0])}" r="11" fill="#1D1730" stroke="#fff" stroke-width="4"/><circle cx="${X(last)}" cy="${Y(p[last])}" r="12" fill="${UP}" stroke="#fff" stroke-width="4"/>
+    <text x="${X(0)}" y="${h - 14}" font-family="DM Sans" font-weight="700" font-size="24" fill="#A49BBA">${D0}</text>
+    <text x="${X(last)}" y="${h - 14}" text-anchor="end" font-family="DM Sans" font-weight="700" font-size="24" fill="#A49BBA">${D1}</text></svg>`; };
+const S = [];
+CARDS.forEach((c, i) => {
+  const gain = c.b - c.a, pct = gain / c.a * 100;
+  S.push([`${i + 1}-${c.n}`, `${ticker}${title(150)}
+    <div class="abs lab" style="left:70px;top:372px;font-size:26px;letter-spacing:5px;color:${GC}">POKÉMON · RÈGNE DELTA</div>
+    ${card(`assets/delta-${c.n}.jpg`, 70, 440, 430, -3, 3)}
+    ${st(540, 440, 470, 602, `<div style="display:flex;flex-direction:column;height:100%">
+      <div class="row"><span class="k">LE ${D0} · J+1</span><span class="v">${money(c.a)}</span></div>
+      <div class="row"><span class="k">LE ${D1}</span><span class="v" style="color:${UP}">${money(c.b)}</span></div>
+      <div class="row"><span class="k">EN UN MOIS</span><span class="v" style="color:${UP}">+${money(gain)}</span><span style="font:800 40px Sora;color:${UP}">+${pct.toFixed(1).replace('.', ',')} %</span></div></div>`, { r: 1, z: 3 })}
+    <div class="abs h" style="left:70px;top:1100px;font-size:56px">${c.name}</div>
+    <div class="abs mut" style="left:70px;top:1170px;font-weight:600;font-size:32px">${c.rar} · ${c.n}/103</div>
+    ${st(70, 1240, 940, 330, `<div style="padding:18px 26px 0"><div class="lab mut" style="font-size:20px;letter-spacing:3px">LA PREUVE : SON PRIX CHAQUE JOUR</div>${curve(c.p, 880, 270)}</div>`, { r: -1, z: 3 })}
+    <div class="src" style="bottom:260px;font-size:24px;text-align:center">${SRC}</div>`]);
+});
+S.push(['4-fin', `${ticker}
+  ${card(`assets/delta-${CARDS[1].n}.jpg`, 150, 360, 340, -10, 2)}${card(`assets/delta-${CARDS[2].n}.jpg`, 590, 360, 340, 10, 2)}${card(`assets/delta-${CARDS[0].n}.jpg`, 345, 320, 390, 0, 3)}
+  <div class="abs h" style="left:0;top:960px;width:1080px;text-align:center;font-size:76px;line-height:1.1">Et ta carte,<br><span style="color:${UP}">elle vaut combien ?</span></div>
+  <div class="abs mut" style="left:0;top:1160px;width:1080px;text-align:center;font-weight:600;font-size:36px">Suis la cote de ta collection, chaque jour.</div>
+  ${closing(1300, 100)}
+  <div class="src" style="bottom:260px;font-size:24px;text-align:center">${SRC}</div>`]);
+carousel(S);
+</script></body></html>
