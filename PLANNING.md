@@ -126,10 +126,10 @@ Réorganisé deux fois le 07/10/2026 : selon le rythme ci-dessus, puis pour vari
 | ven. 22/01, 18 h | Reel | 22 L'histoire d'une carte | L'Anneau Unique 1 sur 1 : trouvée en 2023, rachetée 2 millions de dollars par Post Malone | Magic | à produire, puis à valider (`histoire-anneau-unique`) |
 | sam. 23/01 | carrousel | 2 Cotes qui bougent | Édition n° 4 : relevé du 16/01 contre celui du 01/01 | Pokémon | à produire (rappel du 16/01) |
 | sam. 23/01, 18 h | Reel | 30 Zoom mystère | Épisode 6 : l'Elsa enchantée du Premier Chapitre en 5 étapes de Légende à Noob | Lorcana | à produire, puis à valider (`zoom-mystere-elsa`) |
-| dim. 24/01 | carrousel | 31 Le détail caché | Épisode 2 : les bulles et les onomatopées du manga d'origine dans les Manga Rare | One Piece | à produire, puis à valider (`detail-manga-rare`) |
-| dim. 24/01, 18 h | Reel | 37 Le quiz TCG | Le quiz Pokémon n° 1 : 5 questions sur les cartes (quel set, quel illustrateur, quelle rareté), un chrono 3-2-1 par question, « Ton score sur 5 ? » | Pokémon | à produire, puis à valider (`quiz-pokemon-1`) |
+| dim. 24/01 | carrousel | 31 Le détail caché | Épisode 2 : les bulles et les onomatopées du manga d'origine dans les Manga Rare | One Piece | à valider (`detail-manga-rare`, produit et contrôlé le 16/12) |
+| dim. 24/01, 18 h | Reel | 37 Le quiz TCG | Le quiz Pokémon n° 1 : 5 questions sur les cartes (quel set, quel illustrateur, quelle rareté), un chrono 3-2-1 par question, « Ton score sur 5 ? » | Pokémon | à valider (`quiz-pokemon-1`, produit et contrôlé le 16/12) |
 | lun. 25/01 | Reel | 3 1 chance sur N | 1 chance sur N de tirer une Showcase de leader dans Mondes Natals | Star Wars Unlimited | à produire 3 jours avant, chiffres du jour (`chance-showcase-homeworlds`) |
-| lun. 25/01, 18 h | carrousel | 12 Fonction à la loupe | Ta collection Yu-Gi-Oh! dans BoostZ : du LOB aux Quarter Century, chaque carte avec sa cote | Yu-Gi-Oh! | à produire, puis à valider (`fonction-collection-yugioh`) |
+| lun. 25/01, 18 h | carrousel | 12 Fonction à la loupe | Ta collection Yu-Gi-Oh! dans BoostZ : du LOB aux Quarter Century, chaque carte avec sa cote | Yu-Gi-Oh! | à valider (`fonction-collection-yugioh`, produit et contrôlé le 16/12) |
 | \*mar. 26/01 | Reel | 15 Sortie d'extension | Demain : le coffret Saint-Valentin Pokémon (27/01) | Pokémon | à produire (rappel du 16/01) |
 | mar. 26/01, 18 h | carrousel | 23 Zoom sur un artiste | Nicholas Kole et ses cartes de Lorcana | Lorcana | à produire, puis à valider (`artiste-nicholas-kole`) |
 | mer. 27/01 | carrousel | 1 Analyse de carte | La SP la plus chère d'OP18 The Dominance of God : sa cote, sa rareté, son tirage | One Piece | à produire 3 jours avant, chiffres du jour (`analyse-sp-op18`) |
@@ -141,7 +141,7 @@ Réorganisé deux fois le 07/10/2026 : selon le rythme ci-dessus, puis pour vari
 | sam. 30/01 | Reel | 8 Choisis ton combattant | Choisis ta couleur de mana : blanc, bleu, noir, rouge ou vert ? | Magic | à produire, puis à valider (`combattant-couleurs-magic`) |
 | sam. 30/01, 18 h | carrousel | 14 Tu préfères ? | Une Showcase de leader de Mondes Natals contre une manga rare d'OP-18, à moins de 10 % d'écart | Star Wars Unlimited, One Piece | à produire 3 jours avant, chiffres du jour (`tu-preferes-swu-op`) |
 | \*dim. 31/01 | carrousel | 29 L'agenda TCG du mois | Février dans les TCG : Nauctis, Flowing Fists, Into the Inkdark, Legacy of Skywalker et les autres sorties, semaine par semaine | les 8 | à produire 3 jours avant, chiffres du jour (`agenda-fevrier`) |
-| dim. 31/01, 18 h | Reel | 30 Zoom mystère | Épisode 7 : le Magicien Sombre en 5 étapes de Légende à Noob | Yu-Gi-Oh! | à produire, puis à valider (`zoom-mystere-magicien-sombre`) |
+| dim. 31/01, 18 h | Reel | 30 Zoom mystère | Épisode 7 : le Magicien Sombre en 5 étapes de Légende à Noob | Yu-Gi-Oh! | à valider (`zoom-mystere-magicien-sombre`, produit et contrôlé le 16/12) |
 | lun. 01/02 | Reel | 20 Erreurs d'impression | Caninos et Tortank à dos Magic, la carte « Discard » enchantée | Pokémon, Lorcana | ✅ programmé |
 | lun. 01/02, 18 h | carrousel | 4 Top 10 d'un set | EB-06 East Blue (sorti le 29/01 en anglais) : ses 10 cartes les plus chères, quatre jours après sa sortie | One Piece | à produire 3 jours avant, chiffres du jour (`top10-eb06`) |
 | mar. 02/02 | carrousel | 22 L'histoire d'une carte | La Fusée X-51 du Néant : la carte qui donnait une fusée volante dans World of Warcraft | Warcraft | à produire, puis à valider (`histoire-fusee-x51`) |

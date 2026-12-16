@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Boostz détail caché manga rare</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-01-24';
+// "Le détail caché" episode 2 (type 31), One Piece, 24/01/2027 10:00, copied
+// from details-caches.html (episode 1, 07/01). Subject: the speech bubbles and
+// sound effects of the manga panels printed in the Manga Rare cards.
+// The cards: four of the five Manga Rare of OP-09 Emperors in the New World
+// (TCGplayer names them « (Manga) », bountytcg.app's checklist lists them):
+// Gol.D.Roger OP09-118, Shanks OP09-004, Buggy OP09-051, Monkey.D.Luffy
+// OP09-119. None appears elsewhere in PLANNING.md within six weeks (the Nico
+// Robin OP18-031 of 22/12 and 30/01 and the Luffy OP05-119 of 17/02 are left out).
+// Scans: Bandai's official card list images (en.onepiece-cardgame.com, and
+// www.onepiece-cardgame.com for the Japanese Roger), 600 x 838, the largest
+// that exists for these cards; Bandai prints « SAMPLE » across them. The
+// magnifiers therefore stay at about 2.3 to 2.6x the scan, soft but readable.
+// Facts: the bubbles are read on the scans themselves. Laugh Tale named by
+// Roger in chapter 967, the name known as « Raftel » before (ComicBook.com);
+// Shanks' Divine Departure (Kamusari) against Kid in chapter 1079, the same
+// technique as Roger's (Sportskeeda, Beebom); Buggy's « I want to be the King of
+// the Pirates » in chapter 1082 (Sportskeeda, ComicBook.com).
+const C = GAMES.onepiece[1];
+const R = 'assets/mr-op09-118-roger-p2-off.png', RJ = 'assets/mr-op09-118-roger-p2-jp.png';
+// [id, image, width / height, x and y of the detail (fractions of the card), zoom, name, set, text, source]
+const DETAILS = [
+  ['laugh-tale', R, 600 / 838, .885, .395, 3.3, 'Gol.D.Roger', 'OP09-118 · Manga Rare',
+    'Lis la bulle&nbsp;: «&nbsp;WE’LL CALL IT “LAUGH TALE.”&nbsp;» C’est Roger qui baptise la dernière île, au <b>chapitre&nbsp;967</b>.', 'Chapitre 967&nbsp;: ComicBook.com.'],
+  ['raftel', RJ, 600 / 838, .875, .4, 3.3, 'Gol.D.Roger', 'OP09-118 · version japonaise',
+    'Sur la carte japonaise, la même bulle dit <b>ラフテル</b>, avec «&nbsp;Laugh&nbsp;Tale&nbsp;» écrit en petit au-dessus. Avant le chapitre 967, ce nom s’écrivait «&nbsp;Raftel&nbsp;».', 'Raftel, puis Laugh Tale au chapitre 967&nbsp;: ComicBook.com.'],
+  ['kamusari', 'assets/mr-op09-004-shanks-p2-off.png', 600 / 838, .9, .437, 3.0, 'Shanks', 'OP09-004 · Manga Rare',
+    '«&nbsp;DIVINE DEPARTURE!&nbsp;» (Kamusari en japonais)&nbsp;: le coup qui met Kid K.-O. au <b>chapitre 1079</b>. La même bulle est sur la Roger&nbsp;: c’était sa technique.', 'Chapitre 1079 et technique de Roger&nbsp;: Sportskeeda, Beebom.'],
+  ['buggy', 'assets/mr-op09-051-buggy-p2-off.png', 600 / 838, .5, .075, 2.9, 'Buggy', 'OP09-051 · Manga Rare',
+    '«&nbsp;THEN *I* WANNA BE THE KING OF THE PIRATES!!!&nbsp;»&nbsp;: alors c’est lui qui veut devenir le Roi des pirates. Buggy le crie au <b>chapitre 1082</b>.', 'Chapitre 1082&nbsp;: Sportskeeda, ComicBook.com.'],
+  ['rattle', 'assets/mr-op09-119-luffy-p2-off.png', 600 / 838, .715, .775, 3.6, 'Monkey.D.Luffy', 'OP09-119 · Manga Rare',
+    'Sous «&nbsp;I’M COMING BACK FOR YOU, BIG MOM!!!&nbsp;», un <b>bruitage</b>&nbsp;: «&nbsp;RATTL…&nbsp;», un cliquetis. En anglais, même les bruitages sont traduits.', 'Bruitage lu sur le scan.'],
+];
+const N = DETAILS.length, CW = 470, D = 440;
+const loupe = (img, ratio, fx, fy, z, x, y, d) => `<div class="abs" style="left:${x}px;top:${y}px;width:${d}px;height:${d}px;border-radius:50%;overflow:hidden;border:9px solid ${C};box-shadow:14px 14px 0 ${SHADOW};z-index:5;background:#000">
+      <img src="${img}" style="position:absolute;width:${CW * z * d / D}px;height:${CW / ratio * z * d / D}px;left:${d / 2 - fx * CW * z * d / D}px;top:${d / 2 - fy * (CW / ratio) * z * d / D}px"></div>`;
+const slide = ([id, img, ratio, fx, fy, z, name, set, txt, source], i) => {
+  const CH = CW / ratio, cx = 80, cy = 250, rx = cx + fx * CW, ry = cy + fy * CH, rr = D / (2 * z);
+  const ix = 580, iy = 270;
+  return [`${i + 2}-${id}`, `${head(`LE DÉTAIL CACHÉ · ${i + 1}/${N}`, 'onepiece')}
+    ${card(img, cx, cy, CW, 0, 2, { h: CH })}
+    <svg class="abs" width="1080" height="1350" style="left:0;top:0;z-index:4;overflow:visible"><line x1="${rx + rr * .7}" y1="${ry - rr * .7}" x2="${ix + D * .15}" y2="${iy + D * .85}" stroke="${C}" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="${rx}" cy="${ry}" r="${rr}" fill="none" stroke="${C}" stroke-width="9"/></svg>
+    ${loupe(img, ratio, fx, fy, z, ix, iy, D)}
+    <div class="abs" style="left:600px;top:760px;width:410px">
+      <div class="h" style="font-size:46px;line-height:1.05">${name}</div><div class="ui mut" style="font-size:28px;margin-top:8px">${set}</div></div>
+    ${st(70, 945, 940, 250, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 44px;font-size:33px;line-height:1.28;font-weight:600;color:${DARK}"><span>${txt}</span></div>`, { fill: C, r: -1, z: 6 })}
+    ${src(`Image&nbsp;: visuel officiel Bandai (marqué SAMPLE), ${id === 'raftel' ? 'version japonaise' : 'version anglaise'}. ${source} One&nbsp;Piece&nbsp;Card&nbsp;Game&nbsp;: © Eiichiro Oda / Shueisha, Toei Animation, Bandai.`)}`];
+};
+carousel([
+  ['1-couverture', `${ghosts([[90, 300, 80, -6], [930, 280, 80, 8]])}${track(0, 1215, .15)}${head('LE DÉTAIL CACHÉ', 'onepiece')}
+    <div class="abs h" style="left:0;top:180px;width:1080px;text-align:center;font-size:104px">Tu l’avais<br><span style="color:${C}">déjà lu ?</span></div>
+    <div class="abs ui mut" style="left:0;top:425px;width:1080px;text-align:center;font-size:34px;font-weight:600">Les bulles du manga cachées dans les Manga Rare</div>
+    ${card(R, 230, 520, 430, -3, 2, { h: 430 / (600 / 838) })}
+    <div class="abs" style="left:560px;top:640px;width:400px;height:400px;border-radius:50%;overflow:hidden;border:9px solid ${C};box-shadow:14px 14px 0 ${SHADOW};z-index:5;background:#000">
+      <img src="${R}" style="position:absolute;width:${430 * 3.3}px;left:${200 - .885 * 430 * 3.3}px;top:${200 - .403 * (430 / (600 / 838)) * 3.3}px"></div>
+    <div class="abs" style="left:70px;top:1250px">${wordmark(46)}</div><div class="abs ui mut" style="right:70px;top:1258px;font-size:30px">Swipe →</div>`],
+  ...DETAILS.map(slide),
+  [`${N + 2}-fin`, `${ghosts([[110, 600, 80, -6], [900, 610, 90, 8]])}${track(N + 1, 1200, .6)}${head('LE DÉTAIL CACHÉ', 'onepiece')}
+    <div class="abs h" style="left:0;top:220px;width:1080px;text-align:center;font-size:92px">Tu connais un autre<br><span style="color:${C}">détail caché ?</span></div>
+    <div class="abs ui mut" style="left:0;top:470px;width:1080px;text-align:center;font-size:38px;line-height:1.3">Dis-le en commentaire,<br>on le met dans le prochain&nbsp;👇</div>
+    ${closing(800)}`],
+]);
+</script></body></html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ fonction collection Yu-Gi-Oh!</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-01-25';
+// Fonction à la loupe (mon. 25/01/2027, 18:00): your Yu-Gi-Oh! collection in
+// BoostZ, from the LOB to the Quarter Century, each card with its cote.
+// Only what the app does (read in TanPib/boostz-mobile on 16/12/2026):
+// - the catalogue is a daily local copy of YGOPRODeck, one row per card with
+//   its French name when YGOPRODeck or Yugipedia has one
+//   (server/src/services/yugioh.js, lib/yugiohNames.js);
+// - each printing (set, code, rarity) can be chosen when adding a card, with
+//   its own cote in euros: YGOPRODeck's TCGplayer set price converted at the
+//   ECB rate of the day (Frankfurter); « Non précisée » keeps the card's cote,
+//   that of its cheapest version (lib/yugiohPrintings.js,
+//   mobile/src/lib/yugiohPrintingChoice.js, in-app guide « choisir-l-impression »);
+// - the printing search takes the French code: « LC01-FR005 trouve
+//   LC01-EN005 » (the in-app guide's own example; the slide uses LC01-FR004,
+//   the code of the card it shows, both LC01-EN004 printings are in the catalogue);
+// - the Vitrine groups by game (release 1.0.17 of 05/10/2026).
+// Figures: the app's catalogue (Supabase, CatalogCard game 'yugioh', SELECT
+// only) read on 16/12/2026: 14 878 cards, 14 194 with a French name, 45 094
+// printings (distinct card + code + rarity), 1 035 set names, 78 printings of
+// Blue-Eyes White Dragon. Re-count on the eve of publication.
+// Screenshots: the app's own release-note captures (mobile/assets/releases/
+// 2026-09-23-impression.jpg and 2026-10-05-vitrine.jpg), copied to shots/.
+// No other Yu-Gi-Oh! screenshot of the app exists in either repo.
+// Scans: CardTrader (blueprints 80697, LOB-001 1st Edition, only 400 px wide,
+// shown at that size or less; 245836, LC01-EN004 Quarter Century Secret Rare).
+const YG = GAMES.yugioh[1];
+const ycard = (img, x, y, w, r, z = 3, o = {}) => card(img, x, y, w, r, z, Object.assign({ h: Math.round(w * 1.46) }, o));
+const LOB = 'assets/fcy-bewd-lob.jpg', QC = 'assets/fcy-bewd-lc25-qcsr.jpg';
+// A crop of a capture [x0, y0, x1, y1] (capture pixels, the capture is sw x sh), drawn w px wide, with rings.
+const shot = (file, sw, sh, [x0, y0, x1, y1], x, y, w, r = 0, rings = []) => {
+  const k = w / (x1 - x0), h = Math.round((y1 - y0) * k);
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};z-index:3;background:#0B0812;box-sizing:content-box">
+    <img src="shots/${file}" style="position:absolute;left:${-x0 * k}px;top:${-y0 * k}px;width:${sw * k}px;height:${sh * k}px;max-width:none">
+    ${rings.map(([rx0, ry0, rx1, ry1]) => `<div style="position:absolute;left:${(rx0 - x0) * k}px;top:${(ry0 - y0) * k}px;width:${(rx1 - rx0) * k}px;height:${(ry1 - ry0) * k}px;border:7px solid ${YG};border-radius:20px;box-shadow:0 0 0 4px ${SHADOW}"></div>`).join('')}</div>`;
+};
+const note = (x, y, w, h, html, r = 0, size = 38, fill = YG) => st(x, y, w, h, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 44px;font-size:${size}px;line-height:1.28;color:${DARK}">${html}</div>`, { fill, r, z: 5 });
+const noteTop = (x, y, w, h, html, r, size, fill) => st(x, y, w, h, `<div class="ui" style="padding:34px 40px 0;font-size:${size}px;line-height:1.28;color:${DARK}">${html}</div>`, { fill, r, z: 5 });
+const title = (html, size = 96, top = 190) => `<div class="abs h" style="left:70px;top:${top}px;width:940px;font-size:${size}px">${html}</div>`;
+const fig = (y, n, label) => st(70, y, 940, 170, `<div style="display:flex;align-items:center;height:100%;padding:0 46px;gap:36px"><div class="h" style="font-size:96px;color:${YG};white-space:nowrap;min-width:360px">${n}</div><div class="ui" style="font-size:36px;line-height:1.22;color:${INK}">${label}</div></div>`, { r: y % 2 ? .6 : -.6, z: 4 });
+const N = 7;
+const K = (i) => `FONCTION À LA LOUPE · ${i}/${N - 2}`;
+const CAT = 'Catalogue de l’appli BoostZ relevé le 16/12/2026, d’après YGOPRODeck (noms français&nbsp;: YGOPRODeck et Yugipedia).';
+carousel([
+  ['1-couverture', `${ghosts([[850, 300, 64, 8], [930, 420, 56, -7]])}${head('FONCTION À LA LOUPE', 'yugioh', 'Ta collection')}
+    ${title(`Ta collection<br><span style="color:${YG}">Yu-Gi-Oh!</span><br>dans BoostZ.`, 108, 180)}
+    ${ycard(LOB, 120, 560, 370, -6, 3, { pos: '50% 50%' })}${ycard(QC, 590, 560, 370, 6, 3)}
+    <div class="abs ui" style="left:90px;top:1135px;width:430px;text-align:center;font-size:30px;line-height:1.25;color:rgba(245,242,251,.85)">LOB-001<br><span style="font-size:25px;color:${VSOFT}">le premier set anglais, 2002</span></div>
+    <div class="abs ui" style="left:560px;top:1135px;width:430px;text-align:center;font-size:30px;line-height:1.25;color:rgba(245,242,251,.85)">Quarter Century<br><span style="font-size:25px;color:${VSOFT}">la rareté des 25 ans, 2023</span></div>
+    <div class="abs" style="left:70px;top:1262px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1270px;font-size:30px">Swipe →</div>`],
+  ['2-catalogue', `${track(1, 1228, .03)}${head(K(1), 'yugioh')}
+    ${title(`Toutes les cartes<br><span style="color:${YG}">sont là.</span>`, 100)}
+    ${fig(430, '14 878', 'cartes Yu-Gi-Oh! au catalogue, les plus récentes comprises')}
+    ${fig(640, '45 094', 'impressions&nbsp;: chaque extension, code et rareté d’une carte')}
+    ${fig(850, '1 035', 'extensions, decks et produits, du LOB aux 25&nbsp;ans du jeu')}
+    <div class="abs ui" style="left:70px;top:1075px;width:940px;font-size:36px;line-height:1.3;color:${INK}">Et le nom français de la carte quand il existe&nbsp;: <span style="color:${YG}">14&nbsp;194&nbsp;cartes</span> l’ont.</div>
+    ${src(CAT)}`],
+  ['3-impressions', `${track(2, 150, .03)}${head(K(2), 'yugioh')}
+    ${title(`Chaque impression,<br><span style="color:${YG}">sa cote.</span>`, 100)}
+    ${shot('app-ygo-impressions.jpg', 500, 667, [0, 0, 500, 470], 220, 410, 600, -1, [[22, 208, 480, 262]])}
+    ${note(70, 1045, 940, 170, 'Au catalogue, le Dragon Blanc aux Yeux Bleus a 78&nbsp;impressions&nbsp;: choisis la tienne, sa cote devient la sienne.', 1, 36)}
+    ${src('Capture réelle de l’appli BoostZ, prise le 23/09/2026&nbsp;: les cotes ont bougé depuis. 78&nbsp;impressions au catalogue le 16/12/2026. Cote d’une impression&nbsp;: prix TCGplayer relayé par YGOPRODeck, converti en euros au taux BCE du jour.')}`],
+  ['4-le-code', `${track(3, 150, .03)}${head(K(3), 'yugioh')}
+    ${title(`Le code de ta carte<br><span style="color:${YG}">suffit.</span>`, 100)}
+    ${ycard(QC, 80, 440, 400, -3, 3, { over: `<div style="position:absolute;left:66%;top:70.4%;width:33%;height:7.6%;border:5px solid ${YG};border-radius:14px;box-shadow:0 0 0 3px ${SHADOW}"></div>` })}
+    ${shot('app-ygo-impressions.jpg', 500, 667, [22, 100, 478, 150], 545, 470, 456, 1)}
+    <div class="abs ui" style="left:550px;top:600px;width:460px;font-size:36px;line-height:1.32;color:${INK}">Tape le code imprimé sous l’illustration, même en français&nbsp;: <span style="color:${YG}">LC01-FR004</span> trouve <span style="color:${YG}">LC01-EN004</span>.</div>
+    ${note(70, 1075, 940, 170, 'Pas sûr de ta version&nbsp;? Laisse «&nbsp;Non précisée&nbsp;»&nbsp;: la&nbsp;carte garde la cote de sa version la&nbsp;moins&nbsp;chère.', -1, 33)}
+    ${src('Carte&nbsp;: Dragon Blanc aux Yeux Bleus, LC01-EN004, Quarter Century Secret Rare (image CardTrader). Champ de recherche&nbsp;: capture réelle de l’appli.')}`],
+  ['5-vitrine', `${track(4, 150, .03)}${head(K(4), 'yugioh')}
+    ${title(`Ta vitrine,<br><span style="color:${YG}">rangée par jeu.</span>`, 100)}
+    ${shot('app-vitrine-par-jeu.jpg', 720, 653, [0, 0, 720, 545], 160, 420, 760, 1, [[30, 430, 690, 532]])}
+    ${note(70, 1060, 940, 150, 'Yu-Gi-Oh! a son groupe, avec son nombre de cartes et sa valeur.', -1, 38)}
+    ${src('Capture réelle de l’appli BoostZ (thème clair), prise le 05/10/2026 sur un compte de test. La vitrine se regroupe aussi par langue, extension, état ou gradation.')}`],
+  ['6-offre', `${track(5, 150, .03)}${head(K(5), 'yugioh')}
+    ${title(`Avec ou sans<br><span style="color:${YG}">le Pass.</span>`, 100)}
+    ${noteTop(70, 440, 450, 300, '<div><div class="h" style="font-size:50px">Sans le Pass</div><div style="margin-top:12px">Yu-Gi-Oh! peut être l’un de tes 3&nbsp;jeux au choix, en plus de Magic et Lorcana.</div></div>', -2, 32, VSOFT)}
+    ${noteTop(560, 440, 450, 300, '<div><div class="h" style="font-size:50px">Avec le Pass</div><div style="margin-top:12px">Les 8&nbsp;jeux, Yu-Gi-Oh! compris.</div></div>', 2, 32, YG)}
+    ${back('yugioh', 250, 800, 170, -8, 2)}${back('yugioh', 455, 780, 170, 0, 3)}${back('yugioh', 660, 800, 170, 8, 2)}
+    <div class="abs ui" style="left:70px;top:1075px;width:940px;font-size:32px;line-height:1.35;color:${INK}">Le BoostZ Pass relève quatre plafonds&nbsp;: les 8&nbsp;jeux, 30&nbsp;alertes de prix, 15&nbsp;pré-estimations d’état tous les 30&nbsp;jours et une wishlist de 30&nbsp;cartes.</div>
+    ${src('L’offre de lancement de BoostZ (14/01/2027).')}`],
+  ['7-fin', `${ghosts([[100, 560, 80, -6], [900, 560, 90, 8]])}${track(6, 1230, .35)}${head('FONCTION À LA LOUPE', 'yugioh')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:88px">Ta carte Yu-Gi-Oh!<br>la plus précieuse&nbsp;?<br><span style="color:${YG}">Dis-le en commentaire.</span></div>
+    ${back('yugioh', 250, 560, 170, -10, 2)}${back('yugioh', 455, 540, 170, 0, 3)}${back('yugioh', 660, 560, 170, 10, 2)}
+    ${closing(870)}`],
+]);
+</script></body></html>

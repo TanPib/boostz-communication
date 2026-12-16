@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ quiz Pokémon n° 1</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-01-24';
+// « Le quiz TCG » (type 37), the base template of the series: copy this page
+// for the next quiz and change GAME, EPISODE, Q and SOURCE only.
+// The mechanics of « Plus cher ou moins cher ? » (plus-cher-reel.html) applied
+// to questions: per question a real card scan, the question, three answers,
+// a 3-2-1 countdown (0.8 s a number), then the answer turns to the game's
+// colour, the other two fade, the mask over the clue on the card (credit
+// line, rarity symbol) lifts, and one line gives the full answer.
+//
+// Quiz Pokémon n° 1 (sun. 24/01/2027, 18:00). Every answer checked on
+// 16/12/2026 in TCGdex's French data (the PTCG-database mirror,
+// data_fr/<set>/<n>.json) and against a second source:
+//  1. Lugia 9/111, Neo Genesis (16/12/2000), illus. Hironobu Yoshida.
+//  2. Pikachu 58/102, Set de Base (09/01/1999), illus. Mitsuhiro Arita.
+//  3. Salamèche 168/165, 151 (22/09/2023), Illustration rare, illus. miki
+//     kudo (Bulbapedia « Charmander (151 168) », Kotaku).
+//  4. Rayquaza VMAX 218/203, Évolution Céleste (27/08/2021), illus. Anesaki
+//     Dynamic (Bulbapedia, Cardrake, Serebii).
+//  5. Méga-Dracaufeu X-ex 130/094, Flammes Fantasmagoriques (14/11/2025),
+//     Méga Hyper Rare, illus. takuyoa (PkmnCards, Bulbapedia).
+// The wrong answers are real sets, illustrators and rarities of the game.
+// No card of the posts of 03/01-14/02 (Givrali VMAX, Ectoplasma VMAX, the
+// Van Gogh Pikachu, Dracaufeu-ex 199/165, Noctali-ex 161/131…).
+const GAME = 'pokemon', EPISODE = 'Quiz n° 1', C = GAMES[GAME][1];
+// Scans: pokemontcg.io (English printings, 600 to 734 px wide; TCGdex's
+// French scans answered 503 to the Image workflow on 16/12/2026), the
+// Méga-Dracaufeu X-ex 130/094 already in assets (English, 733 px).
+const IMG = {
+  lugia: 'assets/qz-lugia-ptcgio.png', pikachu: 'assets/qz-pikachu-ptcgio.png', salameche: 'assets/qz-salameche-ptcgio.png',
+  rayquaza: 'assets/qz-rayquaza-ptcgio.png', mcx: 'assets/carte-mega-dracaufeu-x-pfl130.jpg',
+};
+// Masks over the clue, in % of the card: [left, top, width, height, font px].
+const MASK = {
+  lugia: [[86, 50.6, 10.5, 6.4, 26]],               // the Neo Genesis symbol
+  pikachu: [[2.5, 94.6, 25, 4.4, 22]],              // « Illus. Mitsuhiro Arita »
+  salameche: [[27, 93.6, 7.5, 4.8, 22]],             // the rarity star
+  rayquaza: [[4.5, 92.6, 24.5, 5.4, 24]],           // set symbol and 218/203
+  mcx: [[26.5, 93.4, 7.5, 5, 22]],                  // the rarity symbol
+};
+const SRC_LINE = 'Réponses vérifiées le 16/12/2026&nbsp;: TCGdex, Bulbapedia, PkmnCards. Scans des éditions anglaises&nbsp;: pokemontcg.io.';
+// [scan, kind, question, [three answers], index of the right one, full answer,
+//  mask over the clue in % of the card [left, top, width, height] or null]
+const Q = [
+  [IMG.lugia, 'QUEL SET ?', 'De quelle extension vient ce&nbsp;Lugia&nbsp;?', ['Neo Revelation', 'Neo Genesis', 'Neo Discovery'], 1,
+    'Lugia 9/111, Neo Genesis (2000). Illustration&nbsp;: Hironobu&nbsp;Yoshida.', MASK.lugia],
+  [IMG.pikachu, 'QUI L’A DESSINÉ ?', 'Qui a dessiné le Pikachu du Set&nbsp;de&nbsp;Base&nbsp;?', ['Ken Sugimori', 'Atsuko Nishida', 'Mitsuhiro Arita'], 2,
+    'Pikachu 58/102, Set de Base (1999)&nbsp;: Mitsuhiro Arita.', MASK.pikachu],
+  [IMG.salameche, 'QUELLE RARETÉ ?', 'Quelle est la rareté de ce&nbsp;Salamèche&nbsp;?', ['Illustration rare', 'Illustration spéciale rare', 'Hyper rare'], 0,
+    'Salamèche 168/165, 151 (2023)&nbsp;: une étoile dorée. Illustration&nbsp;: miki&nbsp;kudo.', MASK.salameche],
+  [IMG.rayquaza, 'QUEL SET ?', 'De quelle extension vient ce&nbsp;Rayquaza&nbsp;VMAX&nbsp;?', ['Ciel Rugissant', 'Évolution Céleste', 'Tempête Argentée'], 1,
+    'Rayquaza VMAX 218/203, Évolution Céleste (2021). Illustration&nbsp;: Anesaki&nbsp;Dynamic.', MASK.rayquaza],
+  [IMG.mcx, 'QUELLE RARETÉ ?', 'Quelle est la rareté de ce<br><span style="white-space:nowrap">Méga-Dracaufeu X-ex&nbsp;?</span>', ['Illustration spéciale rare', 'Hyper rare', 'Méga Hyper Rare'], 2,
+    'Méga-Dracaufeu X-ex 130/094, Flammes Fantasmagoriques (2025). Illustration&nbsp;: takuyoa.', MASK.mcx],
+];
+const SOURCE = SRC_LINE;
+// Timing (slow enough to read, asked twice): 2.6 s of title, then QD s a
+// question: question and answers by +1.0, 3-2-1 from +1.7 (0.8 s each),
+// the answer at +4.2, the next question at +QD.
+const S0 = 2.6, QD = 6.6, END = S0 + Q.length * QD;
+const CW = 500, CH = Math.round(CW * 1.396), CX = 540 - CW / 2, CY = 390;
+const OY = CY + CH + 52, OH = 104, OG = 22;
+const quiz = ([img, kind, text, answers, right, full, mask], k) => {
+  const s = S0 + k * QD, o = s + QD - .45, rev = s + 4.2;
+  const over = (mask || []).map((m) => `<div ${A(s + .1, rev, 0, 'fade')} style="position:absolute;left:${m[0]}%;top:${m[1]}%;width:${m[2]}%;height:${m[3]}%;background:${DARK};border:3px solid ${C};border-radius:8px;display:flex;align-items:center;justify-content:center"><span class="h" style="font-size:${m[4]}px;color:${C}">?</span></div>`).join('');
+  return `<div class="abs lab" style="left:70px;top:178px;font-size:28px;color:${C}" ${A(s, o, 0, 'fade')}>QUESTION ${k + 1}/5 · ${kind}</div>
+  <div class="abs h" style="left:70px;top:226px;width:940px;font-size:62px;line-height:1.08" ${A(s + .05, o, 0, 'rise')}>${text}</div>
+  ${card(img, CX, CY, CW, k % 2 ? 2 : -2, 3, { h: CH, attrs: A(s + .15, o, k % 2 ? 2 : -2), over })}
+  ${answers.map((a, j) => {
+    const y = OY + j * (OH + OG), ok = j === right;
+    const box = (fill, ink, letter) => `<div style="display:flex;align-items:center;gap:26px;height:100%;padding:0 34px"><span class="h" style="font-size:46px;color:${letter}">${'ABC'[j]}</span><span class="ui" style="font-size:40px;color:${ink}">${a}</span></div>`;
+    return st(110, y, 860, OH, box(), { r: 0, z: 4, attrs: A(s + .5 + j * .15, ok ? rev + .3 : o, 0, 'rise') })
+      + (ok ? st(110, y, 860, OH, box(0, DARK, DARK), { fill: C, r: -1, z: 5, attrs: A(rev, o, -1) })
+        : `<div class="abs" style="left:100px;top:${y - 10}px;width:890px;height:${OH + 20}px;border-radius:40px;background:rgba(11,8,18,.66);z-index:6" ${A(rev + .1, o, 0, 'fade')}></div>`);
+  }).join('')}
+  <div class="abs ui" style="left:90px;top:${OY + 3 * (OH + OG) + 10}px;width:900px;text-align:center;font-size:30px;line-height:1.3;color:${INK}" ${A(rev + .3, o, 0, 'rise')}>${full}</div>
+  ${[3, 2, 1].map((n, i) => `<div class="abs" style="left:${CX + CW - 100}px;top:${CY + 20}px;z-index:8" ${A(s + 1.7 + i * .8, s + 2.45 + i * .8, 0)}><div style="width:170px;height:170px;border-radius:50%;background:${C};border:7px solid ${INK};box-shadow:12px 12px 0 ${SHADOW};display:flex;align-items:center;justify-content:center"><span class="h" style="font-size:104px;color:${DARK}">${n}</span></div></div>`).join('')}`;
+};
+reel(`${ghosts([[70, 760, 70, -8], [945, 900, 64, 7]])}${head('LE QUIZ TCG', GAME, EPISODE)}
+  <div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(0, S0 - .1, 0, 'fade')}>
+    <div class="abs h" style="left:0;top:520px;width:1080px;text-align:center;font-size:120px">Le quiz<br><span style="color:${C}">Pokémon</span></div>
+    <div class="abs ui" style="left:0;top:810px;width:1080px;text-align:center;font-size:46px;color:${INK}">5 questions, 3 secondes chacune.</div>
+    ${back(GAME, 330, 950, 190, -10, 2)}${back(GAME, 560, 930, 190, 8, 2)}
+  </div>
+  ${Q.map(quiz).join('')}
+  <div class="abs src" style="left:70px;right:70px;bottom:225px;text-align:center;font-size:23px;color:rgba(255,255,255,.5)" ${A(.3, END, 0, 'fade')}>${SOURCE}</div>
+  <div class="abs h" style="left:0;top:500px;width:1080px;text-align:center;font-size:110px" ${A(END + .1, null, 0, 'rise')}>Ton score<br><span style="color:${C}">sur 5 ?</span></div>
+  <div class="abs ui" style="left:0;top:800px;width:1080px;text-align:center;font-size:44px;color:${VSOFT}" ${A(END + .6, null, 0, 'rise')}>Dis-le en commentaire</div>
+  <div class="abs ui mut" style="left:0;top:880px;width:1080px;text-align:center;font-size:36px" ${A(END + .9, null, 0, 'rise')}>Et retrouve chaque carte avec sa cote dans BoostZ.</div>
+  <div ${A(END + 1.3, null, 0, 'fade')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(1100)}</div>
+  ${reelPath('M-20 1830 C160 1780 300 1890 520 1840 S860 1760 1100 1820')}`, END + 4.5);
+</script></body></html>
