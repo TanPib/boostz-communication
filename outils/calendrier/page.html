@@ -290,7 +290,7 @@ const scope = (p) => { const j = p.jeux || []; return j.length >= 8 ? 'Les 8 TCG
 const targets = (p, g) => g === 'Les 8 TCG' || g === 'Plusieurs jeux' ? scope(p) === g : (p.jeux || []).includes(g);
 const GC = Object.fromEntries(GAMES.concat(GROUPS));
 const FAMS = [
- {id:'marche', nom:'Cotes et marché', f:'#2BB673', sig:'Le terminal', types:[1,2,4,5,32,33,34,35],
+ {id:'marche', nom:'Cotes et marché', f:'#2BB673', sig:'Le terminal', types:[1,2,4,5,32,33,34,35,36,39,40],
   constat:'Aujourd’hui ces posts ressemblent à tous les autres : on ne voit pas d’un coup d’œil que c’est un post de cotes.',
   fond:'Le noir BoostZ quadrillé comme un papier millimétré, très discret.',
   motif:'Un bandeau défilant en haut (cotes vertes et roses), des courbes et des flèches.',
@@ -304,7 +304,7 @@ const FAMS = [
   typo:'Titre en Sora noir, très serré, comme une affiche de concert.',
   cover:'Le produit en grand et la date en tampon : « 18 DÉC ».',
   reel:'Le tampon s’abat sur l’affiche, le ticket se déchire.'},
- {id:'culture', nom:'Culture et histoires', f:'#A855F7', sig:'Le musée', types:[13,20,22,23,30,31],
+ {id:'culture', nom:'Culture et histoires', f:'#A855F7', sig:'Le musée', types:[13,20,22,23,30,31,38],
   constat:'Ce sont nos posts les plus « magazine » ; ils méritent un ton plus calme et plus noble.',
   fond:'Le fond clair BoostZ (#F6F4FA) : des cases claires qui rythment la grille Instagram.',
   motif:'La carte dans un cadre de tableau, un cartel de musée (titre, date, artiste), une loupe.',
@@ -318,7 +318,7 @@ const FAMS = [
   typo:'Les numéros en Sora géants, le texte en DM Sans très lisible.',
   cover:'Le titre, « Enregistre-le » et le nombre d’étapes (« 5 gestes »).',
   reel:'Les cases se cochent une à une.'},
- {id:'jeux', nom:'Jeux et défis', f:'#F43F5E', sig:'L’arcade', types:[3,6,8,14,27,28],
+ {id:'jeux', nom:'Jeux et défis', f:'#F43F5E', sig:'L’arcade', types:[3,6,8,14,27,28,37],
   constat:'Ce sont nos posts qui font commenter : ils doivent donner envie de jouer avant même d’être lus.',
   fond:'Deux couleurs de la marque coupées en diagonale (rose et bleu).',
   motif:'Un rond « VS », un score, un chrono, des points d’interrogation.',
@@ -379,6 +379,11 @@ const IDEAS = {
  10:'Le Z fantôme et un texte d’édito court.',
  11:'Dégradé plein cadre, compte à rebours, le téléphone.',
  16:'La marque et une ou deux icônes de saison, pas plus.',
+ 36:'Deux relevés BoostZ datés, la flèche qui monte, comme une story de vente réussie.',
+ 37:'Cinq questions, un chrono, la réponse qui tombe : l’écran de jeu.',
+ 38:'La même carte hier et aujourd’hui, côte à côte.',
+ 39:'Les ventes records du mois, une par slide, avec la maison de vente.',
+ 40:'Le lendemain d’un opening : ce qui est sorti, ce que ça vaut.',
 };
 const STL = {a_produire:'À produire', a_valider:'À valider', retours:'À modifier (par Claude)', valide:'Validé, à programmer', programme:'Prêt dans Metricool', publie:'Publié'};
 // The workflow, in order: what each status means and who acts next.

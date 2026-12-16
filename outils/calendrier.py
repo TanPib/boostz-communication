@@ -36,11 +36,11 @@ TODAY = datetime.date.today().isoformat()
 # Families group the 35 types by what a post does for the reader; the
 # design workshop in the artifact proposes one visual signature per family.
 FAMILLES = {
-    'marche': ('Cotes et marché', [1, 2, 4, 5, 32, 33, 34, 35]),
+    'marche': ('Cotes et marché', [1, 2, 4, 5, 32, 33, 34, 35, 36, 39, 40]),
     'sorties': ('Sorties et agenda', [15, 29]),
-    'culture': ('Culture et histoires', [13, 20, 22, 23, 30, 31]),
+    'culture': ('Culture et histoires', [13, 20, 22, 23, 30, 31, 38]),
     'pratique': ('Guides pratiques', [12, 17, 18, 19, 21, 25]),
-    'jeux': ('Jeux et défis', [3, 6, 8, 14, 27, 28]),
+    'jeux': ('Jeux et défis', [3, 6, 8, 14, 27, 28, 37]),
     'collection': ('Collection et plaisir', [7, 24, 26]),
     'marque': ('BoostZ et temps forts', [9, 10, 11, 16]),
 }

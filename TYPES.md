@@ -10,7 +10,7 @@ Dis « fais-moi une publication » : Claude ouvre ce menu, te dit ce qui est ten
 | 2 | **Les 10 cotes qui bougent** | carrousel, 12 slides | 🔥🔥🔥 | série, le 1er et le 16 du mois | première édition à venir |
 | 3 | **1 chance sur N** | Reel de 22 s, ou carrousel de 5 slides | 🔥🔥🔥 | prêt | 01/06/2027 · 1 chance sur 96 d'avoir une enchantée (Lorcana) |
 | 4 | **Top 10 d'un set** | carrousel, 11 slides | 🔥🔥🔥 à la sortie d'un set | maquette | jamais |
-| 5 | **Même carte, trois langues** | carrousel, 3 à 5 slides | 🔥🔥 | maquette | jamais |
+| 5 | **Même carte, trois langues** | Reel (`meme-carte-langues-reel.html`) ou carrousel | 🔥🔥 | maquette | jamais |
 | 6 | **Devine la note** | carrousel, 2 slides | 🔥🔥 | maquette | jamais |
 | 7 | **Classeur panoramique** | carrousel, 3 slides qui se suivent | 🔥🔥 | maquette | jamais |
 | 8 | **Choisis ton combattant** | Reel, écran de sélection en stickers | 🔥🔥 | prêt | 02/04/2027 · « Tu joues lequel ? » (les 8) |
@@ -41,6 +41,11 @@ Dis « fais-moi une publication » : Claude ouvre ce menu, te dit ce qui est ten
 | 33 | **Un mois après la sortie** | carrousel, 10 slides | 🔥🔥🔥 | série (`un-mois-apres.html`, relevé quotidien) | 06/12/2026, Règne Delta (Pokémon) |
 | 34 | **Brute ou gradée ?** | carrousel, 4 slides | 🔥🔥 | série mensuelle (`brut-ou-gradee.html`) | à venir · 17/01/2027, Dracaufeu-ex 199/165 (Pokémon) |
 | 35 | **Le radar des scellés** | carrousel, 5 slides | 🔥🔥🔥 | série, toutes les 3 ou 4 semaines (`radar-scelles.html`) | 25/11/2026, coffrets Dresseur d’élite (Pokémon) |
+| 36 | **Ça a pris de la valeur** | Reel vertical 9:16, 15 à 20 s | 🔥🔥🔥 | à concevoir (brouillon `pris-de-la-valeur.html`) | à venir · 17/01/2027 (One Piece) |
+| 37 | **Le quiz TCG** | Reel, 25 s, 5 questions | 🔥🔥🔥 | à concevoir (dérivé de `plus-cher-reel.html`) | à venir · 24/01/2027 (Pokémon) |
+| 38 | **Une carte, deux époques** | carrousel, 4 slides | 🔥🔥 | à concevoir | à venir · 29/03/2027 (Yu-Gi-Oh!) |
+| 39 | **Les records du mois** | carrousel, 6 slides | 🔥🔥🔥 | série mensuelle, entre le 3 et le 9 | à venir · 05/02/2027 (les 8) |
+| 40 | **Le bilan de l'ouverture** | carrousel, 5 slides | 🔥🔥 | le lendemain d'un opening (n° 24) | à venir · 17/02/2027 (Lorcana) |
 
 *Prêt* : le gabarit existe, il n'y a plus qu'à changer le sujet. *Maquette* : le design a été proposé une fois, avec des chiffres d'exemple, et sera finalisé au premier usage.
 
@@ -51,6 +56,17 @@ Dis « fais-moi une publication » : Claude ouvre ce menu, te dit ce qui est ten
 - **Varier les jeux.** Les 8 TCG ont tous leurs posts, chaque mois : Pokémon fait le plus d'audience, mais pas plus d'un post sur trois.
 - **Une pub Boostz (n° 9) au plus tous les cinq posts.** Les autres types montrent déjà l'app en situation.
 - **Des chiffres réels, datés et sourcés sur le visuel.** Rien n'est inventé : sans donnée fiable, on change de sujet.
+- **Chaque jour un Reel et un carrousel**, jamais le même type deux jours de suite, aucune carte ni aucun sujet deux fois en six semaines (demandé le 16/12/2026).
+
+### Ce qui marche (Metricool, du 16/10 au 16/12/2026)
+
+Les chiffres sont encore petits (le compte démarre) : ce sont des tendances, pas des certitudes.
+- **Instagram : le Reel touche 4 à 5 fois plus de monde que le carrousel** (80 personnes en moyenne contre 17). En tête : les sorties OP18 et Icons (132), le Zoom mystère Lorcana (130), le serveur Discord (119), Plus cher ou moins cher ? Dragon Ball (108). Les annonces de la bêta et du lancement restent en bas (45 à 66).
+- **L'opening Collect Aura retient le mieux** : 8,0 s de visionnage moyen et 4 mentions J'aime, comme le Reel de lancement (7,8 s) ; les autres Reels tiennent 2 à 5 s.
+- **Carrousels Instagram** : en tête la sortie Mondes Natals (30), Les 10 cotes qui bougent n° 1 (27, 5 J'aime), Tyler (22), Méga-Dracaufeu X (21), Hyperia City (19, 3 commentaires) ; en bas le radar des scellés (14), Un mois après (11), Les raretés Lorcana (9).
+- **TikTok** : le meilleur post du compte est un carrousel photo, Les raretés Pokémon (922 vues, 16 J'aime) ; puis le lancement (865), les sorties OP18 et Icons (750), Plus cher ou moins cher ? (678), Glorious Victors (674). Le Zoom mystère y fait moins (253).
+- **Facebook** : environ 200 vues par Reel, presque rien sur les carrousels ; pas de différence nette entre les types.
+- **D'où le plan 2027** : les sorties, Plus cher ou moins cher ?, le Zoom mystère (sans Dragon Ball), L'histoire d'une carte, Les raretés et Même carte, trois langues (en Reel) reviennent souvent, jamais d'affilée ; le radar des scellés, l'édito, Mythe ou réalité et Tu préfères ? reviennent moins ; cinq types nouveaux (36 à 40) s'inspirent de ce qui a plu.
 
 ## Les fiches
 
@@ -86,7 +102,8 @@ Les 10 cartes les plus chères d'un set qui vient de sortir. C'est le format qui
 ### 5 · Même carte, trois langues
 Une carte, trois prix : française, anglaise, japonaise. Le débat « japonaise ou anglaise ? » tourne beaucoup en 2026, et c'est une fonction que Boostz est presque seul à proposer.
 - **Il me faut :** une carte éditée dans les trois langues.
-- **Gabarit :** maquette `n4` dans `gabarits/maquettes-tcg.html`
+- **Gabarit :** `gabarits/meme-carte-langues-reel.html` (le Reel, format par défaut depuis le 16/12/2026), maquette `n4` dans `gabarits/maquettes-tcg.html` pour un carrousel.
+- **Données :** les trois prix de l'appli seulement (16/12/2026) : français (médiane des annonces eBay France, avec leur nombre), anglais (TCGplayer, en euros), toutes langues (Cardmarket). Pas de prix japonais ni allemand : l'appli ne les a pas. Donc pas de Lorcana (pas de prix par langue), ni de Dragon Ball ou de Warcraft (pas d'édition française) ; un épisode One Piece ou Star Wars Unlimited attend d'avoir au moins 3 annonces eBay France.
 - **Met en avant :** la cote par langue.
 
 ### 6 · Devine la note
@@ -158,7 +175,7 @@ Un épisode par jeu (demandé le 07/10/2026) : chaque format scellé (booster, b
 - **Données :** contenus et prix sourcés et datés (éditeur, Poképédia, boutiques) ; les photos des boutiques sont créditées, leurs logos et drapeaux masqués.
 
 ### 22 · L'histoire d'une carte
-Demandé le 07/10/2026 : d'où vient une carte célèbre, ce qui la rend unique, ce qu'elle vaut aujourd'hui (ventes sourcées et datées), et une chute. La vraie image de la carte, créditée ; pas de photo de personne (droits). Faites : Pikachu Illustrateur, Tyler le Grand Guerrier (carrousel et Reel, `histoire-tyler-reel.html`), Pikachu au chapeau de feutre gris. Idées : le Soldat du Chaos en acier (Yu-Gi-Oh!) ; l'Anneau Unique 1/1 (Magic) et le Luffy Gear 5 (One Piece) attendent un vrai scan.
+Demandé le 07/10/2026 : d'où vient une carte célèbre, ce qui la rend unique, ce qu'elle vaut aujourd'hui (ventes sourcées et datées), et une chute. La vraie image de la carte, créditée ; pas de photo de personne (droits). Faites : Pikachu Illustrateur, Tyler le Grand Guerrier (carrousel et Reel, `histoire-tyler-reel.html`), Pikachu au chapeau de feutre gris. Idées : le Soldat du Lustre Noir en acier (Yu-Gi-Oh!, son nom français ; « Soldat du Chaos » est faux) ; l'Anneau Unique 1/1 (Magic) et le Luffy Gear 5 (One Piece) attendent un vrai scan.
 
 ### 23 · Zoom sur un artiste
 Demandé le 07/10/2026 : qui il ou elle est, son style, 3 ou 4 de ses cartes (vrais scans crédités), sa carte la plus cotée, une anecdote. Sa photo seulement sous licence libre (Wikimedia Commons), en sticker rond près du titre de la slide 2, créditée comme la licence le demande ; jamais une photo de presse ni un visage généré (07/10/2026). Faits : Atsuko Nishida, Mitsuhiro Arita, Yuka Morii (Pokémon), Rebecca Guay, Christopher Rush (Magic). Idée : Kazuki Takahashi (Yu-Gi-Oh!, en hommage).
@@ -187,7 +204,7 @@ Validé le 08/10/2026 : tout ce qui sort dans les 8 jeux le mois suivant, une sl
 - **Données :** dates officielles reconfirmées la semaine de production, sources en bas ; un produit sans visuel officiel attend le sien.
 
 ### 30 · Zoom mystère
-Validé le 08/10/2026 : une seule carte par Reel, montrée en 5 étapes tenues 2,8 s chacune, de la plus dure à la plus facile (Légende, Expert, Intermédiaire, Débutant, Noob), puis son nom ; fin « Tu l'as trouvée à quelle étape ? », comme la trend des notes de piano. **On part d'un coin anodin de l'illustration** (un bout de fond, une griffe, un pli), jamais du centre ni du visage, et le cadre se rapproche du sujet à chaque étape sans sortir de l'illustration avant l'étape Débutant (demandé le 08/10/2026). Musique : le style `enquete` (pizzicato, mineur, façon Sherlock Holmes).
+Validé le 08/10/2026 : une seule carte par Reel, montrée en 5 étapes tenues 2,8 s chacune, de la plus dure à la plus facile (Légende, Expert, Intermédiaire, Débutant, Noob), puis son nom ; fin « Tu l'as trouvée à quelle étape ? », comme la trend des notes de piano. **On part d'un coin anodin de l'illustration** (un bout de fond, une griffe, un pli), jamais du centre ni du visage, et le cadre se rapproche du sujet à chaque étape sans sortir de l'illustration avant l'étape Débutant (demandé le 08/10/2026). Musique : le style `enquete` (pizzicato, mineur, façon Sherlock Holmes). **Pas de Dragon Ball** (16/12/2026) : aucun scan Dragon Ball plus grand que 600 × 838 px n'est accessible (Bandai et TCGplayer servent le même fichier), trop petit pour l'étape Légende.
 - **Il me faut :** un scan en haute définition (pour que l'étape Légende reste nette) d'une carte connue, d'un jeu différent à chaque épisode.
 - **Données :** aucune ; l'image est créditée.
 
@@ -210,6 +227,32 @@ Validé le 16/10/2026 (inspiré de double.holo × pokelytics, avec toutes les so
 ### 35 · Le radar des scellés
 Validé le 17/10/2026 (inspiré de l’« ETB watch » de spacetcg.fr) : six scellés d’une même gamme (les ETB Pokémon, les displays One Piece, les Trésors Lorcana…) en grille, avec leur prix et l’écart depuis le relevé d’un mois avant, puis la plus forte hausse et la plus forte baisse, et « Tu l’ouvres ou tu le gardes ? ». Un jeu différent à chaque épisode.
 - **Données :** le prix de marché TCGplayer (éditions anglaises, en dollars) de `donnees/scelles/<date>.json`, écrit par `outils/scelles.py` le 1er et le 16 avec le relevé des cartes ; `python3 outils/scelles.py ecarts <jeu>` liste les écarts. Un écart se calcule toujours entre deux vrais relevés, datés en bas de chaque slide. L’édition française s’ajoute seulement avec au moins 3 annonces eBay France du cache de l’appli (prix demandés, et dit comme tel). Vraies photos des produits (TCGplayer, workflow Image).
+
+### 36 · Ça a pris de la valeur
+Ajouté le 16/12/2026, inspiré des stories « ventes réussies » de Collect Aura que TanPib a aimées : un Reel vertical en 9:16, comme une suite de stories. Une carte (ou un scellé), son prix à une date, puis aujourd'hui, la hausse en euros et en %, et les deux relevés montrés comme des preuves à l'écran. Fin : « Elle est dans ton classeur ? ». Un segment différent à chaque épisode (un jeu, un set, une rareté, une carte à moins de 50 €, une carte vintage, un scellé), le sujet exact choisi le jour de production.
+- **Données :** deux relevés datés de BoostZ (`CardPrice` et `CatalogPriceHistory`, lecture seule, langue nommée ; pour Pokémon aussi `donnees/cotes/pokemon/`), en euros (un prix en dollars converti au taux BCE de son jour). Toujours une vraie hausse, vérifiée le jour de production : si rien n'a monté dans le segment prévu, on change de segment, jamais les chiffres. Les deux dates et la source en bas de chaque cadre.
+- **Gabarit :** `gabarits/pris-de-la-valeur.html` (brouillon de cadres 9:16), à finir en Reel avec `stickers.js`.
+- **Met en avant :** le suivi de cote.
+
+### 37 · Le quiz TCG
+Ajouté le 16/12/2026 : la mécanique de « Plus cher ou moins cher ? » (un des Reels les plus vus sur Instagram et TikTok à l'automne 2026) appliquée à des questions. 5 questions (quel set, quel illustrateur, quelle rareté, vraie ou fausse carte, quel état), un chrono 3-2-1, la réponse sur le vrai scan, « Ton score sur 5 ? ». Un jeu par épisode, ou les 8.
+- **Données :** chaque réponse vérifiable et créditée en bas (scan, set, illustrateur) ; une photo de contrefaçon vient d'un guide cité (JustInBasil), jamais d'une carte présentée comme fausse sans preuve.
+- **Gabarit :** à dériver de `gabarits/plus-cher-reel.html`.
+
+### 38 · Une carte, deux époques
+Ajouté le 16/12/2026 (un « avant / après ») : un personnage ou une carte culte, sa première carte et sa version la plus récente, côte à côte, puis ce qui a changé (le dessin, la rareté, la finition) et la cote de chacune.
+- **Données :** vrais scans crédités ; les cotes citées sont datées et sourcées.
+- **Gabarit :** à concevoir (deux cartes face à face).
+
+### 39 · Les records du mois
+Ajouté le 16/12/2026, dans l'esprit des « ventes réussies » : entre le 3 et le 9 de chaque mois, les plus grosses ventes publiques du mois précédent dans les 8 jeux, une par slide (la carte, le prix en euros, la date, la maison de vente), puis le récap à enregistrer.
+- **Données :** des ventes réalisées seulement, jamais un prix demandé, chacune sourcée (Goldin, Heritage, Fanatics Collect, Catawiki, eBay) et datée ; un prix en dollars converti au taux BCE du jour de la vente. Une vente qu'on ne peut pas sourcer n'entre pas.
+- **Gabarit :** à concevoir à partir de `gabarits/cotes-qui-bougent.html`.
+
+### 40 · Le bilan de l'ouverture
+Ajouté le 16/12/2026 : le lendemain d'un Opening (n° 24), le prix payé pour la boîte, chaque carte tirée avec sa cote BoostZ du jour, le total, puis « Gagné ou perdu ? ». La suite des openings, qui retiennent le mieux (l'opening Collect Aura : 8 s de visionnage moyen sur Instagram, quand la plupart des Reels tiennent 2 à 5 s).
+- **Données :** les cartes visibles dans la vidéo de TanPib, le vrai prix payé, les cotes BoostZ datées. Sans opening tourné, pas de bilan.
+- **Gabarit :** à concevoir (le récap de `gabarits/un-mois-apres.html`).
 
 ### News TCG
 Pas un format fixe : une grosse actu d'un des 8 jeux (annonce, réédition, record, ban) prend la place du prochain post qui n'est lié à aucune date, dans le format qui lui va le mieux.
