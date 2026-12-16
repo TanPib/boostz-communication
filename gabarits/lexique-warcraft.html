@@ -30,6 +30,35 @@ const WC = GAMES.wow[1];
 const ALLY = '#4F8FE8', HORDE = '#E5484D';
 const CW = (img, x, y, w, r, z = 3) => card(`assets/${img}`, x, y, w, r, z, { h: Math.round(w * 1.396) });
 const boxImg = (x, y, w, r) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${w}px;transform:rotate(${r}deg);border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};background:#fff;z-index:2"><img src="assets/lxw-onyxia-raid-deck.png" style="width:100%;height:100%;display:block;object-fit:contain"></div>`;
+// The cover as a dictionary page (TanPib, 16/12/2026: « La première slide il doit
+// y avoir un aspect "dictionnaire" vu qu'on est sur du lexique »): a stack of
+// paper, a running head, the headword under a highlighter stroke, its phonetics
+// and part of speech, numbered definitions, « Voir aussi » with the episode's
+// words, and a thumb index cut into the edge. The phonetics use DejaVu Sans: the
+// web fonts are Latin subsets without the IPA letters.
+const DICO_TABS = ['A B', 'C D', 'E G', 'H K', 'L N', 'O Q', 'R S', 'T Z'];
+const dico = (o) => {
+  const X = 105, Y = o.top || 290, W = 850, H = o.h || 750, hl = o.color || SUN, DK = '#2A2238', size = o.size || 132;
+  const l0 = o.word.normalize('NFD')[0].toUpperCase();
+  const tab = DICO_TABS.findIndex((t) => { const [a, b] = t.split(' '); return l0 >= a && l0 <= b; });
+  const sheet = (dx, dy, fill, z, extra = '') => `<div class="abs" style="left:${X + dx}px;top:${Y + dy}px;width:${W}px;height:${H}px;border:6px solid ${INK};border-radius:30px;background:${fill};transform:rotate(-1.5deg);z-index:${z};${extra}">`;
+  const tabs = DICO_TABS.map((t, i) => `<div class="abs" style="left:${W - 86}px;top:${92 + i * 80}px;width:120px;height:64px;border-radius:32px;background:${i === tab ? hl : DK}"><div class="ui" style="position:absolute;left:16px;top:0;line-height:64px;font-size:20px;color:${i === tab ? DARK : 'rgba(245,242,251,.85)'}">${t.replace(' ', '‑')}</div></div>`).join('');
+  return `${sheet(24, 22, '#B3A9CC', 2, `box-shadow:12px 12px 0 ${SHADOW}`)}</div>${sheet(12, 11, '#D9D2E8', 3)}</div>
+  ${sheet(0, 0, '#F6F4FA', 4, `overflow:hidden;color:${DARK}`)}
+    ${tabs}
+    <div class="abs" style="left:56px;right:130px;top:34px">
+      <div class="lab" style="display:flex;justify-content:space-between;font-size:20px;color:${VIOLET}"><span>${o.word.toUpperCase()}</span><span>${o.run}</span></div>
+      <div style="height:3px;background:${DARK};opacity:.18;margin-top:12px"></div>
+      <div style="margin-top:${o.gap || 18}px;white-space:nowrap"><span class="h" style="position:relative;display:inline-block;font-size:${size}px;letter-spacing:-2px;padding:0 12px;margin-left:-12px"><span style="position:absolute;left:0;right:0;bottom:6%;height:42%;background:${hl};transform:skewX(-8deg) rotate(-1deg);border-radius:6px"></span><span style="position:relative">${o.word}</span></span></div>
+      <div style="display:flex;align-items:baseline;gap:22px;margin-top:14px"><span style="font-family:'DejaVu Sans';font-size:36px;color:${VIOLET}">${o.phon}</span><span class="ui" style="font-size:34px;color:${VIOLET}">${o.cat}</span></div>
+      <div style="font-family:Exo;font-weight:600;font-size:28px;color:#6B6380;margin-top:6px">${o.ety}</div>
+      ${o.defs.map((d, i) => `<div style="display:flex;gap:16px;margin-top:${i ? 12 : 24}px;font-family:Exo;font-weight:600;font-size:35px;line-height:1.26"><span class="ui" style="color:${VIOLET}">${i + 1}.</span><span>${d}</span></div>`).join('')}
+      <div style="height:3px;background:${DARK};opacity:.12;margin-top:28px"></div>
+      <div class="lab" style="font-size:20px;color:${VIOLET};margin-top:20px">VOIR AUSSI</div>
+      <div class="ui" style="font-size:31px;line-height:1.4;margin-top:8px">${o.see.join(', ')}.</div>
+    </div>
+  </div>`;
+};
 const WORDS = [
   ['Héros', CW('lxw-litori.png', 90, 400, 380, -4), 'La carte qui te représente. Elle commence la partie en jeu, hors de ton deck, avec ses points de vie.', 'Exemple&nbsp;: Litori Frostburn (Heroes of Azeroth, 5/361), mage humaine de l’Alliance, 25 points de vie. Règles&nbsp;: Comprehensive Rules v7.4 (23/07/2013).', WC],
   ['Talent', CW('lxw-litori.png', 58, 400, 290, -8, 2) + CW('lxw-ice-block.png', 232, 560, 290, 6, 4), 'La spécialité d’un héros&nbsp;: Givre, Feu, Sacré… Une carte Talent ne se joue qu’avec le bon héros.', 'Exemple&nbsp;: Ice Block (Through the Dark Portal, 51/319) exige un héros Givre («&nbsp;Frost Hero Required&nbsp;»)&nbsp;: Litori Frostburn en est un.', WC],
@@ -41,11 +70,10 @@ const WORDS = [
 const N = WORDS.length;
 const CREDIT = ' Images&nbsp;: warcraft.wiki.gg. ©&nbsp;Blizzard Entertainment.';
 carousel([
-  ['1-couverture', `${ghosts([[40, 1000, 60, -6], [975, 1010, 60, 8]])}${track(0, 1150, .3)}${head('LEXIQUE TCG · ÉPISODE 4', 'wow', 'JCC World of Warcraft')}
-    ${CW('lxw-mathias-shaw.png', 150, 250, 250, -10, 2)}${CW('lxw-litori.png', 415, 210, 250, 0, 3)}${CW('lxw-saurfang.png', 680, 250, 250, 10, 2)}
-    <div class="abs h" style="left:0;top:640px;width:1080px;text-align:center;font-size:110px">Les mots<br>de Warcraft</div>
-    <div class="abs h" style="left:0;top:880px;width:1080px;text-align:center;font-size:56px;color:${WC}">${N} mots pour lire une carte du JCC.</div>
-    <div class="abs mut" style="left:0;top:980px;width:1080px;text-align:center;font-weight:600;font-size:36px">Enregistre-le avant d’ouvrir ton classeur.</div>
+  ['1-couverture', `${track(0, 1182, .2)}${head('LEXIQUE TCG · ÉPISODE 4', 'wow', 'JCC World of Warcraft')}
+    <div class="abs h" style="left:0;top:156px;width:1080px;text-align:center;font-size:90px">Les mots de Warcraft</div>
+    ${dico({ word: 'JCC', color: WC, run: `${N} MOTS`, phon: '[ʒi.se.se]', cat: 'n. m.', ety: 'Sigle de jeu de cartes à collectionner.', defs: ['Un jeu de cartes à collectionner, «&nbsp;TCG&nbsp;» en anglais.', `Ici, celui de World of Warcraft&nbsp;: ${N}&nbsp;mots pour lire ses cartes.`], see: ['héros', 'talent', 'Alliance', 'Horde', 'raid', 'loot'] })}
+    <div class="abs mut" style="left:0;top:1106px;width:1080px;text-align:center;font-weight:600;font-size:36px">Enregistre-le avant d’ouvrir ton classeur.</div>
     <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
     <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
   ...WORDS.map(([w, visual, def, ex, fill], i) => [`${i + 2}-${w.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, '').replace(/ +/g, '-')}`,

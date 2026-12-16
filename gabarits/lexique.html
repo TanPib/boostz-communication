@@ -14,6 +14,35 @@ const booster = (x, y, w, r) => `<div class="abs" style="left:${x}px;top:${y}px;
   <rect x="8" y="22" width="84" height="8" fill="${INK}" opacity=".9"/><rect x="8" y="125" width="84" height="8" fill="${INK}" opacity=".9"/>
   <circle cx="50" cy="78" r="22" fill="none" stroke="${INK}" stroke-width="4"/><path d="M28 78 H72" stroke="${INK}" stroke-width="4"/></svg></div>`;
 const grid = (x, y, w, n, hit) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;display:grid;grid-template-columns:repeat(${Math.sqrt(n)},1fr);gap:8px;z-index:2">${Array.from({ length: n }, (_, i) => `<div style="aspect-ratio:1;border-radius:6px;${i === hit ? `background:${SUN};outline:4px solid ${INK};box-shadow:6px 6px 0 ${SHADOW}` : 'background:rgba(196,181,253,.16)'}"></div>`).join('')}</div>`;
+// The cover as a dictionary page (TanPib, 16/12/2026: « La première slide il doit
+// y avoir un aspect "dictionnaire" vu qu'on est sur du lexique »): a stack of
+// paper, a running head, the headword under a highlighter stroke, its phonetics
+// and part of speech, numbered definitions, « Voir aussi » with the episode's
+// words, and a thumb index cut into the edge. The phonetics use DejaVu Sans: the
+// web fonts are Latin subsets without the IPA letters.
+const DICO_TABS = ['A B', 'C D', 'E G', 'H K', 'L N', 'O Q', 'R S', 'T Z'];
+const dico = (o) => {
+  const X = 105, Y = o.top || 290, W = 850, H = o.h || 750, hl = o.color || SUN, DK = '#2A2238', size = o.size || 132;
+  const l0 = o.word.normalize('NFD')[0].toUpperCase();
+  const tab = DICO_TABS.findIndex((t) => { const [a, b] = t.split(' '); return l0 >= a && l0 <= b; });
+  const sheet = (dx, dy, fill, z, extra = '') => `<div class="abs" style="left:${X + dx}px;top:${Y + dy}px;width:${W}px;height:${H}px;border:6px solid ${INK};border-radius:30px;background:${fill};transform:rotate(-1.5deg);z-index:${z};${extra}">`;
+  const tabs = DICO_TABS.map((t, i) => `<div class="abs" style="left:${W - 86}px;top:${92 + i * 80}px;width:120px;height:64px;border-radius:32px;background:${i === tab ? hl : DK}"><div class="ui" style="position:absolute;left:16px;top:0;line-height:64px;font-size:20px;color:${i === tab ? DARK : 'rgba(245,242,251,.85)'}">${t.replace(' ', '‑')}</div></div>`).join('');
+  return `${sheet(24, 22, '#B3A9CC', 2, `box-shadow:12px 12px 0 ${SHADOW}`)}</div>${sheet(12, 11, '#D9D2E8', 3)}</div>
+  ${sheet(0, 0, '#F6F4FA', 4, `overflow:hidden;color:${DARK}`)}
+    ${tabs}
+    <div class="abs" style="left:56px;right:130px;top:34px">
+      <div class="lab" style="display:flex;justify-content:space-between;font-size:20px;color:${VIOLET}"><span>${o.word.toUpperCase()}</span><span>${o.run}</span></div>
+      <div style="height:3px;background:${DARK};opacity:.18;margin-top:12px"></div>
+      <div style="margin-top:${o.gap || 18}px;white-space:nowrap"><span class="h" style="position:relative;display:inline-block;font-size:${size}px;letter-spacing:-2px;padding:0 12px;margin-left:-12px"><span style="position:absolute;left:0;right:0;bottom:6%;height:42%;background:${hl};transform:skewX(-8deg) rotate(-1deg);border-radius:6px"></span><span style="position:relative">${o.word}</span></span></div>
+      <div style="display:flex;align-items:baseline;gap:22px;margin-top:14px"><span style="font-family:'DejaVu Sans';font-size:36px;color:${VIOLET}">${o.phon}</span><span class="ui" style="font-size:34px;color:${VIOLET}">${o.cat}</span></div>
+      <div style="font-family:Exo;font-weight:600;font-size:28px;color:#6B6380;margin-top:6px">${o.ety}</div>
+      ${o.defs.map((d, i) => `<div style="display:flex;gap:16px;margin-top:${i ? 12 : 24}px;font-family:Exo;font-weight:600;font-size:35px;line-height:1.26"><span class="ui" style="color:${VIOLET}">${i + 1}.</span><span>${d}</span></div>`).join('')}
+      <div style="height:3px;background:${DARK};opacity:.12;margin-top:28px"></div>
+      <div class="lab" style="font-size:20px;color:${VIOLET};margin-top:20px">VOIR AUSSI</div>
+      <div class="ui" style="font-size:31px;line-height:1.4;margin-top:8px">${o.see.join(', ')}.</div>
+    </div>
+  </div>`;
+};
 const WORDS = [
   ['PSA 10', card('assets/record-black-lotus.jpg', 90, 380, 380, -4, 2, { pos: 'center 20%' }), 'La note maximale de PSA. Elle authentifie la carte, la note de 1 à 10 (centrage, coins, bords, surface) et la scelle dans un boîtier numéroté.', 'Exemple : Black Lotus (Magic), PSA 10. Source : psacard.com, barème de notation.'],
   ['Alt art', card('assets/carte-ectoplasma-vmax-swsh8-271.jpg', 90, 380, 380, -4), 'Une autre illustration d’une carte qui existe déjà, souvent sur toute la carte. Même nom, même effet en jeu.', 'Exemple : Ectoplasma VMAX, Poing de Fusion 271/264. Source : snkrdunk.com.'],
@@ -24,10 +53,12 @@ const WORDS = [
   ['Enchantée', card('assets/carte-elsa-enchantee-tfc-207.avif', 90, 380, 380, -4), 'La rareté la plus haute d’un booster Lorcana : une illustration sans bord, en foil arc‑en‑ciel.', 'Exemple : Elsa, Esprit de l’Hiver, Premier Chapitre 207/204. Pas de taux officiel : de 1 sur 48 à 1 sur 96 boosters selon les relevés de joueurs. Sources : lorcast.com, dexerto.com.'],
 ];
 carousel([
-  ['1-couverture', `${ghosts([[90, 300, 80, -6], [920, 340, 90, 8]])}${track(0, 1110, .45)}${head('LEXIQUE TCG', 'all')}
-    <div class="abs h" style="left:0;top:330px;width:1080px;text-align:center;font-size:130px">Ça veut<br>dire quoi ?</div>
-    <div class="abs h acc" style="left:0;top:650px;width:1080px;text-align:center;font-size:70px">7 mots pour parler<br>comme un collectionneur.</div>
-    <div class="abs mut" style="left:0;top:900px;width:1080px;text-align:center;font-weight:600;font-size:36px">Enregistre-le pour ne plus jamais être perdu.</div>
+  ['1-couverture', `${track(0, 1182, .2)}${head('LEXIQUE TCG', 'all')}
+    <div class="abs h" style="left:0;top:150px;width:1080px;text-align:center;font-size:100px">Ça veut dire quoi ?</div>
+    ${dico({ word: 'lexique', run: '7 MOTS', phon: '[lɛk.sik]', cat: 'n. m.', ety: 'Du grec lexikon, de lexis, « mot ».',
+      defs: ['L’ensemble des mots d’une activité.', 'Ici&nbsp;: 7 mots pour parler comme un collectionneur.'],
+      see: ['PSA 10', 'alt art', 'illustration spéciale rare', 'chase', 'taux de tirage', 'scellé', 'enchantée'] })}
+    <div class="abs mut" style="left:0;top:1106px;width:1080px;text-align:center;font-weight:600;font-size:36px">Enregistre-le pour ne plus jamais être perdu.</div>
     <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
     <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
   ...WORDS.map(([w, visual, def, ex], i) => [`${i + 2}-${w.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, '').replace(/ +/g, '-')}`,

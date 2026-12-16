@@ -28,6 +28,35 @@ const CT = (img, x, y, w, r, z = 3) => card(`assets/${img}`, x, y, w, r, z, { h:
 // The "1st Edition" line, cropped from the scan itself (never redrawn).
 const zoomEd = (img, iw, ih, [cx, cy, cw, chh], x, y, w) => { const s = w / cw; return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${Math.round(chh * s)}px;border:7px solid ${INK};border-radius:20px;box-shadow:12px 12px 0 ${SHADOW};background:url(assets/${img}) ${-cx * s}px ${-cy * s}px/${iw * s}px ${ih * s}px no-repeat;z-index:5"></div>`; };
 const deckStack = [0, 1, 2, 3].map((i) => back('yugioh', 70 + i * 34, 420 + i * 22, 300, -10 + i * 5, 2 + i)).join('');
+// The cover as a dictionary page (TanPib, 16/12/2026: « La première slide il doit
+// y avoir un aspect "dictionnaire" vu qu'on est sur du lexique »): a stack of
+// paper, a running head, the headword under a highlighter stroke, its phonetics
+// and part of speech, numbered definitions, « Voir aussi » with the episode's
+// words, and a thumb index cut into the edge. The phonetics use DejaVu Sans: the
+// web fonts are Latin subsets without the IPA letters.
+const DICO_TABS = ['A B', 'C D', 'E G', 'H K', 'L N', 'O Q', 'R S', 'T Z'];
+const dico = (o) => {
+  const X = 105, Y = o.top || 290, W = 850, H = o.h || 750, hl = o.color || SUN, DK = '#2A2238', size = o.size || 132;
+  const l0 = o.word.normalize('NFD')[0].toUpperCase();
+  const tab = DICO_TABS.findIndex((t) => { const [a, b] = t.split(' '); return l0 >= a && l0 <= b; });
+  const sheet = (dx, dy, fill, z, extra = '') => `<div class="abs" style="left:${X + dx}px;top:${Y + dy}px;width:${W}px;height:${H}px;border:6px solid ${INK};border-radius:30px;background:${fill};transform:rotate(-1.5deg);z-index:${z};${extra}">`;
+  const tabs = DICO_TABS.map((t, i) => `<div class="abs" style="left:${W - 86}px;top:${92 + i * 80}px;width:120px;height:64px;border-radius:32px;background:${i === tab ? hl : DK}"><div class="ui" style="position:absolute;left:16px;top:0;line-height:64px;font-size:20px;color:${i === tab ? DARK : 'rgba(245,242,251,.85)'}">${t.replace(' ', '‑')}</div></div>`).join('');
+  return `${sheet(24, 22, '#B3A9CC', 2, `box-shadow:12px 12px 0 ${SHADOW}`)}</div>${sheet(12, 11, '#D9D2E8', 3)}</div>
+  ${sheet(0, 0, '#F6F4FA', 4, `overflow:hidden;color:${DARK}`)}
+    ${tabs}
+    <div class="abs" style="left:56px;right:130px;top:34px">
+      <div class="lab" style="display:flex;justify-content:space-between;font-size:20px;color:${VIOLET}"><span>${o.word.toUpperCase()}</span><span>${o.run}</span></div>
+      <div style="height:3px;background:${DARK};opacity:.18;margin-top:12px"></div>
+      <div style="margin-top:${o.gap || 18}px;white-space:nowrap"><span class="h" style="position:relative;display:inline-block;font-size:${size}px;letter-spacing:-2px;padding:0 12px;margin-left:-12px"><span style="position:absolute;left:0;right:0;bottom:6%;height:42%;background:${hl};transform:skewX(-8deg) rotate(-1deg);border-radius:6px"></span><span style="position:relative">${o.word}</span></span></div>
+      <div style="display:flex;align-items:baseline;gap:22px;margin-top:14px"><span style="font-family:'DejaVu Sans';font-size:36px;color:${VIOLET}">${o.phon}</span><span class="ui" style="font-size:34px;color:${VIOLET}">${o.cat}</span></div>
+      <div style="font-family:Exo;font-weight:600;font-size:28px;color:#6B6380;margin-top:6px">${o.ety}</div>
+      ${o.defs.map((d, i) => `<div style="display:flex;gap:16px;margin-top:${i ? 12 : 24}px;font-family:Exo;font-weight:600;font-size:35px;line-height:1.26"><span class="ui" style="color:${VIOLET}">${i + 1}.</span><span>${d}</span></div>`).join('')}
+      <div style="height:3px;background:${DARK};opacity:.12;margin-top:28px"></div>
+      <div class="lab" style="font-size:20px;color:${VIOLET};margin-top:20px">VOIR AUSSI</div>
+      <div class="ui" style="font-size:31px;line-height:1.4;margin-top:8px">${o.see.join(', ')}.</div>
+    </div>
+  </div>`;
+};
 const WORDS = [
   ['Main Deck', deckStack, 'Le deck principal, celui où tu pioches&nbsp;: de 40 à 60 cartes, monstres, Magies et Pièges.', 'Règles officielles de Konami (yugioh-card.com). Le Side Deck, lui, compte jusqu’à 15 cartes de rechange.'],
   ['Extra Deck', CT('ygo-lx-baronne-ra01.jpg', 58, 380, 280, -8, 3) + CT('ygo-lx-accesscode-etco.jpg', 232, 560, 280, 6, 4), 'Jusqu’à 15 cartes à part&nbsp;: les monstres Fusion, Synchro, Xyz et Lien. On ne les pioche pas, on les invoque depuis là.', 'Exemples&nbsp;: Baronne de Fleur (Synchro, RA01-EN034) et Accècodeur Bavard (Lien, ETCO-EN046). Règles&nbsp;: Konami.'],
@@ -39,10 +68,10 @@ const WORDS = [
 ];
 const N = WORDS.length;
 carousel([
-  ['1-couverture', `${ghosts([[90, 300, 80, -6], [920, 340, 90, 8]])}${track(0, 1110, .45)}${head('LEXIQUE TCG · ÉPISODE 3', 'yugioh')}
-    <div class="abs h" style="left:0;top:330px;width:1080px;text-align:center;font-size:120px">Les mots<br>de Yu-Gi-Oh!</div>
-    <div class="abs h" style="left:0;top:650px;width:1080px;text-align:center;font-size:66px;color:${YG}">${N} mots pour suivre<br>une partie ou une collection.</div>
-    <div class="abs mut" style="left:0;top:900px;width:1080px;text-align:center;font-weight:600;font-size:36px">Enregistre-le avant ton prochain duel.</div>
+  ['1-couverture', `${track(0, 1182, .2)}${head('LEXIQUE TCG · ÉPISODE 3', 'yugioh')}
+    <div class="abs h" style="left:0;top:156px;width:1080px;text-align:center;font-size:90px">Les mots de Yu-Gi-Oh!</div>
+    ${dico({ word: 'duelliste', color: YG, run: `${N} MOTS`, phon: '[dɥe.list]', cat: 'n. m. et f.', ety: 'De duel.', defs: ['Joueur ou joueuse de Yu-Gi-Oh!&nbsp;: on n’y fait pas une partie, on fait un duel.', `Ici&nbsp;: ${N}&nbsp;mots pour suivre un duel ou une collection.`], see: ['Main Deck', 'Extra Deck', 'staple', 'handtrap', 'Quarter Century', 'Starlight', '1re édition'] })}
+    <div class="abs mut" style="left:0;top:1106px;width:1080px;text-align:center;font-weight:600;font-size:36px">Enregistre-le avant ton prochain duel.</div>
     <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
     <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
   ...WORDS.map(([w, visual, def, ex], i) => [`${i + 2}-${w.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, '').replace(/ +/g, '-')}`,

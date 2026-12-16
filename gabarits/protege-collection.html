@@ -12,12 +12,35 @@ const sleeve = (x, y, w, r, game, layers) => `<div class="abs" style="left:${x}p
   ${layers.map(([pad, color, label], i) => `<div class="abs" style="left:${-pad}px;top:${-pad}px;width:${w + 2 * pad}px;height:${w * 1.4 + 2 * pad}px;border:5px solid ${color};border-radius:${18 + pad / 2}px;background:${color}22;z-index:${3 + i}"></div>
   <div class="abs lab" style="left:${w + 70}px;top:${40 + i * 80}px;white-space:nowrap;font-size:24px;color:${color};z-index:9">${label}</div>`).join('')}</div>`;
 const tip = (y, h, text, fill, r = 1) => st(70, y, 940, h, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 46px;font-size:36px;line-height:1.3;color:${DARK}">${text}</div>`, { fill, r, z: 3 });
+// The cover shows protection at first glance (TanPib, 16/12/2026: « on a pas
+// l'aspect "protection" sur la première slide »): a card (the app's own back) in
+// its soft sleeve, slid into a rigid toploader, a binder page behind, and a
+// shield sticker drawn in our style. Each object carries its name.
+const shield = (x, y, s, fill, r = 0) => `<svg class="abs" width="${s}" height="${s * 1.12}" viewBox="0 0 100 112" style="left:${x}px;top:${y}px;overflow:visible;transform:rotate(${r}deg);filter:drop-shadow(12px 12px 0 ${SHADOW});z-index:6">
+  <path d="M50 5 L90 19 L90 52 Q90 86 50 106 Q10 86 10 52 L10 19 Z" fill="${fill}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M50 16 L80 26.5 L80 52 Q80 78 50 94 Z" fill="#fff" opacity=".22"/>
+  <path d="M31 55 L45 69 L71 41" fill="none" stroke="${DARK}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+// A toploader: thick clear rigid case with its thumb notch, a sleeved card inside.
+const toploader = (x, y, w, game, r) => { const h = w * 1.36, cw = w - 64, ch = cw * 1.4;
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);z-index:4">
+  <div class="abs" style="inset:0;border:6px solid ${INK};border-radius:22px;background:rgba(196,181,253,.20);box-shadow:14px 14px 0 ${SHADOW}"></div>
+  <div class="abs" style="left:${w / 2 - 34}px;top:-2px;width:68px;height:24px;border-radius:0 0 34px 34px;background:#131020;border:6px solid ${INK};border-top:none"></div>
+  <div class="abs" style="left:24px;top:30px;width:${cw + 16}px;height:${ch + 26}px;border:4px solid ${VSOFT};border-radius:14px;background:rgba(196,181,253,.16)"></div>
+  ${back(game, 32, 50, cw, 0, 2)}
+  <div class="abs" style="left:-6px;top:${h * .18}px;width:${w + 12}px;height:46px;background:rgba(255,255,255,.22);transform:rotate(-28deg);z-index:3"></div>
+  <div class="abs" style="left:-6px;top:${h * .18 + 64}px;width:${w + 12}px;height:16px;background:rgba(255,255,255,.18);transform:rotate(-28deg);z-index:3"></div></div>`; };
+// A nine-pocket binder page holding card backs.
+const binderPage = (x, y, w, games, r) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;padding:20px 20px 20px 54px;border:6px solid ${INK};border-radius:26px;background:#1D1730;box-shadow:14px 14px 0 ${SHADOW};display:grid;grid-template-columns:repeat(3,1fr);gap:12px;transform:rotate(${r}deg);z-index:2">
+  ${[0, 1, 2].map((i) => `<div class="abs" style="left:18px;top:${70 + i * ((w * 1.25 - 140) / 2)}px;width:20px;height:20px;border-radius:50%;background:#131020;border:4px solid ${INK}"></div>`).join('')}
+  ${games.map((g) => `<div style="aspect-ratio:.714;border-radius:10px;overflow:hidden;border:3px solid rgba(255,255,255,.55)"><img src="assets/dos-${g}.svg" style="width:100%;height:100%;object-fit:cover;display:block"></div>`).join('')}</div>`;
 carousel([
-  ['1-couverture', `${ghosts([[90, 330, 80, -6], [930, 340, 80, 8]])}${deco([['sapin', 70, 150, 110, -6], ['cadeau', 890, 155, 100, 8]])}${track(0, 1130, .45)}${head('PROTÈGE TA COLLECTION', 'all')}
-    ${back('pokemon', 260, 190, 200, -9, 2)}${back('lorcana', 440, 170, 200, 3, 3)}${back('onepiece', 620, 200, 200, 11, 2)}
-    <div class="abs h" style="left:0;top:530px;width:1080px;text-align:center;font-size:110px">Tes cartes<br>de Noël,</div>
-    <div class="abs h acc" style="left:0;top:770px;width:1080px;text-align:center;font-size:84px">protège-les.</div>
-    <div class="abs mut" style="left:0;top:920px;width:1080px;text-align:center;font-weight:600;font-size:36px">5 gestes simples. Enregistre-le.</div>
+  ['1-couverture', `${deco([['sapin', 62, 560, 110, -6]])}${track(0, 1140, .35)}${head('PROTÈGE TA COLLECTION', 'all')}
+    ${binderPage(575, 205, 350, ['lorcana', 'onepiece', 'magic', 'yugioh', 'pokemon', 'dragonball', 'starwarsunlimited', 'wow', 'lorcana'], 7)}
+    ${toploader(225, 175, 330, 'pokemon', -6)}
+    ${shield(455, 420, 200, DONE, 6)}
+    <div class="abs h" style="left:0;top:720px;width:1080px;text-align:center;font-size:104px">Tes cartes de Noël,</div>
+    <div class="abs h acc" style="left:0;top:840px;width:1080px;text-align:center;font-size:88px">protège-les.</div>
+    <div class="abs mut" style="left:0;top:975px;width:1080px;text-align:center;font-weight:600;font-size:36px">Pochette, étui rigide, classeur&nbsp;: 5 gestes simples.</div>
     <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
     <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
   ['2-pochette-et-etui', `${track(1, 805, .25)}${head('1 · LA BASE', 'all')}

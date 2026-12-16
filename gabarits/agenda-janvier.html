@@ -72,12 +72,39 @@ const LATER = [
   ['starwarsunlimited', 'Legacy of Skywalker', 'En février, le jour n’est pas encore&nbsp;annoncé', null],
   ['wow', 'Pas de nouvelle extension', 'Le jeu ne sort plus de cartes depuis 2013&nbsp;: place aux collectionneurs', null],
 ];
+// The cover as a real wall calendar (TanPib, 16/12/2026: « La première planche
+// est affreuse, je préfèrerais un vrai agenda (calendrier) »): spiral rings, the
+// month in a coloured band, the weekdays, every day of the month, and each
+// release day stickered with its game's colour (split when several games share
+// it; BoostZ in the brand gradient). ev: [[day, game], …]; weeks start on Monday.
+const agendaCover = (o) => {
+  const X = 95, Y = o.top || 205, W = 890, HB = 150, PAD = 26, CW = (W - 12 - 2 * PAD) / 7;
+  const first = (new Date(o.year, o.month - 1, 1).getDay() + 6) % 7, days = new Date(o.year, o.month, 0).getDate();
+  const rows = Math.ceil((first + days) / 7), RH = rows > 5 ? 84 : 100, H = HB + PAD + 50 + rows * RH + PAD;
+  const fillOf = (gs) => { if (gs.includes('boostz')) return 'linear-gradient(135deg,#FF4FA0 0%,#8B3DFF 55%,#3AA9FF 100%)';
+    const cs = gs.map((g) => GAMES[g][1]); return cs.length === 1 ? cs[0] : `conic-gradient(${cs.map((c, i) => `${c} ${i * 360 / cs.length}deg ${(i + 1) * 360 / cs.length}deg`).join(',')})`; };
+  let cells = ['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((d, i) => `<div class="abs lab" style="left:${PAD + i * CW}px;top:${HB + PAD}px;width:${CW}px;text-align:center;font-size:26px;color:${VIOLET}">${d}</div>`).join('');
+  for (let d = 1; d <= days; d++) {
+    const k = first + d - 1, cx = PAD + (k % 7) * CW, cy = HB + PAD + 50 + Math.floor(k / 7) * RH;
+    const gs = [...new Set(o.ev.filter((e) => e[0] === d).map((e) => e[1]))], D = RH - 14;
+    cells += gs.length
+      ? `<div class="abs" style="left:${cx + (CW - D) / 2}px;top:${cy + 7}px;width:${D}px;height:${D}px;border-radius:50%;background:${fillOf(gs)};border:5px solid ${DARK};box-shadow:6px 6px 0 ${DARK};display:flex;align-items:center;justify-content:center"><span class="ui" style="font-size:38px;color:${gs.includes('boostz') ? '#fff' : DARK}">${d}</span></div>`
+      : `<div class="abs ui" style="left:${cx}px;top:${cy}px;width:${CW}px;height:${RH}px;line-height:${RH}px;text-align:center;font-size:34px;color:rgba(26,20,36,.42)">${d}</div>`;
+  }
+  const rings = Array.from({ length: 8 }, (_, i) => `<div class="abs" style="left:${X + 70 + i * ((W - 140 - 30) / 7)}px;top:${Y - 34}px;width:30px;height:74px;border-radius:15px;background:${INK};border:5px solid ${SHADOW};z-index:6"></div>`).join('');
+  return `<div class="abs" style="left:${X + 16}px;top:${Y + 14}px;width:${W}px;height:${H}px;border:6px solid ${INK};border-radius:30px;background:#C9C0DD;z-index:2;box-shadow:12px 12px 0 ${SHADOW}"></div>
+  <div class="abs" style="left:${X}px;top:${Y}px;width:${W}px;height:${H}px;border:6px solid ${INK};border-radius:30px;background:#F6F4FA;overflow:hidden;z-index:3">
+    <div class="abs" style="left:0;top:0;right:0;height:${HB}px;background:${o.color || SUN};border-bottom:6px solid ${INK}"></div>
+    ${Array.from({ length: 8 }, (_, i) => `<div class="abs" style="left:${70 + i * ((W - 140 - 30) / 7) + 3}px;top:22px;width:24px;height:24px;border-radius:50%;background:${SHADOW}"></div>`).join('')}
+    <div class="abs h" style="left:${PAD + 14}px;top:${HB - 104}px;font-size:96px;color:${DARK}">${o.title}</div>
+    <div class="abs h" style="right:${PAD + 14}px;top:${HB - 74}px;font-size:56px;color:${DARK};opacity:.55">${o.year}</div>
+    ${cells}
+  </div>${rings}${o.keys ? `<div class="abs" style="left:0;top:${Y + H + 38}px;width:1080px;display:flex;justify-content:center;gap:18px">${o.keys.map((g) => g === 'boostz' ? `<img src="assets/icone-app.png" style="width:66px;height:66px;border-radius:16px;border:4px solid ${INK};box-shadow:8px 8px 0 ${SHADOW}">` : emblemDisc(g, 66)).join('')}</div>` : ''}`;
+};
 carousel([
-  ['1-couverture', `${ghosts([[90, 600, 70, -6], [930, 580, 70, 8]])}${track(0, 1140, .4)}${head('L’AGENDA TCG', 'all')}
-    <div class="abs h" style="left:0;top:270px;width:1080px;text-align:center;font-size:150px">Janvier</div>
-    <div class="abs h" style="left:0;top:450px;width:1080px;text-align:center;font-size:76px;color:${SUN}">dans les TCG</div>
-    <div class="abs" style="left:0;top:640px;width:1080px;display:flex;justify-content:center;gap:22px">${['pokemon', 'dragonball', 'yugioh', 'onepiece', 'magic'].map((g) => emblemDisc(g, 110)).join('')}</div>
-    <div class="abs mut" style="left:0;top:830px;width:1080px;text-align:center;font-weight:600;font-size:38px">9 dates dans 5 jeux, et le 14, c’est nous.<br>Enregistre-le pour ne rien rater.</div>
+  ['1-couverture', `${head('L’AGENDA TCG', 'all')}
+    ${agendaCover({ year: 2027, month: 1, title: 'Janvier', ev: EV.map((e) => [e[0], e[1]]).concat(CAL_EXTRA), keys: ['pokemon', 'dragonball', 'yugioh', 'onepiece', 'magic', 'boostz'] })}
+    <div class="abs mut" style="left:0;top:1098px;width:1080px;text-align:center;font-weight:600;font-size:36px;line-height:1.3">9 dates dans 5 jeux, et le 14, c’est nous.<br>Enregistre-le pour ne rien rater.</div>
     <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div><div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
   ...WEEKS.map(([w, evs], i) => [`${i + 2}-semaine-${i + 1}`, `${head(`L’AGENDA · ${w.toUpperCase()}`, 'all')}
     ${rows(evs)}${SRC}`]),
