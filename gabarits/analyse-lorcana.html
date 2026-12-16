@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ analyse de carte Lorcana</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// « Analyse de carte » (type 1), Lorcana episode, 23/12/2026 10:00: Mickey
+// Mouse, Le meilleur de la ville, the iconic 241/204 of Hyperia City (chapter
+// 14, the current chapter on 16/12/2026), copied from analyse-de-carte.html
+// and redrawn with the shared sticker helpers. A Lorcana post: filled blocks
+// take Lorcana's colour.
+// Figures (all real, read on 16/12/2026):
+// - Cote: the app's own (CardPrice lorcana, language '', source tcgcsv):
+//   TCGplayer market price of the English edition, 1 900,99 $ = 1 771,17 €,
+//   updated 16/12/2026 09:12 UTC (the app converts at the ECB rate of 15/12,
+//   0,93171). CatalogPriceHistory holds no record for this card, so the curve
+//   has two points: this one and our own record of 25/10/2026 (TCGplayer via
+//   tcgcsv, build 25/10 20:05 UTC, donnees/sets/lorcana-hyperia-city-2026-10-26.json):
+//   2 400,98 $, converted at the ECB rate of 23/10 (last before 25/10).
+// - The same Mickey in super rare (« très rare » in French), 23/204: 6,16 €
+//   in the app (CardPrice, 16/12).
+// - Pull rate: Ravensburger publishes none. Estimate: 4 iconics in 6 336 packs
+//   (The Deck Box's count, quoted by NerdSnack, 2026), about 1 in 1 600; two
+//   iconics in Hyperia City, so about 1 in 3 200 for Mickey if both come out
+//   as often. Booster box of 24 packs: 133,92 $ (TCGplayer market price,
+//   our sealed record of 02/12/2026, donnees/scelles/2026-12-02.json, product 706239).
+// - Iconic is Lorcana's top rarity since chapter 9, Fabuleux (05/09/2025),
+//   per Ravensburger's announcement (disneylorcana.com, May 2025).
+// Scans: the French one from Ravensburger's card API (the app's image), the
+// English one from TCGplayer.
+window.PUB = '2026-12-23';
+const GAME = 'lorcana', GC = GAMES[GAME][1];
+const IMG_FR = 'assets/carte-hyperia-241-mickey-fr.jpg', IMG_EN = 'assets/carte-hyperia-241-mickey.jpg', IMG_TR = 'assets/carte-hyperia-023-mickey-fr.jpg';
+const NOW = { eur: 1771.17, usd: 1900.99, le: '16/12/2026' };
+const [d0, r0] = tauxDu('2026-10-25'), THEN = { usd: 2400.98, eur: eurDu(2400.98, '2026-10-25'), le: '25/10/2026' };
+const DROP = Math.round((NOW.eur / THEN.eur - 1) * 100);
+const TRES_RARE = 6.16, TIMES_TR = Math.round(NOW.eur / TRES_RARE);
+const PER_ICONIC = 6336 / 4, PACKS = 2 * PER_ICONIC, BOX_USD = 133.92, BOX_EUR = eurDu(BOX_USD, '2026-12-02');
+const BOXES = Math.round(PACKS / 24), HUNT = BOXES * BOX_EUR, TIMES = Math.round(HUNT / NOW.eur);
+const MISS = Math.round(Math.pow(1 - 1 / PACKS, PACKS) * 100);
+const e0 = (v) => Math.round(v).toLocaleString('fr-FR').replace(/\u202f/g, ' ') + ' €', nb = (v) => Math.round(v).toLocaleString('fr-FR').replace(/\u202f/g, '\u00a0');
+const ec = (v) => v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €';
+const frR = (r) => String(r).replace('.', ',');
+const SRC_COTE = `Cote de l’appli BoostZ : prix du marché TCGplayer de la version anglaise (1 900,99 $), relevé le 16/12/2026, au taux BCE du 15/12 (1 $ = 0,93171 €). 25/10/2026 : 2 400,98 $, relevé BoostZ (TCGplayer via tcgcsv), au taux BCE du ${d0.slice(8, 10)}/${d0.slice(5, 7)} (${frR(r0)} €). Image : TCGplayer.`;
+const SRC_TAUX = `Estimation : 4 iconiques en 6 336 boosters (comptage de The Deck Box, cité par NerdSnack, 2026) ; Ravensburger ne publie pas les taux. 2 iconiques dans le set, en supposant qu’elles sortent aussi souvent l’une que l’autre. Display de 24 boosters : 133,92 $ (TCGplayer, relevé BoostZ du 02/12/2026), soit ${ec(BOX_EUR)} au taux BCE.`;
+const SRC_TR = 'Cotes de l’appli BoostZ, prix du marché TCGplayer des versions anglaises, le 16/12/2026. Raretés : annonce de Ravensburger (disneylorcana.com, mai 2025). Images : Ravensburger.';
+const SRC_VERDICT = `${TIMES} × : ${BOXES} displays × ${ec(BOX_EUR)} ≈ ${e0(HUNT)}, face à ${ec(NOW.eur)}. ${MISS} % : probabilité de ne pas l’avoir après ${nb(PACKS)} boosters, avec l’estimation d’1 sur ${nb(PACKS)}.`;
+const S = [];
+
+// 1 - Cover: the French card stuck on, its name, the question.
+S.push(['a1-couverture', `${ghosts([[70, 330, 80, -6], [930, 800, 90, 8]])}${track(0, 520, .45)}${head('ANALYSE DE CARTE', GAME, 'Hyperia City')}
+  ${card(IMG_FR, 305, 160, 470, -4)}
+  ${st(690, 230, 330, 110, `<div class="ui" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:34px;color:${DARK}">Iconique</div>`, { fill: GC, r: 7, z: 3 })}
+  <div class="abs h" style="left:0;top:870px;width:1080px;text-align:center;font-size:96px">Mickey Mouse</div>
+  <div class="abs mut" style="left:0;top:982px;width:1080px;text-align:center;font-weight:600;font-size:34px">Le meilleur de la ville · 241/204</div>
+  <div class="abs h" style="left:0;top:1062px;width:1080px;text-align:center;font-size:76px">Elle vaut <span style="color:${GC}">combien&nbsp;?</span></div>
+  <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+  <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`]);
+
+// 2 - The cote: one big price, its language, then the two real records as a two-point line.
+const CW = 860, CH = 330, cx = (i) => 120 + i * (CW - 240), lo = 1500, hi = 2300, cy = (v) => 50 + (CH - 110) * (1 - (v - lo) / (hi - lo));
+S.push(['a2-la-cote', `${ghosts([[930, 1080, 70, 6]])}${track(1, 668, .15)}${head('LA COTE', GAME, 'Hyperia City')}
+  ${card(IMG_EN, 70, 180, 300, -5)}
+  ${st(420, 185, 590, 330, `<div style="padding:32px 40px"><div class="lab mut" style="font-size:21px;letter-spacing:3px">VERSION ANGLAISE · LE 16/12</div><div class="h" style="font-size:124px;margin-top:10px;white-space:nowrap">${e0(NOW.eur)}</div><div class="ui mut" style="font-size:26px;font-weight:600;margin-top:6px">prix du marché TCGplayer</div></div>`, { r: 2, z: 3 })}
+  ${st(70, 720, 940, 470, `<div style="padding:26px 40px 0"><div class="lab mut" style="font-size:21px;letter-spacing:3px">VERSION ANGLAISE · DU 25/10 AU 16/12</div></div>
+    <svg width="${CW}" height="${CH}" style="display:block;margin:10px 0 0 34px">
+      <line x1="${cx(0)}" x2="${cx(1)}" y1="${CH - 40}" y2="${CH - 40}" stroke="#2A2140" stroke-width="3"/>
+      <line x1="${cx(0)}" x2="${cx(1)}" y1="${cy(THEN.eur)}" y2="${cy(NOW.eur)}" stroke="${PINK}" stroke-width="8" stroke-linecap="round"/>
+      ${[[0, THEN], [1, NOW]].map(([i, p]) => `<circle cx="${cx(i)}" cy="${cy(p.eur)}" r="14" fill="${i ? PINK : INK}" stroke="${INK}" stroke-width="4"/>
+        <text x="${cx(i)}" y="${cy(p.eur) - 34}" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="50" fill="${INK}">${e0(p.eur)}</text>
+        <text x="${cx(i)}" y="${CH - 4}" text-anchor="middle" font-family="DM Sans" font-weight="700" font-size="26" fill="#A8A2B8">${p.le.slice(0, 5)}</text>`).join('')}
+    </svg>`, { r: -1, z: 3 })}
+  ${disc(830, 420, 200, PINK, `<div style="text-align:center;color:${DARK}"><div class="h" style="font-size:68px;line-height:1">${String(DROP).replace('-', '−')}&nbsp;%</div><div class="ui" style="font-size:21px;margin-top:6px;line-height:1.15">depuis<br>le 25/10</div></div>`, 6)}
+  ${src(SRC_COTE)}`]);
+
+// 3 - Rarity: 132 booster boxes, one lit; what the hunt costs against the card alone.
+const box = (lit) => `<svg width="44" height="44" viewBox="0 0 100 100" style="display:block"><path d="M22 36 L38 22 L80 22 L64 36 Z" fill="${lit ? INK : 'rgba(196,181,253,.22)'}"/><path d="M64 36 L80 22 L80 66 L64 80 Z" fill="${lit ? '#9FE7E1' : 'rgba(196,181,253,.12)'}"/><rect x="22" y="36" width="42" height="44" rx="5" fill="${lit ? GC : '#2A2140'}" stroke="${lit ? INK : 'rgba(196,181,253,.3)'}" stroke-width="${lit ? 5 : 2}"/></svg>`;
+S.push(['a3-la-rarete', `${track(2, 1225, .06)}${head('LA RARETÉ', GAME, 'Hyperia City')}
+  <div class="abs h" style="left:0;top:150px;width:1080px;text-align:center;font-size:100px">1 booster<br><span style="color:${GC}">sur 3 200.</span></div>
+  <div class="abs mut" style="left:0;top:385px;width:1080px;text-align:center;font-weight:600;font-size:34px">Environ. Et il n’y a que 2 iconiques dans le set.</div>
+  <div class="abs" style="left:190px;top:455px;width:700px;display:grid;grid-template-columns:repeat(12,1fr);justify-items:center;row-gap:0;z-index:2">${Array.from({ length: BOXES }, (_, i) => `<div style="${i === 77 ? `filter:drop-shadow(5px 5px 0 ${SHADOW});transform:scale(1.5) rotate(-6deg);position:relative;z-index:3` : ''}">${box(i === 77)}</div>`).join('')}</div>
+  <div class="abs ui" style="left:0;top:950px;width:1080px;text-align:center;font-size:28px;color:${VSOFT}">${BOXES} displays de 24 boosters, en moyenne, pour une Mickey</div>
+  ${st(70, 1010, 450, 160, `<div style="padding:22px 30px"><div class="lab mut" style="font-size:18px;letter-spacing:2px;white-space:nowrap">POUR LA TIRER, EN MOYENNE</div><div class="h" style="font-size:62px;margin-top:6px;white-space:nowrap">≈ ${e0(Math.round(HUNT / 100) * 100)}</div></div>`, { r: -2, z: 3 })}
+  ${st(560, 1010, 450, 160, `<div style="padding:22px 30px;color:${DARK}"><div class="lab" style="font-size:18px;letter-spacing:2px;white-space:nowrap">POUR L’ACHETER, SEULE</div><div class="h" style="font-size:62px;margin-top:6px;white-space:nowrap">${e0(NOW.eur)}</div></div>`, { fill: GC, r: 2, z: 3 })}
+  <div class="src" style="font-size:17px;bottom:20px">${SRC_TAUX}</div>`]);
+
+// 4 - Why it is sought: the same Mickey in « très rare » costs a few euros.
+S.push(['a4-pourquoi', `${track(3, 1224, .05)}${head('POURQUOI ELLE EST RECHERCHÉE', GAME)}
+  <div class="abs h" style="left:70px;top:150px;width:940px;font-size:80px">Même Mickey,<br><span style="color:${GC}">${TIMES_TR} fois le prix.</span></div>
+  ${card(IMG_TR, 110, 430, 330, -5)}
+  ${card(IMG_FR, 590, 410, 380, 4)}
+  ${st(90, 830, 380, 140, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%"><div class="lab mut" style="font-size:20px;letter-spacing:3px">TRÈS RARE · 23/204</div><div class="h" style="font-size:60px;margin-top:4px">${ec(TRES_RARE)}</div></div>`, { r: -3, z: 4 })}
+  ${st(600, 860, 400, 140, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:${DARK}"><div class="lab" style="font-size:20px;letter-spacing:3px">ICONIQUE · 241/204</div><div class="h" style="font-size:60px;margin-top:4px">${e0(NOW.eur)}</div></div>`, { fill: GC, r: 3, z: 4 })}
+  <div class="abs mut" style="left:70px;top:332px;font-weight:600;font-size:28px">Cotes TCGplayer des versions anglaises, le 16/12</div>
+  <div class="abs" style="left:90px;top:1040px;width:900px;font-weight:600;font-size:33px;line-height:1.4;color:rgba(245,242,251,.88)">L’<b class="ui" style="color:#fff">iconique</b> est la plus haute des 8 raretés de Lorcana depuis le chapitre 9, Fabuleux. Et c’est Mickey, en pleine illustration signée Jochem Van Gool.</div>
+  ${src(SRC_TR)}`]);
+
+// 5 - The verdict.
+S.push(['a5-le-verdict', `${ghosts([[80, 540, 80, -6], [910, 250, 80, 6]])}${track(4, 1190, .05)}${head('LE VERDICT', GAME)}
+  <div class="abs h" style="left:0;top:170px;width:1080px;text-align:center;font-size:104px">Tu la veux&nbsp;?<br><span style="color:${GC}">Achète-la.</span></div>
+  ${card(IMG_FR, 380, 450, 320, 4)}
+  ${disc(700, 520, 210, GC, `<div style="text-align:center;color:${DARK}"><div class="h" style="font-size:84px;line-height:1">${TIMES}×</div><div class="ui" style="font-size:22px;margin-top:4px">son prix<br>pour l’ouvrir</div></div>`, 8)}
+  <div class="abs" style="left:100px;top:965px;width:880px;text-align:center;font-weight:600;font-size:37px;line-height:1.4;color:rgba(245,242,251,.85)">La tirer te coûterait ${TIMES} fois son prix,<br>et même après 3 200 boosters, tu aurais<br><b class="ui" style="color:#fff">plus d’1 chance sur 3 de repartir sans.</b></div>
+  ${src(SRC_VERDICT)}`]);
+
+// 6 - Follow it on BoostZ.
+S.push(['a6-suis-sa-cote', `${ghosts([[90, 300, 80, -6], [900, 360, 90, 8], [100, 1215, 70, 4], [910, 1215, 80, -6]])}${track(5, 930, .15)}
+  <div class="abs h" style="left:0;top:150px;width:1080px;text-align:center;font-size:104px">Suis sa cote<br><span style="color:${GC}">sur BoostZ.</span></div>
+  ${card(IMG_FR, 390, 420, 300, -3)}
+  ${closing(1000, 96)}`]);
+
+carousel(S);
+</script></body></html>
