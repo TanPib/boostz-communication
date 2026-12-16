@@ -253,7 +253,9 @@ function collectorReel(TYPES, o = {}) {
       ${scenes.map((s) => `<g id="${s.p}tp">${s.top ? s.top(s.p) : ''}</g>`).join('')}
     </g></svg>`;
   const texts = scenes.map((s, k) => {
-    const o2 = s.at + SD - .34, [bt, bx, by, , ] = s.bub;
+    // Out early enough (gone at SD - .27) that the next type's title, which arrives at
+    // SD - .25, never fades in over this one (control of 16/12/2026).
+    const o2 = s.at + SD - .62, [bt, bx, by, , ] = s.bub;
     const [ax, ay] = toPage(s.cx, ...(s.bubTo || [200, 250]));
     return `<div class="abs lab" style="left:0;top:150px;width:1080px;text-align:center;font-size:28px;color:${s.c}" ${A(s.at - .25, o2, 0, 'fade')}>TYPE ${k + 1}/${N}</div>
     <div class="abs h" style="left:40px;width:1000px;top:198px;text-align:center;font-size:${s.name.replace(/\*/g, '').length > 21 ? 84 : 100}px" ${A(s.at - .2, o2, 0, 'rise')}>${accent(s.name, s.c)}</div>
@@ -261,8 +263,8 @@ function collectorReel(TYPES, o = {}) {
     ${bubble(s.p + 'bb', bt, bx, by, ax, ay, s.bubFill || SUN)}`;
   }).join('');
   // The intro's title is already there at frame 0, where the hook has it, so the hook dissolves into it.
-  const intro = `<div class="abs lab" style="left:0;top:290px;width:1080px;text-align:center;font-size:28px;letter-spacing:8px;color:${VSOFT}" ${A(-1, I0 - .15, 0, 'fade')}>${o.kicker || 'LES TYPES DE COLLECTIONNEURS'}</div>
-    <div class="abs h" style="left:70px;right:70px;top:360px;text-align:center;font-size:${o.titleSize || 150}px" ${A(-1, I0 - .15, 0, 'rise')}>${o.title || `Tu es<br><span style="color:${SUN}">lequel ?</span>`}</div>`;
+  const intro = `<div class="abs lab" style="left:0;top:290px;width:1080px;text-align:center;font-size:28px;letter-spacing:8px;color:${VSOFT}" ${A(-1, I0 - .62, 0, 'fade')}>${o.kicker || 'LES TYPES DE COLLECTIONNEURS'}</div>
+    <div class="abs h" style="left:70px;right:70px;top:360px;text-align:center;font-size:${o.titleSize || 150}px" ${A(-1, I0 - .62, 0, 'rise')}>${o.title || `Tu es<br><span style="color:${SUN}">lequel ?</span>`}</div>`;
   const end = `<div class="abs h" style="left:0;top:220px;width:1080px;text-align:center;font-size:${o.endSize || 104}px" ${A(E0 + .1, null, 0, 'rise')}>${o.endTitle || `Et toi,<br><span style="color:${SUN}">tu es lequel ?</span>`}</div>
     <div class="abs ui" style="left:0;top:${o.endSize && o.endSize < 100 ? 450 : 470}px;width:1080px;text-align:center;font-size:44px;color:${VSOFT}" ${A(E0 + .5, null, 0, 'rise')}>Tague celui qui se reconnaît</div>
     <div ${A(E0 + 1.1, null, 0, 'fade')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(1330)}</div>`;
@@ -297,7 +299,7 @@ function collectorReel(TYPES, o = {}) {
       opa(s.p + 'tp', on ? kf(lt, [[SD - .6, 1], [SD - .2, 0]]) : 0);
       // The « Il… » line, word by word.
       for (let i = 0; i < nw[k]; i++) {
-        const u = prog(lt, .35 + i * .075, .35 + i * .075 + .35), v = prog(lt, SD - .5, SD - .2);
+        const u = prog(lt, .35 + i * .075, .35 + i * .075 + .35), v = prog(lt, SD - .62, SD - .3);
         const w = elc(s.p + 'w' + i).style; w.opacity = on ? EASE.out(u) * (1 - v) : 0;
         w.transform = `translateY(${22 * (1 - EASE.out(u)) - 24 * v}px)`;
       }

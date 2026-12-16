@@ -48,7 +48,7 @@ const price = (usd) => eur(eurDu(usd, DAY));
 const [RATE_DAY] = tauxDu(DAY);
 const RATE_FR = RATE_DAY.split('-').reverse().join('/');
 const SRC_PRICE = `Prix&nbsp;: cote de l’appli BoostZ (TCGplayer, édition anglaise, 16/12/2026, au taux BCE du ${RATE_FR}).`;
-const SRC_END = 'Photo&nbsp;: TCGplayer. © Wizards of the Coast.';
+const SRC_END = 'Photo&nbsp;: TCGplayer. ©&nbsp;Wizards&nbsp;of&nbsp;the&nbsp;Coast.';
 const sticker = (usd, label, x = 250, w = 580, r = 1.5) => st(x, 1098, w, 100, `<div style="height:100%;display:flex;align-items:center;justify-content:center;gap:16px;color:${DARK}"><span class="h" style="font-size:54px;white-space:nowrap">${price(usd)}</span><span class="ui" style="font-size:24px;line-height:1.15">${label},<br>édition anglaise</span></div>`, { fill: MG, r, z: 4 });
 // [file, deck, release, release date, decks in the release, box theme, usd]
 const DECKS = [
