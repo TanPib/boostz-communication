@@ -44,3 +44,7 @@ Report, per post: id, final subject line (one sentence, for PLANNING.md), games,
 - **No card twice in a short span**: before choosing the card(s) of a post, grep `PLANNING.md` and `donnees/calendrier/legendes/` for it. A card already featured in the previous or next three weeks (for example the Nico Robin manga OP18-031 on 22/12, the Elsa enchantée already planned on 10/01 and 30/01, the Mickey iconique on 23/12) is replaced by another one of the same set or game.
 - After 14/01/2027 the app is out: `window.PUB` gives « disponible sur ton téléphone » and « Télécharge BoostZ, lien en bio », and captions carry no beta line. Screenshots from `gabarits/shots/` are beta screenshots: label them « captures de l'appli » without claiming a store version.
 - A counterfeit post needs real photos of actual fakes from a named source (like JustInBasil for Pokémon). If none can be found, say so and propose the closest feasible post of another evergreen type instead of drawing a fake.
+
+## Added on 16/12/2026, after the first quality controls
+- **The app catalogues Dragon Ball Super Card Game Masters only, not Fusion World** (32 BT sets, no FB set). A Fusion World post may quote prices from our own TCGplayer records, but never « suis sa cote dans BoostZ » or « ajoute-la à ta collection BoostZ » about Fusion World cards.
+- Every euro figure to the cent when it comes from a conversion, and the slide says it is converted (« 293,13 $ convertis au taux BCE du jour »). Percentages rounded the normal way (−23,5 % is not −24 %).

@@ -34,24 +34,24 @@ carousel([
     ${st(300, 1125, 480, 100, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:52px;color:${DARK}">Dès aujourd’hui</div>`, { fill: SUN, r: -2, z: 9 })}
     <div class="abs" style="left:70px;top:1250px">${wordmark(46)}</div>
     <div class="abs ui mut" style="right:70px;top:1258px;font-size:30px">Swipe →</div>`],
-  ['2-les-8-jeux', `${track(1, 1150, .3)}${head(`FONCTION À LA LOUPE · 1/${N - 2}`, 'all')}
+  ['2-les-8-jeux', `${track(1, 150, .04)}${head(`FONCTION À LA LOUPE · 1/${N - 2}`, 'all')}
     ${title(`Une collection,<br><span style="color:${SUN}">les 8 jeux.</span>`, 100)}
     <div class="abs" style="left:70px;top:440px;width:940px;display:grid;grid-template-columns:repeat(4,1fr);row-gap:30px;column-gap:20px">${ORDER.map((g) => `<div style="display:flex;flex-direction:column;align-items:center;gap:14px">
       <div style="position:relative;width:150px;height:210px">${back(g, 0, 0, 150, 0, 1)}</div>
       <div class="ui" style="font-size:26px;line-height:1.15;text-align:center;color:${GAMES[g][1]};height:62px">${NAMES[g]}</div></div>`).join('')}</div>
-    ${note(70, 1100, 940, 130, 'Tes cartes de chaque jeu, rangées au même endroit.', SUN, -1, 40)}
+    ${note(70, 1100, 940, 130, 'Tes cartes de chaque jeu, rangées au&nbsp;même endroit.', SUN, -1, 40)}
     ${src('Les dos de cartes de l’appli BoostZ, un par jeu.')}`],
-  ['3-chaque-carte-sa-cote', `${track(2, 1180, .25)}${head(`FONCTION À LA LOUPE · 2/${N - 2}`, 'all')}
+  ['3-chaque-carte-sa-cote', `${track(2, 150, .04)}${head(`FONCTION À LA LOUPE · 2/${N - 2}`, 'all')}
     ${title(`Chaque carte<br><span style="color:${SUN}">avec sa cote.</span>`, 100)}
     ${crop('vitrine', [27, 352, 558, 837], 120, 440, 840, -1, '208,556,375,586')}
-    ${note(70, 1075, 940, 150, 'Sur chaque carte de ta vitrine : sa cote, et le drapeau de sa langue.', SUN, 1, 38)}
+    ${note(70, 1075, 940, 150, 'Sur chaque carte de ta vitrine&nbsp;: sa cote et le drapeau de sa&nbsp;langue.', SUN, 1, 38)}
     ${src(SRC)}`],
-  ['4-la-valeur', `${track(3, 1180, .25)}${head(`FONCTION À LA LOUPE · 3/${N - 2}`, 'all')}
+  ['4-la-valeur', `${track(3, 150, .04)}${head(`FONCTION À LA LOUPE · 3/${N - 2}`, 'all')}
     ${title(`Toute ta collection,<br><span style="color:${SUN}">en un chiffre.</span>`, 92)}
     ${crop('accueil', [0, 96, 585, 410], 90, 430, 900, 1, '180,140,405,215')}
     ${note(70, 1000, 940, 220, 'Sa valeur totale, et sa courbe sur 7&nbsp;jours, 30&nbsp;jours, 6&nbsp;mois, 1&nbsp;an ou depuis le début.', SUN, -1, 40)}
     ${src(SRC)}`],
-  ['5-par-jeu', `${track(4, 1180, .25)}${head(`FONCTION À LA LOUPE · 4/${N - 2}`, 'all')}
+  ['5-par-jeu', `${track(4, 150, .04)}${head(`FONCTION À LA LOUPE · 4/${N - 2}`, 'all')}
     ${title(`Ce que pèse<br><span style="color:${SUN}">chaque jeu.</span>`, 100)}
     ${crop('invest', [27, 322, 558, 656], 130, 440, 820, -1)}
     ${note(70, 1010, 940, 210, 'Dans Invest’, ta collection répartie par jeu… et aussi par langue.', SUN, 1, 40)}

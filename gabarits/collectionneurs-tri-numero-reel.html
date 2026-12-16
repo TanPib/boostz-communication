@@ -175,23 +175,23 @@ const gardeToutAt = (p, lt) => {
 const TYPES = [[trieur, trieurAt, C3, 'Le trieur par numéro', 'Son classeur suit l’ordre du set.<br>Il en manque une&nbsp;? Case vide.', 'Il manque la 006 !'],
   [jongleur, jongleurAt, C5, 'Le multi-TCG', 'Un classeur par jeu, les 8&nbsp;jeux.<br>Et il jongle avec les&nbsp;8.', 'Et de 8 !'],
   [revendeur, revendeurAt, C2, 'Le revendeur', 'Il connaît la cote de chaque carte. Celle de la tienne aussi.', 'Prix ferme !'],
-  [gardeTout, gardeToutAt, C4, 'Le garde-tout', 'Trois boîtes pleines de communes.<br>Il ne jette rien.', 'On sait jamais !']];
+  [gardeTout, gardeToutAt, C4, 'Le garde-tout', 'Trois boîtes pleines de communes.<br>Il ne jette rien.', 'On ne sait jamais !']];
 const N = TYPES.length, I0 = 2.6, SD = 4.5, E0 = I0 + N * SD;
 // The pop-up line of each type: where it sits (page px), when it shows, its colour.
-const POPS = [[90, 470, 2.75, 4.35, SUN], [640, 1290, 2.9, 4.35, SUN], [600, 470, 3.0, 4.35, PINK], [600, 470, 2.1, 4.35, C4]];
+const POPS = [[90, 470, 2.75, 4.35, SUN], [640, 1290, 2.9, 4.35, SUN], [600, 470, 3.0, 4.35, PINK], [540, 470, 2.1, 4.35, C4]];
 const fig = (p, x, y, s, inner, attrs = '') => `<svg class="abs" ${attrs} width="${400 * s}" height="${600 * s}" viewBox="0 0 400 600" style="left:${x}px;top:${y}px;overflow:visible;z-index:3">${inner}</svg>`;
 const scene = ([f, , c, name, text, popText], k) => {
   const s = I0 + k * SD, o = s + SD - .15, [px, py, pa, po, pf] = POPS[k];
   return `<div class="abs lab" style="left:0;top:180px;width:1080px;text-align:center;font-size:28px;color:${c}" ${A(s, o, 0, 'fade')}>TYPE ${k + 1}/${N}</div>
   <div class="abs h" style="left:0;top:236px;width:1080px;text-align:center;font-size:${name.length > 18 ? 96 : 108}px" ${A(s + .05, o, 0, 'rise')}>${name}</div>
   <div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(s + .15, o, 0, 'fade')}>${fig('s' + k, 240, 560, 1.5, f('s' + k, false))}</div>
-  ${st(px, py, 400, 110, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:${popText.length > 14 ? 44 : 52}px;color:${DARK};white-space:nowrap">${popText.replace(/ !/g, '&nbsp;!')}</div>`, { fill: pf, r: 6, z: 6, attrs: A(s + pa, s + po, 6) })}
+  ${st(px, py, popText.length > 16 ? 460 : 400, 110, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:${popText.length > 14 ? 44 : 52}px;color:${DARK};white-space:nowrap">${popText.replace(/ !/g, '&nbsp;!')}</div>`, { fill: pf, r: 6, z: 6, attrs: A(s + pa, s + po, 6) })}
   ${st(90, 1490, 900, 210, `<div class="ui" style="display:flex;align-items:center;justify-content:center;text-align:center;height:100%;padding:0 50px;font-size:42px;line-height:1.25;color:${DARK}">${text}</div>`, { fill: c, r: -1.5, z: 6, attrs: A(s + .5, o, -1.5) })}`;
 };
 // #bonhommes draws the four characters alone, on a transparent ground, for the hook's image.
 const SOLO = location.hash === '#bonhommes';
 const LINE = (q, y, at) => TYPES.map(([f], i) => `<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${at(i)}>${fig(q + i, 40 + i * 250, y, .65, f(q + i, true))}</div>`).join('');
-reel(SOLO ? TYPES.map(([f], i) => fig('i' + i, 40 + i * 250, 40, .65, f('i' + i, true))).join('') : `${ghosts([[60, 420, 80, -8], [950, 380, 70, 7], [70, 1770, 70, 8], [930, 1770, 80, -6]])}
+reel(SOLO ? TYPES.map(([f], i) => fig('i' + i, 40 + i * 250, 40, .65, f('i' + i, true))).join('') : `${ghosts([[50, 760, 70, -8], [950, 380, 70, 7], [70, 1770, 70, 8], [930, 1770, 80, -6]])}
   <div class="abs lab" style="left:0;top:220px;width:1080px;text-align:center;font-size:30px;color:${VSOFT}" ${A(0, I0 - .1, 0, 'fade')}>LES TYPES DE COLLECTIONNEURS</div>
   <div class="abs h" style="left:0;top:290px;width:1080px;text-align:center;font-size:150px" ${A(0, I0 - .1, 0, 'rise')}>Tu es<br><span style="color:${SUN}">lequel ?</span></div>
   ${LINE('i', 900, (i) => A(.3 + i * .2, I0 - .1, 0, 'rise'))}

@@ -11,7 +11,9 @@
 // (dbs-cardgame.com, English edition, front side), Image workflow.
 // Colours and leaders: the cards themselves. Play styles: beginner guides read
 // on 16/12/2026 (shonentcg.com and geekydomain.com for red, blue and green,
-// dotgg.gg and alcasthq.com for yellow), worded as their opinion.
+// dotgg.gg and alcasthq.com for yellow), worded as their opinion. The closing promises no
+// price: the app's Dragon Ball catalogue is the Masters format only, not
+// Fusion World (quality control, 16/12/2026).
 window.PUB = '2026-12-29';
 const C = GAMES.dragonball[1];
 const FIGHTERS = [
@@ -50,6 +52,6 @@ reel(`${ghosts([[930, 300, 80, 6], [950, 1700, 70, -8]])}
   ${st(120, 560, 840, 200, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:92px;color:${DARK}">Tu prends lequel ?</div>`, { fill: C, r: -2, z: 6, attrs: A(ASK, OUT, -2) })}
   <div class="abs mut" style="left:0;top:820px;width:1080px;text-align:center;font-weight:600;font-size:40px" ${A(ASK + .5, OUT, 0, 'rise')}>Un seul héros, réponds en commentaire</div>
   <div class="abs" style="left:70px;right:70px;top:1620px;text-align:center;font-family:Exo;font-size:22px;line-height:1.35;color:rgba(255,255,255,.45)" ${A(.6, OUT, 0, 'fade')}>Dragon Ball Super Card Game Fusion World, decks de démarrage FS01 à FS04 (sortis le 16/02/2024). Cartes&nbsp;: Bandai. Styles de jeu&nbsp;: guides shonentcg.com, geekydomain.com, dotgg.gg et alcasthq.com, lus le 16/12/2026.</div>
-  <div class="abs h" style="left:0;top:500px;width:1080px;text-align:center;font-size:88px" ${A(OUT + .2, null, 0, 'rise')}>Suis la cote<br><span style="color:${C}">de tes cartes Dragon Ball.</span></div>
+  <div class="abs h" style="left:0;top:500px;width:1080px;text-align:center;font-size:88px" ${A(OUT + .2, null, 0, 'rise')}>À toi de jouer.<br><span style="color:${C}">Bon premier combat&nbsp;!</span></div>
   <div ${A(OUT + .7, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, OUT + 3.6);
 </script></body></html>

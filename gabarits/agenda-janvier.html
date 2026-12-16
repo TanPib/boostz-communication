@@ -55,10 +55,12 @@ const row = (e, y, w, h) => `${visual(e, 70, y, w, h)}
 const rows = (evs) => { const n = evs.length, h = n > 3 ? 214 : 270, w = n > 3 ? 380 : 450, gap = n > 3 ? 254 : 340, top = n > 3 ? 200 : 220;
   return evs.map((e, j) => row(e, top + j * gap, w, h)).join(''); };
 const WEEKS = [['Du 11 au 17 janvier', EV.slice(0, 3)], ['Du 18 au 24 janvier', EV.slice(3, 6)], ['Du 25 au 31 janvier', EV.slice(6)]];
-const SRC = src('Dates relevées le 16/12/2026 : pokemon.com via ICv2 et Pokébip, dbs-cardgame.com, yugioh-card.com, onepiece-cardgame.com et LorenZone, wpn.wizards.com, magic.wizards.com. Photos : TCGplayer ; EB-06 : visuel officiel Bandai (« SAMPLE »), via onepiece.gg.');
+const SRC = src('Dates relevées le 16/12/2026&nbsp;: pokemon.com via ICv2 et Pokébip, <span style="white-space:nowrap">dbs-cardgame.com</span>, <span style="white-space:nowrap">yugioh-card.com</span>, <span style="white-space:nowrap">onepiece-cardgame.com</span> et LorenZone, wpn.wizards.com, magic.wizards.com. Photos&nbsp;: TCGplayer ; EB-06&nbsp;: visuel officiel Bandai (« SAMPLE »), via onepiece.gg.');
+// The Yu-Gi-Oh! premiere runs from 22 to 24/01: its emblem on each of those days.
+const CAL_EXTRA = [[23, 'yugioh'], [24, 'yugioh']];
 // January 2027 starts on a Friday; weeks start on Monday.
 const cal = () => { const X = 85, Y = 290, CW = 130, CH = 132; let h = ['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((d, i) => `<div class="abs lab" style="left:${X + i * CW}px;top:${Y}px;width:${CW}px;text-align:center;font-size:26px;color:${VSOFT}">${d}</div>`).join('');
-  for (let d = 1; d <= 31; d++) { const k = d + 3, cx = X + (k % 7) * CW, cy = Y + 50 + Math.floor(k / 7) * CH, ev = EV.filter((e) => e[0] === d);
+  for (let d = 1; d <= 31; d++) { const k = d + 3, cx = X + (k % 7) * CW, cy = Y + 50 + Math.floor(k / 7) * CH, ev = EV.filter((e) => e[0] === d).concat(CAL_EXTRA.filter((e) => e[0] === d));
     h += `<div class="abs" style="left:${cx + 6}px;top:${cy}px;width:${CW - 12}px;height:${CH - 12}px;border-radius:18px;background:${ev.length ? '#1D1730' : 'rgba(196,181,253,.06)'};${ev.length ? `border:5px solid ${INK};box-shadow:8px 8px 0 ${SHADOW}` : ''}">
       <div class="ui" style="position:absolute;left:12px;top:6px;font-size:30px;color:${ev.length ? INK : 'rgba(245,242,251,.45)'}">${d}</div>
       <div style="position:absolute;left:8px;bottom:9px;display:flex;gap:${ev.length > 2 ? 3 : 6}px">${ev.map((e) => { const z = ev.length > 2 ? 31 : 42; return e[1] === 'boostz' ? `<img src="assets/icone-app.png" style="width:${z}px;height:${z}px;border-radius:10px">` : `<div style="width:${z}px;height:${z}px;border-radius:50%;background:${col(e[1])};display:flex;align-items:center;justify-content:center;flex:none">${emblemSvg(e[1], DARK, z * .64)}</div>`; }).join('')}</div></div>`; }

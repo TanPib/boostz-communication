@@ -26,6 +26,7 @@
 //   Game art », and Samurai Sword Tokyo's OP18 parallel list). Bandai
 //   publishes no pull rate (Samurai Sword Tokyo, 18/11/2026).
 // Images: Bandai's official visuals via TCGplayer, which carry « SAMPLE ».
+// Every euro figure to the cent, as on the source (quality control, 16/12/2026).
 window.PUB = '2027-01-02';
 const GAME = 'onepiece', GC = GAMES[GAME][1];
 const DAY0 = '2026-11-20', DAY = '2026-12-16';
@@ -58,8 +59,8 @@ S.push(['a1-couverture', `${ghosts([[70, 330, 80, -6], [930, 800, 90, 8]])}${tra
 // 2 - The cote: one big price in euros, its language, the lowest listing, its rank in the set.
 S.push(['a2-la-cote', `${track(1, 690, .12)}${head('LA COTE', GAME, 'OP18 · The Dominance of God')}
   ${card(IMG_OR, 70, 180, 300, -5)}
-  ${st(420, 185, 590, 330, `<div style="padding:32px 40px"><div class="lab mut" style="font-size:21px;letter-spacing:3px">VERSION ANGLAISE · LE 16/12</div><div class="h" style="font-size:124px;margin-top:10px;white-space:nowrap">${e0(OR.eur)}</div><div class="ui mut" style="font-size:26px;font-weight:600;margin-top:6px">prix de marché TCGplayer</div></div>`, { r: 2, z: 3 })}
-  ${st(70, 760, 590, 230, `<div style="padding:30px 40px"><div class="lab mut" style="font-size:20px;letter-spacing:3px">LE PLUS BAS PRIX AFFICHÉ</div><div class="h" style="font-size:84px;margin-top:10px;white-space:nowrap">${e0(OR.lowEur)}</div><div class="ui mut" style="font-size:24px;font-weight:600;margin-top:4px">sur TCGplayer, le même jour</div></div>`, { r: -1.5, z: 3 })}
+  ${st(420, 185, 590, 330, `<div style="padding:32px 40px"><div class="lab mut" style="font-size:21px;letter-spacing:3px">VERSION ANGLAISE · LE 16/12</div><div class="h" style="font-size:108px;margin-top:10px;white-space:nowrap">${ec(OR.eur)}</div><div class="ui mut" style="font-size:26px;font-weight:600;margin-top:6px">prix de marché TCGplayer</div></div>`, { r: 2, z: 3 })}
+  ${st(70, 760, 590, 230, `<div style="padding:30px 40px"><div class="lab mut" style="font-size:20px;letter-spacing:3px">LE PLUS BAS PRIX AFFICHÉ</div><div class="h" style="font-size:84px;margin-top:10px;white-space:nowrap">${ec(OR.lowEur)}</div><div class="ui mut" style="font-size:24px;font-weight:600;margin-top:4px">sur TCGplayer, le même jour</div></div>`, { r: -1.5, z: 3 })}
   ${disc(720, 700, 290, GC, `<div style="text-align:center;color:${DARK}"><div class="h" style="font-size:104px;line-height:1">3<sup style="font-size:50px">e</sup></div><div class="ui" style="font-size:25px;margin-top:8px;line-height:1.2">carte la plus<br>chère du set</div></div>`, 6)}
   <div class="abs" style="left:90px;top:1060px;width:900px;font-weight:600;font-size:33px;line-height:1.4;color:rgba(245,242,251,.88)">Seules la Saint&nbsp;Gunko&nbsp;065 en version spéciale et la Nico&nbsp;Robin manga coûtent plus cher dans&nbsp;OP18.</div>
   ${src(SRC_COTE)}`]);
@@ -71,7 +72,7 @@ S.push(['a3-trois-versions', `${track(2, 1215, .05)}${head('MÊME CARTE, TROIS V
   <div class="abs h" style="left:70px;top:150px;width:940px;font-size:84px">Même Shamrock,<br><span style="color:${GC}">${TIMES_SEC} fois le prix.</span></div>
   ${ver(IMG_SEC, 80, 430, 270, -4, 'RARE SECRÈTE', ec(SEC.eur))}
   ${ver(IMG_AA, 405, 410, 270, 1, 'AMANO', ec(AA.eur))}
-  ${ver(IMG_OR, 730, 430, 270, 4, 'AMANO DORÉE', e0(OR.eur), GC)}
+  ${ver(IMG_OR, 730, 430, 270, 4, 'AMANO DORÉE', ec(OR.eur), GC)}
   <div class="abs" style="left:90px;top:1000px;width:900px;text-align:center;font-weight:600;font-size:33px;line-height:1.4;color:rgba(245,242,251,.88)">Le même dessin d’Amano, en dorée,<br><b class="ui" style="color:#fff">vaut ${TIMES_AA} fois sa version simple.</b></div>
   ${src(SRC_VERS)}`]);
 
@@ -80,8 +81,8 @@ S.push(['a4-pourquoi', `${track(3, 368, .03)}${head('POURQUOI ELLE EST RECHERCH�
   <div class="abs h" style="left:70px;top:150px;width:940px;font-size:80px">Peinte par l’illustrateur<br><span style="color:${GC}">de Final Fantasy.</span></div>
   ${card(IMG_OR, 110, 420, 340, -5)}
   ${card(IMG_LOKI, 610, 440, 340, 4)}
-  ${st(90, 880, 380, 140, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:${DARK}"><div class="lab" style="font-size:20px;letter-spacing:3px">SHAMROCK DORÉE</div><div class="h" style="font-size:60px;margin-top:4px">${e0(OR.eur)}</div></div>`, { fill: GC, r: -3, z: 4 })}
-  ${st(600, 900, 400, 140, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%"><div class="lab mut" style="font-size:20px;letter-spacing:3px">LOKI DORÉ · OP17-119</div><div class="h" style="font-size:60px;margin-top:4px">${e0(LOKI.eur)}</div></div>`, { r: 3, z: 4 })}
+  ${st(90, 880, 380, 140, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:${DARK}"><div class="lab" style="font-size:20px;letter-spacing:3px">SHAMROCK DORÉE</div><div class="h" style="font-size:60px;margin-top:4px">${ec(OR.eur)}</div></div>`, { fill: GC, r: -3, z: 4 })}
+  ${st(600, 900, 400, 140, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%"><div class="lab mut" style="font-size:20px;letter-spacing:3px">LOKI DORÉ · OP17-119</div><div class="h" style="font-size:60px;margin-top:4px">${ec(LOKI.eur)}</div></div>`, { r: 3, z: 4 })}
   <div class="abs" style="left:90px;top:1070px;width:900px;font-weight:600;font-size:31px;line-height:1.4;color:rgba(245,242,251,.88)"><b class="ui" style="color:#fff">Yoshitaka Amano</b> a peint Saint Shamrock et Loki pour OP18, chacun en version alternative et en version dorée.</div>
   ${src(SRC_AMANO)}`]);
 
@@ -89,7 +90,7 @@ S.push(['a4-pourquoi', `${track(3, 368, .03)}${head('POURQUOI ELLE EST RECHERCH�
 S.push(['a5-le-verdict', `${ghosts([[60, 930, 70, -6], [950, 930, 70, 6]])}${track(4, 1190, .05)}${head('LE VERDICT', GAME)}
   <div class="abs h" style="left:0;top:160px;width:1080px;text-align:center;font-size:100px">Tu la veux&nbsp;?<br><span style="color:${GC}">Prends ton temps.</span></div>
   ${st(170, 440, 740, 370, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:${DARK};text-align:center"><div class="lab" style="font-size:22px;letter-spacing:3px">DU 20/11 AU 16/12</div><div class="h" style="font-size:150px;line-height:1;margin-top:10px">10 sur 10</div><div class="ui" style="font-size:31px;margin-top:12px;line-height:1.25">des cartes les plus chères d’OP18<br>ont baissé</div></div>`, { fill: GC, r: -2, z: 3 })}
-  <div class="abs" style="left:100px;top:880px;width:880px;text-align:center;font-weight:600;font-size:36px;line-height:1.4;color:rgba(245,242,251,.85)">De −24 % pour la Nico Robin manga<br>à −82 % pour la Vivi alternative.<br><b class="ui" style="color:#fff">Un set neuf, ça bouge&nbsp;:<br>suis sa cote avant d’acheter.</b></div>
+  <div class="abs" style="left:100px;top:880px;width:880px;text-align:center;font-weight:600;font-size:36px;line-height:1.4;color:rgba(245,242,251,.85)">De −23,5&nbsp;% pour la Nico Robin manga<br>à −82&nbsp;% pour la Vivi alternative.<br><b class="ui" style="color:#fff">Un set neuf, ça bouge&nbsp;:<br>suis sa cote avant d’acheter.</b></div>
   ${src(SRC_VERDICT)}`]);
 
 // 6 - Follow it on BoostZ.
