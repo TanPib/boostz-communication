@@ -94,6 +94,8 @@ POSTS = {  # date: (IPs, photo credit or '')
  '2027-01-23-2': ('L', "Image de la carte : Ravensburger."),
  '2027-01-24': ('O', "Images des cartes : visuels officiels Bandai (onepiece-cardgame.com)."),
  '2027-01-31-2': ('Y', "Image de la carte : scan Yugipedia."),
+ '2026-12-17': ('Y', "Illustrations des cartes et photo du booster : Konami (yugioh-card.com/eu)."),
+ '2026-12-17-2': ('MS', "Star Wars : © & ™ Lucasfilm Ltd., filiale de The Walt Disney Company. Dos de cartes et emblèmes des jeux : dessins BoostZ."),
  '2026-12-21-2': ('Y', "Images des cartes : TCGplayer."),
  '2026-12-22': ('M', "Image de la carte : Scryfall. Photo de la carte gradée : Goldin."),
  '2026-12-29': ('Y', "Images des cartes : TCGplayer."),

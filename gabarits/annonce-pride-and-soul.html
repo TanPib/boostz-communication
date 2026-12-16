@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Boostz Pride and Soul</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// Sortie d'extension (announcement, urgent news): Yu-Gi-Oh! Pride and Soul,
+// published on 17/12/2026. Facts read again on 16/12/2026 (evening):
+// - Konami EU product page (yugioh-card.com/eu/product/pride-and-soul/, and its
+//   /eu/fr/ twin): release date 29 April 2027; 10 Secret Rares, 14 Ultra Rares,
+//   26 Super Rares, 50 Commons; 5 cards also as extended art Ultra Rares and
+//   Starlight Rares, 20 more as Starlight Rares; the card effects quoted below;
+//   « contents subject to change ». English names only, no French names yet.
+// - ICv2, 16/12/2026: retail on 16 April 2027 (United States), same rarities.
+// - YGOrganization, 07/09/2026 (OCG): Japan on 23 January 2027.
+// - Konami's pack shot (PASO-Foil-Stack-US, the page's og:image): « 9 Cards Per Pack ».
+// Artworks: Konami EU page. Mapping, by page position and set numbers
+// (Yugipedia: PASO-JP001 Alternative White Dragon, PASO-JP029 Hyper Ultimate):
+// Y_24374 Endless Darkness, Y_24352 Chaos MAXIMUM, EN001 Alternative,
+// Y_24327-29 Krystal / Assault / Saggi, Y_24375 Neo Chaos Form, EN029 Hyper Ultimate.
+window.PUB = '2026-12-17';
+const G = 'yugioh', SUB = 'Pride and Soul', YC = GAMES.yugioh[1];
+const NA = `<span class="ui mut" style="font-size:20px;letter-spacing:0;font-weight:600"> · nom anglais</span>`;
+const art = (img, x, y, w, r = 0, z = 2) => card('assets/' + img, x, y, w, r, z, { h: w });
+carousel([
+  ['1-couverture', `${ghosts([[95, 330, 80, -8], [915, 560, 70, 7]])}${track(0, 1190, .12)}${head('ANNONCE D’EXTENSION', G, SUB)}
+    ${art('pas-y24352.webp', 280, 165, 520, -3, 3)}
+    <div class="abs ui mut" style="left:0;top:730px;width:1080px;text-align:center;font-size:22px;font-weight:600">Blue-Eyes Chaos MAXIMUM Dragon (nom anglais) · illustration © Konami</div>
+    <div class="abs h" style="left:0;top:795px;width:1080px;text-align:center;font-size:108px">Les Yeux Bleus<br><span style="color:${YC}">reviennent.</span></div>
+    <div class="abs mut" style="left:0;top:1040px;width:1080px;text-align:center;font-weight:600;font-size:36px">Pride and Soul, le nouveau booster Yu-Gi-Oh!,<br>annoncé pour avril 2027.</div>
+    <div class="abs" style="left:70px;top:1250px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1258px;font-size:30px">Swipe →</div>`],
+  ['2-cartes', `${head('LES NOUVELLES CARTES', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:92px">Les dragons<br><span style="color:${YC}">de Kaiba.</span></div>
+    ${[
+      ['pas-y24352.webp', 'Blue-Eyes Chaos MAXIMUM Dragon', 'Monstre Rituel, 4&nbsp;000&nbsp;ATK.', -3],
+      ['pas-en001.webp', 'Blue-Eyes Alternative White Dragon, The Guided Phantom Beast', 'S’invoque depuis la main en bannissant un Dragon Blanc aux Yeux&nbsp;Bleus.', 2],
+      ['pas-en029.webp', 'Neo Blue-Eyes Hyper Ultimate Dragon', 'Monstre Fusion, il peut attaquer 3&nbsp;monstres par&nbsp;tour.', -2],
+      ['pas-y24374.webp', 'Endless Darkness', 'Magie de Terrain&nbsp;: tes monstres à 4&nbsp;000&nbsp;ATK d’origine ou plus ne peuvent être ni ciblés ni détruits par des effets de&nbsp;carte.', 3],
+    ].map(([img, n, k, r], i) => `${art(img, 78, 420 + i * 205, 170, r, 3)}
+      <div class="abs" style="left:300px;right:70px;top:${420 + i * 205}px;height:175px;display:flex;flex-direction:column;justify-content:center">
+        <div class="h" style="font-size:33px;line-height:1.1;color:${YC}">${n}${NA}</div>
+        <div class="ui" style="font-size:26px;line-height:1.3;margin-top:8px;font-weight:600">${k}</div></div>`).join('')}
+    ${src('Cartes et effets : page officielle de Konami Europe (yugioh-card.com/eu), relevée le 16/12/2026. Pas encore de noms français officiels. Illustrations © Konami.')}`],
+  ['3-dedans', `${ghosts([[930, 210, 70, 8]])}${track(2, 1175, .2)}${head('CE QU’IL Y A DEDANS', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:110px">100&nbsp;cartes.</div>
+    ${[['10', 'Secret Rare', YC, -2], ['14', 'Ultra Rare', SUN, 1.5], ['26', 'Super Rare', VSOFT, -1.5], ['50', 'Communes', INK, 2]].map(([n, k, c, r], i) =>
+      st(70, 360 + i * 165, 500, 140, `<div style="display:flex;align-items:center;gap:30px;height:100%;padding:0 38px"><div class="h" style="font-size:78px;color:${c};width:110px">${n}</div><div class="ui" style="font-size:36px">${k}</div></div>`, { r, z: 3 })).join('')}
+    ${st(625, 380, 390, 560, `<div style="position:absolute;inset:0;overflow:hidden;border-radius:30px"><img src="assets/pas-og.webp" style="position:absolute;left:-188px;top:-12px;width:760px;display:block"></div>`, { fill: '#FFFFFF', r: 3, z: 2 })}
+    <div class="abs ui mut" style="left:625px;top:965px;width:390px;text-align:center;font-size:22px;font-weight:600">Le booster (édition anglaise),<br>photo © Konami</div>
+    <div class="abs" style="left:70px;right:70px;top:1060px;font-weight:600;font-size:32px;line-height:1.35;text-align:center">9 cartes par booster. 5 cartes existent aussi en Ultra Rare art étendu et en Starlight Rare, et 20 autres en Starlight&nbsp;Rare.</div>
+    ${src('Contenu : Konami Europe (yugioh-card.com/eu) et ICv2, relevés le 16/12/2026. 9 cartes par booster : emballage de l’édition anglaise (photo Konami).')}`],
+  ['4-dates', `${ghosts([[880, 215, 80, 8]])}${track(3, 1185, .2)}${head('LES DATES', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:100px">Ça sort<br><span style="color:${YC}">quand&nbsp;?</span></div>
+    ${[['AU JAPON · VERSION JAPONAISE', 'Samedi 23/01/2027', 'Le booster sort d’abord en japonais.', null, -1.5],
+      ['AUX ÉTATS-UNIS', 'Vendredi 16/04/2027', 'D’après ICv2, le 16/12/2026.', null, 1.5],
+      ['EN EUROPE · EN FRANÇAIS', 'Jeudi 29/04/2027', 'Date affichée par Konami Europe, aussi sur sa page française.', YC, -1.5]].map(([l, d, k, fill, r], i) =>
+      st(70, 450 + i * 215, 940, 185, `<div style="padding:26px 44px;${fill ? 'color:' + DARK : ''}"><div class="lab" style="font-size:22px;${fill ? '' : 'color:' + VSOFT}">${l}</div><div class="h" style="font-size:64px;margin-top:8px">${d}</div><div class="ui" style="font-size:24px;margin-top:4px;font-weight:600;${fill ? '' : 'color:#A8A2B8'}">${k}</div></div>`, { fill, r, z: 3 })).join('')}
+    <div class="abs mut" style="left:70px;right:70px;top:1120px;font-weight:600;font-size:30px;text-align:center">« Contenu sujet à modification », précise Konami.</div>
+    ${src('Sources : yugioh-card.com/eu (page produit, en anglais et en français), ICv2 (16/12/2026), YGOrganization (07/09/2026, version japonaise), relevées le 16/12/2026.')}`],
+  ['5-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(4, 1200, .6)}${head('ET TOI ?', G, SUB)}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:96px">Tu vas chasser<br><span style="color:${YC}">laquelle&nbsp;?</span></div>
+    ${back('yugioh', 330, 470, 180, -8, 2)}${back('yugioh', 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>
