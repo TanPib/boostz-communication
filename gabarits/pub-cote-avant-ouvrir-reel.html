@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ pub cote avant d'ouvrir</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-02-18';
+// Pub BoostZ (thu. 18/02/2027, 18:00): « Regarde sa cote avant d'ouvrir ». Copied from
+// pub-disponible-reel.html. Our own booster (the drawing of lexique-opening.html, no game's
+// product), a card bursting out of it, its cote; the same card in enchanted, its cote; then the
+// promise on real captures of the app.
+// Cards: Lorcana, Cendrillon, Rêve qui se réalise, Lueurs dans les Profondeurs: légendaire 155/204
+// and enchantée 236/204. French scans, Ravensburger (1468 x 2048).
+// Cotes: the BoostZ database, CardPrice (game lorcana, language '': TCGplayer market price via
+// tcgcsv, English cards, already in euros), read on 16/12/2026: 155 = 16.11 €, 236 = 342.45 €
+// (both updated on 16/12/2026; CatalogCard.marketPriceUsd 17.29 $ and 367.55 $, ECB rate of 15/12, 0.93171). They age: refresh them the day before (rafraichir in the JSON).
+// Captures (real, beta, from the app's release notes, boostz-mobile/mobile/assets/releases/):
+// shots/app-cotes-cardmarket.jpg (2026-09-16-cardmarket: a card's Cardmarket trend and averages),
+// shots/app-scelles.jpg (2026-09-08-scelles: « Rechercher un produit scellé »),
+// shots/app-alertes.jpg (2026-09-10-alertes: « Mes alertes de prix », one on a booster).
+// The offer as decided for the launch (CLAUDE.md): 10 alerts at a time without the Pass, 30 with it.
+// No store badge, no Apple logo.
+const COTE = { leg: 16.11, ench: 342.45 };
+const C = GAMES.lorcana[1];
+const center = (top, size, html, at, out, kind = 'rise') => `<div class="abs h" ${A(at, out, 0, kind)} style="left:60px;right:60px;top:${top}px;text-align:center;font-size:${size}px;z-index:5;line-height:1.08">${html}</div>`;
+const kick = (text, at, out, color = PINK) => `<div class="abs lab" ${A(at, out, 0, 'fade')} style="left:0;top:250px;width:1080px;text-align:center;font-size:30px;letter-spacing:8px;color:${color};z-index:5">${text}</div>`;
+const pack = (x, y, w, r, at, out) => `<div class="abs" ${A(at, out, r)} style="left:${x}px;top:${y}px;width:${w}px;height:${w * 1.55}px;z-index:4;filter:drop-shadow(16px 16px 0 ${SHADOW})">
+  <svg width="100%" height="100%" viewBox="0 0 100 155"><path d="M8 6 L92 6 L96 14 L92 22 L96 30 L92 38 L92 125 L96 133 L92 141 L96 149 L8 149 L4 141 L8 133 L4 125 L8 38 L4 30 L8 22 L4 14 Z" fill="${VIOLET}" stroke="${INK}" stroke-width="3"/>
+  <rect x="8" y="22" width="84" height="8" fill="${INK}" opacity=".9"/><rect x="8" y="125" width="84" height="8" fill="${INK}" opacity=".9"/>
+  <text x="50" y="84" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="40" fill="${INK}">?</text></svg></div>`;
+const tag = (x, y, w, text, fill, r, at, out, size = 76) => st(x, y, w, 150, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:${size}px;color:${DARK};white-space:nowrap">${text}</div>`, { fill, r, z: 7, attrs: A(at, out, r) });
+// A real capture in a sticker frame, w px wide, h from the capture's own ratio.
+const shot = (file, iw, ih, x, y, w, r, at, out, z = 5) => `<div class="abs" ${A(at, out, r)} style="left:${x}px;top:${y}px;width:${w}px;height:${Math.round(w * ih / iw)}px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};z-index:${z};background:#0B0812"><img src="shots/${file}" style="width:100%;height:100%;display:block;object-fit:cover"></div>`;
+const B1 = .3, B2 = 1.9, B3 = 4.9, B4 = 8.2, B5 = 11.6, END = 15.6;
+// The bursting card: drawn here at its final place, pulled out of the pack by render() below.
+const burst = `<div id="burst" class="abs" style="left:390px;top:330px;width:300px;height:419px;z-index:3">${card('assets/pub-cendrillon-155.jpg', 0, 0, 300, 0, 3, { h: 419 })}</div>`;
+reel(`${ghosts([[60, 160, 90, -8], [930, 200, 80, 6], [70, 1760, 90, 10], [900, 1780, 100, -6]])}
+  ${reelPath('M-20 1800 C160 1750 300 1870 520 1820 S860 1740 1100 1790')}
+  ${kick('AVANT D’OUVRIR', .1, B4 - .2)}
+  ${center(1320, 96, 'Un booster<br>dans la main.', B1, B2 - .1)}
+  ${pack(390, 760, 300, -4, B1 + .1, B3 - .1)}
+  ${burst}
+  ${tag(600, 640, 330, eur(COTE.leg), INK, 5, B2 + .9, B3 - .1)}
+  ${center(1300, 80, 'Cendrillon, légendaire&nbsp;:<br><span style="color:' + C + '">' + eur(COTE.leg) + '.</span>', B2 + .5, B3 - .1)}
+  ${card('assets/pub-cendrillon-236.jpg', 340, 340, 400, 3, 6, { h: 558, attrs: A(B3, B4 - .2, 3) })}
+  ${tag(560, 780, 400, eur(COTE.ench), C, -4, B3 + .5, B4 - .2, 80)}
+  ${center(1030, 80, 'La même, en enchantée&nbsp;:<br><span style="color:' + C + '">' + eur(COTE.ench) + '.</span>', B3 + .3, B4 - .2)}
+  <div class="abs" ${A(B2 + .5, B4 - .2, 0, 'fade')} style="left:70px;right:70px;top:1560px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.5);z-index:5">Cendrillon, Rêve qui se réalise, Lueurs dans les Profondeurs 155/204 et 236/204. Cotes de l’appli BoostZ le 16/12/2026&nbsp;: prix TCGplayer des cartes anglaises, 17,29&nbsp;$ et 367,55&nbsp;$ convertis au taux BCE du 15/12. Scans français&nbsp;: Ravensburger. Disney&nbsp;Lorcana ©&nbsp;Disney.</div>
+  ${center(330, 110, '<span class="grad">Regarde sa cote<br>avant d’ouvrir.</span>', B4, END - .2)}
+  ${shot('app-cotes-cardmarket.jpg', 540, 450, 130, 680, 820, -1.5, B4 + .5, B5 - .2)}
+  ${tag(170, 1400, 740, 'Ta carte, sa cote', SUN, 2, B4 + 1.1, B5 - .2, 58)}
+  ${shot('app-scelles.jpg', 540, 951, 110, 640, 420, -4, B5, END - .2)}${shot('app-alertes.jpg', 540, 305, 470, 820, 520, 4, B5 + .5, END - .2, 6)}
+  ${tag(540, 1160, 460, 'Tes scellés aussi', SUN, -2, B5 + .9, END - .2, 56)}
+  <div class="abs ui" ${A(B5 + 1.3, END - .2, 0, 'rise')} style="left:60px;right:60px;top:1440px;font-size:40px;line-height:1.35;text-align:center;z-index:5">Pose une alerte sur un booster&nbsp;:<br>10 alertes à la fois sans le Pass, 30 avec.</div>
+  <div class="abs" ${A(B4 + .6, END - .2, 0, 'fade')} style="left:70px;right:70px;top:1620px;text-align:center;font-family:Exo;font-size:26px;color:rgba(255,255,255,.5);z-index:5">Captures réelles de l’appli BoostZ (septembre 2026)</div>
+  <div class="abs" ${A(END, null, 0, 'rise')} style="left:0;top:0;width:1080px;height:1920px;z-index:5">${closing(620, 120)}
+    <div class="abs h" style="left:60px;right:60px;top:1080px;text-align:center;font-size:56px;line-height:1.2">Les 8 TCG, une seule appli.</div></div>`, END + 4);
+// The card leaves the pack: from inside it (hidden behind it, small) up to its place, then holds.
+const base = window.render, el = document.getElementById('burst');
+window.render = (t) => {
+  base(t);
+  const p = out3((t - B2) / .7), gone = out3((t - (B3 - .1)) / .35);
+  el.style.opacity = t < B2 ? 0 : 1 - gone;
+  el.style.transform = `translateY(${430 * (1 - p) - 30 * gone}px) scale(${.7 + .3 * p}) rotate(${-8 * (1 - p) - 3}deg)`;
+};
+window.render(0);
+</script></body></html>

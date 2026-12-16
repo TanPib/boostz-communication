@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ zoom Ken Sugimori</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// "Zoom sur un artiste", Pokémon, mon. 15/02/2027 (18:00): Ken Sugimori (copied from
+// artiste-nicholas-kole.html). Facts checked on 16/12/2026:
+//  - English Wikipedia, « Ken Sugimori » (page saved in donnees/pages/wp-ken-sugimori-en.html,
+//    revision 1391511281): born 27/01/1966 in Fukuoka; from 1981 to 1986 he illustrated the
+//    fanzine Game Freak started by Satoshi Tajiri; the two turned it into a development company
+//    (Mendel Palace, 1989); co-founder of Game Freak; "drew and finalized most of the original 151
+//    Pokémon", designed with Atsuko Nishida, Motofumi Fujiwara, Shigeki Morimoto and Satoshi Ota;
+//    main card artist of the Pokémon Trading Card Game.
+//  - Base Set credits: TCGdex through type-null/PTCG-database (data_fr/base1, "author"), read on
+//    16/12/2026: 44 of the 102 cards credit Ken Sugimori (Mitsuhiro Arita 19, Keiji Kinebuchi 38,
+//    Tomoaki Imakuni 1), 12 of the 16 holos (the other four: Dracaufeu, Léviator and Florizarre by Arita,
+//    Magnéton by Kinebuchi; recounted by the quality control on 16/12/2026).
+//    The scans shown read « Illus. Ken Sugimori ».
+// Prices: the BoostZ database has no cote for these cards (CardPrice lists only Mackogneur base1-8
+// among his Base Set cards), so the slide uses our own TCGplayer record of the Base Set
+// (donnees/sets/pokemon-base-set-2026-12-16.json, market price, English cards, unlimited « Base
+// Set » group), converted at the ECB rate of 15/12/2026 (the last one before the 16/12 record).
+// His most valuable Base Set card is Tortank 2/102 (233.70 $), left out: the Tortank with a Magic
+// back is in the 01/02 misprint Reel, two weeks earlier.
+// Scans: TCGdex (French Set de Base, 600 x 825). No free-licence photo of him on Wikimedia Commons
+// (the English article has none; Commons searches on 16/12/2026 found nothing): no portrait.
+window.PUB = '2027-02-15';
+const G = 'pokemon', GC = GAMES[G][1], SUB = 'Zoom sur un artiste', DAY = '2026-12-16';
+const IMG = {
+  mewtwo: 'assets/sug-mewtwo-fr.png', alakazam: 'assets/sug-alakazam-fr.png', raichu: 'assets/sug-raichu-fr.png',
+  electhor: 'assets/sug-electhor-fr.png', chen: 'assets/sug-chen-fr.png',
+};
+const CRED = 'Scans&nbsp;: TCGdex (Set de Base, cartes françaises). Pokémon ©&nbsp;Nintendo / Creatures / GAME&nbsp;FREAK.';
+const ccard = (img, x, y, w, r, z) => card(img, x, y, w, r, z, { h: Math.round(w * 1.375) });
+// One row of the price slide: the card, its name, then its price in euros with the dollar figure.
+const row = (y, img, name, set, usdv) => `${ccard(img, 90, y, 140, -3, 3)}
+  <div class="abs" style="left:280px;top:${y + 4}px;width:730px">
+    <div class="ui" style="font-size:36px;white-space:nowrap">${name}</div><div class="mut" style="font-weight:600;font-size:24px;margin-top:2px;white-space:nowrap">${set}</div>
+    <div style="display:flex;align-items:center;gap:22px;margin-top:10px"><span class="h" style="font-size:46px;color:${GC};min-width:230px;white-space:nowrap">${eur(eurDu(usdv, DAY))}</span><div style="white-space:nowrap"><div class="ui" style="font-size:24px;line-height:1.15">${usd(usdv)} convertis</div><div class="mut" style="font-size:20px;font-weight:600;line-height:1.2">TCGplayer, le 16/12/2026</div></div></div></div>`;
+carousel([
+  ['1-couverture', `${ghosts([[80, 1000, 70, -6], [930, 1000, 70, 8]])}${track(0, 1180, .4)}${head('ZOOM SUR UN ARTISTE', G, 'Ken Sugimori')}
+    ${ccard(IMG.alakazam, 100, 230, 290, -9, 2)}${ccard(IMG.raichu, 690, 230, 290, 9, 2)}${ccard(IMG.mewtwo, 380, 190, 320, 0, 3)}
+    <div class="abs h" style="left:0;top:700px;width:1080px;text-align:center;font-size:72px;white-space:nowrap">Ken Sugimori,<br><span style="color:${GC}">le trait des premiers Pokémon.</span></div>
+    <div class="abs mut" style="left:0;top:920px;width:1080px;text-align:center;font-weight:600;font-size:34px">Il signe 44 des 102 cartes du set de base.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ['2-qui', `${ghosts([[100, 1010, 70, -6], [910, 1010, 70, 8]])}${track(1, 1185, .3)}${head('QUI EST-CE ?', G, SUB)}
+    <div class="abs h" style="left:70px;top:186px;font-size:76px">D’un fanzine<br><span style="color:${GC}">à Pokémon.</span></div>
+    <div class="abs ui" style="left:70px;right:70px;top:400px;font-size:35px;line-height:1.4">Né en 1966 à Fukuoka, il illustre de 1981 à 1986 le fanzine Game&nbsp;Freak de Satoshi Tajiri. Les deux en font un studio de jeux vidéo, Game&nbsp;Freak, celui qui créera Pokémon en&nbsp;1996.</div>
+    ${st(70, 700, 940, 215, `<div style="padding:36px 46px;color:${DARK}"><div class="lab" style="font-size:22px;letter-spacing:3px">LE SAVAIS-TU ?</div><div class="ui" style="font-size:34px;line-height:1.35;margin-top:14px">Il a dessiné et mis au propre la plupart des 151 premiers Pokémon, imaginés en petite équipe.</div></div>`, { fill: GC, r: -1.5, z: 3 })}
+    ${src('Source&nbsp;: Wikipédia en anglais, «&nbsp;Ken Sugimori&nbsp;», relevé le 16/12/2026 (les 151 conçus avec Atsuko Nishida, Motofumi Fujiwara, Shigeki Morimoto et Satoshi Ota). Pas de portrait&nbsp;: aucune photo de lui sous licence libre sur Wikimedia Commons.')}`],
+  ['3-set-de-base', `${track(2, 1200, .15)}${head('LE SET DE BASE', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:92px">44 cartes<br><span style="color:${GC}">sur 102.</span></div>
+    ${ccard(IMG.mewtwo, 80, 430, 290, -4, 3)}${ccard(IMG.alakazam, 395, 410, 290, 0, 4)}${ccard(IMG.electhor, 710, 430, 290, 4, 3)}
+    <div class="abs mut" style="left:40px;width:360px;top:860px;font-weight:600;font-size:24px;text-align:center">Mewtwo 10/102</div>
+    <div class="abs mut" style="left:360px;width:360px;top:860px;font-weight:600;font-size:24px;text-align:center">Alakazam 1/102</div>
+    <div class="abs mut" style="left:680px;width:360px;top:860px;font-weight:600;font-size:24px;text-align:center">Électhor 16/102</div>
+    <div class="abs ui" style="left:70px;right:70px;top:950px;font-size:36px;line-height:1.35;text-align:center">Dont 12 des 16 holos. Le Dracaufeu&nbsp;?<br>Lui, c’est Mitsuhiro Arita.</div>
+    ${src('Crédits imprimés sur les cartes, d’après TCGdex (type-null/PTCG-database), relevé le 16/12/2026&nbsp;: Ken Sugimori 44 cartes, Keiji Kinebuchi 38, Mitsuhiro Arita 19, Tomoaki Imakuni 1. ' + CRED)}`],
+  ['4-chen', `${track(3, 1200, .15)}${head('LES DRESSEURS AUSSI', G, SUB)}
+    ${ccard(IMG.chen, 70, 190, 420, -3, 3)}
+    <div class="abs h" style="left:560px;top:200px;width:460px;font-size:70px">Le Professeur Chen,<br><span style="color:${GC}">c’est lui.</span></div>
+    <div class="abs mut" style="left:560px;top:460px;width:460px;font-weight:600;font-size:27px;line-height:1.35">Dresseur, Set de Base, 88/102.</div>
+    <div class="abs ui" style="left:560px;top:560px;width:450px;font-size:31px;line-height:1.4">Il ne dessine pas que les Pokémon&nbsp;: le Professeur Chen et d’autres dresseurs du set de base portent aussi sa signature.</div>
+    ${st(70, 860, 940, 190, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 46px;font-size:34px;line-height:1.35;color:${DARK}">«&nbsp;Défaussez-vous de votre main,<br>puis piochez 7 cartes.&nbsp;»</div>`, { fill: GC, r: 1, z: 4 })}
+    ${src('Le texte est celui de la carte française. ' + CRED)}`],
+  ['5-cote', `${track(4, 1215, .1)}${head('LEUR COTE', G, SUB)}
+    <div class="abs h" style="left:70px;top:160px;font-size:76px">Ses holos,<br><span style="color:${GC}">à quel prix&nbsp;?</span></div>
+    ${row(360, IMG.mewtwo, 'Mewtwo 10/102', 'Set de Base, holo, carte anglaise', 80.52)}
+    ${row(565, IMG.alakazam, 'Alakazam 1/102', 'Set de Base, holo, carte anglaise', 72.92)}
+    ${row(770, IMG.raichu, 'Raichu 14/102', 'Set de Base, holo, carte anglaise', 69.66)}
+    ${row(975, IMG.electhor, 'Électhor 16/102', 'Set de Base, holo, carte anglaise', 55.72)}
+    ${src('Prix du marché TCGplayer des cartes anglaises, édition illimitée, relevé BoostZ du 16/12/2026, convertis au taux BCE du 15/12 (1&nbsp;$ = 0,93171&nbsp;€). Scans&nbsp;: TCGdex, cartes françaises pour l’illustration (certaines en Édition&nbsp;1), pas les exemplaires cotés. Pokémon ©&nbsp;Nintendo / Creatures / GAME&nbsp;FREAK.')}`],
+  ['6-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(5, 1200, .6)}${head('SUR BOOSTZ', G, SUB)}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:96px">Tu as une carte<br><span style="color:${GC}">de Ken Sugimori&nbsp;?</span></div>
+    ${back(G, 330, 470, 180, -8, 2)}${back(G, 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>

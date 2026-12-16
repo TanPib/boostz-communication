@@ -16,6 +16,18 @@ ALL = 'PLMOYDSW'
 # Games and photo credits of the posts already scheduled, by publication date.
 # Add an entry for every new post.
 POSTS = {  # date: (IPs, photo credit or '')
+ '2027-02-14': ('LSOP', "Images des cartes : Ravensburger, starwarsunlimited.com et TCGdex (éditions françaises), visuels officiels Bandai (édition anglaise)."),
+ '2027-02-15-2': ('P', "Images des cartes : TCGdex (éditions françaises)."),
+ '2027-02-17': ('O', "Images des cartes : visuels officiels Bandai (onepiece-cardgame.com)."),
+ '2027-02-18-2': ('L', "Images des cartes : Ravensburger. Captures de l'appli BoostZ."),
+ '2027-02-21': ('P', "Images des cartes : TCGdex (éditions françaises)."),
+ '2027-02-23-2': ('L', "Images des cartes : Ravensburger (éditions françaises)."),
+ '2027-02-23': ('D', "Images des cartes : visuels officiels Bandai (dbs-cardgame.com)."),
+ '2027-02-24': ('W', "Images des cartes : catalogue de l'appli BoostZ, d'après warcraft.wiki.gg. Captures de l'appli BoostZ."),
+ '2027-02-25-2': ('W', "Images des cartes : warcraft.wiki.gg."),
+ '2027-02-26': ('M', "Image de la carte : Scryfall."),
+ '2027-02-27': ('P', "Images des cartes : TCGdex (éditions françaises)."),
+ '2027-02-28-2': ('Y', "Images des cartes : Yugipedia (éditions françaises)."),
  '2027-02-02': ('W', "Images des cartes, de l'illustration et de la monture : warcraft.wiki.gg."),
  '2027-02-02-2': ('S', "Images des cartes : swu-db.com. Captures de l'appli BoostZ."),
  '2027-02-04-2': ('Y', "Images des cartes, du paquet et de l'affiche de 1999 : Yugipedia."),

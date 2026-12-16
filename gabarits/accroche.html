@@ -45,6 +45,26 @@ const HOOKS = {
     ${card('assets/qz-mg-solring-lea.png', 70, 720, 340, -9, 3, { h: 475 })}${card('assets/qz-mg-ragavan-mh2-fr.png', 670, 720, 340, 9, 3, { h: 475 })}${card('assets/qz-mg-liliana-lrw-fr.png', 360, 680, 360, 0, 4, { h: 503 })}
     <div class="abs pop" style="left:445px;top:1120px;width:190px;height:190px;border-radius:50%;background:${GAMES.magic[1]};border:7px solid ${INK};box-shadow:12px 12px 0 ${SHADOW};display:flex;align-items:center;justify-content:center;z-index:6"><span class="h" style="font-size:130px;color:${DARK}">?</span></div>
     ${price(240, 1350, 600, '5 questions', GAMES.magic[1], -3, 76)}${mark}`,
+  // Le quiz TCG, Warcraft (25/02/2027, 18:00, quiz-warcraft-reel.html): three of its five cards.
+  'quiz-warcraft': `${kick('LE QUIZ TCG · WARCRAFT', GAMES.wow[1])}${big(330, 'Tu connais vraiment<br><span style="color:' + GAMES.wow[1] + '">le JCC WoW ?</span>', 100)}
+    ${card('assets/qz-wow-pollo-loot.png', 70, 720, 340, -9, 3, { h: 475 })}${card('assets/qz-wow-drekthar-rof.png', 670, 720, 340, 9, 3, { h: 475 })}${card('assets/qz-wow-landro-loot.png', 360, 680, 360, 0, 4, { h: 503 })}
+    <div class="abs pop" style="left:445px;top:1120px;width:190px;height:190px;border-radius:50%;background:${GAMES.wow[1]};border:7px solid ${INK};box-shadow:12px 12px 0 ${SHADOW};display:flex;align-items:center;justify-content:center;z-index:6"><span class="h" style="font-size:130px;color:${DARK}">?</span></div>
+    ${price(240, 1350, 600, '5 questions', GAMES.wow[1], -3, 76)}${mark}`,
+  // Zoom mystère n° 9, Black Lotus (26/02/2027, zoom-mystere-black-lotus-reel.html): the Légende
+  // step of the Reel, same scan, zoom (3.2) and point (.28, .32), on a 500 px frame.
+  'zoom-black-lotus': `${kick('ZOOM MYSTÈRE · ÉPISODE 9', GAMES.magic[1])}${big(330, 'Tu la trouves<br><span style="color:' + GAMES.magic[1] + '">à quelle étape&nbsp;?</span>', 108)}
+    <div class="abs pop" style="left:290px;top:640px;width:500px;height:700px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-2deg);background:#000"><img src="assets/zm-mg-lotus-lea-png.png" style="position:absolute;left:-198px;top:-365px;width:1600px;height:2234px"></div>
+    ${price(250, 1290, 580, 'Étape 1 · Légende', '#F5C93B', 3, 60)}`,
+  // Thème, le Pokémon Day (27/02/2027, theme-pokemon-day-reel.html): the Pikachu of 151 (French,
+  // 025/165) and the years; one gift icon, as in the Reel.
+  'pokemon-day': `${deco([['cadeau', 690, 110, 120, 8]])}${kick('POKÉMON · 27/02/1996', GAMES.pokemon[1])}${big(340, 'Joyeux<br><span style="color:' + GAMES.pokemon[1] + '">Pokémon Day&nbsp;!</span>', 124)}
+    ${card('assets/pd-pikachu-151-025-fr.png', 330, 680, 420, -3, 3, { h: 578, attrs: 'data-pop="1.06"' })}
+    ${price(600, 1200, 400, '31 ans', GAMES.pokemon[1], 5, 92)}${mark}`,
+  // L'histoire d'une carte, Exodia l'Interdit (28/02/2027, 18:00, histoire-exodia-reel.html): the
+  // five French pieces of 2003, assembled as in the Reel.
+  'exodia': `${kick('YU-GI-OH! · L’HISTOIRE D’UNE CARTE', GAMES.yugioh[1])}${big(330, 'Cinq cartes en main.<br><span style="color:' + GAMES.yugioh[1] + '">Partie gagnée.</span>', 96)}
+    ${card('assets/hx-bras-droit-ldd-fr.png', 150, 680, 232, -8, 3, { h: 339 })}${card('assets/hx-bras-gauche-ldd-fr.png', 698, 680, 232, 8, 3, { h: 339 })}${card('assets/hx-jambe-droite-ldd-fr.png', 300, 930, 232, -4, 3, { h: 339 })}${card('assets/hx-jambe-gauche-ldd-fr.png', 548, 930, 232, 4, 3, { h: 339 })}${card('assets/hx-exodia-ldd-fr-ue.jpg', 424, 600, 232, 0, 6, { h: 339 })}
+    ${mark}`,
   'lancej31': `${kick('SORTIE DE BOOSTZ', PINK)}<div class="abs h pop" style="left:0;top:380px;width:1080px;text-align:center;font-size:330px;line-height:1"><span class="grad">J-31</span></div>
     ${big(760, 'Dans un mois,<br><span class="acc">BoostZ sort.</span>', 96)}
     ${price(220, 1130, 640, 'Jeudi 14 janvier', SUN, -3, 76)}${mark}`,
@@ -87,6 +107,17 @@ const HOOKS = {
     ${card('assets/wowf-varian2.png', 90, 700, 420, -5, 3, { h: 586 })}${card('assets/wowf-thrall3.png', 570, 700, 420, 5, 3, { h: 586 })}
     <div class="abs pop" style="left:440px;top:893px;width:200px;height:200px;border-radius:50%;background:${GAMES.wow[1]};border:7px solid ${INK};box-shadow:12px 12px 0 ${SHADOW};display:flex;align-items:center;justify-content:center;z-index:5"><span class="h" style="font-size:90px;color:${DARK}">VS</span></div>
     ${mark}`,
+  // Repère la contrefaçon, Lorcana (23/02/2027, 18:00): the signs of a real enchantée, on two genuine
+  // French Aladdin, Hors-la-loi héroïque (Premier Chapitre, très rare 104/204 and enchantée 211/204).
+  'signesenchantee': `${kick('REPÈRE LA CONTREFAÇON · LORCANA', GAMES.lorcana[1])}${big(350, 'Une vraie enchantée,<br><span style="color:' + GAMES.lorcana[1] + '">ça se reconnaît.</span>', 88)}
+    ${card('assets/lc-aladdin-hors-la-loi-104-fr.jpg', 110, 640, 380, -5, 3, { h: 530 })}${card('assets/lc-aladdin-hors-la-loi-211-fr.jpg', 590, 640, 380, 5, 4, { h: 530, attrs: 'data-pop="1.05"' })}
+    <div class="abs ui" style="left:70px;top:1225px;width:460px;text-align:center;font-size:30px;color:rgba(245,242,251,.75)">La normale · 104/204</div>
+    <div class="abs ui" style="left:550px;top:1225px;width:460px;text-align:center;font-size:30px;color:${GAMES.lorcana[1]}">L’enchantée · 211/204</div>
+    ${price(240, 1300, 600, '4 signes à vérifier', GAMES.lorcana[1], -3, 72)}${mark}`,
+  // Choisis ton combattant, Pokémon (21/02/2027): the three Kanto starters, French cards of 151 (001, 004, 007).
+  'combattantstarters': `${kick('CHOISIS TON STARTER · POKÉMON', GAMES.pokemon[1])}${big(350, 'Ton premier Pokémon&nbsp;?<br><span style="color:' + GAMES.pokemon[1] + '">Choisis ton starter.</span>', 100)}
+    ${['001', '004', '007'].map((n, i) => card(`assets/st-151-${n}.png`, 105 + i * 300, 690 + [24, 0, 24][i], 270, [-7, 0, 7][i], 3 + [0, 1, 0][i], { h: 371 })).join('')}
+    ${price(190, 1130, 700, 'Tu prends lequel&nbsp;?', GAMES.pokemon[1], -3, 72)}${mark}`,
   // Choisis ton combattant, Magic (30/01/2027): the five colours of mana, one French Foundations creature each.
   'combattantmagic': `${kick('CHOISIS TA COULEUR · MAGIC', GAMES.magic[1])}${big(350, 'Ton mana&nbsp;?<br><span style="color:' + GAMES.magic[1] + '">Choisis ta couleur.</span>', 104)}
     ${['blanc-ange-de-serra-fdn740', 'bleu-arcanis-fdn741', 'noir-faucon-nuit-fdn757', 'rouge-drakuseth-fdn760', 'vert-guivre-pelakka-fdn765'].map((f, i) => card(`assets/mana-${f}.png`, 48 + i * 194, 700 + [36, 8, 0, 8, 36][i], 210, [-8, -4, 0, 4, 8][i], 3 + [0, 1, 2, 1, 0][i], { h: 294 })).join('')}
@@ -263,6 +294,25 @@ const HOOKS = {
     <div class="abs pop" style="left:170px;top:690px;width:340px;height:${Math.round(340 * 1127 / 416)}px;border:8px solid ${INK};border-radius:24px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-3deg);background:#fff"><img src="assets/ygo28-poster.png" style="width:100%;height:100%;object-fit:cover;display:block"></div>
     <div class="abs pop" style="left:590px;top:760px;width:340px;height:${Math.round(340 * 580 / 400)}px;border:8px solid ${INK};border-radius:20px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(4deg);background:#000"><img src="assets/ygo28-gaia.jpg" style="width:100%;height:100%;object-fit:cover;display:block"></div>
     ${price(560, 1330, 420, '1999', GAMES.yugioh[1], 3, 96)}`,
+  // Thème, Saint-Valentin (14/02/2027, theme-saint-valentin-reel.html): Ariel and Éric of the
+  // Premier Chapitre (French scans, Ravensburger); the heart and the sparkle sit where the Reel has them.
+  'saint-valentin-duos': `${(ICONS.coeur = ICONS.coeur || '<path d="M50 88 C18 64 6 46 10 30 C14 14 34 8 50 26 C66 8 86 14 90 30 C94 46 82 64 50 88 Z" fill="#FF8FB8"/><path d="M26 30 C28 22 34 20 38 22" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>', deco([['etincelle', 170, 100, 110, -6], ['coeur', 790, 100, 120, 8]]))}${kick('SAINT-VALENTIN', '#FF8FB8')}${big(340, 'Les duos<br><span style="color:' + SUN + '">des cartes.</span>', 124)}
+    ${card('assets/val-ariel-1.jpg', 150, 680, 380, -6, 3, { h: 530, attrs: 'data-pop="1.06"' })}${card('assets/val-eric-187.jpg', 550, 710, 380, 6, 4, { h: 530, attrs: 'data-pop="1.06"' })}
+    ${price(230, 1330, 620, '5 duos, 4 jeux', SUN, -2, 76)}`,
+  // L'histoire d'une carte, le Luffy Gear 5 manga OP05-119 (17/02/2027, histoire-luffy-gear-5-reel.html):
+  // the regular SEC and the manga version, Bandai's official English images, prices of the Reel
+  // (TCGplayer, 16/12/2026: SEC market 20.55 $, manga lowest listing 8 500 $, ECB rate of 15/12).
+  'luffy-gear5': `${kick('ONE PIECE · L’HISTOIRE D’UNE CARTE', GAMES.onepiece[1])}${big(340, 'Le même Luffy.<br><span style="color:' + GAMES.onepiece[1] + '">Pas le même prix.</span>', 104)}
+    ${card('assets/luffy-op05-119-off.png', 120, 660, 390, -6, 3, { h: 545, attrs: 'data-pop="1.06"' })}${card('assets/luffy-manga-off.png', 570, 680, 390, 6, 4, { h: 545, attrs: 'data-pop="1.06"' })}
+    ${price(110, 1300, 380, '19,15 €', INK, -3, 76)}${price(510, 1300, 490, 'dès 7 919,54 €', GAMES.onepiece[1], 3, 62)}
+    <div class="abs" style="left:90px;right:90px;top:1505px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.5)">Cartes anglaises, TCGplayer, le 16/12/2026&nbsp;: prix du marché (20,55&nbsp;$) et la moins chère en vente (8&nbsp;500&nbsp;$), convertis au taux BCE du 15/12.</div>`,
+  // Pub BoostZ, « Regarde sa cote avant d'ouvrir » (18/02/2027, 18:00, pub-cote-avant-ouvrir-reel.html):
+  // Cendrillon, Rêve qui se réalise, légendaire 155 and enchantée 236 (French scans, Ravensburger),
+  // their cotes in the app on 16/12/2026 (TCGplayer, English cards, in euros).
+  'pub-cote-ouvrir': `${kick('AVANT D’OUVRIR', PINK)}${big(340, 'La même carte.<br><span class="grad">Pas la même cote.</span>', 104)}
+    ${card('assets/pub-cendrillon-155.jpg', 120, 660, 390, -6, 3, { h: 544, attrs: 'data-pop="1.06"' })}${card('assets/pub-cendrillon-236.jpg', 570, 680, 390, 6, 4, { h: 544, attrs: 'data-pop="1.06"' })}
+    ${price(110, 1300, 380, '16,11 €', INK, -3, 76)}${price(560, 1300, 420, '342,45 €', GAMES.lorcana[1], 3, 76)}
+    <div class="abs" style="left:90px;right:90px;top:1505px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.5)">Cotes de l’appli BoostZ le 16/12/2026, TCGplayer, cartes anglaises&nbsp;: 17,29&nbsp;$ et 367,55&nbsp;$ convertis au taux BCE du 15/12.</div>`,
   'alerte': `${kick('FONCTION À LA LOUPE · L’ALERTE DE PRIX')}${big(350, 'Sa cote bouge&nbsp;?<br><span class="acc">Tu es prévenu.</span>', 112)}
     <div class="abs pop" style="left:300px;top:660px;width:480px;height:820px;border-radius:53px;background:#131020;border:8px solid ${INK};box-shadow:14px 14px 0 ${SHADOW};overflow:hidden;transform:rotate(-2deg)"><img src="shots/app-accueil.jpg" style="width:100%;display:block">
       <div style="position:absolute;left:152px;top:404px;width:166px;height:106px;border:9px solid ${SUN};border-radius:30px"></div></div>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ histoire du Luffy Gear 5 manga</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// L'histoire d'une carte (type 22), Reel (wed. 17/02/2027, 10:00): the Monkey.D.Luffy OP05-119
+// manga version (Gear 5), copied from histoire-anneau-unique-reel.html. Facts checked on 16/12/2026:
+//  - Bandai, official pages saved in donnees/pages/op05-officiel-jp.html and -en.html: Booster
+//    Pack « 新時代の主役 » [OP-05] released in Japan on 26/08/2023 (220 yen a pack), « Awakening of
+//    the New Era » in English on 08/12/2023 ($4.49 a pack); 2 Secret Rares in the set.
+//  - Gear 5 first appears in the anime in episode 1071, aired on 06/08/2023 (Siliconera, Anime
+//    Corner, Sportskeeda), after chapter 1044 of the manga (2022).
+//  - Prices, our TCGplayer record of 16/12/2026 (donnees/sets/onepiece-awakening-of-the-new-era-
+//    2026-12-16.json and tcgcsv prices donnees/pages/tcgcsv-68-23213-prices.json), English cards:
+//    OP05-119 SEC market 20.55 $, its alternate art (« GEAR ») market 141.38 $, the manga version has
+//    no market price (too few sales): its lowest listing is 8 500 $ (mid 30 000 $). The Reel says
+//    « à partir de », the lowest asking price. Converted at the ECB rate of 15/12/2026 (0.93171).
+//  - The planned subject (« la carte qui a fait exploser le jeu en Occident ») has no source: the
+//    Reel tells its dates and its versions instead, and the record says it is not even the dearest
+//    card of OP05 in English (the Trafalgar Law manga OP05-069 is, 1 700.87 $ market).
+// Images: Bandai's official English images (en.onepiece-cardgame.com, 600 x 838, with « SAMPLE »
+// printed by Bandai): OP05-119, OP05-119_p1 (alternate art) and OP05-119_p2 (manga).
+window.PUB = '2027-02-17';
+const C = GAMES.onepiece[1];
+const P = { sec: [20.55, 19.15], alt: [141.38, 131.73], manga: [8500, 7919.54] };
+const STEP = 4, T0 = 3.4;
+const IMG = { sec: 'assets/luffy-op05-119-off.png', alt: 'assets/luffy-op05-119-p1-off.png', manga: 'assets/luffy-manga-off.png' };
+const ocard = (img, x, y, w, r, z, attrs) => card(img, x, y, w, r, z, { h: Math.round(w * 838 / 600), attrs });
+const tag = (x, y, w, text, fill, r, at, out, size = 52) => st(x, y, w, 110, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:${size}px;color:${DARK};white-space:nowrap">${text}</div>`, { fill, r, z: 6, attrs: A(at, out, r) });
+const BEATS = [
+  { k: '06/08/2023 · DANS L’ANIME', t: 'Gear 5<br>arrive à l’écran.', b: 'Épisode 1071&nbsp;: la transformation<br>de Luffy, déjà vue dans le manga<br>au chapitre 1044 (2022).',
+    v: (a, o) => ocard(IMG.manga, 360, 300, 360, -3, 3, A(a, o, -3)) },
+  { k: '26/08/2023 · AU JAPON', t: '20 jours plus tard,<br>la carte.', b: 'OP-05 sort au Japon. Luffy est<br>l’une des deux seules rares secrètes<br>du set, OP05-119.',
+    v: (a, o) => ocard(IMG.sec, 360, 300, 360, 3, 3, A(a, o, 3)) },
+  { k: 'UNE CARTE, TROIS VERSIONS', t: 'La normale,<br>la «&nbsp;GEAR&nbsp;», la manga.', b: 'La version manga pose Luffy<br>sur des planches du manga,<br>en noir et blanc.',
+    v: (a, o) => `${ocard(IMG.sec, 70, 330, 290, -6, 3, A(a, o, -6))}${ocard(IMG.alt, 395, 310, 290, 0, 3, A(a + .25, o, 0))}${ocard(IMG.manga, 720, 330, 290, 6, 4, A(a + .5, o, 6))}` },
+  { k: '08/12/2023 · EN ANGLAIS', t: 'Elle arrive<br>en Occident.', b: 'Awakening of the New Era sort<br>en anglais, en Europe et<br>en Amérique du Nord.',
+    v: (a, o) => ocard(IMG.manga, 360, 300, 360, 2, 3, A(a, o, 2)) },
+  { k: 'SA COTE · 16/12/2026', t: 'De 19&nbsp;€<br>à près de 8&nbsp;000&nbsp;€.', b: '',
+    v: (a, o) => `${ocard(IMG.sec, 70, 300, 280, -5, 3, A(a, o, -5))}${ocard(IMG.alt, 400, 300, 280, 0, 3, A(a + .2, o, 0))}${ocard(IMG.manga, 730, 300, 280, 5, 3, A(a + .4, o, 5))}
+      ${tag(60, 720, 300, eur(P.sec[1]), INK, -3, a + .9, o)}${tag(380, 720, 285, eur(P.alt[1]), INK, 2, a + 1.1, o)}${tag(690, 720, 340, 'dès ' + eur(P.manga[1]), C, -2, a + 1.4, o, 46)}
+      <div class="abs mut" ${A(a + 1.6, o, 0, 'rise')} style="left:60px;right:60px;top:1210px;text-align:center;font-weight:600;font-size:32px;line-height:1.4">Cartes anglaises, TCGplayer&nbsp;: prix du marché pour<br>la normale (${usd(P.sec[0])}) et la «&nbsp;GEAR&nbsp;» (${usd(P.alt[0])}), et la moins<br>chère en vente pour la manga (${usd(P.manga[0])}),<br>convertis au taux BCE du 15/12/2026.</div>` },
+];
+const beat = (e, i) => {
+  const at = T0 + i * STEP, out = i === BEATS.length - 1 ? END - .3 : at + STEP - .3;
+  return `${e.v(at, out)}
+  <div class="abs lab" ${A(at, out, 0, 'rise')} style="left:0;top:930px;width:1080px;text-align:center;font-size:28px;letter-spacing:7px;color:${C}">${e.k}</div>
+  <div class="abs h" ${A(at + .2, out, 0, 'rise')} style="left:0;top:985px;width:1080px;text-align:center;font-size:84px;line-height:1.08">${e.t}</div>
+  ${e.b ? `<div class="abs mut" ${A(at + .8, out, 0, 'rise')} style="left:60px;right:60px;top:1210px;text-align:center;font-weight:600;font-size:40px;line-height:1.35">${e.b}</div>` : ''}`;
+};
+const END = T0 + BEATS.length * STEP + 1.6;
+reel(`${ghosts([[930, 1430, 80, 6], [70, 1450, 80, -8]])}
+  ${reelPath('M-20 1840 C160 1800 300 1890 520 1850 S860 1790 1100 1830')}
+  <div class="abs" ${A(.2, END - .3, 0, 'rise')} style="left:70px;top:130px;display:flex;align-items:center;gap:22px">${emblemDisc('onepiece', 84)}<div><div class="lab" style="font-size:26px;letter-spacing:6px;color:${C}">ONE PIECE</div><div class="lab" style="font-size:24px;letter-spacing:5px;color:${VSOFT};margin-top:6px">L’HISTOIRE D’UNE CARTE</div></div></div>
+  ${ocard(IMG.manga, 350, 290, 380, -3, 3, A(.4, T0 - .3, -3))}
+  <div class="abs h" ${A(.9, T0 - .3, 0, 'rise')} style="left:0;top:950px;width:1080px;text-align:center;font-size:100px;line-height:1.08">Le Luffy Gear 5<br><span style="color:${C}">version manga.</span></div>
+  <div class="abs mut" ${A(1.5, T0 - .3, 0, 'rise')} style="left:0;top:1200px;width:1080px;text-align:center;font-weight:600;font-size:40px">Monkey.D.Luffy, OP05-119.</div>
+  ${BEATS.map(beat).join('')}
+  <div class="abs" ${A(.3, END - .3, 0, 'fade')} style="left:70px;right:70px;top:1590px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.45)">Sources&nbsp;: Bandai (OP-05 au Japon le 26/08/2023, en anglais le 08/12/2023, 2 rares secrètes), épisode 1071 diffusé le 06/08/2023, relevé BoostZ des prix TCGplayer du 16/12/2026. Images&nbsp;: Bandai («&nbsp;SAMPLE&nbsp;» d’origine). One&nbsp;Piece ©&nbsp;Eiichiro&nbsp;Oda&nbsp;/ Shueisha, Toei&nbsp;Animation.</div>
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:470px;width:1080px;text-align:center;font-size:88px">Et toi, tu l’as déjà<br><span style="color:${C}">vue en vrai&nbsp;?</span></div>
+  <div ${A(END + .5, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, END + 3.6);
+</script></body></html>
