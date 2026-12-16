@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Boostz mythe ou realite Dragon Ball</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// "Mythe ou réalité", Dragon Ball edition (published on 06/01/2027), from mythe-yugioh.html:
+// five received ideas, each answered MYTHE or RÉALITÉ with its dated source (3 mythes, 2 réalités).
+// Facts read on 16/12/2026:
+// - Score Entertainment's Dragon Ball Z Collectible Card Game, from 2000, rights later sold to Panini
+//   (Wikipedia, Dragon Ball Z Collectible Card Game); Bandai's Dragon Ball Collectible Card Game,
+//   first published 18/07/2008 (Wikipedia); first Dragon Ball Carddass set, November 1988
+//   (kanzenshuu.com, dragon-ball-official.com).
+// - TCGplayer catalogue (tcgcsv, donnees/pages/tcgcsv-23-groups.json, -27-, -80-): Panini's Dragon Ball
+//   Z TCG, 7 sets from Set 1 (17/10/2014) to Awakening (28/10/2016); Dragon Ball Super Card Game
+//   (TCGplayer: "Dragon Ball Super: Masters"), Galactic Battle 28/07/2017, and in 2026 Three Glorious
+//   Fighters (27/03), Impact Beyond Dimensions (03/07), Chromatic Ascension (27/11); Fusion World,
+//   Awakened Pulse 23/02/2024.
+// - Bandai, product page of Blazing Aura [FB02] (dbs-cardgame.com/fw/en/products/02_12.html): released
+//   10/05/2024, « 12 Cards and 1 promotion code for the digital version per pack », 2 secret rares;
+//   the digital version is free on Windows PC and for 18 and over (dbs-cardgame.com/fw, digital FAQ).
+// - TCGplayer market prices of Vegito FB02-139 (SCR), donnees/pages/tcgcsv-80-23470-prices.json, read
+//   16/12/2026: 4.80 $ (product 546622), Alternate Art 99.87 $ (547790), Super Alternate Art 722.00 $
+//   (548173), in euros at the ECB rate of 15/12/2026 (eurDu()). English edition.
+// Images: Bandai's official visuals via TCGplayer (with Bandai's « SAMPLE » mark), Panini's card via
+// TCGplayer, the Fusion World Goku from dbs-cardgame.com.
+window.PUB = '2027-01-06';
+const G = 'dragonball', GC = GAMES.dragonball[1];
+const DBC = '©&nbsp;Bird Studio / Shueisha, Toei Animation.';
+const IMG = {
+  fw: 'assets/zm-db-goku-fb01-139-p1.webp', panini: 'assets/myth-db-panini-goku-s8.jpg', masters: 'assets/myth-db-masters-bt32-156.jpg',
+  v1: 'assets/myth-db-vegito-fb02-139.jpg', v2: 'assets/myth-db-vegito-fb02-139-aa.jpg', v3: 'assets/myth-db-vegito-fb02-139-saa.jpg',
+  pack: 'assets/myth-db-booster-fb02.jpg', code: 'assets/myth-db-code-fb02.jpg',
+};
+const DAY = '2026-12-16', RATE_DAY = tauxDu(DAY)[0];
+const VEGITO = [['Version de base', 4.80, IMG.v1], ['Alt-art', 99.87, IMG.v2], ['Super alt-art', 722.00, IMG.v3]].map(([k, v, img]) => [k, eurDu(v, DAY), img]);
+const euro = (v) => v < 10 ? v.toFixed(2).replace('.', ',') + '&nbsp;€' : Math.round(v).toLocaleString('fr-FR').replace(/ | /g, '&nbsp;') + '&nbsp;€';
+const dcard = (img, x, y, w, r, z = 2) => card(img, x, y, w, r, z, { h: Math.round(w * 1.396) });
+const verdict = (real, x, y, r) => `<div class="abs" style="left:${x}px;top:${y}px;padding:14px 30px;background:${real ? DONE : PINK};border:6px solid ${INK};border-radius:28px;box-shadow:12px 12px 0 ${SHADOW};transform:rotate(${r}deg);z-index:6"><div class="h" style="font-size:66px;color:${DARK};white-space:nowrap;letter-spacing:0">${real ? 'RÉALITÉ' : 'MYTHE'}</div></div>`;
+const myth = (k, { claim, size = 64, visual, real, name, body, box, source }) => [`${k + 1}-${real ? 'realite' : 'mythe'}`,
+  `${track(k, 1180, .2)}${head(`IDÉE REÇUE ${k} / 5`, G, 'Mythe ou réalité ?')}
+  <div class="abs h" style="left:70px;top:160px;width:940px;font-size:${size}px;line-height:1.08">${claim}</div>
+  ${visual}
+  ${verdict(real, 500, 395, -4)}
+  <div class="abs ui" style="left:70px;top:1078px;width:390px;text-align:center;font-weight:600;font-size:24px;color:rgba(245,242,251,.7)">${name}</div>
+  <div class="abs ui" style="left:500px;top:550px;width:510px;font-size:31px;line-height:1.38">${body}</div>
+  ${st(500, 862, 510, 190, `<div style="padding:26px 32px;color:${DARK}"><div class="lab" style="font-size:20px;letter-spacing:3px">${box[0]}</div><div class="ui" style="font-size:28px;line-height:1.3;margin-top:10px">${box[1]}</div></div>`, { fill: GC, r: 1.5, z: 3 })}
+  ${src(source)}`];
+
+carousel([
+  ['1-couverture', `${ghosts([[100, 990, 70, -6], [920, 980, 70, 8]])}${track(0, 1175, .35)}${head('MYTHE OU RÉALITÉ ?', G, '5 idées reçues')}
+    ${dcard(IMG.panini, 110, 260, 250, -10, 2)}${dcard(IMG.masters, 300, 210, 260, -4, 3)}${dcard(IMG.fw, 520, 210, 260, 4, 4)}${dcard(IMG.v3, 720, 260, 250, 10, 5)}
+    ${disc(60, 150, 140, VIOLET, `<div class="h" style="font-size:100px;color:#fff;line-height:1">?</div>`, -8)}
+    <div class="abs h" style="left:0;top:700px;width:1080px;text-align:center;font-size:82px">Fusion World, le premier<br><span style="color:${GC}">jeu Dragon Ball ?</span></div>
+    <div class="abs mut" style="left:0;top:910px;width:1080px;text-align:center;font-weight:600;font-size:36px">5 idées reçues sur les cartes Dragon Ball, vraies ou fausses.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  myth(1, {
+    claim: '« Fusion World est le premier jeu de cartes Dragon Ball. »',
+    visual: dcard(IMG.fw, 70, 470, 390, -3), real: false, name: 'Son Goku FB01-139 (2024)',
+    body: 'Il arrive en février 2024. Avant lui&nbsp;: Score aux États-Unis dès <b>2000</b>, Bandai en 2008, Panini en 2014, Dragon Ball Super Card Game en 2017.',
+    box: ['LE SAVAIS-TU ?', 'Les premières cartes Dragon Ball, les Carddass de Bandai, datent de 1988.'],
+    source: `Sources : Wikipedia (Dragon Ball Z Collectible Card Game, Dragon Ball Collectible Card Game), catalogue TCGplayer (dates de sortie), kanzenshuu.com (Carddass), relevé le 16/12/2026. Carte : visuel officiel Bandai. ${DBC}` }),
+  myth(2, {
+    claim: '« Panini a fait un jeu de cartes Dragon Ball Z. »', size: 66,
+    visual: dcard(IMG.panini, 70, 470, 390, -3), real: true, name: 'Goku, Panini (2014)',
+    body: 'Oui, le fabricant d’autocollants&nbsp;! Son Dragon Ball Z TCG compte <b>7 extensions</b>, de Set 1 (octobre 2014) à Awakening (octobre 2016).',
+    box: ['ET AVANT ?', 'Le jeu Dragon Ball Z de Score Entertainment, dont Panini a repris les droits.'],
+    source: `Sources : catalogue TCGplayer (Dragon Ball Z TCG, 7 extensions Panini, 2014-2016), Wikipedia (Dragon Ball Z Collectible Card Game), relevé le 16/12/2026. Carte : scan TCGplayer, en VO. ${DBC}` }),
+  myth(3, {
+    claim: '« Depuis Fusion World, l’ancien jeu ne sort plus rien. »', size: 62,
+    visual: dcard(IMG.masters, 70, 470, 390, -3), real: false, name: 'Son Goku BT32-156 (2026)',
+    body: 'Le Dragon Ball Super Card Game de 2017, rebaptisé <b>Masters</b>, continue&nbsp;: <b>trois extensions</b> en 2026, en mars, en juillet et en novembre.',
+    box: ['LA DERNIÈRE ?', 'Chromatic Ascension, le 27/11/2026, avec ce&nbsp;Goku.'],
+    source: `Sources : catalogue TCGplayer (Dragon Ball Super: Masters, dates des extensions 2026), Bandai (dbs-cardgame.com), relevé le 16/12/2026. Carte : visuel officiel Bandai, via TCGplayer, en VO. ${DBC}` }),
+  myth(4, {
+    claim: '« Une même carte peut valoir 150 fois plus cher. »', size: 66,
+    visual: VEGITO.map(([, , img], i) => dcard(img, 70 + i * 75, 490 + i * 40, 240, [-6, 0, 6][i], 2 + i)).join(''),
+    real: true, name: 'Vegito FB02-139, 3 versions',
+    body: VEGITO.map(([k, v]) => `<div style="display:flex;justify-content:space-between;gap:20px;margin-bottom:6px"><span>${k}</span><b style="color:${GC};white-space:nowrap">${euro(v)}</b></div>`).join('') + '<div style="font-size:24px;color:rgba(245,242,251,.65);margin-top:8px">Prix du marché, version anglaise.</div>',
+    box: ['MÊME NUMÉRO, FB02-139', 'Seuls l’illustration et le traitement changent.'],
+    source: `Source : prix du marché TCGplayer (via tcgcsv), version anglaise, le 16/12/2026, convertis au taux BCE du ${RATE_DAY.split('-').reverse().join('/')}. Cartes : visuels officiels Bandai, via TCGplayer. ${DBC}` }),
+  myth(5, {
+    claim: '« Un booster Fusion World, c’est seulement des cartes. »', size: 62,
+    visual: card(IMG.pack, 70, 480, 250, -5, 2, { h: 411 }) + card(IMG.code, 230, 640, 230, 5, 3, { h: 322 }), real: false, name: 'Blazing Aura (FB02)',
+    body: 'Bandai l’écrit sur la fiche de Blazing Aura (mai 2024)&nbsp;: <b>12 cartes et 1 code</b> par booster, pour la version numérique.',
+    box: ['LA VERSION NUMÉRIQUE ?', 'Gratuite, sur PC Windows, et réservée aux 18&nbsp;ans et plus.'],
+    source: `Sources : Bandai, fiche Booster Pack Blazing Aura [FB02] et FAQ de la version numérique (dbs-cardgame.com/fw), relevé le 16/12/2026. Photos : TCGplayer. ${DBC}` }),
+  ['7-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(6, 1200, .6)}${head('LE SCORE', G, 'Mythe ou réalité ?')}
+    <div class="abs h" style="left:0;top:180px;width:1080px;text-align:center;font-size:92px">2 réalités, 3 mythes.<br><span style="color:${GC}">Tu en croyais combien ?</span></div>
+    ${back(G, 330, 470, 180, -8, 2)}${back(G, 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>

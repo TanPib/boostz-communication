@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Boostz histoire Soldat du Lustre Noir en acier</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "L'histoire d'une carte": the stainless steel Black Luster Soldier (Yu-Gi-Oh!), published on
+// 13/01/2027, from histoire-black-lotus.html. Planned as « le Soldat du Chaos en acier »: the card's
+// French name is « Soldat du Lustre Noir » (Yugipedia, fr_name); « Soldat du Chaos » is its Japanese
+// name translated (カオス・ソルジャー, Chaos Soldier), which the slide explains.
+// Facts read on 16/12/2026 (Yugipedia pages saved in donnees/pages/ygp-*.json, the Wargamer article):
+// - Yu-Gi-Oh! Duel Monsters National Tournament, Japan, 1 to 21 February 1999. Prize cards for the
+//   top four, all Normal Monsters: 1 copy of Black Luster Soldier (winner), 2 Zera the Mant, 3 Super
+//   War-Lion, 4 Fiend's Mirror; the winner also got the ten Duel Monsters promotional cards. The OCG
+//   prize cards were printed on stainless steel (Yugipedia, citing Weekly Shōnen Jump 1998 #47, The
+//   Valuable Book 1, Shueisha, 20/08/1999, p. 110, and V Jump 2018 #12). Most images of these cards
+//   come from replica proxies printed in The Valuable Book; none was reprinted before 2023.
+// - Black Luster Soldier is sold as a Ritual Monster; the prize was printed as a Normal Monster.
+// - 2013: listed by the Japanese dealer CardCollectors.jp for ¥998,000,000, about $10 million
+//   (Kotaku, Brian Ashcraft; relayed by SNKRDUNK Magazine). No verified sale: the "$2 million" figure
+//   is called a rumour by Wargamer (06/2023) and "not a verified sale" by Owlex.
+// - Paper reprints of the prize design (Normal Monster, Series 1 layout, no card number): Japan,
+//   Legendary "Black Luster Soldier" GET Campaign, three periods of 1,000 copies (from 10/06/2023,
+//   first copies shipped 02/09/2023, last period June-August 2024); TCG, Stainless Steel Egyptian
+//   God Cards Sweepstakes, 3,000 copies (2,000 North America, 1,000 Europe), for purchases between
+//   15/12/2023 and 09/01/2024 (Yugipedia; Konami's official sweepstakes rules for North America).
+// No public photo of the steel copy itself could be found: the slides show the 1999 magazine page
+// (Perfect Master BOOK, via Yugipedia) and the 2024 paper reprint of the same design, labelled so.
+window.PUB = '2027-01-13';
+const G = 'yugioh', GC = GAMES.yugioh[1];
+const SUB = 'L’histoire d’une carte';
+const REPRINT = 'assets/hc-bls-25th-en.png', MAG = 'assets/hc-bls-prix-1999.png', CAMP = 'assets/hc-bls-2023-jp.png';
+const KON = '©&nbsp;Studio Dice / Shueisha, TV TOKYO, KONAMI.';
+const YGP = 'Yugipedia (Yu-Gi-Oh! Duel Monsters National Tournament prize cards)';
+const ycard = (img, x, y, w, r, z = 3) => card(img, x, y, w, r, z, { h: Math.round(w * 1.482) });
+
+carousel([
+  ['1-couverture', `${ghosts([[90, 420, 80, -6], [905, 440, 80, 8]])}${track(0, 1170, .4)}${head('L’HISTOIRE D’UNE CARTE', G, 'Soldat du Lustre Noir')}
+    ${ycard(REPRINT, 345, 165, 390, -4)}
+    <div class="abs mut" style="left:0;top:762px;width:1080px;text-align:center;font-weight:600;font-size:22px">Visuel : la réimpression papier de 2024, au même dessin (scan Yugipedia)</div>
+    <div class="abs h" style="left:0;top:830px;width:1080px;text-align:center;font-size:88px">Un seul exemplaire.<br><span style="color:${GC}">En acier.</span></div>
+    <div class="abs mut" style="left:0;top:1055px;width:1080px;text-align:center;font-weight:600;font-size:34px">Le prix du tout premier tournoi Yu-Gi-Oh!, en&nbsp;1999.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ['2-le-tournoi', `${track(1, 1188, .2)}${head('FÉVRIER 1999', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:88px">Le premier tournoi<br><span style="color:${GC}">national.</span></div>
+    <div class="abs ui" style="left:70px;right:70px;top:400px;font-size:36px;line-height:1.4">Du 1<sup>er</sup> au 21 février 1999, le Japon organise le premier tournoi national du jeu de cartes Yu-Gi-Oh! Duel Monsters. Les quatre premiers gagnent une carte <b>introuvable ailleurs</b>.</div>
+    ${st(70, 650, 940, 400, `<img src="${MAG}" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:22px">`, { r: -1, z: 3 })}
+    <div class="abs mut" style="left:70px;right:70px;top:1080px;font-weight:600;font-size:26px;text-align:center">Les quatre cartes du podium, dans le Perfect Master BOOK.<br>À droite, celle du vainqueur.</div>
+    ${src(`Sources : ${YGP}, relevé le 16/12/2026. Image : Yu-Gi-Oh! Duel Monsters Perfect Master BOOK, scan Yugipedia. ${KON}`)}`],
+  ['3-le-podium', `${track(2, 1185, .2)}${head('LE PODIUM', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:92px">1 carte pour<br><span style="color:${GC}">le vainqueur.</span></div>
+    ${[['1', 'exemplaire', 'Soldat du Lustre Noir', GC], ['2', 'exemplaires', 'Zera the Mant', '#F5F2FB'], ['3', 'exemplaires', 'Super War-Lion', '#F5F2FB'], ['4', 'exemplaires', 'Fiend’s Mirror', '#F5F2FB']].map(([n, k, name, c], i) =>
+      st(70 + (i % 2) * 480, 430 + Math.floor(i / 2) * 280, 460, 250, `<div style="padding:30px 36px"><div style="display:flex;align-items:baseline;gap:16px"><div class="h" style="font-size:104px;color:${c};line-height:1">${n}</div><div class="ui" style="font-size:28px">${k}</div></div><div class="ui" style="font-weight:700;font-size:32px;margin-top:18px;color:${c}">${name}</div></div>`, { r: [-2, 1.5, 1.5, -2][i], z: 3 })).join('')}
+    <div class="abs mut" style="left:70px;right:70px;top:1010px;font-weight:600;font-size:30px;text-align:center">Les 4 premiers ont chacun un Fiend’s Mirror.<br>Seul le vainqueur a le Soldat, et 10 cartes promo en plus.</div>
+    ${src(`Source : ${YGP}, relevé le 16/12/2026. Noms des trois autres cartes en VO.`)}`],
+  ['4-la-carte', `${track(3, 1190, .15)}${head('LA CARTE', G, SUB)}
+    ${ycard(REPRINT, 80, 200, 380, -3)}
+    <div class="abs" style="left:520px;top:200px;width:490px">
+      <div class="h" style="font-size:66px;line-height:1.05">Pas en carton :<br><span style="color:${GC}">en acier.</span></div>
+      <div class="ui" style="font-size:31px;line-height:1.4;margin-top:28px">La carte du vainqueur est imprimée sur de l’acier inoxydable. Et c’est un <b>monstre normal</b>, au cadre jaune, alors que le Soldat vendu en boosters est un monstre rituel.</div></div>
+    ${st(70, 830, 940, 220, `<div style="padding:30px 44px;color:${DARK}"><div class="lab" style="font-size:22px;letter-spacing:3px">LE SAVAIS-TU ?</div><div class="ui" style="font-size:33px;line-height:1.3;margin-top:12px">Son nom japonais, カオス・ソルジャー, veut dire «&nbsp;Soldat du Chaos&nbsp;». En français, c’est le Soldat du Lustre Noir.</div></div>`, { fill: GC, r: -1.2, z: 4 })}
+    ${src(`Sources : ${YGP}, d’après Weekly Shōnen Jump (1998, n° 47) et The Valuable Book (Shueisha, 1999)&nbsp;; fiche Black Luster Soldier (Normal). Image : la réimpression papier de 2024, même dessin. ${KON}`)}`],
+  ['5-la-cote', `${ghosts([[90, 1010, 70, -6], [920, 1010, 70, 8]])}${track(4, 1190, .15)}${head('CE QU’ELLE VAUT', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:84px">Vendue 2 millions ?<br><span style="color:${GC}">Rien ne le prouve.</span></div>
+    <div class="abs ui" style="left:70px;right:70px;top:410px;font-size:36px;line-height:1.4">En 2013, un marchand japonais, CardCollectors.jp, la met en vente avec un certificat d’authenticité. Son prix&nbsp;:</div>
+    ${st(70, 600, 940, 250, `<div style="padding:30px 46px;color:${DARK}"><div class="lab" style="font-size:22px">2013 · PRIX DEMANDÉ, PAS PAYÉ</div><div class="h" style="font-size:100px;margin-top:8px;white-space:nowrap">998 000 000 ¥</div><div class="ui" style="font-size:28px;margin-top:2px">environ 10 millions de dollars, d’après Kotaku</div></div>`, { fill: GC, r: -1.5, z: 3 })}
+    <div class="abs mut" style="left:70px;right:70px;top:905px;font-weight:600;font-size:32px;line-height:1.35;text-align:center">Et les «&nbsp;2 millions de dollars&nbsp;» qu’on lit partout&nbsp;?<br>Une rumeur : aucune vente n’a jamais été prouvée.</div>
+    ${src('Sources : Kotaku (Brian Ashcraft, 2013), relayé par SNKRDUNK Magazine&nbsp;; Wargamer (juin 2023)&nbsp;; Owlex, relevé le 16/12/2026. Montant en yens, tel que publié.')}`],
+  ['6-la-chute', `${track(5, 1192, .15)}${head('25 ANS PLUS TARD', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:84px">Des milliers de copies…<br><span style="color:${GC}">en papier.</span></div>
+    ${card(CAMP, 70, 430, 420, -3, 3, { h: 372 })}
+    <div class="abs ui" style="left:540px;top:430px;width:470px;font-size:30px;line-height:1.4">En 2023, Konami réimprime le dessin de 1999, en monstre normal, pour un tirage au sort au Japon : <b>3 fois 1 000 copies</b> jusqu’en 2024.</div>
+    <div class="abs ui" style="left:540px;top:690px;width:470px;font-size:30px;line-height:1.4">Puis <b>3 000</b> en Amérique du Nord et en Europe, avec le coffret des Dieux Égyptiens en acier (2024).</div>
+    ${st(70, 900, 940, 150, `<div style="padding:28px 44px;color:${DARK}"><div class="lab" style="font-size:22px;letter-spacing:3px">ET L’ORIGINAL ?</div><div class="ui" style="font-size:34px;line-height:1.3;margin-top:10px">Toujours unique, et en acier.</div></div>`, { fill: GC, r: 1.2, z: 3 })}
+    ${src(`Sources : Yugipedia (Legendary “Black Luster Soldier” GET Campaign&nbsp;; Stainless Steel Egyptian God Cards Sweepstakes), règlement officiel Konami, relevé le 16/12/2026. Visuel : Konami, via Yugipedia. ${KON}`)}`],
+  ['7-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(6, 1200, .6)}${head('SUR BOOSTZ', G, SUB)}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:96px">Et toi, ta carte<br><span style="color:${GC}">la plus rare ?</span></div>
+    ${back(G, 330, 470, 180, -8, 2)}${back(G, 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>
