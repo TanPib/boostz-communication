@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ choisis ton combattant Dragon Ball</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Choisis ton combattant", Dragon Ball Super Card Game Fusion World edition
+// (29/12/2026): which hero for a first deck? The four founding starter decks
+// (FS01 to FS04, out on 16/02/2024), one per colour, as a fighting-game select
+// screen: the cursor stops on each leader in turn, its card fills the preview,
+// then the question. Leader scans: Bandai's official card images
+// (dbs-cardgame.com, English edition, front side), Image workflow.
+// Colours and leaders: the cards themselves. Play styles: beginner guides read
+// on 16/12/2026 (shonentcg.com and geekydomain.com for red, blue and green,
+// dotgg.gg and alcasthq.com for yellow), worded as their opinion.
+window.PUB = '2026-12-29';
+const C = GAMES.dragonball[1];
+const FIGHTERS = [
+  ['fs01', 'Son Goku', 'Rouge', '#E8485E', 'équilibré,<br>conseillé pour débuter'],
+  ['fs02', 'Vegeta', 'Bleu', '#3AA9FF', 'contrôle<br>et pioche'],
+  ['fs03', 'Broly', 'Vert', '#3DBE6C', 'monte son énergie,<br>puis frappe fort'],
+  ['fs04', 'Freezer', 'Jaune', '#F4C430', 'contrôle&nbsp;: met au repos<br>les cartes adverses'],
+];
+const S0 = 1.4, D = 2.5, ASK = S0 + FIGHTERS.length * D + .1, OUT = ASK + 3.4;
+const RW = 200, RH = 280, RY = 1150, RX = (i) => 70 + i * 245;
+const leader = (f) => `assets/fw-${f}-leader-f.webp`;
+
+// The preview: the hovered fighter's card in large, its deck, colour and style.
+const preview = ([f, name, col, cc, style], k) => {
+  const s = S0 + k * D, o = s + D - .05;
+  return `${card(leader(f), 90, 420, 440, -3, 3, { h: 614, attrs: A(s, o, -3) })}
+  <div class="abs" style="left:590px;top:450px;width:440px" ${A(s + .15, o, 0, 'rise')}>
+    <div class="lab" style="font-size:26px;letter-spacing:5px;color:${C}">DECK ${f.toUpperCase()}</div>
+    <div class="h" style="font-size:96px;margin-top:14px">${name}</div>
+    <div class="h" style="font-size:52px;margin-top:22px;color:${cc}">${col}</div>
+    <div class="ui" style="font-size:34px;line-height:1.3;margin-top:26px;color:rgba(245,242,251,.85)">${style}</div></div>`;
+};
+// The roster: the four leaders, always there; the cursor frames the current one.
+const roster = FIGHTERS.map(([f, name, , cc], i) => `${card(leader(f), RX(i), RY, RW, 0, 2, { h: RH, attrs: A(.5 + i * .1, null, 0) })}
+  <div class="abs ui" style="left:${RX(i) - 20}px;top:${RY + RH + 26}px;width:${RW + 40}px;text-align:center;font-size:30px;white-space:nowrap" ${A(.6 + i * .1, null, 0, 'rise')}>${name}</div>
+  <div class="abs" style="left:${RX(i) + RW / 2 - 40}px;top:${RY + RH + 76}px;width:80px;height:12px;border-radius:6px;background:${cc}" ${A(.6 + i * .1, null, 0, 'fade')}></div>`).join('');
+const cursor = FIGHTERS.map((_, k) => `<div class="abs" style="left:${RX(k) - 22}px;top:${RY - 22}px;width:${RW + 44}px;height:${RH + 44}px;border:10px solid ${C};border-radius:30px;z-index:1" ${A(S0 + k * D, S0 + (k + 1) * D - .05, 0, 'fade')}>
+  <div class="ui" style="position:absolute;left:-18px;top:-34px;background:${VIOLET};color:#fff;border:5px solid ${INK};border-radius:16px;padding:2px 14px;font-size:28px;box-shadow:6px 6px 0 ${SHADOW}">P1</div></div>`).join('');
+
+reel(`${ghosts([[930, 300, 80, 6], [950, 1700, 70, -8]])}
+  ${reelPath('M-20 1840 C160 1790 300 1890 520 1850 S860 1780 1100 1820')}
+  ${head('CHOISIS TON COMBATTANT', 'dragonball', 'Fusion World')}
+  <div class="abs h" style="left:70px;top:190px;width:940px;font-size:84px" ${A(.2, OUT, 0, 'rise')}>Ton premier deck&nbsp;?<br><span style="color:${C}">Choisis ton héros.</span></div>
+  ${FIGHTERS.map(preview).join('')}
+  ${roster}${cursor}
+  ${st(120, 560, 840, 200, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:92px;color:${DARK}">Tu prends lequel ?</div>`, { fill: C, r: -2, z: 6, attrs: A(ASK, OUT, -2) })}
+  <div class="abs mut" style="left:0;top:820px;width:1080px;text-align:center;font-weight:600;font-size:40px" ${A(ASK + .5, OUT, 0, 'rise')}>Un seul héros, réponds en commentaire</div>
+  <div class="abs" style="left:70px;right:70px;top:1620px;text-align:center;font-family:Exo;font-size:22px;line-height:1.35;color:rgba(255,255,255,.45)" ${A(.6, OUT, 0, 'fade')}>Dragon Ball Super Card Game Fusion World, decks de démarrage FS01 à FS04 (sortis le 16/02/2024). Cartes&nbsp;: Bandai. Styles de jeu&nbsp;: guides shonentcg.com, geekydomain.com, dotgg.gg et alcasthq.com, lus le 16/12/2026.</div>
+  <div class="abs h" style="left:0;top:500px;width:1080px;text-align:center;font-size:88px" ${A(OUT + .2, null, 0, 'rise')}>Suis la cote<br><span style="color:${C}">de tes cartes Dragon Ball.</span></div>
+  <div ${A(OUT + .7, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, OUT + 3.6);
+</script></body></html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ mur des prix Star Wars Unlimited</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Le mur des prix", Star Wars Unlimited episode (20/12/2026): the 15 most
+// valuable cards of Mondes Natals (HMW, the latest main set, out on 09/10/2026)
+// by the app's own cote: CardPrice, game starwarsunlimited, language '' =
+// TCGplayer market price of the English edition via tcgcsv, converted by the
+// app at the ECB rate of 15/12/2026 (1 $ = 0.93171 EUR), refreshed on
+// 15/12/2026 around 23:00 UTC (read-only query of 16/12). Scorch (Serialized
+// Prestige, 900) is left out: its cote was not refreshed on 15/12 and its
+// euro value does not match its dollar price at that day's rate.
+// The CatalogPriceHistory has no point for these cards, so the zoom slides
+// compare each Showcase leader with the same leader's Standard and Hyperspace
+// prints (same table, same day) instead of a trend.
+// Scans: TCGplayer product images (Image workflow), English edition.
+window.PUB = '2026-12-20';
+const GAME = 'starwarsunlimited', GC = GAMES[GAME][1];
+const SET = 'Mondes Natals', DAY = '15/12/2026';
+// [file, cote EUR, landscape?]
+const WALL = [
+  ['maul', 285.37, 1], ['hemlock', 262.64, 1], ['wicket', 259.43, 1], ['vador', 258.35, 1], ['sidious', 195.67, 1],
+  ['grievous-prestige', 195.35, 0], ['tarfful', 190.51, 1], ['tarkin', 184.33, 1], ['grievous', 163.92, 1], ['ventress', 159.04, 1],
+  ['luke-prestige', 152.19, 0], ['jarjar', 143.8, 1], ['bossk', 131.09, 1], ['chewbacca', 129.82, 1], ['omega', 127.52, 1],
+];
+// The top 3: [file, name, subtitle, number, base rarity, Showcase EUR, USD, Hyperspace EUR, Standard EUR, line]
+const TOP = [
+  ['maul', 'Maul', 'Vieux Maître', '798', 'rare', 285.37, 306.29, 0.32, 0.26, 'En version Standard,<br>le même leader vaut <span style="color:' + GC + '">0,26 €</span>.'],
+  ['hemlock', 'Docteur Hemlock', 'L’Émotion n’a pas sa place ici', '785', 'commune', 262.64, 281.89, 0.16, 0.14, 'En version Standard, c’est<br>une <span style="color:' + GC + '">commune</span> à 0,14 €.'],
+  ['wicket', 'Wicket', 'Rares sont les batailles plus grandes à mener', '796', 'commune', 259.43, 278.45, 0.18, 0.14, 'Lui aussi, en Standard,<br>une <span style="color:' + GC + '">commune</span> à 0,14 €.'],
+];
+const SRC = `Cotes de l’appli BoostZ au ${DAY}&nbsp;: prix de marché TCGplayer des cartes en anglais, convertis au taux BCE du jour (1&nbsp;$&nbsp;=&nbsp;0,93171&nbsp;€). Images&nbsp;: TCGplayer.`;
+const img = (f) => `assets/mur-hmw-${f}.jpg`;
+const short = (v) => v >= 100 ? Math.round(v) + ' €' : eur(v);
+const SLIDES = [];
+
+// 1 - The wall: 15 cards, 4 per row (13 Showcase leaders are landscape, the 2 Prestige cards portrait).
+const SW = 226, SH = 162, GX = 20, RH = 228, Y0 = 300;
+SLIDES.push(['1-couverture', `${head('LE MUR DES PRIX', GAME, SET)}
+  <div class="abs h" style="left:70px;top:146px;font-size:64px">Les 15 cartes <span style="color:${GC}">les plus chères</span></div>
+  <div class="abs mut" style="left:70px;top:226px;font-weight:600;font-size:30px">13 sont des leaders Showcase.</div>
+  ${WALL.map(([f, v, land], i) => { const row = Math.floor(i / 4), n = row < 3 ? 4 : 3, col = i % 4;
+    const x0 = (1080 - (n * SW + (n - 1) * GX)) / 2, x = x0 + col * (SW + GX), y = Y0 + row * RH;
+    const w = land ? SW : Math.round(SH / 1.4), cx = x + (SW - w) / 2;
+    return `<div class="abs h" style="left:${x}px;top:${y}px;width:${SW}px;text-align:center;font-size:34px;white-space:nowrap">${short(v)}</div>
+      ${card(img(f), cx, y + 44, w, 0, 2, { h: SH })}
+      <div class="abs h" style="left:${cx + w - 50}px;top:${y + 44 + SH - 34}px;width:62px;height:48px;border-radius:14px;background:${GC};color:${DARK};border:4px solid ${INK};font-size:27px;display:flex;align-items:center;justify-content:center;z-index:4">#${i + 1}</div>`; }).join('')}
+  <div class="src" style="bottom:22px">Cotes de l’appli BoostZ au ${DAY}&nbsp;: prix TCGplayer des cartes en anglais, au taux BCE du jour (1&nbsp;$&nbsp;=&nbsp;0,93171&nbsp;€). Scorch (Prestige numérotée), sans cote ce jour-là, n’est pas classé. Images&nbsp;: TCGplayer.</div>`]);
+
+// 2 to 4 - The top 3, one by one.
+TOP.forEach(([f, name, sub, num, rar, sc, us, hy, stdv, line], i) => {
+  SLIDES.push([`${i + 2}-rang-${i + 1}`, `${track(i + 1, 858, .22)}${head('LE TOP 3', GAME, SET)}
+    ${card(img(f), 70, 180, 640, -2, 2, { h: 458 })}
+    ${disc(800, 170, 170, GC, `<div class="h" style="font-size:90px;color:${DARK}">#${i + 1}</div>`, 6)}
+    <div class="abs" style="left:750px;top:378px;width:270px"><div class="h" style="font-size:${name.length > 8 ? 44 : 56}px">${name}</div>
+      <div class="mut" style="font-weight:600;font-size:24px;margin-top:10px;line-height:1.3">${sub}</div>
+      <div style="font-weight:700;font-size:24px;margin-top:12px;color:${GC}">n° ${num} · Showcase</div></div>
+    <div class="abs h" style="left:70px;top:700px;width:940px;font-size:54px;line-height:1.12">${line}</div>
+    ${st(70, 900, 940, 270, `<div style="display:flex;height:100%;align-items:center;justify-content:space-around;padding:0 24px">
+      ${[['SHOWCASE', eur(sc), `${usd(us)} sur TCGplayer`, GC, 72], ['HYPERSPACE', eur(hy), '', INK, 50], ['STANDARD', eur(stdv), '', INK, 50]].map(([k, v, s, c, z]) => `<div style="text-align:center"><div class="lab mut" style="font-size:19px;letter-spacing:2px">${k}</div><div class="h" style="font-size:${z}px;margin-top:10px;color:${c};white-space:nowrap">${v}</div>${s ? `<div class="mut" style="font-weight:600;font-size:21px;margin-top:8px">${s}</div>` : ''}</div>`).join('')}</div>`, { r: -1, z: 3 })}
+    <div class="src">${SRC}</div>`]);
+});
+
+// 5 - BoostZ.
+SLIDES.push(['5-fin', `${ghosts([[90, 300, 80, -6], [900, 360, 90, 8], [100, 1150, 70, 4], [910, 1150, 80, -6]])}${track(4, 760, .6)}
+  <div class="abs h" style="left:0;top:220px;width:1080px;text-align:center;font-size:100px">Elle est dans<br><span style="color:${GC}">ton classeur ?</span></div>
+  <div class="abs mut" style="left:0;top:470px;width:1080px;text-align:center;font-weight:600;font-size:36px">Dis-nous laquelle en commentaire</div>
+  ${closing(820, 110)}`]);
+
+carousel(SLIDES);
+</script></body></html>
