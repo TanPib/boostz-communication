@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Boostz mythe ou realite Yu-Gi-Oh</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Mythe ou réalité", Yu-Gi-Oh! edition (published on 21/12/2026), from mythe-ou-realite.html:
+// five received ideas instead of one, each answered MYTHE or RÉALITÉ with its dated source.
+// Facts searched on 16/12/2026:
+// - Konami, official TCG Forbidden & Limited list effective 19/10/2026 (yugioh-card.com/en/limited/
+//   list_2026-10-19): Pot of Greed Forbidden (Advanced format), Exodia the Forbidden One Limited,
+//   Raigeki not on the list (so 3 copies allowed).
+// - Pot of Greed: Limited, then Forbidden on the TCG list of October 2005 (Yugipedia, October 2005
+//   Lists; CGC Cards, "Featured Card of the Month: Pot of Greed": on the Forbidden list since 2005).
+// - Raigeki: Forbidden from 01/10/2004 (announced on the August 2004 list, Yugipedia), back to
+//   Limited on 01/10/2014 (yugiohcardguide.com, list of October 2014).
+// - Exodia the Forbidden One: its text (LOB-EN124): with the four Forbidden One limbs in hand, in
+//   addition to this card, you win the Duel.
+// - Blue-Eyes White Dragon: four copies is the anime's lore (Kaiba has three and tears the fourth);
+//   first printed as LOB-001 (2002), then in every Starter Deck: Kaiba (29/03/2002) (misprint.com);
+//   the 25th Anniversary Ultimate Kaiba Set (Konami product page, launch early 2024) holds three
+//   English Blue-Eyes in a display case plus one Quarter Century Secret Rare.
+// - Card legality (Konami Europe, « Légalité des cartes »): TCG cards in English, French, Italian,
+//   German, Spanish and Portuguese are legal; Japanese, Korean, Chinese and "Asian English" (OCG)
+//   cards only in Asian territories, never in TCG tournaments.
+// Scans: TCGplayer, Legend of Blue Eyes White Dragon 25th Anniversary Edition (LOB-EN), in VO.
+window.PUB = '2026-12-21';
+const G = 'yugioh', GC = GAMES.yugioh[1];
+const KON = '©&nbsp;Studio Dice / Shueisha, TV TOKYO, KONAMI.';
+const SCAN = 'Carte : scan TCGplayer, en VO.';
+const LIST = 'liste officielle Konami du 19/10/2026';
+const IMG = {
+  pot: 'assets/carte-ygo-pot-de-cupidite-lob25.jpg', exodia: 'assets/carte-ygo-exodia-lob25.jpg',
+  bewd: 'assets/carte-ygo-dragon-blanc-lob25.jpg', raigeki: 'assets/carte-ygo-raigeki-lob25.jpg',
+};
+const ycard = (img, x, y, w, r, z = 2) => card(img, x, y, w, r, z, { h: w * 1.46 });
+const verdict = (real, x, y, r) => `<div class="abs" style="left:${x}px;top:${y}px;padding:14px 30px;background:${real ? DONE : PINK};border:6px solid ${INK};border-radius:28px;box-shadow:12px 12px 0 ${SHADOW};transform:rotate(${r}deg);z-index:6"><div class="h" style="font-size:66px;color:${DARK};white-space:nowrap;letter-spacing:0">${real ? 'RÉALITÉ' : 'MYTHE'}</div></div>`;
+// One received idea: the claim on top, the card (or a visual) on the left with its verdict,
+// the facts and a filled box on the right.
+const myth = (k, { claim, size = 64, visual, real, name, body, box, source }) => [`${k + 1}-${real ? 'realite' : 'mythe'}`,
+  `${track(k, 1180, .2)}${head(`IDÉE REÇUE ${k} / 5`, G, 'Mythe ou réalité ?')}
+  <div class="abs h" style="left:70px;top:160px;width:940px;font-size:${size}px;line-height:1.08">${claim}</div>
+  ${visual}
+  ${verdict(real, 500, 395, -4)}
+  <div class="abs ui" style="left:70px;top:1078px;width:390px;text-align:center;font-weight:600;font-size:24px;color:rgba(245,242,251,.7)">${name}</div>
+  <div class="abs ui" style="left:500px;top:550px;width:510px;font-size:31px;line-height:1.38">${body}</div>
+  ${st(500, 862, 510, 190, `<div style="padding:26px 32px;color:${DARK}"><div class="lab" style="font-size:20px;letter-spacing:3px">${box[0]}</div><div class="ui" style="font-size:28px;line-height:1.3;margin-top:10px">${box[1]}</div></div>`, { fill: GC, r: 1.5, z: 3 })}
+  ${src(source)}`];
+
+carousel([
+  ['1-couverture', `${ghosts([[100, 990, 70, -6], [920, 980, 70, 8]])}${track(0, 1175, .35)}${head('MYTHE OU RÉALITÉ ?', G, '5 idées reçues')}
+    ${ycard(IMG.bewd, 110, 260, 250, -10, 2)}${ycard(IMG.exodia, 300, 210, 260, -4, 3)}${ycard(IMG.pot, 520, 210, 260, 4, 4)}${ycard(IMG.raigeki, 720, 260, 250, 10, 5)}
+    ${disc(60, 150, 140, VIOLET, `<div class="h" style="font-size:100px;color:#fff;line-height:1">?</div>`, -8)}
+    <div class="abs h" style="left:0;top:700px;width:1080px;text-align:center;font-size:82px">Une carte bannie parce<br><span style="color:${GC}">qu’elle était trop forte ?</span></div>
+    <div class="abs mut" style="left:0;top:910px;width:1080px;text-align:center;font-weight:600;font-size:36px">5 idées reçues sur Yu-Gi-Oh!, vraies ou fausses.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  myth(1, {
+    claim: '« Une carte a été bannie parce qu’elle était trop forte. »',
+    visual: ycard(IMG.pot, 70, 470, 390, -3), real: true, name: 'Pot de Cupidité (Pot of Greed)',
+    body: 'Son effet tient en trois mots : <b>«&nbsp;Piochez 2 cartes.&nbsp;»</b> Sans rien payer. Konami l’interdit en tournoi en octobre 2005.',
+    box: ['TOUJOURS INTERDITE', 'Sur la liste officielle du 19/10/2026, 21 ans plus tard.'],
+    source: `Sources : Yugipedia (liste d’octobre 2005), CGC Cards, ${LIST} (format Avancé), relevé le 16/12/2026. ${SCAN} ${KON}` }),
+  myth(2, {
+    claim: '« Il n’existe que 4 Dragons Blancs aux Yeux Bleus au monde. »',
+    visual: ycard(IMG.bewd, 70, 470, 390, -3), real: false, name: 'Dragon Blanc aux Yeux Bleus',
+    body: 'Ça, c’est l’anime : Kaiba en a trois et déchire le quatrième. En vrai, Konami le réimprime sans cesse : dès 2002, <b>chaque</b> Starter Deck Kaiba en contenait un.',
+    box: ['LE SAVAIS-TU ?', 'Le coffret Ultimate Kaiba Set (2024) en contient 4 à&nbsp;lui&nbsp;seul.'],
+    source: `Sources : misprint.com, Konami (fiche du 25th Anniversary Ultimate Kaiba Set), relevé le 16/12/2026. ${SCAN} ${KON}` }),
+  myth(3, {
+    claim: '« Réunir les 5 pièces d’Exodia fait gagner la partie. »',
+    visual: ycard(IMG.exodia, 70, 470, 390, -3), real: true, name: 'Exodia l’Interdit',
+    body: 'C’est écrit dessus : avec les deux bras et les deux jambes de l’Interdit en main, en plus d’Exodia, <b>tu gagnes le Duel</b>.',
+    box: ['MAIS…', 'Exodia l’Interdit est limitée : un seul exemplaire par&nbsp;deck.'],
+    source: `Sources : texte de la carte (LOB-EN124), ${LIST}, relevé le 16/12/2026. ${SCAN} ${KON}` }),
+  myth(4, {
+    claim: '« Une carte interdite le reste pour toujours. »', size: 66,
+    visual: ycard(IMG.raigeki, 70, 470, 390, -3), real: false, name: 'Raigeki',
+    body: 'Raigeki détruit tous les monstres de l’adversaire. Interdite le 01/10/2004, elle revient le 01/10/2014, <b>limitée à un exemplaire</b>.',
+    box: ['ET AUJOURD’HUI ?', 'Elle n’est plus sur la liste du 19/10/2026 : on peut en jouer&nbsp;3.'],
+    source: `Sources : Yugipedia (listes d’août et d’octobre 2004), yugiohcardguide.com (liste d’octobre 2014), ${LIST}, relevé le 16/12/2026. ${SCAN} ${KON}` }),
+  myth(5, {
+    claim: '« Une carte japonaise se joue en tournoi en France. »', size: 66,
+    visual: [['fr', 'Français', true, -2], ['en', 'Anglais', true, 1.5], ['ja', 'Japonais', false, -1.5]].map(([f, k, ok, r], i) =>
+      st(70, 520 + i * 170, 390, 130, `<div style="display:flex;align-items:center;gap:22px;height:100%;padding:0 28px"><img src="assets/drapeau-${f}.svg" style="width:66px;height:45px;border-radius:8px;box-shadow:0 0 0 3px rgba(127,120,145,.65)"><span class="ui" style="font-size:34px">${k}</span><span class="h" style="margin-left:auto;font-size:60px;color:${ok ? DONE : PINK}">${ok ? '✓' : '✕'}</span></div>`, { r, z: 3 })).join(''),
+    real: false, name: 'En tournoi officiel en Europe',
+    body: 'Konami le dit : en tournoi, seules les cartes <b>en anglais, français, italien, allemand, espagnol et portugais</b> sont légales.',
+    box: ['ET LES JAPONAISES ?', 'Avec les coréennes et les chinoises, elles se jouent seulement en Asie.'],
+    source: 'Source : Konami Europe, « Légalité des cartes » (yugioh-card.com), relevé le 16/12/2026.' }),
+  ['7-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(6, 1200, .6)}${head('LE SCORE', G, 'Mythe ou réalité ?')}
+    <div class="abs h" style="left:0;top:180px;width:1080px;text-align:center;font-size:92px">2 réalités, 3 mythes.<br><span style="color:${GC}">Tu en croyais combien ?</span></div>
+    ${back(G, 330, 470, 180, -8, 2)}${back(G, 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Boostz raretés</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Les raretés, expliquées" (asked on 07/10/2026): one carousel per game, one slide
+// per rarity, each with the real scan of a card of that rarity and a zoom on the
+// card's own rarity marker, cropped from the same scan (so the symbol is never
+// redrawn). Pull rates only when a source gives them, marked as estimates.
+// Render one game with: node rendu.mjs raretes.html#<game> images
+const game = 'yugioh';
+// Yu-Gi-Oh! edition of 29/12/2026, copied from raretes.html (whose own Yu-Gi-Oh! entry, with Mystic
+// Piper, is the 17/05/2027 post). This one shows one card, Raigeki, in the seven rarities of
+// Rarity Collection 5 (RA05-EN110, 2026), plus the Starlight Rare, and keeps the Common, the Rare
+// and the Quarter Century of the first edition. Scans: TCGplayer (product images, fetched with the
+// Image workflow on 16/12/2026; product ids from tcgcsv, donnees/pages/tcgcsv-2-24555.json).
+// Rarity looks: Konami, Yugipedia, TCGplayer seller guide « Understanding Yu-Gi-Oh! Rarities »
+// (Starlight: a holographic lattice over most of the card, border included), read on 16/12/2026.
+const RA05 = { size: [703, 1000], zooms: [[36, 46, 440, 68], [80, 180, 550, 150]] };
+const RARETES = {
+  yugioh: {
+    pub: '2026-12-29',
+    title: 'Super, ultra, starlight…',
+    size: [500, 730],
+    markLabel: 'OÙ REGARDER',
+    // Nothing is printed: the rarity shows on the name and on the artwork.
+    zooms: [[20, 28, 310, 62], [58, 128, 384, 96]],
+    cover: null,
+    items: [
+      ['rar-yg-commune.jpg', 'Commune', 'Common', 'Nom noir ou blanc, sans brillance.', 'Rien ne brille.', null, 'Silver Fang LOB-EN010'],
+      ['rar-yg-rare.jpg', 'Rare', 'Rare', 'Nom argenté.', 'L’illustration ne brille pas.', null, 'Charubin LOB-EN015'],
+      ['rar-yg2-super.jpg', 'Super rare', 'Super Rare', 'Nom normal.', 'L’illustration est holo.', null, 'Raigeki RA05-EN110', '', { size: [678, 1000], zooms: [[35, 46, 424, 68], [77, 180, 530, 150]] }],
+      ['rar-yg2-ultra.jpg', 'Ultra rare', 'Ultra Rare', 'Nom doré.', 'Illustration holo.', null, 'Raigeki RA05-EN110', '', RA05],
+      ['rar-yg2-secrete.jpg', 'Secret rare', 'Secret Rare', 'Nom arc-en-ciel.', 'Illustration holo à reflets en diagonale.', null, 'Raigeki RA05-EN110', '', RA05],
+      ['rar-yg2-ultimate.jpg', 'Ultimate rare', 'Prismatic Ultimate Rare', 'Nom doré.', 'Illustration et contours en relief, à reflets prismatiques.', null, 'Raigeki RA05-EN110', '', RA05],
+      ['rar-yg2-collector.jpg', 'Collector’s rare', 'Prismatic Collector’s Rare', 'Reflets arc-en-ciel sur toute la carte.', 'Une texture qui rappelle une empreinte digitale.', null, 'Raigeki RA05-EN110', '', RA05],
+      ['rar-yg2-platinum.jpg', 'Platinum secret', 'Platinum Secret Rare', 'Nom platine.', 'Brillance platine éclatée, sur toute la carte.', null, 'Raigeki RA05-EN110', '', RA05],
+      ['rar-yg-quarter.jpg', 'Quarter Century', 'Quarter Century Secret Rare', 'Nom or champagne.', 'Toute la carte brille, logo «&nbsp;25th&nbsp;» dans le texte.', null, 'Mystic Piper RA04-EN005'],
+      ['rar-yg2-starlight.jpg', 'Starlight rare', 'Starlight Rare', 'Nom arc-en-ciel.', 'Un quadrillage holo sur toute la carte, bordure comprise.', null, 'Raigeki RA05-EN110', '', RA05],
+    ],
+    rates: '',
+    sources: 'Sources : Konami, Yugipedia, TCGplayer, relevé le 16/12/2026. Cartes : scans TCGplayer en VO.',
+    credit: '©&nbsp;Studio Dice / Shueisha, TV TOKYO, KONAMI.',
+  },
+};
+const g = RARETES[game];
+window.PUB = g.pub;
+const C = GAMES[game][1], N = g.items.length;
+const [SW, SH] = g.size;
+const cardImg = (img, x, y, w, r, rev, iw = SW, ih = SH) => {
+  const h = w * ih / iw;
+  // Reverse: a sheen everywhere but the artwork window (x 7.8-92.2 %, y 9.7-47.3 % on this layout).
+  const sheen = rev ? `<svg class="abs" width="${w}" height="${h}" viewBox="0 0 100 137.5" preserveAspectRatio="none" style="left:0;top:0;mix-blend-mode:screen"><defs><linearGradient id="sh" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#9FE8FF" stop-opacity=".85"/><stop offset=".5" stop-color="#FFB8F0" stop-opacity=".9"/><stop offset=".65" stop-color="#FFF3A0" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+    <path fill-rule="evenodd" fill="url(#sh)" d="M0 0H100V137.5H0Z M7.8 13.3H92.2V65H7.8Z"/></svg>` : '';
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);border:8px solid ${INK};border-radius:${w * .05}px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};z-index:3;background:#000"><img src="assets/${img}" style="width:100%;height:100%;display:block">${sheen}</div>`;
+};
+// The zoom: a marker area of the scan, magnified to 420 px wide at most, as a sticker.
+const zoom = (img, [zx, zy, zw, zh], x, y, iw = SW, ih = SH) => {
+  const k = Math.min(g.zk || 2.8, 420 / zw), w = zw * k, h = zh * k;
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border:7px solid ${INK};border-radius:24px;box-shadow:12px 12px 0 ${SHADOW};overflow:hidden;z-index:5;transform:rotate(2deg);background:url(assets/${img}) ${-zx * k}px ${-zy * k}px / ${iw * k}px ${ih * k}px no-repeat"></div>`;
+};
+// One or two zooms stacked under "LE SYMBOLE"; returns the html and the y where the text can start.
+const zooms = (img, list, iw, ih) => {
+  let y = 410, html = '';
+  for (const z of list) { html += zoom(img, z, 600, y, iw, ih); y += z[3] * Math.min(g.zk || 2.8, 420 / z[2]) + 30; }
+  return [html, y + 4];
+};
+carousel([
+  ['1-couverture', `${ghosts([[70, 1080, 80, -6], [930, 1060, 70, 8]])}${track(0, 1180, .4)}${head('LE GUIDE', game, 'Les raretés')}
+    ${[[0, 120, 250, -8], [Math.floor(N / 2), 410, 220, 0], [N - 1, 700, 250, 8]].map(([k, x, y, r]) => { const it = g.items[k], sz = (it[8] && it[8].size) || [SW, SH]; return cardImg(it[0], x, y, 260, r, false, sz[0], sz[1]); }).join('')}
+    <div class="abs h" style="left:0;top:690px;width:1080px;text-align:center;font-size:${g.title.length > 24 ? 80 : 92}px">${g.title}<br><span style="color:${C}">tu t’y retrouves ?</span></div>
+    <div class="abs mut" style="left:0;top:930px;width:1080px;text-align:center;font-weight:600;font-size:36px">${N} raretés, et comment les reconnaître.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ...g.items.map(([img, name, alias, mark, look, rate, card, kind, own], i) => {
+    const o = Array.isArray(own) ? { zooms: own } : (own || {});
+    const [iw, ih] = o.size || [SW, SH];
+    const [zh, ty] = zooms(img, o.zooms || g.zooms, iw, ih);
+    return [`${i + 2}-${img.replace(/^rar-[a-z0-9]+-|\.\w+$/g, '')}`, `${track(i + 1, 335, .1)}${head(`RARETÉ ${i + 1} / ${N}`, game, 'Les raretés expliquées')}
+    <div class="abs h" style="left:70px;top:${name.length > 16 ? 168 : 150}px;font-size:${name.length > 16 ? 70 : 100}px;white-space:nowrap">${name}</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${C}">${alias}</div>
+    ${iw > ih ? cardImg(img, 40, 400, 520, -2, false, iw, ih) : cardImg(img, 60, 360, 480, -2, kind === 'reverse')}
+    <div class="abs lab" style="left:600px;top:372px;font-size:22px;letter-spacing:5px;color:${VSOFT}">${g.markLabel || 'LE SYMBOLE'}</div>
+    ${zh}
+    <div class="abs ui" style="left:600px;top:${ty}px;width:420px;font-size:34px;line-height:1.25">${mark}</div>
+    <div class="abs lab" style="left:600px;top:${ty + 140}px;font-size:22px;letter-spacing:5px;color:${VSOFT}">LA CARTE</div>
+    <div class="abs" style="left:600px;top:${ty + 178}px;width:420px;font-family:Poppins;font-weight:600;font-size:32px;line-height:1.3">${look}</div>
+    ${rate ? `<div class="abs h" style="left:600px;top:${Math.max(960, ty + 400)}px;width:420px;font-size:50px;color:${C}">${rate}</div><div class="abs mut" style="left:600px;top:${Math.max(1025, ty + 465)}px;width:420px;font-size:24px;font-weight:600">environ, estimation</div>` : ''}
+    <div class="abs mut" style="left:60px;top:${iw > ih ? 400 + 520 * ih / iw + 30 : 360 + 480 * SH / SW + 24}px;width:480px;text-align:center;font-family:Exo;font-weight:600;font-size:24px">${card}${kind === 'reverse' ? '<br>(effet reverse illustré)' : ''}</div>
+    ${src(`${rate ? g.rates + ' ' : ''}${g.sources} ${g.credit}`)}`];
+  }),
+  [`${N + 2}-boostz`, `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [110, 1120, 70, 4], [920, 1100, 80, -6]])}${head('SUR BOOSTZ', game, 'Les raretés expliquées')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:96px">Chaque rareté<br><span style="color:${C}">a sa cote.</span></div>
+    ${back(game, 330, 470, 180, -8, 2)}${back(game, 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>

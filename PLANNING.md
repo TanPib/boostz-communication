@@ -57,8 +57,8 @@ Réorganisé deux fois le 07/10/2026 : selon le rythme ci-dessus, puis pour vari
 | dim. 20/12, 18 h | Reel | 30 Zoom mystère | Épisode 2 : une carte Dragon Ball en 5 étapes de Légende à Noob | Dragon Ball | à produire, puis à valider (`zoom-mystere-dragonball`) |
 | \*ven. 18/12 | carrousel | 15 Sortie d'extension | FB12 Reach the God sort aujourd'hui | Dragon Ball | ✅ programmé |
 | \*lun. 21/12 | Reel | 16 Thème | Noël : une carte sous le sapin pour chaque budget | Pokémon, Lorcana | ✅ programmé (cotes rafraîchies le 15/12) |
-| lun. 21/12, 18 h | carrousel | 13 Mythe ou réalité | « Une carte Yu-Gi-Oh! a été bannie parce qu'elle était trop forte » et quatre autres idées reçues | Yu-Gi-Oh! | à produire, puis à valider (`mythe-yugioh`) |
-| mar. 22/12 | carrousel | 22 L'histoire d'une carte | Black Lotus : de la carte de 1993 au record de 2023 | Magic | à produire, puis à valider (`histoire-black-lotus`) |
+| lun. 21/12, 18 h | carrousel | 13 Mythe ou réalité | « Une carte Yu-Gi-Oh! a été bannie parce qu'elle était trop forte » et quatre autres idées reçues, chacune avec son verdict sourcé (2 réalités, 3 mythes) | Yu-Gi-Oh! | à valider (`mythe-yugioh`, produit le 16/12) |
+| mar. 22/12 | carrousel | 22 L'histoire d'une carte | Black Lotus : de l'Alpha de 1993 aux 1,93 M€ de Goldin (2026), et le record privé à 3 M$ | Magic | à valider (`histoire-black-lotus`, produit le 16/12) |
 | mar. 22/12, 18 h | Reel | 3 1 chance sur N | Épisode One Piece : la chance de tirer une Manga Rare dans un booster | One Piece | à produire, puis à valider (`chance-one-piece`) |
 | mer. 23/12 | carrousel | 1 Analyse de carte | Une carte Lorcana du chapitre en cours, avec sa cote dans l'appli | Lorcana | à produire, puis à valider (`analyse-lorcana`) |
 | mer. 23/12, 18 h | Reel | 26 Le classeur à thème | Page Noël : 9 cartes de fête de 4 jeux | Pokémon, Lorcana, Magic, Yu-Gi-Oh! | à produire, puis à valider (`classeur-noel`) |
@@ -72,7 +72,7 @@ Réorganisé deux fois le 07/10/2026 : selon le rythme ci-dessus, puis pour vari
 | dim. 27/12, 18 h | carrousel | 21 Guide des produits scellés | Épisode Magic : booster de jeu, collector, bundle, display, Commander | Magic | à produire, puis à valider (`scelles-magic`) |
 | lun. 28/12 | carrousel | 35 Le radar des scellés | N° 2 : les displays One Piece, deux relevés TCGplayer | One Piece | à produire, puis à valider (`radar-scelles-op`) |
 | lun. 28/12, 18 h | Reel | 12 Fonction à la loupe | L'alerte de prix : sois prévenu quand ta carte passe sous ton prix | les 8 | à produire, puis à valider (`fonction-alerte`) |
-| mar. 29/12 | carrousel | 25 Les raretés expliquées | Épisode Yu-Gi-Oh! : les raretés, le vrai scan d'une carte et un zoom sur son repère | Yu-Gi-Oh! | à produire, puis à valider (`raretes-yugioh`) |
+| mar. 29/12 | carrousel | 25 Les raretés expliquées | Épisode Yu-Gi-Oh! : les 10 raretés, la même Raigeki (Rarity Collection 5) dans 7 raretés, plus la Starlight Rare | Yu-Gi-Oh! | à valider (`raretes-yugioh`, produit le 16/12 ; un épisode Yu-Gi-Oh! est déjà programmé le 17/05/2027 : en garder un seul) |
 | mar. 29/12, 18 h | Reel | 8 Choisis ton combattant | Épisode Dragon Ball : quel héros pour ton premier deck ? | Dragon Ball | à produire, puis à valider (`combattant-dragonball`) |
 | \*mer. 30/12 | carrousel | 16 Thème | 2026, l'année des records | Pokémon, Magic, One Piece | ✅ programmé (à compléter le 22/12) |
 | mer. 30/12, 18 h | Reel | 30 Zoom mystère | Épisode 3 : une carte Star Wars Unlimited en 5 étapes de Légende à Noob | Star Wars Unlimited | à produire, puis à valider (`zoom-mystere-swu`) |

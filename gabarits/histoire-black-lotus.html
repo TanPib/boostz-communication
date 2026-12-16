@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Boostz histoire Black Lotus</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// "L'histoire d'une carte": Black Lotus (Magic), published on 22/12/2026, from histoire-carte.html.
+// Facts searched on 16/12/2026:
+// - Alpha (Limited Edition Alpha): first Magic set, August 1993, designed by Richard Garfield,
+//   295-card checklist; about 1,008 Black Lotus printed in Alpha (Peter Adkison's figures, relayed
+//   by Draftsim and mtgrocks), about 3,300 in Beta and over 18,000 in Unlimited (Draftsim).
+//   Art by Christopher Rush (printed on the card).
+// - Restricted since January 1994 (mtg.wiki, Banned and restricted cards); banned in Legacy,
+//   restricted in Vintage (mtg.wiki, Scryfall legality); on the Reserved List (mtg.wiki).
+// - Public sales, all Alpha, all PSA 10: 250,000 $ on eBay in July 2020 (signed by Rush) and
+//   511,100 $ on eBay through PWCC, auction ended 27/01/2021 (Hipsters of the Coast, PC Gamer);
+//   540,000 $ at PWCC on 16/03/2023, buyer's premium included (StarCityGames, Hipsters of the
+//   Coast); 2,208,200 $ at Goldin (2026 Summer Goldin 100) on 19/09/2026, premium included
+//   (ICv2, StarCityGames, Draftsim). The top price is still a private sale: a CGC Pristine 10,
+//   3,000,000 $, announced by CGC in 2024 (cllct).
+// - Only the 2026 sale falls inside donnees/change/usd-eur.json (from 01/09/2026): it is shown in
+//   euros at the ECB rate of 18/09/2026 (19/09 was a Saturday); the older ones stay in dollars,
+//   as their sources give them, and the slide says so.
+// Images: the Alpha scan from Scryfall (carte-black-lotus-lea.jpg, as in zoom-artiste.html); the
+// PSA 10 copy sold at Goldin (record-black-lotus.jpg, photo Goldin, as credited by ICv2).
+window.PUB = '2026-12-22';
+const G = 'magic', GC = GAMES.magic[1];
+const SUB = 'L’histoire d’une carte';
+const IMG = 'assets/carte-black-lotus-lea.jpg', SLAB = 'assets/record-black-lotus.jpg';
+const WOTC = '©&nbsp;Wizards of the Coast.';
+const LOTUS_DAY = '2026-09-19', LOTUS_USD = 2208200;
+const [rateDay, rate] = tauxDu(LOTUS_DAY);
+const lotusEur = eurDu(LOTUS_USD, LOTUS_DAY);
+const frDate = (d) => d.split('-').reverse().join('/');
+const meur = (v) => (v / 1e6).toFixed(2).replace('.', ',') + '&nbsp;M€';
+const SALES = [
+  ['JUILLET 2020 · EBAY', 'PSA 10, signée par l’artiste', 250000],
+  ['27/01/2021 · PWCC SUR EBAY', 'PSA 10, signée par l’artiste', 511100],
+  ['16/03/2023 · PWCC', 'PSA 10, signée par l’artiste', 540000],
+];
+
+carousel([
+  ['1-couverture', `${ghosts([[110, 430, 80, -6], [890, 450, 80, 8]])}${track(0, 1170, .4)}${head('L’HISTOIRE D’UNE CARTE', G, 'Black Lotus')}
+    ${card(IMG, 330, 175, 420, -4, 3, { h: 585 })}
+    <div class="abs h" style="left:0;top:820px;width:1080px;text-align:center;font-size:88px">Une fleur à 0 mana.<br><span style="color:${GC}">Vendue ${meur(lotusEur)}.</span></div>
+    <div class="abs mut" style="left:0;top:1045px;width:1080px;text-align:center;font-weight:600;font-size:34px">L’histoire du Black Lotus, la carte la plus célèbre de Magic.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ['2-origine', `${track(1, 1180, .3)}${head('1993', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:92px">Née dans le tout<br><span style="color:${GC}">premier set.</span></div>
+    <div class="abs ui" style="left:70px;right:70px;top:420px;font-size:38px;line-height:1.4">En août 1993 sort <b>Alpha</b>, la première édition de Magic: The Gathering, le jeu de Richard Garfield. Le Black Lotus y est une rare, peinte par Christopher Rush.</div>
+    ${[['1993', 'la sortie<br>d’Alpha'], ['295', 'cartes dans<br>le set'], ['1 008', 'Black Lotus<br>imprimés en Alpha']].map(([n, k], i) =>
+      st(70 + i * 320, 720, 300, 260, `<div style="padding:30px 32px"><div class="h" style="font-size:${n.length > 4 ? 80 : 96}px;color:${[GC, '#F5F2FB', DONE][i]};white-space:nowrap">${n}</div><div class="ui" style="font-size:28px;line-height:1.2;margin-top:6px">${k}</div></div>`, { r: [-3, 2, -2][i], z: 3 })).join('')}
+    <div class="abs mut" style="left:70px;right:70px;top:1030px;font-weight:600;font-size:28px;text-align:center">1 008 : estimation tirée des chiffres de Peter Adkison, ancien PDG de Wizards of the Coast.</div>
+    ${src('Sources : Wikipedia (Limited Edition Alpha), Draftsim, mtgrocks.com, relevé le 16/12/2026.')}`],
+  ['3-la-carte', `${track(2, 1185, .2)}${head('LA CARTE', G, SUB)}
+    ${card(IMG, 80, 200, 400, -3, 3, { h: 557 })}
+    <div class="abs" style="left:540px;top:200px;width:470px">
+      <div class="h" style="font-size:66px;line-height:1.05">0 mana,<br><span style="color:${GC}">3 manas.</span></div>
+      <div class="ui" style="font-size:31px;line-height:1.4;margin-top:30px">Elle ne coûte rien. On la sacrifie pour gagner trois manas d’une même couleur : de quoi lancer un gros sort dès le premier tour.</div>
+      <div class="ui" style="font-size:30px;line-height:1.35;margin-top:30px;color:${GC}">Restreinte dès janvier 1994 : un seul exemplaire par deck.</div></div>
+    <div class="abs mut" style="left:70px;right:70px;top:860px;font-weight:600;font-size:34px;text-align:center">Trop forte pour le jeu,<br>elle est devenue une légende.</div>
+    ${src('Sources : mtg.wiki (Black Lotus, Banned and restricted cards), Scryfall, relevé le 16/12/2026. Carte : Alpha (1993), en VO, image Scryfall. ' + WOTC)}`],
+  ['4-la-promesse', `${ghosts([[100, 1000, 70, -6], [910, 1000, 70, 8]])}${track(3, 1180, .3)}${head('LA PROMESSE', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:92px">Plus jamais<br><span style="color:${GC}">réimprimée.</span></div>
+    <div class="abs ui" style="left:70px;right:70px;top:420px;font-size:38px;line-height:1.4">Wizards of the Coast l’a inscrite sur sa <b>Reserved List</b> : la promesse de ne jamais la réimprimer telle quelle. Aujourd’hui encore, elle est bannie en Legacy et restreinte en Vintage.</div>
+    ${st(70, 690, 940, 280, `<div style="padding:36px 46px;color:${DARK}"><div class="lab" style="font-size:22px;letter-spacing:3px">LE SAVAIS-TU ?</div><div class="ui" style="font-size:36px;line-height:1.35;margin-top:14px">Après Alpha, il y a eu environ 3 300 Black Lotus en Beta et plus de 18 000 en Unlimited, la même année. Puis plus aucun.</div></div>`, { fill: GC, r: -1.5, z: 3 })}
+    ${src('Sources : mtg.wiki (Reserved List, Black Lotus), Draftsim, relevé le 16/12/2026.')}`],
+  ['5-la-cote', `${track(4, 1198, .1)}${head('CE QU’ELLE VAUT', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:84px">Le prix<br><span style="color:${GC}">d’une légende.</span></div>
+    ${card(SLAB, 790, 150, 220, 4, 3, { h: 368 })}
+    <div class="abs mut" style="left:70px;top:370px;width:660px;font-weight:600;font-size:28px;line-height:1.35">Ventes publiques d’un Black Lotus d’Alpha noté&nbsp;PSA&nbsp;10.</div>
+    ${SALES.map(([lab, kind, v], i) => st(70, 545 + i * 140, 940, 118, `<div style="display:flex;align-items:center;justify-content:space-between;height:100%;padding:0 40px"><div><div class="lab" style="font-size:20px;color:${VSOFT}">${lab}</div><div class="ui" style="font-weight:600;font-size:24px;margin-top:4px;color:rgba(245,242,251,.8)">${kind}</div></div><div class="h" style="font-size:58px;white-space:nowrap">${usd(v)}</div></div>`, { r: [0.6, -0.6, 0.5][i], z: 3 })).join('')}
+    ${st(70, 968, 940, 182, `<div style="display:flex;align-items:center;justify-content:space-between;height:100%;padding:0 40px;color:${DARK}"><div><div class="lab" style="font-size:20px">19/09/2026 · GOLDIN · PSA 10</div><div class="ui" style="font-size:26px;margin-top:6px">${usd(LOTUS_USD)}</div><div class="ui" style="font-weight:600;font-size:20px;margin-top:2px">converti au taux BCE du ${frDate(rateDay)}</div></div><div class="h" style="font-size:84px;white-space:nowrap">${meur(lotusEur)}</div></div>`, { fill: GC, r: -1.2, z: 3 })}
+    ${src(`Sources : Hipsters of the Coast, PC Gamer, StarCityGames, ICv2, relevé le 16/12/2026. Montants en dollars, tels que publiés&nbsp;; celui de 2026 converti au taux BCE (1&nbsp;$ = ${String(rate).replace('.', ',')}&nbsp;€). Photo : Goldin. ${WOTC}`)}`],
+  ['6-record', `${track(5, 1180, .3)}${head('LE RECORD', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:92px">Et le record ?<br><span style="color:${GC}">Hors enchères.</span></div>
+    <div class="abs ui" style="left:70px;right:70px;top:420px;font-size:38px;line-height:1.4">La vente de Goldin est le record aux enchères pour une carte Magic. Mais un Black Lotus d’Alpha noté <b>CGC Pristine 10</b> est parti plus cher, de gré à gré.</div>
+    ${st(70, 700, 940, 250, `<div style="padding:34px 46px;color:${DARK}"><div class="lab" style="font-size:22px">2024 · VENTE PRIVÉE · CGC PRISTINE 10</div><div class="h" style="font-size:110px;margin-top:10px;white-space:nowrap">${usd(3000000)}</div></div>`, { fill: GC, r: -1.5, z: 3 })}
+    <div class="abs mut" style="left:70px;right:70px;top:1000px;font-weight:600;font-size:32px;text-align:center">Montant annoncé par CGC, en dollars :<br>la date exacte de la vente n’a pas été publiée.</div>
+    ${src('Sources : cllct.com (annonce de CGC, 2024), StarCityGames, ICv2, relevé le 16/12/2026.')}`],
+  ['7-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(6, 1200, .6)}${head('SUR BOOSTZ', G, SUB)}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:96px">Et toi, ta carte<br><span style="color:${GC}">la plus précieuse ?</span></div>
+    ${back(G, 330, 470, 180, -8, 2)}${back(G, 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>

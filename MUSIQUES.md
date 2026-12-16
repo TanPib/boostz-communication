@@ -30,12 +30,16 @@ Tempo et entrée de la batterie mesurés sur le fichier (analyse du 13/11/2026),
 | N° | Titre | Auteur | Tempo | Début conseillé | Ambiance | Utilisé dans |
 |---|---|---|---|---|---|---|
 | 767 | Lo-Fi 05 | Lily J | 85 BPM | 0 s | détendu, positif | essai A du Reel du 14/11, non retenu ; story du radar des scellés du 25/11 ; story du 06/12 (Un mois après n° 1), à partir de 24 s ; story du 19/12 à 18 h (Lexique n° 2) |
-| 763 | Lo-Fi 01 | Lily J | 75 BPM | 31,75 s (la basse entre à 32 s) | détendu, chaleureux | essai B du Reel du 14/11, non retenu ; Reel et story du 09/12 (Plus cher ou moins cher ? Dragon Ball) |
-| 135 | Sleepy Cat | Alejandro Magaña (A. M.) | 67,5 BPM | 0 s | posé, mélodique | **Reel et story du 14/11** (ouverture de la bêta), choisi par TanPib le 13/11 parmi trois essais |
+| 763 | Lo-Fi 01 | Lily J | 75 BPM | 31,75 s (la basse entre à 32 s) | détendu, chaleureux | essai B du Reel du 14/11, non retenu ; Reel et story du 09/12 (Plus cher ou moins cher ? Dragon Ball) ; story du 31/12 (agenda de janvier), à partir de 31,75 s |
+| 135 | Sleepy Cat | Alejandro Magaña (A. M.) | 67,5 BPM | 0 s | posé, mélodique | **Reel et story du 14/11** (ouverture de la bêta), choisi par TanPib le 13/11 parmi trois essais ; story du 27/12 à 18 h (guide des scellés Magic) |
 | 764 | Lo-Fi 02 | Lily J | 82 BPM | 23 s (la batterie entre à 23,5 s) | détendu, un peu décalé | Reel et story du 19/12 (Même carte, trois langues), à partir de 23 s |
-| 97 | Dim The Lights | Ahjay Stelino | 70 BPM | 0 s | détendu, insistant | Reel et story du 21/11 (OP18 et Icons) |
-| 282 | Sweet September | Arulo | 76 BPM | 11 s | calme, hip-hop doux | story du 01/12 (cotes qui bougent n° 2) |
+| 97 | Dim The Lights | Ahjay Stelino | 70 BPM | 0 s | détendu, insistant | Reel et story du 21/11 (OP18 et Icons) ; story du 21/12 à 18 h (Mythe ou réalité, Yu-Gi-Oh!) |
+| 282 | Sweet September | Arulo | 76 BPM | 11 s | calme, hip-hop doux | story du 01/12 (cotes qui bougent n° 2) ; story du 22/12 (L’histoire du Black Lotus), à partir de 11 s |
+| 766 | Lo-Fi 04 | Lily J | à mesurer | 45 s (43 s d’introduction) | détendu | story du 29/12 (Les raretés, Yu-Gi-Oh!), à partir de 45 s |
+| 738 | Hip Hop 02 | Lily J | 65 BPM (mesuré) | 0 s | hip-hop doux, régulier | Reel et story du 22/12 à 18 h (1 chance sur 288, One Piece) |
+| 1009 | Slow Walk | Michael Ramir C. | 89 BPM (mesuré) | 20 s (le morceau s'installe vers 20 s) | calme, posé | story du 25/12 à 18 h (Tu préfères ? n° 1) |
+| 739 | Hip Hop 03 | Lily J | 63 BPM (mesuré) | 10 s | hip-hop doux, sombre | story du 28/12 (Le radar des scellés n° 2, One Piece) |
 
-Écartés : Lo-Fi 03 (jazz à cuivres, ambiance « sensuelle »), Lo-Fi 04 (43 s d'introduction).
+Écartés : Lo-Fi 03 (jazz à cuivres, ambiance « sensuelle »), Lo-Fi 04 pour un Reel (43 s d'introduction ; une story de 7 s le prend à partir de 45 s).
 
 Pixabay, l'autre grande bibliothèque gratuite, refuse les téléchargements depuis le conteneur (403). Incompetech et Free Music Archive sont accessibles, mais leurs morceaux demandent un crédit affiché (CC BY) ou ont une licence à vérifier un par un.
