@@ -181,7 +181,7 @@ def top():
 # its regular print's Cardmarket price for weeks after release: the post used
 # the TCGplayer record. Next: Flowing Fists (Mega Evolution, 06/02/2027 in
 # English); write its French name in 'nom' once it is announced.
-QUOTIDIEN = {'nom': None, 'anglais': 'Flowing Fists', 'du': '2027-02-06', 'au': '2027-03-08'}
+QUOTIDIEN = {'nom': 'Poings Fluides', 'anglais': 'Flowing Fists', 'du': '2027-02-06', 'au': '2027-03-08'}
 
 
 def fenetre():
