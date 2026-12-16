@@ -17,16 +17,24 @@ window.PUB = '2027-01-11';
 // Round 3 is the trap: an uncommon (Sabine Wren) worth more than a legendary
 // in the same numbered Prestige printing; round 4 a second one (the Prestige
 // Foil Luke loses to a Hyperspace Foil).
-// Numbered Prestige prices (250, 150, 350 $ round) rest on few sales: refresh.
+// Numbered Prestige prices (250, 350 $ round) rest on few sales: refresh.
+// Quality control, 16/12: every round checked against our own TCGplayer
+// record of the set (donnees/sets/starwarsunlimited-ashes-of-the-empire-
+// 2026-12-16.json, market AND lowest listing). Two rounds were swapped
+// because the lowest listing contradicted the market price: Chimaera HF
+// (market 63.35 $, a copy listed at 25 $) and Gorian Shard's Corsair /250
+// (market 150 $ from an old sale, cheapest copy listed at 385 $). Each
+// round now keeps its winner whether you read the market price or the
+// cheapest listing.
 // Scans: starwarsunlimited.com (French when the printing exists in French,
 // English for the Prestige printings, shown in English on the official site).
 const C = GAMES.starwarsunlimited[1];
 const money = eur;
 const W2 = (f) => `assets/pc-swu-ash-${f}.png`;
 const ROUNDS = [
-  [W2('chimaera-hf'), 'Chimaera, Hyperspace Foil, légendaire', 59.02, W2('neuvieme-soeur-hf'), 'La Neuvième Sœur, Hyperspace Foil, légendaire', 21.84],
+  [W2('neuvieme-soeur-hf'), 'La Neuvième Sœur, Hyperspace Foil, légendaire', 21.84, W2('ravager-hf'), 'Ravager, Hyperspace Foil, légendaire', 12.68],
   [W2('oiseaux-std'), 'Oiseaux Siffleurs, Standard, légendaire', 7.64, W2('mando-std'), 'Le Mandalorien, Standard, légendaire', 14.2],
-  [W2('sabine-ser'), 'Sabine Wren, Prestige numérotée, peu commune', 232.93, W2('corsaire-ser'), 'Corsaire de Gorian Shard, Prestige numérotée, légendaire', 139.76],
+  [W2('sabine-ser'), 'Sabine Wren, Prestige numérotée, peu commune', 232.93, W2('ackbar-ser'), 'Amiral Ackbar, Prestige numérotée, légendaire', 84.09],
   [W2('luke-pf'), 'Luke Skywalker, Prestige Foil, légendaire', 28.63, W2('vizsla-hf'), 'Pre Vizsla, Hyperspace Foil, légendaire', 41.78],
   [W2('vador-ser'), 'Dark Vador, Prestige numérotée, spéciale', 372.37, W2('thrawn-ser'), 'Grand Amiral Thrawn, Prestige numérotée, rare', 326.1],
 ];

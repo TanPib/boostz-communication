@@ -21,7 +21,7 @@
 // only ones published for these cards).
 window.PUB = '2027-01-01';
 const GAME = 'onepiece', GC = GAMES[GAME][1];
-const SET = 'OP-18 The Dominance of God', DAY = '2026-12-15', OLD = '2026-11-19';
+const SET = 'OP-18 La Domination de Dieu', DAY = '2026-12-15', OLD = '2026-11-19';
 const RATE = tauxDu(DAY)[1], RATE0 = tauxDu(OLD)[1];
 const fr = (r) => String(r).replace('.', ',');
 // [file, name, number, version, market USD, lowest listing USD, market USD on 19/11 or null]
@@ -42,7 +42,9 @@ const WALL = [
   ['041-all-sunday-aa', 'Ms. All Sunday', 'OP18-041', 'leader parallèle', 47.77, 45, 100],
   ['021-franky-aa-1000', 'Franky', 'OP18-021', 'leader parallèle', 43.63, 41.94, 147.5],
 ];
-const BOX_USD = 186.32, BOX_DAY = '2026-12-02';
+// The sealed record named 2026-12-02 is tcgcsv's build of 01/12 20:05 UTC,
+// so its prices are those of 01/12 (same rule as the cards: build day).
+const BOX_USD = 186.32, BOX_DAY = '2026-12-01';
 const img = (f) => `assets/mur-op18-${f}.jpg`;
 const E = (v) => eurDu(v, DAY), E0 = (v) => eurDu(v, OLD);
 const short = (v) => v >= 100 ? Math.round(v).toLocaleString('fr-FR').replace(/ /g, ' ') + ' €' : eur(v);
@@ -57,7 +59,7 @@ SLIDES.push(['1-couverture', `${head('LE MUR DES PRIX', GAME, SET)}
     return `<div class="abs h" style="left:${x - 10}px;top:${y}px;width:${CW + 20}px;text-align:center;font-size:${E(m) >= 1000 ? 33 : 36}px;white-space:nowrap">${short(E(m))}</div>
       ${card(img(f), x, y + 52, CW, 0, 2, { h: CH })}
       <div class="abs h" style="left:${x + CW - 62}px;top:${y + 52 + CH - 60}px;width:66px;height:52px;border-radius:15px;background:${GC};color:${DARK};border:4px solid ${INK};font-size:30px;display:flex;align-items:center;justify-content:center;z-index:4">#${i + 1}</div>`; }).join('')}
-  <div class="src" style="bottom:22px">Cartes des boosters OP-18 (sortie en anglais le 20/11/2026). ${SRC}</div>`]);
+  <div class="src" style="bottom:22px">Cartes des boosters OP-18 La Domination de Dieu (The Dominance of God en anglais, sortie le 20/11/2026). ${SRC}</div>`]);
 
 // 2 - The #1, worth more than a dozen booster boxes.
 const [f1, n1, num1, v1, m1, l1] = WALL[0], BOXES = Math.round(m1 / BOX_USD);
@@ -69,7 +71,7 @@ SLIDES.push(['2-numero-1', `${track(1, 1010, .2)}${head('LE NUMÉRO 1', GAME, SE
     <div class="h" style="font-size:40px;margin-top:34px;line-height:1.15">Elle vaut<br><span style="color:${GC}">${BOXES} displays.</span></div></div>
   ${st(70, 880, 940, 270, `<div style="display:flex;height:100%;align-items:center;justify-content:space-around;padding:0 24px">
     ${[['PRIX DU MARCHÉ', E(m1), usd(m1), GC, 70], ['ANNONCE LA MOINS CHÈRE', E(l1), usd(l1), INK, 52], ['LE DISPLAY', eurDu(BOX_USD, BOX_DAY), usd(BOX_USD), INK, 52]].map(([k, v, s, c, z]) => `<div style="text-align:center"><div class="lab mut" style="font-size:18px;letter-spacing:2px">${k}</div><div class="h" style="font-size:${z}px;margin-top:10px;color:${c};white-space:nowrap">${short(v)}</div><div class="mut" style="font-weight:600;font-size:21px;margin-top:8px">${s}</div></div>`).join('')}</div>`, { r: -1, z: 3 })}
-  <div class="src">${SRC} Display de 24 boosters&nbsp;: prix TCGplayer du 02/12/2026 (relevé BoostZ des scellés), au taux BCE du ${tauxDu(BOX_DAY)[0].slice(8, 10)}/12.</div>`]);
+  <div class="src">${SRC} Display de 24 boosters&nbsp;: prix TCGplayer du 01/12/2026 (relevé BoostZ des scellés du 02/12), au taux BCE du ${tauxDu(BOX_DAY)[0].slice(8, 10)}/12.</div>`]);
 
 // 3 - Saint Gunko holds four places of the top 15.
 const GUNKO = WALL.map((c, i) => [c, i]).filter(([c]) => c[1] === 'Saint Gunko');
@@ -98,7 +100,7 @@ SLIDES.push(['4-venues-d-ailleurs', `${track(3, 1196, .04)}${head('LE MUR DES PR
 
 // 5 - BoostZ.
 SLIDES.push(['5-fin', `${ghosts([[90, 300, 80, -6], [900, 360, 90, 8], [100, 1150, 70, 4], [910, 1150, 80, -6]])}${track(4, 760, .6)}
-  <div class="abs h" style="left:0;top:220px;width:1080px;text-align:center;font-size:100px">Elle est dans<br><span style="color:${GC}">ton classeur ?</span></div>
+  <div class="abs h" style="left:0;top:220px;width:1080px;text-align:center;font-size:100px">Elle est dans<br><span style="color:${GC}">ton classeur&nbsp;?</span></div>
   <div class="abs mut" style="left:0;top:470px;width:1080px;text-align:center;font-weight:600;font-size:36px">Dis-nous laquelle en commentaire</div>
   ${closing(820, 110)}`]);
 

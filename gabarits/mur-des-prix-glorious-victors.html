@@ -40,7 +40,9 @@ const WALL = [
   ['024-stars-ur', 'Stars of Raise Moon', 'GLVI-EN024', R.ur, 20.3],
   ['008-return-cr', 'Return Journey to the Light "Zenet"', 'GLVI-EN008', R.cr, 17],
 ];
-const BOX_USD = 61.91, BOX_DAY = '2026-12-02';
+// The sealed record named 2026-12-02 is tcgcsv's build of 01/12 20:05 UTC:
+// its prices are those of 01/12, converted at the ECB rate of 01/12.
+const BOX_USD = 61.91, BOX_DAY = '2026-12-01';
 // Same card, another rarity: [name, number, [file, rarity, USD] expensive, [file, rarity, USD] cheap]
 const PAIRS = [
   ['Squeeze, the New Moon', 'GLVI-EN021', ['021-squeeze-str', R.str, 96.14], ['021-squeeze-scr', R.scr, 14.31]],
@@ -72,7 +74,7 @@ SLIDES.push(['2-numero-1', `${track(1, 1010, .2)}${head('LE NUMÉRO 1', GAME, SE
     <div class="h" style="font-size:40px;margin-top:30px;line-height:1.15">Plus chère que<br><span style="color:${GC}">le display entier.</span></div></div>
   ${st(70, 900, 940, 250, `<div style="display:flex;height:100%;align-items:center;justify-content:space-around;padding:0 24px">
     ${[['LA CARTE', E(m1), usd(m1), GC, 70], ['LE DISPLAY DE 24 BOOSTERS', eurDu(BOX_USD, BOX_DAY), usd(BOX_USD), INK, 56]].map(([k, v, s, c, z]) => `<div style="text-align:center"><div class="lab mut" style="font-size:19px;letter-spacing:2px">${k}</div><div class="h" style="font-size:${z}px;margin-top:10px;color:${c};white-space:nowrap">${eur(v)}</div><div class="mut" style="font-weight:600;font-size:22px;margin-top:8px">${s}</div></div>`).join('')}</div>`, { r: -1, z: 3 })}
-  <div class="src">${SRC} Display&nbsp;: prix TCGplayer du 02/12/2026 (relevé BoostZ des scellés), au taux BCE du 02/12.</div>`]);
+  <div class="src">${SRC} Display&nbsp;: prix TCGplayer du 01/12/2026 (relevé BoostZ des scellés du 02/12), au taux BCE du 01/12.</div>`]);
 
 // 3 - Same card, another rarity: what the foil is worth.
 SLIDES.push(['3-meme-carte', `${head('MÊME CARTE, AUTRE RARETÉ', GAME, SET)}
@@ -86,7 +88,7 @@ SLIDES.push(['3-meme-carte', `${head('MÊME CARTE, AUTRE RARETÉ', GAME, SET)}
 
 // 4 - BoostZ.
 SLIDES.push(['4-fin', `${ghosts([[90, 300, 80, -6], [900, 360, 90, 8], [100, 1150, 70, 4], [910, 1150, 80, -6]])}${track(4, 760, .6)}
-  <div class="abs h" style="left:0;top:220px;width:1080px;text-align:center;font-size:100px">Elle est dans<br><span style="color:${GC}">ton classeur ?</span></div>
+  <div class="abs h" style="left:0;top:220px;width:1080px;text-align:center;font-size:100px">Elle est dans<br><span style="color:${GC}">ton classeur&nbsp;?</span></div>
   <div class="abs mut" style="left:0;top:470px;width:1080px;text-align:center;font-weight:600;font-size:36px">Dis-nous laquelle en commentaire</div>
   ${closing(820, 110)}`]);
 
