@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Boostz histoire de la tortue</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// L'histoire d'une carte, in a Reel (04/01/2027, 18:00): Saltwater Snapjaw, the
+// loot card of the World of Warcraft TCG that gave the Riding Turtle mount.
+// Copied from histoire-tyler-reel.html. Facts checked on 16/12/2026:
+//  - warcraft.wiki.gg, Heroes of Azeroth: released 25/10/2006 by Upper Deck, three loot
+//    cards (Landro Longshot / Tabard of Flame, Thunderhead Hippogryph / Hippogryph
+//    Hatchling, Saltwater Snapjaw / Riding Turtle). The card's own scan reads AZEROTH LOOT 3/3,
+//    "Scratch off gently with coin", "Redeem at www.ude.com/loot", art by Eric Browning.
+//  - warcraft.wiki.gg, Loot card: a scratch-off hiding a 25-digit code, redeemed in game at Booty Bay;
+//    the Riding Turtle "with normal run speed".
+//  - warcraft.wiki.gg, Riding Turtle: added in patch 1.12.0 (22/08/2006); no speed bonus on land,
+//    a swim speed bonus; mounts can swim since patch 3.1.0; sold at the Trading Post since June 2024.
+//  - Engadget (Mike Schramm, 08/11/2007), from an Upper Deck forum thread: 1 pack in 96 for the
+//    tabard, 1 in 288 for the hippogryph, 1 in 566 for the turtle: players' figures, not Upper Deck's.
+//  - Price: the BoostZ database, CardPrice (game wow), read on 16/12/2026: the regular Saltwater
+//    Snapjaw (Heroes of Azeroth 279, rare) 0.18 € (TCGplayer via tcgcsv, 15/12). The loot version
+//    has no price in the app and no sale we could verify: the Reel says so.
+window.PUB = '2027-01-04';
+const C = GAMES.wow[1];
+const STEP = 3.6, T0 = 3;
+const BEATS = [
+  { k: '25/10/2006 · HEROES OF AZEROTH', t: 'Une carte<br>à gratter.', b: 'Le premier set du JCC World of Warcraft<br>cache 3 cartes « loot » : sous la case,<br>un code pour le jeu vidéo.' },
+  { k: '1 BOOSTER SUR 566', t: 'La plus rare<br>des trois.', b: 'Le tabard : 1 sur 96, le bébé hippogriffe :<br>1 sur 288, la tortue : 1 sur 566.<br><span style="font-size:30px">Estimation des joueurs, 2007.</span>' },
+  { k: 'DANS LE JEU', t: 'La Tortue<br>de monte.', b: 'Une vraie monture… qui avance<br>à la vitesse d’un joueur à pied.', mount: true },
+  { k: 'DEPUIS 2009', t: 'Elle a appris<br>à nager.', b: 'Les montures nagent depuis le patch 3.1 :<br>dans l’eau, la tortue va plus vite<br>que sur la terre ferme.', mount: true },
+  { k: 'AUJOURD’HUI', t: 'Sans le code,<br>la même carte vaut…', price: eur(0.18), b: 'sa version normale (rare, en anglais), le 15/12' },
+];
+const beat = (e, i) => {
+  const at = T0 + i * STEP, out = at + STEP - .3;
+  return `<div class="abs lab" ${A(at, out, 0, 'rise')} style="left:0;top:930px;width:1080px;text-align:center;font-size:28px;letter-spacing:7px;color:${C}">${e.k}</div>
+  <div class="abs h" ${A(at + .2, out, 0, 'rise')} style="left:0;top:990px;width:1080px;text-align:center;font-size:84px">${e.t}</div>
+  ${e.price ? st(290, 1220, 500, 170, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:104px;color:${DARK}">${e.price}</div>`, { fill: C, r: -2, z: 6, attrs: A(at + .9, out, -2) })
+    + `<div class="abs mut" ${A(at + 1.3, out, 0, 'rise')} style="left:0;top:1420px;width:1080px;text-align:center;font-weight:600;font-size:36px">${e.b}</div>`
+    : `<div class="abs mut" ${A(at + .8, out, 0, 'rise')} style="left:60px;right:60px;top:1225px;text-align:center;font-weight:600;font-size:40px;line-height:1.35">${e.b}</div>`}`;
+};
+const END = T0 + BEATS.length * STEP, M0 = T0 + 2 * STEP, M1 = T0 + 4 * STEP - .3;
+reel(`${ghosts([[920, 140, 80, 6], [60, 300, 80, -8]])}
+  ${reelPath('M-20 1840 C160 1800 300 1890 520 1850 S860 1790 1100 1830')}
+  <div class="abs" ${A(.2, END - .3, 0, 'rise')} style="left:70px;top:130px;display:flex;align-items:center;gap:22px">${emblemDisc('wow', 84)}<div><div class="lab" style="font-size:26px;letter-spacing:6px;color:${C}">WARCRAFT</div><div class="lab" style="font-size:24px;letter-spacing:5px;color:${VSOFT};margin-top:6px">L’HISTOIRE D’UNE CARTE</div></div></div>
+  ${card('assets/tortue-snapjaw-loot.png', 330, 280, 420, -3, 3, { h: 586, attrs: A(.4, END - .3, -3) })}
+  ${st(610, 490, 370, 370, `<img src="assets/tortue-monture.jpg" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:30px">`, { r: 5, z: 5, attrs: A(M0 + .4, M1, 5) })}
+  <div class="abs h" ${A(.9, T0 - .3, 0, 'rise')} style="left:0;top:950px;width:1080px;text-align:center;font-size:96px">Cette carte<br><span style="color:${C}">donnait une tortue.</span></div>
+  <div class="abs mut" ${A(1.5, T0 - .3, 0, 'rise')} style="left:0;top:1190px;width:1080px;text-align:center;font-weight:600;font-size:40px">Saltwater Snapjaw, version loot.</div>
+  ${BEATS.map(beat).join('')}
+  <div class="abs" ${A(T0, END - .3, 0, 'fade')} style="left:70px;right:70px;top:1560px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.45)">Sources : warcraft.wiki.gg (set, carte, monture), Engadget (08/11/2007), relevé le 16/12/2026. Cote de l’appli BoostZ : prix de marché TCGplayer, le 15/12/2026. Images : warcraft.wiki.gg. World of Warcraft : © Blizzard Entertainment.</div>
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:470px;width:1080px;text-align:center;font-size:88px">Et toi, tu l’aurais<br><span style="color:${C}">grattée ?</span></div>
+  <div ${A(END + .5, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, END + 3.6);
+</script></body></html>

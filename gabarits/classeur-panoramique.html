@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Boostz classeur panoramique</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Classeur panoramique" (type 7): one binder double page drawn on a 3240 x 1350
+// stage and cut into three 1080 x 1350 slides, so the pages join seamlessly
+// when swiped (the spine sits in the middle of slide 2), then a closing slide.
+// Every slide holds the same stage, shifted by k * 1080 px: nothing is redrawn
+// per slide, so the cuts cannot drift. Episode 1 (09/01/2027): Star Wars
+// Unlimited, the Empire against the Rebellion. Spark of Rebellion (released
+// 08/03/2024) has 18 leaders, numbers 001 to 018; their traits, read on
+// swu-db.com on 16/12/2026 (api.swu-db.com/cards/sor/<n>) and on the scans:
+// IMPERIAL 001 Krennic, 002 Iden Versio, 006 Palpatine, 007 Tarkin, 010 Vader,
+// 011 Grand Inquisitor, 016 Thrawn; REBEL 004 Chirrut Îmwe, 005 Luke, 008 Hera,
+// 009 Leia, 013 Cassian Andor, 014 Sabine Wren, 018 Jyn Erso; the other four
+// (003 Chewbacca, 017 Han Solo: Underworld; 012 IG-88, 015 Boba Fett:
+// Underworld, Bounty Hunter) are in neither camp. Scans: swu-db.com, the
+// standard English leader sides, 1560 x 1120. French names from the app's
+// catalogue (CatalogCard, game starwarsunlimited). No prices.
+// To make another episode: change TITLE, the two pages (8 pockets each: 7
+// cards and one label) and the texts; keep the geometry.
+window.PUB = '2027-01-09';
+const G = 'starwarsunlimited', GC = GAMES[G][1];
+const IMG = (n) => `assets/pano-swudb-sor-${n}.png`;
+// Pockets: 4 columns x 2 rows of landscape sleeves per page. The column next to
+// the spine holds the two camps' faces: Vader against Luke, Palpatine against Leia.
+const PW = 350, PH = 250, GAP = 22, PAD = 34, SP = 40;
+const PAGE_W = 4 * PW + 3 * GAP + 2 * PAD, PAGE_H = 2 * PH + GAP + 2 * PAD;
+const LX = 1620 - SP / 2 - PAGE_W, RX = 1620 + SP / 2, PY = 400;
+const EMPIRE = [['label'], ['001', 'Directeur Krennic'], ['007', 'Grand Moff Tarkin'], ['010', 'Dark Vador'],
+  ['002', 'Iden Versio'], ['011', 'Grand Inquisiteur'], ['016', 'Grand Amiral Thrawn'], ['006', 'Empereur Palpatine']];
+const REBELS = [['005', 'Luke Skywalker'], ['008', 'Hera Syndulla'], ['004', 'Chirrut Îmwe'], ['label'],
+  ['009', 'Leia Organa'], ['013', 'Cassian Andor'], ['014', 'Sabine Wren'], ['018', 'Jyn Erso']];
+const label = (kick, name, sub) => `<div style="position:absolute;inset:14px;border-radius:16px;background:${GC};border:5px solid ${INK};box-shadow:8px 8px 0 ${SHADOW};display:flex;flex-direction:column;align-items:center;justify-content:center;color:${DARK};transform:rotate(-2deg)">
+  <div class="lab" style="font-size:20px;letter-spacing:5px">${kick}</div><div class="h" style="font-size:54px;margin-top:6px">${name}</div><div class="ui" style="font-size:24px;margin-top:6px">${sub}</div></div>`;
+const page = (x, list, lab) => `<div class="abs" style="left:${x}px;top:${PY}px;width:${PAGE_W}px;height:${PAGE_H}px;border-radius:26px;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(29,23,48,.94) 45%,rgba(169,178,196,.12));border:6px solid ${INK};box-shadow:16px 16px 0 ${SHADOW};z-index:2">
+  ${list.map(([n], i) => { const px = PAD - 6 + (i % 4) * (PW + GAP), py = PAD - 6 + Math.floor(i / 4) * (PH + GAP);
+    return `<div class="abs" style="left:${px}px;top:${py}px;width:${PW}px;height:${PH}px;border-radius:14px;background:rgba(255,255,255,.07);border:3px solid rgba(255,255,255,.25)"></div>
+    ${n === 'label' ? `<div class="abs" style="left:${px}px;top:${py}px;width:${PW}px;height:${PH}px">${lab}</div>`
+      : `<div class="abs" style="left:${px + 4}px;top:${py + 4}px;width:${PW - 8}px;height:${PH - 8}px;border-radius:12px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.5)"><img src="${IMG(n)}" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+    <div class="abs" style="left:${px}px;top:${py}px;width:${PW}px;height:${PH}px;border-radius:14px;background:linear-gradient(135deg,rgba(255,255,255,.2),transparent 38%,transparent 72%,rgba(255,255,255,.1))"></div>`}`; }).join('')}</div>`;
+// The spine: three rings across the gap between the two pages.
+const rings = [0, 1, 2].map((k) => `<div class="abs" style="left:${1620 - 46}px;top:${PY + 70 + k * 205}px;width:92px;height:44px;border-radius:22px;border:9px solid ${INK};background:transparent;box-shadow:6px 6px 0 ${SHADOW};z-index:3"></div>`).join('');
+const names = (list) => list.filter(([n]) => n !== 'label').map(([, name]) => name.replace(/ /g, '&nbsp;')).join(', ');
+const STAGE = `<div class="abs" style="left:0;top:0;width:3240px;height:1350px;background:linear-gradient(90deg,#1A0E1C 0%,#131020 40%,#131020 60%,#0E1426 100%)"></div>
+  <div class="abs" style="left:-300px;top:200px;width:1600px;height:1000px;background:radial-gradient(ellipse at 50% 50%,rgba(240,137,154,.14),rgba(240,137,154,0) 62%)"></div>
+  <div class="abs" style="left:1940px;top:200px;width:1600px;height:1000px;background:radial-gradient(ellipse at 50% 50%,rgba(58,169,255,.13),rgba(58,169,255,0) 62%)"></div>
+  <div class="abs lab" style="left:70px;top:66px;font-size:24px;letter-spacing:6px;color:${VSOFT}">CLASSEUR PANORAMIQUE</div>
+  <div class="abs h" style="left:70px;top:150px;font-size:124px">L’Empire</div>
+  <div class="abs mut" style="left:74px;top:300px;font-weight:600;font-size:32px">7 leaders impériaux</div>
+  <div class="abs lab" style="left:1080px;top:110px;width:1080px;text-align:center;font-size:24px;letter-spacing:6px;color:${GC}">FACE À FACE</div>
+  <div class="abs h" style="left:1080px;top:150px;width:1080px;text-align:center;font-size:124px;color:${GC}">contre</div>
+  <div class="abs mut" style="left:1080px;top:300px;width:1080px;text-align:center;font-weight:600;font-size:32px">dans Étincelle de Rébellion, le premier set du jeu</div>
+  <div class="abs h" style="right:70px;top:150px;font-size:124px">la Rébellion.</div>
+  <div class="abs mut" style="right:74px;top:300px;font-weight:600;font-size:32px">7 leaders rebelles</div>
+  <div class="abs" style="left:2180px;top:46px;width:990px;display:flex;justify-content:flex-end;align-items:center;gap:20px"><div style="text-align:right"><div class="lab" style="font-size:21px;letter-spacing:5px;color:${GC}">${GAMES[G][0]}</div><div style="font-weight:600;font-size:24px;color:rgba(245,242,251,.75);margin-top:2px">Étincelle de Rébellion</div></div>${emblemDisc(G, 76)}</div>
+  ${page(LX, EMPIRE, label('LE CAMP', 'L’Empire', 'trait Impérial'))}${page(RX, REBELS, label('LE CAMP', 'La Rébellion', 'trait Rebelle'))}${rings}
+  <div class="abs ui" style="left:70px;width:940px;top:1070px;font-size:30px;line-height:1.4">${names(EMPIRE)}.</div>
+  <div class="abs ui" style="left:1140px;width:960px;top:1070px;font-size:30px;line-height:1.4;text-align:center">Sur ses 18 leaders, 7 impériaux et 7 rebelles.<br><span class="mut" style="font-size:27px">Les 4 autres (Chewbacca, Han Solo, IG-88, Boba&nbsp;Fett) ne sont d’aucun des deux camps.</span></div>
+  <div class="abs ui" style="left:2230px;width:940px;top:1070px;font-size:30px;line-height:1.4;text-align:right">${names(REBELS)}.</div>`;
+const slide = (k) => `<div class="abs" style="left:${-k * 1080}px;top:0;width:3240px;height:1350px">${STAGE}</div>${track(k, 1028, .1)}
+  ${k === 0 ? `<div class="abs" style="left:70px;top:1240px;z-index:6">${wordmark(46)}</div><div class="abs ui mut" style="right:70px;top:1248px;font-size:30px;z-index:6">Swipe →</div>` : ''}
+  ${k === 1 ? `<div class="abs ui mut" style="right:70px;top:1248px;font-size:30px;z-index:6">Swipe →</div>` : ''}
+  ${k === 2 ? src('Cartes : Étincelle de Rébellion (sortie le 08/03/2024), leaders en version standard, en anglais. Traits relevés sur les cartes, le 16/12/2026. Images : swu-db.com. Star Wars: Unlimited : © &amp; ™ Lucasfilm Ltd., édité par Fantasy Flight Games.') : ''}`;
+carousel([
+  ['1-couverture', slide(0)],
+  ['2-face-a-face', slide(1)],
+  ['3-rebellion', slide(2)],
+  ['4-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(3, 1200, .6)}${head('CLASSEUR PANORAMIQUE', G, 'Étincelle de Rébellion')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:96px">Et toi, tu joues<br><span style="color:${GC}">quel camp&nbsp;?</span></div>
+    ${back(G, 330, 470, 180, -8, 2)}${back(G, 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>

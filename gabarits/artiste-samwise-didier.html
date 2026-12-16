@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Boostz zoom Samwise Didier</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Zoom sur un artiste", Warcraft, 09/01/2027 (18:00): Samwise Didier (copied from
+// artiste-pokemon.html, the portrait sticker of zoom-artiste.html).
+// Facts checked on 16/12/2026: warcraft.wiki.gg, Samwise Didier (joined Silicon & Synapse, the
+// future Blizzard, on 01/12/1991; retired on 10/11/2023; Allen Adham credits him with shouting the
+// name "Warcraft" in a lunchtime brainstorm; he created the pandaren, first a "joke race"); English
+// Wikipedia, Samwise Didier (senior art director, credited with Blizzard's house style, created the
+// pandaren out of his love of pandas). Heroes of Azeroth released 25/10/2006 (warcraft.wiki.gg).
+// Cards checked on their scans ("Art by: Samwise" / "Art by: Sam Didier"): Chen Stormstout
+// (Fires of Outland 192/246, epic), Pandaren Brewmaster (Reign of Fire 164/197), Pandamonium!
+// (Drums of War 110/268), Grennan Stormspeaker (Heroes of Azeroth 10/361), Maiev Shadowsong
+// (The Hunt for Illidan 202/252, epic), Lunaris Silverfrost (Reign of Fire 87/197, ©2013).
+// Scans: warcraft.wiki.gg. 27 cards credited to him in the app's catalogue (CatalogCard, game wow,
+// attributes.artist like Samwise / Didier), over 11 sets.
+// Prices: the BoostZ database, CardPrice (game wow, TCGplayer via tcgcsv, English cards, in euros),
+// read on 16/12/2026: Chen Stormstout 15.33 € (15/12), Maiev Shadowsong 6.02 € (15/12), Grennan
+// Stormspeaker 0.04 € (15/12). No price for Pandaren Brewmaster, Pandamonium! or Lunaris.
+// Portrait: Wikimedia Commons, "Samwise Didier playing with L80ETC at BlizzCon 2009 (2) (cropped)",
+// by Morten Skovgaard, CC BY 2.0 (cropped by Pbrks).
+window.PUB = '2027-01-09';
+const G = 'wow', GC = GAMES[G][1], SUB = 'Zoom sur un artiste';
+const WOW = 'World of Warcraft : © Blizzard Entertainment.';
+const IMG = {
+  chen: 'assets/sam-chen.png', brew: 'assets/sam-brewmaster.png', panda: 'assets/sam-pandamonium-png.png',
+  grennan: 'assets/sam-grennan.png', maiev: 'assets/sam-maiev-png.png', lunaris: 'assets/sam-lunaris.png',
+};
+const CRED = 'Images des cartes : warcraft.wiki.gg. ' + WOW;
+const portrait = `<div class="abs" style="left:810px;top:150px;width:195px;height:195px;border-radius:50%;border:8px solid ${INK};box-shadow:14px 14px 0 ${SHADOW};transform:rotate(6deg);background:#000 url('assets/portrait-samwise-didier.jpg') 50% 22% / 150% no-repeat;z-index:4"></div>
+  <div class="abs" style="left:765px;top:362px;width:280px;text-align:center;font-family:Exo;font-size:17px;line-height:1.3;color:rgba(255,255,255,.55)">© Morten Skovgaard<br>Wikimedia Commons, CC BY 2.0, recadrée</div>`;
+// One row of the price slide: the card, its name and set, then its price with its language and source.
+const row = (y, img, name, set, prices) => `${card(img, 90, y, 150, -3, 3)}
+  <div class="abs" style="left:290px;top:${y - 6}px;width:720px">
+    <div class="ui" style="font-size:36px;white-space:nowrap">${name}</div><div class="mut" style="font-weight:600;font-size:24px;margin-top:2px;white-space:nowrap">${set}</div>
+    <div style="margin-top:8px">${prices.map(([v, l, s]) => `<div style="display:flex;align-items:center;gap:22px;margin-top:8px"><span class="h" style="font-size:46px;color:${GC};min-width:200px;white-space:nowrap">${eur(v)}</span><div style="white-space:nowrap"><div class="ui" style="font-size:24px;line-height:1.15">${l}</div><div class="mut" style="font-size:20px;font-weight:600;line-height:1.2">${s}</div></div></div>`).join('')}</div></div>`;
+carousel([
+  ['1-couverture', `${ghosts([[80, 1000, 70, -6], [930, 1000, 70, 8]])}${track(0, 1180, .4)}${head('ZOOM SUR UN ARTISTE', G, 'Samwise Didier')}
+    ${card(IMG.brew, 110, 230, 290, -9, 2)}${card(IMG.panda, 680, 230, 290, 9, 2)}${card(IMG.chen, 380, 190, 320, 0, 3)}
+    <div class="abs h" style="left:0;top:690px;width:1080px;text-align:center;font-size:92px">Samwise Didier,<br><span style="color:${GC}">le père des pandarens.</span></div>
+    <div class="abs mut" style="left:0;top:930px;width:1080px;text-align:center;font-weight:600;font-size:34px">Le directeur artistique de Blizzard, et ses cartes du JCC.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ['2-qui', `${ghosts([[100, 1010, 70, -6], [910, 1010, 70, 8]])}${track(1, 1185, .3)}${head('QUI EST-CE ?', G, SUB)}
+    <div class="abs h" style="left:70px;top:186px;font-size:76px">L’un des premiers<br><span style="color:${GC}">artistes de Blizzard.</span></div>
+    ${portrait}
+    <div class="abs ui" style="left:70px;right:70px;top:455px;font-size:35px;line-height:1.4">Embauché le 1<sup>er</sup> décembre 1991 chez Silicon&nbsp;&amp;&nbsp;Synapse, le futur Blizzard, il en devient directeur artistique senior. Il prend sa retraite le 10&nbsp;novembre 2023, après 32 ans.</div>
+    ${st(70, 730, 940, 250, `<div style="padding:36px 46px;color:${DARK}"><div class="lab" style="font-size:22px;letter-spacing:3px">LE SAVAIS-TU ?</div><div class="ui" style="font-size:34px;line-height:1.35;margin-top:14px">Le nom « Warcraft », c’est lui&nbsp;: il l’a lancé pendant un brainstorm, raconte Allen Adham, cofondateur de Blizzard.</div></div>`, { fill: GC, r: -1.5, z: 3 })}
+    ${src('Sources : warcraft.wiki.gg (Samwise Didier), Wikipédia en anglais, relevé le 16/12/2026. Photo : Samwise Didier au BlizzCon 2009, © Morten Skovgaard, Wikimedia Commons, CC BY 2.0, recadrée.')}`],
+  ['3-pandas', `${track(2, 1185, .2)}${head('SES PANDAS', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:92px">Les pandarens,<br><span style="color:${GC}">c’est lui.</span></div>
+    <div class="abs ui" style="left:70px;right:70px;top:400px;font-size:34px;line-height:1.4">Fan de pandas, il invente ce peuple de maîtres brasseurs, d’abord une blague de l’équipe. Sur ses cartes du JCC, il les dessine encore et encore.</div>
+    ${card(IMG.brew, 90, 640, 280, -5, 3)}${card(IMG.chen, 400, 620, 280, 0, 4)}${card(IMG.panda, 710, 640, 280, 5, 3)}
+    <div class="abs mut" style="left:70px;right:70px;top:1050px;font-weight:600;font-size:26px;text-align:center">Pandaren Brewmaster (Reign of Fire), Chen Stormstout (Fires of Outland)<br>et Pandamonium! (Drums of War).</div>
+    ${src('Sources : warcraft.wiki.gg, Wikipédia en anglais, relevé le 16/12/2026. Cartes vérifiées sur leur scan («&nbsp;Art by: Samwise&nbsp;»). ' + CRED)}`],
+  ['4-parcours', `${track(3, 1190, .2)}${head('SES CARTES', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:92px">Du premier set<br><span style="color:${GC}">au dernier.</span></div>
+    ${card(IMG.grennan, 80, 420, 290, -4, 3)}${card(IMG.maiev, 395, 400, 290, 0, 4)}${card(IMG.lunaris, 710, 420, 290, 4, 3)}
+    <div class="abs mut" style="left:40px;width:360px;top:845px;font-weight:600;font-size:24px;text-align:center">Heroes of Azeroth<br>2006</div>
+    <div class="abs mut" style="left:360px;width:360px;top:845px;font-weight:600;font-size:24px;text-align:center">The Hunt for Illidan<br>2008</div>
+    <div class="abs mut" style="left:680px;width:360px;top:845px;font-weight:600;font-size:24px;text-align:center">Reign of Fire<br>2013</div>
+    <div class="abs ui" style="left:70px;right:70px;top:960px;font-size:36px;line-height:1.35;text-align:center">27 cartes du JCC portent sa signature<br>dans le catalogue de l’appli BoostZ.</div>
+    ${src('Grennan Stormspeaker 10/361, Maiev Shadowsong 202/252, Lunaris Silverfrost 87/197, en anglais. Années et signatures lues sur les cartes, relevé le 16/12/2026. ' + CRED)}`],
+  ['5-cote', `${track(4, 1200, .1)}${head('LEUR COTE', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:80px">Ses cartes,<br><span style="color:${GC}">à quel prix ?</span></div>
+    ${row(400, IMG.chen, 'Chen Stormstout 192/246', 'Fires of Outland, épique', [[15.33, 'Version anglaise', 'TCGplayer, le 15/12']])}
+    ${row(660, IMG.maiev, 'Maiev Shadowsong 202/252', 'The Hunt for Illidan, épique', [[6.02, 'Version anglaise', 'TCGplayer, le 15/12']])}
+    ${row(920, IMG.grennan, 'Grennan Stormspeaker 10/361', 'Heroes of Azeroth, carte héros', [[0.04, 'Version anglaise', 'TCGplayer, le 15/12']])}
+    ${src('Cotes de l’appli BoostZ, relevées le 16/12/2026 : prix de marché TCGplayer converti en euros. ' + CRED)}`],
+  ['6-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(5, 1200, .6)}${head('SUR BOOSTZ', G, SUB)}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:96px">Tu as une carte<br><span style="color:${GC}">de Samwise Didier ?</span></div>
+    ${back(G, 330, 470, 180, -8, 2)}${back(G, 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>
