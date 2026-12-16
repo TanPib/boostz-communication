@@ -41,6 +41,10 @@ Tempo et entrée de la batterie mesurés sur le fichier (analyse du 13/11/2026),
 | 739 | Hip Hop 03 | Lily J | 63 BPM (mesuré) | 10 s | hip-hop doux, sombre | story du 28/12 (Le radar des scellés n° 2, One Piece) |
 | 740 | Hip Hop 04 | Lily J | non mesuré | 0 s (plein dès le début) | hip-hop doux | Reel et story du 29/12 à 18 h (Choisis ton combattant, Dragon Ball) |
 | 737 | Hip Hop 01 | Lily J | non mesuré | 5 s (le rythme entre vers 5 s) | hip-hop doux | Reel et story du 26/12 à 18 h (Plus cher ou moins cher ? n° 2, Warcraft), à partir de 5 s |
+| 503 | Christmas Jazz | Diego Nava | non mesuré | 0 s (plein dès 1 s) | Noël, magique, clochettes et contrebasse (pas lo-fi, morceau de fête doux) | Reel et story du 23/12 à 18 h (Le classeur à thème, page Noël) |
+| 985 | Christmas Lullaby | Michael Ramir C. | non mesuré | 5 s (les 5 premières secondes sont presque muettes) | Noël, berceuse, clochettes et clavier (pas lo-fi, doux) | Reel et story du 25/12 (Joyeux Noël de la part de BoostZ), à partir de 5 s |
+
+Pistes composées par `outils/musique.mjs` (pas de morceau Mixkit) : `typesnoel` (94 BPM, C Am F G, mélodie de clochettes écrite, propre, sans effet lo-fi) pour le Reel et la story du 24/12 à 18 h (Les types de collectionneurs, Noël) ; `negishi` (88 BPM, Rhodes, kit « bounce ») pour la story du 26/12 (Zoom sur Shigenori Negishi) ; `alerte` (78 BPM, vibraphone, balais) pour le Reel et la story du 28/12 à 18 h (L'alerte de prix) ; `quinzaine` (96 BPM, Eb Bb Cm Ab en arpèges, vibraphone, kit « pop », propre, sans effet lo-fi, de la même famille que `moisrestant`, `compte` et `veille` du compte à rebours) pour le Reel et la story du 31/12 à 18 h (Lancement J-14).
 
 Écartés : Lo-Fi 03 (jazz à cuivres, ambiance « sensuelle »), Lo-Fi 04 pour un Reel (43 s d'introduction ; une story de 7 s le prend à partir de 45 s).
 

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Boostz fonction alerte</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2026-12-28';
+// Fonction à la loupe, l'alerte de prix (28/12/2026; copied from fonction-echange-reel.html).
+// Only real screenshots (shots/): the home screen with its « Alertes » tile, and the Pass sheet's
+// table with the alert row. No screenshot shows the alert sheet itself, so its steps are told in
+// stickers, worded from the app's own help (boostz-mobile, constants/wiki/actualites.js, read on
+// 16/12/2026): from the card's or sealed product's page, « Créer une alerte »; a variation threshold
+// (±5, 10, 20, 30 % or a custom figure) and a direction (hausse ou baisse, hausse seulement, baisse
+// seulement); the alert fires when the cote shown by BoostZ crosses the threshold, and the bell tells.
+// It is a percentage, not a target price. The worked figures are an example (the 49 € card of the
+// home screenshot) and the video says so. Offer at launch: 10 active alerts at a time without the
+// Pass, 30 with it; an alert put on pause frees its place.
+const phone = (shot, x, y, w, h, r, attrs) => `<div class="abs" ${attrs} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${w * .11}px;background:#131020;border:8px solid ${INK};box-shadow:14px 14px 0 ${SHADOW};overflow:hidden;z-index:3"><img src="shots/app-${shot}.jpg" style="width:100%;display:block"></div>`;
+// A highlight ring drawn over a screenshot, in empty space around the element it points at.
+const ring = (x, y, w, h, attrs, c = SUN) => `<div class="abs" ${attrs} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border:9px solid ${c};border-radius:30px;box-shadow:8px 8px 0 ${SHADOW};z-index:4"></div>`;
+const step = (n, y, text, at, out) => `${disc(90, y + 25, 120, SUN, `<span class="h" style="font-size:70px;color:${DARK}">${n}</span>`, -4, A(at, out, -4))}
+  ${st(240, y, 760, 170, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 40px;font-size:36px;line-height:1.3">${text}</div>`, { r: n % 2 ? -1 : 1, z: 3, attrs: A(at + .15, out, n % 2 ? -1 : 1) })}`;
+const S1 = 4.6, S2 = 12.6, S3 = 17.4, END = 21.4;
+// The Pass sheet's table (rows « Plafond / Gratuit / Pass », « Jeux actifs », « Alertes de prix »,
+// up to the alert row): y 918 to 1070 of the 585 px wide capture, shown 900 px wide.
+const K = 900 / 585, CROP = [918, 1070];
+reel(`${ghosts([[930, 300, 80, 6], [70, 1760, 90, 10], [900, 1780, 100, -6]])}
+  ${reelPath('M-20 1800 C160 1750 300 1870 520 1820 S860 1740 1100 1790')}
+  <div class="abs lab" ${A(.2, S1 - .2, 0, 'rise')} style="left:70px;top:160px;font-size:26px;letter-spacing:6px;color:${VSOFT}">FONCTION À LA LOUPE · L’ALERTE DE PRIX</div>
+  <div class="abs h" ${A(.4, S1 - .2, 0, 'rise')} style="left:70px;top:230px;font-size:96px">Sa cote bouge&nbsp;?<br><span class="acc">BoostZ te prévient.</span></div>
+  ${phone('accueil', 300, 520, 480, 860, -2, A(1.1, S1 - .2, -2))}
+  ${ring(456, 926, 166, 106, A(2.2, S1 - .2, -2))}
+  ${st(150, 1440, 780, 130, `<div class="ui" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:40px;color:${DARK}">La tuile «&nbsp;Alertes&nbsp;» de l’accueil</div>`, { fill: SUN, r: 2, z: 5, attrs: A(2.6, S1 - .2, 2) })}
+
+  <div class="abs h" ${A(S1 + .1, S2 - .2, 0, 'rise')} style="left:70px;top:160px;font-size:84px">Comment<br><span class="acc">ça marche&nbsp;?</span></div>
+  ${step(1, 420, 'Sur la fiche de ta carte ou de ton scellé, touche «&nbsp;Créer une alerte&nbsp;».', S1 + .5, S2 - .2)}
+  ${step(2, 640, 'Choisis un seuil (±5, 10, 20, 30&nbsp;% ou ton chiffre) et un sens&nbsp;: hausse, baisse ou les deux.', S1 + 1.9, S2 - .2)}
+  ${step(3, 860, 'Quand la cote BoostZ franchit ton seuil, la cloche te prévient.', S1 + 3.3, S2 - .2)}
+  ${st(90, 1110, 900, 300, `<div style="padding:34px 46px;color:${DARK}"><div class="lab" style="font-size:22px;letter-spacing:3px">EXEMPLE · UNE CARTE À 49&nbsp;€, SEUIL ±10&nbsp;%</div><div class="ui" style="font-size:38px;line-height:1.35;margin-top:16px">Tu es prévenu si elle dépasse <b>53,90&nbsp;€</b> ou descend sous <b>44,10&nbsp;€</b>.</div></div>`, { fill: DONE, r: -1.5, z: 5, attrs: A(S1 + 4.8, S2 - .2, -1.5) })}
+
+  <div class="abs h" ${A(S2 + .1, S3 - .2, 0, 'rise')} style="left:70px;top:160px;font-size:84px">Combien<br><span class="acc">d’alertes&nbsp;?</span></div>
+  <div class="abs" ${A(S2 + .5, S3 - .2, 1)} style="left:90px;top:420px;width:900px;height:${Math.round((CROP[1] - CROP[0]) * K)}px;border:8px solid ${INK};border-radius:28px;overflow:hidden;box-shadow:14px 14px 0 ${SHADOW};background:#1E1532;z-index:3"><img src="shots/app-pass.jpg" style="position:absolute;left:0;top:${-Math.round(CROP[0] * K)}px;width:900px;display:block"></div>
+  ${ring(72, 420 + Math.round((1020 - CROP[0]) * K) - 10, 936, Math.round(48 * K) + 20, A(S2 + 1.1, S3 - .2, 1))}
+  ${st(90, 760, 430, 290, `<div style="padding:30px 36px"><div class="lab" style="font-size:22px;color:${VSOFT}">SANS LE PASS</div><div class="h" style="font-size:120px;line-height:1;margin-top:10px">10</div><div class="ui" style="font-size:32px;margin-top:6px">alertes à la fois</div></div>`, { r: -2, z: 5, attrs: A(S2 + 1.6, S3 - .2, -2) })}
+  ${st(560, 760, 430, 290, `<div style="padding:30px 36px;color:${DARK}"><div class="lab" style="font-size:22px">AVEC LE BOOSTZ PASS</div><div class="h" style="font-size:120px;line-height:1;margin-top:10px">30</div><div class="ui" style="font-size:32px;margin-top:6px">alertes à la fois</div></div>`, { fill: SUN, r: 2, z: 5, attrs: A(S2 + 2.2, S3 - .2, 2) })}
+  <div class="abs ui" ${A(S2 + 2.9, S3 - .2, 0, 'rise')} style="left:90px;right:90px;top:1130px;font-size:36px;line-height:1.4;text-align:center">L’offre prévue au lancement de BoostZ.<br><span class="mut">Une alerte en pause libère sa place.</span></div>
+  <div class="abs" ${A(.2, S3 - .2, 0, 'fade')} style="left:70px;right:70px;top:1660px;text-align:center;font-family:Exo;font-size:24px;color:rgba(255,255,255,.45)">Captures réelles de l’appli BoostZ, en bêta. Les montants de l’exemple sont fictifs.</div>
+
+  <div class="abs" ${A(S3 - .2, null, 0, 'fade')} style="left:0;top:0;width:1080px;height:1920px;background:#131020;z-index:20"></div>
+  <div class="abs h" ${A(S3 + .1, null, 0, 'rise')} style="left:0;top:480px;width:1080px;text-align:center;font-size:96px;z-index:21">Laisse la cote<br><span class="acc">te prévenir.</span></div>
+  <div class="abs" ${A(S3 + .6, null, 0, 'rise')} style="left:0;top:0;width:1080px;height:1920px;z-index:21">${closing(820)}</div>`, END);
+</script></body></html>

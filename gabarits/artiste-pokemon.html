@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Boostz zoom Negishi</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Zoom sur un artiste", Pokémon, 26/12/2026: Shigenori Negishi (copied from zoom-artiste.html,
+// with a price slide from the app's own cotes).
+// Facts searched on 16/12/2026: Bulbapedia via pkmncollectors.com and collectholo.com (based in
+// Chigasaki City, first TCG card Hitmontop in Call of Legends, 2011), Serebii (156 cards with
+// reprints), samuraiswordtokyo.com guide (no public biography or Wikipedia page), SNKRDUNK magazine
+// 13/02/2025 (the Blaziken VMAX alternate art's "somewhat controversial" style, a long-running talking point).
+// Cards checked on their scans ("Illus. Shigenori Negishi"): Braségali VMAX 201/198 (Règne de Glace,
+// 2021, FR) and Capidextre 107/094 (Flammes Fantasmagoriques, 2025, FR) from TCGdex; Entei V GG36/GG70
+// (Crown Zenith Galarian Gallery, 2023, EN) and Hitmontop 8/95 (Call of Legends, 2011, EN) from pokemontcg.io.
+// Artists of every priced Pokémon card found with type-null/PTCG-database (data_fr/<set>/<n>.json, "author").
+// Prices: the BoostZ database, CardPrice (game pokemon), read on 16/12/2026:
+//   swsh6-201: '' (Cardmarket via TCGdex) 309.97 € 15/12; en (TCGplayer, in €) 325.23 € 15/12;
+//              fr (median of 4 eBay France asking prices) 183.22 € 16/12.
+//   swsh12.5gg-GG36: '' 54.47 € 15/12 (fr: no listing).
+//   me02-107: '' 1.65 € 15/12; en 1.44 € 15/12; fr 7.99 € (9 listings) 16/12.
+// No free-licence photo of him was found on Wikimedia Commons: no portrait.
+window.PUB = '2026-12-26';
+const G = 'pokemon', GC = GAMES[G][1], SUB = 'Zoom sur un artiste';
+const POKE = '© Pokémon / Nintendo / Creatures / GAME FREAK.';
+const IMG = {
+  brase: 'assets/carte-brasegali-vmax-swsh6-201.png', capi: 'assets/carte-capidextre-me02-107.png',
+  entei: 'assets/carte-entei-v-swsh12-5gg-gg36-en.png', kapo: 'assets/carte-kapoera-col1-8-en.png',
+};
+const CRED = 'Images des cartes : TCGdex, pokemontcg.io. ' + POKE;
+// One row of the price slide: the card, its name and set, then each price with its language and source.
+const row = (y, img, name, set, prices) => `${card(img, 90, y, 150, -3, 3)}
+  <div class="abs" style="left:290px;top:${y - 6}px;width:720px">
+    <div class="ui" style="font-size:36px;white-space:nowrap">${name}</div><div class="mut" style="font-weight:600;font-size:24px;margin-top:2px;white-space:nowrap">${set}</div>
+    <div style="margin-top:8px">${prices.map(([v, l, s]) => `<div style="display:flex;align-items:center;gap:22px;margin-top:8px"><span class="h" style="font-size:46px;color:${GC};min-width:200px;white-space:nowrap">${eur(v)}</span><div style="white-space:nowrap"><div class="ui" style="font-size:24px;line-height:1.15">${l}</div><div class="mut" style="font-size:20px;font-weight:600;line-height:1.2">${s}</div></div></div>`).join('')}</div></div>`;
+carousel([
+  ['1-couverture', `${ghosts([[80, 1000, 70, -6], [930, 1000, 70, 8]])}${track(0, 1180, .4)}${head('ZOOM SUR UN ARTISTE', G, 'Shigenori Negishi')}
+    ${card(IMG.capi, 110, 230, 290, -9, 2)}${card(IMG.entei, 680, 230, 290, 9, 2)}${card(IMG.brase, 380, 190, 320, 0, 3)}
+    <div class="abs h" style="left:0;top:690px;width:1080px;text-align:center;font-size:92px">Shigenori Negishi,<br><span class="acc">le trait qui claque.</span></div>
+    <div class="abs mut" style="left:0;top:930px;width:1080px;text-align:center;font-weight:600;font-size:34px">Son style, ses cartes, leur cote.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ['2-qui', `${ghosts([[100, 1010, 70, -6], [910, 1010, 70, 8]])}${track(1, 1185, .3)}${head('QUI EST-CE ?', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:92px">Un dessinateur<br><span class="acc">très discret.</span></div>
+    ${card(IMG.kapo, 820, 150, 180, 7, 3)}
+    <div class="abs ui" style="left:70px;right:70px;top:430px;font-size:36px;line-height:1.4">Il vit à Chigasaki, au Japon. Sa première carte Pokémon&nbsp;: ce Kapoera, dans L’Appel des Légendes, en 2011. Plus de 150 cartes ont suivi.</div>
+    ${st(70, 700, 940, 250, `<div style="padding:36px 46px;color:${DARK}"><div class="lab" style="font-size:22px;letter-spacing:3px">LE SAVAIS-TU ?</div><div class="ui" style="font-size:34px;line-height:1.35;margin-top:14px">Pas de biographie publique, pas de page Wikipédia&nbsp;: on le connaît surtout par ses cartes.</div></div>`, { fill: GC, r: -1.5, z: 3 })}
+    ${src('Sources : Bulbapedia (via pkmncollectors.com, collectholo.com), Serebii, samuraiswordtokyo.com, relevé le 16/12/2026. Kapoera 8/95, en VO. ' + CRED)}`],
+  ['3-sa-carte', `${track(2, 1185, .2)}${head('SA CARTE', G, SUB)}
+    ${card(IMG.brase, 80, 200, 400, -3, 3)}
+    <div class="abs" style="left:540px;top:200px;width:470px">
+      <div class="h" style="font-size:60px;line-height:1.05">Son Braségali<br><span class="acc">divise les fans.</span></div>
+      <div class="ui" style="font-size:32px;line-height:1.45;margin-top:30px">Des griffes immenses au premier plan, une perspective qui écrase tout&nbsp;: on l’adore ou on le déteste.</div>
+      <div class="ui" style="font-size:30px;line-height:1.35;margin-top:30px;color:${GC}">Et c’est sa carte la plus cotée dans l’appli BoostZ.</div>
+      <div class="ui mut" style="font-size:24px;margin-top:14px">Règne de Glace (2021), 201/198, en VF.</div></div>
+    ${src('Sources : SNKRDUNK Magazine (13/02/2025), cotes de l’appli BoostZ, relevé le 16/12/2026. ' + CRED)}`],
+  ['4-style', `${track(3, 1190, .2)}${head('SON STYLE', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:92px">Gros traits,<br><span class="acc">couleurs franches.</span></div>
+    ${card(IMG.entei, 160, 400, 330, -4, 3)}${card(IMG.capi, 590, 420, 330, 4, 3)}
+    <div class="abs ui" style="left:70px;right:70px;top:930px;font-size:36px;line-height:1.35;text-align:center">Contours noirs épais, du mouvement partout&nbsp;:<br>un style BD qu’on reconnaît tout de suite.</div>
+    <div class="abs mut" style="left:70px;right:70px;top:1060px;font-weight:600;font-size:28px;text-align:center">Entei V (Zénith Suprême, 2023, en VO)<br>et Capidextre (Flammes Fantasmagoriques, 2025, en VF).</div>
+    ${src('Cartes vérifiées sur leur scan, relevé le 16/12/2026. ' + CRED)}`],
+  ['5-cote', `${track(4, 1200, .1)}${head('LEUR COTE', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:80px">Ses cartes,<br><span class="acc">à quel prix ?</span></div>
+    ${row(380, IMG.brase, 'Braségali VMAX 201/198', 'Règne de Glace, 2021', [[325.23, 'Version anglaise', 'TCGplayer, le 15/12'], [309.97, 'Toutes langues', 'Cardmarket, le 15/12'], [183.22, 'Version française', 'eBay France, 4 annonces, le 16/12']])}
+    ${row(700, IMG.entei, 'Entei V GG36', 'Zénith Suprême, Galerie Galaroise, 2023', [[54.47, 'Toutes langues', 'Cardmarket, le 15/12']])}
+    ${row(945, IMG.capi, 'Capidextre 107/094', 'Flammes Fantasmagoriques, 2025', [[7.99, 'Version française', 'eBay France, 9 annonces, le 16/12'], [1.65, 'Toutes langues', 'Cardmarket, le 15/12']])}
+    ${src('Cotes de l’appli BoostZ, relevées le 16/12/2026 : prix de marché TCGplayer converti en euros, cote Cardmarket via TCGdex, médiane des prix demandés sur eBay France. ' + POKE)}`],
+  ['6-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(5, 1200, .6)}${head('SUR BOOSTZ', G, SUB)}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:96px">Tu as une carte<br><span class="acc">de Shigenori Negishi ?</span></div>
+    ${back(G, 330, 470, 180, -8, 2)}${back(G, 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>

@@ -83,15 +83,24 @@ const STYLES = {
   moisrestant: { bpm: 92, prog: ['G', 'D', 'Em', 'C'], lead: 'vibes', kit: 'pop', swing: .08, cut: 12000, dust: 0, comp: 'strum', clean: true },
   compte:      { bpm: 100, prog: ['D', 'A', 'Bm', 'G'], lead: 'glock', kit: 'pop', swing: .06, cut: 12500, dust: 0, comp: 'arp', clean: true },
   veille:      { bpm: 90, prog: ['Am', 'F', 'C', 'G'], lead: 'glock', kit: 'pop', swing: .08, cut: 12000, dust: 0, comp: 'hold', clean: true },
+  quinzaine:   { bpm: 96, prog: ['Eb', 'Bb', 'Cm', 'Ab'], lead: 'vibes', kit: 'pop', swing: .06, cut: 12500, dust: 0, comp: 'arp', clean: true },
   cotes:       { bpm: 86, prog: ['Bbmaj9', 'Dm9', 'Gm9', 'C13'], lead: 'vibes', kit: 'boombap', swing: .2, cut: 5400, dust: .5, comp: 'arp' },
   types:       { bpm: 100, prog: ['F', 'C', 'Dm', 'Bb'], lead: 'glock', kit: 'pop', swing: .08, cut: 12000, dust: 0, comp: 'strum', clean: true },
   enquete:     { bpm: 96, prog: ['Am9', 'Fmaj7', 'Dm9', 'E7b9'], lead: 'pizz', kit: 'brushes', swing: .12, cut: 5200, dust: .4, comp: 'sparse', melody: 'enquete' },
+  enquetedb:   { bpm: 102, prog: ['Dm9', 'Bbmaj7', 'Gm9', 'A7b9'], lead: 'pizz', kit: 'bounce', swing: .14, cut: 5600, dust: .35, comp: 'arp', melody: 'enquetedb' },
+  enqueteswu:  { bpm: 84, prog: ['Em9', 'Cmaj7', 'Am9', 'B7b9'], lead: 'felt', kit: 'halftime', swing: .16, cut: 4800, dust: .45, comp: 'hold', melody: 'enqueteswu' },
   detail:      { bpm: 82, prog: ['Dmaj9', 'Bm9', 'Em9', 'A13'], lead: 'vibes', kit: 'brushes', swing: .22, cut: 5200, dust: .5, comp: 'arp' },
   records:     { bpm: 86, prog: ['Fmaj9', 'Dm9', 'Gm9', 'C13'], lead: 'rhodes', kit: 'boombap', swing: .2, cut: 5600, dust: .5, comp: 'sparse' },
   beta14:      { bpm: 82, prog: ['Ebmaj9', 'Fm9', 'Gm9', 'Abmaj9'], lead: 'vibes', kit: 'boombap', swing: .2, cut: 5400, dust: .5, comp: 'arp' },
   beta6:       { bpm: 78, prog: ['Bbmaj9', 'Gm9', 'Cm9', 'F13'], lead: 'felt', kit: 'brushes', swing: .24, cut: 5000, dust: .6, comp: 'hold' },
   beta3:       { bpm: 80, prog: ['Am9', 'Gmaj9', 'Fmaj9', 'E7b9'], lead: 'guitar', kit: 'halftime', swing: .22, cut: 4800, dust: .6, comp: 'sparse' },
   betajour:    { bpm: 86, prog: ['Fmaj9', 'Gm9', 'Am9', 'Bbmaj9'], lead: 'rhodes', kit: 'boombap', swing: .2, cut: 5800, dust: .5, comp: 'arp' },
+  // Les types de collectionneurs, Christmas episode (24/12/2026): soft and festive, clean (lo-fi makes happy music eerie), bells on a written tune.
+  typesnoel:   { bpm: 94, prog: ['C', 'Am', 'F', 'G'], lead: 'glock', kit: 'brushes', swing: .08, cut: 11000, dust: 0, comp: 'arp', clean: true, melody: 'typesnoel' },
+  // Zoom sur un artiste, Shigenori Negishi (26/12/2026): bold like his line, a bouncing kit under a Rhodes.
+  negishi:     { bpm: 88, prog: ['Am9', 'Dm9', 'Gmaj9', 'Cmaj9'], lead: 'rhodes', kit: 'bounce', swing: .18, cut: 5600, dust: .4, comp: 'sparse' },
+  // Fonction à la loupe, l'alerte de prix (28/12/2026): calm and watchful, vibes over brushes, broken chords.
+  alerte:      { bpm: 78, prog: ['Ebmaj9', 'Cm9', 'Abmaj9', 'Bb13'], lead: 'vibes', kit: 'brushes', swing: .22, cut: 5000, dust: .5, comp: 'arp' },
   nouvelan:    { bpm: 82, prog: ['Gmaj9', 'Bm9', 'Cmaj9', 'D13'], lead: 'vibes', kit: 'boombap', swing: .2, cut: 5600, dust: .6, comp: 'arp' },
 };
 const S = STYLES[style];
@@ -192,6 +201,31 @@ const MELODIES = {
     [[0, 72, 1], [3, 77, 1], [6, 76, 1], [8, 74, 1], [10, 72, 1], [12, 69, 2]],
     [[0, 74, 1], [3, 77, 1], [6, 81, 1], [8, 80, 1], [10, 79, 1], [12, 77, 2]],
     [[0, 76, 1], [2, 77, 1], [4, 76, 1], [6, 75, 1], [8, 76, 3], [12, 71, 1], [14, 68, 1]],
+  ],
+  // Zoom mystère n° 2 (Dragon Ball, 20/12/2026): the same tiptoe, brighter and quicker, climbing like a power-up.
+  enquetedb: [
+    [[0, 62, 1], [2, 65, 1], [4, 69, 1], [6, 72, 2], [10, 70, 1], [12, 69, 1], [14, 67, 1]],
+    [[0, 65, 1], [3, 70, 1], [6, 74, 2], [9, 72, 1], [10, 70, 1], [12, 69, 2]],
+    [[0, 67, 1], [2, 70, 1], [4, 74, 1], [6, 77, 1], [8, 76, 1], [10, 74, 1], [12, 70, 2]],
+    [[0, 69, 1], [2, 70, 1], [4, 69, 1], [6, 68, 1], [8, 69, 3], [12, 73, 1], [14, 76, 1]],
+  ],
+  // Zoom mystère n° 3 (Star Wars Unlimited, 30/12/2026): slower, on felt piano, a bounty hunter's patient stalk.
+  enqueteswu: [
+    [[0, 64, 2], [4, 67, 2], [8, 71, 3], [12, 70, 2]],
+    [[0, 67, 2], [4, 72, 2], [8, 71, 2], [12, 67, 3]],
+    [[0, 69, 2], [3, 72, 1], [6, 76, 2], [10, 75, 1], [12, 74, 3]],
+    [[0, 71, 2], [4, 72, 1], [6, 71, 1], [8, 70, 1], [10, 71, 4]],
+  ],
+  // Les types de collectionneurs, Noël: an original bell tune over C Am F G, the second half climbing higher.
+  typesnoel: [
+    [[0, 76, 2], [2, 79, 2], [4, 76, 2], [6, 72, 2], [8, 74, 2], [10, 76, 2], [12, 79, 4]],
+    [[0, 81, 3], [3, 79, 1], [4, 76, 2], [6, 72, 2], [8, 76, 4], [12, 74, 4]],
+    [[0, 77, 2], [2, 81, 2], [4, 84, 2], [6, 81, 2], [8, 79, 4], [12, 77, 2], [14, 76, 2]],
+    [[0, 74, 2], [2, 76, 2], [4, 79, 2], [6, 74, 2], [8, 79, 6], [14, 71, 2]],
+    [[0, 76, 2], [2, 79, 2], [4, 76, 2], [6, 72, 2], [8, 74, 2], [10, 76, 2], [12, 79, 4]],
+    [[0, 81, 3], [3, 83, 1], [4, 84, 2], [6, 81, 2], [8, 76, 4], [12, 79, 4]],
+    [[0, 77, 2], [2, 76, 2], [4, 77, 2], [6, 81, 2], [8, 79, 4], [12, 74, 2], [14, 76, 2]],
+    [[0, 74, 2], [2, 72, 2], [4, 74, 2], [6, 79, 2], [8, 79, 6]],
   ],
   lancement: [
     [[0, 76, 2], [2, 79, 2], [4, 79, 2], [6, 81, 2], [8, 79, 4], [12, 76, 2], [14, 74, 2]],
