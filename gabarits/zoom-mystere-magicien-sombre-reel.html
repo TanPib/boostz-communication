@@ -25,6 +25,8 @@ const GC = GAMES[CARD[3]][1], COTE = '25TH-FR001';
 const STEPS = [['LÉGENDE', 3.3, '#F5C93B', .3, .37], ['EXPERT', 2.7, '#C4B5FD', .3, .52], ['INTERMÉDIAIRE', 2.2, '#35C6BC', .66, .46], ['DÉBUTANT', 1.6, '#3AA9FF', .45, .42], ['NOOB', 1, '#F0899A', .5, .5]];
 const S0 = 1.4, HOLD = 2.8, MOVE = .6, STEP = HOLD + MOVE, REV = S0 + STEPS.length * STEP - MOVE, END = REV + 2.6;
 const W = 520, H = 757, X = (1080 - W) / 2, Y = 500, [img, fx, fy, game, name, sub] = CARD;
+// The source line names what identifies the card (set, number, artist, price):
+// it only appears with the reveal and stays to the end (control, 16/12).
 const ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
 reel(`${ghosts([[70, 760, 80, -8], [940, 980, 70, 7]])}
   <div class="abs lab" style="left:0;top:140px;width:1080px;text-align:center;font-size:28px;color:${VSOFT}" ${A(0, END, 0, 'fade')}>ZOOM MYSTÈRE · 5 ÉTAPES</div>
@@ -35,7 +37,7 @@ reel(`${ghosts([[70, 760, 80, -8], [940, 980, 70, 7]])}
   <div class="abs" style="left:0;top:${Y + H + 50}px;width:1080px;display:flex;justify-content:center;gap:22px;z-index:4" ${A(.3, REV, 0, 'fade')}>${STEPS.map(([, , c], k) => `<div id="d${k}" style="width:150px;height:22px;border-radius:11px;background:rgba(196,181,253,.15)"></div>`).join('')}</div>
   ${st(140, Y + H - 130, 800, 190, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:${DARK}"><div class="h" style="font-size:64px;white-space:nowrap">${name}</div><div class="ui" style="font-size:28px;white-space:nowrap">${sub}</div></div>`, { fill: GC, r: -2, z: 6, attrs: A(REV + .1, END, -2) })}
   ${st(280, Y + H + 110, 520, 150, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%"><div class="lab mut" style="font-size:20px;letter-spacing:3px">SON NUMÉRO · VERSION FRANÇAISE</div><div class="h" style="font-size:64px;margin-top:2px">${COTE}</div></div>`, { r: 2, z: 6, attrs: A(REV + .7, END, 2) })}
-  <div class="abs src" style="left:70px;right:70px;bottom:215px;text-align:center;font-size:24px;color:rgba(255,255,255,.5)" ${A(.3, END, 0, 'fade')}>Image&nbsp;: scan Yugipedia, version française (25TH-FR001, La Bataille du Chaos, sortie en février 2022). Yu-Gi-Oh!&nbsp;: © Studio Dice / Shueisha, TV TOKYO, KONAMI</div>
+  <div class="abs src" style="left:70px;right:70px;bottom:215px;text-align:center;font-size:24px;color:rgba(255,255,255,.5)" ${A(REV + .7, null, 0, 'fade')}>Image&nbsp;: scan Yugipedia, version française (25TH-FR001, La Bataille du Chaos, sortie en février 2022). Yu-Gi-Oh!&nbsp;: © Studio Dice / Shueisha, TV TOKYO, KONAMI</div>
   <div class="abs h" style="left:0;top:250px;width:1080px;text-align:center;font-size:92px" ${A(END + .1, null, 0, 'rise')}>Tu l’as trouvée<br><span style="color:${GC}">à quelle étape&nbsp;?</span></div>
   ${STEPS.map(([lvl, , c], k) => `<div class="abs h" style="left:0;top:${520 + k * 92}px;width:1080px;text-align:center;font-size:56px;color:${c}" ${A(END + .4 + k * .18, null, 0, 'rise')}>${k + 1} · ${lvl}</div>`).join('')}
   <div class="abs ui" style="left:0;top:1010px;width:1080px;text-align:center;font-size:42px;color:${VSOFT}" ${A(END + 1.4, null, 0, 'rise')}>Dis-le en commentaire 👇</div>
