@@ -1,0 +1,24 @@
+# Taux de change USD → EUR de la BCE (via api.frankfurter.app), pour afficher
+# les prix TCGplayer en euros dans les posts (voir outils/change.py).
+# Tous les jours après la publication de la BCE (vers 16 h, heure de Paris).
+name: Change
+on:
+  schedule:
+    - cron: '41 16 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  change:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 outils/change.py
+      - name: Enregistrer
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add donnees/change
+          git diff --cached --quiet || git commit -q -m "Taux de change BCE du $(date -u +%d/%m/%Y)"
+          git pull -q --rebase && git push -q
