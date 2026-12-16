@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ fonction collection Warcraft</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-02-24';
+// Fonction à la loupe (wed. 24/02/2027, 10:00): your World of Warcraft TCG collection in BoostZ,
+// a game stopped in 2013 that still has its cotes. Copied from fonction-collection-yugioh.html (25/01).
+// History (warcraft.wiki.gg « World of Warcraft Trading Card Game », Wikipedia, Engadget 26/08/2013,
+// read on 16/12/2026): Upper Deck published it from Heroes of Azeroth (25/10/2006); Cryptozoic took the
+// licence in March 2010; in August 2013 Blizzard ended the game, Timewalkers: Reign of Fire being its last set.
+// Figures: the app's catalogue (Supabase, CatalogCard / CatalogSet / CardPrice, game 'wow', SELECT only)
+// read on 16/12/2026: 4 668 cards, 35 sets, raid decks and other products, 2 419 cards with a cote
+// (source tcgcsv, i.e. TCGplayer's market price of the English card, converted by the app at the ECB
+// rate of the day). The four cotes shown are those of cards whose price was refreshed on 15/12/2026
+// around midnight and converted at the ECB rate of 15/12 (0.93171): Leeroy Jenkins 35 $ -> 32,61 €,
+// Thunderfury 31,16 $ -> 29,03 €, The Lich King (Icecrown) 40 $ -> 37,27 €, Ysera the Dreamer 40 $ -> 37,27 €.
+// Piñata, Tirion and Alexstrasza, higher in the table, are left out: their euro figure was converted
+// weeks earlier (priceUpdatedAt 05/11, 08/09, 24/10), so no « les plus chères » claim either.
+// Re-count and re-read the four cotes on the eve of publication.
+// Screenshots: the app's own captures already in shots/ (Vitrine grouped by game, Invest');
+// none of them shows a Warcraft card, and the slide says so.
+// Scans: the app's catalogue images (mirrored from warcraft.wiki.gg), 600 x 838.
+const W = GAMES.wow[1];
+const wcard = (img, x, y, w, r, z = 3, o = {}) => card(img, x, y, w, r, z, Object.assign({ h: Math.round(w * 838 / 600) }, o));
+const IMGW = (f) => `assets/wowa-${f}.jpg`;
+const shot = (file, sw, sh, [x0, y0, x1, y1], x, y, w, r = 0, rings = []) => {
+  const k = w / (x1 - x0), h = Math.round((y1 - y0) * k);
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};z-index:3;background:#0B0812;box-sizing:content-box">
+    <img src="shots/${file}" style="position:absolute;left:${-x0 * k}px;top:${-y0 * k}px;width:${sw * k}px;height:${sh * k}px;max-width:none">
+    ${rings.map(([rx0, ry0, rx1, ry1]) => `<div style="position:absolute;left:${(rx0 - x0) * k}px;top:${(ry0 - y0) * k}px;width:${(rx1 - rx0) * k}px;height:${(ry1 - ry0) * k}px;border:7px solid ${W};border-radius:20px;box-shadow:0 0 0 4px ${SHADOW}"></div>`).join('')}</div>`;
+};
+const note = (x, y, w, h, html, r = 0, size = 38, fill = W) => st(x, y, w, h, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 44px;font-size:${size}px;line-height:1.28;color:${DARK}">${html}</div>`, { fill, r, z: 5 });
+const noteTop = (x, y, w, h, html, r, size, fill) => st(x, y, w, h, `<div class="ui" style="padding:34px 40px 0;font-size:${size}px;line-height:1.28;color:${DARK}">${html}</div>`, { fill, r, z: 5 });
+const title = (html, size = 96, top = 190) => `<div class="abs h" style="left:70px;top:${top}px;width:940px;font-size:${size}px">${html}</div>`;
+const fig = (y, n, label) => st(70, y, 940, 170, `<div style="display:flex;align-items:center;height:100%;padding:0 46px;gap:36px"><div class="h" style="font-size:96px;color:${W};white-space:nowrap;min-width:330px">${n}</div><div class="ui" style="font-size:36px;line-height:1.22;color:${INK}">${label}</div></div>`, { r: y % 2 ? .6 : -.6, z: 4 });
+// A date on the timeline: year in the game's colour, then what happened.
+const step = (y, year, html) => `<div class="abs" style="left:150px;top:${y}px;width:860px;display:flex;gap:34px;align-items:baseline">
+  <div class="h" style="font-size:64px;color:${W};min-width:190px">${year}</div><div class="ui" style="font-size:34px;line-height:1.3">${html}</div></div>
+  <div class="abs" style="left:96px;top:${y + 24}px;width:30px;height:30px;border-radius:50%;background:${W};border:5px solid ${INK};box-shadow:5px 5px 0 ${SHADOW};z-index:2"></div>`;
+// A card with its cote under it.
+const priced = (f, x, y, w, r, name, set, cote) => `${wcard(IMGW(f), x, y, w, r)}
+  <div class="abs" style="left:${x - 20}px;top:${y + Math.round(w * 838 / 600) + 22}px;width:${w + 40}px;text-align:center">
+    <div class="h" style="font-size:52px;color:${W}">${cote}</div>
+    <div class="ui" style="font-size:25px;line-height:1.25;margin-top:4px">${name}</div>
+    <div style="font-family:Exo;font-weight:600;font-size:21px;color:${VSOFT};margin-top:2px">${set}</div></div>`;
+const N = 7;
+const K = (i) => `FONCTION À LA LOUPE · ${i}/${N - 2}`;
+const CAT = 'Catalogue de l’appli BoostZ relevé le 16/12/2026.';
+carousel([
+  ['1-couverture', `${ghosts([[880, 300, 64, 8], [960, 410, 52, -7]])}${head('FONCTION À LA LOUPE', 'wow', 'Ta collection')}
+    ${title(`Ta collection<br><span style="color:${W}">Warcraft</span><br>dans BoostZ.`, 108, 180)}
+    ${wcard(IMGW('leeroy'), 120, 590, 360, -6)}${wcard(IMGW('lich-king'), 600, 590, 360, 6)}
+    <div class="abs ui" style="left:70px;top:1120px;width:940px;text-align:center;font-size:38px;line-height:1.25">Le jeu s’est arrêté en 2013.<br><span style="color:${W}">Ses cartes ont toujours une cote.</span></div>
+    <div class="abs" style="left:70px;top:1262px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1270px;font-size:30px">Swipe →</div>`],
+  ['2-histoire', `${track(1, 1205, .03)}${head(K(1), 'wow')}
+    ${title(`Un jeu de cartes<br><span style="color:${W}">fini depuis 2013.</span>`, 100)}
+    <div class="abs" style="left:107px;top:470px;width:8px;height:520px;border-radius:4px;background:rgba(196,181,253,.35)"></div>
+    ${step(450, '2006', 'Upper Deck lance le jeu avec <b>Heroes&nbsp;of&nbsp;Azeroth</b>.')}
+    ${step(640, '2010', '<b>Cryptozoic</b> reprend la licence.')}
+    ${step(830, '2013', 'Blizzard arrête le jeu&nbsp;: <b>Timewalkers: Reign of Fire</b> reste le dernier set.')}
+    ${note(70, 1030, 940, 140, 'Depuis, plus une carte neuve&nbsp;: elles s’échangent entre collectionneurs.', 1, 34)}
+    ${src('Histoire du jeu&nbsp;: warcraft.wiki.gg, «&nbsp;World of Warcraft Trading Card Game&nbsp;», et Engadget, 26/08/2013, relevés le 16/12/2026.')}`],
+  ['3-catalogue', `${track(2, 1228, .03)}${head(K(2), 'wow')}
+    ${title(`Elles sont<br><span style="color:${W}">au catalogue.</span>`, 100)}
+    ${fig(430, '4 668', 'cartes World of Warcraft au catalogue de l’appli')}
+    ${fig(640, '35', 'extensions, decks de raid et autres produits, de 2006 à 2013')}
+    ${fig(850, '2 419', 'cartes ont une cote, mise à jour par l’appli')}
+    <div class="abs ui" style="left:70px;top:1075px;width:940px;font-size:34px;line-height:1.3;color:${INK}">Leur cote&nbsp;: le <span style="color:${W}">prix de marché TCGplayer</span> de la carte en anglais, converti en euros.</div>
+    ${src(CAT + ' Cote&nbsp;: prix de marché TCGplayer de la carte en anglais, converti en euros au taux BCE du jour.')}`],
+  ['4-cotes', `${track(3, 1197, .03)}${head(K(3), 'wow')}
+    ${title(`Quatre cotes<br><span style="color:${W}">du 15/12/2026.</span>`, 92, 180)}
+    <div class="abs mut" style="left:70px;top:380px;width:940px;font-weight:600;font-size:28px">Cartes en anglais, prix TCGplayer convertis en euros</div>
+    ${priced('leeroy', 70, 430, 225, -3, 'Leeroy Jenkins', 'Heroes of Azeroth', '32,61&nbsp;€')}
+    ${priced('thunderfury', 310, 430, 225, 2, 'Thunderfury', 'Through the Dark Portal', '29,03&nbsp;€')}
+    ${priced('lich-king', 550, 430, 225, -2, 'The Lich King', 'Icecrown', '37,27&nbsp;€')}
+    ${priced('ysera', 790, 430, 225, 3, 'Ysera the Dreamer', 'Worldbreaker', '37,27&nbsp;€')}
+    ${note(70, 1010, 940, 150, 'Dans BoostZ, chaque carte de ta collection affiche sa cote, et ta collection sa valeur totale.', -1, 32)}
+    ${src('Cotes de l’appli BoostZ, cartes en anglais&nbsp;: prix de marché TCGplayer du 15/12/2026 (35&nbsp;$, 31,16&nbsp;$, 40&nbsp;$ et 40&nbsp;$), convertis en euros au taux BCE du 15/12/2026. Images&nbsp;: catalogue de l’appli, d’après warcraft.wiki.gg. World of Warcraft&nbsp;: ©&nbsp;Blizzard Entertainment.')}`],
+  ['5-vitrine', `${track(4, 150, .03)}${head(K(4), 'wow')}
+    ${title(`Ta vitrine,<br><span style="color:${W}">rangée par jeu.</span>`, 100)}
+    ${shot('app-vitrine-par-jeu.jpg', 720, 653, [0, 0, 720, 545], 160, 420, 760, 1, [[164, 266, 272, 306], [30, 318, 690, 418]])}
+    ${note(70, 1050, 940, 160, 'Chaque jeu a son groupe, avec son nombre de cartes et sa valeur&nbsp;: Warcraft aussi.', -1, 36)}
+    ${src('Capture réelle de l’appli BoostZ (thème clair), prise le 05/10/2026 sur un compte de test sans carte Warcraft&nbsp;: les cotes ont bougé depuis. La vitrine se regroupe aussi par langue, extension, état ou gradation.')}`],
+  ['6-offre', `${track(5, 150, .03)}${head(K(5), 'wow')}
+    ${title(`Avec ou sans<br><span style="color:${W}">le Pass.</span>`, 100)}
+    ${noteTop(70, 440, 450, 300, '<div><div class="h" style="font-size:50px">Sans le Pass</div><div style="margin-top:12px">Warcraft peut être l’un de tes 3&nbsp;jeux au choix, en plus de Magic et Lorcana.</div></div>', -2, 32, VSOFT)}
+    ${noteTop(560, 440, 450, 300, '<div><div class="h" style="font-size:50px">Avec le Pass</div><div style="margin-top:12px">Les 8&nbsp;jeux, Warcraft compris.</div></div>', 2, 32, W)}
+    ${back('wow', 250, 800, 170, -8, 2)}${back('wow', 455, 780, 170, 0, 3)}${back('wow', 660, 800, 170, 8, 2)}
+    <div class="abs ui" style="left:70px;top:1075px;width:940px;font-size:32px;line-height:1.35;color:${INK}">Le BoostZ Pass relève quatre plafonds&nbsp;: les 8&nbsp;jeux, 30&nbsp;alertes de prix, 15&nbsp;pré-estimations d’état tous les 30&nbsp;jours et une wishlist de 30&nbsp;cartes.</div>
+    ${src('L’offre de lancement de BoostZ (14/01/2027).')}`],
+  ['7-fin', `${ghosts([[100, 560, 80, -6], [900, 560, 90, 8]])}${track(6, 1230, .35)}${head('FONCTION À LA LOUPE', 'wow')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:88px">Ta carte Warcraft<br>la plus précieuse&nbsp;?<br><span style="color:${W}">Dis-le en commentaire.</span></div>
+    ${back('wow', 250, 560, 170, -10, 2)}${back('wow', 455, 540, 170, 0, 3)}${back('wow', 660, 560, 170, 10, 2)}
+    ${closing(870)}`],
+]);
+</script></body></html>

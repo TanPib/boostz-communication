@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ choisis ton starter Pokémon</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Choisis ton combattant", Pokémon edition (sun. 21/02/2027, 10:00): which
+// Kanto starter, Bulbizarre, Salamèche or Carapuce? Copied from
+// combattant-couleurs-magic-reel.html (30/01/2027), three fighters instead of five.
+// One coherent printing: the French cards of Écarlate et Violet 151 (EV3.5),
+// numbers 001 to 009 (the three starters and their two evolutions each),
+// TCGdex's French high-resolution scans (600 x 825), Image workflow on 16/12/2026.
+// Card data read in TCGdex's French API on 16/12/2026 (donnees/pages/tcgdex-fr-sv035-*.json):
+// 001 Bulbizarre, Plante, 70 PV, Vampigraine (20, soignez 20 dégâts de ce Pokémon);
+// 004 Salamèche, Feu, 70 PV, Crachage de Feu Régulier (30);
+// 007 Carapuce, Eau, 60 PV, Coud'Krâne (20);
+// 002 Herbizarre, 005 Reptincel, 008 Carabaffe evolve from them (« evolveFrom »);
+// 003 Florizarre-ex, 006 Dracaufeu-ex, 009 Tortank-ex: read on the scans.
+// The 24/01 quiz used Salamèche 168/165 (151's illustration rare): not here.
+window.PUB = '2027-02-21';
+const C = GAMES.pokemon[1];
+const IMGP = (n) => `assets/st-151-${n}.png`;
+// [number, name, type, type colour, PV, attack, [evo1 number, name], [evo2 number, name]]
+const FIGHTERS = [
+  ['001', 'Bulbizarre', 'Plante', '#3DBE6C', 70, 'Vampigraine&nbsp;: 20&nbsp;dégâts, et il se soigne de&nbsp;20', ['002', 'Herbizarre'], ['003', 'Florizarre-ex']],
+  ['004', 'Salamèche', 'Feu', '#E8485E', 70, 'Crachage de Feu Régulier&nbsp;: 30&nbsp;dégâts', ['005', 'Reptincel'], ['006', 'Dracaufeu-ex']],
+  ['007', 'Carapuce', 'Eau', '#3AA9FF', 60, 'Coud’Krâne&nbsp;: 20&nbsp;dégâts', ['008', 'Carabaffe'], ['009', 'Tortank-ex']],
+];
+const S0 = 1.4, D = 3.4, ASK = S0 + FIGHTERS.length * D + .1, OUT = ASK + 3.4;
+const RW = 250, RH = 344, RY = 1150, RX = (i) => 90 + i * 320;
+const pcard = (n, x, y, w, r, z, attrs) => card(IMGP(n), x, y, w, r, z, { h: Math.round(w * 825 / 600), attrs });
+
+// The preview: the hovered starter in large, its type, its card and its evolutions.
+const preview = ([n, name, type, tc, pv, atk, [e1, n1], [e2, n2]], k) => {
+  const s = S0 + k * D, o = s + D - .05;
+  return `${pcard(n, 70, 400, 420, -3, 3, A(s, o, -3))}
+  <div class="abs" style="left:550px;top:400px;width:470px" ${A(s + .15, o, 0, 'rise')}>
+    <div class="h" style="font-size:88px;line-height:1">${name}</div>
+    <div class="h" style="font-size:56px;margin-top:14px;color:${tc}">Type ${type}</div>
+    <div class="ui" style="font-size:30px;line-height:1.3;margin-top:22px;color:rgba(245,242,251,.85)">Sur sa carte&nbsp;: ${pv}&nbsp;PV.<br>${atk}</div></div>
+  <div class="abs lab" style="left:550px;top:742px;font-size:22px;letter-spacing:5px;color:${VSOFT}" ${A(s + .3, o, 0, 'rise')}>IL ÉVOLUE EN</div>
+  ${pcard(e1, 560, 790, 170, -2, 3, A(s + .45, o, -2))}
+  <div class="abs h" style="left:744px;top:880px;font-size:50px;color:${tc}" ${A(s + .55, o, 0, 'fade')}>→</div>
+  ${pcard(e2, 810, 790, 170, 3, 3, A(s + .65, o, 3))}
+  <div class="abs ui" style="left:540px;top:1035px;width:210px;text-align:center;font-size:24px;white-space:nowrap" ${A(s + .5, o, 0, 'rise')}>${n1}</div>
+  <div class="abs ui" style="left:790px;top:1035px;width:210px;text-align:center;font-size:24px;white-space:nowrap" ${A(s + .7, o, 0, 'rise')}>${n2}</div>`;
+};
+// The roster: the three starters, always there; a bar in each type's colour.
+const roster = FIGHTERS.map(([n, name, , tc], i) => `${pcard(n, RX(i), RY, RW, 0, 2, A(.5 + i * .12, null, 0))}
+  <div class="abs ui" style="left:${RX(i) - 30}px;top:${RY + RH + 28}px;width:${RW + 60}px;text-align:center;font-size:32px;white-space:nowrap" ${A(.6 + i * .12, null, 0, 'rise')}>${name}</div>
+  <div class="abs" style="left:${RX(i) + RW / 2 - 45}px;top:${RY + RH + 80}px;width:90px;height:12px;border-radius:6px;background:${tc}" ${A(.6 + i * .12, null, 0, 'fade')}></div>`).join('');
+const cursor = FIGHTERS.map((_, k) => `<div class="abs" style="left:${RX(k) - 20}px;top:${RY - 20}px;width:${RW + 40}px;height:${RH + 40}px;border:10px solid ${C};border-radius:28px;z-index:1" ${A(S0 + k * D, S0 + (k + 1) * D - .05, 0, 'fade')}>
+  <div class="ui" style="position:absolute;left:-18px;top:-34px;background:${VIOLET};color:#fff;border:5px solid ${INK};border-radius:16px;padding:2px 14px;font-size:28px;box-shadow:6px 6px 0 ${SHADOW}">P1</div></div>`).join('');
+
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, OUT, 0, 'fade')}>${ghosts([[24, 1010, 60, -6]])}</div>
+  ${reelPath('M-20 1840 C160 1790 300 1890 520 1850 S860 1780 1100 1820')}
+  ${head('CHOISIS TON STARTER', 'pokemon', 'Les 3 starters de Kanto')}
+  <div class="abs h" style="left:70px;top:190px;width:940px;font-size:84px" ${A(.2, OUT, 0, 'rise')}>Ton premier Pokémon&nbsp;?<br><span style="color:${C}">Choisis ton starter.</span></div>
+  ${FIGHTERS.map(preview).join('')}
+  ${roster}${cursor}
+  ${st(120, 560, 840, 200, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:88px;color:${DARK}">Tu prends lequel&nbsp;?</div>`, { fill: C, r: -2, z: 6, attrs: A(ASK, OUT, -2) })}
+  <div class="abs mut" style="left:0;top:820px;width:1080px;text-align:center;font-weight:600;font-size:40px" ${A(ASK + .5, OUT, 0, 'rise')}>Un seul, réponds en commentaire</div>
+  <div class="abs" style="left:70px;right:70px;top:1660px;text-align:center;font-family:Exo;font-size:22px;line-height:1.35;color:rgba(255,255,255,.45)" ${A(.6, OUT, 0, 'fade')}>Cartes en version française d’Écarlate et Violet 151 (2023), n°&nbsp;001 à 009. Images et textes des cartes&nbsp;: TCGdex, relevés le 16/12/2026.</div>
+  <div class="abs h" style="left:0;top:500px;width:1080px;text-align:center;font-size:88px" ${A(OUT + .2, null, 0, 'rise')}>Range tes cartes<br><span style="color:${C}">dans ta collection.</span></div>
+  <div ${A(OUT + .7, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, OUT + 3.6);
+</script></body></html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ classeur panoramique héros de Fusion World</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Classeur panoramique" (type 7), episode 3 (tue. 23/02/2027, 10:00): Dragon Ball Super Card
+// Game Fusion World, its five heroes Son Goku, Vegeta, Son Gohan, Piccolo and Trunks, copied from
+// pano-horde-alliance.html (episode 2, Warcraft, 07/02/2027). One binder double page drawn on a
+// 3240 x 1350 stage, cut into three slides that join when swiped, then a closing slide.
+// The idea: a Fusion World leader is a two-sided card (LEADER FRONT / LEADER BACK, « AWAKEN » on the
+// back, printed on the scans): the top row holds each hero's leader, the bottom row the same card
+// flipped. Left page: one leader per hero from the 2024 boosters; right page: one from 2025-2026.
+// Leaders, read in Bandai's official card list (dbs-cardgame.com/fw/en/cardlist, Leader filter, saved
+// in donnees/pages/dbsfw-leaders.html on 16/12/2026) and on the scans:
+//   2024: FB01-001 Son Goku, FB02-105 Vegeta, FB01-071 Son Gohan : Childhood, FB03-053 Piccolo,
+//         FB01-036 Trunks : Future;
+//   2025-2026: FB12-025 Son Goku, FB12-001 Vegeta (FB12 Reach the God, out in English on 18/12/2026),
+//         FB09-049 Son Gohan : SH (FB09, 13/03/2026), FB07-049 Piccolo : SH (FB07 Wish for Shenron,
+//         19/09/2025), SB02-001 Trunks : Future (Manga Booster 02, 14/11/2025).
+// Set years: FB01 23/02/2024, FB02 10/05/2024, FB03 16/08/2024 in English (Samurai Sword Tokyo's
+// table; Bandai's product page for FB01). Two-sided leaders that flip (« Then, flip this card over »):
+// read on the cards. None of the five cards of the 09/02 « détail caché » (SB01-023, SB01-018,
+// SB02-043, FB01-140, FB06-119) and none of the four starter leaders of the 29/12 Reel (FS01 to FS04).
+// Scans: Bandai's official images (dbs-cardgame.com, English edition, 600 x 838, « SAMPLE » printed
+// across them by Bandai). No price, and nothing says BoostZ tracks Fusion World: the app's Dragon
+// Ball catalogue is the Masters game only.
+window.PUB = '2027-02-23';
+const G = 'dragonball', GC = GAMES[G][1];
+const IMG = (code, side) => `assets/pfw-${code.toLowerCase()}-${side}.webp`;
+// Pockets: 5 columns x 2 rows per page; row 1 the leader's front, row 2 its back.
+const PW = 228, PH = 318, GAP = 16, PAD = 26, SP = 64;
+const PAGE_W = 5 * PW + 4 * GAP + 2 * PAD, PAGE_H = 2 * PH + GAP + 2 * PAD;
+const LX = 1620 - SP / 2 - PAGE_W, RX = 1620 + SP / 2, PY = 330;
+// [code, hero]
+const Y2024 = [['FB01-001', 'Son Goku'], ['FB02-105', 'Vegeta'], ['FB01-071', 'Son Gohan'], ['FB03-053', 'Piccolo'], ['FB01-036', 'Trunks']];
+const Y2526 = [['FB12-025', 'Son Goku'], ['FB12-001', 'Vegeta'], ['FB09-049', 'Son Gohan'], ['FB07-049', 'Piccolo'], ['SB02-001', 'Trunks']];
+const colX = (x, c) => x + PAD - 6 + c * (PW + GAP);
+const pocket = (px, py, img) => `<div class="abs" style="left:${px}px;top:${py}px;width:${PW}px;height:${PH}px;border-radius:14px;background:rgba(255,255,255,.07);border:3px solid rgba(255,255,255,.25)"></div>
+    <div class="abs" style="left:${px + 4}px;top:${py + 4}px;width:${PW - 8}px;height:${PH - 8}px;border-radius:12px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.5)"><img src="${img}" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+    <div class="abs" style="left:${px}px;top:${py}px;width:${PW}px;height:${PH}px;border-radius:14px;background:linear-gradient(135deg,rgba(255,255,255,.2),transparent 38%,transparent 72%,rgba(255,255,255,.1))"></div>`;
+const page = (x, list, tint) => `<div class="abs" style="left:${x}px;top:${PY}px;width:${PAGE_W}px;height:${PAGE_H}px;border-radius:26px;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(29,23,48,.94) 45%,${tint});border:6px solid ${INK};box-shadow:16px 16px 0 ${SHADOW};z-index:2">
+  ${list.map(([code], c) => pocket(PAD - 6 + c * (PW + GAP), PAD - 6, IMG(code, 'f')) + pocket(PAD - 6 + c * (PW + GAP), PAD - 6 + PH + GAP, IMG(code, 'b'))).join('')}</div>`;
+// Under each column: the hero and the card's code.
+const names = (x, list) => list.map(([code, hero], c) => `<div class="abs" style="left:${colX(x, c) - 20}px;top:${PY + PAGE_H + 14}px;width:${PW + 40}px;text-align:center;z-index:3">
+  <div class="ui" style="font-size:27px;white-space:nowrap">${hero.replace(/ /g, '&nbsp;')}</div><div style="font-family:Exo;font-weight:600;font-size:21px;color:${VSOFT};margin-top:2px">${code}</div></div>`).join('');
+// The rows, named in the outer margins.
+const rowLabels = (x, align) => `<div class="abs" style="left:${x}px;top:${PY + PAD + PH / 2 - 40}px;width:230px;text-align:${align}"><div class="lab" style="font-size:22px;letter-spacing:5px;color:${GC}">RECTO</div><div class="ui" style="font-size:25px;line-height:1.25;margin-top:6px;color:rgba(245,242,251,.85)">le leader</div></div>
+  <div class="abs" style="left:${x}px;top:${PY + PAD + PH + GAP + PH / 2 - 56}px;width:230px;text-align:${align}"><div class="lab" style="font-size:22px;letter-spacing:5px;color:${GC}">VERSO</div><div class="ui" style="font-size:25px;line-height:1.25;margin-top:6px;color:rgba(245,242,251,.85)">le même,<br>éveillé</div></div>`;
+// The spine: three rings across the gap between the two pages.
+const rings = [0, 1, 2].map((k) => `<div class="abs" style="left:${1620 - 46}px;top:${PY + 90 + k * 230}px;width:92px;height:44px;border-radius:22px;border:9px solid ${INK};background:transparent;box-shadow:6px 6px 0 ${SHADOW};z-index:3"></div>`).join('');
+const STAGE = `<div class="abs" style="left:0;top:0;width:3240px;height:1350px;background:linear-gradient(90deg,#14101F 0%,#131020 40%,#131020 60%,#1C1220 100%)"></div>
+  <div class="abs" style="left:-300px;top:200px;width:1600px;height:1000px;background:radial-gradient(ellipse at 50% 50%,rgba(245,138,78,.12),rgba(245,138,78,0) 62%)"></div>
+  <div class="abs" style="left:1940px;top:200px;width:1600px;height:1000px;background:radial-gradient(ellipse at 50% 50%,rgba(245,138,78,.12),rgba(245,138,78,0) 62%)"></div>
+  <div class="abs lab" style="left:70px;top:66px;font-size:24px;letter-spacing:6px;color:${VSOFT}">CLASSEUR PANORAMIQUE</div>
+  <div class="abs h" style="left:70px;top:108px;font-size:112px">Les héros,</div>
+  <div class="abs mut" style="left:74px;top:248px;font-weight:600;font-size:30px">leurs leaders de 2024 (FB01 à FB03)</div>
+  <div class="abs lab" style="left:1080px;top:84px;width:1080px;text-align:center;font-size:24px;letter-spacing:6px;color:${GC}">DEUX FACES PAR LEADER</div>
+  <div class="abs h" style="left:1080px;top:108px;width:1080px;text-align:center;font-size:112px;color:${GC}">recto verso</div>
+  <div class="abs mut" style="left:1080px;top:248px;width:1080px;text-align:center;font-weight:600;font-size:30px">Son Goku, Vegeta, Son Gohan, Piccolo et Trunks</div>
+  <div class="abs h" style="right:70px;top:108px;font-size:112px">dans Fusion World.</div>
+  <div class="abs mut" style="right:74px;top:248px;font-weight:600;font-size:30px">leurs leaders de 2025 et 2026</div>
+  <div class="abs" style="left:2180px;top:46px;width:990px;display:flex;justify-content:flex-end;align-items:center;gap:20px;z-index:5"><div style="text-align:right"><div class="lab" style="font-size:21px;letter-spacing:5px;color:${GC}">${GAMES[G][0]}</div><div style="font-weight:600;font-size:24px;color:rgba(245,242,251,.75);margin-top:2px">Fusion World</div></div>${emblemDisc(G, 76)}</div>
+  ${rowLabels(70, 'left')}${rowLabels(2940, 'right')}
+  ${page(LX, Y2024, 'rgba(245,138,78,.10)')}${page(RX, Y2526, 'rgba(245,138,78,.10)')}${rings}
+  ${names(LX, Y2024)}${names(RX, Y2526)}
+  <div class="abs ui" style="left:1160px;width:920px;top:1162px;font-size:28px;line-height:1.4;text-align:center">En cours de partie, le leader se retourne&nbsp;:<br><span style="color:${GC}">c’est l’éveil</span> <span class="mut" style="font-size:26px">(«&nbsp;Awaken&nbsp;», écrit au verso).</span></div>`;
+const slide = (k) => `<div class="abs" style="left:${-k * 1080}px;top:0;width:3240px;height:1350px">${STAGE}</div>${track(k, 1132, .03)}
+  ${k === 0 ? `<div class="abs" style="left:70px;top:1262px;z-index:6">${wordmark(46)}</div><div class="abs ui mut" style="right:70px;top:1268px;font-size:30px;z-index:6">Swipe →</div>` : ''}
+  ${k === 1 ? `<div class="abs ui mut" style="right:70px;top:1268px;font-size:30px;z-index:6">Swipe →</div>` : ''}
+  ${k === 2 ? src('Dragon Ball Super Card Game Fusion World, éditions anglaises&nbsp;: FB01 à FB03 (2024), FB07 (2025), Manga Booster&nbsp;02 (SB02, 2025), FB09 et FB12 (2026). Liste des leaders et visuels officiels Bandai (imprimés «&nbsp;SAMPLE&nbsp;»), dbs-cardgame.com, relevés le 16/12/2026.') : ''}`;
+carousel([
+  ['1-couverture', slide(0)],
+  ['2-recto-verso', slide(1)],
+  ['3-2025-2026', slide(2)],
+  ['4-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(3, 1200, .6)}${head('CLASSEUR PANORAMIQUE', G, 'Fusion World')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:92px">Et toi, ton leader<br><span style="color:${GC}">préféré&nbsp;?</span></div>
+    ${back(G, 330, 470, 180, -8, 2)}${back(G, 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>
