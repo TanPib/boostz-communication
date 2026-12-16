@@ -12,8 +12,15 @@
 // Entries: id -> [cover image relative to this page, 'reel' | 'post'].
 const COV = (f) => `../images/couvertures/${f}.jpg`, CAR = (d) => `../images/${d}/1-couverture.jpg`;
 const STORIES = {
+  '2027-03-01-detail-wow': [CAR('2027-03-01-detail-wow'), 'post'],
+  '2027-03-02-pano-terrains': [CAR('2027-03-02-pano-terrains'), 'post'],
+  '2027-03-05-fonction-collection-dragonball': [COV('2027-03-05-fonction-collection-dragonball'), 'reel'],
+  '2027-03-08-theme-swu-3-ans': [COV('2027-03-08-theme-swu-3-ans'), 'reel'],
   '2027-02-14-theme-saint-valentin': [COV('2027-02-14-theme-saint-valentin'), 'reel'],
   '2027-02-15-artiste-ken-sugimori': [CAR('2027-02-15-artiste-ken-sugimori'), 'post'],
+  '2027-02-11-protege-sleeves': [CAR('2027-02-11-protege-sleeves'), 'post'],
+  '2027-02-22-lexique-pokemon': [CAR('2027-02-22-lexique-pokemon'), 'post'],
+  '2027-02-24-erreurs-one-piece': [COV('2027-02-24-erreurs-one-piece'), 'reel'],
   '2027-02-17-histoire-luffy-gear-5': [COV('2027-02-17-histoire-luffy-gear-5'), 'reel'],
   '2027-02-18-pub-cote-avant-ouvrir': [COV('2027-02-18-pub-cote-avant-ouvrir'), 'reel'],
   '2027-01-24-quiz-pokemon-1': [COV('2027-01-24-quiz-pokemon-1'), 'reel'],
@@ -162,6 +169,8 @@ const STORIES = {
   '2027-02-04-raretes-dragonball': [CAR('2027-02-04-raretes-dragonball'), 'post'],
   '2027-05-26-raretes-starwarsunlimited': [CAR('2027-05-26-raretes-starwarsunlimited'), 'post'],
   '2027-03-30-raretes-wow': [CAR('2027-03-30-raretes-wow'), 'post'],
+  '2027-03-11-collectionneurs-salon': [COV('2027-03-11-collectionneurs-salon'), 'reel'],
+  '2027-03-10-guide-scelles-pokemon-japon': [CAR('2027-03-10-guide-scelles-pokemon-japon'), 'post'],
 };
 const [img, kind] = STORIES[location.hash.slice(1)] || Object.values(STORIES)[0];
 // A Reel cover is 9:16, a carousel cover 4:5: both cards end above y 1330.

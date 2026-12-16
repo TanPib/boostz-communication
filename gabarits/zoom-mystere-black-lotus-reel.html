@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ zoom mystère Black Lotus</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+window.PUB = '2027-02-26';
+// "Zoom mystère" episode 9 (type 30), Magic, fri. 26/02/2027 10:00, copied
+// from zoom-mystere-elsa-reel.html (episode 6, 23/01).
+// The card: Black Lotus, Limited Edition Alpha (05/08/1993, the first Magic
+// set), rare, art by Christopher Rush (Scryfall lea 232, read on 16/12/2026,
+// donnees/pages/sf-lotus.json; the name of the artist is printed on the card).
+// Alpha was printed in English only. Its story post (histoire-black-lotus.html)
+// is on 22/12/2026, nine weeks earlier; no other Magic post of 05/02-19/03
+// shows it (the Christopher Rush spotlight is on 29/05).
+// Scan: Scryfall PNG, 745 x 1040, the largest there is (its « display » and
+// « large » files are 672 x 936). The flower fills most of the art, so the
+// Légende step needs 3.5x to show only grass; a 500 px frame keeps it at 2.3x
+// the scan (the Magicien Sombre was 2.1x, 31/01): the printed halftone shows
+// a little (said in the note).
+// Price: Black Lotus is not in the app's catalogue (CatalogCard, 16/12/2026, no
+// price either). The last public sale: a PSA 10 copy at Goldin, 2026 Summer
+// Goldin 100, on 19/09/2026, 2 208 200 USD buyer's premium included (ICv2,
+// StarCityGames, Draftsim, read on 16/12/2026); the hammer price was
+// 1 810 000 USD (CardWire). In euros at the ECB rate of 18/09/2026 (19/09 was
+// a Saturday), 0.8726: 1 926 875,32 EUR (eurDu, change-donnees.js). The same
+// sale as the 22/12 story post. A sale does not age: nothing to refresh.
+// Music: Mixkit n° 1023, from 2 s.
+// The source line names Alpha, the artist and a 2.2 M$ sale: any Magic player
+// would read the answer in it, so it only appears with the price (control, 16/12).
+const CARD = ['assets/zm-mg-lotus-lea-png.png', 0, 0, 'magic', 'Black Lotus', 'Alpha (1993) · rare · Christopher Rush'];
+const GC = GAMES[CARD[3]][1], SALE_USD = 2208200, SALE_DAY = '2026-09-19';
+const [rateDay, rate] = tauxDu(SALE_DAY), COTE = eur(eurDu(SALE_USD, SALE_DAY));
+const frDay = (d) => d.split('-').reverse().join('/'), frRate = String(rate).replace('.', ',');
+// Each step: level, zoom, the point of the scan at the centre of the frame.
+// Start on a corner nobody looks at (asked on 08/10/2026: not the centre of
+// the card, which gives it away), then move towards the subject. The art
+// fills x 0.11-0.89, y 0.11-0.50 of the card: up to Intermédiaire the frame
+// stays inside it (Légende shows x 0.13-0.41, y 0.18-0.46: grass only).
+// Control (16/12): Légende moved from .26 to .263, clear of the art frame's
+// red edge, which showed as a thin line at the left (at .27 a petal tip
+// enters on the right); 3.2x was tried for less
+// halftone, but a petal tip entered the frame, so it stays at 3.5x.
+const STEPS = [['LÉGENDE', 3.5, '#F5C93B', .263, .32], ['EXPERT', 2.8, '#C4B5FD', .33, .3], ['INTERMÉDIAIRE', 2.4, '#35C6BC', .6, .27], ['DÉBUTANT', 1.7, '#3AA9FF', .55, .33], ['NOOB', 1, '#F0899A', .5, .5]];
+const S0 = 1.4, HOLD = 2.8, MOVE = .6, STEP = HOLD + MOVE, REV = S0 + STEPS.length * STEP - MOVE, END = REV + 2.6;
+// The frame's 8 px border is inside its box (border-box): the scan fills the inner IW x IH, so
+// its bottom line and right edge are not cut.
+const W = 500, H = 698, IW = W - 16, IH = H - 16, X = (1080 - W) / 2, Y = 510, [img, fx, fy, game, name, sub] = CARD;
+const ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+reel(`${ghosts([[70, 760, 80, -8], [940, 980, 70, 7]])}
+  <div class="abs lab" style="left:0;top:140px;width:1080px;text-align:center;font-size:28px;color:${VSOFT}" ${A(0, END, 0, 'fade')}>ZOOM MYSTÈRE · 5 ÉTAPES</div>
+  <div class="abs h" style="left:0;top:190px;width:1080px;text-align:center;font-size:100px" ${A(0, END, 0, 'rise')}>Tu la trouves<br><span style="color:${GC}">à quelle étape&nbsp;?</span></div>
+  <div class="abs" style="left:${X}px;top:${Y}px;width:${W}px;height:${H}px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};background:#000;z-index:3" ${A(.2, END, 0, 'fade')}>
+    <img id="im" src="${img}" style="position:absolute;left:0;top:0;width:${IW}px;height:${IH}px"></div>
+  ${STEPS.map(([lvl, , c], k) => { const s = S0 + k * STEP; return st(250, Y - 50, 580, 100, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:46px;color:${DARK}">Étape ${k + 1} · ${lvl}</div>`, { fill: c, r: k % 2 ? 2 : -2, z: 6, attrs: A(s, s + HOLD, k % 2 ? 2 : -2) }); }).join('')}
+  <div class="abs" style="left:0;top:${Y + H + 50}px;width:1080px;display:flex;justify-content:center;gap:22px;z-index:4" ${A(.3, REV, 0, 'fade')}>${STEPS.map(([, , c], k) => `<div id="d${k}" style="width:150px;height:22px;border-radius:11px;background:rgba(196,181,253,.15)"></div>`).join('')}</div>
+  ${st(140, Y + H - 130, 800, 190, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:${DARK}"><div class="h" style="font-size:64px;white-space:nowrap">${name}</div><div class="ui" style="font-size:28px;white-space:nowrap">${sub}</div></div>`, { fill: GC, r: -2, z: 6, attrs: A(REV + .1, END, -2) })}
+  ${st(170, Y + H + 110, 740, 150, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%"><div class="lab mut" style="font-size:20px;letter-spacing:3px">VENDUE NOTÉE PSA 10 · GOLDIN · ${frDay(SALE_DAY)}</div><div class="h" style="font-size:68px;margin-top:2px;white-space:nowrap">${COTE}</div></div>`, { r: 2, z: 6, attrs: A(REV + .7, END, 2) })}
+  <div class="abs src" style="left:70px;right:70px;bottom:215px;text-align:center;font-size:24px;color:rgba(255,255,255,.5)" ${A(REV + .7, null, 0, 'fade')}>Scan&nbsp;: Scryfall, version anglaise (Alpha n’existe qu’en anglais). Illustration&nbsp;: Christopher Rush. Vente publique Goldin du ${frDay(SALE_DAY)}, frais d’acheteur inclus (ICv2, StarCityGames)&nbsp;: ${usd(SALE_USD)} convertis au taux BCE du&nbsp;${frDay(rateDay)} (1&nbsp;$&nbsp;=&nbsp;${frRate}&nbsp;€). Magic: The Gathering&nbsp;: © Wizards of the Coast.</div>
+  <div class="abs h" style="left:0;top:250px;width:1080px;text-align:center;font-size:92px" ${A(END + .1, null, 0, 'rise')}>Tu l’as trouvée<br><span style="color:${GC}">à quelle étape&nbsp;?</span></div>
+  ${STEPS.map(([lvl, , c], k) => `<div class="abs h" style="left:0;top:${520 + k * 92}px;width:1080px;text-align:center;font-size:56px;color:${c}" ${A(END + .4 + k * .18, null, 0, 'rise')}>${k + 1} · ${lvl}</div>`).join('')}
+  <div class="abs ui" style="left:0;top:1010px;width:1080px;text-align:center;font-size:42px;color:${VSOFT}" ${A(END + 1.4, null, 0, 'rise')}>Dis-le en commentaire 👇</div>
+  <div ${A(END + 1.8, null, 0, 'fade')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(1220, 90)}</div>
+  ${reelPath('M-20 1830 C160 1780 300 1890 520 1840 S860 1760 1100 1820')}`, END + 6);
+const base = window.render;
+window.render = (t) => {
+  base(t);
+  // Held on each step's zoom, then a slow move to the next one.
+  let [, z, , px, py] = STEPS[0];
+  STEPS.forEach(([, zk, , xk, yk], k) => { if (k) { const a = S0 + k * STEP - MOVE, e = ease((t - a) / MOVE), [, zp, , xp, yp] = STEPS[k - 1];
+    z += (zk - zp) * e; px += (xk - xp) * e; py += (yk - yp) * e; } });
+  // The point (px, py) at the centre, the frame never leaving the card.
+  const im = document.getElementById('im'), w = IW * z, h = IH * z;
+  im.style.width = `${w}px`; im.style.height = `${h}px`;
+  im.style.left = `${Math.min(0, Math.max(IW - w, IW / 2 - px * w))}px`; im.style.top = `${Math.min(0, Math.max(IH - h, IH / 2 - py * h))}px`;
+  const cur = Math.min(STEPS.length - 1, Math.floor((t - S0) / STEP));
+  STEPS.forEach(([, , c], k) => { document.getElementById('d' + k).style.background = t >= S0 && k <= cur ? c : 'rgba(196,181,253,.15)'; });
+};
+window.render(0);
+</script></body></html>

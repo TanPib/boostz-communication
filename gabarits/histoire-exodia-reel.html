@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ histoire d'Exodia</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// L'histoire d'une carte, in a Reel (sun. 28/02/2027, 18:00): Exodia l'Interdit (Exodia the
+// Forbidden One) and its four limbs, the five cards that win the duel by themselves. Copied from
+// histoire-anneau-unique-reel.html (22/01), with the five cards assembled for the whole video.
+// Facts read on 16/12/2026 (pages saved in donnees/pages/ye-*.json):
+//  - Rule: « If you have "Right Leg…", "Left Leg…", "Right Arm…" and "Left Arm of the Forbidden One"
+//    in addition to this card in your hand, you win the Duel » (Yugipedia; French text: « …vous
+//    gagnez le Duel »).
+//  - Japan: Exodia the Forbidden One first came out in Premium Pack, « released in Japan on August 26,
+//    1999 at the Yu-Gi-Oh! Duel Monsters II: Dark Duel Stories Duelist Legend in Tokyo Dome
+//    tournament » (Yugipedia, Premium Pack). The limbs came out before it: 27/05, 08/07, 22/07 and
+//    05/08/1999 (YGOPRODeck, first OCG date of each card).
+//  - Anime: in episode 1 of Yu-Gi-Oh! Duel Monsters (TV Tokyo, 18/04/2000), facing Kaiba's three
+//    Blue-Eyes White Dragons, Yugi draws the last piece and wins (Yugipedia, « The Heart of the
+//    Cards »).
+//  - France: the first French set, La Légende du Dragon Blanc aux Yeux Bleus (LDD-F), March 2003
+//    (Yugipedia); the five pieces are its Ultra Rares LDD-F097 to F101 (Jambe Droite 097, Jambe
+//    Gauche 098, Bras Droit 099, Bras Gauche 100, Exodia 101), French names as printed on the scans.
+//    Today's French name is « Éxodia l'Interdit » (Yugipedia fr_name, from the recent prints); the
+//    2003 card sets its name in small capitals with no accent, « EXODIA L'INTERDIT », and the Reel
+//    writes it that way because it shows that card.
+//    Control (16/12): « le premier set en français » became « le premier booster »: the French
+//    Starter Decks Yugi and Kaiba came out in March 2003 too (Yugipedia: 26/03/2003, or 2002 on
+//    its French page); « l'anime » became « l'anime Duel Monsters » (Toei's 1998 series came first).
+//  - Today: all five are Limited (one copy per deck) in the TCG and the OCG (YGOPRODeck banlist_info,
+//    16/12/2026): to check again the day before publication (rafraichir in the captions JSON).
+// No price: no dated public sale of these cards could be sourced (searches of 16/12/2026), and the
+// app prices Yu-Gi-Oh! by card name, not by printing. Said in the note.
+// Scans: Yugipedia, French unlimited printings of LDD (506 to 517 x 748 to 756), shown at 190 px.
+window.PUB = '2027-02-28';
+const C = GAMES.yugioh[1];
+const STEP = 3.8, T0 = 3.4;
+const CW = 232, CH = 339;
+// The five pieces as Exodia stands facing us: his right limbs on the viewer's left.
+const PIECES = [
+  ['assets/hx-bras-droit-ldd-fr.png', 150, 330, -8, 0], ['assets/hx-bras-gauche-ldd-fr.png', 698, 330, 8, .2],
+  ['assets/hx-jambe-droite-ldd-fr.png', 300, 580, -4, .4], ['assets/hx-jambe-gauche-ldd-fr.png', 548, 580, 4, .6],
+  ['assets/hx-exodia-ldd-fr-ue.jpg', 424, 250, 0, 1.2],
+];
+const BEATS = [
+  { k: 'LA RÈGLE', t: 'Les cinq en main,<br>c’est gagné.', b: 'Exodia, ses deux bras, ses deux jambes&nbsp;:<br>réunis-les dans ta main et tu remportes<br>le duel, sans même attaquer.' },
+  { k: '1999 · JAPON', t: 'La tête arrive<br>en dernier.', b: 'Les membres sortent de mai à août 1999,<br>la tête le 26/08, dans un paquet<br>vendu au tournoi du Tokyo Dome.' },
+  { k: '18/04/2000 · ÉPISODE 1', t: 'Yugi bat Kaiba<br>et ses trois dragons.', b: 'Dans l’épisode 1 de l’anime Duel Monsters,<br>il pioche la dernière pièce face à<br>trois Dragons Blancs aux Yeux Bleus.' },
+  { k: 'MARS 2003 · EN FRANCE', t: 'Cinq ultra rares.', b: 'Dans La Légende du Dragon Blanc aux Yeux<br>Bleus, le premier booster en français,<br>de LDD-F097 à LDD-F101.' },
+  { k: 'AUJOURD’HUI', t: 'Une de chaque,<br>pas plus.', b: 'Les cinq pièces sont limitées&nbsp;:<br>un seul exemplaire de chacune par deck,<br>en Occident comme au Japon.' },
+];
+const beat = (e, i) => {
+  const at = T0 + i * STEP, out = at + STEP - .3;
+  return `<div class="abs lab" ${A(at, out, 0, 'rise')} style="left:0;top:985px;width:1080px;text-align:center;font-size:28px;letter-spacing:7px;color:${C}">${e.k}</div>
+  <div class="abs h" ${A(at + .2, out, 0, 'rise')} style="left:0;top:1035px;width:1080px;text-align:center;font-size:84px">${e.t}</div>
+  <div class="abs mut" ${A(at + .8, out, 0, 'rise')} style="left:50px;right:50px;top:1265px;text-align:center;font-weight:600;font-size:40px;line-height:1.35">${e.b}</div>`;
+};
+const END = T0 + BEATS.length * STEP;
+reel(`${ghosts([[930, 150, 70, 6], [40, 1460, 64, -8]])}
+  ${reelPath('M-20 1840 C160 1800 300 1890 520 1850 S860 1790 1100 1830')}
+  <div class="abs" ${A(.2, END - .3, 0, 'rise')} style="left:70px;top:130px;display:flex;align-items:center;gap:22px">${emblemDisc('yugioh', 84)}<div><div class="lab" style="font-size:26px;letter-spacing:6px;color:${C}">YU-GI-OH!</div><div class="lab" style="font-size:24px;letter-spacing:5px;color:${VSOFT};margin-top:6px">L’HISTOIRE D’UNE CARTE</div></div></div>
+  ${PIECES.map(([img, x, y, r, at], i) => card(img, x, y, CW, r, i === 4 ? 6 : 3, { h: CH, attrs: A(at, END - .3, r) })).join('')}
+  <div class="abs h" ${A(2, T0 - .3, 0, 'rise')} style="left:0;top:985px;width:1080px;text-align:center;font-size:100px">Cinq cartes<br><span style="color:${C}">en main…</span></div>
+  <div class="abs mut" ${A(2.4, T0 - .3, 0, 'rise')} style="left:0;top:1240px;width:1080px;text-align:center;font-weight:600;font-size:40px">…et la partie est gagnée. Voici Exodia l’Interdit.</div>
+  ${BEATS.map(beat).join('')}
+  <div class="abs" ${A(T0, END - .3, 0, 'fade')} style="left:70px;right:70px;top:1560px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.45)">Sources : Yugipedia (les cartes, Premium Pack, La Légende du Dragon Blanc aux Yeux Bleus, l’épisode 1), YGOPRODeck (dates japonaises, cartes limitées), relevé le 16/12/2026. Cartes en français (LDD-F097 à F101), scans Yugipedia. Yu-Gi-Oh!&nbsp;: ©&nbsp;Studio Dice / Shueisha, TV TOKYO, KONAMI.</div>
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:470px;width:1080px;text-align:center;font-size:88px">Et toi, tu les as<br><span style="color:${C}">déjà réunies&nbsp;?</span></div>
+  <div ${A(END + .5, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, END + 3.6);
+</script></body></html>

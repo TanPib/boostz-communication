@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ quiz Warcraft</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-02-25';
+// « Le quiz TCG » (type 37), Warcraft, thu. 25/02/2027 18:00, copied from
+// quiz-magic-reel.html (08/02): only GAME, EPISODE, Q, SOURCE and the
+// title's words change.
+// The World of Warcraft TCG and its loot cards. Every answer read on
+// 16/12/2026 in warcraft.wiki.gg (pages saved in donnees/pages/wq-*.json):
+//  1. Publisher: « first released in October of 2006 by Upper Deck
+//     Entertainment »; Upper Deck lost the licence in March 2010, Cryptozoic
+//     announced it on 24/03/2010 (World of Warcraft Trading Card Game). Card:
+//     Thunderhead Hippogryph, Heroes of Azeroth Loot 2/3, art Dan Scott; the
+//     masks hide « www.ude.com/loot » and « ©2006 UDC ». Wizards of the Coast
+//     and Konami are the wrong answers.
+//  2. El Pollo Grande, Fields of Honor Loot 3/3 (Fields of Honor: 30/06/2009),
+//     art Daren Bader: « Redeeming this card awards the Magic Rooster Egg
+//     mount », a giant rooster (Loot card, Magic Rooster Egg). The pet and the
+//     hat are wrong answers made up for the quiz.
+//  3. Drums of War (28/10/2008) has three loot cards (Loot card: The Flag of
+//     Ownership, Party G.R.E.N.A.D.E., Big Battle Bear); The Red Bearon is
+//     « Drums Loot 3/3 » (printed; mask on it), art Glenn Rane, and awards the
+//     Big Battle Bear mount.
+//  4. Landro Longshot, Heroes of Azeroth Loot 1/3, art Dan Scott, awards the
+//     Tabard of Flame; the codes were redeemed with the NPC Landro Longshot in
+//     Booty Bay, Stranglethorn (Loot card, Landro Longshot). French name of
+//     Booty Bay: Baie-du-Butin (Wowhead FR, millenium.org).
+//  5. The end: on 23/08/2013 Blizzard and Cryptozoic announced that set 21,
+//     Timewalkers: Reign of Fire (July 2013), would be the last; « a week after
+//     the closed beta started » of Hearthstone, « a spiritual successor to the
+//     TCG which features many of the same characters, abilities and artwork ».
+//     Card: Drek'Thar, Frostwolf General, Reign of Fire 99/197, art Slawomir
+//     Maniak (printed). Overwatch (2016) and Diablo III (2012) are wrong.
+// Not the cards of the other Warcraft posts of January-March: the Saltwater
+// Snapjaw turtle (04/01), the X-51 rocket (02/02), the Plus cher episode
+// (03/02: Leeroy, Sulfuras, Thunderfury…), the 16 heroes of Heroes of Azeroth
+// (07/02), Gone Fishin' (lexique, 21/01).
+const GAME = 'wow', EPISODE = 'Quiz n° 1', C = GAMES[GAME][1];
+// Scans: warcraft.wiki.gg, 745 x 1040, English (the game's only edition here).
+const IMG = {
+  hippo: 'assets/qz-wow-hippogryph-loot.png', pollo: 'assets/qz-wow-pollo-loot.png', bearon: 'assets/qz-wow-bearon-loot.png',
+  landro: 'assets/qz-wow-landro-loot.png', drek: 'assets/qz-wow-drekthar-rof.png',
+};
+// Masks over the clue, in % of the card: [left, top, width, height, font px].
+const MASK = {
+  hippo: [[33, 89.2, 37, 3.6, 18], [52, 92.8, 42, 3.8, 18]],  // « www.ude.com/loot », « ©2006 UDC »
+  // Widened in control (16/12): at 32 % the « T 3/3 » end stayed visible and gave the answer away.
+  bearon: [[11, 92.6, 41, 4.4, 20]],                           // « DRUMS LOOT 3/3 »
+};
+const SRC_LINE = 'Réponses vérifiées le 16/12/2026 sur warcraft.wiki.gg et Wowhead. Scans&nbsp;: warcraft.wiki.gg, en anglais. World of Warcraft&nbsp;: ©&nbsp;Blizzard Entertainment.';
+// [scan, kind, question, [three answers], index of the right one, full answer,
+//  mask over the clue in % of the card [left, top, width, height] or null]
+const Q = [
+  [IMG.hippo, 'QUEL ÉDITEUR ?', 'Qui a lancé le JCC World of&nbsp;Warcraft en&nbsp;2006&nbsp;?', ['Wizards of the Coast', 'Upper Deck', 'Konami'], 1,
+    'Upper Deck, de 2006 à 2010, puis Cryptozoic jusqu’en 2013. Ici, une carte loot de Heroes of&nbsp;Azeroth&nbsp;(2006).', MASK.hippo],
+  [IMG.pollo, 'QUE DONNAIT-ELLE ?', 'Dans le jeu vidéo, la carte loot El&nbsp;Pollo&nbsp;Grande donnait…', ['Un poussin de compagnie', 'Un chapeau de poulet', 'Un coq géant à chevaucher'], 2,
+    'Une vraie monture&nbsp;: un coq géant. Fields of Honor (2009), illustration de Daren&nbsp;Bader.', null],
+  [IMG.bearon, 'COMBIEN ?', 'Combien de cartes loot dans Drums of&nbsp;War&nbsp;(2008)&nbsp;?', ['3', '6', '12'], 0,
+    'Trois, numérotées de 1/3 à 3/3. The Red Bearon, la 3/3, donnait un gros ours de combat.', MASK.bearon],
+  [IMG.landro, 'OÙ ALLER ?', 'Ce gobelin échangeait les codes loot. Où t’attendait-il dans le&nbsp;jeu&nbsp;?', ['Baie-du-Butin', 'Hurlevent', 'Orgrimmar'], 0,
+    'À Baie-du-Butin, en Strangleronce. Sa propre carte loot (Heroes of&nbsp;Azeroth, 1/3) donnait un tabard.', null],
+  [IMG.drek, 'QUEL JEU ?', 'Le JCC s’arrête en 2013. Quel jeu de Blizzard prend la&nbsp;relève&nbsp;?', ['Overwatch', 'Diablo III', 'Hearthstone'], 2,
+    'Hearthstone, en bêta quand l’arrêt est annoncé, le&nbsp;23/08/2013. Drek’Thar vient du dernier set, Reign of&nbsp;Fire.', null],
+];
+const SOURCE = SRC_LINE;
+// Timing (slow enough to read, asked twice): 2.6 s of title, then QD s a
+// question: question and answers by +1.0, 3-2-1 from +1.7 (0.8 s each),
+// the answer at +4.2, the next question at +QD.
+const S0 = 2.6, QD = 6.6, END = S0 + Q.length * QD;
+const CW = 500, CH = Math.round(CW * 1.396), CX = 540 - CW / 2, CY = 390;
+const OY = CY + CH + 52, OH = 104, OG = 22;
+const quiz = ([img, kind, text, answers, right, full, mask], k) => {
+  const s = S0 + k * QD, o = s + QD - .45, rev = s + 4.2;
+  const over = (mask || []).map((m) => `<div ${A(s + .1, rev, 0, 'fade')} style="position:absolute;left:${m[0]}%;top:${m[1]}%;width:${m[2]}%;height:${m[3]}%;background:${DARK};border:3px solid ${C};border-radius:8px;display:flex;align-items:center;justify-content:center"><span class="h" style="font-size:${m[4]}px;color:${C}">?</span></div>`).join('');
+  return `<div class="abs lab" style="left:70px;top:178px;font-size:28px;color:${C}" ${A(s, o, 0, 'fade')}>QUESTION ${k + 1}/5 · ${kind}</div>
+  <div class="abs h" style="left:70px;top:226px;width:940px;font-size:62px;line-height:1.08" ${A(s + .05, o, 0, 'rise')}>${text}</div>
+  ${card(img, CX, CY, CW, k % 2 ? 2 : -2, 3, { h: CH, attrs: A(s + .15, o, k % 2 ? 2 : -2), over })}
+  ${answers.map((a, j) => {
+    const y = OY + j * (OH + OG), ok = j === right;
+    const box = (fill, ink, letter) => `<div style="display:flex;align-items:center;gap:26px;height:100%;padding:0 34px"><span class="h" style="font-size:46px;color:${letter}">${'ABC'[j]}</span><span class="ui" style="font-size:40px;color:${ink}">${a}</span></div>`;
+    return st(110, y, 860, OH, box(), { r: 0, z: 4, attrs: A(s + .5 + j * .15, ok ? rev + .3 : o, 0, 'rise') })
+      + (ok ? st(110, y, 860, OH, box(0, DARK, DARK), { fill: C, r: -1, z: 5, attrs: A(rev, o, -1) })
+        : `<div class="abs" style="left:100px;top:${y - 10}px;width:890px;height:${OH + 20}px;border-radius:40px;background:rgba(11,8,18,.66);z-index:6" ${A(rev + .1, o, 0, 'fade')}></div>`);
+  }).join('')}
+  <div class="abs ui" style="left:90px;top:${OY + 3 * (OH + OG) + 10}px;width:900px;text-align:center;font-size:30px;line-height:1.3;color:${INK}" ${A(rev + .3, o, 0, 'rise')}>${full}</div>
+  ${[3, 2, 1].map((n, i) => `<div class="abs" style="left:${CX + CW - 100}px;top:${CY + 20}px;z-index:8" ${A(s + 1.7 + i * .8, s + 2.45 + i * .8, 0)}><div style="width:170px;height:170px;border-radius:50%;background:${C};border:7px solid ${INK};box-shadow:12px 12px 0 ${SHADOW};display:flex;align-items:center;justify-content:center"><span class="h" style="font-size:104px;color:${DARK}">${n}</span></div></div>`).join('')}`;
+};
+// The ghosts drift right 5 px/s: by the end screen the left one would cross
+// « Dis-le en commentaire » (seen in control, 16/12), so they leave at END.
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[70, 760, 70, -8], [945, 900, 64, 7]])}</div>${head('LE QUIZ TCG', GAME, EPISODE)}
+  <div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(0, S0 - .1, 0, 'fade')}>
+    <div class="abs h" style="left:0;top:520px;width:1080px;text-align:center;font-size:120px">Le quiz<br><span style="color:${C}">Warcraft</span></div>
+    <div class="abs ui" style="left:0;top:810px;width:1080px;text-align:center;font-size:46px;color:${INK}">Le JCC World of Warcraft, 5 questions.</div>
+    ${back(GAME, 330, 950, 190, -10, 2)}${back(GAME, 560, 930, 190, 8, 2)}
+  </div>
+  ${Q.map(quiz).join('')}
+  <div class="abs src" style="left:70px;right:70px;bottom:225px;text-align:center;font-size:23px;color:rgba(255,255,255,.5)" ${A(.3, END, 0, 'fade')}>${SOURCE}</div>
+  <div class="abs h" style="left:0;top:500px;width:1080px;text-align:center;font-size:110px" ${A(END + .1, null, 0, 'rise')}>Ton score<br><span style="color:${C}">sur 5 ?</span></div>
+  <div class="abs ui" style="left:0;top:800px;width:1080px;text-align:center;font-size:44px;color:${VSOFT}" ${A(END + .6, null, 0, 'rise')}>Dis-le en commentaire</div>
+  <div class="abs ui mut" style="left:0;top:880px;width:1080px;text-align:center;font-size:36px" ${A(END + .9, null, 0, 'rise')}>Et retrouve les cartes du JCC dans BoostZ.</div>
+  <div ${A(END + 1.3, null, 0, 'fade')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(1100)}</div>
+  ${reelPath('M-20 1830 C160 1780 300 1890 520 1840 S860 1760 1100 1820')}`, END + 4.5);
+</script></body></html>

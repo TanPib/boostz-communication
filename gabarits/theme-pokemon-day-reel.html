@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ Pokémon Day</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// Thème (type 16), Reel (sat. 27/02/2027, 10:00): the Pokémon Day, 31 years after Pokémon Red and
+// Green (Pocket Monsters Aka / Midori) came out in Japan. Copied from theme-yugioh-28-ans-reel.html
+// (04/02). Facts read on 16/12/2026:
+// - Release: 27/02/1996 in Japan only, on Game Boy, developed by Game Freak, published by Nintendo;
+//   151 Pokémon in the Pokédex (Poképédia, « Pokémon Versions Rouge et Verte », saved in
+//   donnees/pages/pp-rougeverte.json; Smithsonian Magazine and Tokyo Weekender for the date).
+// - Box art: the Japanese covers show the final evolution of a starter, Charizard on Red, Venusaur on
+//   Green, drawn by Ken Sugimori (GamesRadar, « A complete history of Pokémon box art »). Only the
+//   cards are shown, never the box art (no officially published file we could credit).
+// - Cards: the first TCG set came out in Japan on 20/10/1996 (Expansion Pack, 102 cards), in France
+//   on 18/11/1999 as the Set de Base, published by Wizards of the Coast (Poképédia, « Set de Base »,
+//   donnees/pages/pp-setdebase.json; Play-in's product page gives 18/11/1999 too).
+// - Games in France: October 1999 (Pokémon Rouge et Bleu: 08/10/1999 for jeuxvideo.com and Pokébip,
+//   05/10/1999 for Nintendo's Belgian page and Poképédia's European date, so the Reel says « octobre »).
+// - Pokémon Day: long celebrated by fans abroad; on 31/01/2020 The Pokémon Company announced it had
+//   set 27 February as « Pokémon Day », certified by the Japan Anniversary Association (Famitsu and
+//   Inside Games, 31/01/2020).
+// Cards (TCGdex scans, French, 600 x 825), all from Écarlate et Violet 151, released in France on
+// 22/09/2023, the set of the original 151 Pokémon (Poképédia, Pokécardex): Pikachu 025/165 (illus.
+// Naoyo Kimura), and the full-art Dracaufeu-ex 183/165 (illus. PLANETA Mochizuki) and Florizarre-ex
+// 182/165 (illus. PLANETA Yamashita), both ultra rare, read on the scans (Image workflow, 16/12/2026).
+// Control (16/12): they replace Dracaufeu-ex 006/165 and Florizarre-ex 003/165, which the 21/02
+// starter Reel shows as evolutions six days earlier; no post of the next or previous six weeks
+// shows 182 or 183 (the 199/165 Dracaufeu-ex was in the 14/01 and 17/01 posts). Not the Set de Base Pikachu 58/102: it is in the 24/01 quiz (six-week rule). Not the base-set Dracaufeu: it is
+// in the posts of 20/01, 23/03 and 05/04 (six-week rule). The starters (Bulbizarre, Salamèche,
+// Carapuce) are the 21/02 Choisis ton combattant: not shown here.
+// One seasonal icon (a gift, for the birthday), in the top band, never on text.
+window.PUB = '2027-02-27';
+const C = GAMES.pokemon[1];
+const STEP = 3.8, T0 = 3.4;
+const pcard = (img, x, y, w, r, attrs) => card(img, x, y, w, r, 3, { h: Math.round(w * 1.375), attrs });
+const block = (x, y, w, h, big, small, r, attrs, fill, size = 128) => st(x, y, w, h, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;${fill ? `color:${DARK}` : ''}"><div class="h" style="font-size:${size}px;line-height:1;white-space:nowrap">${big}</div><div class="lab" style="font-size:24px;letter-spacing:4px;margin-top:16px">${small}</div></div>`, { fill, r, z: 4, attrs });
+const BEATS = [
+  { k: '27/02/1996 · JAPON', t: 'Pokémon Rouge<br>et Pokémon Vert.', b: 'Deux jeux Game Boy de Game Freak,<br>édités par Nintendo, et 151 Pokémon<br>à attraper.',
+    v: (a, o) => block(140, 420, 800, 300, '27/02/1996', 'SORTIE AU JAPON', -2, A(a, o, -2), C) },
+  { k: 'SUR LES BOÎTES', t: 'Dracaufeu<br>et Florizarre.', b: 'Dracaufeu sur Rouge, Florizarre sur Vert.<br>Ici dans l’extension 151 (2023),<br>consacrée aux Pokémon de 1996.',
+    v: (a, o) => `${pcard('assets/pd-dracaufeu-ex-151-183-fr.png', 160, 300, 360, -4, A(a, o, -4))}${pcard('assets/pd-florizarre-ex-151-182-fr.png', 560, 300, 360, 4, A(a + .2, o, 4))}` },
+  { k: '20/10/1996 · LES CARTES', t: 'Moins de huit mois<br>après, les cartes.', b: 'La première extension du JCC Pokémon<br>sort au Japon. En France, on l’appellera<br>le Set de Base.',
+    v: (a, o) => block(140, 420, 800, 300, '102 cartes', 'LE 20/10/1996 AU JAPON', 2, A(a, o, 2), C) },
+  { k: 'EN FRANCE', t: 'Trois ans et demi<br>plus tard.', b: 'Pokémon Rouge et Bleu en octobre 1999,<br>puis le Set de Base en français<br>le 18/11/1999.',
+    v: (a, o) => `${block(90, 400, 430, 260, 'oct. 1999', 'LES JEUX', -3, A(a, o, -3), null, 78)}${block(560, 400, 430, 260, '18/11/1999', 'LES CARTES', 3, A(a + .3, o, 3), C, 78)}` },
+  { k: 'CHAQUE 27 FÉVRIER', t: 'C’est le<br>Pokémon Day.', b: 'Fêté depuis longtemps par les fans,<br>officialisé au Japon en 2020<br>par The Pokémon Company.',
+    v: (a, o) => block(240, 400, 600, 300, '31 ans', 'DE POKÉMON', -2, A(a, o, -2), C) },
+];
+const beat = (e, i) => {
+  const at = T0 + i * STEP, out = at + STEP - .3;
+  return `${e.v(at, out)}
+  <div class="abs lab" ${A(at, out, 0, 'rise')} style="left:0;top:930px;width:1080px;text-align:center;font-size:28px;letter-spacing:7px;color:${C}">${e.k}</div>
+  <div class="abs h" ${A(at + .2, out, 0, 'rise')} style="left:0;top:985px;width:1080px;text-align:center;font-size:84px">${e.t}</div>
+  <div class="abs mut" ${A(at + .8, out, 0, 'rise')} style="left:60px;right:60px;top:1225px;text-align:center;font-weight:600;font-size:40px;line-height:1.35">${e.b}</div>`;
+};
+const END = T0 + BEATS.length * STEP;
+reel(`${ghosts([[920, 150, 80, 6], [50, 1460, 70, -8]])}
+  ${reelPath('M-20 1840 C160 1800 300 1890 520 1850 S860 1790 1100 1830')}
+  <div class="abs" ${A(.2, END - .3, 0, 'rise')} style="left:70px;top:130px;display:flex;align-items:center;gap:22px">${emblemDisc('pokemon', 84)}<div><div class="lab" style="font-size:26px;letter-spacing:6px;color:${C}">POKÉMON</div><div class="lab" style="font-size:24px;letter-spacing:5px;color:${VSOFT};margin-top:6px">POKÉMON DAY · 27/02/1996 – 27/02/2027</div></div></div>
+  <div class="abs" ${A(.5, T0 - .3, 0, 'fade')}>${deco([['cadeau', 800, 300, 120, 8]])}</div>
+  ${pcard('assets/pd-pikachu-151-025-fr.png', 370, 300, 340, -3, A(.3, T0 - .3, -3))}
+  <div class="abs h" ${A(.8, T0 - .3, 0, 'rise')} style="left:0;top:850px;width:1080px;text-align:center;font-size:100px">Joyeux<br><span style="color:${C}">Pokémon Day&nbsp;!</span></div>
+  <div class="abs mut" ${A(1.4, T0 - .3, 0, 'rise')} style="left:0;top:1110px;width:1080px;text-align:center;font-weight:600;font-size:38px">Il y a 31 ans, tout commençait au Japon.</div>
+  ${BEATS.map(beat).join('')}
+  <div class="abs" ${A(.3, END - .3, 0, 'fade')} style="left:70px;right:70px;top:1590px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.45)">Sources&nbsp;: Poképédia (Pokémon Rouge et Vert, Set de Base), GamesRadar (les boîtes), jeuxvideo.com (sortie en France), Famitsu (Pokémon Day, 31/01/2020), relevé le 16/12/2026. Cartes en français de l’extension 151, images TCGdex. Pokémon&nbsp;: ©&nbsp;Nintendo, Creatures, GAME FREAK, The Pokémon Company.</div>
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:470px;width:1080px;text-align:center;font-size:88px">Et toi, ton tout<br><span style="color:${C}">premier Pokémon&nbsp;?</span></div>
+  <div ${A(END + .5, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, END + 3.6);
+</script></body></html>
