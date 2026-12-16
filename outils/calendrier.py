@@ -165,7 +165,8 @@ for k, m, c, slug in rows:
         statut = 'programme'
     else:
         statut = 'a_produire'
-    slides, video, story, cover = media_of(k, slug, others)
+    # A post still being produced or controlled shows no media: TanPib only sees controlled posts.
+    slides, video, story, cover = media_of(k, slug, others) if statut != 'a_produire' else ([], None, None, None)
     t = types.get(num, dict(nom=re.sub(r'^\d+\s*', '', c[2]), famille='marque', familleNom=FAMILLES['marque'][0]))
     posts[pid] = dict(date=k, heure=(m.group(6) + ':00') if m.group(6) else ('18:00' if '18 h' in c[0] else '10:00'),
                       fixe=bool(m.group(1)), format='Reel' if c[1].lower().startswith('reel') else 'Carrousel',
