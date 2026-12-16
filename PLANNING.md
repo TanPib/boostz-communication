@@ -53,8 +53,8 @@ Réorganisé deux fois le 07/10/2026 : selon le rythme ci-dessus, puis pour vari
 | mar. 15/12 | Reel | 24 Opening | Opening Collect Aura : les notes de nos cartes gradées (vidéo PokePotes montée par Julien Ardid, rebrandée Boostz) | Pokémon | ✅ programmé (Instagram, TikTok, Facebook) |
 | sam. 19/12 | Reel | 5 Même carte, trois langues | Épisode 1 : Méga-Rayquaza-ex 138/103 (Règne Delta), 763 € en français (eBay France), 268 € toutes langues (Cardmarket), 237 € en anglais (TCGplayer) | Pokémon | à valider (`meme-carte-langues`, produit le 16/12, cotes de l'appli au 15 et 16/12) |
 | sam. 19/12, 18 h | carrousel | 17 Lexique TCG | Épisode 2 : les mots de l'opening (hit, pull, reverse, bulk, pack fresh, ETB, god pack) | Pokémon, Lorcana | à valider (`lexique-opening`, produit le 16/12) |
-| dim. 20/12 | carrousel | 32 Le mur des prix | Épisode One Piece : les cartes les plus chères de OP13, avec la cote de l'appli | One Piece | à produire, puis à valider (`mur-des-prix-op`) |
-| dim. 20/12, 18 h | Reel | 30 Zoom mystère | Épisode 2 : une carte Magic en 5 étapes de Légende à Noob | Magic | à produire, puis à valider (`zoom-mystere-magic`) |
+| dim. 20/12 | carrousel | 32 Le mur des prix | Épisode Star Wars Unlimited : les cartes les plus chères du dernier set, avec la cote de l'appli | Star Wars Unlimited | à produire, puis à valider (`mur-des-prix-swu`) |
+| dim. 20/12, 18 h | Reel | 30 Zoom mystère | Épisode 2 : une carte Dragon Ball en 5 étapes de Légende à Noob | Dragon Ball | à produire, puis à valider (`zoom-mystere-dragonball`) |
 | \*ven. 18/12 | carrousel | 15 Sortie d'extension | FB12 Reach the God sort aujourd'hui | Dragon Ball | ✅ programmé |
 | \*lun. 21/12 | Reel | 16 Thème | Noël : une carte sous le sapin pour chaque budget | Pokémon, Lorcana | ✅ programmé (cotes rafraîchies le 15/12) |
 | lun. 21/12, 18 h | carrousel | 13 Mythe ou réalité | « Une carte Yu-Gi-Oh! a été bannie parce qu'elle était trop forte » et quatre autres idées reçues | Yu-Gi-Oh! | à produire, puis à valider (`mythe-yugioh`) |
@@ -69,7 +69,15 @@ Réorganisé deux fois le 07/10/2026 : selon le rythme ci-dessus, puis pour vari
 | sam. 26/12 | carrousel | 23 Zoom sur un artiste | Un artiste Pokémon, son style et ses cartes les plus cotées | Pokémon | à produire, puis à valider (`artiste-pokemon`) |
 | sam. 26/12, 18 h | Reel | 27 Plus cher ou moins cher ? | Épisode Warcraft | Warcraft | à produire, puis à valider (`plus-cher-warcraft`) |
 | \*dim. 27/12 | Reel | 19 Repère la contrefaçon | Tes cartes de Noël sont-elles vraies ? | Pokémon | ✅ programmé |
+| dim. 27/12, 18 h | carrousel | 21 Guide des produits scellés | Épisode Magic : booster de jeu, collector, bundle, display, Commander | Magic | à produire, puis à valider (`scelles-magic`) |
+| lun. 28/12 | carrousel | 35 Le radar des scellés | N° 2 : les displays One Piece, deux relevés TCGplayer | One Piece | à produire, puis à valider (`radar-scelles-op`) |
+| lun. 28/12, 18 h | Reel | 12 Fonction à la loupe | L'alerte de prix : sois prévenu quand ta carte passe sous ton prix | les 8 | à produire, puis à valider (`fonction-alerte`) |
+| mar. 29/12 | carrousel | 25 Les raretés expliquées | Épisode Yu-Gi-Oh! : les raretés, le vrai scan d'une carte et un zoom sur son repère | Yu-Gi-Oh! | à produire, puis à valider (`raretes-yugioh`) |
+| mar. 29/12, 18 h | Reel | 8 Choisis ton combattant | Épisode Dragon Ball : quel héros pour ton premier deck ? | Dragon Ball | à produire, puis à valider (`combattant-dragonball`) |
 | \*mer. 30/12 | carrousel | 16 Thème | 2026, l'année des records | Pokémon, Magic, One Piece | ✅ programmé (à compléter le 22/12) |
+| mer. 30/12, 18 h | Reel | 30 Zoom mystère | Épisode 3 : une carte Star Wars Unlimited en 5 étapes de Légende à Noob | Star Wars Unlimited | à produire, puis à valider (`zoom-mystere-swu`) |
+| \*jeu. 31/12 | carrousel | 29 L'agenda TCG du mois | Janvier dans les TCG : les sorties des 8 jeux, semaine par semaine | les 8 | à produire, puis à valider (`agenda-janvier`) |
+| \*jeu. 31/12, 18 h | Reel | 11 Annonce | Lancement J-14 : « Dans deux semaines, BoostZ sort » | les 8 | à produire, puis à valider (`lancement-j-14`) |
 | \*ven. 01/01/2027 | Reel | 16 Thème | Bonne année 2027 | les 8 | ✅ programmé |
 | lun. 04/01 | carrousel | 2 Cotes qui bougent | Édition n° 3 : du 16/12 au 01/01 | Magic | brouillon dans Metricool, produit par le rappel du 02/01 |
 | jeu. 07/01 | carrousel | 31 Le détail caché | Épisode 1 : Pikachu dans Givrali VMAX, les baies d’Ectoplasma VMAX, le chapeau du Pikachu Van Gogh | Pokémon | ✅ programmé |
