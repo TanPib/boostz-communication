@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Boostz fonction collection Star Wars Unlimited</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-02-02';
+// Fonction à la loupe (tue. 02/02/2027, 18:00): your Star Wars Unlimited collection in BoostZ,
+// leaders, bases, Showcase and Hyperspace, each with its cote. Copied from fonction-alerte-reel.html,
+// content after fonction-collection-yugioh.html (25/01/2027).
+// Only what the app does (TanPib/boostz-mobile read on 16/12/2026):
+// - the catalogue comes from the publisher's own card database (admin.starwarsunlimited.com,
+//   ?locale=fr), one catalogue row per printing: Standard, Hyperspace, Showcase, Standard Foil,
+//   Hyperspace Foil, Prestige... each with its own scan and number (server/src/services/
+//   starwarsunlimited.js, variantOf);
+// - each row has its own cote: TCGplayer's market price via tcgcsv, matched by set and collector
+//   number with a cost/power/HP guard, converted to euros at the ECB rate of the day (Frankfurter);
+//   since 11/12/2026 a foil takes TCGplayer's Foil price (server/src/services/cardPrices/
+//   starwarsunlimited.js, lib/currency.js);
+// - the app does not label a row « Showcase » or « Hyperspace » in its screens: the version is told
+//   by its scan and its number, which is how the Reel shows it.
+// Figures: the app's catalogue (Supabase, CatalogCard and CardPrice, game starwarsunlimited,
+// SELECT only) read on 16/12/2026: 10 795 cards (all printings, promos included), 180 leaders and
+// 111 bases in their Standard version, 170 Showcase leaders. Yoda, Ressent Les Ténèbres (Crépuscule de
+// la République / Twilight of the Republic): n° 4 Standard 0,18 € (0,19 $), n° 279 Hyperspace 0,75 €
+// (0,81 $), n° 261 Showcase 185,70 € (199,31 $); Usine de Droïdes (Droid Manufactory): n° 22 Standard
+// 0,18 €, Standard Foil 0,36 €, n° 297 Hyperspace 2,89 €, Hyperspace Foil 13,17 €; all CardPrice
+// language '' updated on 15/12/2026 between 23:19 and 23:21 UTC. Re-count and re-read on the eve.
+// Scans: swu-db.com (English, 1560 px), like the TCGplayer price (English printings); the Hyperspace
+// base scan, served sideways, is turned upright (fcs-usine-hyp-en-r.png). Screenshot: shots/
+// app-vitrine-par-jeu.jpg, the app's own release-note capture of 05/10/2026 (test account).
+// One-game post: the dearest tag is white (INK), not yellow (quality control, 16/12/2026).
+const C = GAMES.starwarsunlimited[1];
+const T1 = 4.6, T2 = 10.6, T3 = 16.2, T4 = 20.6, END = 24.4;
+const lcard = (img, x, y, w, r, attrs) => card(img, x, y, w, r, 3, { h: Math.round(w * 1117 / 1560), attrs });
+const tag = (x, y, w, kick, price, at, out, r, fill = C) => st(x, y, w, 150, `<div style="padding:18px 30px;color:${DARK}"><div class="lab" style="font-size:21px;letter-spacing:3px">${kick}</div><div class="h" style="font-size:66px;line-height:1.05;margin-top:4px;white-space:nowrap">${price}</div></div>`, { fill, r, z: 5, attrs: A(at, out, r) });
+const fig = (y, n, label, at, out, r) => st(70, y, 940, 170, `<div style="display:flex;align-items:center;height:100%;padding:0 46px;gap:36px"><div class="h" style="font-size:92px;color:${C};white-space:nowrap;min-width:300px">${n}</div><div class="ui" style="font-size:34px;line-height:1.22;color:${INK}">${label}</div></div>`, { r, z: 4, attrs: A(at, out, r) });
+const SRC = (t) => `<div class="abs" ${A(.2, T4 - .2, 0, 'fade')} style="left:70px;right:70px;top:1660px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.45)">${t}</div>`;
+reel(`${ghosts([[930, 300, 80, 6], [70, 1780, 90, 10], [900, 1790, 100, -6]])}
+  ${reelPath('M-20 1840 C160 1790 300 1890 520 1850 S860 1780 1100 1820')}
+  <div class="abs" ${A(.2, T4 - .2, 0, 'rise')} style="left:70px;top:130px;display:flex;align-items:center;gap:22px">${emblemDisc('starwarsunlimited', 84)}<div><div class="lab" style="font-size:26px;letter-spacing:6px;color:${C}">STAR WARS UNLIMITED</div><div class="lab" style="font-size:24px;letter-spacing:5px;color:${VSOFT};margin-top:6px">FONCTION À LA LOUPE · TA COLLECTION</div></div></div>
+
+  <div class="abs h" ${A(.3, T1 - .2, 0, 'rise')} style="left:70px;top:290px;font-size:92px">Toutes les versions<br><span style="color:${C}">sont dans BoostZ.</span></div>
+  ${fig(560, '10 795', 'cartes au catalogue, toutes versions comprises', .9, T1 - .2, -.8)}
+  ${fig(770, '180', 'leaders et <b>111</b> bases, en version standard', 1.5, T1 - .2, .8)}
+  ${fig(980, '170', 'leaders en version Showcase', 2.1, T1 - .2, -.6)}
+  <div class="abs ui" ${A(2.8, T1 - .2, 0, 'rise')} style="left:70px;right:70px;top:1220px;font-size:36px;line-height:1.4;text-align:center">Standard, Hyperspace, Showcase, foil&nbsp;:<br>chaque version a sa fiche, son visuel <span class="mut">et sa cote.</span></div>
+
+  <div class="abs h" ${A(T1 + .1, T2 - .2, 0, 'rise')} style="left:70px;top:290px;font-size:88px">Un leader,<br><span style="color:${C}">trois versions.</span></div>
+  <div class="abs ui" ${A(T1 + .3, T2 - .2, 0, 'rise')} style="left:70px;top:500px;font-size:32px;color:${VSOFT}">Yoda, Ressent Les Ténèbres · Crépuscule de la République</div>
+  ${lcard('assets/fcs-yoda-std-en.png', 70, 580, 470, -2, A(T1 + .6, T2 - .2, -2))}${tag(600, 610, 410, 'STANDARD · N° 4', eur(0.18), T1 + .9, T2 - .2, 2)}
+  ${lcard('assets/fcs-yoda-hyp-en.png', 70, 940, 470, 2, A(T1 + 1.6, T2 - .2, 2))}${tag(600, 970, 410, 'HYPERSPACE · N° 279', eur(0.75), T1 + 1.9, T2 - .2, -2)}
+  ${lcard('assets/fcs-yoda-sc-en.png', 70, 1300, 470, -2, A(T1 + 2.6, T2 - .2, -2))}${tag(600, 1330, 410, 'SHOWCASE · N° 261', eur(185.7), T1 + 2.9, T2 - .2, 2, INK)}
+
+  <div class="abs h" ${A(T2 + .1, T3 - .2, 0, 'rise')} style="left:70px;top:290px;font-size:88px">Une base,<br><span style="color:${C}">quatre cotes.</span></div>
+  <div class="abs ui" ${A(T2 + .3, T3 - .2, 0, 'rise')} style="left:70px;top:500px;font-size:32px;color:${VSOFT}">Usine de Droïdes · Crépuscule de la République</div>
+  ${lcard('assets/fcs-usine-std-en.png', 70, 590, 560, -2, A(T2 + .6, T3 - .2, -2))}
+  ${tag(660, 590, 350, 'STANDARD', eur(0.18), T2 + .9, T3 - .2, 2)}${tag(660, 770, 350, 'EN FOIL', eur(0.36), T2 + 1.2, T3 - .2, -2)}
+  ${lcard('assets/fcs-usine-hyp-en-r.png', 70, 1020, 560, 2, A(T2 + 1.8, T3 - .2, 2))}
+  ${tag(660, 1020, 350, 'HYPERSPACE', eur(2.89), T2 + 2.1, T3 - .2, -2)}${tag(660, 1200, 350, 'EN FOIL', eur(13.17), T2 + 2.4, T3 - .2, 2, INK)}
+
+  <div class="abs h" ${A(T3 + .1, T4 - .2, 0, 'rise')} style="left:70px;top:290px;font-size:88px">Et ta vitrine<br><span style="color:${C}">fait le total.</span></div>
+  <div class="abs" ${A(T3 + .5, T4 - .2, 1)} style="left:150px;top:540px;width:780px;height:${Math.round(545 * 780 / 720)}px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};background:#F6F4FA;z-index:3"><img src="shots/app-vitrine-par-jeu.jpg" style="width:780px;display:block"></div>
+  <div class="abs ui" ${A(T3 + 1.2, T4 - .2, 0, 'rise')} style="left:70px;right:70px;top:1180px;font-size:36px;line-height:1.4;text-align:center">Rangée par jeu, avec la valeur de chacun.<br><span class="mut">Star Wars Unlimited compris.</span></div>
+  <div class="abs mut" ${A(T3 + 1.2, T4 - .2, 0, 'fade')} style="left:70px;right:70px;top:1340px;font-weight:600;font-size:26px;text-align:center">Capture de l’appli BoostZ, compte de test.</div>
+
+  ${SRC('Catalogue et cotes de l’appli BoostZ, relevés le 16/12/2026&nbsp;: prix de marché TCGplayer du 15/12/2026, éditions anglaises, convertis en euros au taux BCE. Scans&nbsp;: swu-db.com. Star Wars: Unlimited&nbsp;: ©&nbsp;&amp;&nbsp;™ Lucasfilm Ltd.')}
+
+  <div class="abs" ${A(T4 - .2, null, 0, 'fade')} style="left:0;top:0;width:1080px;height:1920px;background:#131020;z-index:20"></div>
+  <div class="abs h" ${A(T4 + .1, null, 0, 'rise')} style="left:0;top:480px;width:1080px;text-align:center;font-size:92px;z-index:21">Et toi, laquelle<br><span style="color:${C}">tu as en Showcase&nbsp;?</span></div>
+  <div class="abs" ${A(T4 + .6, null, 0, 'rise')} style="left:0;top:0;width:1080px;height:1920px;z-index:21">${closing(820)}</div>`, END);
+</script></body></html>

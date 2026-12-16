@@ -18,7 +18,7 @@ ALL = 'PLMOYDSW'
 POSTS = {  # date: (IPs, photo credit or '')
  '2027-02-02': ('W', "Images des cartes, de l'illustration et de la monture : warcraft.wiki.gg."),
  '2027-02-02-2': ('S', "Images des cartes : swu-db.com. Captures de l'appli BoostZ."),
- '2027-02-04-2': ('Y', "Images des cartes et de l'affiche de 1999 : Yugipedia."),
+ '2027-02-04-2': ('Y', "Images des cartes, du paquet et de l'affiche de 1999 : Yugipedia."),
  '2027-02-07-2': ('W', 'Images des cartes : warcraft.wiki.gg.'),
  '2027-01-24-2': ('P', "Images des cartes : pokemontcg.io (éditions anglaises)."),
  '2027-02-08-2': ('M', "Images des cartes : Scryfall."),

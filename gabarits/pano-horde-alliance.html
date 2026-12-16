@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Boostz classeur panoramique Horde et Alliance</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Classeur panoramique" (type 7), episode 2 (07/02/2027, 18:00): Warcraft, the heroes of the
+// Alliance and of the Horde, copied from classeur-panoramique.html (episode 1, SWU, 09/01/2027).
+// One binder double page drawn on a 3240 x 1350 stage, cut into three slides that join when
+// swiped (the spine in the middle of slide 2), then a closing slide.
+// Heroes of Azeroth, the first set of the World of Warcraft TCG (Upper Deck, 25/10/2006), has 16
+// heroes, numbers 001 to 016 (warcraft.wiki.gg, Heroes of Azeroth, saved in donnees/pages/wiki-hoa.json
+// on 16/12/2026; the same 16 cards, factions, races and classes in the BoostZ catalogue, CatalogCard
+// game wow, cardType Hero): "Both factions have eight heroes, two per playable race and one per class
+// playable in the original World of Warcraft (thus no shaman for the Alliance and no paladin for the
+// Horde)." ALLIANCE 001 Boris Brightbeard (Dwarf Priest), 002 Dizdemona (Gnome Warlock), 003 Elendril
+// (Night Elf Hunter, art by Todd McFarlane), 004 Graccus (Human Paladin), 005 Litori Frostburn (Human
+// Mage), 006 Moonshadow (Night Elf Druid), 007 Timmo Shadestep (Gnome Rogue), 008 Warrax (Dwarf
+// Warrior); HORDE 009 Gorebelly (Orc Warrior), 010 Grennan Stormspeaker (Tauren Shaman, art by Samwise
+// Didier), 011 Kayleitha (Undead Rogue), 012 Omedus the Punisher (Undead Priest), 013 Radak Doombringer
+// (Orc Warlock), 014 Sen'zir Beastwalker (Troll Hunter), 015 Ta'zo (Troll Mage), 016 Thangal (Tauren
+// Druid). None of the four heroes of the 06/01 Reel (Varian, Tyrande, Thrall, Lor'themar) is here.
+// The two pages mirror each other class by class across the spine; the paladin and the shaman, each
+// in one faction only, sit on the outer edges. Scans: warcraft.wiki.gg, 745 x 1040. No prices.
+window.PUB = '2027-02-07';
+const G = 'wow', GC = GAMES[G][1], HORDE = '#F0899A';
+const IMG = (n) => `assets/pano-wow-hoa-${n}.png`;
+// Pockets: 4 columns x 2 rows of portrait sleeves per page.
+const PW = 250, PH = 349, GAP = 22, PAD = 34, SP = 40;
+const PAGE_W = 4 * PW + 3 * GAP + 2 * PAD, PAGE_H = 2 * PH + GAP + 2 * PAD;
+const LX = 1620 - SP / 2 - PAGE_W, RX = 1620 + SP / 2, PY = 312;
+// [number, name, class]. Left page: column 4 is next to the spine; right page: column 1 is.
+const ALLIANCE = [[4, 'Graccus', 'paladin'], [3, 'Elendril', 'chasseur'], [5, 'Litori Frostburn', 'mage'], [8, 'Warrax', 'guerrier'],
+  [7, 'Timmo Shadestep', 'voleur'], [2, 'Dizdemona', 'démoniste'], [6, 'Moonshadow', 'druide'], [1, 'Boris Brightbeard', 'prêtre']];
+const HORDEL = [[9, 'Gorebelly', 'guerrier'], [15, 'Ta’zo', 'mage'], [14, 'Sen’zir Beastwalker', 'chasseur'], [10, 'Grennan Stormspeaker', 'chaman'],
+  [12, 'Omedus the Punisher', 'prêtre'], [16, 'Thangal', 'druide'], [13, 'Radak Doombringer', 'démoniste'], [11, 'Kayleitha', 'voleuse']];
+const page = (x, list, tint) => `<div class="abs" style="left:${x}px;top:${PY}px;width:${PAGE_W}px;height:${PAGE_H}px;border-radius:26px;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(29,23,48,.94) 45%,${tint});border:6px solid ${INK};box-shadow:16px 16px 0 ${SHADOW};z-index:2">
+  ${list.map(([n], i) => { const px = PAD - 6 + (i % 4) * (PW + GAP), py = PAD - 6 + Math.floor(i / 4) * (PH + GAP);
+    return `<div class="abs" style="left:${px}px;top:${py}px;width:${PW}px;height:${PH}px;border-radius:14px;background:rgba(255,255,255,.07);border:3px solid rgba(255,255,255,.25)"></div>
+    <div class="abs" style="left:${px + 4}px;top:${py + 4}px;width:${PW - 8}px;height:${PH - 8}px;border-radius:12px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.5)"><img src="${IMG(n)}" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+    <div class="abs" style="left:${px}px;top:${py}px;width:${PW}px;height:${PH}px;border-radius:14px;background:linear-gradient(135deg,rgba(255,255,255,.2),transparent 38%,transparent 72%,rgba(255,255,255,.1))"></div>`; }).join('')}</div>`;
+// The spine: three rings across the gap between the two pages.
+const rings = [0, 1, 2].map((k) => `<div class="abs" style="left:${1620 - 46}px;top:${PY + 90 + k * 300}px;width:92px;height:44px;border-radius:22px;border:9px solid ${INK};background:transparent;box-shadow:6px 6px 0 ${SHADOW};z-index:3"></div>`).join('');
+// The camp's sticker in the outer margin: its four races.
+const camp = (x, r, fill, name, races) => st(x, 505, 330, 420, `<div style="padding:34px 30px;color:${DARK}"><div class="lab" style="font-size:20px;letter-spacing:4px">LE CAMP</div><div class="h" style="font-size:52px;line-height:1.05;margin-top:8px">${name}</div>
+  <div class="ui" style="font-size:27px;line-height:1.45;margin-top:22px">${races.join('<br>')}</div><div class="ui" style="font-size:24px;line-height:1.3;margin-top:22px">2 héros par race</div></div>`, { fill, r, z: 4 });
+const names = (list) => list.map(([, name]) => name.replace(/ /g, '&nbsp;')).join(', ');
+const STAGE = `<div class="abs" style="left:0;top:0;width:3240px;height:1350px;background:linear-gradient(90deg,#0E1426 0%,#131020 40%,#131020 60%,#1A0E1C 100%)"></div>
+  <div class="abs" style="left:-300px;top:200px;width:1600px;height:1000px;background:radial-gradient(ellipse at 50% 50%,rgba(58,169,255,.14),rgba(58,169,255,0) 62%)"></div>
+  <div class="abs" style="left:1940px;top:200px;width:1600px;height:1000px;background:radial-gradient(ellipse at 50% 50%,rgba(240,137,154,.14),rgba(240,137,154,0) 62%)"></div>
+  <div class="abs lab" style="left:70px;top:66px;font-size:24px;letter-spacing:6px;color:${VSOFT}">CLASSEUR PANORAMIQUE</div>
+  <div class="abs h" style="left:70px;top:108px;font-size:112px">L’Alliance</div>
+  <div class="abs mut" style="left:74px;top:248px;font-weight:600;font-size:30px">8 héros, un par classe</div>
+  <div class="abs lab" style="left:1080px;top:84px;width:1080px;text-align:center;font-size:24px;letter-spacing:6px;color:${GC}">FACE À FACE</div>
+  <div class="abs h" style="left:1080px;top:108px;width:1080px;text-align:center;font-size:112px;color:${GC}">contre</div>
+  <div class="abs mut" style="left:1080px;top:248px;width:1080px;text-align:center;font-weight:600;font-size:30px">dans Heroes of Azeroth, le premier set du jeu (2006)</div>
+  <div class="abs h" style="right:70px;top:108px;font-size:112px">la Horde.</div>
+  <div class="abs mut" style="right:74px;top:248px;font-weight:600;font-size:30px">8 héros, un par classe</div>
+  <div class="abs" style="left:2180px;top:46px;width:990px;display:flex;justify-content:flex-end;align-items:center;gap:20px"><div style="text-align:right"><div class="lab" style="font-size:21px;letter-spacing:5px;color:${GC}">${GAMES[G][0]}</div><div style="font-weight:600;font-size:24px;color:rgba(245,242,251,.75);margin-top:2px">Heroes of Azeroth</div></div>${emblemDisc(G, 76)}</div>
+  ${camp(70, -2, GC, 'L’Alliance', ['Humains', 'Nains', 'Gnomes', 'Elfes de la nuit'])}${camp(2840, 2, HORDE, 'La Horde', ['Orcs', 'Taurens', 'Trolls', 'Morts-vivants'])}
+  ${page(LX, ALLIANCE, 'rgba(58,169,255,.12)')}${page(RX, HORDEL, 'rgba(240,137,154,.12)')}${rings}
+  <div class="abs ui" style="left:70px;width:940px;top:1158px;font-size:27px;line-height:1.4">${names(ALLIANCE)}.</div>
+  <div class="abs ui" style="left:1160px;width:920px;top:1158px;font-size:28px;line-height:1.4;text-align:center">De chaque côté, les classes du jeu de 2006, face à face.<br><span class="mut" style="font-size:26px">Pas de chaman dans l’Alliance, pas de paladin dans la&nbsp;Horde.</span></div>
+  <div class="abs ui" style="left:2230px;width:940px;top:1158px;font-size:27px;line-height:1.4;text-align:right">${names(HORDEL)}.</div>`;
+const slide = (k) => `<div class="abs" style="left:${-k * 1080}px;top:0;width:3240px;height:1350px">${STAGE}</div>${track(k, 1140, .05)}
+  ${k === 0 ? `<div class="abs" style="left:70px;top:1262px;z-index:6">${wordmark(46)}</div><div class="abs ui mut" style="right:70px;top:1268px;font-size:30px;z-index:6">Swipe →</div>` : ''}
+  ${k === 1 ? `<div class="abs ui mut" style="right:70px;top:1268px;font-size:30px;z-index:6">Swipe →</div>` : ''}
+  ${k === 2 ? src('Cartes : Heroes of Azeroth (Upper Deck, sortie le 25/10/2006), ses 16 héros, en anglais. Scans, races et classes : warcraft.wiki.gg, relevé le 16/12/2026. World of Warcraft&nbsp;: ©&nbsp;Blizzard Entertainment.') : ''}`;
+carousel([
+  ['1-couverture', slide(0)],
+  ['2-face-a-face', slide(1)],
+  ['3-horde', slide(2)],
+  ['4-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(3, 1200, .6)}${head('CLASSEUR PANORAMIQUE', G, 'Heroes of Azeroth')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:92px">Et toi, tu aurais pris<br><span style="color:${GC}">quelle classe&nbsp;?</span></div>
+    ${back(G, 330, 470, 180, -8, 2)}${back(G, 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>

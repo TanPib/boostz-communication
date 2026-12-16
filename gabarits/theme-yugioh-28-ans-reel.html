@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Boostz Yu-Gi-Oh! a 28 ans</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// Thème (type 16), Reel (thu. 04/02/2027, 18:00): Yu-Gi-Oh! a 28 ans, the first cards of Konami's
+// Official Card Game in Japan on 04/02/1999. Beats after histoire-tortue-reel.html.
+// Facts read on 16/12/2026 (Yugipedia pages saved in donnees/pages/ygp-*.json):
+// - Vol.1, Core Booster, released 04/02/1999 as the first set of the Yu-Gi-Oh! Official Card Game
+//   (Yugipedia, Vol.1, citing the Master Guide preview on s-manga.net; Timeline 1999). 40 cards:
+//   2 Ultra Rare (Dark Magician, Gaia The Fierce Knight), 3 Super Rare (Dark Hole, Fissure, Trap Hole),
+//   5 Rare, 30 Common (Set Card Lists: Vol.1 (OCG-JP)).
+// - Its cover card is Blue-Eyes White Dragon, which "was not released until a month later, in
+//   Starter Box: Theatrical Release" (06/03/1999; Yugipedia, Vol.1 trivia and Official Card Game).
+// - Vol.1 introduced two cards to the franchise, Fissure and Trap Hole; the other 38 had already
+//   appeared in the manga, the Toei anime, video games or other products (Yugipedia, Vol.1).
+// - Bandai sold Yu-Gi-Oh! cards before Konami, in Carddass vending machines, from 1998 (Yugipedia,
+//   Yu-Gi-Oh! Bandai OCG: 1st Generation: "September 1998", the Vol.1 page says August 1998: the Reel
+//   says 1998 only).
+// - Guinness World Records: best-selling trading card game, 25 175 567 833 cards sold as of
+//   31/03/2011 (Konami press release, June 2011, relayed by Anime News Network and ICv2). No later
+//   official total was found, so the Reel dates the figure.
+// French names (Yugipedia fr_name): Gaïa le Chevalier Implacable, Magicien Sombre, Trappe, Fissure,
+// Dragon Blanc aux Yeux Bleus. The Magicien Sombre has its own Zoom mystère on 31/01 and the Dragon
+// Blanc was the example of the 25/01 collection post: both are named, neither is shown.
+// Images: Yugipedia, the Japanese Vol.1 scans (400 x 580), the 1999 poster (416 x 1127) and the
+// original pack (202 x 403, shown at 240 px). One-game post: the record block is in the game's
+// colour, not yellow (quality control, 16/12/2026).
+window.PUB = '2027-02-04';
+const C = GAMES.yugioh[1];
+const STEP = 3.8, T0 = 3.4;
+const ycard = (img, x, y, w, r, attrs) => card(img, x, y, w, r, 3, { h: Math.round(w * 1.45), attrs });
+const imgBox = (img, x, y, w, h, r, attrs, bg = '#fff') => `<div class="abs" ${attrs} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border:8px solid ${INK};border-radius:22px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(${r}deg);z-index:3;background:${bg}"><img src="${img}" style="width:100%;height:100%;object-fit:cover;display:block"></div>`;
+const BEATS = [
+  { k: '04/02/1999 · JAPON', t: 'Vol.1, le tout<br>premier booster.', b: '40 cartes, dont 2 ultra rares&nbsp;:<br>Gaïa le Chevalier Implacable<br>et le Magicien Sombre.',
+    v: (a, o) => `${ycard('assets/ygo28-gaia.jpg', 350, 300, 380, -3, A(a, o, -3))}` },
+  { k: 'SUR LE PAQUET', t: 'Un dragon…<br>absent du booster.', b: 'Le Dragon Blanc aux Yeux Bleus orne<br>le paquet, mais n’arrive qu’un mois<br>plus tard, le 06/03/1999.',
+    v: (a, o) => `${imgBox('assets/ygo28-booster.jpg', 420, 300, 240, 479, 3, A(a, o, 3), '#888')}
+      <div class="abs mut" ${A(a + .3, o, 0, 'fade')} style="left:0;top:815px;width:1080px;text-align:center;font-weight:600;font-size:24px">Le paquet de Vol.1 (1999, image Yugipedia)</div>` },
+  { k: 'DEUX CARTES INÉDITES', t: 'Trappe<br>et Fissure.', b: 'Les 38 autres cartes du booster<br>venaient déjà du manga,<br>de l’anime ou du jeu vidéo.',
+    v: (a, o) => `${ycard('assets/ygo28-traphole.jpg', 170, 300, 340, -4, A(a, o, -4))}${ycard('assets/ygo28-fissure.jpg', 570, 300, 340, 4, A(a + .2, o, 4))}` },
+  { k: 'AVANT KONAMI', t: 'Bandai,<br>dès 1998.', b: 'Des cartes Yu-Gi-Oh! se vendaient déjà<br>en distributeurs. Vol.1 ouvre le jeu<br>de Konami, celui qu’on joue toujours.',
+    v: (a, o) => `${st(110, 400, 400, 260, `<div style="padding:36px 40px"><div class="h" style="font-size:110px;line-height:1">1998</div><div class="ui" style="font-size:36px;margin-top:12px">Bandai</div></div>`, { r: -3, z: 4, attrs: A(a, o, -3) })}
+      ${st(570, 400, 400, 260, `<div style="padding:36px 40px;color:${DARK}"><div class="h" style="font-size:110px;line-height:1">1999</div><div class="ui" style="font-size:36px;margin-top:12px">Konami</div></div>`, { fill: C, r: 3, z: 4, attrs: A(a + .3, o, 3) })}` },
+  { k: 'EN 2011', t: 'Plus de 25 milliards<br>de cartes vendues.', b: 'Record Guinness du jeu de cartes<br>le plus vendu&nbsp;: 25&nbsp;175&nbsp;567&nbsp;833 cartes<br>au 31/03/2011, selon Konami.',
+    v: (a, o) => `${st(140, 400, 800, 300, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:${DARK}"><div class="h" style="font-size:150px;line-height:1">25 Mds</div><div class="lab" style="font-size:24px;letter-spacing:4px;margin-top:14px">DE CARTES VENDUES</div></div>`, { fill: C, r: -2, z: 4, attrs: A(a, o, -2) })}` },
+];
+const beat = (e, i) => {
+  const at = T0 + i * STEP, out = at + STEP - .3;
+  return `${e.v(at, out)}
+  <div class="abs lab" ${A(at, out, 0, 'rise')} style="left:0;top:930px;width:1080px;text-align:center;font-size:28px;letter-spacing:7px;color:${C}">${e.k}</div>
+  <div class="abs h" ${A(at + .2, out, 0, 'rise')} style="left:0;top:985px;width:1080px;text-align:center;font-size:84px">${e.t}</div>
+  <div class="abs mut" ${A(at + .8, out, 0, 'rise')} style="left:60px;right:60px;top:1225px;text-align:center;font-weight:600;font-size:40px;line-height:1.35">${e.b}</div>`;
+};
+const END = T0 + BEATS.length * STEP;
+reel(`${ghosts([[920, 150, 80, 6], [60, 320, 80, -8]])}
+  ${reelPath('M-20 1840 C160 1800 300 1890 520 1850 S860 1790 1100 1830')}
+  <div class="abs" ${A(.2, END - .3, 0, 'rise')} style="left:70px;top:130px;display:flex;align-items:center;gap:22px">${emblemDisc('yugioh', 84)}<div><div class="lab" style="font-size:26px;letter-spacing:6px;color:${C}">YU-GI-OH!</div><div class="lab" style="font-size:24px;letter-spacing:5px;color:${VSOFT};margin-top:6px">28 ANS · 04/02/1999 – 04/02/2027</div></div></div>
+  ${imgBox('assets/ygo28-poster.png', 410, 270, 260, 704, -2, A(.3, T0 - .3, -2))}
+  <div class="abs h" ${A(.8, T0 - .3, 0, 'rise')} style="left:0;top:1030px;width:1080px;text-align:center;font-size:92px">Il y a 28 ans,<br><span style="color:${C}">Konami lançait<br>ses cartes.</span></div>
+  <div class="abs mut" ${A(1.4, T0 - .3, 0, 'rise')} style="left:0;top:1370px;width:1080px;text-align:center;font-weight:600;font-size:34px">L’affiche de 1999&nbsp;: «&nbsp;sortie prévue le 4 février&nbsp;».</div>
+  ${BEATS.map(beat).join('')}
+  <div class="abs" ${A(.3, END - .3, 0, 'fade')} style="left:70px;right:70px;top:1590px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.45)">Sources : Yugipedia (Vol.1, sa liste de cartes, Official Card Game, Bandai OCG), relevé le 16/12/2026&nbsp;; Konami et Guinness World Records (juin 2011). Images : Yugipedia. Yu-Gi-Oh!&nbsp;: ©&nbsp;Studio Dice / Shueisha, TV TOKYO, KONAMI.</div>
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:470px;width:1080px;text-align:center;font-size:88px">Et toi, ta toute<br><span style="color:${C}">première carte&nbsp;?</span></div>
+  <div ${A(END + .5, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, END + 3.6);
+</script></body></html>

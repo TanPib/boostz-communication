@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Boostz histoire Fusée-de-néant X-51</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "L'histoire d'une carte": X-51 Nether-Rocket, the loot card of the World of Warcraft TCG that
+// gave a flying rocket mount (published on 02/02/2027, 10:00), from histoire-soldat-du-chaos-acier.html.
+// Planned as « la Fusée X-51 du Néant »: the mount's French name in the game is « Fusée-de-néant X-51 »
+// (Wowhead's French tooltips for items 35225 and 49285, saved in donnees/pages/wh-fr-*.json on
+// 16/12/2026); the card itself was printed in English only, so the slides keep its English name.
+// Facts read on 16/12/2026 (warcraft.wiki.gg pages saved in donnees/pages/wiki-*.json, Engadget):
+// - Servants of the Betrayer, 5th standard set of the WoW TCG, Upper Deck, released 01/04/2008,
+//   264 numbered cards + 3 loot cards; the loot cards: Papa Hummel's Old-Fashioned Pet Biscuit,
+//   Personal Weather Maker, X-51 Nether-Rocket (wiki-sotb.json).
+// - Loot printing: "Servants of the Betrayer Loot" 3/3, Legendary, art by Warren Mahy, "Redeem at
+//   www.WoWTCG.com/loot" (wiki-x51-loot.json, and printed on the scan). Regular printing: 216/264,
+//   Rare, Ally — Rocket, flavour text « "My advice? Hold on and don't let go." - Landro Longshot ».
+// - Loot cards hide a 25-digit code under a scratch-off; the code is redeemed in game with the goblin
+//   Landro Longshot in Booty Bay (wiki-lxw-loot.json), « Landro Tirauloin » in the French game (Wowhead
+//   French tooltip of NPC 17249, read on 16/12/2026 by the quality control). Earlier loot mounts were the Riding Turtle
+//   (Heroes of Azeroth) and the Spectral Tiger (Fires of Outland), both ground mounts: the rocket is
+//   the first flying mount of the loot cards (deduced from that list, and said so).
+// - The mount: added in patch 2.4.0 (25/03/2008), a flying mount for both factions; the same code
+//   gives the epic X-51 Nether-Rocket X-TREME once riding skill reaches 300 (wiki-x51-mount.json,
+//   wiki-x51-xtreme.json, wiki-lxw-loot.json, wiki-patch240.json).
+// - Engadget (Mike Schramm, 18/01/2008): "the mount doesn't go rocket speed, it just goes regular
+//   speed", in regular or epic flavours like the other loot card mounts.
+// - Price: the BoostZ database (CatalogCard game wow, read on 16/12/2026) has the regular card
+//   (Servants of the Betrayer 216) and no price for it; no verified sale of the loot card was found
+//   (only eBay asking prices): the slide says so and quotes no figure.
+// Images: warcraft.wiki.gg (scans 745 x 1040, artwork 1593 x 1200, in-game capture 1318 x 702).
+window.PUB = '2027-02-02';
+const G = 'wow', GC = GAMES.wow[1];
+const SUB = 'L’histoire d’une carte';
+const LOOT = 'assets/x51-loot.png', REG = 'assets/x51-carte.png', ART = 'assets/x51-tcg.jpg', XT = 'assets/x51-xtreme.jpg';
+const BLZ = 'World of Warcraft&nbsp;: ©&nbsp;Blizzard Entertainment. JCC édité par Upper Deck.';
+const wcard = (img, x, y, w, r, z = 3, o = {}) => card(img, x, y, w, r, z, Object.assign({ h: Math.round(w * 1040 / 745) }, o));
+// A crop of the loot scan (745 x 1040): the scratch-off box and the "Redeem at" line.
+const CROP = [0, 805, 745, 1032], CW = 940, CK = CW / (CROP[2] - CROP[0]);
+
+carousel([
+  ['1-couverture', `${ghosts([[90, 430, 80, -6], [905, 450, 80, 8]])}${track(0, 1175, .35)}${head('L’HISTOIRE D’UNE CARTE', G, 'Fusée-de-néant X-51')}
+    ${wcard(LOOT, 355, 160, 370, -4)}
+    <div class="abs mut" style="left:0;top:700px;width:1080px;text-align:center;font-weight:600;font-size:22px">X-51 Nether-Rocket, la carte loot de 2008 (scan warcraft.wiki.gg)</div>
+    <div class="abs h" style="left:0;top:770px;width:1080px;text-align:center;font-size:88px">Cette carte donnait<br><span style="color:${GC}">une fusée volante.</span></div>
+    <div class="abs mut" style="left:0;top:1000px;width:1080px;text-align:center;font-weight:600;font-size:34px">Une vraie monture, dans World of Warcraft.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ['2-la-case', `${track(1, 1222, .08)}${head('AVRIL 2008', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:92px">Une case<br><span style="color:${GC}">à gratter.</span></div>
+    <div class="abs ui" style="left:70px;right:70px;top:400px;font-size:34px;line-height:1.38">Le 1<sup>er</sup> avril 2008 sort Servants of the Betrayer, le 5<sup>e</sup> set du JCC World of Warcraft. Il cache <b>3 cartes «&nbsp;loot&nbsp;»</b>&nbsp;: sous la case à gratter, un code à 25&nbsp;chiffres pour le jeu&nbsp;vidéo.</div>
+    <div class="abs" style="left:70px;top:650px;width:${CW}px;height:${Math.round((CROP[3] - CROP[1]) * CK)}px;border:8px solid ${INK};border-radius:28px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-1deg);z-index:3;background:#000">
+      <img src="${LOOT}" style="position:absolute;left:${-CROP[0] * CK}px;top:${-CROP[1] * CK}px;width:${745 * CK}px;max-width:none"></div>
+    <div class="abs mut" style="left:70px;right:70px;top:955px;font-weight:600;font-size:24px;text-align:center">Le bas de la carte loot&nbsp;: la case encore intacte, et l’adresse du code.</div>
+    ${st(70, 1015, 940, 165, `<div style="padding:28px 44px;color:${DARK}"><div class="lab" style="font-size:22px;letter-spacing:3px">DANS LE JEU</div><div class="ui" style="font-size:32px;line-height:1.3;margin-top:10px">Le code s’échange auprès du gobelin Landro&nbsp;Tirauloin, à Baie-du-Butin.</div></div>`, { fill: GC, r: 1, z: 4 })}
+    ${src(`Sources : warcraft.wiki.gg (Servants of the Betrayer, Loot card, scan) et Wowhead (nom français du gobelin), relevé le 16/12/2026. ${BLZ}`)}`],
+  ['3-deux-versions', `${track(2, 1195, .12)}${head('LA CARTE', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:84px">Deux versions,<br><span style="color:${GC}">un seul dessin.</span></div>
+    ${wcard(LOOT, 90, 410, 400, -3)}${wcard(REG, 590, 410, 400, 3)}
+    <div class="abs ui" style="left:60px;top:985px;width:460px;text-align:center;font-size:30px;line-height:1.25">Version loot<br><span class="mut" style="font-size:26px">loot 3/3, légendaire</span></div>
+    <div class="abs ui" style="left:560px;top:985px;width:460px;text-align:center;font-size:30px;line-height:1.25">Version normale<br><span class="mut" style="font-size:26px">216/264, rare</span></div>
+    <div class="abs mut" style="left:70px;right:70px;top:1105px;font-weight:600;font-size:27px;text-align:center">Même illustration, de Warren Mahy. Seule la loot a sa case à gratter.</div>
+    ${src(`Source : warcraft.wiki.gg (X-51 Nether-Rocket, versions loot et normale), relevé le 16/12/2026. Scans warcraft.wiki.gg. ${BLZ}`)}`],
+  ['4-le-detail', `${track(3, 1200, .1)}${head('L’ILLUSTRATION', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:84px">Regarde en haut<br><span style="color:${GC}">à droite.</span></div>
+    ${st(70, 410, 940, 708, `<img src="${ART}" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:22px">`, { r: -1, z: 3 })}
+    <div class="abs" style="left:668px;top:452px;width:262px;height:262px;border:9px solid ${GC};border-radius:50%;box-shadow:8px 8px 0 ${SHADOW};z-index:4;transform:rotate(-1deg)"></div>
+    ${st(110, 1010, 860, 150, `<div class="ui" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:34px;color:${DARK};text-align:center;padding:0 30px">Le pilote gobelin est déjà tombé de sa fusée.</div>`, { fill: GC, r: 1.2, z: 5 })}
+    ${src(`Illustration : Warren Mahy, version pleine image (warcraft.wiki.gg, «&nbsp;A goblin falling off the X-51 Nether-Rocket&nbsp;»), relevé le 16/12/2026. ${BLZ}`)}`],
+  ['5-dans-le-jeu', `${track(4, 1205, .1)}${head('DANS LE JEU', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:84px">Une monture<br><span style="color:${GC}">qui vole.</span></div>
+    ${st(70, 400, 940, 490, `<img src="${XT}" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:22px">`, { r: 1, z: 3 })}
+    <div class="abs mut" style="left:70px;right:70px;top:925px;font-weight:600;font-size:24px;text-align:center">La version épique, la X-TREME, en jeu (capture warcraft.wiki.gg).</div>
+    <div class="abs ui" style="left:70px;right:70px;top:978px;font-size:32px;line-height:1.38;text-align:center">Arrivée avec le patch 2.4.0 (mars 2008), pour l’Alliance comme pour la Horde. Avant elle, les cartes loot donnaient une tortue et un tigre&nbsp;: <b>des montures qui ne volaient pas.</b></div>
+    ${src(`Sources : warcraft.wiki.gg (X-51 Nether-Rocket, Patch 2.4.0, Loot card), relevé le 16/12/2026. Nom français de la monture : Wowhead. ${BLZ}`)}`],
+  ['6-la-chute', `${ghosts([[90, 1000, 70, -6], [920, 1000, 70, 8]])}${track(5, 1205, .1)}${head('LA CHUTE', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:84px">Une fusée…<br><span style="color:${GC}">à vitesse normale.</span></div>
+    <div class="abs ui" style="left:70px;right:70px;top:400px;font-size:34px;line-height:1.4">«&nbsp;Elle ne va pas à la vitesse d’une fusée&nbsp;», écrit Engadget en janvier 2008&nbsp;: elle vole comme les autres montures. Avec le même code, on revenait chercher sa version épique, la X-TREME, une fois sa compétence de monte à&nbsp;300.</div>
+    ${st(70, 700, 940, 270, `<div style="padding:30px 46px;color:${DARK}"><div class="lab" style="font-size:22px;letter-spacing:3px">ET SA COTE&nbsp;?</div><div class="ui" style="font-size:33px;line-height:1.32;margin-top:12px">Aucune vente vérifiable de la carte loot. La version normale est au catalogue de BoostZ, sans cote pour l’instant.</div></div>`, { fill: GC, r: -1.2, z: 4 })}
+    ${src('Sources : Engadget (Mike Schramm, 18/01/2008, citation traduite de l’anglais)&nbsp;; warcraft.wiki.gg (X-51 Nether-Rocket X-TREME)&nbsp;; catalogue de l’appli BoostZ, relevé le 16/12/2026.')}`],
+  ['7-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(6, 1200, .6)}${head('SUR BOOSTZ', G, SUB)}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:92px">La fusée, ou la carte<br><span style="color:${GC}">jamais grattée&nbsp;?</span></div>
+    ${back(G, 330, 470, 180, -8, 2)}${back(G, 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>
