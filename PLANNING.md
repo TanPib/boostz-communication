@@ -6,7 +6,9 @@
 
 - **Reel « Estime l'état de tes cartes » du 08/04/2027** (`gabarits/fonction-etat-reel.html`, son accroche, sa story) : à refaire dès que le nouveau parcours de l'appli (code du 29/10/2026) est en production. Il montre encore une « Note estimée 9,5 », les sous-notes par critère et « 3 analyses offertes », et sa couverture « PSA 10 ou pas ? » suggère une prédiction PSA. Le nouveau : pré-estimation recto et verso, bulletin « Jusqu'à 9 » sur un arc de 1 à 10, la case « aucune valeur auprès de PSA, PCA, CGC… », « Valider et mettre à jour l'état » ; 3 pré-estimations par 30 jours glissants sans Pass, 15 avec. Demander à TanPib des captures du nouveau parcours.
 
-**Le rythme** (décidé le 07/10/2026, remplace « un post tous les 3 jours sans interruption ») :
+**Le rythme depuis le 16/12/2026 : au moins deux posts par jour** (demandé par TanPib : « je veux beaucoup plus de posts… prends le temps de construire chaque post »). Deux créneaux, 10 h et 18 h, à partir du samedi 19/12 (les trois jours d'avant laissent le temps de valider). Chaque nouveau post est produit en entier (visuels, musique, story, légendes), puis mis **« À valider »** dans le calendrier (l'artifact) : TanPib le relit et choisit « Validé » ou « Retours à intégrer » avec sa remarque. Un post n'entre dans Metricool qu'une fois validé ; des retours donnent une nouvelle version, remise à valider. Les deux posts d'un jour ne sont ni du même type, ni du même jeu, ni du même format quand c'est possible (un Reel et un carrousel). Le planning a toujours au moins sept jours d'avance, et la production trois jours d'avance.
+
+**L'ancien rythme** (décidé le 07/10/2026, remplacé le 16/12/2026 ; il reste valable pour les posts déjà programmés) :
 - **Les posts fixes restent à leur date** : sorties d'extension, temps forts (Halloween, Black Friday, Noël, nouvel an, Saint-Valentin), bêta et lancement. Ils sont marqués \* dans le calendrier.
 - **Les autres posts tombent un jour sur trois.**
 - **Quand des posts fixes se rapprochent**, les autres s'écartent encore : au moins 2 jours d'un post fixe, jamais deux posts le même jour. Novembre et la fin décembre, pleins de dates fixes, n'ont presque que des posts fixes.
@@ -49,9 +51,23 @@ Réorganisé deux fois le 07/10/2026 : selon le rythme ci-dessus, puis pour vari
 | sam. 12/12 | carrousel | 25 Les raretés expliquées | Épisode Lorcana : 8 raretés, le vrai scan d’une carte et un zoom sur son repère | Lorcana | ✅ programmé |
 | \*lun. 14/12 | Reel | 11 Annonce | Lancement J-31 : « Dans un mois, Boostz sort » | les 8 | ✅ programmé |
 | mar. 15/12 | Reel | 24 Opening | Opening Collect Aura : les notes de nos cartes gradées (vidéo PokePotes montée par Julien Ardid, rebrandée Boostz) | Pokémon | ✅ programmé (Instagram, TikTok, Facebook) |
+| sam. 19/12 | Reel | 5 Même carte, trois langues | Épisode 1 : Méga-Rayquaza-ex 138/103 (Règne Delta), 763 € en français (eBay France), 268 € toutes langues (Cardmarket), 237 € en anglais (TCGplayer) | Pokémon | à valider (`meme-carte-langues`, produit le 16/12, cotes de l'appli au 15 et 16/12) |
+| sam. 19/12, 18 h | carrousel | 17 Lexique TCG | Épisode 2 : les mots de l'opening (booster, hit, chase, pull, god pack…) | les 8 | à produire, puis à valider (`lexique-opening`) |
+| dim. 20/12 | carrousel | 32 Le mur des prix | Épisode One Piece : les cartes les plus chères de OP13, avec la cote de l'appli | One Piece | à produire, puis à valider (`mur-des-prix-op`) |
+| dim. 20/12, 18 h | Reel | 30 Zoom mystère | Épisode 2 : une carte Magic en 5 étapes de Légende à Noob | Magic | à produire, puis à valider (`zoom-mystere-magic`) |
 | \*ven. 18/12 | carrousel | 15 Sortie d'extension | FB12 Reach the God sort aujourd'hui | Dragon Ball | ✅ programmé |
 | \*lun. 21/12 | Reel | 16 Thème | Noël : une carte sous le sapin pour chaque budget | Pokémon, Lorcana | ✅ programmé (cotes rafraîchies le 15/12) |
+| lun. 21/12, 18 h | carrousel | 13 Mythe ou réalité | « Une carte Yu-Gi-Oh! a été bannie parce qu'elle était trop forte » et quatre autres idées reçues | Yu-Gi-Oh! | à produire, puis à valider (`mythe-yugioh`) |
+| mar. 22/12 | carrousel | 22 L'histoire d'une carte | Black Lotus : de la carte de 1993 au record de 2023 | Magic | à produire, puis à valider (`histoire-black-lotus`) |
+| mar. 22/12, 18 h | Reel | 3 1 chance sur N | Épisode One Piece : la chance de tirer une Manga Rare dans un booster | One Piece | à produire, puis à valider (`chance-one-piece`) |
+| mer. 23/12 | carrousel | 1 Analyse de carte | Une carte Lorcana du chapitre en cours, avec sa cote dans l'appli | Lorcana | à produire, puis à valider (`analyse-lorcana`) |
+| mer. 23/12, 18 h | Reel | 26 Le classeur à thème | Page Noël : 9 cartes de fête de 4 jeux | Pokémon, Lorcana, Magic, Yu-Gi-Oh! | à produire, puis à valider (`classeur-noel`) |
 | \*jeu. 24/12 | carrousel | 18 Protège ta collection | Tes cartes de Noël : pochettes, étuis, classeurs, rangement, envoi | les 8 | ✅ programmé |
+| jeu. 24/12, 18 h | Reel | 28 Les types de collectionneurs | Épisode Noël : ce que chacun espère trouver sous le sapin | les 8 | à produire, puis à valider (`collectionneurs-noel`) |
+| \*ven. 25/12 | Reel | 16 Thème | Joyeux Noël de la part de BoostZ | les 8 | à produire, puis à valider (`joyeux-noel`) |
+| ven. 25/12, 18 h | carrousel | 14 Tu préfères ? | Lorcana contre Star Wars Unlimited : deux chase cards face à face | Lorcana, Star Wars Unlimited | à produire, puis à valider (`tu-preferes-lorcana-swu`) |
+| sam. 26/12 | carrousel | 23 Zoom sur un artiste | Un artiste Pokémon, son style et ses cartes les plus cotées | Pokémon | à produire, puis à valider (`artiste-pokemon`) |
+| sam. 26/12, 18 h | Reel | 27 Plus cher ou moins cher ? | Épisode Warcraft | Warcraft | à produire, puis à valider (`plus-cher-warcraft`) |
 | \*dim. 27/12 | Reel | 19 Repère la contrefaçon | Tes cartes de Noël sont-elles vraies ? | Pokémon | ✅ programmé |
 | \*mer. 30/12 | carrousel | 16 Thème | 2026, l'année des records | Pokémon, Magic, One Piece | ✅ programmé (à compléter le 22/12) |
 | \*ven. 01/01/2027 | Reel | 16 Thème | Bonne année 2027 | les 8 | ✅ programmé |

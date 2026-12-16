@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ meme carte trois langues Reel</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+<script src="un-mois-apres-donnees.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// N° 5 « Même carte, trois langues », episode 1 (Reel, sam. 19/12/2026):
+// the Méga-Rayquaza-ex 138/103 of Règne Delta costs three times more in
+// French than in English. First post in the « terminal » look proposed for
+// the Cotes et marché family (design workshop of the calendar artifact).
+// Figures, read on 16/12/2026 (to refresh on 05/01, see PLANNING.md):
+// - French copy: the app's French cote, a median of eBay France asking
+//   prices (CardPrice language 'fr', source 'market', 4 listings), and its
+//   series in CatalogPriceHistory (fr), read-only from Supabase.
+// - English copy: TCGplayer market price, daily record of the Règne Delta
+//   window (dollars, converted at the ECB rate of each day, eurDu) and the
+//   app's English cote of 15/12 (CardPrice 'en', already in euros).
+// - All languages: Cardmarket via TCGdex (CardPrice and CatalogPriceHistory
+//   ''), from 17/11: the 14/11 point (7,49 €) is the regular print's price
+//   TCGdex first gave the illustration, left out.
+// Images: the French scan from TCGdex, the English one from TCGplayer.
+// Render: python3 ../outils/change.py js (from the repo root), then
+//   node rendu.mjs meme-carte-langues-reel.html video
+window.PUB = window.PUB || '2026-12-19';
+const UP = '#5FD3A3', GC = GAMES.pokemon[1];
+const NAME = 'Méga-Rayquaza-ex';
+const FR = { k: 'fr', nom: 'Version française', now: 763.35, le: '2026-12-16', n: 4, c: '#3AA9FF',
+  pts: [['2026-11-15', 567.7], ['2026-11-21', 516.7], ['2026-11-23', 500], ['2026-11-26', 575.36], ['2026-11-29', 500], ['2026-11-30', 763.35], ['2026-12-16', 763.35]] };
+const CM = { k: 'all', nom: 'Toutes langues', now: 268.24, le: '2026-12-15', c: '#C4B5FD',
+  pts: [['2026-11-17', 268.24], ['2026-11-18', 266.49], ['2026-11-19', 252.82], ['2026-11-20', 257.54], ['2026-11-23', 268.94], ['2026-12-02', 277.66], ['2026-12-03', 301.59], ['2026-12-09', 268.24], ['2026-12-15', 268.24]] };
+const MO = window.MOIS, ENpts = MO.dates.map((d, i) => [d, MO.cards['138'][i]]).filter(([d, v]) => v != null && d >= '2026-11-15').map(([d, v]) => [d, eurDu(v, d)]);
+const EN = { k: 'en', nom: 'Version anglaise', now: 236.91, le: '2026-12-15', c: '#F0899A', daily: true, pts: ENpts.concat([['2026-12-15', 236.91]]) };
+const eu = (v) => (v >= 100 ? Math.round(v).toLocaleString('fr-FR') : v.toFixed(2).replace('.', ',')) + ' €';
+const dm = (d) => d.slice(8, 10) + '/' + d.slice(5, 7);
+const ratio = (FR.now / EN.now).toFixed(1).replace('.', ',');
+const [, r0] = tauxDu('2026-11-15'), [, r1] = tauxDu('2026-12-05');
+const fx = (r) => String(r).replace('.', ',');
+const SRC = `Version française : médiane des prix demandés sur eBay France, cote de l’appli BoostZ (${FR.n} annonces au ${dm(FR.le)}). Version anglaise : prix de marché TCGplayer, en dollars convertis au taux BCE du jour (${fx(r0)} à ${fx(r1)}). Toutes langues : Cardmarket. Relevés du 15/11 au 16/12/2026. Images : TCGdex, TCGplayer.`;
+document.head.insertAdjacentHTML('beforeend', `<style>
+  .reel { background: #0B0812; background-image: linear-gradient(rgba(196,181,253,.06) 2px, transparent 2px), linear-gradient(90deg, rgba(196,181,253,.06) 2px, transparent 2px); background-size: 72px 72px; }
+  .tick { position: absolute; left: 0; right: 0; top: 0; height: 74px; background: #151024; border-bottom: 3px solid #2A2140; font: 700 30px/74px 'DM Sans'; color: ${UP}; white-space: nowrap; overflow: hidden; z-index: 7; }
+  .tick span { position: absolute; left: 0; top: 0; padding-left: 40px; }
+  .tick em { font-style: normal; color: #F0899A; }
+  .flag { width: 64px; height: 44px; border-radius: 6px; border: 3px solid #fff; object-fit: cover; box-shadow: 5px 5px 0 ${SHADOW}; }
+</style>`);
+const flag = (k) => k === 'all' ? `<span style="display:inline-flex;gap:4px">${['fr', 'en', 'ja'].map((f) => `<img class="flag" style="width:40px;height:30px" src="assets/drapeau-${f}.svg">`).join('')}</span>` : `<img class="flag" src="assets/drapeau-${k}.svg">`;
+const TICK = `${NAME.toUpperCase()} · FR ${eu(FR.now)} · TOUTES LANGUES ${eu(CM.now)} · EN <em>${eu(EN.now)}</em> · LA FRANÇAISE ×${ratio}`;
+const hd = (html, at, out, top = 140) => `<div class="abs h" ${A(at, out, 0, 'rise')} style="left:70px;top:${top}px;font-size:100px;line-height:1;z-index:6">${html}</div>`;
+const srcl = (at, out) => `<div class="abs" ${A(at, out, 0, 'fade')} style="left:70px;right:70px;top:1560px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.5);z-index:5">${SRC}</div>`;
+// A price that counts up to its value (data-count), drawn by the render below.
+const cnt = (v, at, color, size) => `<span data-count="${v}" data-cat="${at}" style="color:${color};font:800 ${size}px/1 Sora">${eu(0)}</span>`;
+
+const T1 = .2, T2 = 7, T3 = 13.4, END = 20;
+// Scene 1: the French copy, the English one behind it, the two prices.
+const s1 = `${hd(`Même carte,<br><span style="color:${UP}">pas le même prix</span>`, T1, T2 - .3)}
+  ${card('assets/delta-138.jpg', 560, 470, 360, 8, 2, { attrs: A(T1 + 1, T2 - .3, 8) })}
+  ${card('assets/delta-138-fr.png', 120, 430, 430, -5, 3, { attrs: A(T1 + .6, T2 - .3, -5) })}
+  ${st(90, 1120, 430, 230, `<div style="padding:26px 30px"><div style="display:flex;gap:14px;align-items:center">${flag('fr')}<span class="lab" style="font-size:22px;letter-spacing:3px;color:#A49BBA">EN FRANÇAIS</span></div><div style="margin-top:14px">${cnt(FR.now, T1 + 1.9, '#fff', 84)}</div></div>`, { r: -2, z: 4, attrs: A(T1 + 1.6, T2 - .3, -2) })}
+  ${st(560, 1120, 430, 230, `<div style="padding:26px 30px"><div style="display:flex;gap:14px;align-items:center">${flag('en')}<span class="lab" style="font-size:22px;letter-spacing:3px;color:#A49BBA">EN ANGLAIS</span></div><div style="margin-top:14px">${cnt(EN.now, T1 + 2.9, '#F0899A', 84)}</div></div>`, { r: 2, z: 4, attrs: A(T1 + 2.6, T2 - .3, 2) })}
+  <div class="abs h" ${A(T1 + 4, T2 - .3, 0, 'rise')} style="left:0;top:1410px;width:1080px;text-align:center;font-size:52px;z-index:6">La française <span style="color:${GC}">×${ratio}</span></div>`;
+// Scene 2: one card, three cotes, a bar each.
+const s2 = `${hd(`Une carte,<br><span style="color:${UP}">trois cotes</span>`, T2, T3 - .3)}
+  <div class="abs mut" ${A(T2 + .2, T3 - .3, 0, 'rise')} style="left:70px;top:350px;font-weight:600;font-size:30px;white-space:nowrap;z-index:6">${NAME} · Règne Delta · 138/103 · illustration spéciale</div>
+  ${[FR, CM, EN].map((x, i) => st(70, 440 + i * 340, 940, 300, `<div style="padding:28px 34px">
+     <div style="display:flex;gap:16px;align-items:center">${flag(x.k)}<span class="h" style="font-size:42px">${x.nom}</span></div>
+     <div style="display:flex;align-items:center;gap:22px;margin-top:20px"><div data-bar="${Math.max(8, x.now / FR.now * 560)}" data-cat="${T2 + .9 + i * .9}" style="height:40px;border-radius:20px;background:${x.c};width:0"></div>${cnt(x.now, T2 + .9 + i * .9, '#fff', 64)}</div>
+     <div class="mut" style="font:600 25px 'DM Sans';margin-top:16px">${x.k === 'fr' ? `prix demandé médian, ${x.n} annonces eBay France, le ${dm(x.le)}` : x.k === 'en' ? `prix de marché TCGplayer, le ${dm(x.le)}` : `Cardmarket, le ${dm(x.le)}`}</div></div>`, { r: i % 2 ? 1 : -1, z: 3, attrs: A(T2 + .6 + i * .9, T3 - .3, i % 2 ? 1 : -1) })).join('')}`;
+// Scene 3: the three curves since mid-November, drawn in from left to right.
+const W = 900, H = 760, all = [FR, CM, EN].flatMap((x) => x.pts.map((p) => p[1]));
+const hi = Math.max(...all) * 1.1, d0 = Date.parse('2026-11-15'), d1 = Date.parse('2026-12-16');
+const X = (d) => 110 + (Date.parse(d) - d0) / (d1 - d0) * (W - 150), Y = (v) => 40 + (H - 120) * (1 - v / hi);
+const line = (x) => { let out = '', seg = []; x.pts.forEach((p, i) => { const prev = x.pts[i - 1]; if (prev && x.daily && (Date.parse(p[0]) - Date.parse(prev[0])) / 864e5 > 4) { out += `<polyline points="${seg.join(' ')}" fill="none" stroke="${x.c}" stroke-width="6" stroke-linejoin="round"/>`; seg = []; } seg.push(`${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`); });
+  return out + `<polyline points="${seg.join(' ')}" fill="none" stroke="${x.c}" stroke-width="6" stroke-linejoin="round"/>` + x.pts.map((p, i) => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${x.daily && i < x.pts.length - 1 ? 4 : 8}" fill="${x.c}"/>`).join(''); };
+const s3 = `${hd(`Depuis un mois,<br><span style="color:${UP}">l’écart tient</span>`, T3, END - .3)}
+  ${st(70, 400, 940, 900, `<svg width="${W}" height="${H}" style="display:block;margin:20px"><defs><clipPath id="chartClip"><rect id="chartRect" x="0" y="0" width="0" height="${H}"/></clipPath></defs>
+    ${[0, 250, 500, 750].map((v) => `<line x1="110" x2="${W - 40}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2A2140" stroke-width="2"/><text x="96" y="${Y(v) + 8}" text-anchor="end" font-family="DM Sans" font-weight="700" font-size="22" fill="#A49BBA">${v} €</text>`).join('')}
+    <g clip-path="url(#chartClip)">${[FR, CM, EN].map(line).join('')}</g>
+    ${['2026-11-15', '2026-12-01', '2026-12-16'].map((d) => `<text x="${X(d)}" y="${H - 30}" text-anchor="middle" font-family="DM Sans" font-weight="700" font-size="22" fill="#A49BBA">${dm(d)}</text>`).join('')}
+  </svg><div style="display:flex;gap:30px;justify-content:center;margin-top:-10px">${[FR, CM, EN].map((x) => `<span style="display:flex;gap:10px;align-items:center;font:700 26px 'DM Sans';color:#fff"><i style="width:28px;height:10px;border-radius:5px;background:${x.c};display:inline-block"></i>${x.nom}</span>`).join('')}</div>`, { r: 0, z: 3, attrs: A(T3 + .4, END - .3, 0, 'rise') })}
+  <div class="abs mut" ${A(T3 + 3.2, END - .3, 0, 'rise')} style="left:70px;right:70px;top:1340px;font-weight:600;font-size:32px;line-height:1.35;z-index:6">La version française se demande entre 500 € et 763 € depuis le 15/11 ; l’anglaise reste sous les 300 €.</div>`;
+// End: the question, then BoostZ.
+const s4 = `${card('assets/delta-138-fr.png', 345, 260, 390, 0, 3, { attrs: A(END, null, 0) })}
+  <div class="abs h" ${A(END + .4, null, 0, 'rise')} style="left:0;top:880px;width:1080px;text-align:center;font-size:76px;line-height:1.1;z-index:6">Ta carte, elle est<br><span style="color:${UP}">en quelle langue ?</span></div>
+  <div class="abs mut" ${A(END + .9, null, 0, 'rise')} style="left:110px;right:110px;top:1090px;text-align:center;font-weight:600;font-size:34px;line-height:1.35;z-index:6">Dans BoostZ, chaque carte a sa cote dans sa langue : français, anglais, japonais.</div>
+  <div class="abs" ${A(END + 1.4, null, 0, 'rise')} style="left:0;top:1250px;width:1080px;display:flex;flex-direction:column;align-items:center;gap:22px;z-index:6">${wordmark(96)}
+    <div class="mut" style="font-weight:600;font-size:36px">${TAGLINE()}</div>
+    <div class="ui" style="font-size:34px;color:${VSOFT}">${CALL()}</div></div>`;
+reel(`<div class="tick"><span id="tk">${TICK} · ${TICK}</span></div>${s1}${s2}${s3}${s4}${srcl(T1 + 1.6, null)}`, END + 3.6);
+
+// Counting prices, growing bars, the scrolling ticker and the chart drawn in.
+const base = window.render, counts = [...document.querySelectorAll('[data-count]')], bars = [...document.querySelectorAll('[data-bar]')];
+const tk = document.getElementById('tk'), cr = document.getElementById('chartRect');
+window.render = (t) => {
+  base(t);
+  counts.forEach((el) => { const p = out3((t - +el.dataset.cat) / 1.1); el.textContent = eu(+el.dataset.count * p); });
+  bars.forEach((el) => { const p = out3((t - +el.dataset.cat) / 1.1); el.style.width = (+el.dataset.bar * p) + 'px'; });
+  if (tk) tk.style.transform = `translateX(${-((t * 90) % (tk.scrollWidth / 2))}px)`;
+  if (cr) cr.setAttribute('width', W * out3((t - T3 - .8) / 2.4));
+};
+window.render(0);
+</script></body></html>
