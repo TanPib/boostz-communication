@@ -40,6 +40,11 @@ const HOOKS = {
     <div class="abs pop" style="left:445px;top:1120px;width:190px;height:190px;border-radius:50%;background:${GAMES.pokemon[1]};border:7px solid ${INK};box-shadow:12px 12px 0 ${SHADOW};display:flex;align-items:center;justify-content:center;z-index:6"><span class="h" style="font-size:130px;color:${DARK}">?</span></div>
     ${price(240, 1350, 600, '5 questions', SUN, -3, 76)}${mark}`,
   // The launch countdown (lancement-reel.html).
+  // Le quiz TCG, Magic (08/02/2027, 18:00, quiz-magic-reel.html): three of its five cards.
+  'quizmagic': `${kick('LE QUIZ TCG · MAGIC', GAMES.magic[1])}${big(330, 'Tu connais vraiment<br><span style="color:' + GAMES.magic[1] + '">tes cartes ?</span>', 100)}
+    ${card('assets/qz-mg-solring-lea.png', 70, 720, 340, -9, 3, { h: 475 })}${card('assets/qz-mg-ragavan-mh2-fr.png', 670, 720, 340, 9, 3, { h: 475 })}${card('assets/qz-mg-liliana-lrw-fr.png', 360, 680, 360, 0, 4, { h: 503 })}
+    <div class="abs pop" style="left:445px;top:1120px;width:190px;height:190px;border-radius:50%;background:${GAMES.magic[1]};border:7px solid ${INK};box-shadow:12px 12px 0 ${SHADOW};display:flex;align-items:center;justify-content:center;z-index:6"><span class="h" style="font-size:130px;color:${DARK}">?</span></div>
+    ${price(240, 1350, 600, '5 questions', GAMES.magic[1], -3, 76)}${mark}`,
   'lancej31': `${kick('SORTIE DE BOOSTZ', PINK)}<div class="abs h pop" style="left:0;top:380px;width:1080px;text-align:center;font-size:330px;line-height:1"><span class="grad">J-31</span></div>
     ${big(760, 'Dans un mois,<br><span class="acc">BoostZ sort.</span>', 96)}
     ${price(220, 1130, 640, 'Jeudi 14 janvier', SUN, -3, 76)}${mark}`,

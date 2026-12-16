@@ -86,10 +86,10 @@ Les 10 cartes Pokémon dont la cote a le plus évolué en 15 jours : une couvert
 - **Met en avant :** le suivi de cote.
 
 ### 3 · 1 chance sur N
-La rareté d'une carte rendue visible : N boosters qui s'ouvrent un par un, presque tous vides de la carte voulue, puis le coût de la chasse comparé au prix de la carte seule.
+La rareté d'une carte rendue visible sur une roue de casino à l'échelle (refaite le 16/12/2026 à la demande de TanPib, « quelque chose de plus fun sur l'aspect random ») : N cases égales, une seule pour la carte, la roue tourne, frôle la carte et s'arrête à côté, « on relance » N − 1 fois en accéléré, la probabilité de ne jamais la tirer, puis la mise (N boosters) contre le lot (la carte achetée seule).
 - **Il me faut :** un jeu et une rareté (une enchantée, une illustration spéciale, une manga rare…).
 - **Données :** taux de tirage, prix du booster, cote de la carte.
-- **Gabarit :** `gabarits/chance-pikachu-reel.html` (le plus récent, avec `stickers.js`), `chance-reel-stickers.html` (style stickers), `chance-reel.html` (thème clair), `chance-reel-sombre.html`, `chance-carrousel.html`
+- **Gabarit :** `gabarits/chance-reel-stickers.html` (la roue, depuis le 16/12/2026 : un post ne modifie que son bloc `C`) ; premier post : `chance-one-piece-reel.html`. Les anciens (grille de boosters) : `chance-pikachu-reel.html`, `chance-reel.html`, `chance-reel-sombre.html`, `chance-carrousel.html`
 - **Met en avant :** « regarde sa cote avant d'ouvrir ».
 
 ### 4 · Top 10 d'un set

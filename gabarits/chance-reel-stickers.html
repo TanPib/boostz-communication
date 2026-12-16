@@ -1,162 +1,172 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><title>Boostz reel 1 sur 96 stickers</title>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ 1 chance sur N, la roue</title>
 <link rel="stylesheet" href="fonts/local.css">
-<script src="posts-emblems.js"></script>
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #131020; }
-  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: #fff; font-family: Exo;
-    background: #131020; }
-  /* The onboarding's visual language: stickers with a white outline and a hard shadow. */
-  .st { position: absolute; background: #1D1730; border: 6px solid #F5F2FB; border-radius: 36px; box-shadow: 12px 12px 0 #05040A; }
-  .abs { position: absolute; will-change: transform, opacity; }
-  .glow { position: absolute; border-radius: 50%; filter: blur(110px); }
-  .t { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Outfit; font-weight: 800; letter-spacing: -1px; line-height: 1.02; color: #F5F2FB; }
-  .acc { color: #C4B5FD; }
-  .grad { background: linear-gradient(135deg, #FF4FA0 0%, #8B3DFF 55%, #3AA9FF 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .word { font-family: Outfit; font-weight: 800; line-height: 1; color: #fff; }
-  .ui { font-family: 'DM Sans'; font-weight: 700; }
-</style></head><body><div id="stage">
-  <div id="ghosts"></div>
-  <svg class="abs" width="1080" height="1920" style="left:0;top:0"><defs><clipPath id="draw"><rect id="drawRect" x="0" y="0" width="0" height="1920"/></clipPath></defs>
-    <path clip-path="url(#draw)" d="M-20 1600 C160 1540 300 1700 520 1640 S860 1520 1100 1600" fill="none" stroke="rgba(196,181,253,.55)" stroke-width="14" stroke-dasharray="26 36" stroke-linecap="round"/></svg>
-  <div id="tag" class="abs" style="left:0;top:110px;width:1080px;display:flex;flex-direction:column;align-items:center;gap:18px"></div>
-  <div id="title" class="t" style="top:262px;font-size:104px">1 chance<br><span class="acc">sur 96.</span></div>
-  <div id="titleSub" class="abs" style="left:0;top:492px;width:1080px;text-align:center;font-family:Exo;font-weight:600;font-size:44px;color:rgba(255,255,255,.78)">d’avoir une carte enchantée.</div>
-  <div id="counter" class="t" style="top:280px;font-size:84px"></div>
-  <div id="sub" class="abs ui" style="left:0;top:392px;width:1080px;text-align:center;font-size:40px;color:rgba(255,255,255,.62)"></div>
-  <div id="grid"></div>
-  <div id="rien" class="t" style="top:292px;font-size:100px">… rien.</div>
-  <div id="end1" class="t" style="top:560px;font-size:104px">1 fois sur 3,<br><span class="acc">ça finit comme ça.</span></div>
-  <div id="end2" class="st" style="left:170px;top:880px;width:740px;padding:34px 0;text-align:center;font-family:Exo;font-weight:600;font-size:40px;line-height:1.35;color:#F5F2FB">Même après 96 boosters,<br>37 % de chances de repartir sans.</div>
-  <div id="cmp" class="abs" style="left:0;top:0;width:1080px;height:1920px">
-    <div class="t" style="top:300px;font-size:96px">Et en <span class="acc">euros ?</span></div>
-    <svg class="abs" width="1080" height="700" viewBox="0 0 1080 700" style="left:0;top:520px;overflow:visible">
-      <path d="M510 170 L540 120 L570 170 Z" fill="#F5F2FB" stroke="#05040A" stroke-width="0"/>
-      <rect x="532" y="168" width="16" height="380" rx="8" fill="#F5F2FB" opacity=".35"/>
-      <g id="beam"><rect x="218" y="122" width="660" height="18" rx="9" fill="#05040A"/><rect x="210" y="112" width="660" height="18" rx="9" fill="#F5F2FB"/></g>
-      <path id="strL" d="" stroke="#F5F2FB" stroke-width="6" stroke-dasharray="14 12"/>
-      <path id="strR" d="" stroke="#F5F2FB" stroke-width="6" stroke-dasharray="14 12"/>
-    </svg>
-    <div id="plateL" class="st" style="left:70px;top:0;width:360px;padding:30px 0;text-align:center">
-      <div id="displays" style="display:flex;justify-content:center;gap:4px"></div>
-      <div style="font-family:Outfit;font-weight:800;font-size:80px;margin-top:8px">575 €</div>
-      <div style="font-family:Exo;font-weight:600;font-size:30px;color:rgba(255,255,255,.62)">96 boosters à 5,99 €</div>
-    </div>
-    <div id="plateR" class="st" style="left:630px;top:0;width:360px;padding:30px 0;text-align:center;background:#5FD3A3;color:#1A1424">
-      <div style="position:relative;margin:0 auto;width:100px;height:138px;border-radius:12px;overflow:hidden;border:5px solid #F5F2FB;box-shadow:8px 8px 0 #05040A"><img src="assets/dos-lorcana.svg" style="width:100%;height:100%;display:block"><div style="position:absolute;inset:-40%;background:linear-gradient(105deg,transparent 40%,rgba(255,79,160,.35) 47%,rgba(255,255,255,.55) 50%,rgba(58,169,255,.35) 53%,transparent 60%)"></div></div>
-      <div style="font-family:Outfit;font-weight:800;font-size:64px;margin-top:12px;line-height:1.05">42 à 269 €</div>
-      <div style="font-family:Poppins;font-weight:700;font-size:26px">l’enchantée, achetée seule</div>
-    </div>
-    <div id="punch" class="t" style="top:1290px;font-size:70px">Même la plus chère<br><span class="acc">coûte 2 fois moins.</span></div>
-    <div id="srcC" class="abs" style="left:70px;right:70px;top:1500px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.45)">Booster : prix public 5,99 €. Cartes enchantées de Wilds Unknown : cotes TCGplayer du 25/09/2026, 1 € = 1,135 $.</div>
-  </div>
-  <div id="end3" class="abs" style="left:0;top:700px;width:1080px;display:flex;flex-direction:column;align-items:center;gap:40px"></div>
-</div>
-<script>
-const $ = (id) => document.getElementById(id);
-const emblemSvg = (id, c, size) => `<svg width="${size}" height="${size}" viewBox="0 0 48 48">${EMBLEMS[id].replace(/COLOR/g, c)}</svg>`;
-$('tag').innerHTML = `<div style="width:100px;height:100px;border-radius:999px;border:6px solid #F5F2FB;background:#35C6BC;box-shadow:10px 10px 0 #05040A;display:flex;align-items:center;justify-content:center">${emblemSvg('lorcana', '#1A1424', 56)}</div><span class="ui" style="font-size:26px;letter-spacing:7px;color:#35C6BC">DISNEY LORCANA</span>`;
-const wordmark = (size) => `<div style="display:flex;align-items:baseline;transform:skewX(-8deg)"><span class="word" style="font-size:${size}px">boost</span><span style="position:relative;display:inline-block">`
-  + [['#3AA9FF', -0.59, .12], ['#8B3DFF', -0.39, .2], ['#FF4FA0', -0.185, .3]].map(([c, l, o]) => `<span class="word" style="font-size:${size}px;position:absolute;top:0;left:${l * size}px;color:${c};opacity:${o}">Z</span>`).join('')
-  + `<span class="word grad" style="font-size:${size}px;position:relative;color:transparent">Z</span></span></div>`;
-const displayMark = (size) => `<svg width="${size}" height="${size}" viewBox="0 0 100 100"><path d="M22 36 L38 22 L80 22 L64 36 Z" fill="#F5F2FB"/><path d="M64 36 L80 22 L80 66 L64 80 Z" fill="#C4B5FD"/><rect x="22" y="36" width="42" height="44" rx="5" fill="#7C3AED" stroke="#F5F2FB" stroke-width="4"/><path d="M33 47 H54 V52.5 L42 65 H54 V70.5 H33 V65 L45 52.5 H33 Z" fill="#fff"/></svg>`;
-$('displays').innerHTML = [0, 1, 2, 3].map(() => displayMark(80)).join('');
-$('end3').innerHTML = `<div class="t" style="position:relative;font-size:64px">Avant d’ouvrir,<br><span class="acc">regarde sa cote.</span></div>${wordmark(110)}<div id="endLine" style="text-align:center;font-family:Exo;font-weight:600;font-size:42px;line-height:1.3;color:rgba(255,255,255,.75)">Ton compagnon TCG,<br>disponible sur ton téléphone</div>`;
-
-// 96 boosters, 8 x 12, each a crimped pack.
-const COLS = 12, PW = 74, PH = 90, GX = 12, GY = 18, X0 = (1080 - (COLS * PW + (COLS - 1) * GX)) / 2, Y0 = 610;
-// A booster dressed in the app's own Lorcana card back (CardBack), with crimped edges.
-const CLIP = 'polygon(0.00% 0%, 16.67% 6%, 33.33% 0%, 50.00% 6%, 66.67% 0%, 83.33% 6%, 100.00% 0%, 100.00% 100%, 83.33% 94%, 66.67% 100%, 50.00% 94%, 33.33% 100%, 16.67% 94%, 0.00% 100%)';
-const packSvg = (w, h) => `<div class="packArt" style="width:${w}px;height:${h}px;clip-path:${CLIP};background:#1C1533"><img src="assets/dos-lorcana.svg" style="width:100%;height:100%;object-fit:cover;display:block"></div>`;
-const OUTLINE = 'drop-shadow(2px 0 0 #F5F2FB) drop-shadow(-2px 0 0 #F5F2FB) drop-shadow(0 2px 0 #F5F2FB) drop-shadow(0 -2px 0 #F5F2FB) drop-shadow(5px 5px 0 #05040A)';
-const packs = [];
-for (let i = 0; i < 96; i++) {
-  const el = document.createElement('div');
-  el.className = 'abs';
-  el.style.left = (X0 + (i % COLS) * (PW + GX)) + 'px';
-  el.style.top = (Y0 + Math.floor(i / COLS) * (PH + GY)) + 'px';
-  el.innerHTML = '<div class="packWrap">' + packSvg(PW, PH) + '</div><div class="flash" style="position:absolute;inset:-6px;border-radius:12px;background:#C4B5FD;opacity:0"></div>';
-  $('grid').appendChild(el);
-  packs.push(el);
-}
-
-// Opening schedule: slow, then fast, then slow again on the last ten (the suspense).
-const OPEN0 = 2.4;
-const T = [];
-let acc = OPEN0;
-for (let i = 0; i < 96; i++) {
-  T.push(acc);
-  let d;
-  if (i < 12) d = 0.26 - i * 0.018;
-  else if (i < 84) d = 0.04;
-  else d = 0.06 + (i - 84) * 0.045;
-  acc += d;
-}
-const END_OPEN = T[95] + 0.25;       // the last booster is open
-const S_RIEN = END_OPEN + 0.15;
-const S_END = S_RIEN + 1.6;
-const S_CMP = S_END + 2.7;           // boosters vs the card, on the exchange balance
-const S_FIN = S_CMP + 4.6;
-window.TOTAL = S_FIN + 3.0;
-
-const clamp = (x) => Math.max(0, Math.min(1, x));
-const glide = (x) => 1 - Math.pow(1 - clamp(x), 3);
-const seg = (t, a, b) => glide((t - a) / (b - a));
-const set = (el, { x = 0, y = 0, s = 1, o = 1 }) => { el.style.transform = `translate(${x}px, ${y}px) scale(${s})`; el.style.opacity = o; };
-
-window.render = (t) => {
-  // Title, then it gives way to the counter once the opening starts.
-  const tOut = seg(t, OPEN0 - 0.35, OPEN0 - 0.05);
-  set($('tag'), { o: 1 - seg(t, S_END - 0.3, S_END) });
-  set($('title'), { y: -30 * tOut, o: 1 - tOut });
-  set($('titleSub'), { y: -30 * tOut, o: 1 - tOut });
-  let opened = 0;
-  for (let i = 0; i < 96; i++) if (t >= T[i]) opened = i + 1;
-  const cIn = seg(t, OPEN0 - 0.1, OPEN0 + 0.2);
-  $('counter').innerHTML = `Booster <span class="acc">${opened}</span> / 96`;
-  set($('counter'), { o: cIn * (1 - seg(t, S_RIEN - 0.2, S_RIEN + 0.05)) });
-  $('sub').textContent = opened < 96 ? 'On les ouvre tous.' : 'Les 96 sont ouverts.';
-  set($('sub'), { o: cIn * (1 - seg(t, S_RIEN - 0.2, S_RIEN + 0.05)) });
-  // Packs: appear at the start, open one by one (white flash, then emptied), fade out for the ending.
-  const gOut = seg(t, S_END - 0.3, S_END + 0.2);
-  packs.forEach((el, i) => {
-    const appear = seg(t, 0.15 + i * 0.008, 0.45 + i * 0.008);
-    const isOpen = t >= T[i];
-    const since = t - T[i];
-    el.querySelector('.flash').style.opacity = isOpen ? Math.max(0, 0.6 - since * 8) : 0;
-    // Opened: the booster is spent, its art goes grey and dark.
-    const art = el.querySelector('.packArt');
-    art.style.filter = isOpen ? 'grayscale(1) brightness(.32)' : 'none';
-    // Still sealed: stuck on, outline and hard shadow. Opened: peeled flat, the shadow gone.
-    el.querySelector('.packWrap').style.filter = isOpen ? 'drop-shadow(0 0 0 transparent)' : OUTLINE;
-    const pop = isOpen ? 1 - 0.08 * Math.max(0, 1 - since * 6) : 1;
-    set(el, { y: 30 * (1 - appear), s: pop, o: appear * (1 - gOut) });
-  });
-  set($('rien'), { y: 30 * (1 - seg(t, S_RIEN, S_RIEN + 0.35)), o: seg(t, S_RIEN, S_RIEN + 0.35) * (1 - seg(t, S_END - 0.3, S_END)) });
-  // Ending: the line, the figure, then the turn and the wordmark.
-  const out1 = seg(t, S_CMP - 0.35, S_CMP - 0.05);
-  set($('end1'), { y: 40 * (1 - seg(t, S_END + 0.1, S_END + 0.5)) - 40 * out1, o: seg(t, S_END + 0.1, S_END + 0.5) * (1 - out1) });
-  set($('end2'), { y: 30 * (1 - seg(t, S_END + 0.9, S_END + 1.25)) - 40 * out1, o: seg(t, S_END + 0.9, S_END + 1.25) * (1 - out1) });
-  // The balance: flat, then it tips (glide, no bounce) towards the 96 boosters.
-  const cIn2 = seg(t, S_CMP, S_CMP + 0.4), cOut = seg(t, S_FIN - 0.35, S_FIN - 0.05);
-  set($('cmp'), { o: cIn2 * (1 - cOut) });
-  const tilt = -9 * seg(t, S_CMP + 0.8, S_CMP + 1.6);
-  $('beam').setAttribute('transform', `rotate(${tilt} 540 120)`);
-  const rad = tilt * Math.PI / 180;
-  const endL = [540 - 300 * Math.cos(rad), 120 - 300 * Math.sin(rad)], endR = [540 + 300 * Math.cos(rad), 120 + 300 * Math.sin(rad)];
-  $('strL').setAttribute('d', `M${endL[0]} ${endL[1]} V${endL[1] + 110}`);
-  $('strR').setAttribute('d', `M${endR[0]} ${endR[1]} V${endR[1] + 110}`);
-  $('plateL').style.left = (endL[0] - 180) + 'px'; $('plateL').style.top = (520 + endL[1] + 110) + 'px';
-  $('plateR').style.left = (endR[0] - 180) + 'px'; $('plateR').style.top = (520 + endR[1] + 110) + 'px';
-  set($('punch'), { y: 30 * (1 - seg(t, S_CMP + 1.9, S_CMP + 2.3)), o: seg(t, S_CMP + 1.9, S_CMP + 2.3) });
-  set($('srcC'), { o: seg(t, S_CMP + 1.9, S_CMP + 2.3) });
-  set($('end3'), { y: 30 * (1 - seg(t, S_FIN + 0.1, S_FIN + 0.5)), o: seg(t, S_FIN + 0.1, S_FIN + 0.5) });
-  set($('endLine'), { y: 20 * (1 - seg(t, S_FIN + 0.7, S_FIN + 1.1)), o: seg(t, S_FIN + 0.7, S_FIN + 1.1) });
-  GHOSTS.forEach(([, , , r, v], i) => { $('g' + i).style.transform = `translateX(${t * v}px) rotate(${r + Math.sin(t / 2 + i) * 3}deg)`; });
-  $('drawRect').setAttribute('width', 1100 * glide(t / 2.4));
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// Base template of type 3 « 1 chance sur N », rebuilt on 16/12/2026 after
+// TanPib's remark (« je déteste, j'aimerais quelque chose de plus fun sur
+// l'aspect random, peut être une roue de casino »): a prize wheel.
+//
+// The wheel is TO SCALE, so it never implies better odds than the source: N
+// equal slots, ONE in the game colour (the card), N-1 « RATÉ ». At 1 in 288 the
+// winning slot is 1.25° wide, a thin bright line; the legend under the wheel
+// says « roue à l'échelle ». The prize is shown in the fixed hub, not on the
+// slot, so it covers no slot. One turn = one booster.
+// The story: the wheel spins with an eased deceleration, its pegs flick the
+// pointer, the camera zooms on the pointer, the winning slot creeps up and the
+// wheel stops one slot short (« Presque… », « Raté. »); then 287 more turns in
+// fast-forward end on a miss (« … toujours rien. », which happens (1-1/N)^N of
+// the time, about 37 %: the line says so); then the stake against the lot in
+// euros, and the closing.
+//
+// To make a post: copy this page, set PUB and the C block (every figure real,
+// dated and sourced on screen), keep the timeline. This base page holds the
+// example figures of the old Lorcana Reel and says so on screen (MAQUETTE).
+window.PUB = '2027-06-01';
+const C = {
+  game: 'lorcana',
+  set: 'WILDS UNKNOWN · MAQUETTE',
+  set2: '',                              // optional third header line (the card's number, « la seule du set »)
+  n: 96,
+  prize: 'une carte enchantée',          // « d'avoir … »
+  prizeShort: 'une enchantée',           // in the legend: « 1 case pour … »
+  // The hub: the real card when the post names one; here no card is named, so the app's card back with a foil sheen.
+  hubImg: 'assets/dos-lorcana.svg',
+  hubOver: `<div style="position:absolute;inset:-40%;background:linear-gradient(105deg,transparent 40%,rgba(255,79,160,.35) 47%,rgba(255,255,255,.55) 50%,rgba(58,169,255,.35) 53%,transparent 60%)"></div>`,
+  hubNote: '',
+  rateSrc: 'MAQUETTE · CHIFFRES D’EXEMPLE<br>Taux : environ 1 enchantée pour 96 boosters (estimation des joueurs).',
+  stakeIcons: 4,
+  stakePrice: '575 €',
+  stakeLine: '96 tours = 96 boosters<br>à 5,99 €',
+  lotImg: 'assets/dos-lorcana.svg',
+  lotPrice: '42 à 269 €',
+  lotLine: 'l’enchantée,<br>achetée seule',
+  punch: 'Même la plus chère<br><span class="gc">coûte 2 fois moins.</span>',
+  priceSrc: 'MAQUETTE · CHIFFRES D’EXEMPLE<br>Booster : prix public 5,99 €. Cartes enchantées de Wilds Unknown :<br>cotes TCGplayer du 25/09/2026, 1 € = 1,135 $.',
 };
-const GHOSTS = [[60, 160, 90, -8, 8], [900, 120, 80, 6, 6], [80, 1700, 100, 10, 7], [880, 1760, 110, -6, 9], [470, 1820, 70, 0, 5]];
-$('ghosts').innerHTML = GHOSTS.map(([x, y, w, r], i) => `<div id="g${i}" class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${w * 1.4}px;border:4px solid rgba(255,255,255,.14);border-radius:${w * .16}px;transform:rotate(${r}deg)"><div style="width:60%;height:6px;margin:${w * .1}px auto 0;border-radius:3px;background:rgba(255,255,255,.14)"></div></div>`).join('');
+
+// ---- From here on, the same in every post of the type. ----
+const COL = GAMES[C.game][1], N = C.n;
+const nb = (v) => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const MISS_PCT = Math.round(100 * Math.pow(1 - 1 / N, N));
+document.head.insertAdjacentHTML('beforeend', `<style>.gc { color: ${COL}; }</style>`);
+
+// The timeline (seconds).
+const S1 = 3.2, S1E = 9.0, S2 = 11.0, S2E = 13.8, OUT_W = 15.4, S_P = 15.6, S_E = 18.8, S_F = 24.2;
+const TOTAL = S_F + 2.8;
+
+// The wheel: centre (540, CY), slots between R0 and R, a rim to RR, then a fixed ring of casino bulbs to RM.
+const CY = 1010, R = 392, R0 = 245, RR = R + 26, RM = RR + 40, W = 360 / N, WIN = 0, CW = (WIN + .5) * W;
+const BULBS = 40;
+const PEG = N % 12 === 0 ? N / 12 : Math.max(1, Math.round(N / 12)), PA = PEG * W;   // 12 pegs on the rim
+const rad = (a) => a * Math.PI / 180;
+const P = (a, r) => `${(r * Math.sin(rad(a))).toFixed(2)} ${(-r * Math.cos(rad(a))).toFixed(2)}`;
+const wedge = (a0, a1, r0, r1) => `M${P(a0, r1)} A${r1} ${r1} 0 0 1 ${P(a1, r1)} L${P(a1, r0)} A${r0} ${r0} 0 0 0 ${P(a0, r0)} Z`;
+const fz = Math.min(15, .8 * 2 * Math.PI * (R0 + 12) / N);   // « RATÉ » fits its slot
+const slots = Array.from({ length: N }, (_, i) => {
+  const a0 = i * W, a1 = a0 + W, ac = a0 + W / 2, win = i === WIN;
+  return `<path d="${wedge(a0, a1, R0, R)}" fill="${win ? COL : i % 2 ? '#2A2140' : '#211A35'}"${N <= 600 ? ' stroke="rgba(245,242,251,.16)" stroke-width="1"' : ''}/>`
+    + (win ? '' : `<text transform="rotate(${ac.toFixed(3)}) translate(0 ${-(R + R0) / 2}) rotate(-90)" text-anchor="middle" dominant-baseline="central" font-family="DM Sans" font-weight="700" font-size="${fz.toFixed(2)}" letter-spacing="${(fz * .12).toFixed(2)}" fill="rgba(245,242,251,.45)">RATÉ</text>`);
+}).join('');
+const pegs = Array.from({ length: Math.round(360 / PA) }, (_, k) => { const a = k * PA + PA / 2; return `<circle cx="${(R + 14) * Math.sin(rad(a))}" cy="${-(R + 14) * Math.cos(rad(a))}" r="7" fill="${INK}"/>`; }).join('');
+const wheel = `<svg class="abs" width="1080" height="1920" style="left:0;top:0;overflow:visible"><g transform="translate(540 ${CY})">
+  <circle cx="14" cy="14" r="${RM}" fill="${SHADOW}"/>
+  <circle r="${RM}" fill="#2A1F48" stroke="${INK}" stroke-width="6"/>
+  ${Array.from({ length: BULBS }, (_, k) => { const a = k * 360 / BULBS; return `<circle class="bulb" cx="${((RR + RM) / 2 * Math.sin(rad(a))).toFixed(2)}" cy="${(-(RR + RM) / 2 * Math.cos(rad(a))).toFixed(2)}" r="8.5" stroke="${INK}" stroke-width="3"/>`; }).join('')}
+  <g id="rot"><circle r="${RR}" fill="#1D1730" stroke="${INK}" stroke-width="6"/>
+    <path d="${wedge(WIN * W, WIN * W + W, R, RR - 3)}" fill="${COL}"/>
+    ${slots}${pegs}
+    <circle r="${R}" fill="none" stroke="${INK}" stroke-width="3"/>
+    <path id="hit" d="" fill="rgba(245,242,251,.22)" stroke="${INK}" stroke-width="2.5" opacity="0"/></g>
+  <circle r="${R0}" fill="#131020" stroke="${INK}" stroke-width="6"/>
+</g></svg>
+${card(C.hubImg, 540 - 120, CY - 168, 240, -3, 3, { h: 336, over: C.hubOver })}`;
+const pointer = `<svg id="ptr" class="abs" width="120" height="150" viewBox="-60 -30 120 150" style="left:480px;top:${CY - RM - 34 - 30}px;overflow:visible;z-index:7;transform-origin:60px 30px;filter:drop-shadow(8px 8px 0 ${SHADOW})">
+  <path d="M-34 0 L34 0 L0 ${RM + 34 - R + 22} Z" fill="${VIOLET}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><circle r="17" fill="${INK}"/><circle r="7" fill="${VIOLET}"/></svg>`;
+// A display box, for the stake.
+const displayMark = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 100 100"><path d="M22 36 L38 22 L80 22 L64 36 Z" fill="${INK}"/><path d="M64 36 L80 22 L80 66 L64 80 Z" fill="${VSOFT}"/><rect x="22" y="36" width="42" height="44" rx="5" fill="${COL}" stroke="${INK}" stroke-width="4"/></svg>`;
+const icons = C.stakeIcons;
+const iconSize = icons > 6 ? 58 : 76, iconCols = Math.min(6, icons);
+
+const line = (top, html, size, attrs, extra = '') => `<div class="abs h" ${attrs} style="left:0;top:${top}px;width:1080px;text-align:center;font-size:${size}px;${extra}">${html}</div>`;
+const sub = (id, html, attrs) => `<div ${id ? `id="${id}"` : ''} class="abs mut" ${attrs} style="left:0;top:412px;width:1080px;text-align:center;font-weight:600;font-size:40px">${html}</div>`;
+
+reel(`${ghosts([[905, 140, 70, 8], [960, 1700, 70, -6]])}
+  ${reelPath('M-20 1850 C160 1810 300 1900 520 1860 S860 1800 1100 1840')}
+  <div class="abs" ${A(.2, OUT_W, 0, 'rise')} style="left:70px;top:140px;display:flex;align-items:center;gap:22px;z-index:6">${emblemDisc(C.game, 84)}<div><div class="lab" style="font-size:26px;letter-spacing:6px;color:${COL}">${GAMES[C.game][0]}</div><div class="lab" style="font-size:24px;letter-spacing:5px;color:${VSOFT};margin-top:6px">${C.set}</div>${C.set2 ? `<div class="lab" style="font-size:21px;letter-spacing:4px;color:rgba(245,242,251,.6);margin-top:6px">${C.set2}</div>` : ''}</div></div>
+  ${line(290, `1 chance <span class="gc">sur ${nb(N)}.</span>`, 100, A(.3, S1E - 2.4, 0, 'rise'))}
+  ${sub('', `d’avoir ${C.prize}.`, A(.6, S1 - .2, 0, 'rise'))}
+  ${sub('', `Tour <span class="gc">1</span> / ${nb(N)} · 1 tour = 1 booster`, A(S1, S1E - 2.5, 0, 'fade'))}
+  ${line(290, 'Presque…', 110, A(S1E - 2.2, S1E - .3, 0, 'rise'))}
+  ${st(350, 270, 380, 160, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:104px;color:${DARK}">Raté.</div>`, { fill: COL, r: -4, z: 9, attrs: A(S1E + .15, S2 - .3, -4) })}
+  ${line(290, `On relance <span class="gc">${nb(N - 1)} fois.</span>`, 96, A(S2 - .2, S2E, 0, 'rise'))}
+  ${sub('cnt', '', A(S2 - .1, OUT_W, 0, 'fade'))}
+  ${line(290, '… toujours rien.', 100, A(S2E + .2, OUT_W, 0, 'rise'))}
+  <div class="abs" ${A(.25, OUT_W, 0, 'fade')} style="left:0;top:0;width:1080px;height:1920px"><div id="zoom" class="abs" style="left:0;top:0;width:1080px;height:1920px;transform-origin:540px ${CY - R}px">${wheel}</div></div>
+  <div ${A(.25, OUT_W, 0, 'fade')} class="abs" style="left:0;top:0;width:1080px;height:1920px;z-index:7">${pointer}</div>
+  <div id="legend" class="abs" style="left:70px;right:70px;top:1502px;text-align:center;font-weight:600;font-size:32px;line-height:1.3;color:${INK}">Roue à l’échelle&nbsp;: <span class="gc">1 case</span> pour ${C.prizeShort},<br>${nb(N - 1)} cases ratées.</div>
+  <div id="rsrc" class="abs" style="left:70px;right:70px;top:1604px;text-align:center;font-family:Exo;font-size:22px;line-height:1.4;color:rgba(255,255,255,.5)">${C.rateSrc}</div>
+  ${line(500, `Plus d’1 fois sur 3,<br><span class="gc">ça finit comme ça.</span>`, 96, A(S_P, S_E - .35, 0, 'rise'))}
+  ${st(170, 840, 740, 200, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;font-family:Exo;font-weight:600;font-size:40px;line-height:1.35;color:${DARK};text-align:center">Même après ${nb(N)} tours,<br>${MISS_PCT} % de chances de repartir sans.</div>`, { fill: COL, r: -2, z: 4, attrs: A(S_P + .7, S_E - .35, -2) })}
+  ${line(300, `Et en <span class="gc">euros&nbsp;?</span>`, 96, A(S_E, S_F - .35, 0, 'rise'))}
+  ${st(70, 530, 450, 480, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:6px;text-align:center">
+    <div class="lab" style="font-size:26px;letter-spacing:6px;color:${VSOFT}">LA MISE</div>
+    <div style="display:grid;grid-template-columns:repeat(${iconCols},${iconSize}px);gap:0;margin:6px 0">${Array.from({ length: icons }, () => displayMark(iconSize)).join('')}</div>
+    <div class="h" style="font-size:76px;white-space:nowrap">${C.stakePrice}</div>
+    <div style="font-family:Exo;font-weight:600;font-size:27px;line-height:1.3;color:rgba(255,255,255,.75)">${C.stakeLine}</div></div>`, { r: -2, z: 4, attrs: A(S_E + .4, S_F - .35, -2) })}
+  ${st(560, 530, 450, 480, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:6px;text-align:center;color:${DARK}">
+    <div class="lab" style="font-size:26px;letter-spacing:6px">LE LOT</div>
+    <div style="width:118px;height:165px;border-radius:10px;overflow:hidden;border:5px solid ${INK};box-shadow:8px 8px 0 ${SHADOW};margin:8px 0 10px"><img src="${C.lotImg}" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+    <div class="h" style="font-size:76px;white-space:nowrap">${C.lotPrice}</div>
+    <div class="ui" style="font-size:27px;line-height:1.3">${C.lotLine}</div></div>`, { fill: COL, r: 2, z: 4, attrs: A(S_E + 1.0, S_F - .35, 2) })}
+  ${line(1110, C.punch, 68, A(S_E + 1.8, S_F - .35, 0, 'rise'))}
+  <div class="abs" ${A(S_E + 1.8, S_F - .35, 0, 'fade')} style="left:70px;right:70px;top:1330px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.5)">${C.priceSrc}</div>
+  ${line(470, `Avant d’ouvrir,<br><span class="gc">regarde sa cote.</span>`, 88, A(S_F, null, 0, 'rise'))}
+  <div ${A(S_F + .5, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, TOTAL);
+
+// The wheel's angle (degrees, clockwise) at time t. At rest the winning slot
+// sits up right; the first spin ends with it just short of the pointer;
+// the 287 others run in fast-forward and end far from it.
+const mod = (a, m) => ((a % m) + m) % m;
+const TH0 = 62 - CW;
+// Short by 1.2 slots, and never less than ~28 px on the zoomed screen, so that
+// even a hair-thin slot (1 in 1 533) visibly stops beside the pointer, not on it.
+const NEAR = Math.max(1.2 * W, 28 / (R * 3.2) * 180 / Math.PI);
+const TH1 = (() => { let a = -NEAR - CW; while (a < TH0 + 4.6 * 360) a += 360; return a; })();
+const TH2 = (() => { let a = 150 - CW; while (a < TH1 + 6 * 360) a += 360; return a; })();
+const quart = (x) => 1 - Math.pow(1 - clamp(x), 4);
+const inOut = (x) => .5 - .5 * Math.cos(Math.PI * clamp(x));
+const theta = (t) => t < S2 ? TH0 + (TH1 - TH0) * quart((t - S1) / (S1E - S1)) : TH1 + (TH2 - TH1) * inOut((t - S2) / (S2E - S2));
+// Zoom on the pointer for the near miss: a slot is at least ~22 px wide on screen.
+const ZMAX = Math.min(3.2, Math.max(1.6, 26 * N / (2 * Math.PI * (R0 + R) / 2)));
+const zoomAt = (t) => 1 + (ZMAX - 1) * (out3((t - (S1E - 2.4)) / 1.4) - inOut((t - (S2 - .8)) / .9));
+
+const $ = (id) => document.getElementById(id);
+const bulbs = [...document.querySelectorAll('.bulb')];
+const base = window.render;
+window.render = (t) => {
+  base(t);
+  const th = theta(t), z = zoomAt(t);
+  $('rot').setAttribute('transform', `rotate(${th.toFixed(4)})`);
+  // The bulbs chase round the ring, one in three lit.
+  const step = Math.floor(t * 7);
+  bulbs.forEach((b, k) => b.setAttribute('fill', (k + step) % 3 === 0 ? SUN : '#4A3D63'));
+  // Zoomed in, the wheel also slides down 150 px, so the rim clears the line at the top.
+  const dy = 150 * (z - 1) / (ZMAX - 1);
+  $('zoom').style.transform = `translateY(${dy.toFixed(2)}px) scale(${z.toFixed(4)})`;
+  // The pointer: each peg pushes it in the last 4° before passing it, then it snaps back.
+  const ahead = PA - mod(th - PA / 2, PA), push = ahead < 4 ? 1 - ahead / 4 : 0;
+  $('ptr').style.transform = `translateY(${dy.toFixed(2)}px) rotate(${(-20 * push).toFixed(2)}deg)`;
+  // The slot under the pointer, outlined once the wheel stops.
+  const j = Math.floor(mod(-th, 360) / W);
+  $('hit').setAttribute('d', wedge(j * W, j * W + W, R0, R));
+  $('hit').setAttribute('opacity', (clamp((t - S1E) / .3) * (1 - clamp((t - (S2 - .3)) / .3)) + clamp((t - S2E) / .3)).toFixed(3));
+  // Legend and source under the wheel: away while the wheel is zoomed in.
+  const away = clamp((t - (S1E - 2.4)) / .3) - clamp((t - (S2 + .15)) / .4), shown = clamp((t - 1) / .5) * (1 - clamp((t - OUT_W) / .35));
+  $('legend').style.opacity = $('rsrc').style.opacity = (shown * (1 - away)).toFixed(3);
+  // The fast-forward counter.
+  const turn = t < S2 ? 1 : Math.min(N, 1 + Math.ceil((N - 1) * clamp((t - S2) / (S2E - S2 - .25))));
+  $('cnt').innerHTML = `Tour <span class="gc">${nb(turn)}</span> / ${nb(N)}`;
+};
 window.render(0);
 </script></body></html>
