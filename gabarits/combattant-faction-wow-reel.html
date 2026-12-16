@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ choisis ta faction Warcraft</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Choisis ton combattant", World of Warcraft TCG edition (06/01/2027, 18:00):
+// the Alliance or the Horde? Copied from combattant-dragonball-reel.html. Four
+// leaders of the two factions, as a fighting-game select screen, in mirrored
+// pairs (a human and an orc, a night elf and a blood elf): the cursor stops on
+// each one in turn, its card fills the preview, then the question.
+// Everything on the slides is read on the cards themselves (type line, set
+// line and copyright year), checked on 16/12/2026:
+// - King Varian Wrynn, Ally, Human Warrior King, Scourgewar 144/270, ©2009.
+// - Thrall, Warchief of the Horde, Ally, Orc Shaman, Class Promo 10/13, ©2011
+//   (the app's catalogue files it under Icecrown: the card says Class Promo).
+// - High Priestess Tyrande Whisperwind, Ally, Night Elf Priest, Through the
+//   Dark Portal 167/319, ©2007.
+// - Lor'themar Theron, Ally, Blood Elf Paladin, Fires of Outland 171/246, ©2007.
+// Scans: warcraft.wiki.gg (Varian, Thrall, Tyrande, 745 x 1040) and the app's
+// catalogue copy of the warcraft.wiki.gg scan (Lor'themar, 600 x 838), fetched
+// with the Image workflow on 16/12/2026. None of these four cards was in the
+// Warcraft posts of 26/12 (Plus cher ou moins cher ?) or 04/01 and 09/01.
+// The cards keep their English names, as printed on these scans (English editions).
+window.PUB = '2027-01-06';
+const C = GAMES.wow[1];
+const ALLY = '#4F8FE8', HORDE = '#E5484D';
+// [image, short name, card name, faction, faction colour, race and class, set line]
+const FIGHTERS = [
+  ['wowf-varian2.png', 'Varian', 'King Varian Wrynn', 'Alliance', ALLY, 'Humain,<br>guerrier et roi', 'Scourgewar, 2009'],
+  ['wowf-thrall3.png', 'Thrall', 'Thrall, Warchief of the Horde', 'Horde', HORDE, 'Orc,<br>chaman', 'Promo de classe, 2011'],
+  ['wowf-tyrande.png', 'Tyrande', 'High Priestess Tyrande<br>Whisperwind', 'Alliance', ALLY, 'Elfe de la nuit,<br>prêtresse', 'Through the Dark Portal, 2007'],
+  ['wowfa-lorthemar.jpg', 'Lor’themar', 'Lor’themar Theron', 'Horde', HORDE, 'Elfe de sang,<br>paladin', 'Fires of Outland, 2007'],
+];
+const S0 = 1.4, D = 2.6, ASK = S0 + FIGHTERS.length * D + .1, OUT = ASK + 3.4;
+const RW = 200, RH = 280, RY = 1150, RX = (i) => 70 + i * 245;
+
+// The preview: the hovered leader's card in large, its faction, race and class.
+const preview = ([img, name, full, fac, fc, kind, set], k) => {
+  const s = S0 + k * D, o = s + D - .05;
+  return `${card(`assets/${img}`, 90, 420, 440, -3, 3, { h: 614, attrs: A(s, o, -3) })}
+  <div class="abs" style="left:590px;top:440px;width:440px" ${A(s + .15, o, 0, 'rise')}>
+    <div class="lab" style="font-size:30px;letter-spacing:6px;color:${fc}">${fac.toUpperCase()}</div>
+    <div class="h" style="font-size:${name.length > 7 ? 80 : 96}px;margin-top:14px;white-space:nowrap">${name}</div>
+    <div class="ui" style="font-size:36px;line-height:1.3;margin-top:24px;color:rgba(245,242,251,.9)">${kind}</div>
+    <div class="mut" style="font-weight:600;font-size:26px;line-height:1.3;margin-top:26px">${full}<br>${set}</div></div>`;
+};
+// The roster: the four leaders, always there; a bar in the faction colour
+// under each, and the cursor frames the current one.
+const roster = FIGHTERS.map(([img, name, , , fc], i) => `${card(`assets/${img}`, RX(i), RY, RW, 0, 2, { h: RH, attrs: A(.5 + i * .1, null, 0) })}
+  <div class="abs ui" style="left:${RX(i) - 20}px;top:${RY + RH + 26}px;width:${RW + 40}px;text-align:center;font-size:30px;white-space:nowrap" ${A(.6 + i * .1, null, 0, 'rise')}>${name}</div>
+  <div class="abs" style="left:${RX(i) + RW / 2 - 40}px;top:${RY + RH + 76}px;width:80px;height:12px;border-radius:6px;background:${fc}" ${A(.6 + i * .1, null, 0, 'fade')}></div>`).join('');
+const cursor = FIGHTERS.map((_, k) => `<div class="abs" style="left:${RX(k) - 22}px;top:${RY - 22}px;width:${RW + 44}px;height:${RH + 44}px;border:10px solid ${C};border-radius:30px;z-index:1" ${A(S0 + k * D, S0 + (k + 1) * D - .05, 0, 'fade')}>
+  <div class="ui" style="position:absolute;left:-18px;top:-34px;background:${VIOLET};color:#fff;border:5px solid ${INK};border-radius:16px;padding:2px 14px;font-size:28px;box-shadow:6px 6px 0 ${SHADOW}">P1</div></div>`).join('');
+
+reel(`${ghosts([[960, 870, 70, 6], [950, 1700, 70, -8]])}
+  ${reelPath('M-20 1840 C160 1790 300 1890 520 1850 S860 1780 1100 1820')}
+  ${head('CHOISIS TON COMBATTANT', 'wow', 'JCC World of Warcraft')}
+  <div class="abs h" style="left:70px;top:190px;width:940px;font-size:84px" ${A(.2, OUT, 0, 'rise')}>Pour la gloire de…<br><span style="color:${ALLY}">l’Alliance</span> ou <span style="color:${HORDE}">la Horde</span>&nbsp;?</div>
+  ${FIGHTERS.map(preview).join('')}
+  ${roster}${cursor}
+  ${st(120, 560, 840, 200, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:88px;color:${DARK}">Tu choisis qui ?</div>`, { fill: C, r: -2, z: 6, attrs: A(ASK, OUT, -2) })}
+  <div class="abs mut" style="left:0;top:820px;width:1080px;text-align:center;font-weight:600;font-size:40px" ${A(ASK + .5, OUT, 0, 'rise')}>Alliance ou Horde, réponds en commentaire</div>
+  <div class="abs" style="left:70px;right:70px;top:1620px;text-align:center;font-family:Exo;font-size:22px;line-height:1.35;color:rgba(255,255,255,.45)" ${A(.6, OUT, 0, 'fade')}>JCC World of Warcraft, cartes en version anglaise. Races, classes, sets et années&nbsp;: lus sur les cartes. Images des cartes&nbsp;: warcraft.wiki.gg. © Blizzard Entertainment.</div>
+  <div class="abs h" style="left:0;top:500px;width:1080px;text-align:center;font-size:88px" ${A(OUT + .2, null, 0, 'rise')}>Suis la cote<br><span style="color:${C}">de tes cartes Warcraft.</span></div>
+  <div ${A(OUT + .7, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, OUT + 3.6);
+</script></body></html>

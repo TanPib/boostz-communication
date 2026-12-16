@@ -16,6 +16,7 @@ ALL = 'PLMOYDSW'
 # Games and photo credits of the posts already scheduled, by publication date.
 # Add an entry for every new post.
 POSTS = {  # date: (IPs, photo credit or '')
+ '2027-01-08': ('Y', "Images des cartes : TCGplayer."),
  '2027-01-11': ('M', "Photos des produits : TCGplayer. Marvel Super Heroes : © MARVEL."),
  '2027-01-07-2': ('M', "Images des cartes : Scryfall."),
  '2027-01-06-2': ('W', "Images des cartes : warcraft.wiki.gg."),
