@@ -195,6 +195,12 @@ const HOOKS = {
     ${card('assets/carte-pikachu-ex-me025-276.png', 350, 650, 380, -3, 3, { h: 522, attrs: 'data-pop="1.06"' })}
     ${price(260, 1230, 560, eur(830.74), DONE, 3, 92)}`,
   // Le classeur à thème, page Glace (02/01/2027, classeur-glace-reel.html): the Reel's own ground and icons.
+  // Le classeur à thème, page Saint-Valentin (11/02/2027, classeur-saint-valentin-reel.html): the Reel's own ground, its heart drawn here (not in ICONS).
+  'classeursaintvalentin': `<svg class="abs" width="1080" height="1920" style="left:0;top:0"><defs><linearGradient id="clsvbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A0F22"/><stop offset=".52" stop-color="#131020"/><stop offset="1" stop-color="#221026"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#clsvbg)"/></svg>
+    <svg class="abs deco" width="120" height="120" viewBox="0 0 100 100" style="left:70px;top:120px;overflow:visible;transform:rotate(-8deg);filter:drop-shadow(8px 8px 0 ${SHADOW});z-index:1"><g stroke="${INK}" stroke-width="5" stroke-linejoin="round"><path d="M50 88 C18 64 6 46 10 30 C14 14 34 8 50 26 C66 8 86 14 90 30 C94 46 82 64 50 88 Z" fill="#FF8FB8"/><path d="M26 30 C28 22 34 20 38 22" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/></g></svg>
+    ${deco([['etincelle', 900, 150, 100, 10]])}${kick('LE CLASSEUR À THÈME', '#FF8FB8')}${big(380, 'Page <span style="color:#FF8FB8;white-space:nowrap">Saint&#8209;Valentin</span>', 100)}<div class="abs mut pop" style="left:0;top:540px;width:1080px;text-align:center;font-weight:600;font-size:40px">9 cartes en cœurs et en fleurs, 4 jeux.</div>
+    ${card('assets/sv-lo-reine-coeur-192.jpg', 120, 800, 330, -9, 2, { h: 460, attrs: 'data-pop="1.06"' })}${card('assets/sv-pk-en-sv2-47.png', 630, 800, 330, 9, 2, { h: 460, attrs: 'data-pop="1.06"' })}
+    ${card('assets/sv-pk-en-sv6-180.png', 360, 740, 360, -1, 3, { h: 502, attrs: 'data-pop="1.08"' })}${mark}`,
   'classeurglace': `<svg class="abs" width="1080" height="1920" style="left:0;top:0"><defs><linearGradient id="clgbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A1B30"/><stop offset=".52" stop-color="#131020"/><stop offset="1" stop-color="#0C2233"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#clgbg)"/></svg>
     ${deco([['flocon', 70, 120, 120, -6], ['etincelle', 900, 150, 100, 10]])}${kick('LE CLASSEUR À THÈME', '#A8DDF5')}${big(380, 'Page <span style="color:#A8DDF5">Glace</span>', 130)}<div class="abs mut pop" style="left:0;top:570px;width:1080px;text-align:center;font-weight:600;font-size:40px">9 cartes gelées, 4 jeux.</div>
     ${card('assets/glace-givrali-gx-sm5-141.png', 120, 800, 330, -9, 2, { h: 454, attrs: 'data-pop="1.06"' })}${card('assets/glace-baojian-ex-sv02-261.png', 630, 800, 330, 9, 2, { h: 454, attrs: 'data-pop="1.06"' })}
@@ -246,6 +252,17 @@ const HOOKS = {
     <img class="abs pop" src="assets/types-bonhommes-noel.png" style="left:0;top:820px;width:1080px">${mark}`,
   // Fonction à la loupe, l'alerte de prix (28/12/2026, fonction-alerte-reel.html): the real home
   // screenshot with its « Alertes » tile ringed, and the threshold as a price sticker.
+  // Fonction à la loupe, ta collection Star Wars Unlimited (02/02/2027, 18:00, fonction-collection-swu-reel.html):
+  // the Showcase Yoda of the Reel with the spread of its three versions' cotes (app, 15/12/2026).
+  'collection-swu': `${kick('FONCTION À LA LOUPE · STAR WARS UNLIMITED', GAMES.starwarsunlimited[1])}${big(340, 'Le même Yoda,<br><span style="color:' + GAMES.starwarsunlimited[1] + '">trois cotes.</span>', 112)}
+    <div class="abs pop" style="left:110px;top:680px;width:860px;height:616px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-2deg);background:#000"><img src="assets/fcs-yoda-sc-en.png" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+    ${price(70, 1350, 280, '0,18 €', GAMES.starwarsunlimited[1], -3, 70)}${price(385, 1350, 280, '0,75 €', GAMES.starwarsunlimited[1], 2, 70)}${price(700, 1350, 310, '185,70 €', SUN, -2, 70)}${mark}`,
+  // Thème, Yu-Gi-Oh! a 28 ans (04/02/2027, 18:00, theme-yugioh-28-ans-reel.html): the Vol.1
+  // poster of 1999 announcing the 4 February release (Yugipedia), and the date.
+  'yugioh-28-ans': `${kick('YU-GI-OH! · 04/02/1999', GAMES.yugioh[1])}${big(340, 'Yu-Gi-Oh!<br><span style="color:' + GAMES.yugioh[1] + '">a 28 ans.</span>', 140)}
+    <div class="abs pop" style="left:170px;top:690px;width:340px;height:${Math.round(340 * 1127 / 416)}px;border:8px solid ${INK};border-radius:24px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-3deg);background:#fff"><img src="assets/ygo28-poster.png" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+    <div class="abs pop" style="left:590px;top:760px;width:340px;height:${Math.round(340 * 580 / 400)}px;border:8px solid ${INK};border-radius:20px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(4deg);background:#000"><img src="assets/ygo28-gaia.jpg" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+    ${price(560, 1330, 420, '1999', GAMES.yugioh[1], 3, 96)}`,
   'alerte': `${kick('FONCTION À LA LOUPE · L’ALERTE DE PRIX')}${big(350, 'Sa cote bouge&nbsp;?<br><span class="acc">Tu es prévenu.</span>', 112)}
     <div class="abs pop" style="left:300px;top:660px;width:480px;height:820px;border-radius:53px;background:#131020;border:8px solid ${INK};box-shadow:14px 14px 0 ${SHADOW};overflow:hidden;transform:rotate(-2deg)"><img src="shots/app-accueil.jpg" style="width:100%;display:block">
       <div style="position:absolute;left:152px;top:404px;width:166px;height:106px;border:9px solid ${SUN};border-radius:30px"></div></div>
@@ -271,6 +288,11 @@ const HOOKS = {
     ${price(250, 1300, 580, 'Étape 1 · Légende', '#F5C93B', 3, 60)}`,
   // Zoom mystère n° 6 (Lorcana, Elsa, Esprit de l'hiver, 23/01/2027) and n° 7 (Yu-Gi-Oh!,
   // Magicien Sombre 25TH-FR001, 31/01/2027): the Légende step of each Reel, same scan, zoom and point.
+  // Zoom mystère n° 8 (Star Wars Unlimited, Dark Vador, leader 010 d'Étincelle de Rébellion, 12/02/2027):
+  // the Légende step of the Reel, same scan, zoom (3.4) and point (.12, .68).
+  'zoom-vador': `${kick('ZOOM MYSTÈRE · ÉPISODE 8', GAMES.starwarsunlimited[1])}${big(330, 'Tu la trouves<br><span style="color:' + GAMES.starwarsunlimited[1] + '">à quelle étape&nbsp;?</span>', 108)}
+    <div class="abs pop" style="left:110px;top:650px;width:860px;height:617px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-2deg);background:#000"><img src="assets/zm-swu-vador-sor-010-swudb.png" style="position:absolute;left:0px;top:-1118px;width:2924px;height:2098px"></div>
+    ${price(250, 1300, 580, 'Étape 1 · Légende', '#F5C93B', 3, 60)}`,
   'zoom-elsa': `${kick('ZOOM MYSTÈRE · ÉPISODE 6', GAMES.lorcana[1])}${big(330, 'Tu la trouves<br><span style="color:' + GAMES.lorcana[1] + '">à quelle étape&nbsp;?</span>', 108)}
     <div class="abs pop" style="left:290px;top:640px;width:500px;height:700px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-2deg);background:#000"><img src="assets/zm-lor-elsa-tfc-207-fr.jpg" style="position:absolute;left:-1298px;top:-554px;width:1800px;height:2511px"></div>
     ${price(250, 1290, 580, 'Étape 1 · Légende', '#F5C93B', 3, 60)}`,

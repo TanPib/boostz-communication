@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ une carte, deux époques : Luke Skywalker</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// "Une carte, deux époques" (type 38), episode 1 (thu. 28/01/2027, 18:00): one
+// character, his first trading card game card and a much later one, side by
+// side, then what changed (the image, the rarity, the format) and the price of
+// each where a dated source exists. Four slides: cover, face to face, what
+// changed, the prices with the closing.
+// To make another episode: copy this page and change only the EP block below
+// (two cards, three "what changed" rows, two prices, the sources). Each card
+// gives its scan's size (iw, ih): a landscape card (an SWU leader side) is
+// drawn landscape, a portrait one portrait, and the layout follows. A price
+// can be null: the slide then says there is no reliable price.
+//
+// Episode 1, Luke Skywalker, both cards in their English version:
+// - 1995: Star Wars Customizable Card Game (Decipher), Premiere, Limited
+//   printing (black border; the later Unlimited printing has white borders),
+//   released in December 1995 (Wikipedia « Star Wars Customizable Card Game »,
+//   hobbyDB and swholonet « Premiere Limited », PriceCharting release date
+//   01/12/1995). Light Side character, rarity R1 (the Players Committee card
+//   data, github.com/swccgpc/swccg-card-json, Light.json, card 1_19). The image
+//   is a photo from A New Hope: the Premiere set drew on the first film, with
+//   movie stills and publicity photos rather than painted art (Wikipedia;
+//   cardgamer.com « Reshuffle: The History Of Star Wars Card Games »).
+//   Photo of a real Limited copy: PriceCharting's product image (1200 x 1600),
+//   straightened and cropped to the card (de-luke-decipher-1995-carte.jpg).
+//   Price: PriceCharting, console « Star Wars CCG Premiere Limited », product
+//   « Luke Skywalker », ungraded 59.94 $, saved on 16/12/2026 at 17:12 UTC
+//   (donnees/pages/pc-swccg-premiere-limited.json); its priceChange (+39.95 $,
+//   +199.8 %) means the previous value was 19.99 $: few sales, a volatile price.
+// - 2024: Star Wars Unlimited (Fantasy Flight Games), Spark of Rebellion /
+//   Étincelle de Rébellion (08/03/2024), leader 005/252 « Luke Skywalker, Ami
+//   Fidèle » (French name from the app's catalogue), rarity Special (S, the
+//   starter deck rarity: swu-db.com; cardgamer.com « Star Wars Unlimited Card
+//   Rarities Explained »), illustrated by Borja Pindado, double-sided: leader
+//   side, then unit side once deployed (api.swu-db.com/cards/sor/5, saved in
+//   donnees/pages/swudbapi-sor-005.json, and the printed card). Scans:
+//   swu-db.com, 1560 x 1120 (leader side) and 1120 x 1560 (unit side).
+//   Price: the app's CardPrice (game starwarsunlimited, language '' =
+//   TCGplayer market price of the English normal card, product 540380),
+//   3.82 € = 4.10 $ converted by the app at the ECB rate of 15/12/2026
+//   (0.93171), updated on 15/12/2026 at 23:26 UTC; read on 16/12/2026.
+window.PUB = '2027-01-28';
+const DAY = '2026-12-16', [RDAY] = tauxDu(DAY);
+const frd = (d) => d.split('-').reverse().join('/');
+const EP = {
+  game: 'starwarsunlimited',
+  who: 'Luke Skywalker',
+  title: 'Luke Skywalker,<br><span class="gc">de 1995 à 2024.</span>',
+  sub: 'Sa première carte de TCG, en 1995,<br>puis son leader du premier set Star Wars Unlimited.',
+  a: {
+    year: '1995', img: 'assets/de-luke-decipher-1995-carte.jpg', iw: 1000, ih: 1397,
+    game: 'Star Wars Customizable Card Game', maker: 'Decipher',
+    lines: ['Premiere, 1er tirage (bord noir)', 'Sortie en décembre 1995', 'Carte en anglais'],
+    art: [170, 410, 640, 480], // the face, in the scan's pixels (4:3)
+  },
+  b: {
+    year: '2024', img: 'assets/pano-swudb-sor-005.png', iw: 1560, ih: 1120,
+    back: 'assets/carte-luke-skywalker-sor-005.png', biw: 1120, bih: 1560,
+    game: 'Star Wars Unlimited', maker: 'Fantasy Flight Games',
+    lines: ['Étincelle de Rébellion, n° 005/252', 'Sortie le 08/03/2024', 'Carte en anglais'],
+    art: [220, 228, 720, 540], // from the unit side, 4:3
+  },
+  // What changed: label, then the 1995 card and the 2024 one.
+  changes: [
+    ['L’IMAGE', 'Une photo du film <b>Un nouvel espoir</b> (1977).', 'Une illustration dessinée par <b>Borja&nbsp;Pindado</b>.'],
+    ['LA RARETÉ', '<b>Rare</b> (R1).', '<b>Spéciale</b> (S)&nbsp;: la rareté des cartes des decks de démarrage.'],
+    ['LE FORMAT', 'Une seule face, au <b>bord noir</b> du premier tirage (blanc&nbsp;ensuite).', '<b>Recto verso</b>&nbsp;: côté leader, puis côté unité une fois déployé.'],
+  ],
+  // Prices: eur, the original amount, its source line; null when no reliable price exists.
+  pa: { eur: eurDu(59.94, DAY), orig: '59,94 $', tag: 'non gradée', lang: 'en anglais',
+    src: `estimation PriceCharting d’après les ventes conclues, relevée le 16/12/2026, convertie au taux BCE du ${frd(RDAY)}`,
+    warn: 'Peu de ventes&nbsp;: cette cote a triplé à son dernier relevé (19,99&nbsp;$ avant).' },
+  pb: { eur: 3.82, orig: '4,10 $', tag: 'version normale', lang: 'en anglais',
+    src: 'cote de l’appli BoostZ (prix de marché TCGplayer du 15/12/2026, converti par l’appli au taux BCE du 15/12)' },
+  srcFacts: 'Sources&nbsp;: Wikipedia («&nbsp;Star Wars Customizable Card Game&nbsp;»), données de cartes du Players Committee (swccgpc), swu&#8209;db.com, cardgamer.com, relevés le 16/12/2026.',
+  srcImg: 'Photo de la carte de 1995&nbsp;: PriceCharting. Scans de 2024&nbsp;: swu&#8209;db.com. Star Wars&nbsp;: ©&nbsp;&amp;&nbsp;™ Lucasfilm Ltd. Cartes ©&nbsp;1995 Decipher Inc. et Fantasy Flight Games.',
+  ask: 'Et toi, tu préfères laquelle&nbsp;? Dis-le en&nbsp;commentaire.',
+};
+
+const G = EP.game, GC = GAMES[G][1];
+document.head.insertAdjacentHTML('beforeend', `<style>.gc{color:${GC}} .chg b{font-family:Poppins;font-weight:700;color:${GC}}</style>`);
+const money = (v) => v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €';
+const ratio = (a, b) => (Math.round(a / b * 10) / 10).toFixed(1).replace('.', ',');
+// A scan at its own aspect: width w, height from the scan's size.
+const scan = (c, x, y, w, r = 0, z = 2, img = c.img, iw = c.iw, ih = c.ih) => card(img, x, y, w, r, z, { h: Math.round(w * ih / iw) });
+// A region of a scan [cx, cy, cw, ch] filling a w x h frame (never redrawn).
+const crop = (img, iw, [cx, cy, cw, ch], x, y, w, r = 0) => { const s = w / cw, h = Math.round(ch * s);
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border:8px solid ${INK};border-radius:28px;box-shadow:14px 14px 0 ${SHADOW};transform:rotate(${r}deg);overflow:hidden;z-index:2;background:url(${img}) ${-cx * s}px ${-cy * s}px/${iw * s}px auto no-repeat"></div>`; };
+const year = (t, x, y, w, color, r = 0) => `<div class="abs h" style="left:${x}px;top:${y}px;width:${w}px;text-align:center;font-size:72px;color:${color};transform:rotate(${r}deg);z-index:4">${t}</div>`;
+const flat = (html) => html.replace('class="st" style="', 'class="st" style="position:relative;flex:none;');
+
+// Slide 1: the two cards. A landscape card sits a little lower so both centres line up.
+const coverCards = () => {
+  const aw = 360, ah = Math.round(aw * EP.a.ih / EP.a.iw);
+  const land = EP.b.iw > EP.b.ih, bw = land ? 520 : 360, bh = Math.round(bw * EP.b.ih / EP.b.iw);
+  const top = 300, cy = top + ah / 2;
+  return `${scan(EP.a, 90, top, aw, -6, 3)}${scan(EP.b, 1080 - 70 - bw, Math.round(cy - bh / 2), bw, 5, 2)}
+    ${year(EP.a.year, 90, 190, aw, VSOFT, -4)}${year(EP.b.year, 1080 - 70 - bw, Math.round(cy - bh / 2) - 110, bw, GC, 3)}`;
+};
+// Slide 2: one column per card, its identity under it.
+const ident = (c, x, w, color) => `<div class="abs" style="left:${x}px;top:830px;width:${w}px">
+  <div class="h" style="font-size:64px;color:${color}">${c.year}</div>
+  <div class="ui" style="font-size:31px;line-height:1.18;margin-top:10px;min-height:74px">${c.game}</div>
+  <div class="lab" style="font-size:20px;letter-spacing:3px;color:${color};margin-top:8px">${c.maker.toUpperCase()}</div>
+  ${c.lines.map((l) => `<div style="font-weight:600;font-size:26px;line-height:1.3;color:rgba(245,242,251,.82);margin-top:8px">${l}</div>`).join('')}</div>`;
+const faceCards = () => {
+  const aw = 400, ah = Math.round(aw * EP.a.ih / EP.a.iw);
+  const land = EP.b.iw > EP.b.ih, bw = land ? 480 : 400, bh = Math.round(bw * EP.b.ih / EP.b.iw);
+  const top = 230, cy = top + ah / 2;
+  return `${scan(EP.a, 70, top, aw, -3, 3)}${scan(EP.b, 1080 - 70 - bw, Math.round(cy - bh / 2), bw, 3, 2)}
+    ${disc(486, top + ah - 86, 110, VIOLET, `<div class="h" style="font-size:38px;color:#fff">VS</div>`, -6)}
+    ${ident(EP.a, 70, 440, VSOFT)}${ident(EP.b, 1080 - 70 - 440, 440, GC)}`;
+};
+// Slide 3: the two faces, then the rows.
+const changeRow = ([label, a, b], y) => `<div class="abs chg" style="left:70px;top:${y}px;width:940px">
+  <div class="lab" style="font-size:22px;letter-spacing:5px;color:${GC}">${label}</div>
+  <div style="display:flex;gap:40px;margin-top:10px">
+    <div style="width:450px;font-weight:600;font-size:29px;line-height:1.3;color:rgba(245,242,251,.85)">${a}</div>
+    <div style="width:450px;font-weight:600;font-size:29px;line-height:1.3;color:#fff">${b}</div></div></div>`;
+// Slide 4: a price sticker, or the note that no reliable price exists.
+const priceBox = (c, p, x, fill, r) => st(x, 700, 450, 210, p
+  ? `<div style="padding:24px 30px;color:${DARK}"><div class="lab" style="font-size:20px;letter-spacing:3px">${c.year} · ${p.tag.toUpperCase()}</div><div class="h" style="font-size:72px;margin-top:8px;white-space:nowrap">${money(p.eur)}</div><div class="ui" style="font-weight:600;font-size:22px;margin-top:4px">${p.orig} · ${p.lang}</div></div>`
+  : `<div style="padding:24px 30px;color:${DARK}"><div class="lab" style="font-size:20px;letter-spacing:3px">${c.year}</div><div class="ui" style="font-size:30px;line-height:1.25;margin-top:10px">Pas de cote fiable&nbsp;: trop peu de ventes datées.</div></div>`,
+  { fill, r, z: 3 });
+
+carousel([
+  ['1-couverture', `${ghosts([[56, 890, 56, -8]])}${track(0, 1180, .2)}${head('UNE CARTE, DEUX ÉPOQUES', G, EP.who)}
+    ${coverCards()}
+    <div class="abs h" style="left:70px;top:860px;width:940px;text-align:center;font-size:76px;line-height:1.06">${EP.title}</div>
+    <div class="abs mut" style="left:0;top:1045px;width:1080px;text-align:center;font-weight:600;font-size:31px;line-height:1.35">${EP.sub}</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ['2-face-a-face', `${track(1, 168, .08)}${head('FACE À FACE', G, 'Une carte, deux époques')}
+    ${faceCards()}
+    ${src(`${EP.srcFacts} ${EP.srcImg}`)}`],
+  ['3-ce-qui-a-change', `${track(2, 1158, .06)}${head('CE QUI A CHANGÉ', G, 'Une carte, deux époques')}
+    ${crop(EP.a.img, EP.a.iw, EP.a.art, 70, 170, 450, -2)}${crop(EP.b.back || EP.b.img, EP.b.biw || EP.b.iw, EP.b.art, 560, 170, 450, 2)}
+    ${year(EP.a.year, 70, 520, 450, VSOFT, 0).replace('font-size:72px', 'font-size:58px')}${year(EP.b.year, 560, 520, 450, GC, 0).replace('font-size:72px', 'font-size:58px')}
+    ${EP.changes.map((c, i) => changeRow(c, 620 + i * 170)).join('')}
+    ${src(`${EP.srcFacts} ${EP.srcImg}`)}`],
+  ['4-la-cote', `${track(3, 652, .05)}${head('LA COTE', G, 'Une carte, deux époques')}
+    <div class="abs h" style="left:70px;top:160px;width:940px;font-size:80px">Laquelle vaut <span class="gc">le plus&nbsp;?</span></div>
+    ${scan(EP.a, 160, 285, 225, -5, 2)}${EP.b.back ? scan(EP.b, 695, 285, 225, 5, 2, EP.b.back, EP.b.biw, EP.b.bih) : scan(EP.b, 695, 285, 225, 5, 2)}
+    ${EP.pa && EP.pb ? disc(450, 360, 180, DONE, `<div style="text-align:center;color:${DARK}"><div class="h" style="font-size:60px;line-height:1">×${ratio(EP.pa.eur, EP.pb.eur)}</div><div class="ui" style="font-size:20px;line-height:1.1;margin-top:4px">pour la carte<br>de ${EP.pa.eur > EP.pb.eur ? EP.a.year : EP.b.year}</div></div>`, -6) : ''}
+    ${priceBox(EP.a, EP.pa, 70, PINK, -2)}${priceBox(EP.b, EP.pb, 560, GC, 2)}
+    ${EP.pa && EP.pa.warn ? `<div class="abs" style="left:70px;top:945px;width:940px;font-weight:600;font-size:25px;line-height:1.3;color:rgba(245,242,251,.78)">${EP.pa.warn}</div>` : ''}
+    <div class="abs ui" style="left:70px;top:1010px;width:940px;text-align:center;font-size:31px;color:${GC}">${EP.ask}</div>
+    <div class="abs" style="left:70px;top:1090px;display:flex;align-items:center;gap:26px">${wordmark(62)}<div><div class="mut" style="font-weight:600;font-size:26px">${TAGLINE()}</div><div class="ui" style="font-size:26px;color:${VSOFT};margin-top:2px">${CALL()}</div></div></div>
+    ${src(`${EP.a.year}&nbsp;: ${EP.pa ? EP.pa.src : 'aucune cote datée'}. ${EP.b.year}&nbsp;: ${EP.pb ? EP.pb.src : 'aucune cote datée'}. ${EP.srcImg}`)}`],
+]);
+</script></body></html>

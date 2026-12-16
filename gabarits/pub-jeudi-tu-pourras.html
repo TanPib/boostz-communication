@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ jeudi tu pourras</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-01-12';
+// Pub BoostZ (tue. 12/01/2027, 10:00, two days before the launch of thu.
+// 14/01): « Jeudi, tu pourras… », one real thing the app does per slide, each
+// on a real capture of the app. Captures, all from the beta, on a test or demo
+// account (the figures on them belong to that account, at that date, and each
+// slide says so):
+// - shots/app-ygo-impressions.jpg = releases/2026-09-23-impression (23/09/2026):
+//   the printings of a Blue-Eyes White Dragon, each with its code, rarity and cote;
+// - releases/2026-09-10-alertes.jpg (10/09/2026): « Mes alertes de prix », an
+//   alert on a Yu-Gi-Oh! booster (Duellistes Légendaires) and one on a Rayquaza;
+// - releases/2026-12-11-partage.jpg (11/12/2026): « Partager cette carte »;
+// - shots/app-missions.jpg (in this repo since 13/11/2026, so taken before the
+//   public beta): the daily missions; the 100 cap is missions.dailyCap in the
+//   app's server/src/config/economy.js and bounds the daily missions only.
+// The two release captures are copied to shots/app-alertes.jpg and
+// shots/app-partage.jpg. The features chosen differ from the posts around it (10/01 J-4: collection,
+// cotes by language, condition, trade; 14/01: vitrine, value, Invest', offer;
+// 15/01: look at the cote before opening). Offer figures: the launch offer of
+// CLAUDE.md (10 price alerts at a time without the Pass, 30 with it). No
+// Warcraft or Lorcana capture exists: those games appear as the app's card
+// backs on the last slide.
+const SHOTS = {
+  impressions: ['shots/app-ygo-impressions.jpg', 500, 667],
+  alertes: ['shots/app-alertes.jpg', 540, 305],
+  partage: ['shots/app-partage.jpg', 600, 1043],
+  missions: ['shots/app-missions.jpg', 585, 1266],
+};
+// A crop [x0, y0, x1, y1] of a capture (in its own pixels), drawn w px wide,
+// with optional yellow rings 'x0,y0,x1,y1;…' in capture pixels.
+const shot = (name, [x0, y0, x1, y1], x, y, w, r = 0, rings = '') => {
+  const [file, W, H] = SHOTS[name], k = w / (x1 - x0), h = Math.round((y1 - y0) * k);
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};z-index:3;background:#0B0812;box-sizing:content-box">
+    <img src="${file}" style="position:absolute;left:${-x0 * k}px;top:${-y0 * k}px;width:${W * k}px;height:${H * k}px;max-width:none">
+    ${rings.split(';').filter(Boolean).map((q) => { const [rx0, ry0, rx1, ry1] = q.split(',').map(Number); return `<div style="position:absolute;left:${(rx0 - x0) * k}px;top:${(ry0 - y0) * k}px;width:${(rx1 - rx0) * k}px;height:${(ry1 - ry0) * k}px;border:7px solid ${SUN};border-radius:22px;box-shadow:0 0 0 4px ${SHADOW}"></div>`; }).join('')}</div>`;
+};
+const note = (x, y, w, h, html, fill, r = 0, size = 38) => st(x, y, w, h, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 44px;font-size:${size}px;line-height:1.28;color:${DARK}">${html}</div>`, { fill, r, z: 5 });
+// « Jeudi, tu pourras… » in small, the thing itself in large.
+const promise = (html, size = 92) => `<div class="abs h" style="left:70px;top:160px;font-size:52px;color:${SUN}">Jeudi, tu pourras…</div>
+  <div class="abs h" style="left:70px;top:240px;width:940px;font-size:${size}px">${html}</div>`;
+const N = 4;
+const kick = (i) => `JEUDI 14 JANVIER · ${i}/${N}`;
+carousel([
+  ['1-couverture', `${track(0, 1130, .12)}${head('J-2', 'all')}
+    <div class="abs h" style="left:0;top:150px;width:1080px;text-align:center;font-size:132px">Jeudi,</div>
+    <div class="abs h" style="left:0;top:290px;width:1080px;text-align:center;font-size:112px;color:${SUN}">tu pourras…</div>
+    ${shot('impressions', [20, 200, 490, 610], 95, 520, 470, -5, '20,551,480,608')}
+    ${shot('partage', [0, 0, 600, 1043], 620, 470, 330, 6)}
+    <div class="abs mut" style="left:0;top:1170px;width:1080px;text-align:center;font-weight:600;font-size:36px">4&nbsp;choses que fait BoostZ, sur de vraies captures.</div>
+    <div class="abs" style="left:70px;top:1250px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1258px;font-size:30px">Swipe →</div>`],
+  ['2-impression', `${track(1, 1228, .06)}${head(kick(1), 'yugioh')}
+    ${promise(`choisir l’impression<br><span style="color:${SUN}">exacte de ta carte.</span>`)}
+    ${shot('impressions', [20, 200, 490, 610], 210, 475, 640, -1, '20,551,480,608')}
+    ${note(70, 1040, 940, 150, 'Son code, sa rareté, sa cote&nbsp;: ta carte vaut celle de ta&nbsp;version.', SUN, 1, 36)}
+    ${src('Capture de l’appli avant sa sortie (un Dragon Blanc aux Yeux Bleus, 23/09/2026, compte de test)&nbsp;: les cotes sont celles de ce jour-là.')}`],
+  ['3-alerte', `${track(2, 1228, .06)}${head(kick(2), 'yugioh')}
+    ${promise(`poser une alerte<br><span style="color:${SUN}">sur un booster.</span>`)}
+    ${shot('alertes', [0, 0, 540, 305], 90, 470, 900, -1, '8,120,532,198')}
+    ${note(70, 1035, 940, 160, 'L’écart, la hausse ou la baisse&nbsp;: tu choisis. 10&nbsp;alertes à la fois sans le Pass, 30&nbsp;avec.', SUN, 1, 36)}
+    ${src('Capture de l’appli avant sa sortie (10/09/2026, compte de test). Le nombre d’alertes&nbsp;: l’offre de lancement de BoostZ.')}`],
+  ['4-partage', `${track(3, 1228, .06)}${head(kick(3), 'all')}
+    ${promise(`montrer ta carte<br><span style="color:${SUN}">en une image.</span>`)}
+    ${shot('partage', [0, 0, 600, 1043], 110, 460, 420, -2)}
+    ${note(600, 560, 410, 470, 'Fond clair ou sombre, le verso, la cote si tu veux, puis WhatsApp, Discord ou un message.', SUN, 2, 36)}
+    ${src('Capture de l’appli pendant la bêta (un Dracaufeu ex, 11/12/2026, compte de test)&nbsp;: la cote est celle de ce jour-là.')}`],
+  ['5-missions', `${track(4, 1228, .06)}${head(kick(4), 'all')}
+    ${promise(`gagner des Boosties<br><span style="color:${SUN}">chaque jour.</span>`)}
+    ${shot('missions', [0, 70, 585, 690], 100, 470, 520, 2)}
+    ${note(660, 560, 350, 420, 'Chaque jour, des missions jusqu’à 100&nbsp;Boosties. Et&nbsp;d’autres chaque semaine.', SUN, -2, 36)}
+    ${src('Capture de l’appli avant sa sortie (prise au plus tard le 13/11/2026, compte de test). Les Boosties servent aux cosmétiques de ton profil.')}`],
+  ['6-fin', `${track(5, 1260, .3)}${head('J-2', 'all')}
+    <div class="abs h" style="left:0;top:180px;width:1080px;text-align:center;font-size:100px">Jeudi 14 janvier,<br><span style="color:${SUN}">8 jeux, une appli.</span></div>
+    <div class="abs" style="left:0;top:0;width:1080px;height:1350px">${ALL8.map((g, i) => back(g, 80 + i * 110, 470 + (i % 2) * 30, 150, -12 + i * 3.4, 2 + i)).join('')}</div>
+    ${closing(800)}`],
+]);
+</script></body></html>

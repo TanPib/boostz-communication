@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ protège ton deck Yu-Gi-Oh!</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-01-10';
+// Protège ta collection, Yu-Gi-Oh! episode (sun. 10/01/2027, 18:00): the card
+// size, the Japanese-size sleeve, double sleeving, the deck box and the binder
+// for a tournament deck. Drawn with the app's own Yu-Gi-Oh! card back, in the
+// Yu-Gi-Oh! colour; no product shown, no brand recommended. Sources read on
+// 16/12/2026:
+// - card size 59 x 86 mm against 63 x 88 mm (Magic, Pokémon, Lorcana), small or
+//   Japanese size sleeves, both layers small, standard 9-pocket side-loading
+//   binder: tcgstacked.com, « Yu-Gi-Oh! Sleeves and Card Sizes » (2026);
+// - sleeve sizes: gamegenic.com (Japanese size, 62 x 89 mm, for cards up to
+//   59 x 86 mm), ultimateguard.com (Precise-Fit Japanese size, 60 x 87 mm, an
+//   inner sleeve) - quoted as sizes, not as recommendations;
+// - tournament sleeves (KDE-E, Europe): yugioh-card.com/eu, « Tournament Policy
+//   ver. 2.2 – Updates and Changes » (12/05/2023): no sleeves too big for the
+//   cards, no toploader or hard case instead of sleeves, double sleeving means
+//   up to two sleeves per card, either one may be clear on both sides;
+// - deck sizes: Konami tournament policy (Main Deck 40 to 60, Side Deck 0 to
+//   15) and the official rules (Extra Deck up to 15);
+// - PVC-free pages: ultrapro.com, as in the base template.
+const YGO = GAMES.yugioh[1];
+// A Yu-Gi-Oh! back at its true proportions, k px per millimetre.
+const backMm = (game, x, y, wmm, hmm, k, r = 0, z = 2) => `<div class="abs" style="left:${x}px;top:${y}px;width:${wmm * k}px;height:${hmm * k}px;transform:rotate(${r}deg);border:6px solid ${INK};border-radius:${wmm * k * .06}px;overflow:hidden;box-shadow:12px 12px 0 ${SHADOW};z-index:${z}"><img src="assets/dos-${game}.svg" style="width:100%;height:100%;display:block;object-fit:cover"></div>`;
+// A sleeve outline around a card drawn at (x, y), pad px larger on each side.
+const sleeveAround = (x, y, w, h, pad, color, z, dash = false) => `<div class="abs" style="left:${x - pad}px;top:${y - pad}px;width:${w + 2 * pad}px;height:${h + 2 * pad}px;border:5px ${dash ? 'dashed' : 'solid'} ${color};border-radius:${18 + pad / 2}px;background:${color}22;z-index:${z}"></div>`;
+const tip = (y, h, text, fill, r = 1, size = 36) => st(70, y, 940, h, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 46px;font-size:${size}px;line-height:1.3;color:${DARK}">${text}</div>`, { fill, r, z: 3 });
+const lab = (x, y, text, color, size = 24, align = 'left', w = 0) => `<div class="abs lab" style="left:${x}px;top:${y}px;${w ? `width:${w}px;` : ''}text-align:${align};white-space:nowrap;font-size:${size}px;color:${color};z-index:9">${text}</div>`;
+// The cover (TanPib, 16/12/2026: protection at first glance): a sleeved card in
+// a rigid toploader, a binder page behind, a shield sticker.
+const shield = (x, y, s, fill, r = 0) => `<svg class="abs" width="${s}" height="${s * 1.12}" viewBox="0 0 100 112" style="left:${x}px;top:${y}px;overflow:visible;transform:rotate(${r}deg);filter:drop-shadow(12px 12px 0 ${SHADOW});z-index:6">
+  <path d="M50 5 L90 19 L90 52 Q90 86 50 106 Q10 86 10 52 L10 19 Z" fill="${fill}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M50 16 L80 26.5 L80 52 Q80 78 50 94 Z" fill="#fff" opacity=".22"/>
+  <path d="M31 55 L45 69 L71 41" fill="none" stroke="${DARK}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const toploader = (x, y, w, game, r) => { const h = w * 1.36, cw = w - 64, ch = cw * 1.4;
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);z-index:4">
+  <div class="abs" style="inset:0;border:6px solid ${INK};border-radius:22px;background:rgba(196,181,253,.20);box-shadow:14px 14px 0 ${SHADOW}"></div>
+  <div class="abs" style="left:${w / 2 - 34}px;top:-2px;width:68px;height:24px;border-radius:0 0 34px 34px;background:#131020;border:6px solid ${INK};border-top:none"></div>
+  <div class="abs" style="left:24px;top:30px;width:${cw + 16}px;height:${ch + 26}px;border:4px solid ${YGO};border-radius:14px;background:rgba(177,137,232,.18)"></div>
+  ${back(game, 32, 50, cw, 0, 2)}
+  <div class="abs" style="left:-6px;top:${h * .18}px;width:${w + 12}px;height:46px;background:rgba(255,255,255,.22);transform:rotate(-28deg);z-index:3"></div>
+  <div class="abs" style="left:-6px;top:${h * .18 + 64}px;width:${w + 12}px;height:16px;background:rgba(255,255,255,.18);transform:rotate(-28deg);z-index:3"></div></div>`; };
+const binderPage = (x, y, w, n, r, gap = 12, cardW = 0) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;padding:20px 20px 20px 54px;border:6px solid ${INK};border-radius:26px;background:#1D1730;box-shadow:14px 14px 0 ${SHADOW};display:grid;grid-template-columns:repeat(3,1fr);gap:${gap}px;transform:rotate(${r}deg);z-index:2">
+  ${[0, 1, 2].map((i) => `<div class="abs" style="left:18px;top:${70 + i * ((w * 1.25 - 140) / 2)}px;width:20px;height:20px;border-radius:50%;background:#131020;border:4px solid ${INK}"></div>`).join('')}
+  ${Array.from({ length: n }, (_, i) => `<div style="aspect-ratio:.714;border-radius:10px;border:3px solid rgba(255,255,255,.55);position:relative;overflow:hidden">${cardW ? `<img src="assets/dos-yugioh.svg" style="position:absolute;left:${[6, 10, 4, 12, 6, 9, 3, 11, 7][i]}%;top:${[4, 9, 11, 3, 8, 5, 10, 6, 2][i]}%;width:${cardW}%;height:${cardW * 1.035}%;object-fit:cover;border-radius:6px;display:block">` : '<img src="assets/dos-yugioh.svg" style="width:100%;height:100%;object-fit:cover;display:block">'}</div>`).join('')}</div>`;
+const SRC_TAILLE = 'Sources : tcgstacked.com (« Yu-Gi-Oh! Sleeves and Card Sizes », 2026), gamegenic.com (pochettes Japanese size, 62 × 89 mm), relevé le 16/12/2026.';
+carousel([
+  ['1-couverture', `${track(0, 1140, .35)}${head('PROTÈGE TA COLLECTION', 'yugioh')}
+    ${binderPage(575, 205, 350, 9, 7)}
+    ${toploader(225, 175, 330, 'yugioh', -6)}
+    ${shield(455, 420, 200, YGO, 6)}
+    <div class="abs h" style="left:0;top:720px;width:1080px;text-align:center;font-size:104px">Ton deck Yu-Gi-Oh!,</div>
+    <div class="abs h" style="left:0;top:840px;width:1080px;text-align:center;font-size:88px;color:${YGO}">protège-le.</div>
+    <div class="abs mut" style="left:0;top:975px;width:1080px;text-align:center;font-weight:600;font-size:36px">Taille japonaise, double pochette, boîte, classeur.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ['2-la-taille', `${track(1, 1232, .08)}${head('1 · LA TAILLE', 'yugioh')}
+    <div class="abs h" style="left:70px;top:170px;font-size:96px">Plus petite<br><span style="color:${YGO}">que les autres.</span></div>
+    ${lab(130, 425, 'YU-GI-OH!', YGO, 26)}
+    ${backMm('yugioh', 130, 470, 59, 86, 4.6, 0, 3)}
+    <div class="abs h" style="left:130px;top:880px;width:${59 * 4.6}px;text-align:center;font-size:52px;color:${YGO}">59 × 86 mm</div>
+    ${lab(560, 427, 'POKÉMON, MAGIC, LORCANA', '#A8A2B8', 22)}
+    ${backMm('pokemon', 560, 462, 63, 88, 4.6, 0, 3)}
+    <div class="abs h mut" style="left:560px;top:880px;width:${63 * 4.6}px;text-align:center;font-size:52px">63 × 88 mm</div>
+    ${tip(985, 200, 'Il lui faut des pochettes à sa taille&nbsp;: dans une pochette standard, elle flotte.', YGO, -1)}
+    ${src(SRC_TAILLE)}`],
+  ['3-la-pochette', `${track(2, 1232, .08)}${head('2 · LA POCHETTE', 'yugioh')}
+    <div class="abs h" style="left:70px;top:170px;font-size:96px">Taille japonaise,<br><span style="color:${YGO}">62 × 89 mm.</span></div>
+    ${sleeveAround(160, 470, 59 * 4, 86 * 4, 12, DONE, 4)}${backMm('yugioh', 160, 470, 59, 86, 4, 0, 3)}
+    ${lab(124, 878, '✓ À SA TAILLE', DONE, 26, 'center', 308)}
+    ${sleeveAround(620, 470, 59 * 4, 86 * 4, 34, PINK, 4, true)}${backMm('yugioh', 628, 498, 59, 86, 4, 5, 3)}
+    ${lab(586, 878, '✗ TROP GRANDE', PINK, 26, 'center', 304)}
+    ${tip(940, 230, 'Cherche «&nbsp;Japanese size&nbsp;» ou «&nbsp;small size&nbsp;». En&nbsp;tournoi, une pochette trop grande est refusée&nbsp;: la carte y bouge.', YGO, 1, 34)}
+    ${src('Sources : gamegenic.com (pochettes Japanese size, 62 × 89 mm, pour cartes jusqu’à 59 × 86 mm), règlement des tournois Konami Europe (mise à jour 2.2 du 12/05/2023), relevé le 16/12/2026.')}`],
+  ['4-double-pochette', `${track(3, 1232, .08)}${head('3 · LA DOUBLE POCHETTE', 'yugioh')}
+    <div class="abs h" style="left:70px;top:170px;font-size:96px">Une ajustée,<br><span style="color:${YGO}">une japonaise.</span></div>
+    <div class="abs" style="left:150px;top:450px;width:${59 * 4.2}px;height:${86 * 4.2}px;transform:rotate(-3deg);z-index:2">
+      ${backMm('yugioh', 0, 0, 59, 86, 4.2, 0, 2)}
+      ${sleeveAround(0, 0, 59 * 4.2, 86 * 4.2, 8, VSOFT, 3)}
+      ${sleeveAround(0, 0, 59 * 4.2, 86 * 4.2, 26, YGO, 4)}</div>
+    <div class="abs" style="left:500px;top:480px;z-index:9">
+      <div class="lab" style="font-size:24px;color:${VSOFT}">DEDANS</div>
+      <div class="h" style="font-size:46px;margin-top:6px">Ajustée, 60 × 87 mm</div>
+      <div class="lab" style="font-size:24px;color:${YGO};margin-top:44px">PAR-DESSUS</div>
+      <div class="h" style="font-size:46px;margin-top:6px">Japonaise, 62 × 89 mm</div></div>
+    ${tip(900, 270, 'En tournoi Konami&nbsp;: deux pochettes au plus par carte, l’une peut être transparente des deux côtés. Jamais d’étui rigide à la place.', YGO, -1, 34)}
+    ${src('Sources : règlement des tournois Konami Europe (mise à jour 2.2 du 12/05/2023), ultimateguard.com (pochette intérieure Japanese size, 60 × 87 mm), gamegenic.com, relevé le 16/12/2026.')}`],
+  ['5-la-boite', `${track(4, 1232, .08)}${head('4 · LA BOÎTE DE DECK', 'yugioh')}
+    <div class="abs h" style="left:70px;top:170px;font-size:96px">Jusqu’à 90 cartes<br><span style="color:${YGO}">à emporter.</span></div>
+    ${[['MAIN DECK', '40 à 60', 7], ['EXTRA DECK', '0 à 15', 3], ['SIDE DECK', '0 à 15', 3]].map(([k, n, h], i) => { const x = 110 + i * 310; return `${Array.from({ length: h }, (_, j) => backMm('yugioh', x + j * 5, 520 - j * 14, 59, 86, 2.6, 0, 2 + j)).join('')}
+      ${lab(x - 20, 790, k, YGO, 24, 'center', 200)}
+      <div class="abs h" style="left:${x - 20}px;top:826px;width:200px;text-align:center;font-size:50px">${n}</div>`; }).join('')}
+    ${tip(950, 230, 'Prends une boîte prévue pour au moins 100&nbsp;cartes sous pochette, et vérifie qu’elle ferme avec la double pochette.', YGO, 1, 34)}
+    ${src('Sources : règlement des tournois Konami (Main Deck de 40 à 60 cartes, Side Deck de 0 à 15), règles officielles de Konami (Extra Deck jusqu’à 15), relevé le 16/12/2026.')}`],
+  ['6-le-classeur', `${track(5, 1232, .08)}${head('5 · LE CLASSEUR', 'yugioh')}
+    <div class="abs h" style="left:70px;top:170px;font-size:96px">9 cases,<br><span style="color:${YGO}">ouverture latérale.</span></div>
+    ${binderPage(320, 410, 440, 9, -2, 14, 84)}
+    ${tip(980, 210, 'Plus petite, la carte a du jeu dans la case&nbsp;: l’ouverture sur le côté l’empêche de glisser. Et&nbsp;toujours sans PVC.', YGO, -1, 34)}
+    ${src('Sources : tcgstacked.com (« Yu-Gi-Oh! Sleeves and Card Sizes », 2026), ultrapro.com (classeurs sans PVC), relevé le 16/12/2026.')}`],
+  ['7-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [120, 1090, 70, 4], [910, 1070, 80, -6]])}${track(6, 1290, .25)}${head('PROTÈGE TA COLLECTION', 'yugioh')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:96px">Et dans BoostZ,<br><span style="color:${YGO}">range ta collection.</span></div>
+    ${back('yugioh', 330, 470, 180, -8, 2)}${back('yugioh', 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>

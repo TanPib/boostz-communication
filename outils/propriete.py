@@ -16,9 +16,19 @@ ALL = 'PLMOYDSW'
 # Games and photo credits of the posts already scheduled, by publication date.
 # Add an entry for every new post.
 POSTS = {  # date: (IPs, photo credit or '')
+ '2027-02-02': ('W', "Images des cartes, de l'illustration et de la monture : warcraft.wiki.gg."),
+ '2027-02-02-2': ('S', "Images des cartes : swu-db.com. Captures de l'appli BoostZ."),
+ '2027-02-04-2': ('Y', "Images des cartes et de l'affiche de 1999 : Yugipedia."),
+ '2027-02-07-2': ('W', 'Images des cartes : warcraft.wiki.gg.'),
  '2027-01-24-2': ('P', "Images des cartes : pokemontcg.io (éditions anglaises)."),
+ '2027-02-08-2': ('M', "Images des cartes : Scryfall."),
+ '2027-02-09-2': ('D', "Images des cartes : visuels officiels Bandai (via TCGplayer)."),
+ '2027-02-11': ('PLMO', "Images des cartes : pokemontcg.io (éditions anglaises), Ravensburger, Scryfall, visuels officiels Bandai (via TCGplayer)."),
+ '2027-02-12-2': ('S', "Image de la carte : swu-db.com."),
  '2027-01-25-2': ('Y', "Images des cartes : CardTrader. Captures de l'appli BoostZ."),
  '2027-01-08': ('Y', "Images des cartes : TCGplayer."),
+ '2027-01-10-2': ('YPML', ''),
+ '2027-01-12': (ALL, "Captures de l'appli BoostZ."),
  '2027-01-18-2': ('O', "Images des cartes : TCGplayer."),
  '2027-01-20-2': ('P', "Images des cartes : TCGplayer."),
  '2027-01-21-2': ('W', "Images des cartes et du deck de raid : warcraft.wiki.gg."),
