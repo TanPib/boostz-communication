@@ -20,6 +20,19 @@ const price = (x, y, w, text, fill, r, size = 92) => st(x, y, w, 170, `<div clas
 const mark = `<div class="abs" style="left:0;top:1560px;width:1080px;display:flex;justify-content:center">${wordmark(64)}</div>`;
 const discs = (games, y, d, gap) => `<div class="abs pop" style="left:0;top:${y}px;width:1080px;display:flex;flex-wrap:wrap;justify-content:center;gap:${gap}px;padding:0 60px">${games.map((g) => emblemDisc(g, d)).join('')}</div>`;
 
+// Misprint annotations (Erreurs d'impression, type 20; TanPib, 16/12/2026:
+// « on ne comprend pas l'aspect "erreur" »): a red ellipse and a red arrow
+// edged in INK with the hard shadow, and the ERREUR stamp, a red sticker.
+const ERR_RED = '#F2545B';
+const errRing = (cx, cy, rx, ry, rot) => `<svg class="abs pop" width="${2 * rx + 60}" height="${2 * ry + 60}" style="left:${cx - rx - 30}px;top:${cy - ry - 30}px;overflow:visible;z-index:7;filter:drop-shadow(6px 6px 0 ${SHADOW})">${[[INK, 17], [ERR_RED, 9]].map(([c, w]) => `<ellipse cx="${rx + 30}" cy="${ry + 30}" rx="${rx}" ry="${ry}" transform="rotate(${rot} ${rx + 30} ${ry + 30})" fill="none" stroke="${c}" stroke-width="${w}"/>`).join('')}</svg>`;
+const errArrow = (x1, y1, x2, y2, bend) => {
+  const mx = (x1 + x2) / 2 - (y2 - y1) * bend, my = (y1 + y2) / 2 + (x2 - x1) * bend;
+  const a = Math.atan2(y2 - my, x2 - mx), L = 34, W = .55;
+  const head = `${x2},${y2} ${x2 - L * Math.cos(a - W)},${y2 - L * Math.sin(a - W)} ${x2 - L * Math.cos(a + W)},${y2 - L * Math.sin(a + W)}`;
+  return `<svg class="abs pop" width="1080" height="1920" style="left:0;top:0;overflow:visible;z-index:7;filter:drop-shadow(6px 6px 0 ${SHADOW})">${[[INK, 17], [ERR_RED, 9]].map(([c, w]) => `<path d="M${x1} ${y1} Q${mx} ${my} ${x2 - 14 * Math.cos(a)} ${y2 - 14 * Math.sin(a)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/><polygon points="${head}" fill="${c}" stroke="${c}" stroke-width="${w - 9}" stroke-linejoin="round"/>`).join('')}</svg>`;
+};
+const errStamp = (x, y, w, h, r, size = 84) => st(x, y, w, h, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:${size}px;letter-spacing:6px;color:${INK}">ERREUR</div>`, { fill: ERR_RED, r, z: 8, attrs: 'data-pop="1.1"' });
+
 const HOOKS = {
   // Le quiz TCG n° 1, Pokémon (24/01/2027, 18:00): three of its five cards.
   'quizpokemon1': `${kick('LE QUIZ TCG · POKÉMON', GAMES.pokemon[1])}${big(330, 'Tu connais vraiment<br><span style="color:' + GAMES.pokemon[1] + '">tes cartes ?</span>', 100)}
@@ -119,12 +132,22 @@ const HOOKS = {
     ${card('assets/sortie-glorious-victors.webp', 140, 720, 800, -3, 3, { h: 560, attrs: 'data-pop="1.06"' })}
     ${price(300, 1240, 480, '60 cartes', GAMES.yugioh[1], 3, 80)}`,
   // Erreurs d'impression, Summer Magic (07/01/2027, 18:00): the blue Hurricane and its latest sale (ungraded, 04/12/2026).
-  'erreurssummer': `${kick('ERREUR D’IMPRESSION · MAGIC', GAMES.magic[1])}${big(350, 'Le tirage que Wizards<br><span style="color:' + GAMES.magic[1] + '">a voulu détruire.</span>', 92)}
-    ${card('assets/sum-hurricane.png', 330, 620, 420, -4, 3, { h: 586, attrs: 'data-pop="1.07"' })}
-    ${price(250, 1290, 580, '6 192,02 €', GAMES.magic[1], 3, 84)}${mark}`,
-  'erreurs': `${kick('ERREUR D’IMPRESSION')}${big(360, 'Une erreur d’usine<br><span class="acc">à 216 000 $.</span>', 104)}
-    ${card('assets/erreur-tortank-dos-magic-cgc65.jpg', 350, 640, 380, -4, 3, { h: 640, attrs: 'data-pop="1.07"' })}
-    ${price(260, 1290, 560, '216 000 $', SUN, 3, 104)}`,
+  'erreurssummer': `${kick('ERREUR D’IMPRESSION · MAGIC', GAMES.magic[1])}${big(350, 'Une carte <span style="color:#5FD3A3">verte</span><br>au cadre <span style="color:#3AA9FF">bleu</span>.', 104)}
+    ${card('assets/sum-hurricane-revised.png', 690, 1010, 290, 6, 2, { h: 405, attrs: 'data-pop="1.06"' })}
+    <div class="abs ui pop" style="left:660px;top:925px;width:360px;text-align:center;font-size:30px;line-height:1.15;color:#5FD3A3">La normale&nbsp;:<br>cadre vert</div>
+    ${card('assets/sum-hurricane.png', 90, 610, 480, -3, 3, { h: 670, attrs: 'data-pop="1.06"' })}
+    ${errStamp(120, 880, 420, 130, -9)}${errRing(503, 651, 54, 48, -10)}
+    <div class="abs ui pop" style="left:600px;top:618px;font-size:38px;color:#5FD3A3">mana vert…</div>
+    <div class="abs ui pop" style="left:640px;top:740px;font-size:44px;color:#3AA9FF">…cadre bleu&nbsp;!</div>
+    ${errArrow(690, 810, 590, 1050, -.25)}
+    ${price(100, 1355, 500, '6 192,02 €', GAMES.magic[1], 2, 82)}${mark}`,
+  // Erreurs d'impression, base template (erreurs-impression-reel.html): the misprint shown, not told.
+  'erreurs': `${kick('ERREUR D’IMPRESSION')}${big(350, 'Une erreur d’usine<br><span class="acc">à 216 000 $.</span>', 104)}
+    ${card('assets/erreur-tortank-dos-magic-cgc65.jpg', 120, 620, 470, -3, 3, { h: 790, attrs: 'data-pop="1.06"' })}
+    ${errStamp(150, 1190, 420, 130, -9)}${errRing(408, 766, 92, 25, -3)}
+    <div class="abs ui pop" style="left:640px;top:640px;width:400px;font-size:40px;line-height:1.2"><span style="color:${ERR_RED}">« MTG Back »</span>&nbsp;:<br>un dos de carte Magic, sur un Pokémon&nbsp;!</div>
+    ${errArrow(660, 860, 540, 790, .2)}
+    ${price(630, 1060, 400, '216 000 $', SUN, 3, 80)}${mark}`,
   'echange': `${kick('L’ÉCHANGE SUR BOOSTZ')}${big(360, 'Cet échange<br><span class="acc">est-il juste ?</span>', 120)}
     ${card('assets/carte-dracaufeu-ex-sv035-199.jpg', 90, 760, 300, -8, 3, { attrs: 'data-pop="1.08"' })}
     ${card('assets/carte-givrali-ex-sv085-150.jpg', 250, 840, 300, 5, 4, { attrs: 'data-pop="1.08"' })}
@@ -148,9 +171,21 @@ const HOOKS = {
     ${card('assets/carte-tyler-great-warrior.jpg', 350, 640, 380, -3, 3, { h: 490, attrs: 'data-pop="1.06"' })}
     ${price(240, 1180, 600, usd(311211), GAMES.yugioh[1], 2, 92)}`,
   // 1 chance sur N, One Piece OP18 (22/12/2026, chance-one-piece-reel.html).
-  'chanceop': `${kick('ONE PIECE · 1 CHANCE SUR N', GAMES.onepiece[1])}${big(350, '1 chance<br><span style="color:' + GAMES.onepiece[1] + '">sur 288.</span>', 124)}
-    ${card('assets/carte-op18-031-robin-manga-tcgp.jpg', 350, 650, 380, -3, 3, { h: 531, attrs: 'data-pop="1.06"' })}
-    ${price(150, 1240, 780, '1 792 € de boosters', GAMES.onepiece[1], 3, 70)}`,
+  'chanceop': `${kick('ONE PIECE · 1 CHANCE SUR N', GAMES.onepiece[1])}${big(340, '1 chance <span style="color:' + GAMES.onepiece[1] + '">sur 288.</span>', 112)}
+    ${(() => { // The casino wheel of chance-one-piece-reel.html (16/12/2026), to scale, at 82 %: 288 slots, one for the card, just left of the pointer.
+      const n = 288, w = 360 / n, R = 392, R0 = 245, RR = R + 26, RM = RR + 40, cy = 1010, k = .82, col = GAMES.onepiece[1], rd = (a) => a * Math.PI / 180;
+      const P = (a, r) => `${(r * Math.sin(rd(a))).toFixed(2)} ${(-r * Math.cos(rd(a))).toFixed(2)}`, wd = (a0, a1, r0, r1) => `M${P(a0, r1)} A${r1} ${r1} 0 0 1 ${P(a1, r1)} L${P(a1, r0)} A${r0} ${r0} 0 0 0 ${P(a0, r0)} Z`;
+      const fz = .8 * 2 * Math.PI * (R0 + 12) / n, th = -14 - w / 2;
+      const slots = Array.from({ length: n }, (_, i) => `<path d="${wd(i * w, i * w + w, R0, R)}" fill="${i === 0 ? col : i % 2 ? '#2A2140' : '#211A35'}" stroke="rgba(245,242,251,.16)" stroke-width="1"/>` + (i ? `<text transform="rotate(${(i * w + w / 2).toFixed(3)}) translate(0 ${-(R + R0) / 2}) rotate(-90)" text-anchor="middle" dominant-baseline="central" font-family="DM Sans" font-weight="700" font-size="${fz.toFixed(2)}" fill="rgba(245,242,251,.45)">RATÉ</text>` : '')).join('');
+      const pegs = Array.from({ length: 12 }, (_, j) => { const a = j * 30 + 15; return `<circle cx="${(R + 14) * Math.sin(rd(a))}" cy="${-(R + 14) * Math.cos(rd(a))}" r="7" fill="${INK}"/>`; }).join('');
+      const bulbs = Array.from({ length: 40 }, (_, j) => { const a = j * 9; return `<circle cx="${((RR + RM) / 2 * Math.sin(rd(a))).toFixed(2)}" cy="${(-(RR + RM) / 2 * Math.cos(rd(a))).toFixed(2)}" r="8.5" fill="${j % 3 ? '#4A3D63' : SUN}" stroke="${INK}" stroke-width="3"/>`; }).join('');
+      return `<div class="abs pop" style="left:0;top:0;width:1080px;height:1920px;transform-origin:540px ${cy}px"><svg class="abs" width="1080" height="1920" style="left:0;top:0;overflow:visible"><g transform="translate(540 ${cy}) scale(${k})">
+        <circle cx="14" cy="14" r="${RM}" fill="${SHADOW}"/><circle r="${RM}" fill="#2A1F48" stroke="${INK}" stroke-width="6"/>${bulbs}
+        <g transform="rotate(${th})"><circle r="${RR}" fill="#1D1730" stroke="${INK}" stroke-width="6"/><path d="${wd(0, w, R, RR - 3)}" fill="${col}"/>${slots}${pegs}<circle r="${R}" fill="none" stroke="${INK}" stroke-width="3"/></g>
+        <circle r="${R0}" fill="#131020" stroke="${INK}" stroke-width="6"/>
+        <g transform="translate(0 ${-(RM + 34)})" style="filter:drop-shadow(8px 8px 0 ${SHADOW})"><path d="M-34 0 L34 0 L0 ${RM + 34 - R + 22} Z" fill="${VIOLET}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><circle r="17" fill="${INK}"/><circle r="7" fill="${VIOLET}"/></g></g></svg>
+        ${card('assets/carte-op18-031-robin-manga-tcgp.jpg', 540 - 98, cy - 138, 197, -3, 3, { h: 276 })}</div>`; })()}
+    ${price(150, 1450, 780, '1 792 € de boosters', GAMES.onepiece[1], 3, 70)}`,
   'pikachu': `${kick('POKÉMON · 1 CHANCE SUR N', GAMES.pokemon[1])}${big(360, '1 chance<br><span style="color:' + GAMES.pokemon[1] + '">sur 1 533.</span>', 124)}
     ${card('assets/carte-pikachu-ex-me025-276.png', 350, 650, 380, -3, 3, { h: 522, attrs: 'data-pop="1.06"' })}
     ${price(260, 1230, 560, eur(830.74), DONE, 3, 92)}`,

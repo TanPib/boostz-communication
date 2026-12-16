@@ -29,15 +29,24 @@ const ITEMS = [
   ['st-mg-commander.jpg', 'Le deck Commander', 'Commander Deck', '100 cartes prêtes à jouer, dont<br>1 commandant brillant, et 10 jetons.<br>4 decks, chacun sur un thème.', 'Pour : jouer à 4 dès ce soir, sans rien construire.', [[33.55, 70.94], 'selon le deck']],
 ];
 const N = ITEMS.length;
-// Framed product photo (white ground: TCGplayer shots are on white).
-const shot = (img, x, y, s, r, z = 3) => `<div class="abs" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;transform:rotate(${r}deg);background:#fff;border:8px solid ${INK};border-radius:40px;box-shadow:16px 16px 0 ${SHADOW};overflow:hidden;z-index:${z}"><img src="assets/${img}" style="width:100%;height:100%;object-fit:contain;padding:26px;box-sizing:border-box;display:block"></div>`;
+// Product photo cut out of its white shop ground (outils/detoure.py, the
+// -detoure.png next to the original), laid straight on the slide: TanPib,
+// 16/12/2026, « Je n'aime pas les background blancs derrière les images, il
+// faut mettre des images bien incrustées ». A soft glow of the game colour
+// behind it lifts the dark packs off the dark ground; the shadow is the
+// house's hard offset one, softened, following the product's own outline.
+const cut = (img) => img.replace(/\.\w+$/, '-detoure.png');
+const shot = (img, x, y, w, h, r, z = 3) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;z-index:${z};display:flex;align-items:center;justify-content:center">
+  <div style="position:relative;display:flex;transform:rotate(${r}deg)">
+    <div class="abs" style="left:-22%;top:-16%;right:-22%;bottom:-16%;background:radial-gradient(closest-side,${MG}80,${MG}2E 60%,transparent);filter:blur(8px)"></div>
+    <img src="assets/${cut(img)}" style="position:relative;display:block;max-width:${w}px;max-height:${h}px;filter:drop-shadow(14px 16px 0 rgba(5,4,10,.85)) drop-shadow(0 26px 34px rgba(0,0,0,.55))"></div></div>`;
 const price = (usd) => Array.isArray(usd) ? `${eur(eurDu(usd[0], DAY))} à ${eur(eurDu(usd[1], DAY))}` : eur(eurDu(usd, DAY));
 const [RATE_DAY] = tauxDu(DAY);
 const SRC_PRICE = `Prix : cote de l’appli BoostZ (TCGplayer, édition anglaise, 12/12/2026, au taux BCE du ${RATE_DAY.split('-').reverse().join('/')}).`;
 const SRC_END = 'Contenu : magic.wizards.com, 20/10/2026. Photo : TCGplayer. © Wizards of the Coast. Star Trek&nbsp;™&nbsp;&amp;&nbsp;©&nbsp;CBS&nbsp;Studios&nbsp;Inc.';
 carousel([
   ['1-couverture', `${ghosts([[60, 1070, 80, -6], [940, 1050, 70, 8]])}${track(0, 1180, .4)}${head('LE GUIDE', 'magic', 'Les produits scellés')}
-    ${shot('st-mg-play.jpg', 90, 230, 300, -6, 3)}${shot('st-mg-collector.jpg', 390, 190, 300, 2, 4)}${shot('st-mg-commander.jpg', 690, 240, 300, 6, 3)}
+    ${shot('st-mg-play.jpg', 80, 200, 320, 410, -6, 3)}${shot('st-mg-collector.jpg', 380, 165, 320, 440, 2, 4)}${shot('st-mg-commander.jpg', 680, 205, 320, 410, 6, 3)}
     <div class="abs h" style="left:0;top:640px;width:1080px;text-align:center;font-size:92px">Booster de jeu, collector,<br>Commander…<br><span style="color:${MG}">tu t’y retrouves&nbsp;?</span></div>
     <div class="abs mut" style="left:0;top:990px;width:1080px;text-align:center;font-weight:600;font-size:36px">${N} produits Magic × Star Trek, expliqués.</div>
     <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
@@ -45,14 +54,14 @@ carousel([
   ...ITEMS.map(([img, name, alias, what, who, p], i) => [`${i + 2}-${img.replace(/^st-mg-|\.\w+$/g, '')}`, `${track(i + 1, 335, .1)}${head(`PRODUIT ${i + 1} / ${N}`, 'magic', SUB)}
     <div class="abs h" style="left:70px;top:${name.length > 20 ? 168 : 150}px;font-size:${name.length > 20 ? 80 : 100}px;white-space:nowrap">${name}</div>
     <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${MG}">${alias}</div>
-    ${shot(img, 320, 372, 440, i % 2 ? 2 : -2)}
+    ${shot(img, 210, 380, 660, what.split('<br>').length > 2 ? 446 : 470, i % 2 ? 2 : -2, 1)}
     <div class="abs ui" style="left:70px;right:70px;top:${what.split('<br>').length > 2 ? 868 : 892}px;font-size:40px;line-height:1.28;text-align:center">${what}</div>
     <div class="abs mut" style="left:70px;right:70px;top:1036px;font-weight:600;font-size:30px;text-align:center">${who}</div>
     ${st(Array.isArray(p[0]) ? 170 : 250, 1098, Array.isArray(p[0]) ? 740 : 580, 100, `<div style="height:100%;display:flex;align-items:center;justify-content:center;gap:16px;color:${DARK}"><span class="h" style="font-size:54px;white-space:nowrap">${price(p[0])}</span><span class="ui" style="font-size:24px;line-height:1.15">${p[1]},<br>édition anglaise</span></div>`, { fill: MG, r: i % 2 ? -1.5 : 1.5, z: 4 })}
     ${src(`${SRC_PRICE} ${SRC_END}`)}`]),
   [`${N + 2}-nauctis`, `${track(N + 1, 375, .1)}${head('ET DÈS LE 5 FÉVRIER', 'magic', 'Nauctis, le prochain set')}
     <div class="abs h" style="left:70px;top:150px;font-size:88px">Fini le booster de jeu,<br><span style="color:${MG}">place au « booster »</span></div>
-    ${shot('ag-mg-nauctis-booster.jpg', 90, 450, 360, -4)}
+    ${shot('ag-mg-nauctis-booster.jpg', 80, 430, 380, 400, -4)}
     <div class="abs" style="left:520px;top:480px;width:490px">
       <div class="ui" style="font-size:38px;line-height:1.25">Toujours 14 cartes,<br>dont au moins 1 rare<br>ou mythique.</div>
       <div class="mut" style="font-weight:600;font-size:30px;line-height:1.3;margin-top:22px">Le booster collector passe<br>à 12 cartes.</div></div>

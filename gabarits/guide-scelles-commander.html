@@ -33,7 +33,17 @@ window.PUB = '2027-01-11';
 const DAY = '2026-12-16';
 const MG = GAMES.magic[1];
 const SUB = 'Les decks Commander';
-const shot = (img, x, y, s, r, z = 3) => `<div class="abs" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;transform:rotate(${r}deg);background:#fff;border:8px solid ${INK};border-radius:40px;box-shadow:16px 16px 0 ${SHADOW};overflow:hidden;z-index:${z}"><img src="assets/${img}" style="width:100%;height:100%;object-fit:contain;padding:22px;box-sizing:border-box;display:block"></div>`;
+// Product photo cut out of its white shop ground (outils/detoure.py, the
+// -detoure.png next to the original), laid straight on the slide: TanPib,
+// 16/12/2026, « Je n'aime pas les background blancs derrière les images, il
+// faut mettre des images bien incrustées ». A soft glow of the game colour
+// behind it lifts the dark boxes off the dark ground; the shadow is the
+// house's hard offset one, softened, following the product's own outline.
+const cut = (img) => img.replace(/\.\w+$/, '-detoure.png');
+const shot = (img, x, y, w, h, r, z = 1) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;z-index:${z};display:flex;align-items:center;justify-content:center">
+  <div style="position:relative;display:flex;transform:rotate(${r}deg)">
+    <div class="abs" style="left:-22%;top:-16%;right:-22%;bottom:-16%;background:radial-gradient(closest-side,${MG}80,${MG}2E 60%,transparent);filter:blur(8px)"></div>
+    <img src="assets/${cut(img)}" style="position:relative;display:block;max-width:${w}px;max-height:${h}px;filter:drop-shadow(14px 16px 0 rgba(5,4,10,.85)) drop-shadow(0 26px 34px rgba(0,0,0,.55))"></div></div>`;
 const price = (usd) => eur(eurDu(usd, DAY));
 const [RATE_DAY] = tauxDu(DAY);
 const RATE_FR = RATE_DAY.split('-').reverse().join('/');
@@ -49,7 +59,7 @@ const DECKS = [
 const N = DECKS.length;
 carousel([
   ['1-couverture', `${ghosts([[60, 1070, 80, -6], [940, 1050, 70, 8]])}${track(0, 1180, .4)}${head('LE GUIDE · PARTIE 2', 'magic', 'Les produits scellés')}
-    ${shot('cmd-eoe-worldshaper.jpg', 90, 230, 300, -6, 3)}${shot('cmd-sos-silverquill.jpg', 390, 190, 300, 2, 4)}${shot('cmd-fra-multiverse.jpg', 690, 240, 300, 6, 3)}
+    ${shot('cmd-eoe-worldshaper.jpg', 80, 200, 320, 410, -6, 3)}${shot('cmd-sos-silverquill.jpg', 380, 165, 320, 440, 2, 4)}${shot('cmd-fra-multiverse.jpg', 680, 205, 320, 410, 6, 3)}
     <div class="abs h" style="left:0;top:640px;width:1080px;text-align:center;font-size:92px">Le deck Commander,<br><span style="color:${MG}">c’est quoi&nbsp;?</span></div>
     <div class="abs mut" style="left:0;top:900px;width:1080px;text-align:center;font-weight:600;font-size:36px">Ce qu’il y a dedans, son code,<br>et ce que valent quelques decks récents.</div>
     <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
@@ -57,7 +67,7 @@ carousel([
   ['2-dedans', `${track(1, 335, .1)}${head('DANS LA BOÎTE', 'magic', SUB)}
     <div class="abs h" style="left:70px;top:150px;font-size:96px;white-space:nowrap">Un deck de 100 cartes</div>
     <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${MG}">Commander Deck · Silverquill Influence</div>
-    ${shot('cmd-sos-silverquill.jpg', 70, 372, 400, -2)}
+    ${shot('cmd-sos-silverquill.jpg', 60, 360, 420, 500, -2)}
     <div class="abs ui" style="left:520px;top:400px;width:500px;font-size:34px;line-height:1.35">
       <div>2 commandants brillants,<br>en version sans bordure</div>
       <div style="margin-top:22px">98 autres cartes,<br>dont 10 inédites</div>
@@ -76,7 +86,7 @@ carousel([
   ...DECKS.map(([img, deck, rel, date, n, theme, usd], i) => [`${i + 4}-${img.replace(/^cmd-|\.\w+$/g, '')}`, `${track(i + 3, 335, .1)}${head(`DECK ${i + 1} / ${N}`, 'magic', SUB)}
     <div class="abs h" style="left:70px;top:${deck.length > 14 ? 168 : 150}px;font-size:${deck.length > 14 ? 80 : 100}px;white-space:nowrap">${deck}</div>
     <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${MG}">${rel} · sorti le ${date}</div>
-    ${shot(img, 320, 372, 440, i % 2 ? 2 : -2)}
+    ${shot(img, 210, 380, 660, 446, i % 2 ? 2 : -2)}
     <div class="abs ui" style="left:70px;right:70px;top:868px;font-size:40px;line-height:1.28;text-align:center">${theme}</div>
     <div class="abs mut" style="left:70px;right:70px;top:1036px;font-weight:600;font-size:30px;text-align:center">${n === 1 ? 'Le seul deck Commander de sa sortie.' : `${n} decks Commander dans cette sortie.`}</div>
     ${sticker(usd, 'le deck', 250, 580, i % 2 ? -1.5 : 1.5)}
@@ -84,7 +94,7 @@ carousel([
   [`${N + 4}-collector`, `${track(N + 3, 335, .1)}${head('LA VERSION BRILLANTE', 'magic', SUB)}
     <div class="abs h" style="left:70px;top:150px;font-size:88px;white-space:nowrap">Collector’s Edition</div>
     <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${MG}">Doom Prevails · Marvel Super Heroes</div>
-    ${shot('cmd-msh-doom.jpg', 90, 380, 400, -3)}${shot('cmd-msh-doom-ce.jpg', 590, 380, 400, 3)}
+    ${shot('cmd-msh-doom.jpg', 90, 360, 400, 430, -3)}${shot('cmd-msh-doom-ce.jpg', 590, 360, 400, 430, 3)}
     <div class="abs ui" style="left:90px;top:810px;width:400px;text-align:center;font-size:28px;color:rgba(245,242,251,.75)">Normal</div>
     <div class="abs ui" style="left:590px;top:810px;width:400px;text-align:center;font-size:28px;color:${MG}">Collector’s Edition</div>
     <div class="abs ui" style="left:70px;right:70px;top:880px;font-size:38px;line-height:1.28;text-align:center">Les mêmes 100 cartes, toutes brillantes<br>(surge foil), et des jetons brillants d’un côté.</div>
