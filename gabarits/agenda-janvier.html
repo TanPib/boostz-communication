@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Boostz agenda janvier 2027</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "L'agenda TCG du mois", January 2027 (post of 31/12/2026 at 10:00), copied
+// from agenda-tcg.html (the November mockup). Every date checked on 16/12/2026
+// against the publisher first:
+// - Pokémon: Valentine's Box 15/01 (US date, ICv2 30/10/2026; LorenZone 16/12:
+//   « confirmé par Pokémon », French date to come); Poings Fluides prereleases
+//   from 23/01 (TPCi press release via Pokébip, 19/11/2026); Pokémon Day 2027
+//   Collection 29/01 (US date, ICv2 12/11/2026).
+// - Dragon Ball Fusion World: Story Booster 02 [ST02] 15/01, starter decks
+//   FS13 and FS14 22/01 (dbs-cardgame.com, products page, read 16/12/2026).
+// - Yu-Gi-Oh!: Le Phénix Éternel (Immortal Phoenix) 28/01 in Europe, premiere
+//   events 22-24/01 (yugioh-card.com/eu/fr).
+// - One Piece: EB-06 East Blue 29/01 (en.onepiece-cardgame.com; LorenZone
+//   07/11/2026: Bandai France confirms the same date in French).
+// - Magic: Nauctis, WPN early access (prereleases) 29/01, release 05/02
+//   (wpn.wizards.com/fr, magic.wizards.com/fr).
+// - Not in January: Lorcana « Entrez en Encresombre » (prerelease 05/02,
+//   release 12/02: ICv2 23/10/2026, play-in.com, LorenZone); Star Wars
+//   Unlimited « Legacy of Skywalker » in February, day not announced
+//   (cardgamer.com); Warcraft, no new cards since 2013.
+window.PUB = '2026-12-31';
+// [day, game, title, line, image(s)]
+const EV = [
+  [14, 'boostz', 'La sortie de BoostZ', 'Sur Android et sur iPhone', null],
+  [15, 'pokemon', 'Le coffret Saint-Valentin', '20 mini-boosters. Date US, la date française est à&nbsp;venir', ['ag-pk-saint-valentin.jpg']],
+  [15, 'dragonball', 'Story Booster 02', 'Booster [ST02], en&nbsp;anglais', ['ag-db-st02.jpg', 'ag-db-st02-box.jpg']],
+  [22, 'dragonball', 'Deux decks de démarrage', 'FS13 Son Goku et FS14 Vegeta, en&nbsp;anglais', ['ag-db-fs13.jpg', 'ag-db-fs14.jpg']],
+  [22, 'yugioh', 'Avant-premières', 'Le Phénix Éternel, du 22 au 24 en&nbsp;boutique', ['ag-yg-phenix.jpg']],
+  [23, 'pokemon', 'Avant-premières', 'Poings Fluides, en boutique, avant le 6&nbsp;février', ['ag-pk-poings-fluides.jpg']],
+  [28, 'yugioh', 'Le Phénix Éternel', 'Immortal Phoenix, booster, en&nbsp;Europe', ['ag-yg-phenix.jpg']],
+  [29, 'onepiece', 'EB-06 East Blue', 'Extra booster, en français et en&nbsp;anglais', ['ag-op-eb06.png']],
+  [29, 'pokemon', 'Le coffret Pokémon Day 2027', '3 boosters et un Pikachu promo. Date&nbsp;US', ['ag-pk-pokemon-day.jpg']],
+  [29, 'magic', 'Avant-premières de Nauctis', 'En boutique, avant la sortie du 5&nbsp;février', ['ag-mg-nauctis-avant-premiere.jpg']],
+];
+const col = (g) => g === 'boostz' ? VSOFT : GAMES[g][1];
+const label = (g) => g === 'boostz' ? 'BOOSTZ' : GAMES[g][0];
+// The product photo(s) on a white sticker; no photo yet: the game's emblem.
+const visual = (e, x, y, w, h) => {
+  const box = `left:${x}px;top:${y}px;width:${w}px;height:${h}px;border:7px solid ${INK};border-radius:24px;overflow:hidden;box-shadow:14px 14px 0 ${SHADOW};transform:rotate(-2deg)`;
+  if (e[4]) return `<div class="abs" style="${box};background:#fff;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px">${e[4].map((f) => `<img src="assets/${f}" style="height:100%;max-width:${100 / e[4].length}%;object-fit:contain;display:block">`).join('')}</div>`;
+  return `<div class="abs" style="${box};background:${col(e[1])};display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px">
+    ${e[1] === 'boostz' ? `<img src="assets/icone-app.png" style="width:${h * .62}px;height:${h * .62}px;border-radius:${h * .14}px">` : emblemSvg(e[1], DARK, h * .5)}
+    ${e[1] === 'boostz' || e[1] === 'wow' ? '' : `<div class="lab" style="font-size:18px;color:${DARK}">VISUEL OFFICIEL À VENIR</div>`}</div>`;
+};
+const row = (e, y, w, h) => `${visual(e, 70, y, w, h)}
+  <div class="abs" style="left:${70 + w + 50}px;top:${y - 4}px;width:${1010 - 70 - w - 50}px">
+    <div class="h" style="font-size:66px;color:${col(e[1])}">${e[0]} janv.</div>
+    <div class="lab" style="font-size:21px;color:${col(e[1])};margin-top:4px">${label(e[1])}</div>
+    <div class="h" style="font-size:${e[2].length > 22 ? 38 : 44}px;margin-top:8px">${e[2]}</div>
+    <div class="mut" style="font-weight:600;font-size:27px;line-height:1.25;margin-top:6px">${e[3]}</div></div>`;
+const rows = (evs) => { const n = evs.length, h = n > 3 ? 214 : 270, w = n > 3 ? 380 : 450, gap = n > 3 ? 254 : 340, top = n > 3 ? 200 : 220;
+  return evs.map((e, j) => row(e, top + j * gap, w, h)).join(''); };
+const WEEKS = [['Du 11 au 17 janvier', EV.slice(0, 3)], ['Du 18 au 24 janvier', EV.slice(3, 6)], ['Du 25 au 31 janvier', EV.slice(6)]];
+const SRC = src('Dates relevées le 16/12/2026 : pokemon.com via ICv2 et Pokébip, dbs-cardgame.com, yugioh-card.com, onepiece-cardgame.com et LorenZone, wpn.wizards.com, magic.wizards.com. Photos : TCGplayer ; EB-06 : visuel officiel Bandai (« SAMPLE »), via onepiece.gg.');
+// January 2027 starts on a Friday; weeks start on Monday.
+const cal = () => { const X = 85, Y = 290, CW = 130, CH = 132; let h = ['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((d, i) => `<div class="abs lab" style="left:${X + i * CW}px;top:${Y}px;width:${CW}px;text-align:center;font-size:26px;color:${VSOFT}">${d}</div>`).join('');
+  for (let d = 1; d <= 31; d++) { const k = d + 3, cx = X + (k % 7) * CW, cy = Y + 50 + Math.floor(k / 7) * CH, ev = EV.filter((e) => e[0] === d);
+    h += `<div class="abs" style="left:${cx + 6}px;top:${cy}px;width:${CW - 12}px;height:${CH - 12}px;border-radius:18px;background:${ev.length ? '#1D1730' : 'rgba(196,181,253,.06)'};${ev.length ? `border:5px solid ${INK};box-shadow:8px 8px 0 ${SHADOW}` : ''}">
+      <div class="ui" style="position:absolute;left:12px;top:6px;font-size:30px;color:${ev.length ? INK : 'rgba(245,242,251,.45)'}">${d}</div>
+      <div style="position:absolute;left:8px;bottom:9px;display:flex;gap:${ev.length > 2 ? 3 : 6}px">${ev.map((e) => { const z = ev.length > 2 ? 31 : 42; return e[1] === 'boostz' ? `<img src="assets/icone-app.png" style="width:${z}px;height:${z}px;border-radius:10px">` : `<div style="width:${z}px;height:${z}px;border-radius:50%;background:${col(e[1])};display:flex;align-items:center;justify-content:center;flex:none">${emblemSvg(e[1], DARK, z * .64)}</div>`; }).join('')}</div></div>`; }
+  return h; };
+const legend = () => `<div class="abs" style="left:70px;right:70px;top:1035px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 30px">${['pokemon', 'dragonball', 'yugioh', 'onepiece', 'magic', 'boostz'].map((g) => `<div style="display:flex;align-items:center;gap:10px">${g === 'boostz' ? `<img src="assets/icone-app.png" style="width:34px;height:34px;border-radius:9px">` : `<div style="width:34px;height:34px;border-radius:50%;background:${col(g)};display:flex;align-items:center;justify-content:center">${emblemSvg(g, DARK, 22)}</div>`}<span class="ui" style="font-size:24px;color:${col(g)}">${g === 'boostz' ? 'BoostZ' : { pokemon: 'Pokémon', dragonball: 'Dragon Ball', yugioh: 'Yu-Gi-Oh!', onepiece: 'One Piece', magic: 'Magic' }[g]}</span></div>`).join('')}</div>`;
+// The three games with nothing in January, and when they come back.
+const LATER = [
+  ['lorcana', 'Entrez en Encresombre', 'Avant-premières le 5 février, sortie le 12&nbsp;février', ['ag-lo-inkdark.jpg']],
+  ['starwarsunlimited', 'Legacy of Skywalker', 'En février, le jour n’est pas encore&nbsp;annoncé', null],
+  ['wow', 'Pas de nouvelle extension', 'Le jeu ne sort plus de cartes depuis 2013&nbsp;: place aux collectionneurs', null],
+];
+carousel([
+  ['1-couverture', `${ghosts([[90, 600, 70, -6], [930, 580, 70, 8]])}${track(0, 1140, .4)}${head('L’AGENDA TCG', 'all')}
+    <div class="abs h" style="left:0;top:270px;width:1080px;text-align:center;font-size:150px">Janvier</div>
+    <div class="abs h" style="left:0;top:450px;width:1080px;text-align:center;font-size:76px;color:${SUN}">dans les TCG</div>
+    <div class="abs" style="left:0;top:640px;width:1080px;display:flex;justify-content:center;gap:22px">${['pokemon', 'dragonball', 'yugioh', 'onepiece', 'magic'].map((g) => emblemDisc(g, 110)).join('')}</div>
+    <div class="abs mut" style="left:0;top:830px;width:1080px;text-align:center;font-weight:600;font-size:38px">9 dates dans 5 jeux, et le 14, c’est nous.<br>Enregistre-le pour ne rien rater.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div><div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ...WEEKS.map(([w, evs], i) => [`${i + 2}-semaine-${i + 1}`, `${head(`L’AGENDA · ${w.toUpperCase()}`, 'all')}
+    ${rows(evs)}${SRC}`]),
+  ['5-pas-en-janvier', `${head('L’AGENDA · ET LES AUTRES ?', 'all')}
+    <div class="abs h" style="left:70px;top:160px;font-size:84px">Pas en janvier</div>
+    ${LATER.map(([g, t, l, img], j) => row([g === 'wow' ? '' : '', g, t, l, img], 320 + j * 305, 450, 260).replace(/<div class="h" style="font-size:66px[^>]*>[^<]*<\/div>/, '')).join('')}
+    ${src('Sources : ICv2 (23/10/2026), play-in.com et LorenZone pour Lorcana ; cardgamer.com pour Star Wars Unlimited, relevé le 16/12/2026. Photo : TCGplayer.')}`],
+  ['6-recap', `${head('L’AGENDA · JANVIER', 'all')}
+    <div class="abs h" style="left:70px;top:160px;font-size:84px">Tout le mois</div>
+    ${cal()}${legend()}
+    <div class="abs ui" style="left:0;top:1150px;width:1080px;text-align:center;font-size:36px;color:${SUN}">Enregistre-le. Et toi, tu attends laquelle&nbsp;?</div>${SRC}`],
+  ['7-boostz', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [110, 1120, 70, 4], [920, 1100, 80, -6]])}${track(6, 1200, .6)}${head('SUR BOOSTZ', 'all')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:92px">Ce que tu ouvres,<br><span style="color:${SUN}">tu le ranges sur BoostZ.</span></div>
+    ${back('pokemon', 250, 480, 170, -9, 2)}${back('onepiece', 455, 470, 170, 2, 2)}${back('magic', 660, 480, 170, 9, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>

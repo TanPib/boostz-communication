@@ -4,6 +4,8 @@
 
 ## À reprendre
 
+- **Coffret Saint-Valentin Pokémon** : annoncé le 15/01/2027 aux États-Unis (ICv2, 30/10), pas le 27/01. Le Reel du 26/01 « Demain : le coffret Saint-Valentin » est à repenser (date française à chercher), relevé le 16/12/2026 par l'agenda de janvier.
+
 - **Reel « Estime l'état de tes cartes » du 08/04/2027** (`gabarits/fonction-etat-reel.html`, son accroche, sa story) : à refaire dès que le nouveau parcours de l'appli (code du 29/10/2026) est en production. Il montre encore une « Note estimée 9,5 », les sous-notes par critère et « 3 analyses offertes », et sa couverture « PSA 10 ou pas ? » suggère une prédiction PSA. Le nouveau : pré-estimation recto et verso, bulletin « Jusqu'à 9 » sur un arc de 1 à 10, la case « aucune valeur auprès de PSA, PCA, CGC… », « Valider et mettre à jour l'état » ; 3 pré-estimations par 30 jours glissants sans Pass, 15 avec. Demander à TanPib des captures du nouveau parcours.
 
 **Le rythme depuis le 16/12/2026 : au moins deux posts par jour** (demandé par TanPib : « je veux beaucoup plus de posts… prends le temps de construire chaque post »). Deux créneaux, 10 h et 18 h, à partir du samedi 19/12 (les trois jours d'avant laissent le temps de valider). Chaque nouveau post est produit en entier (visuels, musique, story, légendes), puis mis **« À valider »** dans le calendrier (l'artifact) : TanPib le relit et choisit « Validé » ou « Retours à intégrer » avec sa remarque. Un post n'entre dans Metricool qu'une fois validé ; des retours donnent une nouvelle version, remise à valider. Les deux posts d'un jour ne sont ni du même type, ni du même jeu, ni du même format quand c'est possible (un Reel et un carrousel). Le planning a toujours au moins sept jours d'avance, et la production trois jours d'avance.
@@ -69,14 +71,14 @@ Réorganisé deux fois le 07/10/2026 : selon le rythme ci-dessus, puis pour vari
 | sam. 26/12 | carrousel | 23 Zoom sur un artiste | Un artiste Pokémon, son style et ses cartes les plus cotées | Pokémon | à produire, puis à valider (`artiste-pokemon`) |
 | sam. 26/12, 18 h | Reel | 27 Plus cher ou moins cher ? | Épisode Warcraft | Warcraft | à produire, puis à valider (`plus-cher-warcraft`) |
 | \*dim. 27/12 | Reel | 19 Repère la contrefaçon | Tes cartes de Noël sont-elles vraies ? | Pokémon | ✅ programmé |
-| dim. 27/12, 18 h | carrousel | 21 Guide des produits scellés | Épisode Magic : booster de jeu, collector, bundle, display, Commander | Magic | à produire, puis à valider (`scelles-magic`) |
+| dim. 27/12, 18 h | carrousel | 21 Guide des produits scellés | Épisode Magic : les 8 produits scellés de Magic × Star Trek (booster de jeu, collector, boîtes, bundle, bundle Téléportation, avant-première, deck Commander) avec leur cote BoostZ, puis ce qui change avec Nauctis le 05/02 | Magic | à valider (`scelles-magic`, produit le 16/12, prix TCGplayer du 12/12 à rafraîchir avant programmation ; un épisode Magic est déjà programmé le 29/04/2027) |
 | lun. 28/12 | carrousel | 35 Le radar des scellés | N° 2 : les displays One Piece, deux relevés TCGplayer | One Piece | à produire, puis à valider (`radar-scelles-op`) |
 | lun. 28/12, 18 h | Reel | 12 Fonction à la loupe | L'alerte de prix : sois prévenu quand ta carte passe sous ton prix | les 8 | à produire, puis à valider (`fonction-alerte`) |
 | mar. 29/12 | carrousel | 25 Les raretés expliquées | Épisode Yu-Gi-Oh! : les 10 raretés, la même Raigeki (Rarity Collection 5) dans 7 raretés, plus la Starlight Rare | Yu-Gi-Oh! | à valider (`raretes-yugioh`, produit le 16/12 ; un épisode Yu-Gi-Oh! est déjà programmé le 17/05/2027 : en garder un seul) |
 | mar. 29/12, 18 h | Reel | 8 Choisis ton combattant | Épisode Dragon Ball : quel héros pour ton premier deck ? | Dragon Ball | à produire, puis à valider (`combattant-dragonball`) |
 | \*mer. 30/12 | carrousel | 16 Thème | 2026, l'année des records | Pokémon, Magic, One Piece | ✅ programmé (à compléter le 22/12) |
 | mer. 30/12, 18 h | Reel | 30 Zoom mystère | Épisode 3 : une carte Star Wars Unlimited en 5 étapes de Légende à Noob | Star Wars Unlimited | à produire, puis à valider (`zoom-mystere-swu`) |
-| \*jeu. 31/12 | carrousel | 29 L'agenda TCG du mois | Janvier dans les TCG : les sorties des 8 jeux, semaine par semaine | les 8 | à produire, puis à valider (`agenda-janvier`) |
+| \*jeu. 31/12 | carrousel | 29 L'agenda TCG du mois | Janvier dans les TCG : 9 dates dans 5 jeux (Pokémon, Dragon Ball, Yu-Gi-Oh!, One Piece, Magic), la sortie de BoostZ le 14, et pourquoi Lorcana, Star Wars Unlimited et Warcraft ne sortent rien | les 8 | à valider (`agenda-janvier`, produit le 16/12, dates à reconfirmer le 29/12) |
 | \*jeu. 31/12, 18 h | Reel | 11 Annonce | Lancement J-14 : « Dans deux semaines, BoostZ sort » | les 8 | à produire, puis à valider (`lancement-j-14`) |
 | \*ven. 01/01/2027 | Reel | 16 Thème | Bonne année 2027 | les 8 | ✅ programmé |
 | lun. 04/01 | carrousel | 2 Cotes qui bougent | Édition n° 3 : du 16/12 au 01/01 | Magic | brouillon dans Metricool, produit par le rappel du 02/01 |

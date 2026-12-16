@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Boostz scelles Magic Star Trek</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// "Le guide des produits scellés", Magic episode of 27/12/2026 at 18:00, on the
+// current set, Magic: The Gathering | Star Trek (13/11/2026), plus what changes
+// with the next one, Nauctis (05/02/2027). Copied from produits-scelles.html.
+// Contents: magic.wizards.com « Collecting Star Trek » (20/10/2026),
+// wpn.wizards.com/fr (French product names), magic.wizards.com/fr « Collecting
+// Nauctis » (13/11/2026). Prices: the app's SealedProduct rows (English
+// edition, TCGplayer market price via tcgcsv, priceUpdatedAt 12/12/2026),
+// converted here with the ECB rate of that day (eurDu). The French edition
+// exists, but its rows in the app only copy the English price or rest on eBay
+// FR listings with no sample size, so the slides keep the English edition.
+window.PUB = '2026-12-27';
+const DAY = '2026-12-12';
+const MG = GAMES.magic[1];
+const SUB = 'Les scellés de Star Trek';
+// [file, name, other name, contents, who it is for, [usd, price label] or null]
+const ITEMS = [
+  ['st-mg-play.jpg', 'Le booster de jeu', 'Play Booster', '14 cartes et 1 jeton : au moins<br>1 rare ou mythique, 1 brillante<br>et 1 carte de n’importe quelle rareté.', 'Pour : jouer en draft, ou ouvrir pour le plaisir.', [5.31, 'le booster']],
+  ['st-mg-collector.jpg', 'Le booster collector', 'Collector Booster', '15 cartes, toutes brillantes<br>ou en version alternative,<br>dont 5 rares ou mythiques.', 'Pour : chasser les versions rares, et les cartes signées.', [37.44, 'le booster']],
+  ['st-mg-display.jpg', 'La boîte de boosters', 'Play Booster Display', '30 boosters de jeu,<br>soit 420 cartes.', 'Pour : un draft entre amis, ou finir le set.', [107.09, 'la boîte de 30']],
+  ['st-mg-display-collector.jpg', 'La boîte collector', 'Collector Booster Display', '12 boosters collector,<br>soit 180 cartes.', 'Pour : les collectionneurs qui visent le haut du set.', [385.18, 'la boîte de 12']],
+  ['st-mg-bundle.jpg', 'Le bundle', 'Bundle', '9 boosters de jeu, 30 terrains<br>(15 brillants), 1 carte promo brillante,<br>un compteur de vie et une boîte.', 'Pour : bien démarrer, ou offrir.', [43.24, 'le bundle']],
+  ['st-mg-teleportation.jpg', 'Le bundle Téléportation', 'Beam Me Up Bundle', '8 boosters de jeu et 1 booster collector,<br>30 terrains, 2 cartes promo brillantes,<br>un compteur de vie et une boîte.', 'Pour : goûter au collector sans prendre la boîte.', [122.35, 'le bundle']],
+  ['st-mg-avant-premiere.jpg', 'Le pack d’avant-première', 'Prerelease Pack', '6 boosters de jeu, 1 rare ou mythique<br>brillante, une boîte de rangement<br>et un dé compteur de vie.', 'Pour : le tournoi d’avant-première en boutique.', [24.58, 'le pack']],
+  ['st-mg-commander.jpg', 'Le deck Commander', 'Commander Deck', '100 cartes prêtes à jouer, dont<br>1 commandant brillant, et 10 jetons.<br>4 decks, chacun sur un thème.', 'Pour : jouer à 4 dès ce soir, sans rien construire.', [[33.55, 70.94], 'selon le deck']],
+];
+const N = ITEMS.length;
+// Framed product photo (white ground: TCGplayer shots are on white).
+const shot = (img, x, y, s, r, z = 3) => `<div class="abs" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;transform:rotate(${r}deg);background:#fff;border:8px solid ${INK};border-radius:40px;box-shadow:16px 16px 0 ${SHADOW};overflow:hidden;z-index:${z}"><img src="assets/${img}" style="width:100%;height:100%;object-fit:contain;padding:26px;box-sizing:border-box;display:block"></div>`;
+const price = (usd) => Array.isArray(usd) ? `${eur(eurDu(usd[0], DAY))} à ${eur(eurDu(usd[1], DAY))}` : eur(eurDu(usd, DAY));
+const [RATE_DAY] = tauxDu(DAY);
+const SRC_PRICE = `Prix : cote de l’appli BoostZ (TCGplayer, édition anglaise, 12/12/2026, au taux BCE du ${RATE_DAY.split('-').reverse().join('/')}).`;
+const SRC_END = 'Contenu : magic.wizards.com, 20/10/2026. Photo : TCGplayer. © Wizards of the Coast. Star Trek&nbsp;™&nbsp;&amp;&nbsp;©&nbsp;CBS&nbsp;Studios&nbsp;Inc.';
+carousel([
+  ['1-couverture', `${ghosts([[60, 1070, 80, -6], [940, 1050, 70, 8]])}${track(0, 1180, .4)}${head('LE GUIDE', 'magic', 'Les produits scellés')}
+    ${shot('st-mg-play.jpg', 90, 230, 300, -6, 3)}${shot('st-mg-collector.jpg', 390, 190, 300, 2, 4)}${shot('st-mg-commander.jpg', 690, 240, 300, 6, 3)}
+    <div class="abs h" style="left:0;top:640px;width:1080px;text-align:center;font-size:92px">Booster de jeu, collector,<br>Commander…<br><span style="color:${MG}">tu t’y retrouves&nbsp;?</span></div>
+    <div class="abs mut" style="left:0;top:990px;width:1080px;text-align:center;font-weight:600;font-size:36px">${N} produits Magic × Star Trek, expliqués.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ...ITEMS.map(([img, name, alias, what, who, p], i) => [`${i + 2}-${img.replace(/^st-mg-|\.\w+$/g, '')}`, `${track(i + 1, 335, .1)}${head(`PRODUIT ${i + 1} / ${N}`, 'magic', SUB)}
+    <div class="abs h" style="left:70px;top:${name.length > 20 ? 168 : 150}px;font-size:${name.length > 20 ? 80 : 100}px;white-space:nowrap">${name}</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${MG}">${alias}</div>
+    ${shot(img, 320, 372, 440, i % 2 ? 2 : -2)}
+    <div class="abs ui" style="left:70px;right:70px;top:${what.split('<br>').length > 2 ? 868 : 892}px;font-size:40px;line-height:1.28;text-align:center">${what}</div>
+    <div class="abs mut" style="left:70px;right:70px;top:1036px;font-weight:600;font-size:30px;text-align:center">${who}</div>
+    ${st(Array.isArray(p[0]) ? 170 : 250, 1098, Array.isArray(p[0]) ? 740 : 580, 100, `<div style="height:100%;display:flex;align-items:center;justify-content:center;gap:16px;color:${DARK}"><span class="h" style="font-size:54px;white-space:nowrap">${price(p[0])}</span><span class="ui" style="font-size:24px;line-height:1.15">${p[1]},<br>édition anglaise</span></div>`, { fill: MG, r: i % 2 ? -1.5 : 1.5, z: 4 })}
+    ${src(`${SRC_PRICE} ${SRC_END}`)}`]),
+  [`${N + 2}-nauctis`, `${track(N + 1, 375, .1)}${head('ET DÈS LE 5 FÉVRIER', 'magic', 'Nauctis, le prochain set')}
+    <div class="abs h" style="left:70px;top:150px;font-size:88px">Fini le booster de jeu,<br><span style="color:${MG}">place au « booster »</span></div>
+    ${shot('ag-mg-nauctis-booster.jpg', 90, 450, 360, -4)}
+    <div class="abs" style="left:520px;top:480px;width:490px">
+      <div class="ui" style="font-size:38px;line-height:1.25">Toujours 14 cartes,<br>dont au moins 1 rare<br>ou mythique.</div>
+      <div class="mut" style="font-weight:600;font-size:30px;line-height:1.3;margin-top:22px">Le booster collector passe<br>à 12 cartes.</div></div>
+    ${st(70, 860, 940, 230, `<div style="padding:34px 44px;color:${DARK}"><div class="lab" style="font-size:22px">NOUVEAU : LES GOD PACKS</div><div class="h" style="font-size:66px;margin-top:8px;white-space:nowrap">1 booster sur 1 000</div><div class="ui" style="font-size:28px;line-height:1.25;margin-top:6px">est un God Pack, plein de rares et de mythiques.<br>En collector : 1 sur 300.</div></div>`, { fill: MG, r: -1.2, z: 3 })}
+    <div class="abs ui" style="left:0;top:1150px;width:1080px;text-align:center;font-size:30px;color:${VSOFT}">Sortie le 5 février, avant-premières dès le 29 janvier.</div>
+    ${src('Sources : magic.wizards.com (« Collecting Nauctis : le royaume des profondeurs », 13/11/2026, et page du produit), wpn.wizards.com, ICv2. Photo : TCGplayer. © Wizards of the Coast.')}`],
+  [`${N + 3}-boostz`, `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [110, 1120, 70, 4], [920, 1100, 80, -6]])}${track(N + 2, 1200, .6)}${head('SUR BOOSTZ', 'magic', 'Le guide des produits scellés')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:96px">Tes scellés aussi<br><span style="color:${MG}">ont une cote.</span></div>
+    ${back('magic', 330, 470, 180, -8, 2)}${back('magic', 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>

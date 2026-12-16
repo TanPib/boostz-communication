@@ -39,6 +39,8 @@ Tempo et entrée de la batterie mesurés sur le fichier (analyse du 13/11/2026),
 | 738 | Hip Hop 02 | Lily J | 65 BPM (mesuré) | 0 s | hip-hop doux, régulier | Reel et story du 22/12 à 18 h (1 chance sur 288, One Piece) |
 | 1009 | Slow Walk | Michael Ramir C. | 89 BPM (mesuré) | 20 s (le morceau s'installe vers 20 s) | calme, posé | story du 25/12 à 18 h (Tu préfères ? n° 1) |
 | 739 | Hip Hop 03 | Lily J | 63 BPM (mesuré) | 10 s | hip-hop doux, sombre | story du 28/12 (Le radar des scellés n° 2, One Piece) |
+| 740 | Hip Hop 04 | Lily J | non mesuré | 0 s (plein dès le début) | hip-hop doux | Reel et story du 29/12 à 18 h (Choisis ton combattant, Dragon Ball) |
+| 737 | Hip Hop 01 | Lily J | non mesuré | 5 s (le rythme entre vers 5 s) | hip-hop doux | Reel et story du 26/12 à 18 h (Plus cher ou moins cher ? n° 2, Warcraft), à partir de 5 s |
 
 Écartés : Lo-Fi 03 (jazz à cuivres, ambiance « sensuelle »), Lo-Fi 04 pour un Reel (43 s d'introduction ; une story de 7 s le prend à partir de 45 s).
 
