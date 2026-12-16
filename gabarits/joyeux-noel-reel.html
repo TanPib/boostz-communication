@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Boostz joyeux Noël</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2026-12-25';
+// "Joyeux Noël de la part de BoostZ" (25/12/2026, 10:00): the brand's own
+// greeting. A big gift lands, shakes, its lid pops off, and the app's eight
+// card backs (assets/dos-<game>.svg) fan out of it like a hand of cards. Then
+// the wish, the launch date, the wordmark. No figures, no card named. Unlike
+// the 21/12 Reel (three cards and their prices) and the 01/01 one (the year
+// and a ring of emblems), this one is a single object that opens.
+const RED = '#FF7B7B', GOLD = SUN;
+const OPEN = 2.0, WISH = 3.4, SCENE2 = 7.4, DUR = 13;
+// The fan: each back turns around a pivot hidden in the box.
+const PIV = [540, 1570], RAD = 450, BW = 200;
+const FAN = ALL8.map((g, i) => { const a = -56 + i * 112 / 7, r = a * Math.PI / 180; return [g, a, PIV[0] + RAD * Math.sin(r), PIV[1] - RAD * Math.cos(r)]; });
+const backsHtml = FAN.map(([g, a, cx, cy], i) => `<div id="bk${i}" class="abs" style="left:${cx - BW / 2}px;top:${cy - BW * .7}px;width:${BW}px;height:${BW * 1.4}px;border:6px solid ${INK};border-radius:${BW * .07}px;overflow:hidden;box-shadow:12px 12px 0 ${SHADOW};z-index:${3 + (i < 4 ? i : 7 - i)};opacity:0"><img src="assets/dos-${g}.svg" style="width:100%;height:100%;display:block;object-fit:cover"></div>`).join('');
+// The gift, drawn in the sticker style: flat fills, white outline, hard shadow.
+const boxBody = `<svg id="box" class="abs" width="560" height="360" viewBox="0 0 560 360" style="left:260px;top:1290px;z-index:12;overflow:visible;filter:drop-shadow(14px 14px 0 ${SHADOW})">
+  <rect x="30" y="10" width="500" height="330" rx="18" fill="${PINK}" stroke="${INK}" stroke-width="7"/>
+  <rect x="245" y="10" width="70" height="330" fill="${GOLD}" stroke="${INK}" stroke-width="7"/>
+  <rect x="30" y="10" width="500" height="40" fill="#000" opacity=".12"/></svg>`;
+const boxLid = `<svg id="lid" class="abs" width="600" height="190" viewBox="0 0 600 190" style="left:240px;top:1170px;z-index:13;overflow:visible;filter:drop-shadow(14px 14px 0 ${SHADOW})">
+  <path d="M300 92 Q210 -6 178 50 Q170 92 300 92 Z M300 92 Q390 -6 422 50 Q430 92 300 92 Z" fill="${GOLD}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
+  <rect x="10" y="88" width="580" height="90" rx="16" fill="${PINK}" stroke="${INK}" stroke-width="7"/>
+  <rect x="263" y="88" width="74" height="90" fill="${GOLD}" stroke="${INK}" stroke-width="7"/>
+  <circle cx="300" cy="90" r="22" fill="${GOLD}" stroke="${INK}" stroke-width="7"/></svg>`;
+// A burst of little stars when the lid pops, seeded so every render is the same.
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const BURST = Array.from({ length: 26 }, (_, i) => ({ a: -Math.PI / 2 + (rnd() - .5) * 2.6, v: 380 + rnd() * 520, s: 18 + rnd() * 22, c: [GOLD, BLUE, RED, DONE, INK][i % 5], spin: (rnd() - .5) * 600 }));
+const burstHtml = BURST.map((b, i) => `<svg id="bu${i}" class="abs" width="${b.s * 2}" height="${b.s * 2}" viewBox="-10 -10 20 20" style="left:0;top:0;z-index:11;opacity:0"><polygon points="${starPts(0, 0, 10, 3, 4)}" fill="${b.c}"/></svg>`).join('');
+// Slow snow behind everything.
+const sr = (i, k) => ((Math.sin(i * 91.7 + k * 417.3) * 43758.5453) % 1 + 1) % 1;
+const SNOW = Array.from({ length: 46 }, (_, i) => [sr(i, 1) * 1080, sr(i, 2) * 2000, 4 + sr(i, 3) * 7, 30 + sr(i, 4) * 45, .25 + sr(i, 5) * .45, sr(i, 6) * 6]);
+const center = (top, size, html, at, out, z = 6) => `<div class="abs h" ${A(at, out, 0, 'rise')} style="left:60px;right:60px;top:${top}px;text-align:center;font-size:${size}px;z-index:${z}">${html}</div>`;
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse 900px 900px at 540px 1150px,#3A1530 0%,#1E1028 45%,#131020 75%)"></div>
+  ${SNOW.map((_, i) => `<div id="sn${i}" class="abs" style="border-radius:50%;background:#fff"></div>`).join('')}
+  ${ghosts([[60, 160, 90, -8], [930, 230, 80, 6], [70, 1760, 90, 10], [900, 1780, 100, -6]])}
+  ${deco([['sapin', 110, 120, 120, -6]])}
+  <div class="abs lab" ${A(.2, SCENE2, 0, 'fade')} style="left:0;top:340px;width:1080px;text-align:center;font-size:30px;letter-spacing:8px;color:${GOLD};z-index:6">25 DÉCEMBRE</div>
+  ${center(410, 92, 'Un cadeau<br><span style="color:' + RED + '">pour toi…</span>', .4, WISH - .3)}
+  ${center(400, 150, 'Joyeux <span style="color:' + RED + '">Noël</span>', WISH, SCENE2)}
+  ${center(580, 52, '<span class="acc">de la part de toute l’équipe BoostZ</span>', WISH + .5, SCENE2)}
+  <div id="grp" class="abs" style="left:0;top:0;width:1080px;height:1920px;transform-origin:540px 1700px;z-index:4">${backsHtml}${burstHtml}${boxBody}${boxLid}</div>
+  ${center(1700, 44, 'Les 8 TCG sous le même sapin.', WISH + 1.4, SCENE2, 14)}
+  ${center(330, 84, 'Merci d’avoir suivi<br><span class="acc">BoostZ cette année.</span>', SCENE2 + .3, null)}
+  ${st(150, 590, 780, 170, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:58px;color:${DARK};white-space:nowrap">BoostZ arrive le 14 janvier</div>`, { fill: GOLD, r: -3, z: 6, attrs: A(SCENE2 + .9, null, -3) })}
+  <div class="abs" ${A(SCENE2 + 1.5, null, 0, 'rise')} style="left:0;top:0;width:1080px;height:1920px;z-index:5">${closing(870, 110)}</div>
+  ${reelPath('M-20 1872 C160 1832 300 1912 520 1888 S860 1824 1100 1862')}`, DUR);
+const base = window.render;
+const ease = (x) => out3(x);
+window.render = (t) => {
+  base(t);
+  SNOW.forEach(([x, y, s, v, o, ph], i) => { const e = document.getElementById('sn' + i), yy = ((y + t * v) % 2000) - 40;
+    e.style.cssText = `position:absolute;border-radius:50%;background:#fff;width:${s}px;height:${s}px;opacity:${o};z-index:1;left:${x + Math.sin(t * .7 + ph) * 16}px;top:${yy}px`; });
+  // At SCENE2 the open gift sinks and shrinks to the bottom, making room for the end card.
+  const m = out3((t - SCENE2) / .9), leave = 0, fadeAll = 1;
+  document.getElementById('grp').style.transform = `translateY(${150 * m}px) scale(${1 - .22 * m})`;
+  // The box lands, then shakes before it opens.
+  const land = clamp((t - .3) / .45), shake = t > 1 && t < OPEN ? Math.sin((t - 1) * 38) * 3.2 * (1 - Math.abs((t - 1.5) / .5) * .3) : 0;
+  const by = -140 * (1 - backEase(land));
+  const box = document.getElementById('box'), lid = document.getElementById('lid');
+  box.style.opacity = clamp(land / .2) * fadeAll; box.style.transform = `translateY(${by + 40 * leave}px) rotate(${shake}deg)`;
+  // The lid pops up, spins away to the right and fades.
+  const pop = clamp((t - OPEN) / .7);
+  lid.style.opacity = clamp(land / .2) * (1 - clamp((t - OPEN - .45) / .3));
+  lid.style.transform = `translateY(${by - 520 * out3(pop) + 300 * pop * pop}px) translateX(${330 * pop}px) rotate(${shake + 40 * out3(pop)}deg)`;
+  // The eight backs fan out of the box, then sway a little.
+  FAN.forEach(([, a, cx, cy], i) => { const e = document.getElementById('bk' + i), p = clamp((t - OPEN - .1 - i * .11) / .55), q = backEase(p);
+    const sx = PIV[0] - cx, sy = 1500 - cy; // start: tucked in the box, upright
+    e.style.opacity = (p > 0 ? 1 : 0) * fadeAll;
+    e.style.transform = `translate(${sx * (1 - q)}px,${sy * (1 - q) + 40 * leave}px) rotate(${a * q + Math.sin(t * 1.3 + i) * 1.2 * q}deg) scale(${.55 + .45 * q})`; });
+  BURST.forEach((b, i) => { const e = document.getElementById('bu' + i), u = t - OPEN - .05, k = clamp(u / 1.1);
+    if (u < 0) { e.style.opacity = 0; return; }
+    const x = 540 + Math.cos(b.a) * b.v * out3(k), y = 1300 + Math.sin(b.a) * b.v * out3(k) + 260 * k * k;
+    e.style.opacity = 1 - k; e.style.transform = `translate(${x - b.s}px,${y - b.s}px) rotate(${b.spin * k}deg)`; });
+};
+window.render(0);
+</script></body></html>

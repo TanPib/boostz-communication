@@ -89,6 +89,7 @@ const STYLES = {
   enquete:     { bpm: 96, prog: ['Am9', 'Fmaj7', 'Dm9', 'E7b9'], lead: 'pizz', kit: 'brushes', swing: .12, cut: 5200, dust: .4, comp: 'sparse', melody: 'enquete' },
   enquetedb:   { bpm: 102, prog: ['Dm9', 'Bbmaj7', 'Gm9', 'A7b9'], lead: 'pizz', kit: 'bounce', swing: .14, cut: 5600, dust: .35, comp: 'arp', melody: 'enquetedb' },
   enqueteswu:  { bpm: 84, prog: ['Em9', 'Cmaj7', 'Am9', 'B7b9'], lead: 'felt', kit: 'halftime', swing: .16, cut: 4800, dust: .45, comp: 'hold', melody: 'enqueteswu' },
+  analyselorcana: { bpm: 78, prog: ['Fmaj9', 'Am9', 'Dm9', 'Bbmaj9'], lead: 'musicbox', kit: 'brushes', swing: .22, cut: 5000, dust: .5, comp: 'arp' },
   detail:      { bpm: 82, prog: ['Dmaj9', 'Bm9', 'Em9', 'A13'], lead: 'vibes', kit: 'brushes', swing: .22, cut: 5200, dust: .5, comp: 'arp' },
   records:     { bpm: 86, prog: ['Fmaj9', 'Dm9', 'Gm9', 'C13'], lead: 'rhodes', kit: 'boombap', swing: .2, cut: 5600, dust: .5, comp: 'sparse' },
   beta14:      { bpm: 82, prog: ['Ebmaj9', 'Fm9', 'Gm9', 'Abmaj9'], lead: 'vibes', kit: 'boombap', swing: .2, cut: 5400, dust: .5, comp: 'arp' },

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Boostz lancement J-14</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2026-12-31';
+// The launch countdown, J-14 (31/12/2026, 18:00), between J-31 (14/12) and
+// J-4 (10/01) of lancement-reel.html, with the same opening (the kicker, the
+// huge count, the date sticker) and the same end card. What it adds to the
+// series: the app itself, three real captures from the beta (shots/app-*.jpg,
+// the ones of the store listing) landing as a fan of phones. No figure of
+// ours, no store badge, no Apple logo, no price.
+const center = (top, size, html, at, out, kind = 'rise') => `<div class="abs h" ${A(at, out, 0, kind)} style="left:60px;right:60px;top:${top}px;text-align:center;font-size:${size}px;z-index:5">${html}</div>`;
+const kick = (text, at, out) => `<div class="abs lab" ${A(at, out, 0, 'fade')} style="left:0;top:330px;width:1080px;text-align:center;font-size:30px;letter-spacing:8px;color:${PINK};z-index:5">${text}</div>`;
+const huge = (html, at, out, top = 360, size = 300) => `<div class="abs h" ${A(at, out, -3)} style="left:0;top:${top}px;width:1080px;text-align:center;font-size:${size}px;line-height:1;z-index:5"><span class="grad">${html}</span></div>`;
+const tag = (x, y, w, text, fill, r, at, out, size = 76) => st(x, y, w, 170, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:${size}px;color:${DARK};white-space:nowrap">${text}</div>`, { fill, r, z: 6, attrs: A(at, out, r) });
+// A phone with a real capture of the app, the frame of beta-reel.html.
+const phone = (shot, x, y, w, r, z, at, out) => `<div class="abs" ${A(at, out, r)} style="left:${x}px;top:${y}px;width:${w}px;height:${Math.round((w - 16) * 2.164) + 16}px;border-radius:${w * .13}px;background:#131020;border:8px solid ${INK};box-shadow:14px 14px 0 ${SHADOW};overflow:hidden;z-index:${z}"><img src="shots/app-${shot}.jpg" style="width:100%;display:block"></div>`;
+const S2 = 4.4, END = 9.8;
+const end = (at, line) => `<div class="abs" ${A(at, null, 0, 'rise')} style="left:0;top:0;width:1080px;height:1920px;z-index:5">${closing(620, 120)}
+  <div class="abs h" style="left:60px;right:60px;top:1060px;text-align:center;font-size:52px;line-height:1.2">${line}</div></div>`;
+reel(`${ghosts([[60, 160, 90, -8], [930, 200, 80, 6], [70, 1760, 90, 10], [900, 1780, 100, -6]])}
+  ${reelPath('M-20 1800 C160 1750 300 1870 520 1820 S860 1740 1100 1790')}
+  ${kick('SORTIE DE BOOSTZ', .2, S2 - .2)}${huge('J-14', .3, S2 - .2)}
+  ${center(720, 76, 'Dans deux semaines,<br>BoostZ sort.', 1, S2 - .2)}
+  ${tag(220, 1000, 640, 'Jeudi 14 janvier', DONE, 3, 1.7, S2 - .2)}
+  ${center(330, 84, 'Ta collection, ta cote,<br><span class="acc">tes scellés.</span>', S2, END - .2)}
+  ${phone('invest', 70, 720, 330, -8, 6, S2 + .5, END - .2)}${phone('vitrine', 680, 720, 330, 8, 6, S2 + 1, END - .2)}
+  ${phone('accueil', 335, 620, 410, -1, 7, S2 + 1.5, END - .2)}
+  ${center(1560, 34, '<span class="mut">Vraies captures de l’appli, pendant la bêta</span>', S2 + 2, END - .2)}
+  ${end(END, 'Sur Android et iPhone.<br><span class="acc">En attendant, la bêta : boostz.fr/beta</span>')}`, END + 3.9);
+</script></body></html>

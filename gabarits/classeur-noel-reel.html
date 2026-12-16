@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Boostz classeur Noël</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2026-12-23';
+// "Le classeur à thème", Christmas page (23/12/2026, 18:00). Same mechanics as
+// the winter page (classeur-theme-reel.html, 07/02/2027) with nine other real
+// cards, all Christmas ones: Wizards' "Happy Holidays" promos for Magic, the
+// Christmas Carol cards of Lorcana's Givresort (French scans from Ravensburger),
+// Yu-Gi-Oh!'s Santa Claws and Gift Exchange, and three snowy Pokémon
+// illustration rares (French scans from TCGdex). A garland runs along the top of the binder page and one
+// bulb lights up for each card that slides into its sleeve. No prices.
+const RED = '#FF7B7B', GOLD = SUN, ICE = '#A8DDF5';
+const CARDS = ['noel-stocking-tiger.png', 'noel-picsou.jpg', 'noel-fr-blizzi-me1-140.png',
+  'noel-santa-claws.jpg', 'noel-toy-workshop.png', 'noel-fr-polarhume-blk-109.png',
+  'noel-mickey-cratchit.jpg', 'noel-fr-stalgamin-asc-227.png', 'noel-gift-exchange.jpg'];
+const T0 = 1.6, STEP = .55, HOLD = T0 + 9 * STEP + .4, END = HOLD + 3.4;
+const W = 236, H = 330, GX = 24, GY = 28, PAD = 36, PW = 3 * W + 2 * GX + 2 * PAD, PH = 3 * H + 2 * GY + 2 * PAD, PX = (1080 - PW) / 2, PY = 506;
+const pos = (i) => [PAD + (i % 3) * (W + GX), PAD + Math.floor(i / 3) * (H + GY)];
+const pockets = CARDS.map((img, i) => { const [x, y] = pos(i); return `
+  <div class="abs" style="left:${x}px;top:${y}px;width:${W}px;height:${H}px;border-radius:14px;background:rgba(255,255,255,.07);border:3px solid rgba(255,255,255,.25)"></div>
+  <div id="c${i}" class="abs" style="left:${x}px;top:${y}px;width:${W}px;height:${H}px;border-radius:12px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.45);opacity:0"><img src="assets/${img}" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+  <div class="abs" style="left:${x}px;top:${y}px;width:${W}px;height:${H}px;border-radius:14px;overflow:hidden;pointer-events:none"><div id="sh${i}" style="position:absolute;top:-20%;left:-60%;width:40%;height:140%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:rotate(18deg);opacity:0"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.18),transparent 40%,transparent 70%,rgba(255,255,255,.1))"></div></div>`; }).join('');
+// The garland: a sagging wire along the page's top edge, nine bulbs on it.
+const GW = PW + 40, BULB_C = [RED, GOLD, DONE, BLUE, RED, GOLD, DONE, BLUE, RED];
+const sag = (x) => 22 + 26 * Math.sin(Math.PI * ((x % (GW / 3)) / (GW / 3)));
+const wire = Array.from({ length: 61 }, (_, k) => { const x = k * GW / 60; return `${k ? 'L' : 'M'}${x.toFixed(1)} ${sag(Math.min(x, GW - .01)).toFixed(1)}`; }).join(' ');
+const bulbs = BULB_C.map((c, i) => { const x = GW * (i + .5) / 9, y = sag(x); return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">
+  <rect x="-7" y="-2" width="14" height="12" rx="2" fill="#5B5470" stroke="${INK}" stroke-width="3"/>
+  <circle id="glow${i}" cx="0" cy="30" r="34" fill="${c}" opacity="0" filter="url(#blur)"/>
+  <ellipse id="bulb${i}" cx="0" cy="28" rx="15" ry="20" fill="#3A3350" stroke="${INK}" stroke-width="4"/>
+  <ellipse cx="-5" cy="21" rx="4" ry="7" fill="#fff" opacity=".35"/></g>`; }).join('');
+const garland = `<svg class="abs" width="${GW}" height="110" viewBox="0 0 ${GW} 110" style="left:-20px;top:-58px;z-index:4;overflow:visible">
+  <defs><filter id="blur" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="10"/></filter></defs>
+  <path d="${wire}" fill="none" stroke="${SHADOW}" stroke-width="7" transform="translate(5 5)"/><path d="${wire}" fill="none" stroke="${INK}" stroke-width="6"/>${bulbs}</svg>`;
+// Snow and a few gold twinkles.
+const rnd = (i, k) => ((Math.sin(i * 127.1 + k * 311.7) * 43758.5453) % 1 + 1) % 1;
+const FLAKES = Array.from({ length: 60 }, (_, i) => [rnd(i, 1) * 1080, rnd(i, 2) * 2000, 4 + rnd(i, 3) * 9, 35 + rnd(i, 4) * 60, .3 + rnd(i, 5) * .5, rnd(i, 6) * 6]);
+// The twinkles stay in the margins on both sides of the page, away from any text.
+const TWINK = Array.from({ length: 12 }, (_, i) => [i % 2 ? 985 + rnd(i, 7) * 45 : 25 + rnd(i, 7) * 45, 560 + rnd(i, 8) * 1000, 10 + rnd(i, 9) * 10, rnd(i, 10) * 6]);
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px;background:linear-gradient(180deg,#22101E 0%,#131020 50%,#0E1C18 100%)"></div>
+  ${FLAKES.map((_, i) => `<div id="f${i}" class="abs" style="border-radius:50%;background:#fff"></div>`).join('')}
+  ${TWINK.map(([x, y, s], i) => `<svg id="tw${i}" class="abs" width="${s * 2}" height="${s * 2}" viewBox="-10 -10 20 20" style="left:${x}px;top:${y}px"><polygon points="${starPts(0, 0, 10, 2.6, 4)}" fill="${GOLD}"/></svg>`).join('')}
+  ${deco([['sapin', 60, 110, 120, -6], ['etincelle', 905, 140, 100, 10]])}
+  <div class="abs lab" style="left:0;top:170px;width:1080px;text-align:center;font-size:26px;letter-spacing:6px;color:${GOLD}" ${A(0, END, 0, 'fade')}>LE CLASSEUR À THÈME</div>
+  <div class="abs h" style="left:0;top:225px;width:1080px;text-align:center;font-size:150px" ${A(0, END, 0, 'rise')}>Page <span style="color:${RED}">Noël</span></div>
+  <div class="abs mut" style="left:0;top:398px;width:1080px;text-align:center;font-weight:600;font-size:34px" ${A(.3, END, 0, 'rise')}>9 cartes de fête, 4 jeux, un seul classeur.</div>
+  <div id="page" class="abs" style="left:${PX}px;top:${PY}px;width:${PW}px;height:${PH}px;border-radius:30px;background:linear-gradient(160deg,rgba(255,123,123,.2),rgba(29,23,48,.92) 55%,rgba(95,211,163,.12));border:6px solid ${INK};box-shadow:16px 16px 0 ${SHADOW};z-index:2;transform-origin:50% 0" ${A(.4, END, 0, 'fade')}>${garland}${pockets}</div>
+  <div class="abs src" style="left:60px;right:60px;bottom:118px;text-align:center;font-size:24px;color:rgba(255,255,255,.5)" ${A(.4, END, 0, 'fade')}>Cartes : Magic (Happy Holidays, Wizards of the Coast), Disney Lorcana (Givresort), Pokémon, Yu-Gi-Oh!. Images : Scryfall, Ravensburger, TCGdex, YGOPRODeck.</div>
+  <div class="abs" style="left:0;top:0;width:1080px;height:1920px;background:rgba(11,8,18,.88);z-index:8" ${A(END, null, 0, 'fade')}></div>
+  <div class="abs h" style="left:0;top:330px;width:1080px;text-align:center;font-size:96px;z-index:9" ${A(END + .2, null, 0, 'rise')}>Laquelle tu glisses<br><span style="color:${RED}">dans ton classeur ?</span></div>
+  <div class="abs ui" style="left:0;top:610px;width:1080px;text-align:center;font-size:40px;color:${VSOFT};z-index:9" ${A(END + .6, null, 0, 'rise')}>Propose le prochain thème en commentaire</div>
+  <div class="abs mut" style="left:0;top:700px;width:1080px;text-align:center;font-weight:600;font-size:32px;z-index:9" ${A(END + .9, null, 0, 'rise')}>Joyeux Noël, et bonnes ouvertures de boosters.</div>
+  <div class="abs" style="left:0;top:0;width:1080px;height:1920px;z-index:9" ${A(END + 1.2, null, 0, 'fade')}>${closing(1050)}</div>`, END + 5);
+const base = window.render;
+window.render = (t) => {
+  base(t);
+  FLAKES.forEach(([x, y, s, v, o, ph], i) => { const e = document.getElementById('f' + i), yy = ((y + t * v) % 2000) - 40;
+    e.style.cssText = `position:absolute;border-radius:50%;background:#fff;width:${s}px;height:${s}px;opacity:${o};z-index:0;left:${x + Math.sin(t * .8 + ph) * 18}px;top:${yy}px`; });
+  TWINK.forEach(([, , , ph], i) => { const e = document.getElementById('tw' + i), k = .5 + .5 * Math.sin(t * 2.2 + ph * 3);
+    e.style.opacity = .15 + .7 * k; e.style.transform = `scale(${.6 + .5 * k}) rotate(${t * 20 + ph * 30}deg)`; });
+  CARDS.forEach((_, i) => { const at = T0 + i * STEP, p = clamp((t - at) / .4), e = document.getElementById('c' + i);
+    // The card slides down into its sleeve, the sleeve catches the light, and its bulb lights up.
+    e.style.opacity = clamp(p / .15); e.style.transform = `translateY(${-90 * (1 - out3(p))}px) rotate(${4 * (1 - out3(p)) * (i % 2 ? 1 : -1)}deg)`;
+    const g = clamp((t - at - .35) / .6), sh = document.getElementById('sh' + i);
+    sh.style.opacity = g > 0 && g < 1 ? 1 : 0; sh.style.left = `${-60 + 190 * g}%`;
+    const on = clamp((t - at - .2) / .25), pulse = .85 + .15 * Math.sin(t * 3 + i);
+    document.getElementById('bulb' + i).setAttribute('fill', on > .5 ? BULB_C[i] : '#3A3350');
+    document.getElementById('glow' + i).setAttribute('opacity', (on * .75 * pulse).toFixed(3)); });
+  // A slow push in once the page is full, grown downwards so the garland stays clear of the line above.
+  const z = out3((t - HOLD) / 3);
+  const pg = document.getElementById('page'); pg.style.transform = `${pg.style.transform} scale(${1 + .03 * z})`;
+};
+window.render(0);
+</script></body></html>
