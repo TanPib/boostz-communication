@@ -7,7 +7,10 @@
 // Facts searched on 16/12/2026:
 // - Alpha (Limited Edition Alpha): first Magic set, August 1993, designed by Richard Garfield,
 //   295-card checklist; about 1,008 Black Lotus printed in Alpha (Peter Adkison's figures, relayed
-//   by Draftsim and mtgrocks), about 3,300 in Beta and over 18,000 in Unlimited (Draftsim).
+//   by mtgrocks), about 3,000 in Beta (3,025) and 17,000 in Unlimited by the same estimate (control
+//   16/12: Wikipedia's 1,100 / 3,300 / 18,000 are another estimate, not mixed in). Collectors' and
+//   30th Anniversary editions reprinted it, never tournament-legal: « plus aucun jouable en tournoi ».
+//   Signatures: 2021 and 2023 are on the PSA case (Hipsters of the Coast); 2020's is disputed, left out.
 //   Art by Christopher Rush (printed on the card).
 // - Restricted since January 1994 (mtg.wiki, Banned and restricted cards); banned in Legacy,
 //   restricted in Vintage (mtg.wiki, Scryfall legality); on the Reserved List (mtg.wiki).
@@ -33,9 +36,9 @@ const lotusEur = eurDu(LOTUS_USD, LOTUS_DAY);
 const frDate = (d) => d.split('-').reverse().join('/');
 const meur = (v) => (v / 1e6).toFixed(2).replace('.', ',') + '&nbsp;M€';
 const SALES = [
-  ['JUILLET 2020 · EBAY', 'PSA 10, signée par l’artiste', 250000],
-  ['27/01/2021 · PWCC SUR EBAY', 'PSA 10, signée par l’artiste', 511100],
-  ['16/03/2023 · PWCC', 'PSA 10, signée par l’artiste', 540000],
+  ['JUILLET 2020 · EBAY', 'PSA 10', 250000],
+  ['27/01/2021 · PWCC SUR EBAY', 'PSA 10, boîtier signé par l’artiste', 511100],
+  ['16/03/2023 · PWCC', 'PSA 10, boîtier signé par l’artiste', 540000],
 ];
 
 carousel([
@@ -63,8 +66,8 @@ carousel([
   ['4-la-promesse', `${ghosts([[100, 1000, 70, -6], [910, 1000, 70, 8]])}${track(3, 1180, .3)}${head('LA PROMESSE', G, SUB)}
     <div class="abs h" style="left:70px;top:170px;font-size:92px">Plus jamais<br><span style="color:${GC}">réimprimée.</span></div>
     <div class="abs ui" style="left:70px;right:70px;top:420px;font-size:38px;line-height:1.4">Wizards of the Coast l’a inscrite sur sa <b>Reserved List</b> : la promesse de ne jamais la réimprimer telle quelle. Aujourd’hui encore, elle est bannie en Legacy et restreinte en Vintage.</div>
-    ${st(70, 690, 940, 280, `<div style="padding:36px 46px;color:${DARK}"><div class="lab" style="font-size:22px;letter-spacing:3px">LE SAVAIS-TU ?</div><div class="ui" style="font-size:36px;line-height:1.35;margin-top:14px">Après Alpha, il y a eu environ 3 300 Black Lotus en Beta et plus de 18 000 en Unlimited, la même année. Puis plus aucun.</div></div>`, { fill: GC, r: -1.5, z: 3 })}
-    ${src('Sources : mtg.wiki (Reserved List, Black Lotus), Draftsim, relevé le 16/12/2026.')}`],
+    ${st(70, 690, 940, 280, `<div style="padding:36px 46px;color:${DARK}"><div class="lab" style="font-size:22px;letter-spacing:3px">LE SAVAIS-TU ?</div><div class="ui" style="font-size:36px;line-height:1.35;margin-top:14px">Après Alpha, il y a eu environ 3&nbsp;000 Black Lotus en Beta et 17&nbsp;000 en Unlimited, la même année. Puis plus aucun jouable en tournoi.</div></div>`, { fill: GC, r: -1.5, z: 3 })}
+    ${src('Sources : mtg.wiki (Reserved List, Black Lotus), mtgrocks.com (estimations de Peter Adkison), relevé le 16/12/2026.')}`],
   ['5-la-cote', `${track(4, 1198, .1)}${head('CE QU’ELLE VAUT', G, SUB)}
     <div class="abs h" style="left:70px;top:170px;font-size:84px">Le prix<br><span style="color:${GC}">d’une légende.</span></div>
     ${card(SLAB, 790, 150, 220, 4, 3, { h: 368 })}

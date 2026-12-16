@@ -57,8 +57,10 @@ reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px;background
 const base = window.render;
 window.render = (t) => {
   base(t);
+  // Control 16/12: the flakes fade out over the subtitle and the source line, so no flake ever crosses text.
+  const clear = (yy) => Math.min(1, ...[[388, 452], [1730, 1835]].map(([a, b]) => yy < a ? (a - yy) / 30 : yy > b ? (yy - b) / 30 : 0));
   FLAKES.forEach(([x, y, s, v, o, ph], i) => { const e = document.getElementById('f' + i), yy = ((y + t * v) % 2000) - 40;
-    e.style.cssText = `position:absolute;border-radius:50%;background:#fff;width:${s}px;height:${s}px;opacity:${o};z-index:0;left:${x + Math.sin(t * .8 + ph) * 18}px;top:${yy}px`; });
+    e.style.cssText = `position:absolute;border-radius:50%;background:#fff;width:${s}px;height:${s}px;opacity:${(o * clamp(clear(yy))).toFixed(3)};z-index:0;left:${x + Math.sin(t * .8 + ph) * 18}px;top:${yy}px`; });
   TWINK.forEach(([, , , ph], i) => { const e = document.getElementById('tw' + i), k = .5 + .5 * Math.sin(t * 2.2 + ph * 3);
     e.style.opacity = .15 + .7 * k; e.style.transform = `scale(${.6 + .5 * k}) rotate(${t * 20 + ph * 30}deg)`; });
   CARDS.forEach((_, i) => { const at = T0 + i * STEP, p = clamp((t - at) / .4), e = document.getElementById('c' + i);
