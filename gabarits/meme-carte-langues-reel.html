@@ -11,10 +11,18 @@
 // Figures, read on 16/12/2026, refreshed on 17/12/2026 (« prix à date »).
 // Control 16/12: the French row is no_market since (last median 30/11, 4
 // listings). Refresh 17/12: still no_market (last attempt 16/12 05:27), so
-// the French figure is now the median of the 8 ungraded eBay France listings
-// of the 138/103 that the app's cache saw on 16/12 at 19:41 (MarketplaceListing,
-// read-only: 414,70 445,30 475 496,30 496,30 506,50 822,70 1 140,89 €), added as
-// the last point of the French curve, after the app's own cotes up to 30/11:
+// the French figure is a median of eBay France asking prices read by hand.
+// Control 17/12: that median is NOT the app's cote (the app's language reader
+// only counts a 🇫🇷 or « Français » title, and found 1 such ungraded listing on
+// 16/12, hence no cote), so it never joins the cote curve: the curve stops at
+// the app's last French cote (30/11) and the 16/12 figure is drawn apart, as
+// an unlinked ring, and labelled as listings. Its rule, to redo it the same
+// way: the app's last pass of 16/12 (MarketplaceListing lastSeenAt 16/12
+// 19:41 UTC, platform ebay, ebay.fr), ungraded, whose title says both
+// « 138/103 » and FR (FR, 🇫🇷 or Français): 445,30 496,30 496,30 506,50
+// 1 140,89 €, median 496,30 € (the 8 listings of the refresh also counted two
+// titles naming no language, 475 and 822,70 €, and a « 138/108 », 414,70 €:
+// same median, weaker sample).
 
 // - French copy: the app's French cote, a median of eBay France asking
 //   prices (CardPrice language 'fr', source 'market', 4 listings), and its
@@ -31,8 +39,11 @@
 window.PUB = window.PUB || '2026-12-19';
 const UP = '#5FD3A3', GC = GAMES.pokemon[1];
 const NAME = 'Méga-Rayquaza-ex';
-const FR = { k: 'fr', nom: 'Version française', now: 496.3, le: '2026-12-16', n: 8, c: '#3AA9FF',
-  pts: [['2026-11-15', 567.7], ['2026-11-21', 516.7], ['2026-11-23', 500], ['2026-11-26', 575.36], ['2026-11-29', 500], ['2026-11-30', 763.35], ['2026-12-16', 496.3]] };
+// pts: the app's own French cote only (CatalogPriceHistory 'fr'); ann: the
+// listing median of 16/12, a different measure, never joined to the line.
+const FR = { k: 'fr', nom: 'Version française', now: 496.3, le: '2026-12-16', n: 5, c: '#3AA9FF',
+  pts: [['2026-11-15', 567.7], ['2026-11-21', 516.7], ['2026-11-23', 500], ['2026-11-26', 575.36], ['2026-11-29', 500], ['2026-11-30', 763.35]],
+  ann: ['2026-12-16', 496.3] };
 const CM = { k: 'all', nom: 'Toutes langues', now: 268.24, le: '2026-12-17', c: '#C4B5FD',
   pts: [['2026-11-17', 268.24], ['2026-11-18', 266.49], ['2026-11-19', 252.82], ['2026-11-20', 257.54], ['2026-11-23', 268.94], ['2026-12-02', 277.66], ['2026-12-03', 301.59], ['2026-12-09', 268.24], ['2026-12-15', 268.24], ['2026-12-17', 268.24]] };
 const MO = window.MOIS, ENpts = MO.dates.map((d, i) => [d, MO.cards['138'][i]]).filter(([d, v]) => v != null && d >= '2026-11-15').map(([d, v]) => [d, eurDu(v, d)]);
@@ -42,7 +53,7 @@ const dm = (d) => d.slice(8, 10) + '/' + d.slice(5, 7);
 const ratio = (FR.now / EN.now).toFixed(1).replace('.', ',');
 const [, r0] = tauxDu('2026-11-15'), [, r1] = tauxDu('2026-12-05');
 const fx = (r) => String(r).replace('.', ',');
-const SRC = `Version française : médiane des prix demandés sur eBay France, cotes françaises de l’appli BoostZ jusqu’au 30/11, puis ${FR.n} annonces non gradées vues par l’appli le ${dm(FR.le)}. Version anglaise : prix de marché TCGplayer, en dollars convertis au taux BCE du jour (${fx(r0)} à ${fx(r1)}). Toutes langues : Cardmarket. Relevés du 15/11 au 17/12/2026. Images : TCGdex, TCGplayer.`;
+const SRC = `Version française : cotes de l’appli BoostZ (médiane des prix demandés sur eBay France) du 15 au 30/11 ; le ${dm(FR.le)}, médiane de ${FR.n} annonces non gradées du dernier relevé de l’appli, des prix demandés et non des ventes. Version anglaise : prix de marché TCGplayer, dollars convertis au taux BCE du jour (${fx(r0)} à ${fx(r1)}). Toutes langues : Cardmarket. Relevés du 15/11 au 17/12/2026. Images : TCGdex, TCGplayer.`;
 document.head.insertAdjacentHTML('beforeend', `<style>
   .reel { background: #0B0812; background-image: linear-gradient(rgba(196,181,253,.06) 2px, transparent 2px), linear-gradient(90deg, rgba(196,181,253,.06) 2px, transparent 2px); background-size: 72px 72px; }
   .tick { position: absolute; left: 0; right: 0; top: 0; height: 74px; background: #151024; border-bottom: 3px solid #2A2140; font: 700 30px/74px 'DM Sans'; color: ${UP}; white-space: nowrap; overflow: hidden; z-index: 7; }
@@ -51,7 +62,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>
   .flag { width: 64px; height: 44px; border-radius: 6px; border: 3px solid #fff; object-fit: cover; box-shadow: 5px 5px 0 ${SHADOW}; }
 </style>`);
 const flag = (k) => k === 'all' ? `<span style="display:inline-flex;gap:4px">${['fr', 'en', 'ja'].map((f) => `<img class="flag" style="width:40px;height:30px" src="assets/drapeau-${f}.svg">`).join('')}</span>` : `<img class="flag" src="assets/drapeau-${k}.svg">`;
-const TICK = `${NAME.toUpperCase()} · FR ${eu(FR.now)} · TOUTES LANGUES ${eu(CM.now)} · EN <em>${eu(EN.now)}</em> · LA FRANÇAISE ×${ratio}`;
+const TICK = `${NAME.toUpperCase()} · ANNONCES FR ${eu(FR.now)} · TOUTES LANGUES ${eu(CM.now)} · EN <em>${eu(EN.now)}</em> · LA FRANÇAISE SE DEMANDE ×${ratio}`;
 const hd = (html, at, out, top = 140) => `<div class="abs h" ${A(at, out, 0, 'rise')} style="left:70px;top:${top}px;font-size:100px;line-height:1;z-index:6">${html}</div>`;
 const srcl = (at, out) => `<div class="abs" ${A(at, out, 0, 'fade')} style="left:70px;right:70px;top:1560px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.5);z-index:5">${SRC}</div>`;
 // A price that counts up to its value (data-count), drawn by the render below.
@@ -62,29 +73,32 @@ const T1 = .2, T2 = 7, T3 = 13.4, END = 20;
 const s1 = `${hd(`Même carte,<br><span style="color:${UP}">pas le même prix</span>`, T1, T2 - .3)}
   ${card('assets/delta-138.jpg', 560, 470, 360, 8, 2, { attrs: A(T1 + 1, T2 - .3, 8) })}
   ${card('assets/delta-138-fr.png', 120, 430, 430, -5, 3, { attrs: A(T1 + .6, T2 - .3, -5) })}
-  ${st(90, 1120, 430, 230, `<div style="padding:26px 30px"><div style="display:flex;gap:14px;align-items:center">${flag('fr')}<span class="lab" style="font-size:22px;letter-spacing:3px;color:#A49BBA">EN FRANÇAIS</span></div><div style="margin-top:14px">${cnt(FR.now, T1 + 1.9, '#fff', 84)}</div></div>`, { r: -2, z: 4, attrs: A(T1 + 1.6, T2 - .3, -2) })}
-  ${st(560, 1120, 430, 230, `<div style="padding:26px 30px"><div style="display:flex;gap:14px;align-items:center">${flag('en')}<span class="lab" style="font-size:22px;letter-spacing:3px;color:#A49BBA">EN ANGLAIS</span></div><div style="margin-top:14px">${cnt(EN.now, T1 + 2.9, '#F0899A', 84)}</div></div>`, { r: 2, z: 4, attrs: A(T1 + 2.6, T2 - .3, 2) })}
-  <div class="abs h" ${A(T1 + 4, T2 - .3, 0, 'rise')} style="left:0;top:1410px;width:1080px;text-align:center;font-size:52px;z-index:6">La française <span style="color:${GC}">×${ratio}</span></div>`;
-// Scene 2: one card, three cotes, a bar each.
-const s2 = `${hd(`Une carte,<br><span style="color:${UP}">trois cotes</span>`, T2, T3 - .3)}
+  ${st(90, 1100, 430, 270, `<div style="padding:26px 30px"><div style="display:flex;gap:14px;align-items:center">${flag('fr')}<span class="lab" style="font-size:22px;letter-spacing:3px;color:#A49BBA">EN FRANÇAIS</span></div><div style="margin-top:14px">${cnt(FR.now, T1 + 1.9, '#fff', 84)}</div><div class="mut" style="font:600 24px 'DM Sans';margin-top:12px">prix demandé, eBay France</div></div>`, { r: -2, z: 4, attrs: A(T1 + 1.6, T2 - .3, -2) })}
+  ${st(560, 1100, 430, 270, `<div style="padding:26px 30px"><div style="display:flex;gap:14px;align-items:center">${flag('en')}<span class="lab" style="font-size:22px;letter-spacing:3px;color:#A49BBA">EN ANGLAIS</span></div><div style="margin-top:14px">${cnt(EN.now, T1 + 2.9, '#F0899A', 84)}</div><div class="mut" style="font:600 24px 'DM Sans';margin-top:12px">prix de marché, TCGplayer</div></div>`, { r: 2, z: 4, attrs: A(T1 + 2.6, T2 - .3, 2) })}
+  <div class="abs h" ${A(T1 + 4, T2 - .3, 0, 'rise')} style="left:0;top:1420px;width:1080px;text-align:center;font-size:52px;z-index:6">La française se demande <span style="color:${GC}">×${ratio}</span></div>`;
+// Scene 2: one card, three prices (not three cotes: the French one is a
+// listing median), a bar each.
+const s2 = `${hd(`Une carte,<br><span style="color:${UP}">trois prix</span>`, T2, T3 - .3)}
   <div class="abs mut" ${A(T2 + .2, T3 - .3, 0, 'rise')} style="left:70px;top:350px;font-weight:600;font-size:30px;white-space:nowrap;z-index:6">${NAME} · Règne Delta · 138/103 · illustration spéciale</div>
   ${[FR, CM, EN].map((x, i) => st(70, 440 + i * 340, 940, 300, `<div style="padding:28px 34px">
      <div style="display:flex;gap:16px;align-items:center">${flag(x.k)}<span class="h" style="font-size:42px">${x.nom}</span></div>
      <div style="display:flex;align-items:center;gap:22px;margin-top:20px"><div data-bar="${Math.max(8, x.now / FR.now * 560)}" data-cat="${T2 + .9 + i * .9}" style="height:40px;border-radius:20px;background:${x.c};width:0"></div>${cnt(x.now, T2 + .9 + i * .9, '#fff', 64)}</div>
-     <div class="mut" style="font:600 25px 'DM Sans';margin-top:16px">${x.k === 'fr' ? `prix demandé médian, ${x.n} annonces eBay France, le ${dm(x.le)}` : x.k === 'en' ? `prix de marché TCGplayer, le ${dm(x.le)}` : `Cardmarket, le ${dm(x.le)}`}</div></div>`, { r: i % 2 ? 1 : -1, z: 3, attrs: A(T2 + .6 + i * .9, T3 - .3, i % 2 ? 1 : -1) })).join('')}`;
+     <div class="mut" style="font:600 25px 'DM Sans';margin-top:16px">${x.k === 'fr' ? `médiane de ${x.n} annonces eBay France le ${dm(x.le)}&nbsp;:<br>des prix demandés, pas des ventes` : x.k === 'en' ? `prix de marché TCGplayer, le ${dm(x.le)}` : `Cardmarket, le ${dm(x.le)}`}</div></div>`, { r: i % 2 ? 1 : -1, z: 3, attrs: A(T2 + .6 + i * .9, T3 - .3, i % 2 ? 1 : -1) })).join('')}`;
 // Scene 3: the three curves since mid-November, drawn in from left to right.
 const W = 900, H = 760, all = [FR, CM, EN].flatMap((x) => x.pts.map((p) => p[1]));
 const hi = Math.max(...all) * 1.1, d0 = Date.parse('2026-11-15'), d1 = Date.parse('2026-12-17');
 const X = (d) => 110 + (Date.parse(d) - d0) / (d1 - d0) * (W - 150), Y = (v) => 40 + (H - 120) * (1 - v / hi);
 const line = (x) => { let out = '', seg = []; x.pts.forEach((p, i) => { const prev = x.pts[i - 1]; if (prev && x.daily && (Date.parse(p[0]) - Date.parse(prev[0])) / 864e5 > 4) { out += `<polyline points="${seg.join(' ')}" fill="none" stroke="${x.c}" stroke-width="6" stroke-linejoin="round"/>`; seg = []; } seg.push(`${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`); });
-  return out + `<polyline points="${seg.join(' ')}" fill="none" stroke="${x.c}" stroke-width="6" stroke-linejoin="round"/>` + x.pts.map((p, i) => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${x.daily && i < x.pts.length - 1 ? 4 : 8}" fill="${x.c}"/>`).join(''); };
-const s3 = `${hd(`Depuis le 15/11,<br><span style="color:${UP}">la française devant</span>`, T3, END - .3)}
+  return out + `<polyline points="${seg.join(' ')}" fill="none" stroke="${x.c}" stroke-width="6" stroke-linejoin="round"/>` + x.pts.map((p, i) => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${x.daily && i < x.pts.length - 1 ? 4 : 8}" fill="${x.c}"/>`).join('')
+    + (x.ann ? `<circle cx="${X(x.ann[0])}" cy="${Y(x.ann[1])}" r="16" fill="#151024" stroke="${x.c}" stroke-width="6" stroke-dasharray="8 6"/><text x="${X(x.ann[0]) - 26}" y="${Y(x.ann[1]) - 30}" text-anchor="end" font-family="DM Sans" font-weight="700" font-size="22" fill="${x.c}">annonces du ${dm(x.ann[0])}</text>` : ''); };
+const s3 = `${hd(`Du 15/11 au 16/12,<br><span style="color:${UP}">la française devant</span>`, T3, END - .3)}
   ${st(70, 400, 940, 900, `<svg width="${W}" height="${H}" style="display:block;margin:20px"><defs><clipPath id="chartClip"><rect id="chartRect" x="0" y="0" width="0" height="${H}"/></clipPath></defs>
     ${[0, 250, 500, 750].map((v) => `<line x1="110" x2="${W - 40}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2A2140" stroke-width="2"/><text x="96" y="${Y(v) + 8}" text-anchor="end" font-family="DM Sans" font-weight="700" font-size="22" fill="#A49BBA">${v} €</text>`).join('')}
     <g clip-path="url(#chartClip)">${[FR, CM, EN].map(line).join('')}</g>
     ${['2026-11-15', '2026-12-01', '2026-12-17'].map((d) => `<text x="${X(d)}" y="${H - 30}" text-anchor="middle" font-family="DM Sans" font-weight="700" font-size="22" fill="#A49BBA">${dm(d)}</text>`).join('')}
-  </svg><div style="display:flex;gap:30px;justify-content:center;margin-top:-10px">${[FR, CM, EN].map((x) => `<span style="display:flex;gap:10px;align-items:center;font:700 26px 'DM Sans';color:#fff"><i style="width:28px;height:10px;border-radius:5px;background:${x.c};display:inline-block"></i>${x.nom}</span>`).join('')}</div>`, { r: 0, z: 3, attrs: A(T3 + .4, END - .3, 0, 'rise') })}
-  <div class="abs mut" ${A(T3 + 3.2, END - .3, 0, 'rise')} style="left:70px;right:70px;top:1340px;font-weight:600;font-size:32px;line-height:1.35;z-index:6">Les annonces françaises&nbsp;: de 500&nbsp;€ à 763&nbsp;€ du 15 au 30/11, 496&nbsp;€ le 16/12&nbsp;; l’anglaise reste sous les 300&nbsp;€.</div>`;
+  </svg><div style="display:flex;gap:30px;justify-content:center;margin-top:-10px">${[FR, CM, EN].map((x) => `<span style="display:flex;gap:10px;align-items:center;font:700 26px 'DM Sans';color:#fff"><i style="width:28px;height:10px;border-radius:5px;background:${x.c};display:inline-block"></i>${x.k === 'fr' ? 'Cote française' : x.nom}</span>`).join('')}</div>
+    <div style="display:flex;gap:12px;justify-content:center;align-items:center;margin-top:18px;font:600 24px 'DM Sans';color:#A49BBA"><i style="width:22px;height:22px;border-radius:50%;border:4px dashed ${FR.c};display:inline-block;box-sizing:border-box"></i>française&nbsp;: annonces eBay France du ${dm(FR.le)}, pas une cote</div>`, { r: 0, z: 3, attrs: A(T3 + .4, END - .3, 0, 'rise') })}
+  <div class="abs mut" ${A(T3 + 3.2, END - .3, 0, 'rise')} style="left:70px;right:70px;top:1340px;font-weight:600;font-size:32px;line-height:1.35;z-index:6">Cote française de l’appli&nbsp;: de 500&nbsp;€ à 763&nbsp;€ du 15 au 30/11, plus de cote depuis. Le 16/12, les annonces&nbsp;: 496&nbsp;€. L’anglaise reste sous les 300&nbsp;€.</div>`;
 // End: the question, then BoostZ.
 const s4 = `${card('assets/delta-138-fr.png', 345, 260, 390, 0, 3, { attrs: A(END, null, 0) })}
   <div class="abs h" ${A(END + .4, null, 0, 'rise')} style="left:0;top:880px;width:1080px;text-align:center;font-size:76px;line-height:1.1;z-index:6">Ta carte, elle est<br><span style="color:${UP}">en quelle langue ?</span></div>

@@ -33,6 +33,7 @@ const errArrow = (x1, y1, x2, y2, bend) => {
 };
 const errStamp = (x, y, w, h, r, size = 84) => st(x, y, w, h, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:${size}px;letter-spacing:6px;color:${INK}">ERREUR</div>`, { fill: ERR_RED, r, z: 8, attrs: 'data-pop="1.1"' });
 
+const qzMask = (list) => list.map((m) => `<div style="position:absolute;left:${m[0]}%;top:${m[1]}%;width:${m[2]}%;height:${m[3]}%;background:${DARK};border:3px solid ${GAMES.starwarsunlimited[1]};border-radius:6px;display:flex;align-items:center;justify-content:center"><span class="h" style="font-size:${m[4]}px;color:${GAMES.starwarsunlimited[1]}">?</span></div>`).join('');
 const HOOKS = {
   // Thème, Star Wars Unlimited a 3 ans (08/03/2027, theme-swu-3-ans-reel.html): Sabine Wren,
   // leader of Spark of Rebellion (swu-db scan), and the age.
@@ -78,10 +79,28 @@ const HOOKS = {
     <div class="abs pop" style="left:290px;top:630px;width:500px;height:729px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-2deg);background:#000"><img src="assets/zm-ygo-ra-sbcb-fr203.png" style="position:absolute;left:-636px;top:-624px;width:1331px;height:1961px"></div>
     ${price(250, 1300, 580, 'Étape 1 · Légende', '#F5C93B', 3, 60)}`,
   // Le quiz TCG, Star Wars Unlimited (10/03/2027, quiz-swu-reel.html): three of its five cards, landscape.
+  // The quiz's own masks over Han's « LEADER » and Epic Action, and Lando's « 6 »: unmasked, the hook
+  // gave away the answers of questions 3 and 4 (control, 17/12/2026).
   'quiz-swu': `${kick('LE QUIZ TCG · STAR WARS UNLIMITED', GAMES.starwarsunlimited[1])}${big(330, 'Tu connais vraiment<br><span style="color:' + GAMES.starwarsunlimited[1] + '">tes leaders ?</span>', 100)}
-    ${card('assets/qz-swu-revan-lof017-en.png', 50, 690, 450, -8, 2, { h: 323 })}${card('assets/qz-swu-han-sor267-en.png', 580, 690, 450, 8, 2, { h: 323 })}${card('assets/qz-swu-lando-law784-sho-fr.png', 250, 820, 580, -1, 4, { h: 416 })}
+    ${card('assets/qz-swu-revan-lof017-en.png', 50, 690, 450, -8, 2, { h: 323 })}${card('assets/qz-swu-han-sor267-en.png', 580, 690, 450, 8, 2, { h: 323, over: qzMask([[24.6, 5.4, 11.6, 4.8, 12], [46.4, 76.6, 49, 12, 16]]) })}${card('assets/qz-swu-lando-law784-sho-fr.png', 250, 820, 580, -1, 4, { h: 416, over: qzMask([[46.4, 82.4, 3.4, 6.2, 18]]) })}
     <div class="abs pop" style="left:760px;top:1150px;width:190px;height:190px;border-radius:50%;background:${GAMES.starwarsunlimited[1]};border:7px solid ${INK};box-shadow:12px 12px 0 ${SHADOW};display:flex;align-items:center;justify-content:center;z-index:6"><span class="h" style="font-size:130px;color:${DARK}">?</span></div>
     ${price(200, 1350, 560, '5 questions', GAMES.starwarsunlimited[1], -3, 76)}${mark}`,
+  // Fonction à la loupe, la cote par langue (19/03/2027, 18:00, fonction-cote-langue-reel.html):
+  // the French and English Mélofée-ex de Lilie 184/159 and their two cotes of 17/12/2026.
+  'cote-langue': `${kick('FONCTION À LA LOUPE · POKÉMON', GAMES.pokemon[1])}${big(330, 'La même carte,<br><span style="color:' + GAMES.pokemon[1] + '">pas le même prix.</span>', 100)}
+    ${card('assets/jt-184-melofee-lilie-fr.png', 90, 640, 420, -5, 3, { h: 578, attrs: 'data-pop="1.06"' })}${card('assets/jt-184-melofee-lilie-en.png', 570, 680, 420, 5, 3, { h: 578, attrs: 'data-pop="1.06"' })}
+    ${price(70, 1250, 440, '<img src="assets/drapeau-fr.svg" style="width:70px;height:48px;border-radius:6px;border:4px solid ' + INK + ';margin-right:22px">155,66 €', GAMES.pokemon[1], -3, 70)}
+    ${price(570, 1290, 440, '<img src="assets/drapeau-en.svg" style="width:70px;height:48px;border-radius:6px;border:4px solid ' + INK + ';margin-right:22px">75,36 €', INK, 3, 70)}${mark}`,
+  // Zoom mystère n° 11, Tortank (23/03/2027, 18:00, zoom-mystere-tortank-base-reel.html): the Légende
+  // step of the Reel, same photo, zoom (4.2) and point (.748, .39), on a 500 px frame (inner 484 x 682).
+  'zoom-tortank': `${kick('ZOOM MYSTÈRE · ÉPISODE 11', GAMES.pokemon[1])}${big(330, 'Tu la trouves<br><span style="color:' + GAMES.pokemon[1] + '">à quelle étape&nbsp;?</span>', 108)}
+    <div class="abs pop" style="left:290px;top:640px;width:500px;height:698px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-2deg);background:#000"><img src="assets/zm-pk-tortank-pricecharting.jpg" style="position:absolute;left:-1278.5px;top:-776.1px;width:2032.8px;height:2864.4px;max-width:none"></div>
+    ${price(250, 1290, 580, 'Étape 1 · Légende', '#F5C93B', 3, 60)}`,
+  // Le quiz TCG, Lorcana (27/03/2027, 18:00, quiz-lorcana-reel.html): three of its five enchantées.
+  'quiz-lorcana': `${kick('LE QUIZ TCG · LORCANA', GAMES.lorcana[1])}${big(330, 'Tu connais vraiment<br><span style="color:' + GAMES.lorcana[1] + '">tes enchantées ?</span>', 100)}
+    ${card('assets/qz-lor-simba-215.jpg', 70, 720, 340, -9, 3, { h: 474 })}${card('assets/qz-lor-genie-209.jpg', 670, 720, 340, 9, 3, { h: 474 })}${card('assets/qz-lor-hades-205.jpg', 360, 680, 360, 0, 4, { h: 502 })}
+    <div class="abs pop" style="left:445px;top:1120px;width:190px;height:190px;border-radius:50%;background:${GAMES.lorcana[1]};border:7px solid ${INK};box-shadow:12px 12px 0 ${SHADOW};display:flex;align-items:center;justify-content:center;z-index:6"><span class="h" style="font-size:130px;color:${DARK}">?</span></div>
+    ${price(240, 1350, 600, '5 questions', GAMES.lorcana[1], -3, 76)}${mark}`,
   // L'histoire d'une carte, le Shichifukujin Dragon (13/03/2027, 18:00, histoire-shichifukujin-reel.html).
   'shichifukujin': `${kick('MAGIC · L’HISTOIRE D’UNE CARTE', GAMES.magic[1])}${big(350, 'Une seule au monde.<br><span style="color:' + GAMES.magic[1] + '">Depuis 1996.</span>', 92)}
     ${card('assets/hs-shichifukujin-pcel-2.png', 300, 640, 480, -3, 3, { h: 670, attrs: 'data-pop="1.06"' })}
@@ -208,6 +227,19 @@ const HOOKS = {
     <div class="abs ui pop" style="left:640px;top:740px;font-size:44px;color:#3AA9FF">…cadre bleu&nbsp;!</div>
     ${errArrow(690, 810, 590, 1050, -.25)}
     ${price(100, 1355, 500, '6 192,02 €', GAMES.magic[1], 2, 82)}${mark}`,
+  // Erreurs d'impression, Pokémon (17/03/2027, 18:00, erreurs-errata-reel.html): Charizard
+  // Plasma Storm 136/135 printed with a Fighting symbol in Scorching Fire's cost (Serebii's scan
+  // of the real card), the corrected image (TCGplayer), and its Cardmarket 30-day average of
+  // 16/12/2026 (565,78 €, via TCGdex): to check again.
+  'erreurserrata': `${kick('ERREUR D’IMPRESSION · POKÉMON', GAMES.pokemon[1])}${big(350, 'Un Dracaufeu,<br>avec <span style="color:' + GAMES.pokemon[1] + '">un coût Combat</span>.', 92)}
+    ${card('assets/err-pk-dracaufeu-136-tcgp.jpg', 720, 1070, 280, 6, 2, { h: 391, attrs: 'data-pop="1.06"' })}
+    <div class="abs ui pop" style="left:660px;top:950px;width:360px;text-align:center;font-size:30px;line-height:1.15;color:#5FD3A3">La bonne&nbsp;:<br>l’énergie Feu</div>
+    ${card('assets/err-pk-dracaufeu-136-serebii.jpg', 90, 600, 480, -3, 3, { h: 675, attrs: 'data-pop="1.06"' })}
+    ${errStamp(130, 650, 400, 126, -9, 80)}${errRing(135, 1093, 36, 34, 0)}
+    <div class="abs ui pop" style="left:610px;top:640px;font-size:40px">Ce symbole…</div>
+    <div class="abs ui pop" style="left:610px;top:705px;font-size:44px;color:${GAMES.pokemon[1]}">…c’est l’énergie<br>Combat&nbsp;!</div>
+    ${errArrow(680, 830, 173, 1073, .25)}
+    ${st(100, 1355, 520, 170, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:${DARK}"><span class="h" style="font-size:76px;line-height:1;white-space:nowrap">565,78 €</span><span class="ui" style="font-size:23px;line-height:1.15;margin-top:8px;white-space:nowrap">le Dracaufeu à l’erreur, toutes langues</span><span class="ui" style="font-size:23px;line-height:1.15;white-space:nowrap">moyenne 30 j Cardmarket, 16/12/2026</span></div>`, { fill: GAMES.pokemon[1], r: 2, z: 8, attrs: 'data-pop="1.12"' })}${mark}`,
   // Erreurs d'impression, One Piece (24/02/2027, 18:00, erreurs-one-piece-reel.html):
   // the OP13-119 Ace Wanted Poster printed with Luffy's text, its TCGplayer market
   // price of 16/12/2026 (270,23 $ at the ECB rate of 15/12): to check again.
@@ -396,10 +428,11 @@ const HOOKS = {
   'zoom-magicien-sombre': `${kick('ZOOM MYSTÈRE · ÉPISODE 7', GAMES.yugioh[1])}${big(330, 'Tu la trouves<br><span style="color:' + GAMES.yugioh[1] + '">à quelle étape&nbsp;?</span>', 108)}
     <div class="abs pop" style="left:290px;top:630px;width:500px;height:728px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-2deg);background:#000"><img src="assets/zm-ygo-dm-25th-fr001.png" style="position:absolute;left:-245px;top:-525px;width:1650px;height:2403px"></div>
     ${price(250, 1300, 580, 'Étape 1 · Légende', '#F5C93B', 3, 60)}`,
-  'langues': `<div class="abs" style="left:0;right:0;top:0;height:74px;background:#151024;border-bottom:3px solid #2A2140;font:700 30px/74px 'DM Sans';color:#5FD3A3;white-space:nowrap;overflow:hidden;padding-left:40px">MÉGA-RAYQUAZA-EX · FR 496 € · TOUTES LANGUES 268 € · EN <span style="color:#F0899A">237 €</span> · LA FRANÇAISE ×2,1</div>
+  'langues': `<div class="abs" style="left:0;right:0;top:0;height:74px;background:#151024;border-bottom:3px solid #2A2140;font:700 30px/74px 'DM Sans';color:#5FD3A3;white-space:nowrap;overflow:hidden;padding-left:40px">MÉGA-RAYQUAZA-EX · ANNONCES FR 496 € · TOUTES LANGUES 268 € · EN <span style="color:#F0899A">237 €</span> · LA FRANÇAISE SE DEMANDE ×2,1</div>
     ${kick('MÊME CARTE, TROIS LANGUES', GAMES.pokemon[1])}${big(350, '496 € en français,<br><span style="color:#F0899A">237 € en anglais.</span>', 100)}
     ${card('assets/delta-138-fr.png', 340, 640, 400, -4, 3, { attrs: 'data-pop="1.07"' })}
-    ${price(110, 1300, 400, '496 €', '#3AA9FF', -3, 96)}${price(570, 1300, 400, '237 €', '#F0899A', 3, 96)}`,
+    ${price(110, 1300, 400, '496 €', '#3AA9FF', -3, 96)}${price(570, 1300, 400, '237 €', '#F0899A', 3, 96)}
+    <div class="abs mut" style="left:110px;top:1500px;width:400px;text-align:center;font:600 28px 'DM Sans'">prix demandé, eBay France</div><div class="abs mut" style="left:570px;top:1500px;width:400px;text-align:center;font:600 28px 'DM Sans'">prix de marché, TCGplayer</div>`,
 };
 
 const key = location.hash.slice(1);
