@@ -55,3 +55,5 @@ Report, per post: id, final subject line (one sentence, for PLANNING.md), games,
 - Check a Mixkit track has no silence at its start (`silencedetect`) and use `@<seconds>` to skip it.
 - Never claim more than the data shows: « chaque carte a sa cote » only if every card has one; « la dernière vente » only if it is the latest of all grades.
 - Counterfeit and misprint posts need real, credited photos of the actual cards (and dated sales when prices are quoted). When none exist, use the closest honest variant (genuine signs, publisher-acknowledged errors with their erratum) and say so.
+
+- **Database (17/12/2026):** catalogue and listing tables only (`CatalogCard`, `CardPrice`, `CatalogPriceHistory`, `SealedProduct`, `CatalogSet`, `MarketplaceListing`). Never `Card`, `User` or any table that holds members' collections or accounts, not even one row to check an identity: a control read `Card` once on 17/12.

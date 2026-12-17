@@ -17,3 +17,5 @@ A post is: its page `gabarits/<slug>.html` (or `-reel.html`), its exported media
 
 ## Report
 Per post: id, verdict (OK as it was / fixed / not publishable), each problem found and what you did, the figures you re-checked with their source, anything TanPib should decide. Also add to the post's captions JSON a field `controle: {le: "<ISO date>", par: "contrôle qualité", resume: "<one sentence in French>"}`.
+
+- **Database (17/12/2026):** catalogue and listing tables only (`CatalogCard`, `CardPrice`, `CatalogPriceHistory`, `SealedProduct`, `CatalogSet`, `MarketplaceListing`). Never `Card`, `User` or any table that holds members' collections or accounts, not even one row to check an identity: a control read `Card` once on 17/12.
