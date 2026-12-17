@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ erreurs reconnues Pokémon</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// Erreurs d'impression (type 20), wed. 17/03/2027, 18:00, copied from erreurs-one-piece-reel.html
+// (24/02/2027). Subject: the misprints the publisher itself acknowledged, with its erratum, the
+// before and after, and the card's price. Pokémon rather than Lorcana: The Pokémon Company's own
+// errata document says « misprinted » in so many words (Lorcana's official set notes only give
+// corrected wordings), and a real scan of the misprint exists. Facts read on 17/12/2026:
+// - « Pokémon TCG Errata » (pokemon.com PDF, « Last Update: August 17, 2026 », saved in
+//   donnees/pages/pk-errata.pdf): « Charizard (Black & White—Plasma Storm, 136/135): The attack cost
+//   for Scorching Fire was misprinted. It should be [Fire + 4 Colorless], as opposed to the printed
+//   [Fighting + 4 Colorless]. » and « Cinderace (Sword & Shield, 036/202): The Retreat Cost for
+//   Cinderace was misprinted. It should be [2 Colorless], as opposed to the printed [1]. » The icons
+//   are images in the PDF: read on its page renders (page 9 and 11), cropped into
+//   assets/err-pk-doc-charizard.png and err-pk-doc-cinderace.png. Pokémon's news « Errata for
+//   Cinderace in Pokémon TCG: Sword & Shield » is dated 23/12/2020 (pokemon.com).
+// - Images: the printed Charizard 136/135 with the Fighting symbol is Serebii's scan of the real
+//   card (serebii.net/card/plasmastorm/136.jpg, 400 x 563, the only scan of the misprint found: low
+//   resolution, said in the note); the corrected one is the card's image on TCGplayer (product
+//   84193, 717 x 1000), which already shows the Fire symbol, like TCGdex's and pokemontcg.io's.
+//   Cinderace 036/202: TCGplayer's image (product 208314), printed retreat 1, as on TCGdex's.
+//   All English cards (the errata document covers the English prints).
+// - Prices (TCGdex, donnees/pages/tcgdex-en-bw8-136.json and tcgdex-en-swsh1-36.json, read on
+//   16/12/2026): Cardmarket 30-day average 565,78 € for Charizard 136/135 (all languages) and 0,53 €
+//   for Cinderace 036/202; TCGplayer market price of Charizard 136/135 499 $ (holofoil), converted at
+//   the ECB rate of 16/12/2026 (0,93423 -> 466,18 €). To check again the day before publication.
+// French names: Dracaufeu (Tempête Plasma), Pyrobut (Épée et Bouclier), Feu Infernal (Scorching
+// Fire). Not used here: Dialga (Platinum 23/127, wrong template), whose online images already look
+// corrected, and Exp. Share (Dragon Vault 18/20), whose online images show the rule box it lacked.
+window.PUB = '2027-03-17';
+const PKC = GAMES.pokemon[1];
+const DAY = '2026-12-16';
+const CM_DRA = 565.78, TP_DRA = eurDu(499, DAY), CM_PYR = .53;
+const T0 = 3.8, STEP = 4.6;
+const RED = '#F2545B', GREEN = '#5FD3A3';
+const PRINTED = 'assets/err-pk-dracaufeu-136-serebii.jpg', FIXED = 'assets/err-pk-dracaufeu-136-tcgp.jpg', PYRO = 'assets/err-pk-pyrobut-036-tcgp.jpg';
+const ringMark = (cx, cy, rx, ry, rot, attrs = '') => `<svg ${attrs} class="abs" width="${2 * rx + 60}" height="${2 * ry + 60}" style="left:${cx - rx - 30}px;top:${cy - ry - 30}px;overflow:visible;z-index:7;filter:drop-shadow(6px 6px 0 ${SHADOW})">${[[INK, 17], [RED, 9]].map(([c, w]) => `<ellipse cx="${rx + 30}" cy="${ry + 30}" rx="${rx}" ry="${ry}" transform="rotate(${rot} ${rx + 30} ${ry + 30})" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`).join('')}</svg>`;
+const greenRing = (cx, cy, r, attrs = '') => `<svg ${attrs} class="abs" width="${2 * r + 60}" height="${2 * r + 60}" style="left:${cx - r - 30}px;top:${cy - r - 30}px;overflow:visible;z-index:7;filter:drop-shadow(5px 5px 0 ${SHADOW})">${[[INK, 14], [GREEN, 7]].map(([c, w]) => `<circle cx="${r + 30}" cy="${r + 30}" r="${r}" fill="none" stroke="${c}" stroke-width="${w}"/>`).join('')}</svg>`;
+const arrowMark = (x1, y1, x2, y2, bend, attrs = '') => {
+  const mx = (x1 + x2) / 2 - (y2 - y1) * bend, my = (y1 + y2) / 2 + (x2 - x1) * bend;
+  const a = Math.atan2(y2 - my, x2 - mx), L = 34, W = .55;
+  const tip = `${x2},${y2} ${x2 - L * Math.cos(a - W)},${y2 - L * Math.sin(a - W)} ${x2 - L * Math.cos(a + W)},${y2 - L * Math.sin(a + W)}`;
+  return `<svg ${attrs} class="abs" width="1080" height="1920" style="left:0;top:0;overflow:visible;z-index:7;filter:drop-shadow(6px 6px 0 ${SHADOW})">${[[INK, 17], [RED, 9]].map(([c, w]) => `<path d="M${x1} ${y1} Q${mx} ${my} ${x2 - 14 * Math.cos(a)} ${y2 - 14 * Math.sin(a)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/><polygon points="${tip}" fill="${c}" stroke="${c}" stroke-width="${w - 9}" stroke-linejoin="round"/>`).join('')}</svg>`;
+};
+// The misprinted symbol sits at 10 % x 72.5 % of the Serebii scan; the corrected one at 10 % x 72 %
+// of TCGplayer's image; Pyrobut's retreat symbol at 73.5 % x 87.5 %.
+const at = (x, y, w, h, fx, fy) => [x + fx * w, y + fy * h];
+// The misprint composition (also the hook, accroche.html#erreurserrata).
+const misprint = (a) => {
+  const [rx, ry] = at(90, 600, 480, 675, .10, .725), [gx, gy] = at(720, 1070, 280, 391, .10, .72);
+  return `${card(FIXED, 720, 1070, 280, 6, 2, { h: 391, attrs: a(.5, 6) })}
+  <div class="abs ui" ${a(.7, 0, 'rise')} style="left:660px;top:950px;width:360px;text-align:center;font-size:30px;line-height:1.15;color:${GREEN}">La bonne&nbsp;:<br>l’énergie Feu</div>
+  ${card(PRINTED, 90, 600, 480, -3, 3, { h: 675, attrs: a(0, -3) })}
+  ${ringMark(rx - 3, ry + 4, 36, 34, 0, a(1.1, 0, 'fade'))}
+  ${st(130, 650, 400, 126, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:80px;letter-spacing:6px;color:${INK}">ERREUR</div>`, { fill: RED, r: -9, z: 8, attrs: a(.9, -9) })}
+  <div class="abs ui" ${a(1.3, 0, 'rise')} style="left:610px;top:640px;font-size:40px;color:${INK}">Ce symbole…</div>
+  <div class="abs ui" ${a(1.6, 0, 'rise')} style="left:610px;top:705px;font-size:44px;color:${PKC}">…c’est l’énergie<br>Combat&nbsp;!</div>
+  ${arrowMark(660, 885, rx + 38, ry - 20, .12, a(1.7, 0, 'fade'))}`;
+};
+const pair = (l, r, a) => `${card(l, 110, 300, 380, -4, 3, { h: 534, attrs: a(-4) })}${card(r, 590, 300, 380, 4, 4, { h: 530, attrs: a(4) })}`;
+const labels = (ll, rl, lc, rc, at0, out) => `<div class="abs ui" ${A(at0 + .3, out, 0, 'rise')} style="left:80px;top:868px;width:440px;text-align:center;font-size:30px;color:${lc}">${ll}</div>
+  <div class="abs ui" ${A(at0 + .3, out, 0, 'rise')} style="left:560px;top:868px;width:440px;text-align:center;font-size:30px;color:${rc}">${rl}</div>`;
+const tag = (x, val, sub, fill, r, at0, out) => st(x, 1290, 420, 150, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:${DARK}"><span class="h" style="font-size:68px;white-space:nowrap">${val}</span><span class="ui" style="font-size:23px;line-height:1.1;margin-top:2px">${sub}</span></div>`, { fill, r, z: 6, attrs: A(at0, out, r) });
+// Rings on the pair: the left card is at 110,300 (380 x 534, -4°), the right at 590,300 (380 x 530, 4°).
+const pairRings = (at0, out) => ringMark(110 + .10 * 380 + 8, 300 + .725 * 534 - 6, 28, 27, 0, A(at0 + .8, out, 0, 'fade')) + greenRing(590 + .10 * 380 - 10, 300 + .72 * 530 + 4, 26, A(at0 + .8, out, 0, 'fade'));
+const doc = (img, w, h, at0, out) => `<div ${A(at0, out, -1.5)} class="abs" style="left:${540 - w / 2}px;top:${600 - h / 2}px;width:${w}px;height:${h}px;transform:rotate(-1.5deg);background:#fff;border:8px solid ${INK};border-radius:22px;box-shadow:16px 16px 0 ${SHADOW};overflow:hidden;z-index:3;padding:26px 30px;box-sizing:border-box"><img src="${img}" style="width:100%;display:block"></div>`;
+const SCENES = [
+  { visual: (at0, out) => pair(PRINTED, FIXED, (r) => A(at0, out, r)) + pairRings(at0, out) + labels('Imprimée&nbsp;: Combat', 'Corrigée&nbsp;: Feu', RED, GREEN, at0, out),
+    title: 'Le coût de son attaque<br>Feu Infernal.', detail: 'Le 1er symbole devait être Feu&nbsp;:<br>c’est un Pokémon de type Feu.',
+    src: 'Dracaufeu 136/135, Tempête Plasma (2013), carte anglaise. À gauche, la carte<br>imprimée (scan Serebii)&nbsp;; à droite, son image sur TCGplayer, déjà corrigée.' },
+  { visual: (at0, out) => doc('assets/err-pk-doc-charizard.png', 960, 240, at0, out),
+    title: 'Pokémon l’écrit<br>noir sur blanc.', detail: '«&nbsp;misprinted&nbsp;»&nbsp;: mal imprimée,<br>dans ses errata officiels.',
+    src: 'Extrait du document «&nbsp;Pokémon TCG Errata&nbsp;» (pokemon.com, mis à jour le 17/08/2026)&nbsp;:<br>le coût voulu, puis le coût imprimé.' },
+  { visual: (at0, out) => pair(PRINTED, FIXED, (r) => A(at0, out, r)) + labels('Avec l’erreur', 'Corrigée', RED, GREEN, at0, out),
+    title: 'Et sa cote&nbsp;?', detail: 'Une carte secrète, numérotée<br>au-delà du set&nbsp;: 136 sur 135.',
+    prices: (at0, out) => tag(90, eur(CM_DRA), 'moyenne 30 j, Cardmarket', PKC, -2, at0, out) + tag(570, eur(TP_DRA), 'carte anglaise, TCGplayer', INK, 2, at0, out),
+    src: 'Cardmarket&nbsp;: moyenne des ventes sur 30 jours, toutes langues, le 16/12/2026 (via TCGdex).<br>TCGplayer&nbsp;: prix de marché 499 $ le 16/12/2026, convertis au taux BCE du 16/12.' },
+  { visual: (at0, out) => `${card(PYRO, 110, 300, 380, -3, 3, { h: 530, attrs: A(at0, out, -3) })}${ringMark(110 + .735 * 380 + 2, 300 + .875 * 530 - 2, 30, 28, 0, A(at0 + .8, out, 0, 'fade'))}
+      <div ${A(at0 + .3, out, 2)} class="abs" style="left:600px;top:330px;width:360px;height:360px;border-radius:50%;overflow:hidden;border:9px solid ${RED};box-shadow:14px 14px 0 ${SHADOW};z-index:5;background:#000;transform:rotate(2deg)">
+        <img src="${PYRO}" style="position:absolute;width:${717 * 3}px;height:${1000 * 3}px;left:${180 - 527 * 3}px;top:${180 - 875 * 3}px;max-width:none"></div>
+      <div class="abs ui" ${A(at0 + .5, out, 0, 'rise')} style="left:560px;top:730px;width:440px;text-align:center;font-size:32px;line-height:1.25"><span style="color:${RED}">Imprimé&nbsp;: 1 symbole.</span><br><span style="color:${GREEN}">Le bon&nbsp;: 2.</span></div>`,
+    title: 'Pas le seul&nbsp;:<br>Pyrobut.', detail: 'Son coût de retraite, corrigé<br>par Pokémon le 23/12/2020.',
+    prices: (at0, out) => tag(330, eur(CM_PYR), 'moyenne 30 j, Cardmarket', PKC, -2, at0, out),
+    src: 'Pyrobut 036/202, Épée et Bouclier (2020), carte anglaise, image TCGplayer.<br>Avis de Pokémon du 23/12/2020. Cardmarket&nbsp;: moyenne 30 j, toutes langues, 16/12/2026.' },
+];
+const scene = (e, i) => {
+  const at0 = T0 + i * STEP, out = at0 + STEP - .3;
+  return `${e.visual(at0, out)}
+  <div class="abs" ${A(at0 + .4, out, 0, 'rise')} style="left:0;top:960px;width:1080px;text-align:center;z-index:5">
+    <div class="h" style="font-size:64px">${e.title}</div>
+    ${e.detail ? `<div class="mut" style="font-weight:600;font-size:34px;line-height:1.3;margin-top:18px">${e.detail}</div>` : ''}</div>
+  ${e.prices ? e.prices(at0 + 1, out) : ''}
+  <div class="abs" ${A(at0 + 1.3, out, 0, 'fade')} style="left:50px;right:50px;top:1490px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.5)">${e.src}</div>`;
+};
+const END = T0 + SCENES.length * STEP;
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[930, 230, 80, 6], [50, 1650, 60, -8], [950, 1650, 60, 8]])}</div>
+  ${reelPath('M-20 1800 C160 1750 300 1870 520 1820 S860 1740 1100 1790')}
+  <div class="abs lab" ${A(.1, T0 - .3, 0, 'rise')} style="left:0;top:290px;width:1080px;text-align:center;font-size:28px;letter-spacing:8px;color:${PKC}">ERREUR D’IMPRESSION · POKÉMON</div>
+  <div class="abs h" ${A(.1, T0 - .3, 0, 'rise')} style="left:60px;right:60px;top:350px;text-align:center;font-size:96px">Un Dracaufeu,<br>avec <span style="color:${PKC}">un coût Combat</span>.</div>
+  ${misprint((t, r, kind) => A(t * .2, T0 - .3, r, kind))}
+  <div class="abs" ${A(.7, T0 - .3, 0, 'rise')} style="left:70px;right:70px;top:1490px;text-align:center">
+    <div class="h" style="font-size:56px">Tempête Plasma, 2013&nbsp;:</div>
+    <div class="h" style="font-size:56px;color:${PKC};margin-top:8px">Pokémon a reconnu l’erreur.</div></div>
+  ${SCENES.map(scene).join('')}
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:470px;width:1080px;text-align:center;font-size:86px">Une erreur reconnue,<br><span style="color:${PKC}">une règle qui change.</span></div>
+  <div ${A(END + .5, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, END + 3.4);
+</script></body></html>

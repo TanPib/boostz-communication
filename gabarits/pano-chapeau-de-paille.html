@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ classeur panoramique Chapeau de paille</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Classeur panoramique" (type 7), wed. 24/03/2027, 18:00: One Piece, the Straw Hat crew complete,
+// from Luffy to Jinbe, copied from pano-horde-alliance.html (episode 2, 07/02/2027). One binder
+// double page drawn on a 3240 x 1350 stage, cut into three slides that join when swiped (the
+// spine in the middle of slide 2), then a closing slide.
+// The cards: the first starter deck of the game, ST-01 Straw Hat Crew, holds the ten members
+// (TCGplayer's product list, tcgcsv group 3189, saved in donnees/pages/tcgcsv-68-3189-products.json:
+// ST01-012 Monkey.D.Luffy SR, ST01-013 Roronoa Zoro SR, ST01-007 Nami, ST01-002 Usopp, ST01-004
+// Sanji, ST01-006 Tony Tony.Chopper, ST01-008 Nico Robin, ST01-010 Franky, ST01-011 Brook, ST01-005
+// Jinbe), their ship ST01-017 Thousand Sunny (Stage) and the deck's Leader ST01-001 Monkey.D.Luffy.
+// English release on TCGplayer: 02/12/2022 (groupId 3189 publishedOn). The crew is in its joining
+// order, Luffy first and Jinbe tenth. Neither Luffy OP13-001 nor Zoro OP01-001 of the 18/01 Reel.
+// Images: TCGplayer scans (600 x 838, Leader 715 x 1000); Nami, Jinbe and the Thousand Sunny have no
+// TCGplayer image, so they are Bandai's official visuals (en.onepiece-cardgame.com, 600 x 838),
+// printed "SAMPLE" by Bandai: the source line says so. Fetched with the Image workflow on 17/12/2026.
+// No prices.
+window.PUB = '2027-03-24';
+const G = 'onepiece', GC = GAMES[G][1], SEA = '#3AA9FF';
+const IMG = (n) => `assets/pano-op-st01-${n}.${['005b', '007b', '017b'].includes(n) ? 'png' : 'jpg'}`;
+// Pockets: 3 columns x 2 rows of portrait sleeves per page.
+const PW = 282, PH = 394, GAP = 22, PAD = 30, SP = 40;
+const PAGE_W = 3 * PW + 2 * GAP + 2 * PAD, PAGE_H = 2 * PH + GAP + 2 * PAD;
+const LX = 1620 - SP / 2 - PAGE_W, RX = 1620 + SP / 2, PY = 268;
+// [image, number in the crew (0 = not a member), name]
+const LEFT = [['012', 1, 'Luffy'], ['013', 2, 'Zoro'], ['007b', 3, 'Nami'], ['002', 4, 'Usopp'], ['004', 5, 'Sanji'], ['006', 6, 'Chopper']];
+const RIGHT = [['008', 7, 'Robin'], ['010', 8, 'Franky'], ['011', 9, 'Brook'], ['005b', 10, 'Jinbe'], ['017b', 0, 'Thousand Sunny'], ['001', 0, 'Luffy, Leader']];
+const page = (x, list, tint) => `<div class="abs" style="left:${x}px;top:${PY}px;width:${PAGE_W}px;height:${PAGE_H}px;border-radius:26px;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(29,23,48,.94) 45%,${tint});border:6px solid ${INK};box-shadow:16px 16px 0 ${SHADOW};z-index:2">
+  ${list.map(([n, k], i) => { const px = PAD - 6 + (i % 3) * (PW + GAP), py = PAD - 6 + Math.floor(i / 3) * (PH + GAP);
+    return `<div class="abs" style="left:${px}px;top:${py}px;width:${PW}px;height:${PH}px;border-radius:14px;background:rgba(255,255,255,.07);border:3px solid rgba(255,255,255,.25)"></div>
+    <div class="abs" style="left:${px + 4}px;top:${py + 4}px;width:${PW - 8}px;height:${PH - 8}px;border-radius:12px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.5)"><img src="${IMG(n)}" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+    <div class="abs" style="left:${px}px;top:${py}px;width:${PW}px;height:${PH}px;border-radius:14px;background:linear-gradient(135deg,rgba(255,255,255,.2),transparent 38%,transparent 72%,rgba(255,255,255,.1))"></div>`; }).join('')}</div>`;
+// The spine: three rings across the gap between the two pages.
+const rings = [0, 1, 2].map((k) => `<div class="abs" style="left:${1620 - 46}px;top:${PY + 100 + k * 290}px;width:92px;height:44px;border-radius:22px;border:9px solid ${INK};background:transparent;box-shadow:6px 6px 0 ${SHADOW};z-index:3"></div>`).join('');
+const roll = (list) => list.filter(([, k]) => k).map(([, k, name]) => `<span style="color:${GC}">${k}</span>&nbsp;${name}`).join(' · ');
+const STAGE = `<div class="abs" style="left:0;top:0;width:3240px;height:1350px;background:linear-gradient(90deg,#1A0E1C 0%,#131020 40%,#131020 60%,#0E1426 100%)"></div>
+  <div class="abs" style="left:-300px;top:200px;width:1600px;height:1000px;background:radial-gradient(ellipse at 50% 50%,rgba(242,112,108,.14),rgba(242,112,108,0) 62%)"></div>
+  <div class="abs" style="left:1940px;top:200px;width:1600px;height:1000px;background:radial-gradient(ellipse at 50% 50%,rgba(58,169,255,.12),rgba(58,169,255,0) 62%)"></div>
+  <div class="abs lab" style="left:70px;top:66px;font-size:24px;letter-spacing:6px;color:${VSOFT}">CLASSEUR PANORAMIQUE</div>
+  <div class="abs h" style="left:70px;top:124px;font-size:100px;line-height:1">L’équipage</div>
+  <div class="abs lab" style="left:1080px;top:96px;width:1080px;text-align:center;font-size:24px;letter-spacing:6px;color:${GC}">DE LUFFY À JINBE</div>
+  <div class="abs h" style="left:1080px;top:132px;width:1080px;text-align:center;font-size:88px;line-height:1;color:${GC}">au complet</div>
+  <div class="abs h" style="right:70px;top:124px;font-size:100px;line-height:1">du Chapeau de paille.</div>
+  <div class="abs" style="left:2180px;top:46px;width:990px;display:flex;justify-content:flex-end;align-items:center;gap:20px"><div style="text-align:right"><div class="lab" style="font-size:21px;letter-spacing:5px;color:${GC}">${GAMES[G][0]}</div><div style="font-weight:600;font-size:24px;color:rgba(245,242,251,.75);margin-top:2px">Starter Deck 1</div></div>${emblemDisc(G, 76)}</div>
+  ${st(70, 450, 400, 470, `<div style="padding:36px 32px;color:${DARK}"><div class="lab" style="font-size:20px;letter-spacing:4px">LE DECK N°&nbsp;1 DU JEU</div><div class="h" style="font-size:50px;line-height:1.05;margin-top:10px">ST-01<br>Straw Hat Crew</div>
+    <div class="ui" style="font-size:27px;line-height:1.4;margin-top:22px">Les 10 membres,<br>leur navire<br>et le Leader du deck,<br>dans la même&nbsp;boîte.</div></div>`, { fill: GC, r: -2, z: 4 })}
+  ${st(2810, 520, 370, 300, `<div style="padding:36px 30px;color:${DARK}"><div class="lab" style="font-size:20px;letter-spacing:4px">LA DERNIÈRE PAGE</div><div class="h" style="font-size:46px;line-height:1.05;margin-top:10px">Le Thousand Sunny</div>
+    <div class="ui" style="font-size:27px;line-height:1.4;margin-top:20px">et Luffy en Leader,<br>pour finir la page.</div></div>`, { fill: SEA, r: 2, z: 4 })}
+  ${page(LX, LEFT, 'rgba(242,112,108,.12)')}${page(RX, RIGHT, 'rgba(58,169,255,.12)')}${rings}
+  <div class="abs ui" style="left:${LX}px;width:${PAGE_W}px;top:${PY + PAGE_H + 30}px;font-size:31px;line-height:1.4;text-align:center">${roll(LEFT)}</div>
+  <div class="abs ui" style="left:${RX}px;width:${PAGE_W}px;top:${PY + PAGE_H + 30}px;font-size:31px;line-height:1.4;text-align:center">${roll(RIGHT)}</div>`;
+const slide = (k) => `<div class="abs" style="left:${-k * 1080}px;top:0;width:3240px;height:1350px">${STAGE}</div>
+  ${k === 0 ? `<div class="abs" style="left:70px;top:1262px;z-index:6">${wordmark(46)}</div><div class="abs ui mut" style="right:70px;top:1268px;font-size:30px;z-index:6">Swipe →</div>` : ''}
+  ${k === 1 ? `<div class="abs ui mut" style="left:0;width:1080px;text-align:center;top:1268px;font-size:28px;z-index:6">Dans l’ordre où ils ont rejoint l’équipage</div>` : ''}
+  ${k === 2 ? src('Cartes&nbsp;: Starter Deck 1 Straw Hat Crew (ST-01), sorti en anglais le 02/12/2022 (TCGplayer). Scans TCGplayer&nbsp;; Nami, Jinbe et le Thousand Sunny&nbsp;: visuels officiels Bandai, marqués SAMPLE par Bandai. One Piece&nbsp;: ©&nbsp;Eiichiro Oda / Shueisha, Toei Animation&nbsp;; jeu édité par Bandai.') : ''}`;
+carousel([
+  ['1-couverture', slide(0)],
+  ['2-equipage', slide(1)],
+  ['3-sunny', slide(2)],
+  ['4-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(3, 1200, .6)}${head('CLASSEUR PANORAMIQUE', G, 'Straw Hat Crew')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:92px">Et toi, ton préféré<br><span style="color:${GC}">dans l’équipage&nbsp;?</span></div>
+    <div class="abs mut" style="left:0;top:445px;width:1080px;text-align:center;font-weight:600;font-size:36px">Dis-le en commentaire.</div>
+    ${back(G, 330, 520, 180, -8, 2)}${back(G, 560, 520, 180, 7, 2)}
+    ${closing(820)}`],
+]);
+</script></body></html>
