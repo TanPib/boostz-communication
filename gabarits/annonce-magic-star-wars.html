@@ -16,8 +16,10 @@
 // (14/12); Legacy of Skywalker "February 2027" (Fantasy Flight first look, via
 // cardgamer.com / egamers.io); Wizards' Star Wars TCG 2002-2005 designed by
 // Richard Garfield (Wikipedia, ICv2 2001).
-// No image of the announcement is used: only the app's own card backs and game
-// emblems (no Star Wars character drawn by us, no logo).
+// Cover: the official key art of the announcement (Tatooine's two suns, both
+// logos), attached by TanPib in the calendar on 17/12/2026 and credited on the
+// slide; cropped above its English « ANNOUNCEMENT » line. The other slides keep
+// the app's own emblems only.
 window.PUB = '2026-12-17';
 const SWU = GAMES.starwarsunlimited[1];
 const headDuo = (kicker) => `<div class="abs lab" style="left:70px;top:66px;font-size:24px;letter-spacing:6px;color:${VSOFT}">${kicker}</div>
@@ -26,13 +28,11 @@ const row = (x, y, w, h, big, text, col, r, bigSize = 80, bigW = 230) => st(x, y
   `<div style="display:flex;align-items:center;gap:34px;height:100%;padding:0 44px"><div class="h" style="font-size:${bigSize}px;color:${col};width:${bigW}px;flex:none;white-space:nowrap">${big}</div><div class="ui" style="font-size:34px;line-height:1.22">${text}</div></div>`,
   { r, z: 3 });
 carousel([
-  ['1-couverture', `${ghosts([[880, 300, 120, 10], [70, 330, 110, -8]])}${track(0, 1170, .35)}${headDuo('ANNONCE DU 08/12/2026')}
-    ${back('magic', 250, 190, 290, -9, 2)}${back('starwarsunlimited', 545, 200, 290, 8, 2)}
-    ${disc(470, 370, 140, SUN, `<div class="h" style="font-size:92px;color:${DARK};line-height:1;margin-top:-8px">×</div>`, -6)}
-    <div class="abs lab" style="left:215px;top:648px;width:340px;text-align:center;font-size:22px;letter-spacing:5px;color:${GAMES.magic[1]}">MAGIC</div>
-    <div class="abs lab" style="left:520px;top:648px;width:360px;text-align:center;font-size:22px;letter-spacing:5px;color:${SWU}">STAR WARS UNLIMITED</div>
-    <div class="abs h" style="left:0;top:720px;width:1080px;text-align:center;font-size:104px">Star Wars arrive<br>dans Magic <span style="color:${SUN}">en 2027.</span></div>
-    <div class="abs ui" style="left:90px;right:90px;top:975px;text-align:center;font-size:40px;line-height:1.4">Ce qu’on sait, et ce que ça change<br>pour <span style="color:${SWU}">Star Wars Unlimited</span>.</div>
+  ['1-couverture', `${track(0, 1170, .35)}${headDuo('ANNONCE DU 08/12/2026')}
+    ${st(70, 168, 940, 441, `<div style="position:absolute;inset:0;border-radius:inherit;background:url(assets/msw-annonce-officielle.jpg) center/cover"></div>`, { r: -1.5, z: 3 })}
+    <div class="abs mut" style="left:70px;right:70px;top:640px;text-align:center;font-weight:600;font-size:22px;letter-spacing:.5px">Visuel officiel de l’annonce · © &amp; ™ Lucasfilm Ltd. · Wizards of the Coast</div>
+    <div class="abs h" style="left:0;top:712px;width:1080px;text-align:center;font-size:104px">Star Wars arrive<br>dans Magic <span style="color:${SUN}">en 2027.</span></div>
+    <div class="abs ui" style="left:90px;right:90px;top:970px;text-align:center;font-size:40px;line-height:1.4">Ce qu’on sait, et ce que ça change<br>pour <span style="color:${SWU}">Star Wars Unlimited</span>.</div>
     <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
     <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
   ['2-ce-qu-on-sait', `${track(1, 1205, .22)}${headDuo('CE QU’ON SAIT')}
