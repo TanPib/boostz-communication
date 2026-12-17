@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ choisis ton évolution d'Évoli</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Choisis ton combattant", Pokémon edition (wed. 14/04/2027, 18:00): which of
+// Évoli's eight evolutions? Copied from combattant-starters-reel.html (21/02/2027),
+// eight fighters instead of three: the roster becomes a 4 x 2 grid and each
+// fighter is shown for 2.3 s instead of 3.4 s.
+// One coherent printing: the French cards of Évolutions Prismatiques (EV8.5,
+// out on 17/01/2025), the eight Pokémon-ex « Double rare » of the evolutions
+// (006, 014, 023, 026, 030, 034, 041, 060) and the common Évoli 074 in the hook,
+// TCGdex's French high-resolution scans (600 x 825), Image workflow on 17/12/2026.
+// Card data read in TCGdex's French API on 17/12/2026 (donnees/pages/zc-sv085-*.json):
+// 023 Aquali-ex, Eau, 280 PV, Aigue-Marine; 030 Voltali-ex, Électrique, 260 PV, Dravite;
+// 014 Pyroli-ex, Feu, 270 PV, Cornaline; 034 Mentali-ex, Psy, 270 PV, Améthyste Chevron;
+// 060 Noctali-ex, Obscurité, 280 PV, Onyx; 006 Phyllali-ex, Plante, 270 PV, Agate Moussue;
+// 026 Givrali-ex, Eau, 270 PV, Euclase; 041 Nymphali-ex, Psy, 270 PV, Angélite.
+// Each one's second attack bears a gemstone's name (the card texts, as above).
+// All eight say « Évolution de : Évoli » (evolveFrom). Order: by generation (1, 2, 4, 6).
+// Not the illustration rares of the same set (144 to 167): the Noctali-ex 161 is
+// planned on 27/01 and the set's wall of prices on 02/08; no Eeveelution appears
+// in PLANNING.md or the captions between 24/03 and 05/05/2027 (grep of 17/12/2026).
+// Music: Mixkit n° 147, from 0 s.
+window.PUB = '2027-04-14';
+const C = GAMES.pokemon[1];
+const IMGE = (n) => `assets/ce-sv085-${n}.png`;
+// [number, name, type, type colour, PV, gem attack]
+const FIGHTERS = [
+  ['023', 'Aquali', 'Eau', '#3AA9FF', 280, 'Aigue-Marine'],
+  ['030', 'Voltali', 'Électrique', '#F5C93B', 260, 'Dravite'],
+  ['014', 'Pyroli', 'Feu', '#E8485E', 270, 'Cornaline'],
+  ['034', 'Mentali', 'Psy', '#B57BFF', 270, 'Améthyste Chevron'],
+  ['060', 'Noctali', 'Obscurité', '#8E9AAF', 280, 'Onyx'],
+  ['006', 'Phyllali', 'Plante', '#3DBE6C', 270, 'Agate Moussue'],
+  ['026', 'Givrali', 'Eau', '#7FD8F5', 270, 'Euclase'],
+  ['041', 'Nymphali', 'Psy', '#FF8FC8', 270, 'Angélite'],
+];
+const S0 = 1.4, D = 2.3, ASK = S0 + FIGHTERS.length * D + .1, OUT = ASK + 3.4;
+// The roster: two rows of four, under the preview; it leaves with the question, before the end text.
+const RW = 186, RH = Math.round(RW * 825 / 600), RG = (940 - 4 * RW) / 3;
+const RX = (i) => 70 + (i % 4) * (RW + RG), RY = (i) => 1010 + Math.floor(i / 4) * (RH + 62);
+const pcard = (n, x, y, w, r, z, attrs) => card(IMGE(n), x, y, w, r, z, { h: Math.round(w * 825 / 600), attrs });
+
+// The preview: the hovered evolution in large, its type, its PV and its gem attack.
+const preview = ([n, name, type, tc, pv, gem], k) => {
+  const s = S0 + k * D, o = s + D - .05;
+  return `${pcard(n, 70, 400, 380, -3, 3, A(s, o, -3))}
+  <div class="abs" style="left:500px;top:420px;width:520px" ${A(s + .12, o, 0, 'rise')}>
+    <div class="h" style="font-size:74px;line-height:1;white-space:nowrap">${name}-ex</div>
+    <div class="h" style="font-size:56px;margin-top:16px;color:${tc}">Type ${type}</div>
+    <div class="ui" style="font-size:32px;line-height:1.3;margin-top:24px;color:rgba(245,242,251,.85)">${pv}&nbsp;PV sur sa carte.</div></div>
+  <div class="abs lab" style="left:500px;top:735px;font-size:22px;letter-spacing:5px;color:${VSOFT}" ${A(s + .25, o, 0, 'rise')}>SA DEUXIÈME ATTAQUE</div>
+  <div class="abs h" style="left:500px;top:775px;width:520px;font-size:50px;line-height:1.1;color:${tc}" ${A(s + .35, o, 0, 'rise')}>${gem}</div>`;
+};
+const roster = FIGHTERS.map(([n, , , tc], i) => `${pcard(n, RX(i), RY(i), RW, 0, 2, A(.5 + i * .08, OUT, 0))}
+  <div class="abs" style="left:${RX(i) + RW / 2 - 40}px;top:${RY(i) + RH + 20}px;width:80px;height:12px;border-radius:6px;background:${tc}" ${A(.6 + i * .08, OUT, 0, 'fade')}></div>`).join('');
+const cursor = FIGHTERS.map((_, k) => `<div class="abs" style="left:${RX(k) - 16}px;top:${RY(k) - 16}px;width:${RW + 32}px;height:${RH + 32}px;border:9px solid ${C};border-radius:24px;z-index:1" ${A(S0 + k * D, S0 + (k + 1) * D - .05, 0, 'fade')}>
+  <div class="ui" style="position:absolute;left:-18px;top:-34px;background:${VIOLET};color:#fff;border:5px solid ${INK};border-radius:16px;padding:2px 14px;font-size:28px;box-shadow:6px 6px 0 ${SHADOW}">P1</div></div>`).join('');
+
+// The ghost outline sits in the empty band between the preview and the roster, and is gone before the end text.
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, OUT - .3, 0, 'fade')}>${ghosts([[935, 885, 50, 8]])}</div>
+  ${reelPath('M-20 1840 C160 1790 300 1890 520 1850 S860 1780 1100 1820')}
+  ${head('CHOISIS TON ÉVOLUTION', 'pokemon', 'Les 8 évolutions d’Évoli')}
+  <div class="abs h" style="left:70px;top:190px;width:940px;font-size:84px" ${A(.2, OUT, 0, 'rise')}>Évoli évolue en 8.<br><span style="color:${C}">Tu prends laquelle&nbsp;?</span></div>
+  ${FIGHTERS.map(preview).join('')}
+  ${roster}${cursor}
+  ${st(120, 560, 840, 200, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:84px;color:${DARK}">Tu prends laquelle&nbsp;?</div>`, { fill: C, r: -2, z: 6, attrs: A(ASK, OUT, -2) })}
+  <div class="abs mut" style="left:0;top:820px;width:1080px;text-align:center;font-weight:600;font-size:40px" ${A(ASK + .5, OUT, 0, 'rise')}>Une seule, réponds en commentaire</div>
+  <div class="abs" style="left:70px;right:70px;top:1660px;text-align:center;font-family:Exo;font-size:22px;line-height:1.35;color:rgba(255,255,255,.45)" ${A(.6, OUT, 0, 'fade')}>Cartes en version française d’Évolutions Prismatiques (2025), Pokémon-ex n°&nbsp;006 à 060. Images et textes des cartes&nbsp;: TCGdex, relevés le 17/12/2026.</div>
+  <div class="abs h" style="left:0;top:500px;width:1080px;text-align:center;font-size:88px" ${A(OUT + .2, null, 0, 'rise')}>Range tes Évoli<br><span style="color:${C}">dans ta collection.</span></div>
+  <div ${A(OUT + .7, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, OUT + 3.6);
+</script></body></html>
