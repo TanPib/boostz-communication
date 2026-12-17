@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ quiz Lorcana</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-03-27';
+// « Le quiz TCG » (type 37), Lorcana, sat. 27/03/2027 18:00, copied from
+// quiz-warcraft-reel.html (25/02): only GAME, EPISODE, Q, SOURCE and the
+// title's words change. Chapters, inks and enchanted cards, every card an
+// enchantée of the first three chapters, French scans from Ravensburger
+// (api.lorcana.ravensburger.com, 1468 x 2048, the URLs of the app's catalogue).
+// Answers, checked on 17/12/2026:
+//  1. The First Chapter: 18/08/2023 in local game stores, 01/09/2023 at mass
+//     retail (Star City Games, Dot Esports, Wargamer; the app's CatalogSet
+//     gives 01/09/2023). Card: Hadès, Roi de l'Olympe, enchantée 205/204, art
+//     Juan Diego Leon. Nothing on the card gives the year away.
+//  2. Chapter 2 is « L'Ascension des Floodborn » (Rise of the Floodborn): local
+//     game stores 17/11/2023, mass retail 01/12/2023 (disneylorcana.com news
+//     « s2hobby_release », Cardmarket). Chapter 3 « Les Terres d'Encres », 4
+//     « Le Retour d'Ursula »: the French names of the app's catalogue
+//     (CatalogSet 1 to 4). Card: Shere Khan, Prédateur menaçant, 212/204.
+//  3. Deck building: at least 60 cards, one or two inks, up to 4 copies of a
+//     card (Disney Lorcana tournament rules, files.disneylorcana.com). Six inks
+//     (Ambre, Améthyste, Émeraude, Rubis, Saphir, Acier). Card: Kida,
+//     Protectrice de l'Atlantide, enchantée 206/204 of chapter 3, Ambre
+//     (catalogue: color « Ambre »).
+//  4. The golden ring around the cost: the card can be put facedown into the
+//     inkwell (« réserve d'encre » in the French card texts); without it, no
+//     (Nerdist, the rules). Simba, Roi de retour 215/204 has it (catalogue
+//     inkwell true); Hadès 205 and the Génie 209 do not (inkwell false), and the
+//     answer says so: both were shown in questions 1 and 5.
+//  5. The First Chapter has 12 enchantées, 205 to 216 after its 204 cards
+//     (the app's catalogue, rarity « Enchantée »). Card: Génie, Fait le show
+//     209/204, art Cristian Romero; its number is masked until the answer.
+// Not the cards of the other Lorcana posts of March-April 2027 (Elsa,
+// Aladdin 104/211, Nicholas Kole's cards, Cendrillon, the Mickeys of the
+// 22/03 detail post, Stitch Rock Star of 28/04, the fairies of 07/04, the
+// Into the Inkdark cards of 16/03-10/04): grep of PLANNING.md and the
+// captions, 17/12/2026. Music: Mixkit n° 738 « Hip Hop 02 » (Lily J), from 0 s; n° 130
+// (« Tech House vibes ») was replaced in control (17/12/2026): ~122 BPM house, not lo-fi.
+const GAME = 'lorcana', EPISODE = 'Quiz n° 1', C = GAMES[GAME][1];
+const IMG = {
+  hades: 'assets/qz-lor-hades-205.jpg', khan: 'assets/qz-lor-shere-khan-212.jpg', kida: 'assets/qz-lor-kida-206.jpg',
+  simba: 'assets/qz-lor-simba-215.jpg', genie: 'assets/qz-lor-genie-209.jpg',
+};
+// Masks over the clue, in % of the card: [left, top, width, height, font px].
+const MASK = {
+  genie: [[2.5, 95.4, 21, 3.6, 18]],  // « 209/204 • FR • 1 »
+};
+const SRC_LINE = 'Réponses vérifiées le 17/12/2026&nbsp;: Disney Lorcana (règles de tournoi, annonce du chapitre&nbsp;2), Star City Games, catalogue de l’appli BoostZ. Scans&nbsp;: Ravensburger, versions françaises. Disney Lorcana&nbsp;: ©&nbsp;Disney, édité par Ravensburger.';
+// [scan, kind, question, [three answers], index of the right one, full answer,
+//  mask over the clue in % of the card [left, top, width, height] or null]
+const Q = [
+  [IMG.hades, 'QUELLE ANNÉE ?', 'Le Premier Chapitre de Lorcana est sorti en…', ['2021', '2023', '2025'], 1,
+    'En 2023&nbsp;: le 18&nbsp;août en boutique, le 1<sup>er</sup>&nbsp;septembre partout. Ici, l’enchantée Hadès, Roi de&nbsp;l’Olympe.', null],
+  [IMG.khan, 'QUEL NOM ?', 'Le chapitre&nbsp;2 de Lorcana s’appelle…', ['L’Ascension des Floodborn', 'Les Terres d’Encres', 'Le Retour d’Ursula'], 0,
+    'L’Ascension des Floodborn, en novembre 2023. Les Terres d’Encres, c’est le chapitre&nbsp;3, Le Retour d’Ursula le&nbsp;4.', null],
+  [IMG.kida, 'COMBIEN D’ENCRES ?', 'Dans ton deck, combien d’encres différentes au&nbsp;maximum&nbsp;?', ['Deux', 'Trois', 'Une seule'], 0,
+    'Deux au plus, parmi les six du jeu, pour 60&nbsp;cartes minimum. Kida, ici en enchantée, est&nbsp;Ambre.', null],
+  [IMG.simba, 'QUEL SYMBOLE ?', 'L’anneau doré autour du coût veut dire que la&nbsp;carte…', ['coûte le double', 'est une enchantée', 'peut aller dans ta réserve d’encre'], 2,
+    'Elle peut être posée face cachée dans ta réserve d’encre. Sans anneau, impossible&nbsp;: Hadès et le Génie n’en ont&nbsp;pas.', null, [[-0.3, 0.1, 21.1, 14.95]]],
+  [IMG.genie, 'COMBIEN ?', 'Combien d’enchantées compte le Premier&nbsp;Chapitre&nbsp;?', ['8', '12', '16'], 1,
+    'Douze, numérotées de 205 à 216, après les 204&nbsp;cartes du set. Le Génie, Fait le show, est la&nbsp;209.', MASK.genie],
+];
+const SOURCE = SRC_LINE;
+// Timing (slow enough to read, asked twice): 2.6 s of title, then QD s a
+// question: question and answers by +1.0, 3-2-1 from +1.7 (0.8 s each),
+// the answer at +4.2, the next question at +QD.
+const S0 = 2.6, QD = 6.6, END = S0 + Q.length * QD;
+const CW = 500, CH = Math.round(CW * 1.396), CX = 540 - CW / 2, CY = 390;
+const OY = CY + CH + 52, OH = 104, OG = 22;
+const quiz = ([img, kind, text, answers, right, full, mask, ring], k) => {
+  const s = S0 + k * QD, o = s + QD - .45, rev = s + 4.2;
+  const over = (mask || []).map((m) => `<div ${A(s + .1, rev, 0, 'fade')} style="position:absolute;left:${m[0]}%;top:${m[1]}%;width:${m[2]}%;height:${m[3]}%;background:${DARK};border:3px solid ${C};border-radius:8px;display:flex;align-items:center;justify-content:center"><span class="h" style="font-size:${m[4]}px;color:${C}">?</span></div>`).join('')
+    // A ring on the clue the answer explains (the cost's golden ring), shown with the answer.
+    // Drawn just outside the golden ring (scan: centre 10,2 % / 7,6 %, radius 8,7 % of the width;
+    // border-box, so the 7 px stroke sits inside the box), never across it (control, 17/12/2026: the first ring hid half of it).
+    + (ring || []).map((m) => `<div ${A(rev, o, 0, 'fade')} style="position:absolute;left:${m[0]}%;top:${m[1]}%;width:${m[2]}%;height:${m[3]}%;border:7px solid ${C};border-radius:50%;box-shadow:0 0 0 4px ${SHADOW}"></div>`).join('');
+  return `<div class="abs lab" style="left:70px;top:178px;font-size:28px;color:${C}" ${A(s, o, 0, 'fade')}>QUESTION ${k + 1}/5 · ${kind}</div>
+  <div class="abs h" style="left:70px;top:226px;width:940px;font-size:62px;line-height:1.08" ${A(s + .05, o, 0, 'rise')}>${text}</div>
+  ${card(img, CX, CY, CW, k % 2 ? 2 : -2, 3, { h: CH, attrs: A(s + .15, o, k % 2 ? 2 : -2), over })}
+  ${answers.map((a, j) => {
+    const y = OY + j * (OH + OG), ok = j === right;
+    const box = (fill, ink, letter) => `<div style="display:flex;align-items:center;gap:26px;height:100%;padding:0 34px"><span class="h" style="font-size:46px;color:${letter}">${'ABC'[j]}</span><span class="ui" style="font-size:40px;color:${ink}">${a}</span></div>`;
+    return st(110, y, 860, OH, box(), { r: 0, z: 4, attrs: A(s + .5 + j * .15, ok ? rev + .3 : o, 0, 'rise') })
+      + (ok ? st(110, y, 860, OH, box(0, DARK, DARK), { fill: C, r: -1, z: 5, attrs: A(rev, o, -1) })
+        : `<div class="abs" style="left:100px;top:${y - 10}px;width:890px;height:${OH + 20}px;border-radius:40px;background:rgba(11,8,18,.66);z-index:6" ${A(rev + .1, o, 0, 'fade')}></div>`);
+  }).join('')}
+  <div class="abs ui" style="left:90px;top:${OY + 3 * (OH + OG) + 10}px;width:900px;text-align:center;font-size:30px;line-height:1.3;color:${INK}" ${A(rev + .3, o, 0, 'rise')}>${full}</div>
+  ${[3, 2, 1].map((n, i) => `<div class="abs" style="left:${CX + CW - 100}px;top:${CY + 20}px;z-index:8" ${A(s + 1.7 + i * .8, s + 2.45 + i * .8, 0)}><div style="width:170px;height:170px;border-radius:50%;background:${C};border:7px solid ${INK};box-shadow:12px 12px 0 ${SHADOW};display:flex;align-items:center;justify-content:center"><span class="h" style="font-size:104px;color:${DARK}">${n}</span></div></div>`).join('')}`;
+};
+// The ghosts drift right 5 px/s: by the end screen the left one would cross
+// « Dis-le en commentaire » (seen in control, 16/12), so they leave at END.
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[70, 760, 70, -8], [945, 900, 64, 7]])}</div>${head('LE QUIZ TCG', GAME, EPISODE)}
+  <div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(0, S0 - .1, 0, 'fade')}>
+    <div class="abs h" style="left:0;top:520px;width:1080px;text-align:center;font-size:120px">Le quiz<br><span style="color:${C}">Lorcana</span></div>
+    <div class="abs ui" style="left:0;top:810px;width:1080px;text-align:center;font-size:46px;color:${INK}">Chapitres, encres, enchantées&nbsp;: 5&nbsp;questions.</div>
+    ${back(GAME, 330, 950, 190, -10, 2)}${back(GAME, 560, 930, 190, 8, 2)}
+  </div>
+  ${Q.map(quiz).join('')}
+  <div class="abs src" style="left:70px;right:70px;bottom:185px;text-align:center;font-size:23px;color:rgba(255,255,255,.5)" ${A(.3, END, 0, 'fade')}>${SOURCE}</div>
+  <div class="abs h" style="left:0;top:500px;width:1080px;text-align:center;font-size:110px" ${A(END + .1, null, 0, 'rise')}>Ton score<br><span style="color:${C}">sur 5 ?</span></div>
+  <div class="abs ui" style="left:0;top:800px;width:1080px;text-align:center;font-size:44px;color:${VSOFT}" ${A(END + .6, null, 0, 'rise')}>Dis-le en commentaire</div>
+  <div class="abs ui mut" style="left:0;top:880px;width:1080px;text-align:center;font-size:36px" ${A(END + .9, null, 0, 'rise')}>Et retrouve tes enchantées dans BoostZ.</div>
+  <div ${A(END + 1.3, null, 0, 'fade')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(1100)}</div>
+  ${reelPath('M-20 1830 C160 1780 300 1890 520 1840 S860 1760 1100 1820')}`, END + 4.5);
+</script></body></html>

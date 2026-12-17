@@ -16,6 +16,10 @@ ALL = 'PLMOYDSW'
 # Games and photo credits of the posts already scheduled, by publication date.
 # Add an entry for every new post.
 POSTS = {  # date: (IPs, photo credit or '')
+ '2027-04-01': ('MP', 'Images des cartes : Scryfall (Magic, éditions anglaises) et TCGdex (Pokémon, édition française).'),
+ '2027-04-01-2': ('D', 'Photos des produits : TCGplayer.'),
+ '2027-04-02-2': ('P', 'Photos des produits : TCGplayer.'),
+ '2027-04-03-2': ('S', 'Image de la carte : swu-db.com.'),
  '2027-03-19-2': ('P', 'Images des cartes : TCGdex (éditions française et anglaise).'),
  '2027-03-23-2': ('P', 'Image de la carte : PriceCharting (édition anglaise).'),
  '2027-03-25-2': (ALL, "Captures de l'appli BoostZ."),
