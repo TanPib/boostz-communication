@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ une carte, deux époques : le Dragon Blanc aux Yeux Bleus</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Une carte, deux époques" (type 38), episode 2 (mon. 29/03/2027, 18:00): the Blue-Eyes White
+// Dragon, its very first card (Japan, 1999) and its 25th-anniversary card (2024), side by side,
+// then what changed, then the reprints in between. Copied from deux-epoques-luke.html (episode 1,
+// 28/01). Slide 4 shows the reprints instead of the prices (see « No price » below).
+//
+// The planned subject said « sa première carte (LOB-001, 1999) »: LOB-001 is the English
+// Legend of Blue Eyes White Dragon of 08/03/2002. The first Blue-Eyes card is Japanese, from
+// Starter Box: Theatrical Release (06/03/1999, sold in cinemas with the Toei film), then Starter
+// Box (18/03/1999); like every early card it has no set number and no Eye of Anubis hologram
+// (Yugipedia, « Starter Box: Theatrical Release », saved in donnees/pages/ed-sbtr.json). The
+// 25/01 post showed LOB-001 and LC01-EN004: neither is used here.
+// - 1999: scan of the Starter Box ultra rare (Yugipedia, BlueEyesWhiteDragon-SB-JP-UR.jpg,
+//   412 x 594, the only scan Yugipedia has: shown at 412 px or less). Its text, read on the scan:
+//   「攻撃・守備力が最高の、なかなか手に入らない超レアカード。」 (« a super rare card, hard to get,
+//   with the highest attack and defence »); 3000 ATK / 2500 DEF, level 8, LIGHT.
+// - 2024: MP24-EN001, Quarter Century Secret Rare, 25th Anniversary Tin: Dueling Mirrors (French
+//   edition « Boîte du 25e Anniversaire : Les Miroirs du Duel », MP24-FR001, released 19/09/2024 in
+//   French; Yugipedia, ed-mp24.json and the card's fr_sets). Scan of the English card (Yugipedia,
+//   1085 x 1592; no French scan exists there), its « 25th » mark in the text box and « 1st Edition ».
+//   Its French text (Yugipedia fr_text): « Ce dragon légendaire est un puissant moteur de
+//   destruction. Rares sont ceux qui ont survécu à cette terrifiante créature quasiment invincible
+//   pour en parler. » Quarter Century Secret Rare: the 25th-anniversary rarity, since 2023
+//   (Yugipedia; the 08/01 lexicon).
+// - In between: LDD-F001, the first French one (La Légende du Dragon Blanc aux Yeux Bleus, March
+//   2003, Yugipedia ed-lob.json), 1st Edition, scan Yugipedia (514 x 749), another artwork (read
+//   on the scans); French « March 2003 », like Starter Deck: Kaiba (DDK-F001, 26/03/2003 per
+//   Yugipedia's French list), so the slide says « ses débuts en français », not « the first ». Yugipedia lists 50 French printings of the card in 44 distinct products (fr_sets of
+//   ed-bewd.json, to the 2026 demo decks: SDWD, MVP1, RA04 and 26DE hold several), so the slide
+//   says 44 products. Control of 17/12/2026: the Card Trivia line « eight artworks, tied with Dark
+//   Magician » is stale (the same page names a ninth OCG artwork, and the card's infobox lists 19
+//   images), so that figure was removed; the slide keeps the 3000 ATK, the highest of any Normal
+//   Monster (Card Trivia, ed-trivia.json).
+// No price: the app's Yu-Gi-Oh! prices are per card, all printings mixed (CardPrice), and the
+// per-printing TCGplayer prices of its catalogue have none for MP24-EN001; no dated public sale of
+// the 1999 card was found (searched on 17/12/2026). The slide does not quote any.
+window.PUB = '2027-03-29';
+const EP = {
+  game: 'yugioh',
+  who: 'Dragon Blanc aux Yeux Bleus',
+  title: 'Le Dragon Blanc aux Yeux Bleus,<br><span class="gc">de 1999 à 2024.</span>',
+  sub: 'Sa toute première carte, au Japon,<br>puis sa version des 25 ans du jeu.',
+  a: {
+    year: '1999', img: 'assets/ed-bewd-sb-jp.jpg', iw: 412, ih: 594,
+    game: 'Yu-Gi-Oh! (Japon)', maker: 'Konami',
+    lines: ['Starter Box, dès le 06/03/1999', 'Ultra rare', 'Carte en japonais'],
+    art: [52, 140, 312, 234], // the art, in the scan's pixels (4:3)
+  },
+  b: {
+    year: '2024', img: 'assets/ed-bewd-mp24-en.png', iw: 1085, ih: 1592,
+    game: 'Les Miroirs du Duel', maker: 'Konami',
+    lines: ['MP24, sortie le 19/09/2024', 'Quarter Century Secret Rare', 'Scan de la carte anglaise'],
+    art: [150, 360, 790, 593],
+  },
+  changes: [
+    ['LE CODE', '<b>Aucun</b>&nbsp;: ni numéro de set, ni hologramme de l’Œil d’Anubis.', '<b>MP24-FR001</b> en français, et l’hologramme en bas à droite.'],
+    ['LA RARETÉ', '<b>Ultra rare</b>, l’une des deux du Starter Box.', '<b>Quarter Century Secret Rare</b>, la rareté des 25 ans, avec son logo «&nbsp;25th&nbsp;».'],
+    ['LE TEXTE', '«&nbsp;Une carte <b>super rare</b>, difficile à obtenir, à l’attaque et la défense maximales.&nbsp;»', '«&nbsp;Ce dragon légendaire est un <b>puissant moteur de destruction</b>.&nbsp;»'],
+  ],
+  srcFacts: 'Sources&nbsp;: Yugipedia (la carte, Starter Box, La Légende du Dragon Blanc aux Yeux Bleus, Les Miroirs du&nbsp;Duel), relevé le 17/12/2026. Texte de 1999 lu sur la carte et traduit du japonais.',
+  srcImg: 'Scans&nbsp;: Yugipedia. <span style="white-space:nowrap">Yu-Gi-Oh!&nbsp;:</span> ©&nbsp;Studio Dice / Shueisha, TV&nbsp;TOKYO, KONAMI.',
+  ask: 'Et toi, tu as laquelle dans ton classeur&nbsp;?',
+};
+
+const G = EP.game, GC = GAMES[G][1];
+document.head.insertAdjacentHTML('beforeend', `<style>.gc{color:${GC}} .chg b{font-family:Poppins;font-weight:700;color:${GC}}</style>`);
+// A scan at its own aspect: width w, height from the scan's size.
+const scan = (c, x, y, w, r = 0, z = 2, img = c.img, iw = c.iw, ih = c.ih) => card(img, x, y, w, r, z, { h: Math.round(w * ih / iw) });
+// A region of a scan [cx, cy, cw, ch] filling a w-wide frame (never redrawn).
+const crop = (img, iw, [cx, cy, cw, ch], x, y, w, r = 0) => { const s = w / cw, h = Math.round(ch * s);
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border:8px solid ${INK};border-radius:28px;box-shadow:14px 14px 0 ${SHADOW};transform:rotate(${r}deg);overflow:hidden;z-index:2;background:url(${img}) ${-cx * s}px ${-cy * s}px/${iw * s}px auto no-repeat"></div>`; };
+const year = (t, x, y, w, color, r = 0, size = 72) => `<div class="abs h" style="left:${x}px;top:${y}px;width:${w}px;text-align:center;font-size:${size}px;color:${color};transform:rotate(${r}deg);z-index:4">${t}</div>`;
+
+// Slide 1: the two cards. The 1999 scan is 412 px wide: never drawn wider.
+const coverCards = () => {
+  const aw = 320, bw = 320, ah = Math.round(aw * EP.a.ih / EP.a.iw), bh = Math.round(bw * EP.b.ih / EP.b.iw), top = 290;
+  return `${scan(EP.a, 150, top, aw, -6, 3)}${scan(EP.b, 1080 - 150 - bw, top + Math.round((ah - bh) / 2), bw, 5, 2)}
+    ${year(EP.a.year, 150, 180, aw, VSOFT, -4)}${year(EP.b.year, 1080 - 150 - bw, 180, bw, GC, 3)}`;
+};
+// Slide 2: one column per card, its identity under it.
+const ident = (c, x, w, color) => `<div class="abs" style="left:${x}px;top:830px;width:${w}px">
+  <div class="h" style="font-size:64px;color:${color}">${c.year}</div>
+  <div class="ui" style="font-size:31px;line-height:1.18;margin-top:10px">${c.game}</div>
+  <div class="lab" style="font-size:20px;letter-spacing:3px;color:${color};margin-top:8px">${c.maker.toUpperCase()}</div>
+  ${c.lines.map((l) => `<div style="font-weight:600;font-size:26px;line-height:1.3;color:rgba(245,242,251,.82);margin-top:8px">${l}</div>`).join('')}</div>`;
+const faceCards = () => {
+  const aw = 400, bw = 400, ah = Math.round(aw * EP.a.ih / EP.a.iw), bh = Math.round(bw * EP.b.ih / EP.b.iw), top = 220;
+  return `${scan(EP.a, 70, top, aw, -3, 3)}${scan(EP.b, 1080 - 70 - bw, top + Math.round((ah - bh) / 2), bw, 3, 2)}
+    ${disc(486, top + ah - 96, 110, VIOLET, `<div class="h" style="font-size:38px;color:#fff">VS</div>`, -6)}
+    ${ident(EP.a, 70, 440, VSOFT)}${ident(EP.b, 1080 - 70 - 440, 440, GC)}`;
+};
+const changeRow = ([label, a, b], y) => `<div class="abs chg" style="left:70px;top:${y}px;width:940px">
+  <div class="lab" style="font-size:22px;letter-spacing:5px;color:${GC}">${label}</div>
+  <div style="display:flex;gap:40px;margin-top:10px">
+    <div style="width:450px;font-weight:600;font-size:28px;line-height:1.3;color:rgba(245,242,251,.85)">${a}</div>
+    <div style="width:450px;font-weight:600;font-size:28px;line-height:1.3;color:#fff">${b}</div></div></div>`;
+// Slide 4: the reprints in between, two figures.
+const stat = (x, y, big, line, fill, r) => st(x, y, 440, 250, `<div style="padding:22px 30px;color:${DARK}"><div class="h" style="font-size:88px;line-height:1">${big}</div><div class="ui" style="font-size:24px;line-height:1.25;margin-top:8px">${line}</div></div>`, { fill, r, z: 3 });
+
+carousel([
+  ['1-couverture', `${track(0, 1180, .2)}${head('UNE CARTE, DEUX ÉPOQUES', G, 'Épisode 2')}
+    ${coverCards()}
+    <div class="abs h" style="left:40px;top:810px;width:1000px;text-align:center;font-size:66px;line-height:1.06">${EP.title}</div>
+    <div class="abs mut" style="left:0;top:1000px;width:1080px;text-align:center;font-weight:600;font-size:31px;line-height:1.35">${EP.sub}</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ['2-face-a-face', `${track(1, 168, .08)}${head('FACE À FACE', G, 'Une carte, deux époques')}
+    ${faceCards()}
+    <div class="abs" style="left:70px;top:1150px;width:940px;font-weight:600;font-size:26px;line-height:1.3;color:${GC}">Ce qui n’a pas bougé&nbsp;: niveau 8, 3000 ATK, 2500 DEF… et l’illustration.</div>
+    ${src(`${EP.srcFacts} ${EP.srcImg}`)}`],
+  ['3-ce-qui-a-change', `${track(2, 1158, .06)}${head('CE QUI A CHANGÉ', G, 'Une carte, deux époques')}
+    ${crop(EP.a.img, EP.a.iw, EP.a.art, 110, 170, 360, -2)}${crop(EP.b.img, EP.b.iw, EP.b.art, 610, 170, 360, 2)}
+    ${year(EP.a.year, 110, 455, 360, VSOFT, 0, 54)}${year(EP.b.year, 610, 455, 360, GC, 0, 54)}
+    ${EP.changes.map((c, i) => changeRow(c, 560 + i * 180)).join('')}
+    ${src(`${EP.srcFacts} ${EP.srcImg}`)}`],
+  ['4-entre-les-deux', `${track(3, 262, .05)}${head('ENTRE LES DEUX', G, 'Une carte, deux époques')}
+    <div class="abs h" style="left:70px;top:160px;width:940px;font-size:72px">25 ans <span class="gc">de rééditions.</span></div>
+    ${scan({ img: 'assets/ed-bewd-ldd-f001.jpg', iw: 514, ih: 749 }, 90, 290, 330, -4, 2)}
+    <div class="abs" style="left:470px;top:300px;width:540px">
+      <div class="lab" style="font-size:22px;letter-spacing:4px;color:${GC}">MARS 2003 · LDD-F001</div>
+      <div class="ui" style="font-size:36px;line-height:1.2;margin-top:10px">Ses débuts en français</div>
+      <div style="font-weight:600;font-size:27px;line-height:1.35;color:rgba(245,242,251,.82);margin-top:12px">Dans «&nbsp;La Légende du Dragon Blanc aux Yeux Bleus&nbsp;» (1re édition), sortie le même mois que le deck de démarrage de Kaiba. Une autre illustration&nbsp;: le dragon de face.</div></div>
+    ${stat(70, 780, '44', 'produits français où il apparaît, de 2003 à 2026', GC, -2)}${stat(570, 780, '3000', 'ATK&nbsp;: toujours la plus haute<br>des monstres normaux', GC, 2)}
+    <div class="abs ui" style="left:70px;top:1062px;width:940px;text-align:center;font-size:31px;color:${GC}">${EP.ask}</div>
+    <div class="abs" style="left:70px;top:1122px;display:flex;align-items:center;gap:26px">${wordmark(62)}<div><div class="mut" style="font-weight:600;font-size:26px">${TAGLINE()}</div><div class="ui" style="font-size:26px;color:${VSOFT};margin-top:2px">${CALL()}</div></div></div>
+    ${src('Sources&nbsp;: Yugipedia (la carte et ses impressions en français, Card Trivia, La Légende du Dragon Blanc aux Yeux Bleus), relevé le 17/12/2026. ' + EP.srcImg)}`],
+]);
+</script></body></html>

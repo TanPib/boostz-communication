@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ histoire des cartes loot</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// L'histoire d'une carte, in a Reel (wed. 31/03/2027, 18:00): the loot cards of the World of
+// Warcraft TCG, a code to scratch off a card that gave an item in the video game, set after set.
+// Copied from histoire-shichifukujin-reel.html (13/03: one card, one beat at a time), the card
+// changing with each beat, with an in-game picture where the wiki has one (as histoire-tortue-reel).
+// The planned subject said « un code au dos »: the scratch-off is on the FRONT, in the text box
+// (read on every loot scan, « Scratch off gently with coin » on Fortune Telling): the Reel says so.
+// Headline cards chosen away from the other Warcraft loot posts: not Saltwater Snapjaw (04/01),
+// X-51 (02/02), Landro Longshot, Thunderhead Hippogryph, El Pollo Grande, The Red Bearon (quiz,
+// 25/02), King Mukla, Spectral Tiger, Kiting, Disco Inferno!, Paper Airplane (lexicon, 08/03).
+// Facts read on 17/12/2026 on warcraft.wiki.gg (pages saved in donnees/pages/hcl-*.json, wiki-lxw-loot.json):
+//  - Loot card: special versions of normal cards in booster packs, starter and raid decks, with a
+//    scratch-off hiding a 25-character code, entered on Blizzard's promotion page; the item is then
+//    collected from Landro Longshot in Booty Bay. The wiki's list gives three loot cards for each set from
+//    Heroes of Azeroth (2006) to Icecrown (2010), but it skips Scourgewar (2009, three loot cards:
+//    Tuskarr Kite, Spectral Kitten, Tiny) and stops before Cryptozoic's sets (Worldbreaker, 2010, to
+//    2013), which kept three per set. Control of 17/12/2026: « 33 en tout » replaced by the total
+//    ICv2 gives (« every Loot Card ever released, 60 in all », 20/06/2013, about Reign of Fire, the
+//    last set, which reprinted them all), 2006 to 2013.
+//  - Fortune Telling (Through the Dark Portal Loot 3/3, art Glenn Rane & Ben Brode): rewards Imp in
+//    a Ball, « Ask a question, then right click to receive your answer! » (a toy, like a Magic 8 Ball).
+//  - Slashdance (Drums of War Loot 1/3, art Steve Prescott; set released 28/10/2008): rewards 100
+//    Party G.R.E.N.A.D.E., which make everyone in the circle dance for one minute, with streamers
+//    and confetti. Its own rule: « Each player may dance the way he imagines his hero would dance. »
+//  - Piñata (Fields of Honor Loot 2/3, art Alex Horley Orlandelli; set released 30/06/2009): rewards
+//    the Ogre Pinata toy, which explodes into a pile of Pink Gumballs once destroyed.
+//  - Wooly White Rhino (Icecrown Loot 3/3, art Lars Grant-West; set released 14/09/2010): rewards the
+//    Wooly White Rhino mount.
+//  - Through the Dark Portal: 2007 (printed © 2007 on the Fortune Telling scan).
+// Price: the BoostZ database, CardPrice (game wow), read on 17/12/2026: the regular Wooly White
+// Rhino (Icecrown 169/220, rare) 0.45 € (TCGplayer market price converted by the app, 16/12/2026).
+// The loot versions have no price in the app. (The regular Piñata shows 59.69 € in the catalogue,
+// an outlier we could not explain: not used.)
+// Images: warcraft.wiki.gg (card scans 745 x 1040, in-game captures 1076 x 629 and 699 x 575).
+// Music: Mixkit n° 475.
+window.PUB = '2027-03-31';
+const C = GAMES.wow[1];
+const STEP = 3.9, T0 = 3.2;
+const CARDS = { ft: 'assets/hcl-fortune-telling-loot.png', sd: 'assets/hcl-slashdance-loot.png', pi: 'assets/hcl-pinata-loot.png', rh: 'assets/hcl-rhino-loot.png', rr: 'assets/hcl-rhino-carte.png' };
+const BEATS = [
+  { c: 'ft', k: 'LE PRINCIPE', t: 'Une case<br>à gratter.', b: 'Sur la carte, pas au dos&nbsp;: une case<br>cache un code de 25 caractères, à entrer<br>sur le site de Blizzard.' },
+  { c: 'ft', k: '2007 · THROUGH THE DARK PORTAL', t: 'Une boule<br>de cristal.', b: 'Fortune Telling donnait un diablotin<br>dans une boule&nbsp;: pose ta question,<br>il te répond.', g: ['assets/hcl-imp-jeu.jpg', 1076, 629] },
+  { c: 'sd', k: '2008 · DRUMS OF WAR', t: '100 grenades<br>de fête.', b: 'Lancées sur un groupe, elles le font<br>danser une minute sous les confettis.<br>La règle de la carte&nbsp;? Danser.' },
+  { c: 'pi', k: '2009 · FIELDS OF HONOR', t: 'Une piñata<br>d’ogre.', b: 'Frappe-la jusqu’à ce qu’elle explose&nbsp;:<br>elle laisse derrière elle une pile<br>de chewing-gums roses.' },
+  { c: 'rh', k: '2010 · ICECROWN', t: 'Un rhinocéros<br>à monter.', b: 'Le Wooly White Rhino, une vraie monture<br>dans le jeu vidéo. De 2006 à 2013, chaque<br>extension en cachait 3&nbsp;: 60 en tout.', g: ['assets/hcl-rhino-jeu.jpg', 699, 575] },
+  { c: 'rr', k: 'AUJOURD’HUI', t: 'Sans le code,<br>la même carte vaut…', price: eur(0.45), b: 'sa version normale (rare, en anglais), le 16/12' },
+];
+const beat = (e, i) => {
+  const at = T0 + i * STEP, out = at + STEP - .3;
+  return `<div class="abs lab" ${A(at, out, 0, 'rise')} style="left:0;top:930px;width:1080px;text-align:center;font-size:28px;letter-spacing:7px;color:${C}">${e.k}</div>
+  <div class="abs h" ${A(at + .2, out, 0, 'rise')} style="left:0;top:990px;width:1080px;text-align:center;font-size:84px">${e.t}</div>
+  ${e.price ? st(290, 1220, 500, 170, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:104px;color:${DARK}">${e.price}</div>`, { fill: C, r: -2, z: 6, attrs: A(at + .9, out, -2) })
+    + `<div class="abs mut" ${A(at + 1.3, out, 0, 'rise')} style="left:0;top:1420px;width:1080px;text-align:center;font-weight:600;font-size:36px">${e.b}</div>`
+    : `<div class="abs mut" ${A(at + .8, out, 0, 'rise')} style="left:50px;right:50px;top:1225px;text-align:center;font-weight:600;font-size:40px;line-height:1.35">${e.b}</div>`}`;
+};
+// The card on show changes with the beats (a run of beats keeps the same card on screen).
+const runs = [];
+BEATS.forEach((e, i) => {
+  const at = T0 + i * STEP, last = runs[runs.length - 1];
+  if (last && last.c === e.c) last.out = at + STEP - .3; else runs.push({ c: e.c, at, out: at + STEP - .3 });
+  if (e.g) runs[runs.length - 1].g = true;
+});
+const shots = BEATS.map((e, i) => e.g ? (() => { const at = T0 + i * STEP, [img, w, h] = e.g, W = 420, H = Math.round(W * h / w);
+  return st(600, 560, W, H, `<img src="${img}" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:30px">`, { r: 5, z: 5, attrs: A(at + .5, at + STEP - .3, 5) }); })() : '').join('');
+const END = T0 + BEATS.length * STEP;
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[920, 140, 80, 6], [60, 300, 80, -8]])}</div>
+  ${reelPath('M-20 1840 C160 1800 300 1890 520 1850 S860 1790 1100 1830')}
+  <div class="abs" ${A(-1, END - .3, 0, 'fade')} style="left:70px;top:130px;display:flex;align-items:center;gap:22px">${emblemDisc('wow', 84)}<div><div class="lab" style="font-size:26px;letter-spacing:6px;color:${C}">WARCRAFT</div><div class="lab" style="font-size:24px;letter-spacing:5px;color:${VSOFT};margin-top:6px">L’HISTOIRE D’UNE CARTE</div></div></div>
+  ${card(CARDS.rh, 330, 280, 420, -3, 3, { h: 586, attrs: A(-1, T0 - .3, -3) })}
+  ${runs.map((r) => card(CARDS[r.c], r.g ? 150 : 330, 280, 420, -3, 3, { h: 586, attrs: A(r.at, r.out, -3) })).join('')}
+  ${shots}
+  <div class="abs h" ${A(-1, T0 - .3, 0, 'fade')} style="left:0;top:950px;width:1080px;text-align:center;font-size:96px">Un code à gratter,<br><span style="color:${C}">un objet dans le jeu.</span></div>
+  <div class="abs mut" ${A(-1, T0 - .3, 0, 'fade')} style="left:0;top:1190px;width:1080px;text-align:center;font-weight:600;font-size:40px">Les cartes «&nbsp;loot&nbsp;» du JCC World of Warcraft.</div>
+  ${BEATS.map(beat).join('')}
+  <div class="abs" ${A(T0, END - .3, 0, 'fade')} style="left:70px;right:70px;top:1560px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.45)">Sources&nbsp;: warcraft.wiki.gg (Loot card, les cartes, les objets, les extensions), relevé le&nbsp;17/12/2026&nbsp;; ICv2 (20/06/2013) pour les 60 cartes loot. Cote de l’appli BoostZ&nbsp;: prix de marché TCGplayer converti en euros, le 16/12/2026. Images&nbsp;: warcraft.wiki.gg. World&nbsp;of&nbsp;Warcraft&nbsp;: ©&nbsp;Blizzard Entertainment.</div>
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:470px;width:1080px;text-align:center;font-size:88px">Et toi, tu aurais<br><span style="color:${C}">gratté laquelle&nbsp;?</span></div>
+  <div ${A(END + .5, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, END + 3.6);
+</script></body></html>

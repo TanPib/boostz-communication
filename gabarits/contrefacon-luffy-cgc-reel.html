@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ repère la fausse Luffy manga</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// Repère la contrefaçon (type 19), One Piece (mon. 22/03/2027, 18:00, slug contrefacon-one-piece):
+// a fake manga rare caught by a grading company, sign by sign, on that company's own photos.
+// Copied from signes-enchantee-lorcana-reel.html (23/02: one sign per scene, a note sticker, a
+// source line). Named contrefacon-luffy-cgc-reel.html because the 08/01 counterfeit Reel shares
+// the slug contrefacon-one-piece and takes contrefacon-one-piece-reel.html.
+// Photos: CGC Cards, « Counterfeit Card Alert: Monkey D. Luffy Alternate Art Manga Rare »
+// (cgccards.com/news/article/13180, posted 08/08/2024, read on 17/12/2026; images from CGC's own
+// news-images bucket, fetched with the Image workflow on 17/12/2026). Real photos of one actual
+// counterfeit and of a genuine copy (graded CGC Pristine 10), taken by CGC: the fronts (464 x 632),
+// the backs (575 x 747 and 517 x 682), a close-up of the text (654 x 405 each) and of the
+// authenticity stamp (1000 x 549 each, the red frames are CGC's). Not the SNKRDUNK photos of the
+// 08/01 Reel.
+// What CGC says, sign by sign: the counterfeit's art texture is more uniform and its details less
+// defined, especially Luffy's portrait and the background sketches; its text is larger and bolder
+// and its copyright line less sharp; the genuine « One Piece Card Game » authenticity stamp is nearly
+// transparent while the counterfeit's is harshly printed; the counterfeit's back is a duller blue,
+// more purplish than the genuine card's strong blue. CGC also wrote that the card was, as of August
+// 2024, the most expensive One Piece card on the secondary market, and advised care when buying
+// valuable ungraded cards.
+// The card: OP05-119, Monkey D. Luffy, the manga (alternate art) secret rare of Awakening of the New
+// Era (OP-05), in Japanese.
+window.PUB = '2027-03-22';
+const C = GAMES.onepiece[1], FAKE = '#F2545B';
+const IMG = {
+  fr: ['assets/cop-cgc-faux-recto.jpg', 464, 632], vr: ['assets/cop-cgc-vrai-detail.jpg', 464, 634],
+  fd: ['assets/cop-cgc-faux-dos.jpg', 575, 747], vd: ['assets/cop-cgc-vrai-dos.jpg', 517, 682],
+  fz: ['assets/cop-cgc-faux-zoom.jpg', 654, 405], vz: ['assets/cop-cgc-vrai-zoom.jpg', 654, 405],
+  ft: ['assets/cop-cgc-faux-tampon.jpg', 1000, 549], vt: ['assets/cop-cgc-vrai-tampon.jpg', 1000, 549],
+};
+const T0 = 4.2, STEP = 4.8;
+// A region [x0, y0, x1, y1] of a photo (its pixels), w px wide, in a sticker frame of the given colour.
+const crop = ([img, iw, ih], [x0, y0, x1, y1], x, y, w, r, attrs, b = INK) => {
+  const k = w / (x1 - x0), h = Math.round((y1 - y0) * k);
+  return `<div ${attrs} class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);border:8px solid ${b};border-radius:24px;overflow:hidden;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box">
+    <img src="${img}" style="position:absolute;left:${-x0 * k}px;top:${-y0 * k}px;width:${iw * k}px;height:${ih * k}px;max-width:none"></div>`;
+};
+const whole = (p, x, y, w, r, attrs, b) => crop(p, [0, 0, p[1], p[2]], x, y, w, r, attrs, b);
+const ring = (cx, cy, rx, ry, attrs = '') => `<svg ${attrs} class="abs" width="${2 * rx + 60}" height="${2 * ry + 60}" style="left:${cx - rx - 30}px;top:${cy - ry - 30}px;overflow:visible;z-index:7;filter:drop-shadow(6px 6px 0 ${SHADOW})">${[[INK, 17], [C, 9]].map(([c, w]) => `<ellipse cx="${rx + 30}" cy="${ry + 30}" rx="${rx}" ry="${ry}" fill="none" stroke="${c}" stroke-width="${w}"/>`).join('')}</svg>`;
+const tag = (x, y, w, text, color, attrs, align = 'center') => `<div ${attrs} class="abs ui" style="left:${x}px;top:${y}px;width:${w}px;text-align:${align};font-size:32px;letter-spacing:3px;color:${color}">${text}</div>`;
+const note = (y, h, html, r, attrs, size = 42) => st(70, y, 940, h, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 50px;font-size:${size}px;line-height:1.28;color:${DARK}"><div>${html}</div></div>`, { fill: C, r, z: 6, attrs });
+const srcLine = (html, attrs) => `<div ${attrs} class="abs" style="left:60px;right:60px;top:1560px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.5)">${html}</div>`;
+const SRC = 'Photos d’une vraie contrefaçon et d’une vraie carte&nbsp;: CGC Cards, «&nbsp;Counterfeit Card Alert: Monkey D. Luffy Alternate Art Manga Rare&nbsp;», 08/08/2024, relevé le 17/12/2026.';
+
+// The four signs CGC points at. Each returns its scene's visual; at/out frame it.
+const SIGNS = [
+  { t: 'L’image',
+    v: (at, out) => `${tag(70, 400, 440, 'FAUSSE', FAKE, A(at, out, 0, 'rise'))}${tag(570, 400, 440, 'VRAIE', DONE, A(at + .4, out, 0, 'rise'))}
+      ${whole(IMG.fr, 70, 460, 440, -2, A(at, out, -2), FAKE)}${whole(IMG.vr, 570, 460, 440, 2, A(at + .4, out, 2), DONE)}
+      ${ring(290, 640, 120, 110, A(at + 1.1, out, 0, 'fade'))}${ring(790, 645, 120, 110, A(at + 1.2, out, 0, 'fade'))}`,
+    n: 'Sur la fausse, l’image est <b>plus uniforme</b>&nbsp;: le visage et les croquis du fond sont moins nets.', ny: 1140, nh: 300, size: 40 },
+  { t: 'Le texte',
+    v: (at, out) => `${tag(70, 390, 940, 'FAUSSE', FAKE, A(at, out, 0, 'rise'), 'left')}
+      ${crop(IMG.fz, [0, 0, 654, 250], 70, 440, 940, -1, A(at, out, -1), FAKE)}
+      ${tag(70, 840, 940, 'VRAIE', DONE, A(at + .5, out, 0, 'rise'), 'left')}
+      ${crop(IMG.vz, [0, 0, 654, 250], 70, 890, 940, 1, A(at + .5, out, 1), DONE)}`,
+    n: 'Sur la fausse, le texte est <b>plus gros et plus gras</b>.', ny: 1330, nh: 190 },
+  { t: 'Le tampon',
+    v: (at, out) => `${tag(70, 390, 940, 'FAUSSE', FAKE, A(at, out, 0, 'rise'), 'left')}
+      ${crop(IMG.ft, [130, 300, 870, 549], 70, 440, 940, -1, A(at, out, -1), FAKE)}
+      ${tag(70, 820, 940, 'VRAIE', DONE, A(at + .5, out, 0, 'rise'), 'left')}
+      ${crop(IMG.vt, [80, 300, 820, 549], 70, 870, 940, 1, A(at + .5, out, 1), DONE)}`,
+    n: 'Sur la fausse, le logo «&nbsp;ONE PIECE CARD GAME&nbsp;» est <b>imprimé dur</b>. Sur la vraie, il est presque transparent.', ny: 1260, nh: 260, size: 38 },
+  { t: 'Le dos',
+    v: (at, out) => `${tag(70, 400, 440, 'FAUSSE', FAKE, A(at, out, 0, 'rise'))}${tag(570, 400, 440, 'VRAIE', DONE, A(at + .4, out, 0, 'rise'))}
+      ${crop(IMG.fd, [40, 20, 535, 727], 90, 460, 400, -2, A(at, out, -2), FAKE)}${crop(IMG.vd, [10, 10, 507, 672], 590, 460, 400, 2, A(at + .4, out, 2), DONE)}`,
+    n: 'Le bleu de la fausse est <b>plus terne</b>, il tire sur le violet. La vraie est d’un bleu franc.', ny: 1100, nh: 300, size: 40 },
+];
+const scene = (e, i) => {
+  const at = T0 + i * STEP, out = at + STEP - .3;
+  return `<div ${A(at, out, 0, 'rise')} class="abs h" style="left:70px;top:220px;font-size:96px"><span style="color:${C}">${i + 1}.</span> ${e.t}</div>
+  ${e.v(at + .15, out)}
+  ${note(e.ny, e.nh, e.n, [-1.5, 1, -1, 1.5][i], A(at + .8, out, [-1.5, 1, -1, 1.5][i]), e.size)}`;
+};
+const END = T0 + SIGNS.length * STEP;
+// The opening repeats the hook (accroche.html#contrefacon-luffy) so the dissolve lands on it.
+const OUT0 = T0 - .3;
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[950, 150, 70, 7]])}</div>
+  ${reelPath('M-20 1800 C160 1750 300 1870 520 1820 S860 1740 1100 1790')}
+  <div ${A(-1, OUT0, 0, 'fade')} class="abs lab" style="left:0;top:290px;width:1080px;text-align:center;font-size:28px;letter-spacing:8px;color:${C}">REPÈRE LA CONTREFAÇON · ONE PIECE</div>
+  <div ${A(-1, OUT0, 0, 'fade')} class="abs h" style="left:70px;right:70px;top:350px;text-align:center;font-size:88px">La fausse Luffy manga<br><span style="color:${C}">repérée par CGC.</span></div>
+  ${whole(IMG.fr, 110, 640, 380, -5, A(-1, OUT0, -5), FAKE)}${whole(IMG.vr, 590, 640, 380, 5, A(-1, OUT0, 5), DONE)}
+  <div ${A(-1, OUT0, 0, 'fade')} class="abs ui" style="left:70px;top:1210px;width:460px;text-align:center;font-size:30px;color:${FAKE}">La fausse</div>
+  <div ${A(-1, OUT0, 0, 'fade')} class="abs ui" style="left:550px;top:1210px;width:460px;text-align:center;font-size:30px;color:${DONE}">La vraie</div>
+  ${st(240, 1290, 600, 170, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:72px;color:${DARK};white-space:nowrap">4 signes à vérifier</div>`, { fill: C, r: -3, z: 8, attrs: A(-1, OUT0, -3) })}
+  ${srcLine('Monkey D. Luffy, OP05-119, manga rare japonaise (Awakening of the New Era).<br>Photos CGC Cards, 08/08/2024.', A(.6, OUT0, 0, 'fade'))}
+  ${SIGNS.map(scene).join('')}
+  ${srcLine(SRC + '<br>One Piece&nbsp;: ©&nbsp;Eiichiro Oda / Shueisha, Toei Animation.', A(T0, END - .3, 0, 'fade'))}
+  <div ${A(END, null, 0, 'rise')} class="abs h" style="left:0;top:400px;width:1080px;text-align:center;font-size:84px">Un seul signe<br>ne prouve rien.</div>
+  <div ${A(END + .4, null, 0, 'rise')} class="abs ui" style="left:70px;top:640px;width:940px;text-align:center;font-size:44px;line-height:1.3;color:${C}">Une carte chère&nbsp;? Compare-la<br>à une vraie, ou achète-la gradée.</div>
+  <div ${A(END + .9, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(900, 110)}</div>`, END + 3.8);
+</script></body></html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ Pâques, la chasse aux œufs dans les cartes</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// Thème (type 16), Reel (sun. 28/03/2027, 10:00, Easter Sunday 2027): the egg hunt in the cards,
+// one card per beat, Pokémon then Magic. Copied from theme-saint-valentin-reel.html (14/02: one
+// fact per beat, several games: yellow blocks, each beat's kicker in its game's colour).
+// Every fact is printed on the card shown (read on the scans, 17/12/2026):
+// - Pokémon, Étincelles Déferlantes (sv08, © 2024), Togepi 070/191, Yoko Hishida: its Pokédex line
+//   « Sa coquille est remplie de joie. On dit que s'il est bien traité, il porte chance. »
+// - Pokémon, Jungle (base2), Nœufnœuf 52/64, Mitsuhiro Arita: « Pokémon Œuf », « Souvent pris pour
+//   des œufs, ils attaquent en groupe comme un essaim. » (TCGdex description too). Spelled Nœufnœuf
+//   on this French card; the Pokémon is called Noeunoeuf today (TCGdex, later cards).
+// - Pokémon, Set de Base (base1), Leveinard 3/102, Ken Sugimori: « Pokémon Œuf », the egg in its
+//   pouch on the illustration.
+// - Magic, Magic 2014 (m14, released 19/07/2013 per Scryfall), Œuf de dragon 137, Jack Wang:
+//   « Quand l'Œuf de dragon meurt, mettez sur le champ de bataille un jeton de créature 2/2 rouge
+//   Dragon avec le vol. »
+// - Magic, Le Trône d'Eldraine (eld, 04/10/2019 per Scryfall), Œuf d'or 220, Lindsey Look:
+//   « Artefact — nourriture », « {2}, {T}, sacrifiez l'Œuf d'or : Vous gagnez 3 points de vie. »
+// Scans: French cards, TCGdex (600 x 825) and Scryfall (745 x 1040), fetched with the Image workflow
+// on 17/12/2026. None of these cards is elsewhere in PLANNING.md or the caption drafts.
+// Two seasonal icons, drawn here (stickers.js is shared and has no egg): an Easter egg and a sparkle.
+// Control of 17/12/2026: the Exeggcute line names the card's own spelling (Nœufnœuf) and quotes its
+// Pokédex line in full; the two icons moved inward, clear of the hook's ghost outlines.
+// No prices: the post is made to be fun. Music: Mixkit n° 699, from 0.5 s.
+window.PUB = '2027-03-28';
+ICONS.oeuf = `<path d="M50 8 C72 8 86 44 86 62 C86 82 70 94 50 94 C30 94 14 82 14 62 C14 44 28 8 50 8 Z" fill="${PINK}"/>
+  <path d="M16 54 L26 46 L36 54 L46 46 L56 54 L66 46 L76 54 L85 47" fill="none" stroke="${SUN}" stroke-width="7" stroke-linejoin="round"/>
+  <g stroke="none"><circle cx="34" cy="72" r="5" fill="${BLUE}"/><circle cx="50" cy="78" r="5" fill="${BLUE}"/><circle cx="66" cy="72" r="5" fill="${BLUE}"/><circle cx="50" cy="28" r="5" fill="${VSOFT}"/></g>`;
+const STEP = 4.2, T0 = 3.6;
+const P = 'pokemon', M = 'magic';
+const TCGD = 825 / 600, SCRY = 1040 / 745;
+const one = (img, k, w = 420) => (a, o) => card(img, 540 - w / 2, 290, w, -3, 3, { h: Math.round(w * k), attrs: A(a, o, -3) });
+const BEATS = [
+  { g: P, k: 'POKÉMON · ÉTINCELLES DÉFERLANTES, 2024', t: 'Togepi, né<br>dans sa coquille.', b: 'Sur sa carte&nbsp;: «&nbsp;Sa coquille est remplie<br>de joie. On dit que s’il est bien traité,<br>il porte chance.&nbsp;»',
+    v: one('assets/pq-togepi-sv08-070.png', TCGD) },
+  { g: P, k: 'POKÉMON · JUNGLE', t: 'Six œufs,<br>un seul Pokémon.', b: 'Noeunoeuf, écrit «&nbsp;Nœufnœuf&nbsp;» ici, est<br>un «&nbsp;Pokémon Œuf&nbsp;». Sa carte prévient&nbsp;:<br>«&nbsp;Souvent pris pour des œufs, ils<br>attaquent en groupe comme un essaim.&nbsp;»',
+    v: one('assets/pq-noeunoeuf-base2-52.png', TCGD) },
+  { g: P, k: 'POKÉMON · SET DE BASE', t: 'L’œuf<br>dans la poche.', b: 'Leveinard garde un œuf dans sa poche,<br>et sa carte le range, lui aussi,<br>parmi les «&nbsp;Pokémon Œuf&nbsp;».',
+    v: one('assets/pq-leveinard-base1-3.png', TCGD) },
+  { g: M, k: 'MAGIC · MAGIC 2014', t: 'Il éclôt<br>quand il meurt.', b: 'Quand l’Œuf de dragon meurt,<br>un jeton Dragon volant 2/2<br>prend sa place.',
+    v: one('assets/pq-oeuf-de-dragon-m14.png', SCRY) },
+  { g: M, k: 'MAGIC · LE TRÔNE D’ELDRAINE, 2019', t: 'Un œuf en or…<br>qui se mange.', b: 'L’Œuf d’or est un artefact «&nbsp;nourriture&nbsp;»&nbsp;:<br>sacrifie-le, et tu gagnes<br>3 points de vie.',
+    v: one('assets/pq-oeuf-d-or-eld.png', SCRY) },
+];
+const beat = (e, i) => {
+  const at = T0 + i * STEP, out = at + STEP - .3;
+  return `${e.v(at, out)}
+  <div class="abs lab" ${A(at, out, 0, 'rise')} style="left:0;top:930px;width:1080px;text-align:center;font-size:28px;letter-spacing:6px;color:${GAMES[e.g][1]}">${e.k}</div>
+  <div class="abs h" ${A(at + .2, out, 0, 'rise')} style="left:0;top:985px;width:1080px;text-align:center;font-size:84px;line-height:1.08">${e.t}</div>
+  <div class="abs mut" ${A(at + .8, out, 0, 'rise')} style="left:50px;right:50px;top:1200px;text-align:center;font-weight:600;font-size:40px;line-height:1.35">${e.b}</div>`;
+};
+const END = T0 + BEATS.length * STEP;
+// The opening repeats the hook (accroche.html#paques), so the dissolve lands on it.
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[930, 1440, 80, 6], [70, 1450, 80, -8]])}</div>
+  ${reelPath('M-20 1840 C160 1800 300 1890 520 1850 S860 1790 1100 1830')}
+  ${deco([['oeuf', 190, 110, 120, -8], ['etincelle', 790, 120, 110, 6]])}
+  <div class="abs lab" ${A(-1, T0 - .3, 0, 'fade')} style="left:0;top:290px;width:1080px;text-align:center;font-size:30px;letter-spacing:8px;color:${SUN}">JOYEUSES PÂQUES</div>
+  <div class="abs h" ${A(-1, T0 - .3, 0, 'fade')} style="left:0;top:350px;width:1080px;text-align:center;font-size:96px;line-height:1.05">La chasse aux œufs<br><span style="color:${SUN}">dans les cartes.</span></div>
+  ${card('assets/pq-noeunoeuf-base2-52.png', 90, 700, 330, -9, 3, { h: Math.round(330 * TCGD), attrs: A(-1, T0 - .3, -9) })}${card('assets/pq-oeuf-de-dragon-m14.png', 660, 700, 330, 9, 3, { h: Math.round(330 * SCRY), attrs: A(-1, T0 - .3, 9) })}${card('assets/pq-togepi-sv08-070.png', 365, 660, 350, 0, 4, { h: Math.round(350 * TCGD), attrs: A(-1, T0 - .3, 0) })}
+  ${st(240, 1260, 600, 170, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:76px;color:${DARK};white-space:nowrap">5 œufs à trouver</div>`, { fill: SUN, r: -3, z: 8, attrs: A(-1, T0 - .3, -3) })}
+  <div class="abs mut" ${A(-1, T0 - .3, 0, 'fade')} style="left:0;top:1480px;width:1080px;text-align:center;font-weight:600;font-size:34px">Pokémon et Magic</div>
+  ${BEATS.map(beat).join('')}
+  <div class="abs" ${A(T0, END - .3, 0, 'fade')} style="left:70px;right:70px;top:1590px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.45)">Textes lus sur les cartes françaises. Scans&nbsp;: TCGdex (Pokémon), Scryfall (Magic).<br>Pokémon&nbsp;©&nbsp;Nintendo / Creatures / GAME&nbsp;FREAK<br>Magic: The Gathering&nbsp;©&nbsp;Wizards of the&nbsp;Coast.</div>
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:470px;width:1080px;text-align:center;font-size:88px">Et toi, combien<br>d’œufs dans<br><span style="color:${SUN}">ton classeur&nbsp;?</span></div>
+  <div ${A(END + .5, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, END + 3.6);
+</script></body></html>
