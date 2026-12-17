@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ quiz Yu-Gi-Oh!</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-04-11';
+// « Le quiz TCG » (type 37), Yu-Gi-Oh!, sun. 11/04/2027 18:00, copied from
+// quiz-lorcana-reel.html (27/03): only GAME, EPISODE, Q, SOURCE and the title's
+// words change. Five questions across the game's history, each card a French
+// scan from Yugipedia (files listed in donnees/pages/qyg-*.json). Answers,
+// checked on 17/12/2026:
+//  1. Yu-Gi-Oh! was created by Kazuki Takahashi: this card carries
+//     « ©1996 KAZUKI TAKAHASHI » at its bottom right (recent prints say
+//     « ©2020 Studio Dice/SHUEISHA… » instead, so the answer says « des cartes,
+//     comme ici », not « chaque carte »), masked until the answer, then ringed. Card: Gardien Celte (Celtic Guardian), DDY-F008, Deck de
+//     Démarrage Yugi, édition illimitée (1174 x 1700).
+//  2. Each player starts a duel with 8 000 Life Points (Konami's beginner's guide YS17_BG_EN and
+//     rulebook). Card: Jugement Solennel, MRD-F127, 1re édition: « payez la moitié
+//     de vos Life Points » (nothing on it gives the 8 000 away).
+//  3. The English name of Pot de Cupidité is Pot of Greed (Yugipedia, fr_name
+//     of « Pot of Greed »). Pot of Desires and Pot of Avarice are two other
+//     real cards. Card: Pot de Cupidité, DPKB-FR029, Duelist Pack Kaiba (705 x 1000).
+//  4. Up to 3 copies of a card in a deck (Main, Extra and Side Deck combined),
+//     fewer for the cards Konami's list limits (Yugipedia « Extra Deck », the
+//     rules). Card: Numéro 39 : Utopie, BP01-FR024, Battle Pack: Epic Dawn, 1re édition (542 x 792).
+//  5. Link Monsters arrived in 2017 with the New Master Rule (Yugipedia
+//     « Link Monster »); Starter Deck: Link Strike (« Deck de Démarrage :
+//     L'Attaque du Lien ») came out on 20/07/2017 in Europe with Décodeur
+//     Bavard (Decode Talker) as its cover card (Yugipedia). Card: Décodeur
+//     Bavard YS17-FR041; its set code (« 17 ») is masked until the answer.
+// Not the Blue-Eyes facts of the 29/03 carousel nor the Exodia of 28/02, not
+// the Magicien Sombre and Kuriboh of 28/04, Jinzo (20/05), Dragon Poussière
+// d'Étoile (03/05), nor the summoning types of 27/04: grep of PLANNING.md and
+// the captions, 17/12/2026. Music: Mixkit n° 171, from 0 s.
+const GAME = 'yugioh', EPISODE = 'Quiz n° 1', C = GAMES[GAME][1];
+const IMG = {
+  celte: 'assets/qyg-celte-ddy-fr.png', jugement: 'assets/qyg-jugement-mrd-fr.png', pot: 'assets/qyg-pot-dpkb-fr.png',
+  utopie: 'assets/qyg-utopie-bp01-fr.png', decodeur: 'assets/qyg-decodeur-ys17-fr.png',
+};
+// Masks over the clue, in % of the card: [left, top, width, height, font px].
+const MASK = {
+  celte: [[48, 95.2, 41, 3.4, 18]],     // « ©1996 KAZUKI TAKAHASHI »
+  decodeur: [[64, 71.4, 25, 3.2, 18]],  // « YS17-FR041 »
+};
+const SRC_LINE = 'Réponses vérifiées le 17/12/2026&nbsp;: règles officielles de Konami, Yugipedia. Scans&nbsp;: Yugipedia, éditions françaises. Yu-Gi-Oh!&nbsp;: ©&nbsp;Studio Dice / Shueisha, TV TOKYO, KONAMI.';
+// [scan, kind, question, [three answers], index of the right one, full answer,
+//  mask over the clue in % of the card [left, top, width, height] or null, ring]
+const Q = [
+  [IMG.celte, 'QUI ?', 'Qui a créé Yu-Gi-Oh!&nbsp;?', ['Akira Toriyama', 'Kazuki Takahashi', 'Eiichirō Oda'], 1,
+    'Kazuki Takahashi. Son nom est en bas des cartes, comme ici&nbsp;: «&nbsp;©1996 KAZUKI TAKAHASHI&nbsp;».', MASK.celte, [[46, 93.2, 45, 7.4]]],
+  [IMG.jugement, 'COMBIEN ?', 'Au début d’un duel, chaque joueur a combien de Life&nbsp;Points&nbsp;?', ['4&nbsp;000', '8&nbsp;000', '10&nbsp;000'], 1,
+    '8&nbsp;000. Jugement Solennel en fait payer la moitié pour annuler une carte de l’adversaire.', null],
+  [IMG.pot, 'QUEL NOM ?', 'En anglais, le Pot de Cupidité s’appelle…', ['Pot of Desires', 'Pot of Greed', 'Pot of Avarice'], 1,
+    'Pot of Greed. Pot of Desires et Pot of Avarice existent aussi&nbsp;: ce sont deux autres cartes.', null],
+  [IMG.utopie, 'COMBIEN ?', 'Combien de fois la même carte dans ton deck, au&nbsp;plus&nbsp;?', ['Deux', 'Trois', 'Quatre'], 1,
+    'Trois, et moins pour les cartes que la liste de Konami limite. Ici, Numéro&nbsp;39&nbsp;: Utopie.', null],
+  [IMG.decodeur, 'QUELLE ANNÉE ?', 'Les monstres Lien, ceux à flèches, sont arrivés dans le jeu en…', ['2011', '2014', '2017'], 2,
+    'En 2017&nbsp;: le Deck de Démarrage L’Attaque du Lien est sorti le 20/07/2017 en Europe, avec ce Décodeur Bavard.', MASK.decodeur],
+];
+const SOURCE = SRC_LINE;
+// Timing (slow enough to read, asked twice): 2.6 s of title, then QD s a
+// question: question and answers by +1.0, 3-2-1 from +1.7 (0.8 s each),
+// the answer at +4.2, the next question at +QD.
+const S0 = 2.6, QD = 6.6, END = S0 + Q.length * QD;
+const CW = 480, CH = Math.round(CW * 1.468), CX = 540 - CW / 2, CY = 380;
+const OY = CY + CH + 52, OH = 104, OG = 22;
+const quiz = ([img, kind, text, answers, right, full, mask, ring], k) => {
+  const s = S0 + k * QD, o = s + QD - .45, rev = s + 4.2;
+  const over = (mask || []).map((m) => `<div ${A(s + .1, rev, 0, 'fade')} style="position:absolute;left:${m[0]}%;top:${m[1]}%;width:${m[2]}%;height:${m[3]}%;background:${DARK};border:3px solid ${C};border-radius:8px;display:flex;align-items:center;justify-content:center"><span class="h" style="font-size:${m[4]}px;color:${C}">?</span></div>`).join('')
+    // A ring on the clue the answer explains (the copyright line), shown with the answer.
+    + (ring || []).map((m) => `<div ${A(rev, o, 0, 'fade')} style="position:absolute;left:${m[0]}%;top:${m[1]}%;width:${m[2]}%;height:${m[3]}%;border:7px solid ${C};border-radius:50%;box-shadow:0 0 0 4px ${SHADOW}"></div>`).join('');
+  return `<div class="abs lab" style="left:70px;top:178px;font-size:28px;color:${C}" ${A(s, o, 0, 'fade')}>QUESTION ${k + 1}/5 · ${kind}</div>
+  <div class="abs h" style="left:70px;top:226px;width:940px;font-size:62px;line-height:1.08" ${A(s + .05, o, 0, 'rise')}>${text}</div>
+  ${card(img, CX, CY, CW, k % 2 ? 2 : -2, 3, { h: CH, attrs: A(s + .15, o, k % 2 ? 2 : -2), over })}
+  ${answers.map((a, j) => {
+    const y = OY + j * (OH + OG), ok = j === right;
+    const box = (fill, ink, letter) => `<div style="display:flex;align-items:center;gap:26px;height:100%;padding:0 34px"><span class="h" style="font-size:46px;color:${letter}">${'ABC'[j]}</span><span class="ui" style="font-size:40px;color:${ink}">${a}</span></div>`;
+    return st(110, y, 860, OH, box(), { r: 0, z: 4, attrs: A(s + .5 + j * .15, ok ? rev + .3 : o, 0, 'rise') })
+      + (ok ? st(110, y, 860, OH, box(0, DARK, DARK), { fill: C, r: -1, z: 5, attrs: A(rev, o, -1) })
+        : `<div class="abs" style="left:100px;top:${y - 10}px;width:890px;height:${OH + 20}px;border-radius:40px;background:rgba(11,8,18,.66);z-index:6" ${A(rev + .1, o, 0, 'fade')}></div>`);
+  }).join('')}
+  <div class="abs ui" style="left:90px;top:${OY + 3 * (OH + OG) + 10}px;width:900px;text-align:center;font-size:30px;line-height:1.3;color:${INK}" ${A(rev + .3, o, 0, 'rise')}>${full}</div>
+  ${[3, 2, 1].map((n, i) => `<div class="abs" style="left:${CX + CW - 100}px;top:${CY + 20}px;z-index:8" ${A(s + 1.7 + i * .8, s + 2.45 + i * .8, 0)}><div style="width:170px;height:170px;border-radius:50%;background:${C};border:7px solid ${INK};box-shadow:12px 12px 0 ${SHADOW};display:flex;align-items:center;justify-content:center"><span class="h" style="font-size:104px;color:${DARK}">${n}</span></div></div>`).join('')}`;
+};
+// The ghosts drift right 5 px/s: by the end screen the left one would cross
+// « Dis-le en commentaire » (seen in control, 16/12), so they leave at END.
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[70, 760, 70, -8], [945, 900, 64, 7]])}</div>${head('LE QUIZ TCG', GAME, EPISODE)}
+  <div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(0, S0 - .1, 0, 'fade')}>
+    <div class="abs h" style="left:0;top:520px;width:1080px;text-align:center;font-size:120px">Le quiz<br><span style="color:${C}">Yu-Gi-Oh!</span></div>
+    <div class="abs ui" style="left:0;top:810px;width:1080px;text-align:center;font-size:46px;color:${INK}">28 ans de cartes&nbsp;: 5&nbsp;questions.</div>
+    ${back(GAME, 330, 950, 190, -10, 2)}${back(GAME, 560, 930, 190, 8, 2)}
+  </div>
+  ${Q.map(quiz).join('')}
+  <div class="abs src" style="left:70px;right:70px;bottom:185px;text-align:center;font-size:23px;color:rgba(255,255,255,.5)" ${A(.3, END, 0, 'fade')}>${SOURCE}</div>
+  <div class="abs h" style="left:0;top:500px;width:1080px;text-align:center;font-size:110px" ${A(END + .1, null, 0, 'rise')}>Ton score<br><span style="color:${C}">sur 5 ?</span></div>
+  <div class="abs ui" style="left:0;top:800px;width:1080px;text-align:center;font-size:44px;color:${VSOFT}" ${A(END + .6, null, 0, 'rise')}>Dis-le en commentaire</div>
+  <div class="abs ui mut" style="left:0;top:880px;width:1080px;text-align:center;font-size:36px" ${A(END + .9, null, 0, 'rise')}>Et retrouve tes cartes Yu-Gi-Oh! dans BoostZ.</div>
+  <div ${A(END + 1.3, null, 0, 'fade')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(1100)}</div>
+  ${reelPath('M-20 1830 C160 1780 300 1890 520 1840 S860 1760 1100 1820')}`, END + 4.5);
+</script></body></html>

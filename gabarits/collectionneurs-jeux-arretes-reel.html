@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ types de collectionneurs, jeux arrêtés</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="collectionneurs.js"></script>
+</head><body><script>
+window.PUB = '2027-04-05';
+// "Les types de collectionneurs" (type 28), mon. 05/04/2027 18:00: the Warcraft
+// episode, the collectors of a game that stopped. Copied from
+// collectionneurs-salon-reel.html (11/03): the stage, the rig and the timing are
+// in collectionneurs.js. Four types: the player who still plays the World of
+// Warcraft TCG (Blizzard announced its end in August 2013: Blizzard's news of
+// 23/08/2013, Engadget 26/08/2013, warcraft.wiki.gg), the one who never
+// scratches his loot card (one light line: the loot story itself is the Reel of
+// 31/03, none of its cards here), the one who digs through shop bins for old
+// boosters, and the fan of discontinued games whose collection can finally be
+// complete. Our own characters, generic cards; the only real card art drawn is
+// the app's own Warcraft card back (assets/dos-wow.svg). No figure but « 2013 ».
+const WOWC = GAMES.wow[1];
+const BACK = (w, extra = '') => `<image href="assets/dos-wow.svg" x="${-w / 2}" y="${-w * 332 / 480}" width="${w}" height="${w * 332 / 240}" ${extra}/>`;
+// Page <-> character coordinates, for a prop that travels between a hand and the counter.
+const toChar = (cx, X, Y) => [(X - (cx - 200 * SC)) / SC, (Y - CTOP) / SC];
+
+// 1 · The faithful player: deals three cards across the counter to nobody, says
+// « À toi de jouer ! », waits; a tumbleweed rolls across; he shrugs, smiling.
+const FP_X = 320, DEAL = [[680, 0], [800, 1], [920, 2]];
+const tumble = `<g><circle r="44" fill="none" ${ln('#B98B55', 7)}/><path d="M-36 -10 Q0 -50 34 -14 M-30 20 Q2 -18 38 18 M-14 -40 Q-38 6 -8 40 M16 -40 Q40 2 10 42 M-40 4 Q0 30 40 0" fill="none" ${ln('#9A6A44', 5)}/></g>`;
+const fidele = {
+  look: { shirt: C3, hair: 'brown', glasses: GLASSES_ROUND }, c: C3, cx: FP_X,
+  name: 'Le joueur *fidèle*', line: ['Le JCC Warcraft s’est arrêté *en 2013*.', 'Lui, il joue *encore*.'],
+  bub: ['À toi de jouer&nbsp;!', 330, 600, 2.05], bubTo: [150, 70], bubFill: WOWC,
+  under: (p) => `<g id="${p}dk"><g transform="translate(-8 6) rotate(-14)">${BACK(78)}</g><g transform="translate(-3 2) rotate(-10)">${BACK(78)}</g><g transform="rotate(-6)">${BACK(78)}</g></g>`,
+  over: (p) => `${fxMark(p + 'mk', '?', WOWC)}`,
+  top: (p) => `${DEAL.map(([x], i) => `<g id="${p}c${i}" opacity="0">${BACK(96)}</g>`).join('')}<g id="${p}tw" opacity="0">${tumble}</g>`,
+  act: (p, lt, P) => {
+    // The deck in the left hand; the right hand deals one card at 0.7, 1.1, 1.5 s.
+    P.L = [150, 360]; tf(p + 'dk', `translate(${P.L[0] + 6} ${P.L[1] - 40})`);
+    let dealing = false;
+    DEAL.forEach(([x], i) => {
+      const a = .7 + i * .4, u = prog(lt, a, a + .36);
+      const [hx, hy] = toPage(FP_X, 190, 330);
+      const X = mixv(hx, x, EASE.out(u)), Y = mixv(hy, TT + 34, EASE.out(u)) - Math.sin(Math.PI * u) * 110;
+      opa(p + 'c' + i, u > 0 ? 1 : 0);
+      // Lying on the counter once landed: flattened, a slight angle.
+      tf(p + 'c' + i, `translate(${X} ${Y}) rotate(${(1 - u) * -200 + [-6, 3, 8][i]}) scale(1 ${mixv(1, .55, EASE.out(u))})`);
+      if (lt > a - .18 && lt < a + .2) dealing = true;
+    });
+    if (dealing) { const f = ((lt - .52) / .4) % 1; P.R = [mixv(200, 330, EASE.out(f)), mixv(350, 330, Math.sin(Math.PI * f))]; P.look = [16, 6]; }
+    else if (lt < 2.05) P.R = [272, 410];
+    // « À toi de jouer ! » to the empty side, eyes on it; then the wait.
+    if (lt > 1.95) { P.look = [16, 0]; P.brow = [6, 0]; P.mouth = [.8, .25, 16]; P.R = [mixv(272, 340, prog(lt, 1.95, 2.25)), mixv(410, 330, prog(lt, 1.95, 2.25))]; }
+    // The tumbleweed rolls along the counter from the right, past the cards, out to the left.
+    const r = prog(lt, 2.75, 4.35);
+    opa(p + 'tw', r > 0 && r < 1 ? 1 : 0);
+    tf(p + 'tw', `translate(${mixv(1180, -120, r)} ${TT - 46 - Math.abs(Math.sin(r * Math.PI * 5)) * 26}) rotate(${-r * 900}) scale(1.3)`);
+    if (lt > 2.8 && lt < 4.3) { P.look = [mixv(16, -16, prog(lt, 3.1, 4.1)), 4]; P.mouth = [-.2, .1, 12]; P.brow = [2, -4]; }
+    markAt(p + 'mk', lt, 3.0, 3.9, 410, 130);
+    // He shrugs, still smiling: hands up, palms out, a little bounce.
+    const sh = prog(lt, 4.25, 4.55);
+    if (sh > 0) { P.L = [mixv(150, 70, EASE.back(sh)), mixv(360, 300, EASE.back(sh))]; P.R = [mixv(340, 330, sh), mixv(330, 300, EASE.back(sh))]; P.brow = [12 * sh, 0]; P.mouth = [.9, .3, 17]; P.tilt += 6 * sh; P.hy = -6 * hump(lt, 4.25, 4.8); P.happy = lt > 4.5 && lt < 5 ? 1 : 0; }
+  },
+};
+
+// 2 · The one who never scratches: hugs his loot card; a coin floats towards its
+// scratch-off box; he snatches the card away, eyes shut, head shaking; the coin
+// bounces off. Then a loving look at the card, hearts.
+const NG_X = 380;
+const lootCard = `${pCard('#9FD3F5', '#5FA7DA', '', 96)}<rect x="-34" y="20" width="68" height="28" rx="6" fill="#B9B6C6" ${ln('#8E8A9E', 3)}/><path d="M-28 30 L-18 40 M-14 24 L0 40 M2 24 L16 40 M18 24 L30 38" ${ln('#D9D6E2', 3)}/>`;
+const coin = `<circle r="26" fill="#F7C873" ${ln('#C98A2E', 5)}/><circle r="16" fill="none" ${ln('#D29A3A', 4)}/>`;
+const nonGratteur = {
+  look: { shirt: C2, hair: 'curly' }, c: C2, cx: NG_X,
+  name: 'Le *non-gratteur*', line: ['Il a une carte loot.', 'Il ne grattera *jamais* son code.'],
+  bub: ['Pas touche&nbsp;!', 360, 600, 1.95], bubTo: [140, 70], bubFill: WOWC,
+  under: (p) => `<g id="${p}cd">${lootCard}</g>`,
+  over: (p) => `<g id="${p}co" opacity="0">${coin}</g>${fxMark(p + 'mk', '!')}${fxBang(p + 'bg', 8, 30, 70)}${fxHearts(p, 3)}`,
+  act: (p, lt, P) => {
+    // Holds it at his chest, admiring it; snatched to his left side at 1.5 s; back at 3.2 s.
+    const snatch = kf(lt, [[1.45, 0], [1.7, 1, 'out'], [3.15, 1], [3.6, 0, 'io']]);
+    const cx = mixv(205, 92, snatch), cy = mixv(352, 352, snatch);
+    tf(p + 'cd', `translate(${cx} ${cy - 40}) rotate(${mixv(-4, -24, snatch)})`);
+    P.L = [cx - 34, cy + 6]; P.R = [cx + 34, cy + 6]; P.bL = 14; P.bR = 14;
+    P.look = [0, 10]; P.mouth = [.8, .1, 13]; P.blush = .9;
+    // The coin glides in from the right towards the scratch box.
+    const ci = prog(lt, .75, 1.5), co = prog(lt, 1.7, 2.4);
+    opa(p + 'co', ci > 0 && co < 1 ? 1 - co : 0);
+    const [kx, ky] = [mixv(520, 230, EASE.io(ci)), mixv(150, 300, EASE.io(ci)) + Math.sin(lt * 9) * 6 * (1 - ci)];
+    tf(p + 'co', `translate(${mixv(kx, 560, EASE.out(co))} ${mixv(ky, 120, EASE.out(co)) - Math.sin(Math.PI * co) * 90}) rotate(${lt * 260}) scale(${1 - .3 * co})`);
+    if (ci > .2 && lt < 1.5) { P.look = [14, -2]; P.eye = 1.2; P.brow = [8, 0]; P.mouth = [-.3, .5, 13]; }
+    markAt(p + 'mk', lt, 1.0, 1.7, 330, 40);
+    bangAt(p + 'bg', lt, 1.7, 240, 290);
+    // No! Eyes shut, head shaking, body turned away.
+    if (lt > 1.6 && lt < 3.15) { P.closed = 1; P.mouth = [-.5, .2, 13]; P.brow = [-4, -10]; P.rot -= 5 * snatch; P.tilt += Math.sin((lt - 1.6) * 20) * 8 * hump(lt, 1.6, 2.6); }
+    // Then a fond look at the card, hearts.
+    if (lt > 3.4) { P.look = [0, 12]; P.mouth = [1, .35, 18]; P.happy = lt < 4.6 ? 1 : 0; P.blush = 1; }
+    fxHeartsAt(p, lt, lt > 3.5 && lt < 5 ? 1 : 0, 200, 140, 3, 100);
+  },
+};
+
+// 3 · The bin digger: both arms in a crate on the counter, cards fly out behind
+// him; « ! »: he pulls out a sealed Warcraft-blue booster and lifts it high.
+const BD_X = 360, CRATE_X = 770;
+const crate = `<g transform="translate(${CRATE_X} ${TT + 10}) scale(1.3)"><path d="M-150 -170 L150 -170 L136 0 L-136 0 Z" fill="#B98B55" ${ln('#7A5232', 6)}/>
+  <path d="M-144 -112 H144 M-140 -56 H140" ${ln('#9A6A44', 6)}/><rect x="-74" y="-128" width="148" height="56" rx="8" fill="#F5F2FB" ${ln(INK, 4)}/>
+  <text x="0" y="-88" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="34" fill="${DARK}">VRAC</text></g>`;
+const FLY = 7;
+const fouilleur = {
+  look: { shirt: C4, hair: 'cap' }, c: C4, cx: BD_X,
+  name: 'Le *fouilleur de bacs*', line: ['Il fouille *tous les bacs*', 'pour trouver *un vieux booster*.'],
+  bub: ['Encore scellé&nbsp;!', 780, 690, 3.05], bubTo: [330, 190], bubFill: WOWC,
+  // The crate's cards stand in its mouth, and fly out one by one.
+  table: (p) => `${Array.from({ length: FLY }, (_, i) => `<g id="${p}f${i}" transform="translate(${CRATE_X + (i - 3) * 30} ${TT - 200})">${pCard(PASTEL[i % 9], PASTEL_D[i % 9], '', 92)}</g>`).join('')}${crate}`,
+  over: (p) => `<g id="${p}bo" opacity="0">${pPack(WOWC, '#2F6E9E', 110)}</g>${fxMark(p + 'mk', '!')}`,
+  act: (p, lt, P) => {
+    const [cxr] = toChar(BD_X, CRATE_X + 40, 0), [cxl] = toChar(BD_X, CRATE_X - 60, 0);
+    const dig = lt > .6 && lt < 2.55, f = dig ? Math.sin((lt - .6) * 13) : 0;
+    if (dig) { P.R = [cxr + 20 * f, 400 + 16 * f]; P.L = [cxl - 20 * f, 400 - 16 * f]; P.bR = 34; P.bL = 34; P.look = [16, 10]; P.mouth = [0, .3, 11]; P.brow = [-2, -6]; P.rot += 3; P.tilt += 4 * f; }
+    // A card thrown over his shoulder every 0.26 s from 0.7 s.
+    for (let i = 0; i < FLY; i++) {
+      const a = .7 + i * .26, u = prog(lt, a, a + .7), x0 = CRATE_X + (i - 3) * 30;
+      const X = mixv(x0, x0 - 260 - i * 40, u), Y = TT - 200 - Math.sin(Math.PI * u) * 330 + u * u * 520;
+      tf(p + 'f' + i, `translate(${X} ${Y}) rotate(${u * (i % 2 ? 300 : -300)})`);
+      opa(p + 'f' + i, lt > a + .7 ? 0 : clamp((TT - 20 - Y) / 60));
+    }
+    markAt(p + 'mk', lt, 2.45, 3.2, 330, 40);
+    // The booster: out of the crate, lifted high with both hands.
+    const out = kf(lt, [[2.6, 0], [3.0, 1, 'back']]);
+    const [bx0, by0] = toChar(BD_X, CRATE_X, TT - 190);
+    const bx = mixv(bx0, 40, out), by = mixv(by0, 60, out);
+    opa(p + 'bo', lt > 2.6 ? 1 : 0);
+    tf(p + 'bo', `translate(${bx} ${by}) rotate(${mixv(20, -8 + 4 * Math.sin(lt * 4), out)})`);
+    if (lt > 2.6) {
+      P.L = [bx - 4, by + 64]; P.R = [272, 410]; P.bL = 16;
+      P.stars = lt > 2.9 && lt < 4.6 ? 1 : 0; P.mouth = [1, .6, 20]; P.blush = 1; P.look = [0, -8];
+      P.y -= Math.max(0, Math.sin(Math.PI * prog(lt, 2.95, 3.35))) * 40; P.sq += wob(lt, 3.35, .05, 3, 7);
+    }
+  },
+};
+
+// 4 · The fan of discontinued games: an open binder on the counter, full but
+// for one pocket; he slides the last card in; a « COMPLET » stamp thumps down;
+// he jumps for joy.
+const CF_X = 290, BX = 760, BY = TT - 150, PK = 52, PKH = 72;
+const pockets = () => { let s = '';
+  for (const side of [-1, 1]) for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+    const last = side === 1 && r === 2 && c === 2, x = side * 10 + (side < 0 ? -3 * PK - 24 : 14) + c * (PK + 6), y = -118 + r * (PKH + 6);
+    s += `<rect x="${x}" y="${y}" width="${PK}" height="${PKH}" rx="6" fill="${last ? 'rgba(255,255,255,.18)' : PASTEL[(r * 3 + c + (side > 0 ? 4 : 0)) % 9]}" ${ln(last ? '#C9C2DA' : '#5B4E78', 3)}/>`;
+  }
+  return s; };
+const LAST = [10 + 14 + 2 * (PK + 6) + PK / 2, -118 + 2 * (PKH + 6) + PKH / 2];
+const finDeJeu = {
+  look: { shirt: C5, hair: 'bob', glasses: GLASSES_SQUARE }, c: C5, cx: CF_X,
+  name: 'Le fan des *jeux arrêtés*', line: ['Plus aucune carte ne sortira.', 'Sa collection est *enfin complète*.'],
+  bub: ['Enfin complet&nbsp;!', 320, 600, 2.75], bubTo: [150, 70], bubFill: WOWC,
+  table: (p) => `<g transform="translate(${BX} ${BY}) scale(1.2)"><rect x="-226" y="-140" width="452" height="270" rx="16" fill="#4B3A6E" ${ln(INK, 5)}/><path d="M0 -140 V130" ${ln('#2E2346', 8)}/>${pockets()}
+    <g id="${p}lc" opacity="0">${pCard('#FFD66B', '#C98A2E', '', PK)}</g>
+    <g id="${p}sp" opacity="0"><g transform="rotate(-10)"><rect x="-196" y="-50" width="392" height="100" rx="14" fill="rgba(245,242,251,.88)" stroke="${WOWC}" stroke-width="10"/><text x="0" y="21" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="60" letter-spacing="5" fill="${WOWC}">COMPLET</text></g></g></g>
+    ${fxBang(p + 'bg', 10, 120, 190, WOWC)}`,
+  act: (p, lt, P) => {
+    // The last card goes from his right hand into the empty pocket, 0.9 to 1.7 s.
+    const u = kf(lt, [[.9, 0], [1.7, 1, 'io']]);
+    const [hx, hy] = toPage(CF_X, 300, 320);
+    const X = mixv((hx - BX) / 1.2, LAST[0], u), Y = mixv((hy - BY) / 1.2, LAST[1], u) - Math.sin(Math.PI * u) * 60;
+    opa(p + 'lc', lt > .5 ? 1 : 0);
+    tf(p + 'lc', `translate(${X} ${Y}) rotate(${(1 - u) * 14}) scale(${mixv(1.5, 1, u)})`);
+    const [rx, ry] = toChar(CF_X, BX + 1.2 * X, BY + 1.2 * Y + 36);
+    if (lt > .5 && lt < 1.9) { P.R = [rx, ry]; P.bR = 30; P.look = [16, 8]; P.mouth = [.3, .2, 11]; P.brow = [4, 0]; P.eye = 1.1; }
+    // The stamp, 2.0 s: dropped from above, a thump, impact lines.
+    const s = prog(lt, 1.95, 2.2);
+    opa(p + 'sp', s > 0 ? 1 : 0);
+    tf(p + 'sp', `translate(0 ${-200 * (1 - EASE.in(s))}) scale(${mixv(1.6, 1, EASE.in(s))})`);
+    bangAt(p + 'bg', lt, 2.2, BX, BY);
+    // Joy: a jump, stars in his eyes, fists up.
+    if (lt > 2.2) {
+      P.stars = lt < 4.4 ? 1 : 0; P.mouth = [1, .65, 20]; P.blush = 1;
+      P.y -= Math.max(0, Math.sin(Math.PI * prog(lt, 2.3, 2.75))) * 54; P.sq += wob(lt, 2.75, .06, 3, 7);
+      const up = EASE.back(prog(lt, 2.25, 2.5));
+      P.L = [mixv(128, 52, up), mixv(410, 150, up)]; P.R = [mixv(272, 348, up), mixv(410, 150, up)];
+    }
+  },
+};
+
+const info = collectorReel([fidele, nonGratteur, fouilleur, finDeJeu], {
+  kicker: 'LES TYPES DE COLLECTIONNEURS · WARCRAFT',
+  title: `Le JCC Warcraft<br>s’est arrêté.<br><span style="color:${WOWC}">Pas eux.</span>`, titleSize: 112,
+  endTitle: `Et toi,<br><span style="color:${WOWC}">tu es lequel ?</span>`,
+  ghosts: [[300, 1650, 64, -8], [720, 1660, 64, 7], [64, 1770, 70, 8], [930, 1770, 80, -6]],
+});
+// The drifting ghost outlines leave before the closing lines come in, and stay under the counter.
+const ghostEls = [...document.querySelectorAll('.ghost')], baseRender = window.render;
+window.render = (t) => { baseRender(t); const g = 1 - prog(t, info.E0 - .9, info.E0 - .2); ghostEls.forEach((el) => { el.style.opacity = g; }); };
+window.render(0);
+</script></body></html>

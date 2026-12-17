@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ erreurs de texte Yu-Gi-Oh!</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// Erreurs d'impression (type 20), fri. 09/04/2027, 18:00, copied from erreurs-errata-reel.html
+// (17/03/2027, Pokémon). Subject: Yu-Gi-Oh! cards printed with a text error, then corrected; each
+// misprint shown on the real scan of the misprinted print, next to a corrected print, with both
+// lines zoomed from the same scans. None of the 17/03 cards. Facts read on 17/12/2026 on Yugipedia
+// (MediaWiki API, saved in donnees/pages/eyg-*.json: « Error card », « Card Errata:<card> », card
+// galleries, set pages):
+// - Anti-Aircraft Flower (Fleur Antiaérienne): the European reprint IOC-076 of the Legendary
+//   Collection Gameboard Edition (European release 2018) « was printed with "(No Suggestions)"
+//   instead of "tributing" in its card text » (Error card); IOC-EN076 of Invasion of Chaos (25th
+//   Anniversary Edition, 20/04/2023 in Europe) reads « By tributing ». Scans 972 x 1427 and 683 x 1000.
+// - Ocean Dragon Lord - Neo-Daedalus (Seigneur Dragon Océan - Néo-Dédale), SD4-EN001, Structure Deck:
+//   Fury from the Deep (09/05/2005 in North America, May 2005 in Europe): the original print starts
+//   « Send "Umi" », without « This card cannot be Normal Summoned or Set. This card cannot be Special
+//   Summoned except by Tributing 1 "Levia-Dragon - Daedalus" »; « an effect allowing it to be Normal
+//   Summoned » (Error card); a corrected print exists under the same number (Card Errata, the
+//   gallery's « Correct Text » scan, 300 x 431 only); the French SD4-FR001 has the two sentences.
+//   Misprint scan 400 x 580 (low resolution, said in the note).
+// - Elemental HERO Wildedge (Tranchant Sauvage, HÉROS Élémentaire), DP03-EN010, Duelist Pack: Jaden
+//   Yuki 2 (07/02/2007): « Elemental Hero Edgeman » instead of « Bladedge », « the literal translation
+//   of the Japanese name of "Bladedge" » (Error card); DR04-EN095 (Dark Revelation Volume 4) reads
+//   « Bladedge ». Scans 688 x 998 (DP03 unlimited, same text as the 1st edition in Card Errata) and
+//   400 x 580.
+// - Two-Mouth Darkruler (Seigneur des Ténèbres à Deux Bouches), LOB-030, North American 1st edition
+//   (08/03/2002): « printed as a Dragon instead of a Dinosaur » (Error card), while its own text says
+//   « A dinosaur with two deadly jaws »; [Dinosaur] in the European LOB-E024 and [Dinosaur/Normal] in
+//   LOB-EN030 (25th Anniversary Edition) (Card Errata). Scans 400 x 580 and 677 x 1000.
+// - Gearfried the Swordmaster (Gearfried le Maître Escrimeur), FET-FR022, Éternité Brûlante
+//   (01/03/2005, 1re édition française): « printed as a Dragon instead of a Warrior » (Error card);
+//   [Guerrier/Effet] in SD5-FR016, Deck de Structure : Triomphe du Guerrier (02/11/2005). Scans
+//   676 x 1000 and 689 x 1008.
+// - « Misprinted cards are legal for tournament play. However, the misprinted item is treated as if it
+//   was correct. » (Error card).
+// No price: TCGplayer (tcgcsv, 17/12) lists one product per card, misprint and corrected print
+// together, so no price of a misprint can be quoted.
+window.PUB = '2027-04-09';
+const YC = GAMES.yugioh[1];
+const T0 = 4.2, STEP = 5.2;
+const RED = '#F2545B', GREEN = '#5FD3A3';
+const IMG = {
+  aafE: ['assets/eyg-aaf-ioc-eu.png', 972, 1427], aafC: ['assets/eyg-aaf-ioc-25th.png', 683, 1000],
+  neoE: ['assets/eyg-neo-sd4-en-misprint.jpg', 400, 580], neoF: ['assets/eyg-neo-sd4-fr.png', 681, 999],
+  wilE: ['assets/eyg-wild-dp03-en-ue.png', 688, 998], wilC: ['assets/eyg-wild-dr04.png', 400, 580],
+  darE: ['assets/eyg-dark-lob-na-1e.jpg', 400, 580], darC: ['assets/eyg-dark-lob-25th.png', 677, 1000],
+  gearE: ['assets/eyg-gear-fet-fr.png', 676, 1000], gearC: ['assets/eyg-gear-sd5-fr.png', 689, 1008],
+};
+const ringMark = (cx, cy, rx, ry, color, attrs = '') => `<svg ${attrs} class="abs" width="${2 * rx + 60}" height="${2 * ry + 60}" style="left:${cx - rx - 30}px;top:${cy - ry - 30}px;overflow:visible;z-index:7;filter:drop-shadow(5px 5px 0 ${SHADOW})">${[[INK, 13], [color, 7]].map(([c, w]) => `<ellipse cx="${rx + 30}" cy="${ry + 30}" rx="${rx}" ry="${ry}" fill="none" stroke="${c}" stroke-width="${w}"/>`).join('')}</svg>`;
+// A card, unrotated, w px wide (its border is outside: the scan starts 8 px in), with a ring on a
+// point given in fractions of the scan.
+const cardAt = ([img, W, H], x, y, w, attrs) => card(img, x, y, w, 0, 3, { h: Math.round(w * H / W), attrs });
+const ringOn = ([, W, H], x, y, w, fx, fy, frx, color, attrs) => ringMark(x + 8 + fx * w, y + 8 + fy * w * H / W, frx * w, Math.max(20, .028 * w * H / W), color, attrs);
+// A zoom strip: the band [x0, x1] x [y0, y1] of a scan (fractions) enlarged to fill sw px.
+const strip = ([img, W, H], x0, x1, y0, y1, left, top, sw, color, attrs) => {
+  const iw = sw / (x1 - x0), ih = iw * H / W, sh = Math.round((y1 - y0) * ih);
+  return `<div ${attrs} class="abs" style="left:${left}px;top:${top}px;width:${sw}px;height:${sh}px;overflow:hidden;border:7px solid ${color};border-radius:18px;box-shadow:12px 12px 0 ${SHADOW};z-index:5;background:#000">
+    <img src="${img}" style="position:absolute;max-width:none;width:${iw}px;height:${ih}px;left:${-x0 * iw}px;top:${-y0 * ih}px"></div>`;
+};
+// The opening (also the hook, accroche.html#erreursyugioh): the « (No Suggestions) » card, ringed, stamped.
+const opening = (a) => `${cardAt(IMG.aafE, 90, 610, 420, a(0, 'stick'))}
+  ${ringOn(IMG.aafE, 90, 610, 420, .245, .811, .2, RED, a(1.1, 'fade'))}
+  ${st(560, 640, 400, 126, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:80px;letter-spacing:6px;color:${INK}">ERREUR</div>`, { fill: RED, r: -6, z: 8, attrs: a(.9, 'stick', -6) })}
+  <div class="abs ui" ${a(1.3, 'rise')} style="left:560px;top:830px;width:440px;font-size:40px;line-height:1.25;color:${INK}">À la place<br>de «&nbsp;tributing&nbsp;»…</div>
+  <div class="abs ui" ${a(1.6, 'rise')} style="left:560px;top:960px;width:460px;font-size:44px;line-height:1.2;color:${YC}">…«&nbsp;pas de<br>suggestion&nbsp;»&nbsp;!</div>
+  ${strip(IMG.aafE, .06, .56, .795, .827, 90, 1290, 900, RED, a(1.9, 'rise'))}`;
+// A scene: the misprint and a corrected print side by side, their two lines zoomed, a title.
+const SCENES = [
+  { l: IMG.aafE, r: IMG.aafC, ring: [[.245, .811, .2], [.2, .791, .16]], zl: [0.06, 0.56, 0.795, 0.827], zr: [0.02, 0.5, 0.776, 0.806],
+    ll: 'Imprimée en 2018', rl: 'Corrigée en 2023',
+    title: 'Fleur Antiaérienne', detail: 'Une réimpression européenne de 2018&nbsp;:<br>corrigée dans l’édition 25<sup>e</sup>&nbsp;anniversaire.',
+    src: 'Anti-Aircraft Flower IOC-076, réimpression européenne de 2018 (coffret Gameboard Edition)&nbsp;;<br>à droite IOC-EN076, édition 25<sup>e</sup>&nbsp;anniversaire (20/04/2023). Scans Yugipedia.' },
+  { l: IMG.neoE, r: IMG.neoF, ring: [[.2, .807, .14], [.32, .811, .26]], zl: [0.06, 0.6, 0.792, 0.822], zr: [0.05, 0.6, 0.796, 0.826],
+    ll: 'Anglaise, 1<sup>er</sup> tirage', rl: 'Française&nbsp;: la règle y est',
+    title: 'Il manquait deux phrases.', detail: 'Sa condition d’invocation avait sauté&nbsp;:<br>sur la carte, rien n’interdisait de l’Invoquer Normalement.',
+    src: 'SD4-EN001, Fureur des Profondeurs (mai 2005), 1<sup>er</sup> tirage anglais&nbsp;; à droite SD4-FR001.<br>Un 2<sup>e</sup> tirage anglais, même numéro, a rétabli le texte. Scans Yugipedia.' },
+  { l: IMG.wilE, r: IMG.wilC, ring: [[.63, .812, .22], [.63, .805, .22]], zl: [0.45, 0.88, 0.798, 0.826], zr: [0.45, 0.88, 0.791, 0.819],
+    ll: 'Imprimée&nbsp;: Edgeman', rl: 'Corrigée&nbsp;: Bladedge',
+    title: 'Un HÉROS au nom japonais.', detail: '«&nbsp;Edgeman&nbsp;», c’est le nom japonais<br>de «&nbsp;Bladedge&nbsp;», traduit mot à mot.',
+    src: 'Tranchant Sauvage, HÉROS Élémentaire, DP03-EN010 (Duelist Pack&nbsp;: Jaden Yuki&nbsp;2,<br>07/02/2007), carte anglaise&nbsp;; à droite DR04-EN095 (Dark Revelation&nbsp;4). Scans Yugipedia.' },
+  { l: IMG.darE, r: IMG.darC, ring: [[.19, .782, .16], [.18, .766, .16]], zl: [0.06, 0.4, 0.764, 0.8], zr: [0.03, 0.55, 0.748, 0.784],
+    ll: 'Imprimée&nbsp;: Dragon', rl: 'Corrigée&nbsp;: Dinosaure',
+    title: 'Un dinosaure classé Dragon.', detail: 'Son propre texte dit pourtant<br>«&nbsp;A dinosaur with two deadly jaws&nbsp;».',
+    src: 'Seigneur des Ténèbres à Deux Bouches, LOB-030, 1<sup>re</sup> édition nord-américaine<br>(08/03/2002)&nbsp;; à droite LOB-EN030, édition 25<sup>e</sup>&nbsp;anniversaire. Scans Yugipedia.' },
+  { l: IMG.gearE, r: IMG.gearC, ring: [[.185, .781, .14], [.205, .78, .16]], zl: [0.06, 0.5, 0.763, 0.799], zr: [0.06, 0.5, 0.762, 0.798],
+    ll: 'Imprimée&nbsp;: Dragon', rl: 'Corrigée&nbsp;: Guerrier',
+    title: 'En français aussi.', detail: 'Gearfried le Maître Escrimeur, un Guerrier,<br>imprimé Dragon, corrigé huit mois plus tard.',
+    src: 'FET-FR022, Éternité Brûlante (01/03/2005), 1<sup>re</sup> édition française&nbsp;; à droite<br>SD5-FR016, Triomphe du Guerrier (02/11/2005). Scans Yugipedia.' },
+];
+const CW = 340, CY = 200;
+// The height of a zoom strip 900 px wide (border included).
+const zh = ([, W, H], [x0, x1, y0, y1]) => Math.round((y1 - y0) * (900 / (x1 - x0)) * H / W) + 14;
+const scene = (e, i) => {
+  const at0 = T0 + i * STEP, out = at0 + STEP - .3, a = (d, kind) => A(at0 + d, out, 0, kind);
+  const lh = Math.round(CW * e.l[2] / e.l[1]), rh = Math.round(CW * e.r[2] / e.r[1]), lab = CY + Math.max(lh, rh) + 34;
+  return `${cardAt(e.l, 110, CY, CW, a(0, 'rise'))}${cardAt(e.r, 614, CY, CW, a(.15, 'rise'))}
+  ${ringOn(e.l, 110, CY, CW, ...e.ring[0], RED, a(.8, 'fade'))}${ringOn(e.r, 614, CY, CW, ...e.ring[1], GREEN, a(1.0, 'fade'))}
+  <div class="abs ui" ${a(.3, 'rise')} style="left:70px;top:${lab}px;width:440px;text-align:center;font-size:30px;color:${RED}">${e.ll}</div>
+  <div class="abs ui" ${a(.3, 'rise')} style="left:574px;top:${lab}px;width:440px;text-align:center;font-size:30px;color:${GREEN}">${e.rl}</div>
+  ${strip(e.l, ...e.zl, 90, lab + 66, 900, RED, a(1.2, 'rise'))}
+  ${strip(e.r, ...e.zr, 90, lab + 66 + zh(e.l, e.zl) + 34, 900, GREEN, a(1.6, 'rise'))}
+  <div class="abs" ${a(.4, 'rise')} style="left:0;top:${lab + 66 + zh(e.l, e.zl) + zh(e.r, e.zr) + 110}px;width:1080px;text-align:center;z-index:5">
+    <div class="h" style="font-size:62px">${e.title}</div>
+    <div class="mut" style="font-weight:600;font-size:34px;line-height:1.3;margin-top:16px">${e.detail}</div></div>
+  <div class="abs" ${a(1.4, 'fade')} style="left:50px;right:50px;top:1560px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.5)">${e.src}</div>`;
+};
+const END = T0 + SCENES.length * STEP;
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[930, 1700, 70, 6], [50, 1700, 60, -8]])}</div>
+  ${reelPath('M-20 1840 C160 1790 300 1900 520 1850 S860 1770 1100 1830')}
+  <div class="abs lab" ${A(-1, T0 - .3, 0, 'rise')} style="left:0;top:290px;width:1080px;text-align:center;font-size:28px;letter-spacing:8px;color:${YC}">ERREUR D’IMPRESSION · YU-GI-OH!</div>
+  <div class="abs h" ${A(-1, T0 - .3, 0, 'rise')} style="left:50px;right:50px;top:350px;text-align:center;font-size:84px;line-height:1.08">Imprimé sur la carte&nbsp;:<br><span style="color:${YC}">«&nbsp;(No Suggestions)&nbsp;»</span></div>
+  ${opening((d, kind, r = 0) => A(d * .3, T0 - .3, r, kind))}
+  <div class="abs" ${A(.8, T0 - .3, 0, 'rise')} style="left:70px;right:70px;top:1470px;text-align:center">
+    <div class="h" style="font-size:52px">5 fautes de texte Yu-Gi-Oh!,</div>
+    <div class="h" style="font-size:52px;color:${YC};margin-top:6px">et leur correction.</div></div>
+  ${SCENES.map(scene).join('')}
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:430px;width:1080px;text-align:center;font-size:84px">Une faute sur la carte,<br><span style="color:${YC}">le bon texte en duel.</span></div>
+  <div class="abs mut" ${A(END + .4, null, 0, 'rise')} style="left:90px;right:90px;top:660px;text-align:center;font-weight:600;font-size:34px;line-height:1.3">En tournoi, une carte mal imprimée se joue<br>comme si son texte était juste (Yugipedia).</div>
+  <div ${A(END + .8, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(900, 110)}</div>`, END + 3.8);
+</script></body></html>

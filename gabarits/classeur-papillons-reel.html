@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ classeur papillons</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-04-07';
+// "Le classeur à thème", page Les papillons (wed. 07/04/2027, 18:00), copied from
+// the sport page (classeur-sport-reel.html, 07/03/2027): same binder, nine real
+// winged cards from four games, butterflies and fairies, slid in one by one; the
+// stadium green becomes a spring lilac, the row of balls a row of little
+// butterflies, the confetti butterflies that flap their wings as they drift up.
+// No seasonal icon. None of these cards is elsewhere in PLANNING.md or
+// donnees/calendrier/legendes (grep of 17/12/2026).
+// Pokémon (French scans, TCGdex, 600 x 825): Papilusion 003/159 (Aventures
+// Ensemble, rare, satoma), Prismillon 193/191 (Étincelles Déferlantes,
+// illustration rare, REND), Charmillon 219 (Héros Transcendants, illustration
+// rare, Mori Yuu).
+// Magic (French scans, Scryfall, 745 x 1040): Phalène pondeuse lumineuse
+// (Ikoria, 21/274, mythique, Lie Setiawan), Oona, reine des færies (Shadowmoor,
+// 172, rare, Adam Rex).
+// Lorcana (French scans, Ravensburger, 1468 x 2048): La Fée Clochette, Fée
+// géante (Premier Chapitre, 216/204, enchantée), La Fée Bleue, Récompense les
+// bonnes actions (L'Ascension des Floodborn, 36/204).
+// Yu-Gi-Oh! (Yugipedia scans of real cards; the YGOPRODeck images first used were
+// « Replica » renders, replaced at the control of 17/12/2026): Papillon Violet de
+// Clair de Lune (Lunalight Purple Butterfly), SHVI-EN009, English 1st edition,
+// 438 x 654 (Yugipedia has no scan of SHVI-FR009); Papillon Lumière de Lune
+// (Moonlit Papillon), GAOV-FR014, French 1st edition, 388 x 566. No prices.
+// Music: Mixkit n° 172, from 0 s.
+const ROSE = '#C9A8F0', BLUSH = '#F4EAFE';
+const CARDS = ['pap-pk-papilusion-sv09-003.png', 'pap-yg-lunalight-shvi-en-1e.png', 'pap-lo-clochette-216.jpg',
+  'pap-mg-phalene-iko-21-fr.png', 'pap-pk-prismillon-sv08-193.png', 'pap-lo-fee-bleue-36.jpg',
+  'pap-yg-moonlit-gaov-fr-1e.png', 'pap-mg-oona-shm-172-fr.png', 'pap-pk-charmillon-me025-219.png'];
+const T0 = 1.6, STEP = .55, HOLD = T0 + 9 * STEP + .4, END = HOLD + 3.4;
+const W = 236, H = 330, GX = 24, GY = 28, PAD = 36, PW = 3 * W + 2 * GX + 2 * PAD, PH = 3 * H + 2 * GY + 2 * PAD, PX = (1080 - PW) / 2, PY = 506;
+const pos = (i) => [PAD + (i % 3) * (W + GX), PAD + Math.floor(i / 3) * (H + GY)];
+// Sleeves: an empty pocket, the card, the frost that creeps in at its corners, then the sleeve's gloss.
+const pockets = CARDS.map((img, i) => { const [x, y] = pos(i); return `
+  <div class="abs" style="left:${x}px;top:${y}px;width:${W}px;height:${H}px;border-radius:14px;background:rgba(255,255,255,.07);border:3px solid rgba(255,255,255,.25)"></div>
+  <div id="c${i}" class="abs" style="left:${x}px;top:${y}px;width:${W}px;height:${H}px;border-radius:12px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.45);opacity:0"><img src="assets/${img}" style="width:100%;height:100%;object-fit:cover;display:block">
+    <div id="fr${i}" style="position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 0 0,rgba(201,168,240,.42),rgba(201,168,240,0) 30%),radial-gradient(circle at 100% 100%,rgba(244,234,254,.38),rgba(244,234,254,0) 26%)"></div></div>
+  <div class="abs" style="left:${x}px;top:${y}px;width:${W}px;height:${H}px;border-radius:14px;overflow:hidden;pointer-events:none"><div id="sh${i}" style="position:absolute;top:-20%;left:-60%;width:40%;height:140%;background:linear-gradient(90deg,transparent,rgba(244,234,254,.6),transparent);transform:rotate(18deg);opacity:0"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.18),transparent 40%,transparent 70%,rgba(255,255,255,.1))"></div></div>`; }).join('');
+// The page's bottom edge: a green strip with a chalk line, and under it nine small balls, one per card, that pop as the cards land.
+const ICL = Array.from({ length: 9 }, (_, i) => [PAD + (i % 3) * (W + GX) + W * (.2 + .3 * Math.floor(i / 3)), 14 + 7 * ((i * 5) % 3), 22 + 6 * (i % 2)]);
+// A little butterfly: two pairs of wings and a body.
+const ball = (x, y, r, i) => { const c = ['#F7A1D2', '#FFFFFF', '#FCD34D'][i % 3];
+  return `<g id="ic${i}" style="transform-origin:${x}px ${y}px;transform:scale(0)"><path d="M${x} ${y} C${x - r * 1.6} ${y - r * 1.8} ${x - r * 2.1} ${y + r * .2} ${x} ${y} C${x - r * 1.4} ${y + r * .4} ${x - r * 1.2} ${y + r * 1.6} ${x} ${y} M${x} ${y} C${x + r * 1.6} ${y - r * 1.8} ${x + r * 2.1} ${y + r * .2} ${x} ${y} C${x + r * 1.4} ${y + r * .4} ${x + r * 1.2} ${y + r * 1.6} ${x} ${y} Z" fill="${c}" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/><path d="M${x} ${y - r * .9} V${y + r * .9}" stroke="${DARK}" stroke-width="5" stroke-linecap="round"/></g>`; };
+const icicles = `<svg class="abs" width="${PW}" height="140" viewBox="0 0 ${PW} 140" style="left:0;top:${PH - 14}px;z-index:4;overflow:visible;filter:drop-shadow(6px 6px 0 ${SHADOW})">
+  <rect x="8" y="10" width="${PW - 16}" height="18" rx="9" fill="${ROSE}" stroke="${INK}" stroke-width="4"/><line x1="30" y1="19" x2="${PW - 30}" y2="19" stroke="${BLUSH}" stroke-width="3" stroke-dasharray="18 12"/>
+  ${ICL.map(([x, dy, r], i) => ball(x, 34 + dy * .3, r * .62, i)).join('')}</svg>`;
+// Butterflies drifting up slowly and flapping, and a few glints. Both stay in the margins and behind the page.
+const rnd = (i, k) => ((Math.sin(i * 127.1 + k * 311.7) * 43758.5453) % 1 + 1) % 1;
+const FLAKES = Array.from({ length: 22 }, (_, i) => [rnd(i, 1) * 1080, rnd(i, 2) * 2000, 40 + rnd(i, 3) * 34, 18 + rnd(i, 4) * 26, .35 + rnd(i, 5) * .4, rnd(i, 6) * 6]);
+const GLINT = Array.from({ length: 14 }, (_, i) => [i % 2 ? 985 + rnd(i, 7) * 45 : 25 + rnd(i, 7) * 45, 560 + rnd(i, 8) * 1000, 10 + rnd(i, 9) * 10, rnd(i, 10) * 6]);
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px;background:linear-gradient(180deg,#1E1230 0%,#131020 52%,#1C1030 100%)"></div>
+  <div class="abs" style="left:-200px;top:380px;width:1480px;height:1400px;background:radial-gradient(ellipse at 50% 50%,rgba(201,168,240,.14),rgba(201,168,240,0) 60%)"></div>
+  ${FLAKES.map((_, i) => `<svg id="f${i}" class="abs" viewBox="0 0 100 100" style="overflow:visible"><g id="fw${i}" style="transform-origin:50px 50px"><path d="M50 50 C22 12 4 34 18 52 C30 66 44 58 50 50 C36 70 30 92 46 84 Z M50 50 C78 12 96 34 82 52 C70 66 56 58 50 50 C64 70 70 92 54 84 Z" fill="${[ROSE, BLUSH, '#F7A1D2', '#FCD34D'][i % 4]}"/></g></svg>`).join('')}
+  ${GLINT.map(([x, y, s], i) => `<svg id="gl${i}" class="abs" width="${s * 2}" height="${s * 2}" viewBox="-10 -10 20 20" style="left:${x}px;top:${y}px"><polygon points="${starPts(0, 0, 10, 2.6, 4)}" fill="${BLUSH}"/></svg>`).join('')}
+    <div class="abs lab" style="left:0;top:170px;width:1080px;text-align:center;font-size:26px;letter-spacing:6px;color:${ROSE}" ${A(0, END, 0, 'fade')}>LE CLASSEUR À THÈME</div>
+  <div class="abs h" style="left:0;top:250px;width:1080px;text-align:center;font-size:100px;white-space:nowrap" ${A(0, END, 0, 'rise')}>Page <span style="color:${ROSE}">Les papillons</span></div>
+  <div class="abs mut" style="left:0;top:398px;width:1080px;text-align:center;font-weight:600;font-size:34px" ${A(.3, END, 0, 'rise')}>9 cartes ailées, 4 jeux.</div>
+  <div id="page" class="abs" style="left:${PX}px;top:${PY}px;width:${PW}px;height:${PH}px;border-radius:30px;background:linear-gradient(160deg,rgba(201,168,240,.24),rgba(29,23,48,.92) 55%,rgba(247,161,210,.12));border:6px solid ${INK};box-shadow:16px 16px 0 ${SHADOW};z-index:2;transform-origin:50% 0" ${A(.4, END, 0, 'fade')}>${pockets}${icicles}</div>
+  <div class="abs src" style="left:60px;right:60px;bottom:84px;text-align:center;font-size:23px;color:rgba(255,255,255,.5)" ${A(.4, END, 0, 'fade')}>Pokémon&nbsp;: TCGdex. Magic&nbsp;: Scryfall. Lorcana&nbsp;: Ravensburger.<br>Yu-Gi-Oh!&nbsp;: Yugipedia. Éditions françaises, sauf Lunalight Purple Butterfly (anglaise).</div>
+  <div class="abs" style="left:0;top:0;width:1080px;height:1920px;background:rgba(11,8,18,.88);z-index:8" ${A(END, null, 0, 'fade')}></div>
+  <div class="abs h" style="left:0;top:330px;width:1080px;text-align:center;font-size:96px;z-index:9" ${A(END + .2, null, 0, 'rise')}>Laquelle tu glisses<br><span style="color:${ROSE}">dans ton classeur&nbsp;?</span></div>
+  <div class="abs ui" style="left:0;top:610px;width:1080px;text-align:center;font-size:40px;color:${VSOFT};z-index:9" ${A(END + .6, null, 0, 'rise')}>Propose le prochain thème en commentaire</div>
+  <div class="abs mut" style="left:0;top:700px;width:1080px;text-align:center;font-weight:600;font-size:32px;z-index:9" ${A(END + .9, null, 0, 'rise')}>Plutôt papillon ou plutôt fée&nbsp;?</div>
+  <div class="abs" style="left:0;top:0;width:1080px;height:1920px;z-index:9" ${A(END + 1.2, null, 0, 'fade')}>${closing(1050)}</div>`, END + 5);
+const base = window.render;
+window.render = (t) => {
+  base(t);
+  FLAKES.forEach(([x, y, s, v, o, ph], i) => { const e = document.getElementById('f' + i), yy = 1960 - ((y + t * v) % 2000);
+    // The confetti fade out over the title band and the source line: no decoration crosses text.
+    const keep = Math.min(yy > 150 && yy < 470 ? 0 : 1, yy > 1700 && yy < 1840 ? 0 : 1);
+    e.style.cssText = `position:absolute;width:${s}px;height:${s}px;opacity:${o * keep};z-index:0;left:${x + Math.sin(t * .6 + ph) * 22}px;top:${yy}px;transform:rotate(${Math.sin(t * .8 + ph) * 25}deg)`;
+    document.getElementById('fw' + i).style.transform = `scaleX(${(.35 + .65 * Math.abs(Math.cos(t * 5 + ph * 2))).toFixed(3)})`; });
+  GLINT.forEach(([, , , ph], i) => { const e = document.getElementById('gl' + i), k = .5 + .5 * Math.sin(t * 1.8 + ph * 3);
+    e.style.opacity = .12 + .65 * k; e.style.transform = `translateY(${-t * 6}px) scale(${.6 + .5 * k}) rotate(${t * 14 + ph * 30}deg)`; });
+  CARDS.forEach((_, i) => { const at = T0 + i * STEP, p = clamp((t - at) / .4), e = document.getElementById('c' + i);
+    // The card slides down into its sleeve, the sleeve catches the light, the green glow creeps in and its ball pops.
+    e.style.opacity = clamp(p / .15); e.style.transform = `translateY(${-90 * (1 - out3(p))}px) rotate(${4 * (1 - out3(p)) * (i % 2 ? 1 : -1)}deg)`;
+    const g = clamp((t - at - .35) / .6), sh = document.getElementById('sh' + i);
+    sh.style.opacity = g > 0 && g < 1 ? 1 : 0; sh.style.left = `${-60 + 190 * g}%`;
+    document.getElementById('fr' + i).style.opacity = (out3((t - at - .3) / .9) * (.85 + .15 * Math.sin(t * 2 + i))).toFixed(3);
+    document.getElementById('ic' + i).style.transform = `scale(${out3((t - at - .2) / .7).toFixed(3)})`; });
+  // A slow push in once the page is full, grown downwards so the title stays clear.
+  const z = out3((t - HOLD) / 3);
+  const pg = document.getElementById('page'); pg.style.transform = `${pg.style.transform} scale(${1 + .03 * z})`;
+};
+window.render(0);
+</script></body></html>
