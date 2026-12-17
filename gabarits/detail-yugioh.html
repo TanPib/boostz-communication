@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ détail caché Yu-Gi-Oh!</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Le détail caché" episode 6 (type 31), Yu-Gi-Oh!, wed. 28/04/2027 10:00, copied from
+// detail-mickey-caches.html (episode 5, 22/03). Subject: two monsters that come back in the
+// illustrations of Spell Cards, the Dark Magician (Magicien Sombre) and Kuriboh.
+// Every reappearance is listed by Yugipedia (« Card Trivia:Dark Magician »: « This monster appears
+// in the artworks of … "Dark Magic Attack", "Dark Magic Expanded", … "Illusion Magic" … »;
+// « Card Trivia:Kuriboh »: « This monster appears in the artworks of … "Five Star Twilight", …
+// "Super Soldier Ritual" … », saved in donnees/pages/ygp-trivia-*.json on 17/12/2026) and plainly
+// visible on the scan, circled where it is. The rest of each text is what the card itself prints
+// (its French effect) or what the scan shows.
+// Cards (French names and types from YGOPRODeck's French data, donnees/pages/dyg-fr.json; codes
+// from the Yugipedia galleries, donnees/pages/ygp-gal-*.json): Attaque de Magie Noire SDMY-FR026
+// (Magie normale), Illusion Magique LEDD-FRA16 (Magie Jeu-Rapide), Magie Étendue des Ténèbres
+// LEDD-FRA17 (Magie Jeu-Rapide), Rituel du Super Soldat MAZE-FR060 (Magie Rituelle), Crépuscule à
+// Cinq Étoiles BROL-FR006 (Magie normale). Not a Dark Magician or Kuriboh card itself (the Dark
+// Magician zoom of 31/01, the Kuriboh zoom of 04/08, the Dark Magician LOB of 14/06).
+// Scans: Yugipedia, the French 1st Edition cards (543 x 800 to 824 x 1200), fetched with the Image
+// workflow on 17/12/2026. No prices.
+window.PUB = '2027-04-28';
+const C = GAMES.yugioh[1];
+const T = (id) => `assets/dyg-fr-${id}.png`;
+// [id, image, width / height, x and y of the detail (fractions of the card), zoom, name, set, text, source]
+const DETAILS = [
+  ['attaque-de-magie-noire', T('attaque-magie-noire-sdmy'), 543 / 800, .62, .32, 2.2, 'Attaque de Magie Noire', 'Carte Magie<br>SDMY-FR026',
+    'Le <b>Magicien Sombre</b> en personne, en pleine attaque. La carte ne marche que si tu le contrôles&nbsp;: c’est écrit dessus.', 'Le Magicien Sombre est dans son illustration d’après Yugipedia.'],
+  ['illusion-magique', T('illusion-magique-ledd'), 682 / 1000, .60, .40, 2.6, 'Illusion Magique', 'Carte Magie Jeu-Rapide<br>LEDD-FRA16',
+    'Le <b>Magicien Sombre</b>, bâton en main, au premier plan. La carte ajoute jusqu’à 2&nbsp;«&nbsp;Magicien Sombre&nbsp;» à ta main.', 'Le Magicien Sombre est dans son illustration d’après Yugipedia.'],
+  ['magie-etendue', T('magie-etendue-ledd'), 682 / 1000, .465, .385, 2.4, 'Magie Étendue des Ténèbres', 'Carte Magie Jeu-Rapide<br>LEDD-FRA17',
+    'Le <b>Magicien Sombre</b> au centre, et derrière lui la Magicienne des Ténèbres. Les deux sont nommés dans le texte de la carte.', 'Le Magicien Sombre est dans son illustration d’après Yugipedia.'],
+  ['rituel-du-super-soldat', T('rituel-super-soldat-maze'), 824 / 1200, .27, .41, 3.4, 'Rituel du Super Soldat', 'Carte Magie Rituelle<br>MAZE-FR060',
+    'Dans la capsule de gauche&nbsp;: <b>Kuriboh</b>, au milieu du rituel qui invoque le Soldat du Lustre Noir.', 'Kuriboh est dans son illustration d’après Yugipedia.'],
+  ['crepuscule-a-cinq-etoiles', T('crepuscule-brol'), 824 / 1200, .52, .315, 3.4, 'Crépuscule à Cinq Étoiles', 'Carte Magie<br>BROL-FR006',
+    'Au centre, derrière l’étoile&nbsp;: <b>Kuriboh</b>. Autour, ses frères&nbsp;: la carte invoque Kuribah, Kuribeille, Kuribou, Kuribeh et Kuriboh.', 'Kuriboh est dans son illustration d’après Yugipedia.'],
+];
+const N = DETAILS.length, CW = 470, D = 440;
+const loupe = (img, ratio, fx, fy, z, x, y, d) => `<div class="abs" style="left:${x}px;top:${y}px;width:${d}px;height:${d}px;border-radius:50%;overflow:hidden;border:9px solid ${C};box-shadow:14px 14px 0 ${SHADOW};z-index:5;background:#000">
+      <img src="${img}" style="position:absolute;width:${CW * z * d / D}px;height:${CW / ratio * z * d / D}px;left:${d / 2 - fx * CW * z * d / D}px;top:${d / 2 - fy * (CW / ratio) * z * d / D}px"></div>`;
+const slide = ([id, img, ratio, fx, fy, z, name, set, txt, source, limg], i) => {
+  const CH = CW / ratio, cx = 80, cy = 250, rx = cx + fx * CW, ry = cy + fy * CH, rr = D / (2 * z);
+  const ix = 580, iy = 270;
+  return [`${i + 2}-${id}`, `${head(`LE DÉTAIL CACHÉ · ${i + 1}/${N}`, 'yugioh')}
+    ${card(img, cx, cy, CW, 0, 2, { h: CH })}
+    <svg class="abs" width="1080" height="1350" style="left:0;top:0;z-index:4;overflow:visible"><line x1="${rx + rr * .7}" y1="${ry - rr * .7}" x2="${ix + D * .15}" y2="${iy + D * .85}" stroke="${C}" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="${rx}" cy="${ry}" r="${rr}" fill="none" stroke="${C}" stroke-width="9"/></svg>
+    ${loupe(limg || img, ratio, fx, fy, z, ix, iy, D)}
+    <div class="abs" style="left:600px;top:735px;width:410px">
+      <div class="h" style="font-size:46px;line-height:1.05">${name}</div><div class="ui mut" style="font-size:28px;margin-top:8px">${set}</div></div>
+    ${st(70, 945, 940, 250, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 44px;font-size:33px;line-height:1.28;font-weight:600;color:${DARK}"><span>${txt}</span></div>`, { fill: C, r: -1, z: 6 })}
+    ${src(`${source} Image&nbsp;: Yugipedia, carte française 1re édition. Le cercle est le nôtre. Yu-Gi-Oh!&nbsp;: ©&nbsp;Studio Dice / Shueisha, TV TOKYO, KONAMI.`)}`];
+};
+carousel([
+  ['1-couverture', `${ghosts([[90, 300, 80, -6], [930, 280, 80, 8]])}${track(0, 1215, .15)}${head('LE DÉTAIL CACHÉ', 'yugioh')}
+    <div class="abs h" style="left:0;top:180px;width:1080px;text-align:center;font-size:104px">Tu l’avais<br><span style="color:${C}">déjà vu&nbsp;?</span></div>
+    <div class="abs ui mut" style="left:0;top:425px;width:1080px;text-align:center;font-size:34px;font-weight:600">Le Magicien Sombre et Kuriboh dans des cartes&nbsp;Magie</div>
+    ${card(T('rituel-super-soldat-maze'), 150, 520, 430, -3, 2, { h: 430 * 1200 / 824 })}
+    <div class="abs" style="left:560px;top:640px;width:400px;height:400px;border-radius:50%;overflow:hidden;border:9px solid ${C};box-shadow:14px 14px 0 ${SHADOW};z-index:5;background:#000">
+      <img src="${T('rituel-super-soldat-maze')}" style="position:absolute;width:${430 * 3.6}px;left:${200 - .27 * 430 * 3.6}px;top:${200 - .415 * (430 * 1200 / 824) * 3.6}px"></div>
+    <div class="abs" style="left:70px;top:1250px">${wordmark(46)}</div><div class="abs ui mut" style="right:70px;top:1258px;font-size:30px">Swipe →</div>`],
+  ...DETAILS.map(slide),
+  [`${N + 2}-fin`, `${ghosts([[110, 600, 80, -6], [900, 610, 90, 8]])}${track(N + 1, 1200, .6)}${head('LE DÉTAIL CACHÉ', 'yugioh')}
+    <div class="abs h" style="left:0;top:220px;width:1080px;text-align:center;font-size:92px">Tu connais un autre<br><span style="color:${C}">détail caché ?</span></div>
+    <div class="abs ui mut" style="left:0;top:470px;width:1080px;text-align:center;font-size:38px;line-height:1.3">Dis-le en commentaire,<br>on le met dans le prochain&nbsp;👇</div>
+    ${closing(800)}`],
+]);
+</script></body></html>

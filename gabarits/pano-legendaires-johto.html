@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ classeur panoramique légendaires de Johto</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Classeur panoramique" (type 7), sat. 24/04/2027, 10:00: Pokémon, the five legendary Pokémon
+// of Johto (Ho-Oh, Lugia, Entei, Raikou, Suicune) on one binder double page, copied from
+// pano-chapeau-de-paille.html (24/03/2027): a 3240 x 1350 stage cut into three slides that join
+// when swiped (the spine in the middle of slide 2), then a closing slide.
+// One coherent set: EX Unseen Forces, in French « EX Forces Cachées » (115 numbered cards, plus
+// 116/115 Persian ex de Rocket, 117/115 Celebi ex and 28 Unown, 145 in all: so the ☆ are NOT the
+// set's last cards, only n° 113-115 of 115 (control of 17/12/2026); released
+// 22/08/2005 in North America, 24/03/2006 in France; Japanese set « 金の空、銀の海 », « Ciel d'Or,
+// Océan d'Argent », 08/04/2005): Ho-Oh ex 104/115, Lugia ex 105/115, Entei ☆ 113/115, Raikou ☆
+// 114/115, Suicune ☆ 115/115 (Poképédia « EX Forces Cachées », saved in donnees/pages/
+// pkp-forces-cachees.json; tcgdex cards-database, data/EX/Unseen Forces, read on 17/12/2026).
+// The rule « Vous ne pouvez pas avoir plus d'1 Pokémon ☆ dans votre deck » is printed on the
+// three ☆ cards (visible on the scans). Illustrators printed on the cards: Mitsuhiro Arita
+// (Ho-Oh ex), Hikaru Koike (Lugia ex), Masakazu Fukuda (the three ☆).
+// Not the Lugia V 186/195 of the 15/04 « Même carte, trois langues » (another card, another era).
+// Scans: TCGdex, the French cards (600 x 825), fetched with the Image workflow on 17/12/2026; the
+// Ho-Oh ex one is a photo of the card, a little softer than the four others. No prices.
+window.PUB = '2027-04-24';
+const G = 'pokemon', GC = GAMES[G][1], SKY = '#F2706C', SEA = '#7FC8F8';
+const IMG = (n) => `assets/plj-uf${n}-fr.png`;
+// Pockets: 3 columns x 1 row of large portrait sleeves per page.
+const PW = 400, PH = Math.round(PW * 825 / 600), GAP = 24, PAD = 30, SP = 40;
+const PAGE_W = 3 * PW + 2 * GAP + 2 * PAD, PAGE_H = PH + 2 * PAD;
+const LX = 1620 - SP / 2 - PAGE_W, RX = 1620 + SP / 2, PY = 292;
+// [number, name]; null leaves the pocket to a note.
+const LEFT = [['104', 'Ho-Oh ex'], ['105', 'Lugia ex'], null];
+const RIGHT = [['113', 'Entei ☆'], ['114', 'Raikou ☆'], ['115', 'Suicune ☆']];
+const pocket = (px, py, inner) => `<div class="abs" style="left:${px}px;top:${py}px;width:${PW}px;height:${PH}px;border-radius:14px;background:rgba(255,255,255,.07);border:3px solid rgba(255,255,255,.25)"></div>${inner}`;
+const page = (x, list, tint, note) => `<div class="abs" style="left:${x}px;top:${PY}px;width:${PAGE_W}px;height:${PAGE_H}px;border-radius:26px;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(29,23,48,.94) 45%,${tint});border:6px solid ${INK};box-shadow:16px 16px 0 ${SHADOW};z-index:2">
+  ${list.map((c, i) => { const px = PAD - 6 + i * (PW + GAP), py = PAD - 6;
+    return pocket(px, py, c ? `<div class="abs" style="left:${px + 4}px;top:${py + 4}px;width:${PW - 8}px;height:${PH - 8}px;border-radius:12px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.5)"><img src="${IMG(c[0])}" style="width:100%;height:100%;object-fit:cover;display:block${c[0] === '104' ? ';transform:scale(1.035)' : ''}"></div>
+    <div class="abs" style="left:${px}px;top:${py}px;width:${PW}px;height:${PH}px;border-radius:14px;background:linear-gradient(135deg,rgba(255,255,255,.2),transparent 38%,transparent 72%,rgba(255,255,255,.1))"></div>` : note(px, py)); }).join('')}</div>`;
+// The free pocket of the left page holds a note on the Japanese name of the set.
+const notePocket = (px, py) => `<div class="abs" style="left:${px + 18}px;top:${py + 60}px;width:${PW - 36}px;height:${PH - 120}px;background:${GC};border:6px solid ${INK};border-radius:24px;box-shadow:10px 10px 0 ${SHADOW};transform:rotate(2deg);color:${DARK}">
+    <div style="padding:34px 26px"><div class="lab" style="font-size:19px;letter-spacing:4px">AU JAPON</div><div class="ui" style="font-size:27px;margin-top:10px">ce set s’appelle</div>
+    <div class="h" style="font-size:50px;line-height:1.05;margin-top:12px">Ciel d’or,<br>océan d’argent</div>
+    <div class="ui" style="font-size:28px;line-height:1.35;margin-top:24px">Ho-Oh et Lugia, les mascottes des jeux Or et&nbsp;Argent.</div></div></div>`;
+const rings = [0, 1].map((k) => `<div class="abs" style="left:${1620 - 46}px;top:${PY + 170 + k * 280}px;width:92px;height:44px;border-radius:22px;border:9px solid ${INK};background:transparent;box-shadow:6px 6px 0 ${SHADOW};z-index:3"></div>`).join('');
+const roll = (list) => list.filter(Boolean).map(([n, name]) => `${name.replace(' ', '&nbsp;')} <span style="color:${GC}">${n}</span>`).join(' · ');
+const STAGE = `<div class="abs" style="left:0;top:0;width:3240px;height:1350px;background:linear-gradient(90deg,#1C1018 0%,#131020 40%,#131020 60%,#0E1426 100%)"></div>
+  <div class="abs" style="left:-300px;top:220px;width:1700px;height:1000px;background:radial-gradient(ellipse at 50% 50%,rgba(242,112,108,.15),rgba(242,112,108,0) 62%)"></div>
+  <div class="abs" style="left:1840px;top:220px;width:1700px;height:1000px;background:radial-gradient(ellipse at 50% 50%,rgba(127,200,248,.13),rgba(127,200,248,0) 62%)"></div>
+  <div class="abs lab" style="left:70px;top:66px;font-size:24px;letter-spacing:6px;color:${VSOFT}">CLASSEUR PANORAMIQUE</div>
+  <div class="abs h" style="left:70px;top:124px;font-size:100px;line-height:1">Les légendaires</div>
+  <div class="abs lab" style="left:1080px;top:96px;width:1080px;text-align:center;font-size:24px;letter-spacing:6px;color:${GC}">HO-OH, LUGIA ET LES TROIS CHIENS</div>
+  <div class="abs h" style="left:1080px;top:132px;width:1080px;text-align:center;font-size:88px;line-height:1;color:${GC}">de Johto</div>
+  <div class="abs h" style="right:70px;top:124px;font-size:100px;line-height:1">dans le même set.</div>
+  <div class="abs" style="left:2180px;top:46px;width:990px;display:flex;justify-content:flex-end;align-items:center;gap:20px"><div style="text-align:right"><div class="lab" style="font-size:21px;letter-spacing:5px;color:${GC}">${GAMES[G][0]}</div><div style="font-weight:600;font-size:24px;color:rgba(245,242,251,.75);margin-top:2px">EX Forces Cachées</div></div>${emblemDisc(G, 76)}</div>
+  ${st(70, 1000, 940, 200, `<div style="display:flex;align-items:center;gap:34px;height:100%;padding:0 40px;color:${DARK}"><div class="h" style="font-size:50px;line-height:1.02;flex:none">Un seul<br>set</div>
+    <div class="ui" style="font-size:29px;line-height:1.35"><b>EX Forces Cachées</b>, sorti en France le 24/03/2006. Les trois&nbsp;☆ y portent les n°&nbsp;113, 114 et 115 sur&nbsp;115.</div></div>`, { fill: GC, r: -1, z: 4 })}
+  ${st(2230, 1000, 940, 200, `<div style="display:flex;align-items:center;gap:34px;height:100%;padding:0 40px;color:${DARK}"><div class="h" style="font-size:50px;line-height:1.02;flex:none">Un seul<br>par deck</div>
+    <div class="ui" style="font-size:29px;line-height:1.35">«&nbsp;Vous ne pouvez pas avoir plus d’1&nbsp;Pokémon&nbsp;☆ dans votre deck&nbsp;»&nbsp;: c’est écrit sur les trois cartes&nbsp;☆.</div></div>`, { fill: SEA, r: 1, z: 4 })}
+  ${page(LX, LEFT, 'rgba(242,112,108,.12)', notePocket)}${page(RX, RIGHT, 'rgba(127,200,248,.12)')}${rings}
+  <div class="abs ui" style="left:${LX}px;width:${PAGE_W}px;top:${PY + PAGE_H + 34}px;font-size:31px;line-height:1.4;text-align:center">${roll(LEFT)}</div>
+  <div class="abs ui" style="left:${RX}px;width:${PAGE_W}px;top:${PY + PAGE_H + 34}px;font-size:31px;line-height:1.4;text-align:center">${roll(RIGHT)}</div>`;
+const slide = (k) => `<div class="abs" style="left:${-k * 1080}px;top:0;width:3240px;height:1350px">${STAGE}</div>
+  ${k === 0 ? `<div class="abs" style="left:70px;top:1262px;z-index:6">${wordmark(46)}</div><div class="abs ui mut" style="right:70px;top:1268px;font-size:30px;z-index:6">Swipe →</div>` : ''}
+  ${k === 1 ? `<div class="abs ui mut" style="left:0;width:1080px;text-align:center;top:1268px;font-size:28px;z-index:6">Les cinq légendaires de la 2<sup>e</sup>&nbsp;génération</div>` : ''}
+  ${k === 2 ? src('Cartes&nbsp;: EX Forces Cachées, n°&nbsp;104, 105, 113, 114 et 115 sur 115, en français (sortie en France le 24/03/2006, d’après Poképédia). Images&nbsp;: TCGdex. Pokémon&nbsp;: ©&nbsp;Pokémon / Nintendo / Creatures / GAME&nbsp;FREAK.') : ''}`;
+carousel([
+  ['1-couverture', slide(0)],
+  ['2-double-page', slide(1)],
+  ['3-chiens', slide(2)],
+  ['4-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(3, 1200, .6)}${head('CLASSEUR PANORAMIQUE', G, 'EX Forces Cachées')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:92px">Et toi, ton légendaire<br><span style="color:${GC}">de Johto&nbsp;?</span></div>
+    <div class="abs mut" style="left:0;top:445px;width:1080px;text-align:center;font-weight:600;font-size:36px">Dis-le en commentaire.</div>
+    ${back(G, 330, 520, 180, -8, 2)}${back(G, 560, 520, 180, 7, 2)}
+    ${closing(820)}`],
+]);
+</script></body></html>

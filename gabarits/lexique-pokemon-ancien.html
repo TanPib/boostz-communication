@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ lexique TCG, épisode 8, vieilles cartes Pokémon</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-05-12';
+// Lexique TCG, episode 8 (wed. 12/05/2027, 10:00): the words of the old Pokémon cards. Copied
+// from lexique-pokemon.html (episode 5, the dictionary cover asked by TanPib on 16/12/2026).
+// One card for the five words, so each zoom compares like with like: Alakazam, Base Set 1/102
+// (Ken Sugimori), the first card of the set. Not a card of the posts around it (Pikachu of the
+// base set on 16/05 and 16/06, Dracaufeu on 05/04 and 26/06, Tortank on 23/03, Mewtwo on 19/05).
+// Facts checked on 17/12/2026:
+// - 1re édition: the « Edition 1 » stamp marks the first print run of a Wizards of the Coast
+//   English set, from Base Set to Neo Destiny (2002), the last English set with it (Bulbapedia,
+//   « 1st Edition (TCG) », « Neo Destiny (TCG) »; PSA; as in mythe-premiere-edition.html).
+// - Shadowless: the second English print run of Base Set, after 1st Edition and before
+//   Unlimited, without the drop shadow on the right of the illustration box; 1st Edition cards
+//   have no shadow either (Bulbapedia « Shadowless », via search results on 17/12/2026). Seen on
+//   the scans: no shadow on the English 1st Edition card, a shadow on the French one.
+// - Unlimited: the later prints, without the stamp, the most common version (same sources).
+// - Set de base: the first set, 102 cards, 20/10/1996 in Japan, 09/01/1999 in English, no set
+//   symbol on the cards (Poképédia « Set de Base », donnees/pages/pkp-set-de-base.json:
+//   « C'est la seule collection qui ne possède donc pas de logo, tant sur les cartes… »;
+//   Bulbapedia and Serebii for 09/01/1999).
+// - Wizards: Wizards of the Coast published the game outside Japan until June 2003; Skyridge
+//   (12/05/2003) is its last set; EX Ruby & Sapphire (18/06/2003) the first after it (Bulbapedia
+//   « Skyridge (TCG) », « EX Ruby & Sapphire (TCG) »; Wikipedia « Pokémon Trading Card Game »).
+//   « © 1999 Wizards » is printed on the card (visible on the scan).
+// Scans: the English 1st Edition card, TCGplayer (Base Set Shadowless product 106996, 610 x 835);
+// the French card, TCGdex (600 x 825), no stamp, with the shadow. TCGplayer's English Unlimited
+// scan is only 322 x 450, too soft to zoom: the French print stands for the later prints.
+// Fetched with the Image workflow on 17/12/2026. No prices.
+const PK = GAMES.pokemon[1];
+// lxpa-alakazam-1ed-tcgp-coins.jpg is the TCGplayer scan with the white outside its rounded
+// corners filled with the border's yellow (control of 17/12/2026): the « 1/102 » magnifier showed it.
+const EN = 'assets/lxpa-alakazam-1ed-tcgp-coins.jpg', FR = 'assets/lxpa-alakazam-fr.png';
+const RATIO = { [EN]: 835 / 610, [FR]: 825 / 600 };
+const CP = (img, x, y, w, r = 0, z = 3) => card(img, x, y, w, r, z, { h: Math.round(w * RATIO[img]) });
+// A circle on the card at (fx, fy), and a round magnifier at (lx, ly) showing it zoom times
+// bigger, joined by a line. Card drawn unrotated so the circle lands on the detail.
+const loupe = (img, x, y, w, fx, fy, zoom, lx, ly, d, ring = 70) => {
+  const iw = w - 16, ih = Math.round(w * RATIO[img]) - 16, px = x + 8 + fx * iw, py = y + 8 + fy * ih, big = iw * zoom;
+  return `<svg class="abs" width="1080" height="1100" style="left:0;top:0;z-index:4;overflow:visible"><line x1="${px}" y1="${py}" x2="${lx + d / 2}" y2="${ly + d / 2}" stroke="${PK}" stroke-width="8" stroke-linecap="round"/><circle cx="${px}" cy="${py}" r="${ring}" fill="none" stroke="${PK}" stroke-width="9"/></svg>
+    <div class="abs" style="left:${lx}px;top:${ly}px;width:${d}px;height:${d}px;border-radius:50%;overflow:hidden;border:9px solid ${PK};box-shadow:14px 14px 0 ${SHADOW};z-index:5;background:#F2CF3A">
+      <img src="${img}" style="position:absolute;width:${big}px;height:${big * RATIO[img]}px;left:${d / 2 - 9 - fx * big}px;top:${d / 2 - 9 - fy * big * RATIO[img]}px"></div>`;
+};
+// A labelled magnifier without its card, for the side-by-side shadow comparison.
+const lens = (img, fx, fy, zoom, lx, ly, d, label) => { const big = 380 * zoom;
+  return `<div class="abs" style="left:${lx}px;top:${ly}px;width:${d}px;height:${d}px;border-radius:50%;overflow:hidden;border:9px solid ${PK};box-shadow:14px 14px 0 ${SHADOW};z-index:5;background:#000">
+      <img src="${img}" style="position:absolute;width:${big}px;height:${big * RATIO[img]}px;left:${d / 2 - 9 - fx * big}px;top:${d / 2 - 9 - fy * big * RATIO[img]}px"></div>
+    <div class="abs ui" style="left:${lx + d + 22}px;top:${ly + d / 2 - 60}px;width:200px;font-size:27px;line-height:1.25">${label}</div>`; };
+// The cover as a dictionary page (TanPib, 16/12/2026: « La première slide il doit
+// y avoir un aspect "dictionnaire" vu qu'on est sur du lexique »): a stack of
+// paper, a running head, the headword under a highlighter stroke, its phonetics
+// and part of speech, numbered definitions, « Voir aussi » with the episode's
+// words, and a thumb index cut into the edge. The phonetics use DejaVu Sans: the
+// web fonts are Latin subsets without the IPA letters.
+const DICO_TABS = ['A B', 'C D', 'E G', 'H K', 'L N', 'O Q', 'R S', 'T Z'];
+const dico = (o) => {
+  const X = 105, Y = o.top || 290, W = 850, H = o.h || 750, hl = o.color || SUN, DK = '#2A2238', size = o.size || 132;
+  const l0 = o.word.normalize('NFD')[0].toUpperCase();
+  const tab = DICO_TABS.findIndex((t) => { const [a, b] = t.split(' '); return l0 >= a && l0 <= b; });
+  const sheet = (dx, dy, fill, z, extra = '') => `<div class="abs" style="left:${X + dx}px;top:${Y + dy}px;width:${W}px;height:${H}px;border:6px solid ${INK};border-radius:30px;background:${fill};transform:rotate(-1.5deg);z-index:${z};${extra}">`;
+  const tabs = DICO_TABS.map((t, i) => `<div class="abs" style="left:${W - 86}px;top:${92 + i * 80}px;width:120px;height:64px;border-radius:32px;background:${i === tab ? hl : DK}"><div class="ui" style="position:absolute;left:16px;top:0;line-height:64px;font-size:20px;color:${i === tab ? DARK : 'rgba(245,242,251,.85)'}">${t.replace(' ', '‑')}</div></div>`).join('');
+  return `${sheet(24, 22, '#B3A9CC', 2, `box-shadow:12px 12px 0 ${SHADOW}`)}</div>${sheet(12, 11, '#D9D2E8', 3)}</div>
+  ${sheet(0, 0, '#F6F4FA', 4, `overflow:hidden;color:${DARK}`)}
+    ${tabs}
+    <div class="abs" style="left:56px;right:130px;top:34px">
+      <div class="lab" style="display:flex;justify-content:space-between;font-size:20px;color:${VIOLET}"><span>${o.word.toUpperCase()}</span><span>${o.run}</span></div>
+      <div style="height:3px;background:${DARK};opacity:.18;margin-top:12px"></div>
+      <div style="margin-top:${o.gap || 18}px;white-space:nowrap"><span class="h" style="position:relative;display:inline-block;font-size:${size}px;letter-spacing:-2px;padding:0 12px;margin-left:-12px"><span style="position:absolute;left:0;right:0;bottom:6%;height:42%;background:${hl};transform:skewX(-8deg) rotate(-1deg);border-radius:6px"></span><span style="position:relative">${o.word}</span></span></div>
+      <div style="display:flex;align-items:baseline;gap:22px;margin-top:14px"><span style="font-family:'DejaVu Sans';font-size:36px;color:${VIOLET}">${o.phon}</span><span class="ui" style="font-size:34px;color:${VIOLET}">${o.cat}</span></div>
+      <div style="font-family:Exo;font-weight:600;font-size:28px;color:#6B6380;margin-top:6px">${o.ety}</div>
+      ${o.defs.map((d, i) => `<div style="display:flex;gap:16px;margin-top:${i ? 12 : 24}px;font-family:Exo;font-weight:600;font-size:35px;line-height:1.26"><span class="ui" style="color:${VIOLET}">${i + 1}.</span><span>${d}</span></div>`).join('')}
+      <div style="height:3px;background:${DARK};opacity:.12;margin-top:28px"></div>
+      <div class="lab" style="font-size:20px;color:${VIOLET};margin-top:20px">VOIR AUSSI</div>
+      <div class="ui" style="font-size:31px;line-height:1.4;margin-top:8px">${o.see.join(', ')}.</div>
+    </div>
+  </div>`;
+};
+const WORDS = [
+  ['1re édition', `${CP(EN, 70, 400, 380)}${loupe(EN, 70, 400, 380, .094, .557, 3.4, 40, 700, 300, 46)}`, 'Le tampon «&nbsp;Edition&nbsp;1&nbsp;» marque les tout premiers tirages&nbsp;: en anglais, du set de base (1999) à Neo Destiny (2002).', 'Exemple&nbsp;: Alakazam (1/102, set de base), en 1re édition anglaise. Le tampon est à gauche, sous l’illustration. Le set de base français a lui aussi son tirage «&nbsp;Édition&nbsp;1&nbsp;». Sources&nbsp;: Bulbapedia, PSA, Pokedexia. Scan&nbsp;: TCGplayer.'],
+  ['Shadowless', `${lens(EN, .88, .50, 4.2, 40, 330, 250, 'Sans ombre&nbsp;:<br>1re édition anglaise')}${lens(FR, .88, .50, 4.2, 40, 650, 250, 'Avec&nbsp;ombre&nbsp;:<br>version française')}`, '«&nbsp;Sans ombre&nbsp;»&nbsp;: sur les premières cartes anglaises du set de base, le cadre de l’illustration n’a pas d’ombre à droite.', 'Exemple&nbsp;: le coin du cadre d’Alakazam (1/102). Les tirages suivants ont une ombre noire à droite et en bas. Source&nbsp;: Bulbapedia. Scans&nbsp;: TCGplayer, TCGdex.'],
+  ['Unlimited', CP(FR, 90, 400, 380, -4), 'Les tirages suivants, sans tampon&nbsp;: la version la plus courante d’une carte.', 'Exemple&nbsp;: Alakazam (1/102, set de base) en français, sans tampon et avec l’ombre du cadre. Source&nbsp;: Bulbapedia. Scan&nbsp;: TCGdex.'],
+  ['Set de base', `${CP(EN, 150, 300, 300)}${loupe(EN, 150, 300, 300, .89, .955, 3.3, 20, 700, 270, 34)}`, 'Le tout premier set&nbsp;: 102&nbsp;cartes, sorties en 1996 au Japon, en 1999 en anglais et en français. Aucun symbole d’extension.', 'Exemple&nbsp;: Alakazam, la carte n°&nbsp;1 sur 102. Après lui, chaque set a son symbole. Sources&nbsp;: Poképédia, Bulbapedia. Scan&nbsp;: TCGplayer.'],
+  ['Wizards', `${CP(EN, 150, 300, 300)}${loupe(EN, 150, 300, 300, .79, .955, 3.3, 20, 700, 270, 34)}`, 'Wizards of the Coast, l’éditeur du jeu hors du Japon jusqu’en 2003. Son dernier set&nbsp;: Skyridge.', 'Exemple&nbsp;: «&nbsp;©&nbsp;1999 Wizards&nbsp;», imprimé en bas d’Alakazam (1/102). Après Skyridge (12/05/2003), le jeu passe à Nintendo et à Pokémon USA (aujourd’hui The Pokémon Company International). Sources&nbsp;: Bulbapedia, Wikipédia. Scan&nbsp;: TCGplayer.'],
+];
+const N = WORDS.length;
+carousel([
+  ['1-couverture', `${track(0, 1182, .2)}${head('LEXIQUE TCG · ÉPISODE 8', 'pokemon')}
+    <div class="abs h" style="left:0;top:156px;width:1080px;text-align:center;font-size:76px">Les mots des vieilles cartes</div>
+    ${dico({ word: 'édition', color: PK, run: `${N} MOTS`, phon: '[e.di.sjɔ̃]', cat: 'n. f.', ety: 'Du latin editio.', defs: ['Ensemble des exemplaires imprimés en une fois.', 'Première édition&nbsp;: le tout premier tirage d’une carte.'], see: ['1re édition', 'shadowless', 'Unlimited', 'set de base', 'Wizards'] })}
+    <div class="abs mut" style="left:0;top:1106px;width:1080px;text-align:center;font-weight:600;font-size:36px">Enregistre-le avant de fouiller ton grenier.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ...WORDS.map(([w, visual, def, ex], i) => [`${i + 2}-${w.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, '').replace(/ +/g, '-')}`,
+    `${track(i + 1, 1150, .35)}${head(`LEXIQUE · ${i + 1}/${N}`, 'pokemon')}
+    <div class="abs h" style="left:70px;top:220px;width:940px;font-size:110px;line-height:1">${w}</div>
+    <div class="abs" style="left:0;top:80px;width:1080px;height:1000px">${visual}</div>
+    ${st(520, 500, 490, 500, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 40px;font-size:36px;line-height:1.3;color:${DARK}">${def.replace(/« /g, '«&nbsp;').replace(/ ([»:!?])/g, '&nbsp;$1')}</div>`, { fill: PK, r: 2, z: 6 })}
+    ${src(ex + ' Pokémon&nbsp;: ©&nbsp;Pokémon / Nintendo / Creatures / GAME&nbsp;FREAK.')}`]),
+  [`${N + 2}-fin`, `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [110, 1110, 64, 4], [930, 1105, 64, -6]])}${track(N + 1, 1250, .3)}${head('LEXIQUE TCG', 'pokemon')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:86px">Ta plus vieille carte,<br>elle a le tampon&nbsp;?<br><span style="color:${PK}">Dis-le en commentaire.</span></div>
+    ${back('pokemon', 330, 560, 170, -8, 2)}${back('pokemon', 560, 560, 170, 7, 2)}
+    ${closing(880)}`],
+]);
+</script></body></html>

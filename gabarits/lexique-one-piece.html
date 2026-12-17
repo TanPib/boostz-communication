@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ lexique TCG, épisode 7, One Piece</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-04-27';
+// Lexique TCG, episode 7 (tue. 27/04/2027, 18:00): the words of the One Piece Card Game.
+// Copied from lexique-pokemon.html (episode 5, the dictionary cover asked by TanPib on 16/12).
+// Facts checked on 17/12/2026:
+// - DON!!: the DON!! deck is 10 cards; in the DON!! Phase you place 2 DON!! cards in your cost
+//   area; they pay the cost of your cards, and a DON!! given to your Leader or a Character adds
+//   1000 power during your turn (« Your Turn +1000 », printed on the card itself). Official rule
+//   manual and play guide, en.onepiece-cardgame.com (rule_manual.pdf, /play-guide).
+// - Leader: one per deck, face up from the start; the 50-card deck uses its colours (rule manual).
+// - Vie (Life): at the start, as many cards as the Leader's Life go face down in the Life area;
+//   each damage to the Leader sends one to the hand; damage with 0 Life cards loses the game
+//   (rule manual). Life printed lower right of the Leader (5 on Zoro OP01-001, 4 on Crocodile
+//   OP01-062, both read on the scans and in TCGplayer's data, donnees/pages/tcgcsv-68-3188-products.json).
+// - Manga rare: an alternate art over manga panels; OP-03's is Sogeking OP03-122 (TCGplayer's
+//   OP03 list holds a single « (Manga) » card, donnees/pages/tcgcsv-68-22890-products.json;
+//   SNKRDUNK and Samurai Sword Tokyo, read on 17/12/2026).
+// - SP: an older card reprinted with new art in a later set's boosters, marked « SP CARD » on
+//   the official card list (op-cardlist-op03.html: OP01-051_p2 etc. obtained in OP-03). Boa
+//   Hancock OP01-078 (Romance Dawn) came back as an SP in OP-04 Kingdoms of Intrigue (TCGplayer
+//   group 23024, product 516555).
+// - Parallèle: same number and effect, another illustration (TCGplayer « (Parallel) », the
+//   official list's _p1): Boa Hancock OP01-078 and OP01-078 parallel (products 454608, 454609).
+// Images: TCGplayer scans (DON!! 500 x 702, the others 600 x 838). The Sogeking manga and the
+// Hancock SP only exist as Bandai's official visuals, printed « SAMPLE » by Bandai: the slides
+// say so. Fetched with the Image workflow on 17/12/2026. Not the cards of the other One Piece
+// posts from mid-March to early June (OP-19 cards, ST-01, Shanks OP01-120 on 28/05, Nami
+// OP01-016 on 06/06). No prices.
+const GC = GAMES.onepiece[1];
+const CO = (img, x, y, w, r, z = 3) => card(`assets/${img}`, x, y, w, r, z, { h: Math.round(w * 838 / 600) });
+const SCAN = ' Scan&nbsp;: TCGplayer.', SAMPLE = ' Visuel officiel Bandai, marqué SAMPLE par Bandai.';
+const OWN = ' One Piece&nbsp;: ©&nbsp;Eiichiro Oda / Shueisha, Toei Animation&nbsp;; jeu édité par Bandai.';
+const RULES = 'Règles&nbsp;: site officiel du One Piece Card Game (Bandai), lu le 17/12/2026.';
+// The cover as a dictionary page (TanPib, 16/12/2026: « La première slide il doit
+// y avoir un aspect "dictionnaire" vu qu'on est sur du lexique »): a stack of
+// paper, a running head, the headword under a highlighter stroke, its phonetics
+// and part of speech, numbered definitions, « Voir aussi » with the episode's
+// words, and a thumb index cut into the edge. The phonetics use DejaVu Sans: the
+// web fonts are Latin subsets without the IPA letters.
+const DICO_TABS = ['A B', 'C D', 'E G', 'H K', 'L N', 'O Q', 'R S', 'T Z'];
+const dico = (o) => {
+  const X = 105, Y = o.top || 290, W = 850, H = o.h || 750, hl = o.color || SUN, DK = '#2A2238', size = o.size || 132;
+  const l0 = o.word.normalize('NFD')[0].toUpperCase();
+  const tab = DICO_TABS.findIndex((t) => { const [a, b] = t.split(' '); return l0 >= a && l0 <= b; });
+  const sheet = (dx, dy, fill, z, extra = '') => `<div class="abs" style="left:${X + dx}px;top:${Y + dy}px;width:${W}px;height:${H}px;border:6px solid ${INK};border-radius:30px;background:${fill};transform:rotate(-1.5deg);z-index:${z};${extra}">`;
+  const tabs = DICO_TABS.map((t, i) => `<div class="abs" style="left:${W - 86}px;top:${92 + i * 80}px;width:120px;height:64px;border-radius:32px;background:${i === tab ? hl : DK}"><div class="ui" style="position:absolute;left:16px;top:0;line-height:64px;font-size:20px;color:${i === tab ? DARK : 'rgba(245,242,251,.85)'}">${t.replace(' ', '‑')}</div></div>`).join('');
+  return `${sheet(24, 22, '#B3A9CC', 2, `box-shadow:12px 12px 0 ${SHADOW}`)}</div>${sheet(12, 11, '#D9D2E8', 3)}</div>
+  ${sheet(0, 0, '#F6F4FA', 4, `overflow:hidden;color:${DARK}`)}
+    ${tabs}
+    <div class="abs" style="left:56px;right:130px;top:34px">
+      <div class="lab" style="display:flex;justify-content:space-between;font-size:20px;color:${VIOLET}"><span>${o.word.toUpperCase()}</span><span>${o.run}</span></div>
+      <div style="height:3px;background:${DARK};opacity:.18;margin-top:12px"></div>
+      <div style="margin-top:${o.gap || 18}px;white-space:nowrap"><span class="h" style="position:relative;display:inline-block;font-size:${size}px;letter-spacing:-2px;padding:0 12px;margin-left:-12px"><span style="position:absolute;left:0;right:0;bottom:6%;height:42%;background:${hl};transform:skewX(-8deg) rotate(-1deg);border-radius:6px"></span><span style="position:relative">${o.word}</span></span></div>
+      <div style="display:flex;align-items:baseline;gap:22px;margin-top:14px"><span style="font-family:'DejaVu Sans';font-size:36px;color:${VIOLET}">${o.phon}</span><span class="ui" style="font-size:34px;color:${VIOLET}">${o.cat}</span></div>
+      <div style="font-family:Exo;font-weight:600;font-size:28px;color:#6B6380;margin-top:6px">${o.ety}</div>
+      ${o.defs.map((d, i) => `<div style="display:flex;gap:16px;margin-top:${i ? 12 : 24}px;font-family:Exo;font-weight:600;font-size:35px;line-height:1.26"><span class="ui" style="color:${VIOLET}">${i + 1}.</span><span>${d}</span></div>`).join('')}
+      <div style="height:3px;background:${DARK};opacity:.12;margin-top:28px"></div>
+      <div class="lab" style="font-size:20px;color:${VIOLET};margin-top:20px">VOIR AUSSI</div>
+      <div class="ui" style="font-size:31px;line-height:1.4;margin-top:8px">${o.see.join(', ')}.</div>
+    </div>
+  </div>`;
+};
+const WORDS = [
+  ['DON!!', card('assets/lxop-don-549342.jpg', 90, 400, 380, -4, 3, { h: Math.round(380 * 702 / 500) }), 'L’énergie du jeu&nbsp;: 10&nbsp;cartes dans un deck à part, 2 de plus en jeu à chaque tour. On les dépense pour jouer ses cartes.', `Exemple&nbsp;: la carte DON!!. Donnée à ton Leader ou à un Personnage, elle ajoute 1&nbsp;000 de puissance pendant ton tour&nbsp;: c’est écrit dessus. Au tout premier tour, le joueur qui commence n’en reçoit qu’une. ${RULES}${SCAN}`],
+  ['Leader', CO('lxop-zoro-leader-op01-001.jpg', 90, 400, 380, -4), 'La carte qui mène ton deck&nbsp;: posée face visible dès le début, elle décide des couleurs des 50&nbsp;cartes.', `Exemple&nbsp;: Roronoa Zoro (OP01-001, Romance Dawn), un Leader rouge. ${RULES}${SCAN}`],
+  ['Vie', `${CO('lxop-leader-crocodile-op01-062.jpg', 90, 400, 380, 0)}<div class="abs" style="left:${90 + 8 + .905 * 364 - 46}px;top:${400 + 8 + .925 * 515 - 46}px;width:92px;height:92px;border-radius:50%;border:8px solid ${GC};box-shadow:0 0 0 4px ${INK};z-index:6"></div>`, 'Le chiffre en bas à droite du Leader&nbsp;: autant de cartes face cachée au début. Chaque coup reçu en envoie une dans ta main.', `Exemple&nbsp;: Crocodile (OP01-062, Romance Dawn), 4&nbsp;de Vie. Plus aucune carte de Vie et un coup de plus&nbsp;: la partie est perdue. ${RULES}${SCAN}`],
+  ['Manga rare', CO('lxop-sogeking-manga-op03-122.jpg', 90, 400, 380, -4), 'Une version alternative très rare&nbsp;: le personnage en couleur, posé sur des cases du manga en noir et blanc.', `Exemple&nbsp;: Sogeking (OP03-122), la manga rare de Pillars of Strength (OP-03).${SAMPLE}`],
+  ['SP', CO('lxop-hancock-sp-op01-078.jpg', 90, 400, 380, -4), 'SP pour «&nbsp;Special&nbsp;»&nbsp;: une carte d’un ancien set, réimprimée avec une nouvelle illustration dans les boosters d’un set plus récent.', `Exemple&nbsp;: Boa Hancock (OP01-078), sortie dans Romance Dawn (OP-01), revenue en SP dans Kingdoms of Intrigue (OP-04).${SAMPLE}`],
+  ['Parallèle', `${CO('lxop-hancock-op01-078.jpg', 40, 470, 250, -7, 3)}${CO('lxop-hancock-parallele-op01-078.jpg', 225, 410, 275, 4, 4)}`, 'La même carte, même numéro, même effet, avec une autre illustration. Plus rare que la version normale.', `Exemple&nbsp;: Boa Hancock (OP01-078, Romance Dawn), la normale derrière, la parallèle devant.${SCAN}`],
+];
+const N = WORDS.length;
+carousel([
+  ['1-couverture', `${track(0, 1182, .2)}${head('LEXIQUE TCG · ÉPISODE 7', 'onepiece')}
+    <div class="abs h" style="left:0;top:156px;width:1080px;text-align:center;font-size:90px">Les mots de One&nbsp;Piece</div>
+    ${dico({ word: 'pirate', color: GC, run: `${N} MOTS`, phon: '[pi.ʁat]', cat: 'n. m.', ety: 'Du latin pirata.', defs: ['Aventurier qui parcourt les mers en quête de trésor.', 'Dans One Piece, Luffy et son équipage.'], see: ['DON!!', 'leader', 'vie', 'manga rare', 'SP', 'parallèle'] })}
+    <div class="abs mut" style="left:0;top:1106px;width:1080px;text-align:center;font-weight:600;font-size:36px">Enregistre-le avant ton prochain booster.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ...WORDS.map(([w, visual, def, ex], i) => [`${i + 2}-${w.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, '').replace(/ +/g, '-')}`,
+    `${track(i + 1, 1150, .35)}${head(`LEXIQUE · ${i + 1}/${N}`, 'onepiece')}
+    <div class="abs h" style="left:70px;top:220px;width:940px;font-size:110px;line-height:1">${w}</div>
+    <div class="abs" style="left:0;top:80px;width:1080px;height:1000px">${visual}</div>
+    ${st(520, 500, 490, 500, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 40px;font-size:36px;line-height:1.3;color:${DARK}">${def.replace(/« /g, '«&nbsp;').replace(/ ([»:!?])/g, '&nbsp;$1')}</div>`, { fill: GC, r: 2, z: 5 })}
+    ${src(ex + OWN)}`]),
+  [`${N + 2}-fin`, `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [110, 1110, 64, 4], [930, 1105, 64, -6]])}${track(N + 1, 1250, .3)}${head('LEXIQUE TCG', 'onepiece')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:86px">Manga rare, SP<br>ou parallèle&nbsp;?<br><span style="color:${GC}">Laquelle tu chasses&nbsp;?</span></div>
+    ${back('onepiece', 330, 560, 170, -8, 2)}${back('onepiece', 560, 560, 170, 7, 2)}
+    ${closing(880)}`],
+]);
+</script></body></html>
