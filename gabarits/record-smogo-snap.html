@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Boostz record Smogo Snap</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// "L'histoire d'une carte", catch-up news: the Snap Koffing (Smogo) sold at Alt, published on
+// 18/12/2026 at 20:30, from histoire-black-lotus.html. Facts checked on 17/12/2026:
+// - Alt's sale page (alt.xyz/itm/f6da0e8f-c3ee-4df8-a2c9-2e02e29f166a/sold): "1999 Pokemon
+//   Japanese Promo 64 Mario Stadium Best Photo Contest Snap Koffing #109", PSA 8, 613,650 $,
+//   Dec 3, 2026. Gamerant (13/12/2026): auction closed 03/12, hammer 511,375 $ + 20 % buyer's
+//   premium = 613,650 $; each winner got 15 copies of his card, 75 prize cards in all. Assetra
+//   lists the sale on 04/12 (UTC) with 45 bids; PSA 8 population: 3 (Gamerant) or 4 (Assetra),
+//   so it is left out. Alt on X: "the world's most expensive Koffing card".
+// - Contest: Pokémon Snap out in Japan on 21/03/1999, photos printed as stickers at Lawson
+//   (Wikipedia); 64 Mario Stadium, a TV Tokyo show made with Nintendo (Super Mario Wiki), ran
+//   the "Best Photo Contest" in May 1999 (Tsukasa Hosono's interview, Johto Times); five
+//   winners (Charmander, Squirtle, Chansey, Articuno, Koffing), 15 copies each (Poképédia,
+//   Gamerant, TheGamer). The photographer's credit "Photo.Natsu Sato" and the line
+//   「ベストフォトコンテスト」入賞カード are read on the card itself (Pokumon names the same winner).
+// - Previous top Koffing sale found: BGS 9, 180,000 $, Fanatics weekly auction, week of
+//   16-23/08/2026 (Sports Illustrated, 23/08/2026), before donnees/change starts: kept in dollars.
+//   Squirtle of the same contest, CGC 9: 2,440,000 $ at Goldin on 29/11/2026 (Sports Illustrated,
+//   06/12/2026), converted at the ECB rate of 27/11 (29/11 was a Sunday).
+//   Control 17/12: 29/11 is Goldin's announced close (Sun 7 PM PT); the lot fell just after
+//   midnight New York time (Goldin's "just sold" post: 30/11 05:18 UTC) and Gamerant says 30/11.
+//   Kept the house's date, as for Alt (Dec 3 on alt.xyz, 4 Dec UTC on Assetra).
+// Images: Alt's own photo of the sold slab (cert 138671893), smogo-dalle.png, and the card
+// cropped from it (smogo-carte.jpg, smogo-zoom-credit.jpg).
+// The Squirtle CGC 9 that sold (cert 6261460002, the same cert as Polkastarter's Goldin photos):
+// Sports Illustrated's image of 06/12/2026, credited "Goldin via Card Ladder" (carapuce-snap-si.png,
+// 636 x 1118). Goldin's own CDN answers 403 to the Image workflow. Slide 3 no longer names the
+// other four winning cards, which it could not show.
+window.PUB = '2026-12-18';
+const G = 'pokemon', GC = GAMES.pokemon[1];
+const SUB = 'L’histoire d’une carte';
+const SLAB = 'assets/smogo-dalle.png', CARD_IMG = 'assets/smogo-carte.jpg', ZOOM = 'assets/smogo-zoom-credit.jpg';
+const POKE = '©&nbsp;Pokémon / Nintendo / Creatures / GAME FREAK.';
+const SALE_DAY = '2026-12-03', TOTAL = 613650, HAMMER = 511375, FEES = TOTAL - HAMMER;
+const SQ_SLAB = 'assets/carapuce-snap-si.png';
+const SQ_DAY = '2026-11-29', SQ_USD = 2440000, PREV_USD = 180000;
+const [saleRateDay, saleRate] = tauxDu(SALE_DAY), [sqRateDay] = tauxDu(SQ_DAY);
+const totalEur = eurDu(TOTAL, SALE_DAY), sqEur = eurDu(SQ_USD, SQ_DAY);
+const frDate = (d) => d.split('-').reverse().join('/');
+const nb = (s) => s.replace(/ /g, '&nbsp;');
+const slab = (x, y, h, r) => `<img class="abs" src="${SLAB}" style="left:${x}px;top:${y}px;height:${h}px;transform:rotate(${r}deg);filter:drop-shadow(14px 14px 0 ${SHADOW});z-index:3">`;
+const ratio = (TOTAL / PREV_USD).toFixed(1).replace('.', ',');
+
+carousel([
+  ['1-couverture', `${ghosts([[110, 400, 80, -6], [890, 420, 80, 8]])}${track(0, 1170, .4)}${head('L’HISTOIRE D’UNE CARTE', G, 'Smogo, Pokémon Snap')}
+    ${slab(352, 150, 640, -4)}
+    <div class="abs h" style="left:0;top:830px;width:1080px;text-align:center;font-size:84px">Un Smogo vendu<br><span style="color:${GC}">${nb(eur(totalEur))}.</span></div>
+    <div class="abs mut" style="left:90px;right:90px;top:1040px;text-align:center;font-weight:600;font-size:32px;line-height:1.3">${nb(usd(TOTAL))} frais compris, chez Alt le 03/12/2026,<br>convertis au taux BCE du jour. Son histoire&nbsp;→</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>
+    <div class="src" style="bottom:20px;font-size:18px;text-align:right">Photo : Alt (fiche de la vente). ${POKE}</div>`],
+  ['2-concours', `${track(1, 1180, .3)}${head('1999', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:88px">Une photo de jeu<br><span style="color:${GC}">devenue carte.</span></div>
+    <div class="abs ui" style="left:70px;right:70px;top:410px;font-size:35px;line-height:1.4">En mars 1999 sort au Japon <b>Pokémon Snap</b>, sur Nintendo&nbsp;64&nbsp;: on y photographie des Pokémon, et on fait imprimer ses clichés en autocollants chez Lawson. Peu après, l’émission <b>64&nbsp;Mario&nbsp;Stadium</b> (TV&nbsp;Tokyo, avec Nintendo) lance un concours de la meilleure photo.</div>
+    ${[['5', 'photos<br>gagnantes'], ['15', 'exemplaires<br>par carte'], ['75', 'cartes<br>en tout']].map(([n, k], i) =>
+      st(70 + i * 320, 790, 300, 250, `<div style="padding:30px 32px"><div class="h" style="font-size:96px;color:${[GC, '#F5F2FB', DONE][i]}">${n}</div><div class="ui" style="font-size:28px;line-height:1.2;margin-top:6px">${k}</div></div>`, { r: [-3, 2, -2][i], z: 3 })).join('')}
+    ${src('Sources : Wikipedia (Pokémon Snap), Super Mario Wiki, Poképédia (Best Photo Contest), Gamerant (13/12/2026), interview d’un des gagnants, Tsukasa Hosono (johto.substack.com), relevé le 17/12/2026.')}`],
+  ['3-la-carte', `${track(2, 1195, .15)}${head('LA CARTE', G, SUB)}
+    ${card(CARD_IMG, 80, 190, 400, -3, 3, { h: 552 })}
+    <div class="abs" style="left:540px;top:190px;width:470px">
+      <div class="h" style="font-size:66px;line-height:1.05">La photo<br><span style="color:${GC}">d’un joueur.</span></div>
+      <div class="ui" style="font-size:31px;line-height:1.4;margin-top:30px">Ce Smogo n’a pas été dessiné&nbsp;: c’est le cliché pris dans le jeu par un gagnant du concours, Natsu Sato.</div>
+      <div class="ui" style="font-size:29px;line-height:1.35;margin-top:26px;color:${GC}">Quatre autres photos ont gagné, chacune devenue sa propre carte.</div></div>
+    <div class="abs lab" style="left:70px;top:800px;font-size:21px;color:${VSOFT}">EN BAS DE LA CARTE</div>
+    <div class="abs" style="left:70px;top:845px;width:940px;height:86px;border:6px solid ${INK};border-radius:18px;overflow:hidden;box-shadow:12px 12px 0 ${SHADOW};transform:rotate(-.6deg)"><img src="${ZOOM}" style="width:100%;height:100%;display:block;object-fit:cover"></div>
+    <div class="abs ui" style="left:70px;right:70px;top:965px;font-size:28px;line-height:1.4">À gauche, le crédit «&nbsp;Photo. Natsu Sato (Pokémon Snap)&nbsp;». À&nbsp;droite, «&nbsp;carte lauréate du Best Photo Contest&nbsp;».</div>
+    ${src('Sources : la carte (texte lu sur la photo d’Alt), Pokumon, Poképédia, johto.substack.com, relevé le 17/12/2026. Carte japonaise, 1999. Photo : Alt. ' + POKE)}`],
+  ['4-la-vente', `${track(3, 1210, .1)}${head('LA VENTE', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:80px">Adjugée chez Alt<br><span style="color:${GC}">le 3 décembre.</span></div>
+    ${slab(775, 150, 360, 4)}
+    <div class="abs mut" style="left:70px;top:370px;width:690px;font-weight:600;font-size:28px;line-height:1.35">Un exemplaire noté PSA&nbsp;8, pas même la meilleure note, vendu aux enchères après 45&nbsp;offres.</div>
+    ${[['ENCHÈRE GAGNANTE', usd(HAMMER)], ['FRAIS DE L’ACHETEUR, 20 %', '+ ' + usd(FEES)], ['PRIX FINAL', usd(TOTAL)]].map(([lab, v], i) =>
+      st(70, 545 + i * 130, 940, 110, `<div style="display:flex;align-items:center;justify-content:space-between;height:100%;padding:0 40px"><div class="lab" style="font-size:21px;color:${VSOFT}">${lab}</div><div class="h" style="font-size:54px;white-space:nowrap">${nb(v)}</div></div>`, { r: [0.6, -0.6, 0.5][i], z: 3 })).join('')}
+    ${st(70, 950, 940, 190, `<div style="display:flex;align-items:center;justify-content:space-between;height:100%;padding:0 40px;color:${DARK}"><div><div class="lab" style="font-size:20px">EN EUROS, FRAIS COMPRIS</div><div class="ui" style="font-weight:600;font-size:22px;margin-top:8px;line-height:1.3">${nb(usd(TOTAL))} convertis au taux<br>BCE du ${frDate(saleRateDay)}</div></div><div class="h" style="font-size:76px;white-space:nowrap">${nb(eur(totalEur))}</div></div>`, { fill: GC, r: -1.2, z: 3 })}
+    ${src(`Sources : Alt (fiche de la vente), Gamerant (13/12/2026), Assetra (nombre d’offres), relevé le 17/12/2026. 1&nbsp;$ = ${String(saleRate).replace('.', ',')}&nbsp;€ (BCE). Photo : Alt. ${POKE}`)}`],
+  ['5-record', `${ghosts([[910, 180, 70, 8]])}${track(4, 1200, .1)}${head('LE RECORD', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:86px">Le Smogo le plus<br><span style="color:${GC}">cher du monde.</span></div>
+    <div class="abs ui" style="left:70px;right:70px;top:400px;font-size:34px;line-height:1.4">Avant lui, le plus cher connu était un Smogo du même concours noté BGS&nbsp;9, parti à ${nb(usd(PREV_USD))} en août 2026 chez Fanatics.</div>
+    ${st(70, 600, 940, 210, `<div style="display:flex;align-items:center;gap:40px;height:100%;padding:0 44px;color:${DARK}"><div class="h" style="font-size:120px;white-space:nowrap">×${ratio}</div><div class="ui" style="font-size:28px;line-height:1.3">${nb(usd(TOTAL))} contre ${nb(usd(PREV_USD))},<br>pour une note plus basse.</div></div>`, { fill: GC, r: -1.5, z: 3 })}
+    ${st(70, 870, 730, 260, `<div style="padding:30px 40px"><div class="lab" style="font-size:20px;color:${VSOFT}">29/11/2026 · GOLDIN · CGC 9</div><div class="ui" style="font-size:30px;margin-top:8px">Et la Carapuce du même concours&nbsp;?</div><div class="h" style="font-size:68px;margin-top:10px;white-space:nowrap">${nb(eur(sqEur))}</div><div class="ui" style="font-weight:600;font-size:22px;margin-top:6px;color:rgba(245,242,251,.8)">${nb(usd(SQ_USD))} convertis au taux BCE du ${frDate(sqRateDay)}</div></div>`, { r: 0.8, z: 3 })}
+    <img class="abs" src="${SQ_SLAB}" style="left:830px;top:845px;height:300px;border:5px solid ${INK};border-radius:16px;box-shadow:12px 12px 0 ${SHADOW};transform:rotate(3deg);z-index:4">
+    ${src('Sources : Alt sur X (« the world’s most expensive Koffing card »), Assetra, Goldin, Sports Illustrated (23/08/2026 et 06/12/2026), relevé le 17/12/2026. Vente d’août en dollars, telle que publiée. Photo de la Carapuce : Goldin via Card Ladder (Sports Illustrated).')}`],
+  ['6-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(5, 1200, .6)}${head('SUR BOOSTZ', G, SUB)}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:84px">Et toi, tu mettrais<br><span style="color:${GC}">combien sur un Smogo&nbsp;?</span></div>
+    ${back(G, 330, 470, 180, -8, 2)}${back(G, 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>
