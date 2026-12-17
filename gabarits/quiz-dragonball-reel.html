@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ quiz Dragon Ball</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-05-01';
+// « Le quiz TCG » (type 37), Dragon Ball, sat. 01/05/2027 18:00, copied from
+// quiz-yugioh-reel.html (11/04): only GAME, EPISODE, Q, SOURCE and the title's
+// words change. Five questions on the two Dragon Ball Super Card Games, Masters
+// and Fusion World. BoostZ catalogues Masters only: nothing here says it follows
+// Fusion World (the end line names Masters). Answers, checked on 17/12/2026:
+//  1. Galactic Battle (BT1), the first booster of Dragon Ball Super Card Game
+//     (today « Masters »), came out on 28/07/2017 (TCGplayer catalogue, tcgcsv
+//     group 1962, donnees/pages/tcgcsv-27-groups.json). BT1 scans exist only at
+//     260 x 363, so the card shown is a recent one: Porunga, Red Wish Dragon,
+//     BT30-068, Super Rare, Three Glorious Fighters (27/03/2026) (TCGplayer image).
+//  2. Fusion World's first booster is Awakened Pulse [FB01], 23/02/2024; Blazing
+//     Aura [FB02] 10/05/2024, Raging Roar [FB03] 16/08/2024 (tcgcsv-80-groups.json).
+//     Card: Trunks : Future, FB01-050, SR (TCGplayer image, English).
+//  3. Both games: « Each player takes the top 8 cards from their deck and places
+//     them face-down [...] in their Life Area » (Fusion World Rule Manual ver.1.00,
+//     19/01/2024, 6-2-1-9); « Chaque joueur place les huit premières cartes du dessus
+//     de son deck face cachée dans sa Zone de Vie » (Masters, règles v3.02, 09/05/2025,
+//     6-2-1-10). The opening hand is 6 cards in both (6-2-1-8 / 6-2-1-9): a real
+//     distractor. Card: Android 18, FB01-079, SR (TCGplayer image, English).
+//  4. Both games: a deck of 50 to 60 cards (Fusion World 6-1-3: « a deck with 50
+//     to 60 cards »; Masters 6-1-3: « un deck comprenant entre 50 et 60 cartes »),
+//     so 50 at least. Card: Cell, Ultimate Form, BT31-128, Super Rare, Impact Beyond
+//     Dimensions (03/07/2026) (TCGplayer image). Not the colours: the Masters rules
+//     v3.02 list five, but TCGplayer files BT30 cards as White, a sixth.
+//  5. Fusion World: « [Awaken] When (condition), (action). Then, flip this card
+//     over » (Rule Manual 15-2-2). Card: the back of Vegeta's leader FS02-01
+//     (official Bandai visual, dbs-cardgame.com, « SAMPLE » watermark), its
+//     AWAKEN logo masked until the answer. FUSION and LIMIT BREAK are not the
+//     word printed there.
+// Not the cards of the 06/05 « Plus cher ou moins cher ? » (FB13), the 15/05 hidden
+// Dragon Balls, the 25/04 FB13 analysis or the 17/06 Carddass: grep of PLANNING.md and
+// the captions, 17/12/2026. Music: Mixkit n° 185, from 0 s.
+const GAME = 'dragonball', EPISODE = 'Quiz n° 1', C = GAMES[GAME][1];
+const IMG = {
+  porunga: 'assets/qdb-porunga-bt30-068.jpg', trunks: 'assets/qdb-trunks-fb01-050.jpg', c18: 'assets/qdb-c18-fb01-079.jpg',
+  cell: 'assets/qdb-cell-bt31-128.jpg', vegeta: 'assets/fw-fs02-leader.png',
+};
+// Masks over the clue, in % of the card: [left, top, width, height, font px].
+const MASK = {
+  vegeta: [[4, 2.5, 36, 14, 60]],  // the AWAKEN logo
+};
+const SRC_LINE = 'Réponses vérifiées le 17/12/2026&nbsp;: règles officielles de Bandai (Fusion World v1.00, Masters v3.02), catalogue TCGplayer. Visuels&nbsp;: TCGplayer et dbs-cardgame.com, éditions anglaises. Dragon Ball Super Card Game&nbsp;: ©&nbsp;Bird Studio / Shueisha, Toei Animation.';
+// [scan, kind, question, [three answers], index of the right one, full answer,
+//  mask over the clue in % of the card [left, top, width, height] or null, ring]
+const Q = [
+  [IMG.porunga, 'QUELLE ANNÉE ?', 'Galactic Battle, le premier set de Masters, sort en…', ['2015', '2017', '2019'], 1,
+    'En 2017, le 28/07 aux États-Unis. Ce Porunga vient de BT30, sorti en 2026.', null],
+  [IMG.trunks, 'QUEL NOM ?', 'Le tout premier set de Fusion World s’appelle…', ['Raging Roar', 'Awakened Pulse', 'Blazing Aura'], 1,
+    'Awakened Pulse (FB01), le 23/02/2024. Blazing Aura et Raging Roar ont suivi la même année.', null],
+  [IMG.c18, 'COMBIEN ?', 'Combien de cartes dans ta Zone de&nbsp;Vie au début&nbsp;?', ['6', '8', '10'], 1,
+    '8, dans Fusion World comme dans Masters&nbsp;: les huit premières cartes de ton deck. (6, c’est ta main de départ.)', null],
+  [IMG.cell, 'COMBIEN ?', 'Combien de cartes, au minimum, dans ton deck&nbsp;?', ['40', '50', '60'], 1,
+    '50, et 60 au plus, dans Masters comme dans Fusion World (sans compter ton Leader).', null],
+  [IMG.vegeta, 'QUEL MOT ?', 'Ce Leader s’est retourné&nbsp;: quel mot est caché&nbsp;?', ['FUSION', 'AWAKEN', 'LIMIT BREAK'], 1,
+    'AWAKEN&nbsp;: dans Fusion World, la capacité [Awaken] retourne le Leader sur ce verso.', MASK.vegeta],
+];
+const SOURCE = SRC_LINE;
+// Timing (slow enough to read, asked twice): 2.6 s of title, then QD s a
+// question: question and answers by +1.0, 3-2-1 from +1.7 (0.8 s each),
+// the answer at +4.2, the next question at +QD.
+const S0 = 2.6, QD = 6.6, END = S0 + Q.length * QD;
+const CW = 480, CH = Math.round(CW * 1.396), CX = 540 - CW / 2, CY = 380;
+const OY = CY + CH + 52, OH = 104, OG = 22;
+const quiz = ([img, kind, text, answers, right, full, mask, ring], k) => {
+  const s = S0 + k * QD, o = s + QD - .45, rev = s + 4.2;
+  const over = (mask || []).map((m) => `<div ${A(s + .1, rev, 0, 'fade')} style="position:absolute;left:${m[0]}%;top:${m[1]}%;width:${m[2]}%;height:${m[3]}%;background:${DARK};border:3px solid ${C};border-radius:8px;display:flex;align-items:center;justify-content:center"><span class="h" style="font-size:${m[4]}px;color:${C}">?</span></div>`).join('')
+    // A ring on the clue the answer explains (the copyright line), shown with the answer.
+    + (ring || []).map((m) => `<div ${A(rev, o, 0, 'fade')} style="position:absolute;left:${m[0]}%;top:${m[1]}%;width:${m[2]}%;height:${m[3]}%;border:7px solid ${C};border-radius:50%;box-shadow:0 0 0 4px ${SHADOW}"></div>`).join('');
+  return `<div class="abs lab" style="left:70px;top:178px;font-size:28px;color:${C}" ${A(s, o, 0, 'fade')}>QUESTION ${k + 1}/5 · ${kind}</div>
+  <div class="abs h" style="left:70px;top:226px;width:940px;font-size:62px;line-height:1.08" ${A(s + .05, o, 0, 'rise')}>${text}</div>
+  ${card(img, CX, CY, CW, k % 2 ? 2 : -2, 3, { h: CH, attrs: A(s + .15, o, k % 2 ? 2 : -2), over })}
+  ${answers.map((a, j) => {
+    const y = OY + j * (OH + OG), ok = j === right;
+    const box = (fill, ink, letter) => `<div style="display:flex;align-items:center;gap:26px;height:100%;padding:0 34px"><span class="h" style="font-size:46px;color:${letter}">${'ABC'[j]}</span><span class="ui" style="font-size:40px;color:${ink}">${a}</span></div>`;
+    return st(110, y, 860, OH, box(), { r: 0, z: 4, attrs: A(s + .5 + j * .15, ok ? rev + .3 : o, 0, 'rise') })
+      + (ok ? st(110, y, 860, OH, box(0, DARK, DARK), { fill: C, r: -1, z: 5, attrs: A(rev, o, -1) })
+        : `<div class="abs" style="left:100px;top:${y - 10}px;width:890px;height:${OH + 20}px;border-radius:40px;background:rgba(11,8,18,.66);z-index:6" ${A(rev + .1, o, 0, 'fade')}></div>`);
+  }).join('')}
+  <div class="abs ui" style="left:90px;top:${OY + 3 * (OH + OG) + 10}px;width:900px;text-align:center;font-size:30px;line-height:1.3;color:${INK}" ${A(rev + .3, o, 0, 'rise')}>${full}</div>
+  ${[3, 2, 1].map((n, i) => `<div class="abs" style="left:${CX + CW - 100}px;top:${CY + 20}px;z-index:8" ${A(s + 1.7 + i * .8, s + 2.45 + i * .8, 0)}><div style="width:170px;height:170px;border-radius:50%;background:${C};border:7px solid ${INK};box-shadow:12px 12px 0 ${SHADOW};display:flex;align-items:center;justify-content:center"><span class="h" style="font-size:104px;color:${DARK}">${n}</span></div></div>`).join('')}`;
+};
+// The ghosts drift right 5 px/s: by the end screen the left one would cross
+// « Dis-le en commentaire » (seen in control, 16/12), so they leave at END.
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[70, 760, 70, -8], [945, 900, 64, 7]])}</div>${head('LE QUIZ TCG', GAME, EPISODE)}
+  <div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(0, S0 - .1, 0, 'fade')}>
+    <div class="abs h" style="left:0;top:520px;width:1080px;text-align:center;font-size:120px">Le quiz<br><span style="color:${C}">Dragon Ball</span></div>
+    <div class="abs ui" style="left:0;top:810px;width:1080px;text-align:center;font-size:46px;color:${INK}">Masters et Fusion World&nbsp;: 5&nbsp;questions.</div>
+    ${back(GAME, 330, 950, 190, -10, 2)}${back(GAME, 560, 930, 190, 8, 2)}
+  </div>
+  ${Q.map(quiz).join('')}
+  <div class="abs src" style="left:70px;right:70px;bottom:185px;text-align:center;font-size:23px;color:rgba(255,255,255,.5)" ${A(.3, END, 0, 'fade')}>${SOURCE}</div>
+  <div class="abs h" style="left:0;top:500px;width:1080px;text-align:center;font-size:110px" ${A(END + .1, null, 0, 'rise')}>Ton score<br><span style="color:${C}">sur 5 ?</span></div>
+  <div class="abs ui" style="left:0;top:800px;width:1080px;text-align:center;font-size:44px;color:${VSOFT}" ${A(END + .6, null, 0, 'rise')}>Dis-le en commentaire</div>
+  <div class="abs ui mut" style="left:0;top:880px;width:1080px;text-align:center;font-size:36px" ${A(END + .9, null, 0, 'rise')}>Et retrouve tes cartes Dragon Ball Masters dans BoostZ.</div>
+  <div ${A(END + 1.3, null, 0, 'fade')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(1100)}</div>
+  ${reelPath('M-20 1830 C160 1780 300 1890 520 1840 S860 1760 1100 1820')}`, END + 4.5);
+</script></body></html>

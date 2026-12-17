@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ erreurs doubles impressions</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// Erreurs d'impression (type 20), fri. 30/04/2027, 18:00, copied from erreurs-yugioh-errata-reel.html
+// (09/04/2027): the redesigned opening (the error at frame 0, stamped ERREUR, ringed), then one scene
+// per card. Subject: double prints, a sheet printed twice so that a text or an illustration shows twice.
+// The planned « les 8 » was not feasible: credited photos of real double prints were found for Pokémon
+// and Magic only (searched on 17/12/2026: CGC Cards, Cardsphere, Magic Untapped, mtg.wiki, Draftsim,
+// Yugipedia's « Error card », nothing for the other six games). Facts and photos, read on 17/12/2026
+// (pages saved in donnees/pages/dp-*):
+// - CGC Cards Error Guide (cgccards.com/news/article/9851, updated 18/08/2025): « Double Printing /
+//   Triple Printing », a Portuguese Feraligatr from HeartGold & SoulSilver (2010) double printed, CGC
+//   NM/Mint+ 8.5 (cert 3832859001); « these rare errors occur when a sheet of cards is printed twice »,
+//   probably « make-readies », press check sheets; « exceptionally rare in Pokémon, although for Magic:
+//   The Gathering, many were unintentionally released in Jumpstart packs in 2020 ». « Double Printing,
+//   One Side Blank »: a German Greedent V (Schlaraffel V) from Crown Zenith (2023), CGC Mint 9 (cert
+//   4263178001), « As of July 2025, only two known Pokémon TCG sheets have exhibited this specific error ».
+//   Photos of the slabs: CGC (330 x 558, the only size served: said in the note).
+// - CGC, « Cards Certified by CGC Trading Cards Continue to Impress in Recent PWCC Sales » (23/11/2022,
+//   cgccards.com/news/article/10946): Dark Golbat // Dark Dugtrio, Team Rocket Unlimited 7 // 6 (2000),
+//   Spectratech foil test print, CGC 6, « a double print featuring two fronts of holofoil cards », « The
+//   Golbat-Dugtrio Test Print realized $4,080 on October 23 » (2022, PWCC weekly auction; CGC does not say
+//   whether the buyer's premium is included, so the slide does not either: control of 17/12/2026). 4 080 $ x 1.0277 (ECB rate of 21/10/2022, the last before the Sunday sale; frankfurter.app,
+//   donnees/pages/dp-fx-2022-10.json) = 4 193,02 €.
+// - Magic Untapped, « Jumpstart and the COVID MTG Misprints » (Evan Symon, 22/03/2023): Jumpstart, delayed
+//   from June to July 2020, was rushed; « Cards started being double printed », mostly basic lands
+//   combined; Wizards printed more and corrected them. Its photo (2988 x 3984): a Jumpstart Forest
+//   printed over an Island, 073/078.
+// - Same guide: Drover of the Mighty, Jumpstart 388 (2020), CGC Mint 9 « Triple Printing » (cert
+//   3792516073), « one of only two such errors graded by CGC so far ».
+// Normal prints for comparison: pokemontcg.io (English scans) and Scryfall.
+window.PUB = '2027-04-30';
+const C = SUN;
+const T0 = 4.2, STEP = 5.6;
+const RED = '#F2545B', GREEN = '#5FD3A3';
+const IMG = {
+  fera: ['assets/edp-cgc-feraligatr.jpg', 330, 558], feraN: ['assets/edp-n-feraligatr-hgss20.png', 734, 1024], oakN: ['assets/edp-n-oak-hgss101.png', 734, 1024],
+  forest: ['assets/edp-mu-jumpstart-forest.jpg', 2988, 3984], forestN: ['assets/edp-n-jmp-forest-73.png', 745, 1040],
+  golbat: ['assets/edp-cgc-golbat.jpg', 330, 558], golbatB: ['assets/edp-cgc-golbat-dos.jpg', 330, 558],
+  greedent: ['assets/edp-cgc-greedent.jpg', 330, 558], greedentN: ['assets/edp-n-greedent-crz120.png', 734, 1024],
+  drover: ['assets/edp-cgc-drover.jpg', 330, 558], droverN: ['assets/edp-n-drover-jmp388.png', 745, 1040],
+};
+const ringMark = (cx, cy, rx, ry, color, attrs = '') => `<svg ${attrs} class="abs" width="${2 * rx + 60}" height="${2 * ry + 60}" style="left:${cx - rx - 30}px;top:${cy - ry - 30}px;overflow:visible;z-index:7;filter:drop-shadow(5px 5px 0 ${SHADOW})">${[[INK, 13], [color, 7]].map(([c, w]) => `<ellipse cx="${rx + 30}" cy="${ry + 30}" rx="${rx}" ry="${ry}" fill="none" stroke="${c}" stroke-width="${w}"/>`).join('')}</svg>`;
+// A photo (slab or card), unrotated, w px wide, optionally cropped to [x0, y0, x1, y1] (fractions).
+const photo2 = ([img, W, H], x, y, w, attrs = '', crop = [0, 0, 1, 1], border = INK) => {
+  const [x0, y0, x1, y1] = crop, iw = w / (x1 - x0), ih = iw * H / W, h = Math.round((y1 - y0) * ih);
+  return `<div ${attrs} class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;overflow:hidden;border:7px solid ${border};border-radius:22px;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box">
+    <img src="${img}" style="position:absolute;max-width:none;width:${iw}px;height:${ih}px;left:${-x0 * iw}px;top:${-y0 * ih}px"></div>`;
+};
+const hOf = ([, W, H], w, crop = [0, 0, 1, 1]) => Math.round((crop[3] - crop[1]) * (w / (crop[2] - crop[0])) * H / W);
+// A ring on a point of a photo, in fractions of its (cropped) frame.
+const ringOn = (x, y, w, h, fx, fy, frx, fry, color, attrs) => ringMark(x + 7 + fx * w, y + 7 + fy * h, frx * w, fry * h, color, attrs);
+// The opening (also the hook, accroche.html#erreursdouble): the double-printed Feraligatr, ringed, stamped.
+const OPW = 440, OPH = hOf(IMG.fera, OPW);
+const opening = (a) => `${photo2(IMG.fera, 90, 600, OPW, a(0, 'stick'))}
+  ${ringOn(90, 600, OPW, OPH, .55, .70, .40, .035, RED, a(1.1, 'fade'))}
+  ${st(570, 640, 400, 126, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:80px;letter-spacing:6px;color:${INK}">ERREUR</div>`, { fill: RED, r: -6, z: 8, attrs: a(.9, 'stick', -6) })}
+  <div class="abs ui" ${a(1.3, 'rise')} style="left:570px;top:830px;width:440px;font-size:40px;line-height:1.25;color:${INK}">Un Aligatueur…</div>
+  <div class="abs ui" ${a(1.6, 'rise')} style="left:570px;top:910px;width:450px;font-size:44px;line-height:1.2;color:${C}">…et une carte Dresseur, sur la même carte&nbsp;!</div>
+  ${card(IMG.feraN[0], 600, 1110, 170, -6, 3, { h: 237, attrs: a(1.9, 'rise', -6) })}${card(IMG.oakN[0], 800, 1120, 170, 6, 3, { h: 237, attrs: a(2.0, 'rise', 6) })}
+  <div class="abs" ${a(2.1, 'rise')} style="left:570px;top:1390px;width:440px;text-align:center;font-family:Exo;font-size:24px;color:rgba(255,255,255,.6)">Les deux cartes normales</div>`;
+// A scene: the misprint photo on the left, the normal print(s) on the right, a title, a price or not.
+const SCENES = [
+  { m: IMG.fera, mw: 480, ring: [.55, .70, .40, .035], n: [IMG.feraN, IMG.oakN], nl: 'Les deux cartes normales',
+    title: 'Deux cartes en une.', detail: 'Aligatueur et Nouvelle théorie du Prof. Chen&nbsp;: la feuille est passée deux fois sous la presse.',
+    src: 'Aligatueur, HeartGold SoulSilver 20/123, édition portugaise (2010), CGC 8.5 «&nbsp;Double Printing&nbsp;». Photo CGC Cards (guide des erreurs, mis à jour le 18/08/2025). Cartes normales&nbsp;: pokemontcg.io.' },
+  { m: IMG.forest, mw: 520, nx: 655, nw: 300, zoom: [.14, .082, .44, .132], ring: [.30, .105, .22, .03], ring2: [.5, .79, .18, .1], n: [IMG.forestN], nl: 'La Forêt normale',
+    title: 'Forêt + Île = ?', detail: 'En 2020, Jumpstart est imprimé dans l’urgence&nbsp;: des terrains sortent avec deux noms et deux symboles.',
+    src: 'Forêt de Jumpstart (2020), n°&nbsp;73, imprimée par-dessus une Île. Photo Magic Untapped («&nbsp;Jumpstart and the COVID MTG Misprints&nbsp;», 22/03/2023). Carte normale&nbsp;: Scryfall.' },
+  { m: IMG.golbat, mw: 480, ring: null, back: IMG.golbatB, nl: 'Et au verso&nbsp;: Triopikeur obscur',
+    title: 'Vendue 4&nbsp;193,02&nbsp;€.', detail: 'Une carte test de Team Rocket (2000)&nbsp;: un recto de chaque côté, et pas de dos.',
+    price: '4&nbsp;080&nbsp;$, enchère PWCC du 23/10/2022, convertis au taux&nbsp;BCE du&nbsp;21/10/2022.',
+    src: 'Nosferalto obscur // Triopikeur obscur, Team Rocket 7 // 6, carte test Spectratech, CGC 6. Photos et vente&nbsp;: CGC Cards (article du 23/11/2022).' },
+  { m: IMG.greedent, mw: 480, ring: [.62, .80, .36, .06], n: [IMG.greedentN], nl: 'La carte normale',
+    title: 'Le dos, sur le recto.', detail: 'Rongrigou V&nbsp;: le logo du dos imprimé sur l’illustration, et l’autre face toute blanche. Selon CGC, deux feuilles Pokémon connues avec cette erreur.',
+    src: 'Schlaraffel V (Rongrigou V), Zénith Suprême 120/159, édition allemande (2023), CGC 9 «&nbsp;Double Printing, 1 Side Blank&nbsp;». Photo CGC Cards (guide des erreurs, juillet 2025). Carte normale&nbsp;: pokemontcg.io.' },
+  { m: IMG.drover, mw: 480, ring: [.5, .79, .4, .07], n: [IMG.droverN], nl: 'La carte normale',
+    title: 'Et même trois fois.', detail: 'Sous son texte, celui de deux autres cartes. Selon CGC, l’une des deux seules triples impressions gradées chez eux.',
+    src: 'Drover of the Mighty, Jumpstart 388 (2020), carte anglaise, CGC 9 «&nbsp;Triple Printing&nbsp;». Photo CGC Cards (guide des erreurs). Carte normale&nbsp;: Scryfall.' },
+];
+const scene = (e, i) => {
+  const at0 = T0 + i * STEP, out = at0 + STEP - .3, a = (d, kind, r = 0) => A(at0 + d, out, r, kind);
+  const mh = hOf(e.m, e.mw), MY = 190;
+  const rights = e.back ? photo2(e.back, 620, MY + 40, 360, a(.5, 'rise'))
+    : e.n.map((n, j) => { const nw = e.nw || (e.n.length > 1 ? 240 : 320), r = e.n.length > 1 ? (j ? 6 : -6) : 3;
+      return card(n[0], e.n.length > 1 ? 610 + j * 170 : (e.nx || 640), MY + 60 + j * 120, nw, r, 3 + j, { h: Math.round(nw * n[2] / n[1]), attrs: a(.5 + j * .15, 'rise', r) }); }).join('');
+  const nb = e.back ? MY + 40 + hOf(e.back, 360) + 34 : MY + 60 + (e.n.length - 1) * 120 + Math.round((e.nw || (e.n.length > 1 ? 240 : 320)) * 1.4) + 30;
+  const ty = Math.max(MY + mh + 60, nb + 70);
+  return `${photo2(e.m, 90, MY, e.mw, a(0, 'rise'))}
+  ${e.ring ? ringOn(90, MY, e.mw, mh, ...e.ring, RED, a(.9, 'fade')) : ''}${e.ring2 ? ringOn(90, MY, e.mw, mh, ...e.ring2, RED, a(1.1, 'fade')) : ''}
+  ${rights}
+  <div class="abs ui" ${a(.7, 'rise')} style="left:${(e.nx || 610) - 20}px;top:${nb}px;width:${1050 - (e.nx || 610)}px;text-align:center;font-size:28px;color:${GREEN}">${e.nl}</div>
+  <div class="abs" ${a(.4, 'rise')} style="left:70px;right:70px;top:${ty}px;z-index:5">
+    <div class="h" style="font-size:64px;${e.price ? `color:${C}` : ''}">${e.title}</div>
+    <div class="mut" style="font-weight:600;font-size:34px;line-height:1.3;margin-top:14px">${e.detail}</div>
+    ${e.price ? `<div class="ui" style="font-size:27px;line-height:1.35;margin-top:14px;color:${INK}">${e.price}</div>` : ''}</div>
+  ${e.zoom ? photo2(e.m, 90, ty + 230, 886, a(1.2, 'rise'), e.zoom, RED) : ''}
+  <div class="abs" ${a(1.4, 'fade')} style="left:50px;right:50px;top:1570px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.5)">${e.src}</div>`;
+};
+const END = T0 + SCENES.length * STEP;
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[930, 1700, 70, 6], [50, 1700, 60, -8]])}</div>
+  ${reelPath('M-20 1840 C160 1790 300 1900 520 1850 S860 1770 1100 1830')}
+  <div class="abs lab" ${A(-1, T0 - .3, 0, 'rise')} style="left:0;top:290px;width:1080px;text-align:center;font-size:28px;letter-spacing:8px;color:${C}">ERREUR D’IMPRESSION · POKÉMON · MAGIC</div>
+  <div class="abs h" ${A(-1, T0 - .3, 0, 'rise')} style="left:50px;right:50px;top:350px;text-align:center;font-size:88px;line-height:1.08">Imprimée<br><span style="color:${C}">deux fois.</span></div>
+  ${opening((d, kind, r = 0) => A(d * .3, T0 - .3, r, kind))}
+  <div class="abs" ${A(.8, T0 - .3, 0, 'rise')} style="left:70px;right:70px;top:1470px;text-align:center">
+    <div class="h" style="font-size:52px">5 cartes imprimées deux fois,</div>
+    <div class="h" style="font-size:52px;color:${C};margin-top:6px">ou même trois.</div></div>
+  ${SCENES.map(scene).join('')}
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:430px;width:1080px;text-align:center;font-size:84px">Une feuille passée<br><span style="color:${C}">deux fois sous la presse.</span></div>
+  <div class="abs mut" ${A(END + .4, null, 0, 'rise')} style="left:90px;right:90px;top:660px;text-align:center;font-weight:600;font-size:34px;line-height:1.3">Tu en as déjà vu une en vrai&nbsp;?<br>Dis-le en commentaire.</div>
+  <div ${A(END + .8, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(900, 110)}</div>`, END + 3.8);
+</script></body></html>

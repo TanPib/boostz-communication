@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ édito meilleure carte</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// Édito (type 10), mon. 10/05/2027, 18:00: « La meilleure carte, c'est celle que tu aimes. », the word
+// « aimes » boxed. Copied from edito-tableur.html (episode 2, 19/03/2027): one sentence very large, one
+// word boxed, then a wall of the app's objects. The objects are only real captures of the app
+// (shots/app-*.jpg, taken during the beta on a test account: the slides say so, and that their amounts
+// are that account's, not prices of the day). The features named are the app's own, read in its help
+// (boostz-mobile, mobile/src/constants/wiki/vitrine.js « mettre-en-favori » and « trier-et-filtrer »,
+// 17/12/2026): the star in the corner of a Vitrine tile puts a card in favourites, the Vitrine's
+// « Afficher seulement » filter offers « Favoris »; the « Partager cette carte » sheet makes an image of
+// the card, with the member's photo of its back if there is one (« Ajouter le verso », ShareSheet.js:
+// versoUri), with switches for its cote and the member's pseudo (shots/app-partage.jpg).
+// No figure, no price claim, no launch-offer figure. Several games, so the filled blocks are yellow (SUN).
+window.PUB = '2027-05-10';
+// A crop of a capture: [x0, y0, x1, y1] in the capture's own pixels, drawn w px wide.
+const SIZE = { vitrine: [585, 1266], partage: [600, 1043], 'vitrine-par-jeu': [720, 653] };
+const crop = (shot, [x0, y0, x1, y1], x, y, w, r = 0, z = 3) => {
+  const [W, H] = SIZE[shot], k = w / (x1 - x0), h = Math.round((y1 - y0) * k);
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};z-index:${z};background:#0B0812;box-sizing:content-box">
+    <img src="shots/app-${shot}.jpg" style="position:absolute;left:${-x0 * k}px;top:${-y0 * k}px;width:${W * k}px;height:${H * k}px;max-width:none"></div>`;
+};
+const title = (html, size = 96, top = 190) => `<div class="abs h" style="left:70px;top:${top}px;width:940px;font-size:${size}px">${html}</div>`;
+const note = (x, y, w, h, html, r = 0, size = 38) => st(x, y, w, h, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 44px;font-size:${size}px;line-height:1.3;color:${DARK}">${html}</div>`, { fill: SUN, r, z: 5 });
+// A yellow ring on a spot of the page (the star of a tile, a switch).
+const ring = (cx, cy, rx, ry) => `<svg class="abs" width="${2 * rx + 40}" height="${2 * ry + 40}" style="left:${cx - rx - 20}px;top:${cy - ry - 20}px;overflow:visible;z-index:6;filter:drop-shadow(5px 5px 0 ${SHADOW})">${[[INK, 15], [SUN, 8]].map(([c, w]) => `<ellipse cx="${rx + 20}" cy="${ry + 20}" rx="${rx}" ry="${ry}" fill="none" stroke="${c}" stroke-width="${w}"/>`).join('')}</svg>`;
+const SRC = 'Captures réelles de l’appli BoostZ, prises pendant la bêta sur un compte de test&nbsp;: ses montants ne sont pas des cotes du jour.';
+// The boxed word: yellow sticker, dark text.
+const boxed = (word) => `<span style="display:inline-block;background:${SUN};color:${DARK};border:7px solid ${INK};border-radius:28px;box-shadow:12px 12px 0 ${SHADOW};padding:0 34px 14px;transform:rotate(-2deg);line-height:1.05">${word}</span>`;
+carousel([
+  ['1-couverture', `${track(0, 700, .1)}${head('ÉDITO', 'all')}
+    <div class="abs h" style="left:0;top:180px;width:1080px;text-align:center;font-size:104px;line-height:1.14">La meilleure carte,<br>c’est celle<br>que tu ${boxed('aimes.')}</div>
+    ${crop('vitrine', [20, 340, 565, 600], 60, 790, 380, -5, 3)}
+    ${crop('partage', [140, 115, 462, 545], 450, 760, 260, 3, 4)}
+    ${crop('vitrine-par-jeu', [0, 0, 720, 653], 740, 800, 280, 6, 3)}
+    ${crop('partage', [24, 585, 576, 935], 120, 1010, 330, -3, 5)}
+    <div class="abs" style="left:70px;top:1250px">${wordmark(46)}</div>
+    <div class="abs" style="left:310px;width:460px;top:1256px;text-align:center;font-family:Exo;font-size:20px;line-height:1.35;color:rgba(255,255,255,.42)">Captures de l’appli BoostZ, prises pendant<br>la bêta sur un compte de test</div>
+    <div class="abs ui mut" style="right:70px;top:1258px;font-size:30px">Swipe →</div>`],
+  ['2-pourquoi', `${track(1, 1220, .2)}${head('ÉDITO', 'all')}
+    ${title(`Pas la plus chère.<br>Pas la plus rare.<br><span style="color:${SUN}">Celle qui te fait<br>quelque chose.</span>`, 84)}
+    <div class="abs ui" style="left:70px;right:70px;top:600px;font-size:36px;line-height:1.42">Le personnage de ton enfance. L’illustration que tu regardes encore et encore. La carte qui a gagné ta première partie. Sa cote dit ce qu’elle vaut pour le marché, pas ce qu’elle vaut pour&nbsp;toi.</div>
+    <div class="abs" style="left:0;top:0;width:1080px;height:1350px">${ALL8.map((g, i) => back(g, 120 + i * 105, 950 + (i % 2) * 20, 130, -12 + i * 3.4, 2 + i)).join('')}</div>
+    ${src('Les dos de cartes de l’appli BoostZ, un par jeu.')}`],
+  ['3-etoile', `${track(2, 150, .04)}${head('ÉDITO · 1/3', 'all')}
+    ${title(`Une étoile,<br><span style="color:${SUN}">pour la distinguer.</span>`, 96)}
+    ${crop('vitrine', [20, 340, 565, 840], 110, 440, 620, -2, 3)}
+    ${ring(347, 488, 44, 40)}
+    ${note(420, 1000, 590, 190, 'Touche l’étoile au coin de sa vignette&nbsp;: la carte passe en favori.', 3, 34)}
+    ${src(SRC)}`],
+  ['4-partage', `${track(3, 150, .04)}${head('ÉDITO · 2/3', 'all')}
+    ${title(`Et montre-la,<br><span style="color:${SUN}">à ta façon.</span>`, 96)}
+    ${crop('partage', [140, 115, 462, 545], 140, 430, 440, -2, 3)}
+    ${note(500, 840, 510, 290, 'Une image de ta carte, et de son verso si tu l’as photographié, à&nbsp;partager où tu&nbsp;veux.', 3, 34)}
+    ${src(SRC)}`],
+  ['5-cote', `${track(4, 150, .04)}${head('ÉDITO · 3/3', 'all')}
+    ${title(`Sa cote&nbsp;?<br><span style="color:${SUN}">Si tu veux.</span>`, 96)}
+    ${crop('partage', [24, 585, 576, 935], 110, 450, 780, -1.5, 3)}
+    ${ring(828, 694, 74, 48)}
+    ${note(330, 1010, 680, 170, '«&nbsp;Afficher la cote&nbsp;»&nbsp;: un interrupteur, et c’est toi qui choisis.', 2, 34)}
+    ${src(SRC)}`],
+  ['6-fin', `${ghosts([[100, 560, 80, -6], [900, 580, 90, 8]])}${track(5, 1200, .6)}${head('ÉDITO', 'all')}
+    <div class="abs h" style="left:0;top:170px;width:1080px;text-align:center;font-size:88px">Et toi, ta carte préférée,<br><span style="color:${SUN}">c’est laquelle&nbsp;?</span></div>
+    <div class="abs mut" style="left:0;top:405px;width:1080px;text-align:center;font-weight:600;font-size:36px">Montre-la en commentaire.</div>
+    ${back('starwarsunlimited', 330, 510, 170, -8, 2)}${back('dragonball', 455, 500, 170, 0, 3)}${back('wow', 580, 510, 170, 8, 2)}
+    ${closing(820)}`],
+]);
+</script></body></html>
