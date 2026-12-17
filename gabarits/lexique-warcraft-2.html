@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ lexique TCG, épisode 6, les cartes loot</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-03-08';
+// Lexique TCG, episode 6 (mon. 08/03/2027, 18:00): the words of the loot cards
+// of the World of Warcraft TCG. Copied from lexique-warcraft.html (episode 4,
+// 21/01), the dictionary-entry cover of 16/12/2026. Facts read on
+// warcraft.wiki.gg on 16/12/2026 (pages saved in donnees/pages/lw*-*.json):
+// - Loot card: special versions of normal cards with a scratch-off bar hiding a
+//   25-character promotion code, entered on Blizzard's site for an item in the
+//   video game (« Loot card », « World of Warcraft Trading Card Game »).
+// - Code: King Mukla, Through the Dark Portal Loot 2/3, art Sunny (its code gave
+//   the Banana Charm companion).
+// - Monture: Spectral Tiger, Fires of Outland Loot 3/3, art Raven Mimura: its
+//   code gives both the Reins of the Spectral Tiger and of the Swift Spectral Tiger.
+// - Mascotte: Kiting, March of the Legion Loot 3/3, art Alex Horley: the Dragon
+//   Kite companion (« acts as a non-combat pet »).
+// - Jouet: Disco Inferno!, The Hunt for Illidan Loot 2/3, art James Zhang: the D.I.S.C.O.
+//   toy, « a disco ball that makes players near it dance and plays music ».
+// - Légendaire: every loot card has the rarity Legendary (each card's sheet);
+//   Paper Airplane, March of the Legion Loot 1/3: « around 1/121 booster
+//   packs » (« Paper Flying Machine Kit »), which gives a paper airplane toy.
+// Tabard and gratter, in the planned subject, were dropped: the only loot tabard
+// comes from Landro Longshot, a card of the Warcraft quiz of 25/02, and no
+// usable photo shows a scratch-off bar (gratter goes into the code's definition).
+// Not the cards of the other Warcraft posts around it: Saltwater Snapjaw (04/01),
+// Gone Fishin' (21/01), X-51 (02/02), the quiz's Thunderhead Hippogryph,
+// El Pollo Grande, The Red Bearon and Landro Longshot (25/02).
+// Scans: warcraft.wiki.gg (745 x 1040), fetched with the Image workflow on 16/12/2026.
+const WC = GAMES.wow[1];
+const CW = (img, x, y, w, r, z = 3) => card(`assets/${img}`, x, y, w, r, z, { h: Math.round(w * 1.396) });
+// The cover as a dictionary page (TanPib, 16/12/2026: « La première slide il doit
+// y avoir un aspect "dictionnaire" vu qu'on est sur du lexique »): a stack of
+// paper, a running head, the headword under a highlighter stroke, its phonetics
+// and part of speech, numbered definitions, « Voir aussi » with the episode's
+// words, and a thumb index cut into the edge. The phonetics use DejaVu Sans: the
+// web fonts are Latin subsets without the IPA letters.
+const DICO_TABS = ['A B', 'C D', 'E G', 'H K', 'L N', 'O Q', 'R S', 'T Z'];
+const dico = (o) => {
+  const X = 105, Y = o.top || 290, W = 850, H = o.h || 750, hl = o.color || SUN, DK = '#2A2238', size = o.size || 132;
+  const l0 = o.word.normalize('NFD')[0].toUpperCase();
+  const tab = DICO_TABS.findIndex((t) => { const [a, b] = t.split(' '); return l0 >= a && l0 <= b; });
+  const sheet = (dx, dy, fill, z, extra = '') => `<div class="abs" style="left:${X + dx}px;top:${Y + dy}px;width:${W}px;height:${H}px;border:6px solid ${INK};border-radius:30px;background:${fill};transform:rotate(-1.5deg);z-index:${z};${extra}">`;
+  const tabs = DICO_TABS.map((t, i) => `<div class="abs" style="left:${W - 86}px;top:${92 + i * 80}px;width:120px;height:64px;border-radius:32px;background:${i === tab ? hl : DK}"><div class="ui" style="position:absolute;left:16px;top:0;line-height:64px;font-size:20px;color:${i === tab ? DARK : 'rgba(245,242,251,.85)'}">${t.replace(' ', '‑')}</div></div>`).join('');
+  return `${sheet(24, 22, '#B3A9CC', 2, `box-shadow:12px 12px 0 ${SHADOW}`)}</div>${sheet(12, 11, '#D9D2E8', 3)}</div>
+  ${sheet(0, 0, '#F6F4FA', 4, `overflow:hidden;color:${DARK}`)}
+    ${tabs}
+    <div class="abs" style="left:56px;right:130px;top:34px">
+      <div class="lab" style="display:flex;justify-content:space-between;font-size:20px;color:${VIOLET}"><span>${o.word.toUpperCase()}</span><span>${o.run}</span></div>
+      <div style="height:3px;background:${DARK};opacity:.18;margin-top:12px"></div>
+      <div style="margin-top:${o.gap || 18}px;white-space:nowrap"><span class="h" style="position:relative;display:inline-block;font-size:${size}px;letter-spacing:-2px;padding:0 12px;margin-left:-12px"><span style="position:absolute;left:0;right:0;bottom:6%;height:42%;background:${hl};transform:skewX(-8deg) rotate(-1deg);border-radius:6px"></span><span style="position:relative">${o.word}</span></span></div>
+      <div style="display:flex;align-items:baseline;gap:22px;margin-top:14px"><span style="font-family:'DejaVu Sans';font-size:36px;color:${VIOLET}">${o.phon}</span><span class="ui" style="font-size:34px;color:${VIOLET}">${o.cat}</span></div>
+      <div style="font-family:Exo;font-weight:600;font-size:28px;color:#6B6380;margin-top:6px">${o.ety}</div>
+      ${o.defs.map((d, i) => `<div style="display:flex;gap:16px;margin-top:${i ? 12 : 24}px;font-family:Exo;font-weight:600;font-size:35px;line-height:1.26"><span class="ui" style="color:${VIOLET}">${i + 1}.</span><span>${d}</span></div>`).join('')}
+      <div style="height:3px;background:${DARK};opacity:.12;margin-top:28px"></div>
+      <div class="lab" style="font-size:20px;color:${VIOLET};margin-top:20px">VOIR AUSSI</div>
+      <div class="ui" style="font-size:31px;line-height:1.4;margin-top:8px">${o.see.join(', ')}.</div>
+    </div>
+  </div>`;
+};
+const WORDS = [
+  ['Code', CW('lw2-mukla-loot.png', 90, 400, 380, -4), 'Une suite de 25 caractères cachée sous une bande à gratter. À l’époque, on la saisissait sur le site de Blizzard.', 'Exemple&nbsp;: King Mukla (Through the Dark Portal, loot 2/3)&nbsp;: son code donnait un gorille de compagnie. Source&nbsp;: warcraft.wiki.gg, «&nbsp;Loot card&nbsp;».', WC],
+  ['Monture', CW('lw2-spectral-tiger-loot.png', 90, 400, 380, -4), 'Un animal que ton personnage chevauche dans le jeu vidéo World of Warcraft.', 'Exemple&nbsp;: Spectral Tiger (Fires of Outland, loot 3/3)&nbsp;: son code donnait le tigre spectral, en version normale et en version rapide. Source&nbsp;: warcraft.wiki.gg.', WC],
+  ['Mascotte', CW('lw2-kiting-loot.png', 90, 400, 380, -4), 'Un petit compagnon qui suit ton personnage dans le jeu vidéo, sans l’aider au combat.', 'Exemple&nbsp;: Kiting (March of the Legion, loot 3/3)&nbsp;: son code donnait un cerf-volant en forme de dragon. Source&nbsp;: warcraft.wiki.gg.', WC],
+  ['Jouet', CW('lw2-disco-loot.png', 90, 400, 380, -4), 'Un objet juste pour s’amuser dans le jeu vidéo&nbsp;: il fait rire, il ne sert pas au combat.', 'Exemple&nbsp;: Disco Inferno! (The Hunt for Illidan, loot 2/3)&nbsp;: son code donnait une boule disco qui fait danser les joueurs autour. Source&nbsp;: warcraft.wiki.gg.', WC],
+  ['Légendaire', CW('lw2-paper-airplane-loot.png', 90, 400, 380, -4), 'La rareté de toutes les cartes loot&nbsp;: une version spéciale d’une carte normale, bien plus rare.', 'Exemple&nbsp;: Paper Airplane (March of the Legion, loot 1/3)&nbsp;: son code donnait un avion en papier. Environ 1 booster sur 121&nbsp;: estimation reprise par warcraft.wiki.gg, pas un taux officiel.', WC],
+];
+const N = WORDS.length;
+const CREDIT = ' Images&nbsp;: warcraft.wiki.gg. ©&nbsp;Blizzard Entertainment.';
+carousel([
+  ['1-couverture', `${track(0, 1182, .2)}${head('LEXIQUE TCG · ÉPISODE 6', 'wow', 'JCC World of Warcraft')}
+    <div class="abs h" style="left:0;top:156px;width:1080px;text-align:center;font-size:84px">Les mots des cartes loot</div>
+    ${dico({ word: 'Loot', color: WC, run: `${N} MOTS`, phon: '[lut]', cat: 'n. m.', ety: 'De l’anglais loot, «&nbsp;butin&nbsp;».', defs: ['Dans le jeu vidéo, le butin.', `Dans le JCC, une carte qui cache un code&nbsp;: ${N}&nbsp;mots pour tout comprendre.`], see: ['code', 'monture', 'mascotte', 'jouet', 'légendaire'] })}
+    <div class="abs mut" style="left:0;top:1106px;width:1080px;text-align:center;font-weight:600;font-size:36px">Enregistre-le avant d’ouvrir ton classeur.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ...WORDS.map(([w, visual, def, ex, fill], i) => [`${i + 2}-${w.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, '').replace(/ +/g, '-')}`,
+    `${track(i + 1, 1150, .35)}${head(`LEXIQUE · ${i + 1}/${N}`, 'wow', 'JCC World of Warcraft')}
+    <div class="abs h" style="left:70px;top:220px;width:940px;font-size:110px;line-height:1;color:${fill === WC ? INK : fill}">${w}</div>
+    <div class="abs" style="left:0;top:80px;width:1080px;height:1000px">${visual}</div>
+    ${st(520, 500, 490, 500, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 40px;font-size:36px;line-height:1.3;color:${DARK}">${def.replace(/« /g, '«&nbsp;').replace(/ ([»:!?])/g, '&nbsp;$1')}</div>`, { fill, r: 2, z: 3 })}
+    ${src(ex + (ex.includes('warcraft.wiki.gg') ? ' ©&nbsp;Blizzard&nbsp;Entertainment.' : CREDIT))}`]),
+  [`${N + 2}-fin`, `${ghosts([[100, 620, 80, -6], [900, 640, 90, 8]])}${track(N + 1, 1200, .6)}${head('LEXIQUE TCG', 'wow', 'JCC World of Warcraft')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:84px">Monture, mascotte<br>ou jouet&nbsp;?<br><span style="color:${WC}">Dis-le en commentaire.</span></div>
+    ${back('wow', 330, 560, 170, -8, 2)}${back('wow', 560, 560, 170, 7, 2)}
+    ${closing(880)}`],
+]);
+</script></body></html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ guide des scellés Pokémon japonais</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// "Le guide des produits scellés" (type 21), Pokémon, the Japanese products
+// (wed. 10/03/2027, 18:00). Copied from guide-scelles-commander.html (the new
+// design of 16/12/2026: products cut out with outils/detoure.py, no white box).
+// Facts, read on the official Japanese site on 16/12/2026 (pages saved in
+// donnees/pages/pkj-*.html):
+// - 拡張パック「ハドウシーカー」 (M7, « Aura Seeker » at English-speaking
+//   shops): 5 cards a pack, 200 yen tax included, out on 27/11/2026
+//   (pokemon-card.com/ex/m7/).
+// - ハイクラスパック「MEGAドリームex」 (M2a): 10 cards, 550 yen, 28/11/2025
+//   (pokemon-card.com/ex/m2a/). Its pack prints « ポケモンex または メガシンカex
+//   1枚確定! » (one Pokémon ex or Mega Evolution ex guaranteed): read on the
+//   photo below.
+// - ハイクラスパック「テラスタルフェスex」 (SV8a): 10 cards, 550 yen, 06/12/2024
+//   (pokemon-card.com/ex/sv8a/). Its pack prints « ポケモンexが必ず1枚入ってる! »
+//   (always one Pokémon ex): read on the photo.
+// - スターターセットex イーブイex: 1 800 yen, 31/07/2026; a 60-card deck, a
+//   sheet of paper damage counters and markers, a Pokémon coin, a play mat, a
+//   player's guide and a rules booklet (pokemon-card.com/ex/me/).
+// - Boxes: 30 packs in the Aura Seeker box, 10 in the High Class boxes: the
+//   unit counts of the TCGplayer listings (the app's SealedProduct rows).
+// - Prices: the app's SealedProduct rows (Japanese edition, TCGplayer market
+//   price via tcgcsv, priceUpdatedAt 12/12/2026), converted here with the ECB
+//   rate of that day (eurDu: the 11/12 rate, the last published), which gives
+//   the very euros the app shows. Product ids 735157, 735156, 666255, 666254,
+//   603429, 603428, 709112. To check again on 09/03/2027.
+// Photos: TCGplayer, 1000 px, fetched with the Image workflow on 16/12/2026.
+// The SV8a box is not shown: its white artwork does not cut out cleanly. The
+// M2a box cut-out was cropped at 963 px (a stray floor line under the box).
+window.PUB = '2027-03-10';
+const DAY = '2026-12-12';
+const PK = GAMES.pokemon[1];
+const SUB = 'Les scellés japonais';
+const JP = (s, size = 30) => `<span style="font-family:'IPAGothic';font-weight:400;font-size:${size}px">${s}</span>`;
+const cut = (img) => img.replace(/\.\w+$/, '-detoure.png');
+const shot = (img, x, y, w, h, r, z = 1) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;z-index:${z};display:flex;align-items:center;justify-content:center">
+  <div style="position:relative;display:flex;transform:rotate(${r}deg)">
+    <div class="abs" style="left:-22%;top:-16%;right:-22%;bottom:-16%;background:radial-gradient(closest-side,${PK}66,${PK}22 60%,transparent);filter:blur(8px)"></div>
+    <img src="assets/${cut(img)}" style="position:relative;display:block;max-width:${w}px;max-height:${h}px;filter:drop-shadow(14px 16px 0 rgba(5,4,10,.85)) drop-shadow(0 26px 34px rgba(0,0,0,.55))"></div></div>`;
+const price = (usd) => eur(eurDu(usd, DAY));
+const [RATE_DAY] = tauxDu(DAY);
+const RATE_FR = RATE_DAY.split('-').reverse().join('/');
+const usdFr = (v) => v.toFixed(2).replace('.', ',') + '&nbsp;$';
+const SRC_PRICE_OF = (...usd) => `Prix&nbsp;: cote de l’appli BoostZ (TCGplayer, édition japonaise, 12/12/2026)&nbsp;: ${usd.map(usdFr).join(', ')} convertis au taux BCE du ${RATE_FR}.`;
+const SRC_END = 'Photo&nbsp;: TCGplayer. ©&nbsp;Pokémon / Nintendo / Creatures / GAME&nbsp;FREAK.';
+const sticker = (usd, label, x = 250, w = 580, r = 1.5, y = 1098) => st(x, y, w, 100, `<div style="height:100%;display:flex;align-items:center;justify-content:center;gap:16px;color:${DARK}"><span class="h" style="font-size:54px;white-space:nowrap">${price(usd)}</span><span class="ui" style="font-size:24px;line-height:1.15">${label},<br>édition japonaise</span></div>`, { fill: PK, r, z: 4 });
+// A fact line: a big figure, then its label.
+const fact = (big, label, top) => `<div style="margin-top:${top}px"><span class="h" style="font-size:64px;color:${PK}">${big}</span><span class="ui" style="font-size:32px;margin-left:14px">${label}</span></div>`;
+carousel([
+  ['1-couverture', `${ghosts([[60, 1000, 80, -6], [940, 990, 70, 8]])}${track(0, 1180, .4)}${head('LE GUIDE · POKÉMON', 'pokemon', 'Les produits scellés')}
+    ${shot('pkj-m2a-pack.jpg', 70, 190, 300, 440, -7, 3)}${shot('pkj-m7-box.jpg', 330, 230, 420, 380, 1, 4)}${shot('pkj-m7-pack.jpg', 720, 190, 290, 440, 7, 3)}
+    <div class="abs h" style="left:0;top:660px;width:1080px;text-align:center;font-size:92px">Le scellé japonais,<br><span style="color:${PK}">c’est quoi&nbsp;?</span></div>
+    <div class="abs mut" style="left:0;top:920px;width:1080px;text-align:center;font-weight:600;font-size:36px">Booster, boîte, High Class, deck&nbsp;:<br>ce qu’il y a dedans et ce que ça vaut.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ['2-booster', `${track(1, 335, .1)}${head('LE BOOSTER', 'pokemon', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:96px;white-space:nowrap">Le booster japonais</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${PK}">${JP('ハドウシーカー', 32)} · Aura Seeker (M7)</div>
+    ${shot('pkj-m7-pack.jpg', 80, 350, 380, 690, -3)}
+    <div class="abs" style="left:520px;top:400px;width:500px">
+      ${fact('5', 'cartes par booster', 0)}
+      ${fact('200', 'yens au Japon,<br>prix conseillé', 34)}
+      <div class="ui" style="font-size:32px;line-height:1.35;margin-top:40px">Sorti le 27/11/2026.<br>Le format de base<br>de chaque extension.</div></div>
+    ${sticker(2.18, 'le booster')}
+    ${src(`Contenu et prix conseillé&nbsp;: pokemon-card.com (site officiel japonais). ${SRC_PRICE_OF(2.18)} ${SRC_END}`)}`],
+  ['3-boite', `${track(2, 335, .1)}${head('LA BOÎTE', 'pokemon', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:96px;white-space:nowrap">30 boosters</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${PK}">La boîte de ${JP('ハドウシーカー', 32)} · Aura Seeker (M7)</div>
+    ${shot('pkj-m7-box.jpg', 140, 385, 800, 480, -2)}
+    <div class="abs ui" style="left:70px;right:70px;top:890px;font-size:40px;line-height:1.28;text-align:center">30 boosters de 5 cartes&nbsp;:<br><span style="color:${PK}">150 cartes</span> dans la boîte.</div>
+    ${sticker(72.54, 'la boîte')}
+    ${src(`Nombre de boosters&nbsp;: la fiche TCGplayer du produit. ${SRC_PRICE_OF(72.54)} ${SRC_END}`)}`],
+  ['4-high-class', `${track(3, 335, .1)}${head('LE HIGH CLASS PACK', 'pokemon', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:96px;white-space:nowrap">High Class Pack</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${PK}">${JP('MEGAドリームex', 32)} · MEGA Dream ex (M2a)</div>
+    ${shot('pkj-m2a-pack.jpg', 60, 350, 330, 560, -4, 2)}${shot('pkj-m2a-box.jpg', 330, 380, 280, 520, 3, 3)}
+    <div class="abs" style="left:640px;top:390px;width:390px">
+      ${fact('10', 'cartes', 0)}
+      ${fact('550', 'yens', 26)}
+      <div class="ui" style="font-size:30px;line-height:1.32;margin-top:34px">Une carte Pokémon-ex ou Pokémon-ex Méga‑Évolution assurée dans chaque booster.</div>
+      <div class="mut" style="font-weight:600;font-size:26px;line-height:1.3;margin-top:22px">Sorti le 28/11/2025,<br>en boîtes de 10 boosters.</div></div>
+    ${sticker(7.26, 'le booster', 70, 450, -1.5, 1062)}${sticker(77.17, 'la boîte', 560, 450, 1.5, 1062)}
+    ${src(`Contenu et prix conseillé&nbsp;: pokemon-card.com&nbsp;; la carte assurée est imprimée sur le booster. Boîte de 10&nbsp;: fiche TCGplayer. ${SRC_PRICE_OF(7.26, 77.17)} ${SRC_END}`)}`],
+  ['5-terastal', `${track(4, 335, .1)}${head('UN AUTRE HIGH CLASS', 'pokemon', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:96px;white-space:nowrap">Terastal Fest ex</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${PK}">${JP('テラスタルフェスex', 32)} · SV8a</div>
+    ${shot('pkj-sv8a-pack.jpg', 90, 360, 380, 650, -3)}
+    <div class="abs" style="left:540px;top:400px;width:480px">
+      ${fact('10', 'cartes', 0)}
+      ${fact('550', 'yens', 26)}
+      <div class="ui" style="font-size:32px;line-height:1.32;margin-top:34px">Une carte Pokémon-ex<br>dans chaque booster.</div>
+      <div class="mut" style="font-weight:600;font-size:28px;line-height:1.3;margin-top:22px">Sorti le 06/12/2024.<br>La boîte de 10 boosters&nbsp;:<br><span style="color:${PK}">${price(104.33)}</span> (édition japonaise).</div></div>
+    ${sticker(8.97, 'le booster', 250, 580, 1.5, 1062)}
+    ${src(`Contenu et prix conseillé&nbsp;: pokemon-card.com&nbsp;; la carte assurée est imprimée sur le booster. Boîte de 10&nbsp;: fiche TCGplayer. ${SRC_PRICE_OF(8.97, 104.33)} ${SRC_END}`)}`],
+  ['6-deck', `${track(5, 335, .1)}${head('LE DECK', 'pokemon', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:96px;white-space:nowrap">Le deck prêt à jouer</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${PK}">${JP('スターターセットex イーブイex', 32)} · le deck d’Évoli-ex</div>
+    ${shot('pkj-mee-eevee.jpg', 60, 360, 470, 500, -3)}
+    <div class="abs ui" style="left:570px;top:400px;width:450px;font-size:33px;line-height:1.35">
+      <div>1 deck de <span style="color:${PK}">60 cartes</span></div>
+      <div style="margin-top:20px">1 tapis de jeu</div>
+      <div style="margin-top:20px">1 pièce Pokémon</div>
+      <div style="margin-top:20px">1 planche de compteurs<br>de dégâts et marqueurs</div>
+      <div style="margin-top:20px">1 guide et 1 livret<br>de règles</div></div>
+    <div class="abs ui" style="left:70px;right:70px;top:900px;font-size:36px;text-align:center;color:${PK}">1&nbsp;800 yens au Japon, sorti le 31/07/2026&nbsp;:<br>de quoi jouer tout de suite.</div>
+    ${sticker(47.59, 'le deck')}
+    ${src(`Contenu et prix conseillé&nbsp;: pokemon-card.com, page des Starter Set ex. ${SRC_PRICE_OF(47.59)} ${SRC_END}`)}`],
+  ['7-boostz', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [110, 1050, 70, 4], [920, 1040, 80, -6]])}${track(6, 1200, .6)}${head('SUR BOOSTZ', 'pokemon', 'Le guide des produits scellés')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:92px">Tes scellés japonais<br><span style="color:${PK}">ont une cote aussi.</span></div>
+    ${back('pokemon', 330, 470, 180, -8, 2)}${back('pokemon', 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>

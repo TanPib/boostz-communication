@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ types de collectionneurs, au salon TCG</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="collectionneurs.js"></script>
+</head><body><script>
+window.PUB = '2027-03-11';
+// "Les types de collectionneurs" (type 28), thu. 11/03/2027 18:00: at a TCG
+// fair. Copied from collectionneurs-japonaises-reel.html (29/01): the stage,
+// the rig and the timing are in collectionneurs.js. Four types: the one who
+// queues for the promo card, the bargain hunter, the one who gets his cards
+// signed by the illustrator, and the one who brings every binder he owns.
+// Humour with our own characters: no real person, no company, no fair named,
+// no figure (the discount stickers of type 2 are a gag, not prices).
+const SALON_C = [C2, C4, C1, C3];
+
+// 1 · The promo hunter: half asleep in the queue (a long line of heads behind
+// him), yawns; a « ! »: the promo card slides along the counter; he grabs it and
+// lifts it high, stars in his eyes, hearts.
+const PR_X = 360;
+const promo = (w) => pCard('#FFD66B', '#C98A2E', `<g transform="scale(${w / 80})">${star4(0, -30, 16, '#FFFFFF')}<text x="0" y="48" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="17" fill="${DARK}">PROMO</text></g>`, w);
+const queueHead = (x, y, s, hair, shirt) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-70 120 Q-66 60 0 54 Q66 60 70 120 Z" fill="${shirt}" opacity=".9"/>
+  <circle cx="0" cy="0" r="60" fill="#E9D6C3"/><path d="M-60 -6 Q-56 -66 0 -66 Q56 -66 60 -6 Q40 -36 0 -34 Q-40 -36 -60 -6 Z" fill="${hair}"/></g>`;
+const fanPromo = {
+  look: { shirt: C2, hair: 'spiky' }, c: C2, cx: PR_X,
+  name: 'Le roi *de la file*', line: ['Il fait la queue *avant l’ouverture*.', 'Tout ça pour *une carte promo*.'],
+  bub: ['À moi&nbsp;!', 250, 600, 2.75], bubTo: [150, 70],
+  // The queue behind him: dimmed heads, smaller and smaller towards the back.
+  back: (p) => `<g opacity=".55">${[[1010, 1092, .62, '#5A3E8C', '#7FB8EE'], [900, 1080, .72, '#8A5A3C', '#8FD9A8'], [770, 1066, .84, '#3C3346', '#F7C873']].map((a) => queueHead(...a)).join('')}</g>`,
+  table: (p) => `<g transform="translate(860 ${TT - 2})"><rect x="-70" y="-46" width="140" height="56" rx="10" fill="#F5F2FB" stroke="${INK}" stroke-width="5"/><text x="0" y="-8" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="26" fill="${DARK}">FILE</text></g>`,
+  under: (p) => `<g id="${p}tk"><rect x="-38" y="-24" width="76" height="48" rx="6" fill="#F5F2FB" ${ln('#A8A2B8', 4)}/><text x="0" y="10" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="26" fill="${DARK}">N°1</text></g>
+    <g id="${p}pc" opacity="0">${promo(92)}</g>`,
+  over: (p) => `${fxMark(p + 'mk', '!')}${fxHearts(p, 3)}`,
+  act: (p, lt, P) => {
+    // The ticket in his left hand; a big yawn, eyes shut, hand to the mouth.
+    const yawn = hump(lt, .45, 1.6);
+    P.L = [mixv(128, 158, yawn), mixv(410, 268, yawn)];
+    tf(p + 'tk', `translate(${P.L[0] - 2} ${P.L[1] - 34}) rotate(-12)`);
+    if (lt < 1.65) { P.closed = yawn > .25 ? 1 : 0; P.mouth = [.2, yawn, 20]; P.tilt -= 8 * yawn; P.hy = -8 * yawn; P.look = [0, 0]; }
+    // « ! »: awake at once.
+    markAt(p + 'mk', lt, 1.65, 2.6, 330, 40);
+    const wake = prog(lt, 1.65, 1.85);
+    if (lt >= 1.65) { P.eye = 1 + .25 * hump(lt, 1.65, 2.3); P.brow = [12 * wake, 0]; P.mouth = [.3, .7 * hump(lt, 1.65, 2.2), 14]; P.look = [16, 6]; }
+    // The promo card slides in along the counter, he grabs it and lifts it high.
+    const slide = prog(lt, 1.8, 2.25), lift = kf(lt, [[2.3, 0], [2.6, 1, 'back']]);
+    opa(p + 'pc', slide > 0 ? 1 : 0);
+    const cx0 = mixv(560, 300, EASE.out(slide)), cy0 = 400;
+    const cx = mixv(cx0, 300, lift), cy = mixv(cy0, 170, lift);
+    tf(p + 'pc', `translate(${cx} ${cy - 50}) rotate(${mixv(-90 + 90 * EASE.out(slide), 6 * Math.sin(lt * 4) * lift, lift)})`);
+    if (slide > .8) { P.R = [cx, cy + 10]; P.bR = 12; }
+    if (lift > .3) {
+      P.stars = lt < 4.4 ? 1 : 0; P.mouth = [1, .6, 20]; P.blush = 1;
+      P.y -= Math.max(0, Math.sin(Math.PI * prog(lt, 2.35, 2.75))) * 46; P.sq += wob(lt, 2.75, .05, 3, 7);
+      fxHeartsAt(p, lt, lt > 2.7 ? 1 : 0, 200, 120, 3, 110);
+    } else fxHeartsAt(p, lt, 0, 200, 120, 3, 110);
+  },
+};
+
+// 2 · The bargain hunter (« le négociateur »): at a stand, a card on a little easel; he points at it and
+// shakes his head; a discount sticker lands on it, another, a third: he nods, rubs
+// his hands.
+const BG_X = 330, EASEL_X = 790;
+const discount = (id, txt, dx, dy, r) => `<g id="${id}" opacity="0"><g transform="translate(${dx} ${dy}) rotate(${r})"><circle r="46" fill="${PASTEL[5]}" stroke="${INK}" stroke-width="5"/><text x="0" y="12" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="34" fill="${DARK}">${txt}</text></g></g>`;
+const negociateur = {
+  look: { shirt: C4, hair: 'cap', glasses: GLASSES_SQUARE }, c: C4, cx: BG_X,
+  name: 'Le *négociateur*', line: ['Il fait *tous les stands*.', 'Et il négocie *chaque euro*.'],
+  bub: ['Ton dernier prix&nbsp;?', 430, 600, .95, 2.7], bubTo: [150, 70],
+  table: (p) => `<g transform="translate(${EASEL_X} ${TT + 6})"><path d="M-80 0 L-30 -250 M80 0 L30 -250 M0 -250 L0 0" ${ln('#6B4B3E', 12)}/>
+      <g transform="translate(0 -170) rotate(3)">${pCard('#9FD3F5', '#5FA7DA', '', 170)}</g>
+      ${discount(p + 'd0', '−10&#8239;%', -62, -250, -12)}${discount(p + 'd1', '−20&#8239;%', 60, -200, 10)}${discount(p + 'd2', '−30&#8239;%', -40, -110, -6)}</g>
+    ${fxBang(p + 'bg', 8, 60, 110)}`,
+  over: (p) => `${fxMark(p + 'mk', '?', PASTEL[6])}`,
+  act: (p, lt, P) => {
+    // Points at the card, eyebrows down, unconvinced: a head shake after each sticker but the last.
+    const point = kf(lt, [[.3, 0], [.6, 1, 'back']]) * (1 - prog(lt, 3.2, 3.45));
+    P.R = [mixv(272, 380, point), mixv(410, 300, point)]; P.bR = 16;
+    P.look = [16, -8]; P.brow = [-2, -9 * point]; P.mouth = [-.3, 0, 13];
+    markAt(p + 'mk', lt, .5, 1.45, 330, 50, -8);
+    const STK = [1.5, 2.15, 2.8];
+    STK.forEach((a, i) => { const u = prog(lt, a, a + .3); opa(p + 'd' + i, u > 0 ? 1 : 0);
+      elc(p + 'd' + i).setAttribute('transform', `translate(0 ${-60 * (1 - EASE.out(u))}) scale(${u > 0 ? EASE.back(u) : 0})`); });
+    const s = STK.findIndex((a) => lt >= a && lt < a + .65);
+    if (s >= 0) bangAt(p + 'bg', lt, STK[s], EASEL_X, TT - 200 + s * 40); else bangAt(p + 'bg', lt, -9, 0, 0);
+    if ((lt > 1.75 && lt < 2.1) || (lt > 2.4 && lt < 2.75)) P.tilt += Math.sin((lt - 1.75) * 22) * 7;
+    // The third one: deal. He nods, beams, rubs his hands together.
+    const deal = prog(lt, 3.15, 3.35);
+    if (deal > 0) {
+      P.brow = [10 * deal, 0]; P.mouth = [1, .45, 19]; P.happy = lt > 3.4 && lt < 4.6 ? 1 : 0; P.blush = 1;
+      P.hy = Math.sin((lt - 3.15) * 14) * 5 * hump(lt, 3.15, 3.9);
+      const rub = Math.sin(lt * 18) * 14 * hump(lt, 3.35, 4.8);
+      P.L = [mixv(128, 176 + rub, deal), mixv(410, 330, deal)]; P.R = [mixv(P.R[0], 226 - rub, deal), mixv(P.R[1], 330, deal)];
+    }
+  },
+};
+
+// 3 · The autograph collector: holds his card out to the right, to the illustrator
+// off-stage; a pen comes in and signs it, stroke by stroke; stars in his eyes; he
+// turns the signed card to us.
+const SG_X = 360;
+const SIG = 'M-26 14 C-20 -14 -10 -16 -12 6 C-14 22 -2 18 2 0 C5 -12 10 -10 10 2 C10 12 18 12 24 -4 M-22 22 L28 16';
+const autographe = {
+  look: { shirt: C1, hair: 'bun' }, c: C1, cx: SG_X,
+  name: 'Le fan *des illustrateurs*', line: ['Il fait signer ses cartes', '*par l’illustrateur*.'],
+  bub: ['Elle est signée&nbsp;!', 330, 600, 3.05], bubTo: [140, 70],
+  under: (p) => `<g id="${p}cd"><g id="${p}cdi">${pCard('#F7A1A8', '#E07A86', '', 96)}<path id="${p}sg" d="${SIG}" transform="translate(0 30) scale(1.2)" fill="none" ${ln('#2A2238', 4)} pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></g></g>`,
+  over: (p) => `<g id="${p}pen" opacity="0"><path d="M0 0 L16 -10 L120 -86 L104 -104 L0 -20 Z" fill="${PASTEL[6]}" ${ln(INK, 5)}/><path d="M0 0 L16 -10 L0 -20 Z" fill="${INK}"/></g>`,
+  act: (p, lt, P) => {
+    // Holds the card out to the right, a little shy, then follows the pen with his eyes.
+    const out = kf(lt, [[.35, 0], [.75, 1, 'back']]), back = kf(lt, [[2.75, 0], [3.05, 1, 'back']]);
+    const cx = mixv(mixv(272, 380, out), 250, back), cy = mixv(mixv(410, 330, out), 250, back);
+    tf(p + 'cd', `translate(${cx} ${cy - 56}) rotate(${mixv(mixv(0, 8, out), -6 + 4 * Math.sin(lt * 3), back)}) scale(${1 + .12 * back})`);
+    P.R = [cx, cy + 10]; P.bR = 14;
+    P.look = [16, 8 * out * (1 - back)]; P.brow = [6 * out, 0]; P.mouth = [.7, .1, 13];
+    // The pen signs from 1.0 s to 2.4 s: the stroke grows, the nib follows it.
+    const w = prog(lt, 1.0, 2.4), sg = elc(p + 'sg');
+    if (sg.getTotalLength) {
+      sg.setAttribute('stroke-dashoffset', 100 - 100 * w);
+      const L = sg.getTotalLength(), pt = sg.getPointAtLength(L * Math.min(w, .999));
+      const px = cx + pt.x * 1.2, py = cy - 56 + 30 + pt.y * 1.2;
+      const inn = prog(lt, .7, 1.0), go = prog(lt, 2.45, 2.75);
+      opa(p + 'pen', inn * (1 - go));
+      tf(p + 'pen', `translate(${px + 200 * (1 - EASE.out(inn)) + 200 * EASE.in(go)} ${py - 120 * (1 - EASE.out(inn)) - 120 * EASE.in(go)})`);
+    }
+    const signing = lt > 1 && lt < 2.45;
+    if (signing) { P.eye = 1.15; P.mouth = [.4, .3, 10]; P.blink = 0; P.look = [16, 10]; }
+    // Signed: he turns it to us, stars in his eyes, a happy wiggle.
+    if (back > .3) { P.stars = lt < 4.5 ? 1 : 0; P.mouth = [1, .5, 19]; P.blush = 1; P.L = [mixv(128, 190, back), mixv(410, 300, back)]; P.rot += Math.sin(lt * 5) * 3 * hump(lt, 3, 4.6); }
+  },
+};
+
+// 4 · The one who brings every binder: binders thump onto the counter one by one,
+// the pile grows; he wipes his forehead, then offers a trade, all smiles.
+const DM_X = 330, PILE_X = 800, BINDERS = 5;
+const binder = (fill, dark) => `<rect x="-150" y="-30" width="300" height="60" rx="12" fill="${fill}" ${ln(dark, 5)}/><rect x="-150" y="-30" width="46" height="60" rx="10" fill="${dark}"/><path d="M-90 -12 H120 M-90 10 H60" ${ln('rgba(255,255,255,.4)', 6)}/>`;
+const demenageur = {
+  look: { shirt: C3, hair: 'brown', extra: '' }, c: C3, cx: DM_X,
+  name: 'Le *déménageur*', line: ['Il vient avec *tous ses classeurs*.', 'Au cas où quelqu’un voudrait échanger.'],
+  bub: ['On échange&nbsp;?', 330, 600, 3.3], bubTo: [140, 70],
+  table: (p) => `${Array.from({ length: BINDERS }, (_, i) => `<g id="${p}b${i}" opacity="0">${binder(PASTEL[[0, 3, 1, 6, 4][i]], PASTEL_D[[0, 3, 1, 6, 4][i]])}</g>`).join('')}${fxPuff(p + 'pf')}`,
+  over: (p) => `${fxDrop(p + 'dp')}`,
+  act: (p, lt, P) => {
+    // A binder every 0.42 s from 0.6 s: lifted from below the counter, dropped on the pile.
+    const t0 = .6, dt = .42;
+    let landed = -1;
+    for (let i = 0; i < BINDERS; i++) {
+      const a = t0 + i * dt, u = prog(lt, a, a + .3);
+      opa(p + 'b' + i, u > 0 ? 1 : 0);
+      if (u >= 1) landed = i;
+      const y = TT - 18 - i * 62;
+      tf(p + 'b' + i, `translate(${PILE_X + [0, 10, -8, 6, -4][i] + (1 - u) * -60} ${y - Math.sin(Math.PI * u) * 90 - (1 - u) * 40}) rotate(${(1 - u) * -14 + [0, 2, -2, 1, -1][i]})`);
+    }
+    const lastLand = t0 + Math.max(0, landed) * dt + .3;
+    if (landed >= 0) puffAt(p + 'pf', lt, lastLand, PILE_X, TT - 2); else puffAt(p + 'pf', lt, -9, 0, 0);
+    // His arms swing each binder up and over.
+    const busy = lt > t0 && lt < t0 + BINDERS * dt + .1, f = busy ? ((lt - t0) / dt) % 1 : 0;
+    if (busy) { P.R = [mixv(250, 380, EASE.out(f)), mixv(420, 300, Math.sin(Math.PI * f))]; P.L = [mixv(150, 270, EASE.out(f)), mixv(420, 300, Math.sin(Math.PI * f))]; P.look = [16, -6]; P.mouth = [.2, .3, 12]; P.brow = [-2, -6]; P.sq += .02 * Math.sin(Math.PI * f); }
+    // Out of breath: wipes his forehead, a drop of sweat.
+    const wipe = hump(lt, 2.85, 3.3);
+    if (lt > 2.75 && lt < 3.35) { P.L = [mixv(128, 150, wipe), mixv(410, 140, wipe)]; P.closed = 1; P.mouth = [.3, .5, 14]; }
+    const d = prog(lt, 2.8, 3.6);
+    opa(p + 'dp', d > 0 && d < 1 ? 1 - d * d : 0); tf(p + 'dp', `translate(${300} ${110 + 90 * EASE.in(d)})`);
+    // Then the offer: a big smile, a thumb towards the pile.
+    if (lt > 3.35) { P.R = [mixv(272, 350, prog(lt, 3.35, 3.6)), mixv(410, 330, prog(lt, 3.35, 3.6))]; P.mouth = [1, .45, 19]; P.happy = lt < 4.6 ? 1 : 0; P.blush = 1; P.look = [12, 0]; }
+  },
+};
+
+const info = collectorReel([fanPromo, negociateur, autographe, demenageur], {
+  kicker: 'LES TYPES DE COLLECTIONNEURS · AU SALON',
+  title: `Au salon TCG,<br><span style="color:${SUN}">tu es lequel ?</span>`, titleSize: 128,
+  ghosts: [[300, 1650, 64, -8], [720, 1660, 64, 7], [64, 1770, 70, 8], [930, 1770, 80, -6]],
+});
+// The drifting ghost outlines leave before the closing lines come in. They stay
+// under the counter: higher up, the left one ran behind the speech bubbles.
+const ghostEls = [...document.querySelectorAll('.ghost')], baseRender = window.render;
+window.render = (t) => { baseRender(t); const g = 1 - prog(t, info.E0 - .9, info.E0 - .2); ghostEls.forEach((el) => { el.style.opacity = g; }); };
+window.render(0);
+</script></body></html>
