@@ -76,6 +76,8 @@ Ce dépôt est public exprès : Metricool, qui programme les publications, récu
 | `videos/2026-12-14-story-lancement-j-31-v2.mp4` | lun. 14/12/2026, 10 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
 | `videos/2026-12-15-opening-collect-aura-v2.mp4` | mar. 15/12/2026, 10 h — Instagram, TikTok, Facebook | Reel 9:16, 1080 × 1920, 49,8 s, voix d'origine (vidéo PokePotes rebrandée) |
 | `videos/2026-12-15-story-opening-collect-aura.mp4` | mar. 15/12/2026, 10 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
+| `images/2026-12-17-annonce-magic-star-wars/` | jeu. 17/12/2026, 13 h — Instagram, TikTok, Facebook | carrousel 4:5, 4 JPEG, couverture avec le visuel officiel de l'annonce (crédité) |
+| `videos/2026-12-17-story-annonce-magic-star-wars.mp4` | jeu. 17/12/2026, 13 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
 | `images/2026-12-18-sortie-fb12/` | ven. 18/12/2026, 10 h — Instagram, TikTok, Facebook | carrousel 4:5, 4 JPEG, plus `story.jpg` et sa story vidéo |
 | `videos/2026-12-18-story-sortie-fb12.mp4` | ven. 18/12/2026, 10 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
 | `videos/2026-12-21-noel.mp4` | lun. 21/12/2026, 10 h — Instagram, TikTok, Facebook | Reel 9:16, 1080 × 1920, 17,2 s, musique originale |
