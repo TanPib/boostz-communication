@@ -82,6 +82,8 @@ Ce dépôt est public exprès : Metricool, qui programme les publications, récu
 | `videos/2026-12-17-story-annonce-pride-and-soul.mp4` | jeu. 17/12/2026, 20 h 30 — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
 | `images/2026-12-18-sortie-fb12/` | ven. 18/12/2026, 10 h — Instagram, TikTok, Facebook | carrousel 4:5, 4 JPEG, plus `story.jpg` et sa story vidéo |
 | `videos/2026-12-18-story-sortie-fb12.mp4` | ven. 18/12/2026, 10 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
+| `images/2026-12-18-record-smogo-snap/` | ven. 18/12/2026, 20 h 30 — Instagram, TikTok, Facebook | carrousel 4:5, 6 JPEG, photos de la vente Alt et de Goldin (créditées) |
+| `videos/2026-12-18-story-record-smogo-snap.mp4` | ven. 18/12/2026, 20 h 30 — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
 | `videos/2026-12-21-noel.mp4` | lun. 21/12/2026, 10 h — Instagram, TikTok, Facebook | Reel 9:16, 1080 × 1920, 17,2 s, musique originale |
 | `videos/2026-12-21-story-noel.mp4` | lun. 21/12/2026, 10 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
 | `images/2026-12-24-protege-ta-collection/` | jeu. 24/12/2026, 10 h — Instagram, TikTok, Facebook | carrousel 4:5, 7 JPEG, plus `story.jpg` et sa story vidéo |
