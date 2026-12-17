@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ histoire du Shichifukujin Dragon</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// L'histoire d'une carte, in a Reel (sat. 13/03/2027, 18:00): the Shichifukujin Dragon, the
+// one-of-a-kind Magic card made in 1996 for the opening of the DCI Tournament Center in Tokyo.
+// Copied from histoire-anneau-unique-reel.html (22/01: one card, five beats); the latest Reel of the
+// type, histoire-exodia-reel.html (28/02), shows five cards at once, so the one-card layout fits better.
+// Facts read on 16/12/2026 (pages saved in donnees/pages/hs-*):
+//  - Magic Untapped, « One and done: the story of the only Shichifukujin Dragon in existence »
+//    (Evan Symon, 19/11/2019): a DCI Tournament Center was opening in Tokyo in 1996 and wanted
+//    something unique; Mark Rosewater (design) and Christopher Rush (art, a Japanese-styled dragon)
+//    made it; Shichifukujin are « the seven deities of luck », hence the seven +1/+1 counters;
+//    Rosewater « only had an hour » to find its mechanic; « after an extremely limiting printing
+//    where all but one of the cards was destroyed », the only copy was presented to the center on
+//    its opening day in 1996.
+//  - Bleeding Cool, « Magic: The Gathering Rarities: Japan's Shichifukujin Dragon Card » (Joshua
+//    Nelson, 25/07/2021): made to commemorate the opening of the DCI Tournament Center in Tokyo,
+//    designed by Rosewater, illustrated by Christopher Rush; the center closed on 28/02/2003 and the
+//    card and its art moved to the head office of Hobby Japan, « its current location ».
+//  - MTGGoldfish, « Five MTG promos you didn't know existed »: on display at the Tournament Center
+//    until it closed on 28/02/2003, then moved to the Hobby Japan head office.
+//  - Scryfall (Celebration Cards, pcel 2): {6}{R}{R}{R}, Summon Dragon, 0/0, « When Shichifukujin
+//    Dragon comes into play, put seven +1/+1 counters on it », art by Christopher Rush, 1996.
+//  - Christopher Rush also drew the Black Lotus (Scryfall, lea; the Black Lotus posts of 22/12/2026
+//    and 26/02/2027).
+// No price: the card has never been offered in any public sale we could find (searches of
+// 16/12/2026), so the Reel gives none; it does not claim « never sold » either (no source says so
+// clearly). Image: Scryfall (cards.scryfall.io, PNG 745 x 1040). No photo of any person.
+// Music: Mixkit n° 117, from 1 s (0.95 s of silence at its start).
+window.PUB = '2027-03-13';
+const C = GAMES.magic[1];
+const STEP = 3.8, T0 = 3.2;
+const BEATS = [
+  { k: '1996 · TOKYO', t: 'Un cadeau<br>d’ouverture.', b: 'Un centre de tournois Magic (DCI)<br>ouvre à Tokyo. Pour l’occasion,<br>Wizards crée une carte unique.' },
+  { k: 'LE NOM', t: 'Les sept dieux<br>du bonheur.', b: 'Shichifukujin, ce sont les sept divinités<br>porte-bonheur du Japon. D’où ses sept<br>marqueurs +1/+1&nbsp;: une 0/0 qui arrive en 7/7.' },
+  { k: 'LA RÈGLE', t: 'Inventée<br>en une heure.', b: 'Mark Rosewater n’a qu’une heure pour<br>lui trouver un effet. Le dessin est de<br>Christopher Rush, celui du Black&nbsp;Lotus.' },
+  { k: 'UN SEUL EXEMPLAIRE', t: 'Une seule<br>gardée.', b: 'Selon Magic Untapped, après un tout petit<br>tirage, toutes les copies sauf une sont<br>détruites. Elle est offerte au centre.' },
+  { k: 'EN 2003', t: 'Chez Hobby Japan.', b: 'Exposée au centre jusqu’à sa fermeture,<br>le 28/02/2003, elle rejoint ensuite<br>le siège de la société Hobby Japan.' },
+];
+const beat = (e, i) => {
+  const at = T0 + i * STEP, out = at + STEP - .3;
+  return `<div class="abs lab" ${A(at, out, 0, 'rise')} style="left:0;top:930px;width:1080px;text-align:center;font-size:28px;letter-spacing:7px;color:${C}">${e.k}</div>
+  <div class="abs h" ${A(at + .2, out, 0, 'rise')} style="left:0;top:990px;width:1080px;text-align:center;font-size:84px">${e.t}</div>
+  <div class="abs mut" ${A(at + .8, out, 0, 'rise')} style="left:50px;right:50px;top:1225px;text-align:center;font-weight:600;font-size:40px;line-height:1.35">${e.b}</div>`;
+};
+const END = T0 + BEATS.length * STEP;
+reel(`${ghosts([[920, 140, 80, 6], [60, 300, 80, -8]])}
+  ${reelPath('M-20 1840 C160 1800 300 1890 520 1850 S860 1790 1100 1830')}
+  <div class="abs" ${A(.2, END - .3, 0, 'rise')} style="left:70px;top:130px;display:flex;align-items:center;gap:22px">${emblemDisc('magic', 84)}<div><div class="lab" style="font-size:26px;letter-spacing:6px;color:${C}">MAGIC</div><div class="lab" style="font-size:24px;letter-spacing:5px;color:${VSOFT};margin-top:6px">L’HISTOIRE D’UNE CARTE</div></div></div>
+  ${card('assets/hs-shichifukujin-pcel-2.png', 330, 280, 420, -3, 3, { h: 586, attrs: A(.4, END - .3, -3) })}
+  <div class="abs h" ${A(.9, T0 - .3, 0, 'rise')} style="left:0;top:950px;width:1080px;text-align:center;font-size:104px">Une seule<br><span style="color:${C}">au monde.</span></div>
+  <div class="abs mut" ${A(1.5, T0 - .3, 0, 'rise')} style="left:0;top:1200px;width:1080px;text-align:center;font-weight:600;font-size:40px">Le Shichifukujin Dragon, créé en 1996.</div>
+  ${BEATS.map(beat).join('')}
+  <div class="abs" ${A(T0, END - .3, 0, 'fade')} style="left:70px;right:70px;top:1560px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.45)">Sources&nbsp;: Magic Untapped (19/11/2019), Bleeding Cool (25/07/2021), MTGGoldfish, Scryfall (texte et illustration de la carte), relevé le 16/12/2026. Image&nbsp;: Scryfall. Magic: The Gathering&nbsp;: ©&nbsp;Wizards of the Coast.</div>
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:470px;width:1080px;text-align:center;font-size:88px">Et toi, tu irais<br><span style="color:${C}">la voir&nbsp;?</span></div>
+  <div ${A(END + .5, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, END + 3.6);
+</script></body></html>
