@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ mythe ou réalité peser les boosters</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Mythe ou réalité", Pokémon edition (fri. 02/04/2027, 18:00): « Peser les boosters permet de
+// trouver les cartes rares ». One claim, copied from mythe-premiere-edition.html (20/01/2027).
+// What it explains, never how to do it: no weight figure, no scale, no way to read a pack.
+// Facts:
+// - The practice and its harm, as players described it on the PokéBeach forum, thread
+//   « *Speculation* Pack Weighing Being Countered », 08/02/2016 (donnees/pages/pbf-weigh-127899.html):
+//   « pack weighing is where you take scales and weigh loose packs, as the ultra rare cards weigh
+//   more »; people « weigh and sell on as legit packs, even though they're not legit »; « people
+//   were going into shops and weighing in the selling establishment ».
+// - The counter: in the same thread, from XY BREAKpoint (XY Rupture TURBO in French, out in France
+//   on 06/02/2016, Poképédia, MGG) two code-card designs appear, and a player who weighed them found
+//   « the weights were different »; thread « I've Heard That The Pack Weighing Problem Has Been
+//   Solved », 13/08/2016 (pbf-weigh-134805.html): « Packs from Breakpoint on have different code
+//   cards to prevent weighing » (the post's advice: blisters or an Elite Trainer Box); the same reply
+//   adds « I think that weighing is still possible, but it is definitely much harder », and the first
+//   thread calls it « a rumour, Pokemon have not released any statements »: so the slides say « selon
+//   les joueurs » and « bien plus incertain », never that weighing stopped working in 2016. Players'
+//   observations: The Pokémon Company never announced it (said on the slide). Which code card goes
+//   with which pull is deliberately NOT said.
+// - Today: The Pokémon Company's support page « Que puis-je trouver dans un booster du Jeu de Cartes
+//   à Collectionner Pokémon ? » (support.pokemon.com, French version edited 07/08/2023, read on
+//   17/12/2026, donnees/pages/pks-booster-content-fr.json): « Chaque booster contient 10 cartes :
+//   4 cartes communes, 3 cartes peu communes et 3 cartes brillantes (dont une « rare » ou d'une
+//   rareté supérieure). Chaque booster contient également une carte Énergie et une carte à code »;
+//   « seules les extensions précédant Écarlate et Violet garantissent au moins une carte brillante
+//   inversée par booster » (i.e. the 3 foils come with Scarlet & Violet, 2023).
+// Images: TCGplayer product photos (English packs: XY BREAKpoint sleeved and its four arts, Mega Evolution,
+// Perfect Order, Chaos Rising).
+window.PUB = '2027-04-02';
+const G = 'pokemon', GC = GAMES.pokemon[1];
+const IMG = { xy9: 'assets/myw-pk-xy9-sleeved-detoure.png', xy9set: 'assets/myw-pk-xy9-artbundle-detoure.png', me01: 'assets/myw-pk-me01-pack-detoure.png', me03: 'assets/myw-pk-me03-pack-detoure.png', me04: 'assets/myw-pk-me04-pack-detoure.png' };
+const SRC_IMG = 'Photos&nbsp;: TCGplayer (boosters anglais). Pokémon&nbsp;: ©&nbsp;Pokémon / Nintendo / Creatures / GAME&nbsp;FREAK.';
+// A booster pack photo: the TCGplayer images are the pack itself, full bleed (547 x 1000).
+const pack = (img, x, y, w, r, z = 2) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg);z-index:${z}"><img src="${img}" style="display:block;width:100%;filter:drop-shadow(14px 16px 0 rgba(5,4,10,.85)) drop-shadow(0 26px 34px rgba(0,0,0,.55))"></div>`;
+const verdict = (real, x, y, r) => `<div class="abs" style="left:${x}px;top:${y}px;padding:14px 30px;background:${real ? DONE : PINK};border:6px solid ${INK};border-radius:28px;box-shadow:12px 12px 0 ${SHADOW};transform:rotate(${r}deg);z-index:6"><div class="h" style="font-size:66px;color:${DARK};white-space:nowrap;letter-spacing:0">${real ? 'RÉALITÉ' : 'MYTHE'}</div></div>`;
+const box = (x, y, w, h, kick, text, fill = GC, r = 1.5) => st(x, y, w, h, `<div style="padding:24px 30px;color:${DARK}"><div class="lab" style="font-size:20px;letter-spacing:3px">${kick}</div><div class="ui" style="font-size:28px;line-height:1.3;margin-top:10px">${text}</div></div>`, { fill, r, z: 3 });
+const FORUM = 'forum PokéBeach, constats de joueurs';
+
+carousel([
+  ['1-couverture', `${ghosts([[60, 1000, 60, -6], [960, 1010, 60, 8]])}${track(0, 1170, .3)}${head('MYTHE OU RÉALITÉ ?', G, 'Peser les boosters')}
+    ${pack(IMG.me01, 150, 190, 250, -9, 2)}${pack(IMG.me04, 415, 170, 250, 0, 3)}${pack(IMG.me03, 680, 190, 250, 9, 2)}
+    ${disc(450, 520, 180, VIOLET, `<div class="h" style="font-size:120px;color:#fff;line-height:1">?</div>`, -8)}
+    <div class="abs h" style="left:70px;top:740px;width:940px;text-align:center;font-size:68px;line-height:1.08">«&nbsp;Peser les boosters permet<br><span style="color:${GC}">de trouver les cartes rares.&nbsp;»</span></div>
+    <div class="abs mut" style="left:0;top:930px;width:1080px;text-align:center;font-weight:600;font-size:36px">Vrai ou faux&nbsp;? La réponse, sources à l’appui.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ['2-lidee', `${track(1, 1180, .25)}${head('L’IDÉE', G, 'Mythe ou réalité ?')}
+    <div class="abs h" style="left:70px;top:170px;width:940px;font-size:84px">D’où vient<br>cette idée&nbsp;?</div>
+    ${pack(IMG.xy9, 90, 410, 320, -4)}
+    <div class="abs ui" style="left:480px;top:430px;width:530px;font-size:32px;line-height:1.38">Une carte ultra rare pèse <b>un tout petit peu plus</b> qu’une carte simple. Des joueurs le racontent en 2016&nbsp;: certains pesaient les boosters vendus à l’unité pour garder les plus lourds.</div>
+    ${box(480, 800, 530, 230, 'LE PROBLÈME', 'Les boosters restants étaient revendus comme intacts, alors qu’ils avaient été triés.', PINK)}
+    ${src(`Source&nbsp;: ${FORUM}, fil «&nbsp;Pack Weighing Being Countered&nbsp;», 08/02/2016. Sur la photo&nbsp;: un booster anglais XY BREAKpoint (XY Rupture TURBO en français) sous blister, sorti en février 2016. ${SRC_IMG}`)}`],
+  ['3-la-parade', `${track(2, 1180, .25)}${head('LA PARADE · 2016', G, 'Mythe ou réalité ?')}
+    <div class="abs h" style="left:70px;top:170px;width:940px;font-size:76px">La parade,<br><span style="color:${GC}">selon les joueurs.</span></div>
+    ${pack(IMG.xy9set, 60, 440, 500, -3, 2)}
+    <div class="abs ui" style="left:600px;top:430px;width:410px;font-size:31px;line-height:1.38">Avec XY Rupture TURBO (février 2016), des joueurs repèrent deux modèles de carte à code, <b>de poids différents</b>&nbsp;: de quoi rendre la pesée bien plus incertaine.</div>
+    ${box(600, 790, 410, 250, 'À SAVOIR', 'Pokémon ne l’a jamais confirmé&nbsp;: c’est un constat de joueurs, pas une annonce.')}
+    ${src(`Sources&nbsp;: ${FORUM}, 08/02/2016 et 13/08/2016 («&nbsp;Packs from Breakpoint on have different code cards to prevent weighing&nbsp;»). Sur la photo&nbsp;: les quatre illustrations des boosters anglais XY BREAKpoint. ${SRC_IMG}`)}`],
+  ['4-aujourdhui', `${ghosts([[950, 300, 60, 8]])}${track(3, 1180, .25)}${head('AUJOURD’HUI', G, 'Mythe ou réalité ?')}
+    <div class="abs h" style="left:70px;top:170px;width:940px;font-size:76px">3 cartes brillantes<br><span style="color:${GC}">dans chaque booster.</span></div>
+    ${pack(IMG.me04, 80, 420, 300, -4)}
+    <div class="abs ui" style="left:450px;top:420px;width:560px;font-size:31px;line-height:1.36">D’après Pokémon, chaque booster contient <b>10&nbsp;cartes</b>&nbsp;: 4&nbsp;communes, 3&nbsp;peu communes et <b>3&nbsp;brillantes</b>, dont une rare ou mieux. Plus une carte Énergie et une carte à code.</div>
+    ${box(450, 790, 560, 240, 'DEPUIS ÉCARLATE ET VIOLET (2023)', 'La rare (ou mieux) est toujours l’une des 3&nbsp;brillantes&nbsp;: fini les boosters «&nbsp;sans rare brillante&nbsp;» à&nbsp;écarter.')}
+    ${src(`Source&nbsp;: Pokémon, page d’assistance «&nbsp;Que puis-je trouver dans un booster du Jeu de Cartes à Collectionner Pokémon&nbsp;?&nbsp;» (support.pokemon.com), relevée le 17/12/2026. Sur la photo&nbsp;: un booster anglais de la série Méga-Évolution (2026). ${SRC_IMG}`)}`],
+  ['5-injuste', `${ghosts([[90, 1055, 60, -6]])}${track(4, 1180, .25)}${head('ET SURTOUT…', G, 'Mythe ou réalité ?')}
+    <div class="abs h" style="left:70px;top:170px;width:940px;font-size:76px">Peser, c’est prendre<br><span style="color:${GC}">la chance des autres.</span></div>
+    <div class="abs ui" style="left:70px;top:420px;width:560px;font-size:32px;line-height:1.4">Celui qui pèse garde les boosters qu’il croit bons. Le client suivant paie <b>le même prix</b> pour ceux qui restent.<br><br>Et revendre un booster trié comme «&nbsp;intact&nbsp;», c’est <b>tromper l’acheteur</b>.</div>
+    ${pack(IMG.me03, 730, 410, 240, 5)}
+    ${box(70, 880, 940, 150, 'POUR ÊTRE TRANQUILLE', 'Les boosters sous blister, en coffret, ou une boîte entière achetée scellée.', DONE, -1)}
+    ${src(`Sources&nbsp;: ${FORUM} (08/02/2016 et 13/08/2016, conseil des blisters et des coffrets). Sur la photo&nbsp;: un booster anglais de la série Méga-Évolution (2026). ${SRC_IMG}`)}`],
+  ['6-verdict', `${ghosts([[90, 160, 70, -6], [950, 150, 70, 8]])}${track(5, 1200, .5)}${head('LE VERDICT', G, 'Mythe ou réalité ?')}
+    ${verdict(false, 330, 160, -3)}
+    <div class="abs" style="left:90px;top:330px;width:900px;text-align:center;font-weight:600;font-size:36px;line-height:1.36;color:rgba(245,242,251,.88)">D’après les joueurs, ça a pu marcher <b class="ui" style="color:#fff">avant&nbsp;2016</b>.<br>Depuis, c’est bien plus incertain,<br>et aujourd’hui la rare est toujours <b class="ui" style="color:#fff">brillante</b>.<br>Et peser en magasin, c’est injuste pour les autres.</div>
+    ${st(95, 650, 890, 120, `<div class="ui" style="display:flex;align-items:center;justify-content:center;height:100%;text-align:center;font-size:30px;padding:0 28px;white-space:nowrap;color:${DARK}">Et toi, plutôt boosters à l’unité ou en&nbsp;coffret&nbsp;?</div>`, { fill: GC, r: -2, z: 3 })}
+    ${closing(870, 96)}`],
+]);
+</script></body></html>

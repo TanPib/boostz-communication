@@ -32,7 +32,8 @@ const W = 520, H = 758, IW = W - 16, IH = H - 16, X = (1080 - W) / 2, Y = 500, [
 // The source line names what identifies the card (set, number, artist, price):
 // it only appears with the reveal and stays to the end (control, 16/12).
 const ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
-reel(`${ghosts([[70, 760, 80, -8], [940, 980, 70, 7]])}
+// The drifting ghost outlines fade out before the end text, as on Tortank and Ahsoka (control, 17/12).
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[70, 760, 80, -8], [940, 980, 70, 7]])}</div>
   <div class="abs lab" style="left:0;top:140px;width:1080px;text-align:center;font-size:28px;color:${VSOFT}" ${A(0, END, 0, 'fade')}>ZOOM MYSTÈRE · 5 ÉTAPES</div>
   <div class="abs h" style="left:0;top:190px;width:1080px;text-align:center;font-size:100px" ${A(0, END, 0, 'rise')}>Tu la trouves<br><span style="color:${GC}">à quelle étape&nbsp;?</span></div>
   <div class="abs" style="left:${X}px;top:${Y}px;width:${W}px;height:${H}px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};background:#000;z-index:3" ${A(.2, END, 0, 'fade')}>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ guide des scellés Dragon Ball Fusion World</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// "Le guide des produits scellés" (type 21), Dragon Ball Super Card Game Fusion World, English
+// edition (thu. 01/04/2027, 18:00). Copied from guide-scelles-pokemon-japon.html (products cut
+// out with outils/detoure.py, no white box).
+// BoostZ catalogues Dragon Ball Masters, not Fusion World: nothing here says the app tracks these
+// products. The prices are our own TCGplayer record.
+// Facts, read on the official site dbs-cardgame.com/fw/en on 17/12/2026 (pages saved in
+// donnees/pages/dbsfw-p-*.html and dbsfw-products-list.html):
+// - BOOSTER PACK -BRIGHTNESS OF HOPE- [FB11]: released 16/10/2026, MSRP 4.99 USD, 123 card types,
+//   « Contents: 12 cards » (products/01_422.html).
+// - The box: 24 packs, printed on the box (« 12 CARDS PER PACK / 24 PACKS PER BOX », TCGplayer photo;
+//   Miniature Market and ToyWiz list the English box as 24 packs too); 24 x 12 = 288.
+// - STARTER DECK EX THE PHASE OF EVOLUTION [FS11]: released 13/03/2026, MSRP 23.99 USD; contents
+//   « Ready-to-play 51-card deck x1, Energy Marker set x1, Playsheet/Rule Manual x1, Bonus Pack x1,
+//   Promotion code for the digital version x1 » (products/02_229.html). FS13 and FS14 (the latest
+//   starter decks): 22/01/2027, MSRP 15.99 USD (products/01_478.html and the products list).
+// - MANGA BOOSTER 02 [SB02]: released 14/11/2025, MSRP 5.99 USD, « 12 cards + 1 promotion code for
+//   the digital version per pack », « The gorgeous Alt-Art ver. cards are illustrated by Akira
+//   Toriyama himself »; « Alt-Art ver. cards also feature Akira Toriyama's manga illustrations » (products/01_259.html):
+//   he died in March 2024, so the slide says « tirées du manga d'Akira Toriyama ».
+// - STORY BOOSTER 01 [ST01]: released 21/08/2026, MSRP 5.99 USD, 85 card types, 12 cards; « Each of
+//   the 36 Common cards is available in a Dragon Ball-themed holographic foil version », « For the
+//   first time » (products/01_401.html). Its « 85 types » may count its 12 energy markers (SB02's
+//   132 types do count 21 markers): not quoted. FB11's 123 = 5 leaders, 40 C, 35 UC, 25 R, 15 SR,
+//   3 SCR; the alt-art versions come on top (« Every Leader and SR card also gets an alt-art version »).
+// Prices: TCGplayer market price, English edition, our sealed record of 16/12/2026
+// (donnees/scelles/2026-12-16.json, built 15/12 20:10 UTC; products 695729, 695727, 670177,
+// 647783, 647779, 692398, 692391), converted with the ECB rate of 15/12/2026 (eurDu), to the cent.
+// To check again on 31/03/2027.
+// Photos: TCGplayer product images (1000 px, the two single packs 500 px), cut out.
+window.PUB = '2027-04-01';
+const DAY = '2026-12-15';
+const DB = GAMES.dragonball[1];
+const SUB = 'Le scellé Fusion World';
+const cut = (img) => img.replace(/\.\w+$/, '-detoure.png');
+const shot = (img, x, y, w, h, r, z = 1) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;z-index:${z};display:flex;align-items:center;justify-content:center">
+  <div style="position:relative;display:flex;transform:rotate(${r}deg)">
+    <div class="abs" style="left:-22%;top:-16%;right:-22%;bottom:-16%;background:radial-gradient(closest-side,${DB}66,${DB}22 60%,transparent);filter:blur(8px)"></div>
+    <img src="assets/${cut(img)}" style="position:relative;display:block;max-width:${w}px;max-height:${h}px;filter:drop-shadow(14px 16px 0 rgba(5,4,10,.85)) drop-shadow(0 26px 34px rgba(0,0,0,.55))"></div></div>`;
+const price = (usdv) => eur(eurDu(usdv, DAY));
+const [RATE_DAY] = tauxDu(DAY);
+const RATE_FR = RATE_DAY.split('-').reverse().join('/');
+const usdFr = (v) => v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + '&nbsp;$';
+const SRC_PRICE_OF = (...v) => `Prix&nbsp;: TCGplayer, prix du marché, édition anglaise, relevé du 16/12/2026&nbsp;: ${v.map(usdFr).join(', ')} convertis au taux BCE du ${RATE_FR}.`;
+const SRC_END = 'Photos&nbsp;: TCGplayer. Dragon Ball&nbsp;: ©&nbsp;Bird Studio / Shueisha, Toei Animation, Bandai.';
+const msrp = (v) => `${usdFr(v)} (${price(v)})`;
+const sticker = (usdv, label, x = 250, w = 580, r = 1.5, y = 1068) => st(x, y, w, 100, `<div style="height:100%;display:flex;align-items:center;justify-content:center;gap:16px;color:${DARK}"><span class="h" style="font-size:54px;white-space:nowrap">${price(usdv)}</span><span class="ui" style="font-size:24px;line-height:1.15">${label},<br>édition anglaise</span></div>`, { fill: DB, r, z: 4 });
+const fact = (big, label, top) => `<div style="margin-top:${top}px"><span class="h" style="font-size:64px;color:${DB}">${big}</span><span class="ui" style="font-size:32px;margin-left:14px">${label}</span></div>`;
+carousel([
+  ['1-couverture', `${ghosts([[60, 1000, 80, -6], [940, 990, 70, 8]])}${track(0, 1180, .4)}${head('LE GUIDE · DRAGON BALL', 'dragonball', 'Les produits scellés')}
+    ${shot('gsdb-fb11-pack.jpg', 60, 190, 290, 440, -7, 3)}${shot('gsdb-fb11-box.jpg', 320, 220, 440, 400, 1, 4)}${shot('gsdb-sb02-pack.jpg', 730, 190, 290, 440, 7, 3)}
+    <div class="abs h" style="left:0;top:660px;width:1080px;text-align:center;font-size:92px">Le scellé Fusion World,<br><span style="color:${DB}">c’est quoi&nbsp;?</span></div>
+    <div class="abs mut" style="left:0;top:920px;width:1080px;text-align:center;font-weight:600;font-size:36px">Booster, boîte, deck, boosters spéciaux&nbsp;:<br>ce qu’il y a dedans et ce que ça vaut (en VO).</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ['2-booster', `${track(1, 335, .1)}${head('LE BOOSTER', 'dragonball', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:96px;white-space:nowrap">Le booster</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${DB}">Brightness of Hope (FB11) · en anglais</div>
+    ${shot('gsdb-fb11-pack.jpg', 80, 350, 380, 690, -3)}
+    <div class="abs" style="left:520px;top:390px;width:500px">
+      ${fact('12', 'cartes par booster', 0)}
+      ${fact('123', 'cartes dans le set,', 30)}<div class="ui" style="font-size:32px;line-height:1.3">sans compter leurs versions alternatives</div>
+      <div class="ui" style="font-size:31px;line-height:1.35;margin-top:34px">Sorti le 16/10/2026.<br>Prix conseillé aux États-Unis&nbsp;:<br>${msrp(4.99)}.</div></div>
+    ${sticker(7.32, 'le booster')}
+    ${src(`Contenu, date et prix conseillé&nbsp;: dbs-cardgame.com (site officiel de Bandai), relevé le 17/12/2026. Prix du booster&nbsp;: TCGplayer, prix du marché, édition anglaise, relevé du 16/12/2026. Dollars convertis au taux BCE du ${RATE_FR} (4,99&nbsp;$ et 7,32&nbsp;$). ${SRC_END}`)}`],
+  ['3-boite', `${track(2, 335, .1)}${head('LA BOÎTE', 'dragonball', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:96px;white-space:nowrap">24 boosters</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${DB}">La boîte de Brightness of Hope (FB11)</div>
+    ${shot('gsdb-fb11-box.jpg', 170, 360, 740, 520, -2)}
+    <div class="abs ui" style="z-index:5;left:70px;right:70px;top:905px;font-size:40px;line-height:1.28;text-align:center">24 boosters de 12 cartes&nbsp;:<br><span style="color:${DB}">288 cartes</span> dans la boîte.</div>
+    ${sticker(183.24, 'la boîte')}
+    ${src(`Nombre de boosters&nbsp;: imprimé sur la boîte («&nbsp;12 cards per pack, 24 packs per box&nbsp;»). ${SRC_PRICE_OF(183.24)} ${SRC_END}`)}`],
+  ['4-deck', `${track(3, 335, .1)}${head('LE DECK', 'dragonball', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:96px;white-space:nowrap">Le deck prêt à jouer</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${DB}">Starter Deck EX The Phase of Evolution (FS11)</div>
+    ${shot('gsdb-fs11-deck.jpg', 60, 350, 440, 560, -3)}
+    <div class="abs ui" style="left:540px;top:380px;width:480px;font-size:33px;line-height:1.3">
+      <div>1 deck de <span style="color:${DB}">51 cartes</span>,<br>prêt à jouer</div>
+      <div style="margin-top:20px">1 lot de marqueurs<br>d’énergie</div>
+      <div style="margin-top:20px">1 feuille de jeu<br>et ses règles</div>
+      <div style="margin-top:20px">1 booster bonus</div>
+      <div style="margin-top:20px">1 code pour la version<br>numérique</div></div>
+    <div class="abs ui" style="z-index:5;left:70px;right:70px;top:915px;font-size:30px;line-height:1.35;text-align:center">Sorti le 13/03/2026.<br>Prix conseillé aux États-Unis&nbsp;: ${msrp(23.99)}.<br><span style="color:${DB}">FS13 et FS14 sont sortis le 22/01/2027, à ${msrp(15.99)}.</span></div>
+    ${sticker(44.38, 'le deck', 250, 580, 1.5, 1068)}
+    ${src(`Contenu, dates et prix conseillés&nbsp;: dbs-cardgame.com, relevé le 17/12/2026. Prix du deck&nbsp;: TCGplayer, prix du marché, édition anglaise, relevé du 16/12/2026. Dollars convertis au taux BCE du ${RATE_FR} (23,99&nbsp;$, 15,99&nbsp;$ et 44,38&nbsp;$). ${SRC_END}`)}`],
+  ['5-manga-booster', `${track(4, 335, .1)}${head('LE MANGA BOOSTER', 'dragonball', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:96px;white-space:nowrap">Manga Booster</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${DB}">Manga Booster 02 (SB02) · en anglais</div>
+    ${shot('gsdb-sb02-pack.jpg', 60, 350, 300, 520, -4, 2)}${shot('gsdb-sb02-box.jpg', 290, 420, 330, 440, 3, 3)}
+    <div class="abs" style="left:650px;top:380px;width:380px">
+      ${fact('12', 'cartes', 0)}
+      <div class="ui" style="font-size:29px;line-height:1.32;margin-top:18px">et 1 code pour la version numérique par booster.</div>
+      <div class="ui" style="font-size:29px;line-height:1.32;margin-top:24px">Des versions alternatives tirées du manga d’<span style="color:${DB}">Akira&nbsp;Toriyama</span>.</div>
+      <div class="mut" style="font-weight:600;font-size:25px;line-height:1.3;margin-top:20px">Sorti le 14/11/2025.<br>Prix conseillé aux États-Unis&nbsp;:<br>${msrp(5.99)}.</div></div>
+    ${sticker(37.85, 'le booster', 70, 450, -1.5, 990)}${sticker(719.30, 'la boîte', 560, 450, 1.5, 990)}
+    ${src(`Contenu, date et prix conseillé&nbsp;: dbs-cardgame.com, relevé le 17/12/2026. Prix&nbsp;: TCGplayer, prix du marché, édition anglaise, relevé du 16/12/2026&nbsp;: 37,85&nbsp;$ et 719,30&nbsp;$ (prix conseillé 5,99&nbsp;$) convertis au taux BCE du ${RATE_FR}. ${SRC_END}`)}`],
+  ['6-story-booster', `${track(5, 335, .1)}${head('LE STORY BOOSTER', 'dragonball', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:96px;white-space:nowrap">Story Booster</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${DB}">Story Booster 01 (ST01) · en anglais</div>
+    ${shot('gsdb-st01-pack.jpg', 60, 350, 300, 520, -4, 2)}${shot('gsdb-st01-box.jpg', 290, 420, 330, 440, 3, 3)}
+    <div class="abs" style="left:650px;top:380px;width:380px">
+      ${fact('12', 'cartes', 0)}
+      <div class="ui" style="font-size:29px;line-height:1.32;margin-top:24px">Une première&nbsp;: une finition brillante aux motifs Dragon Ball, pour chacune des <span style="color:${DB}">36 communes</span>.</div>
+      <div class="mut" style="font-weight:600;font-size:25px;line-height:1.3;margin-top:20px">Sorti le 21/08/2026.<br>Prix conseillé aux États-Unis&nbsp;:<br>${msrp(5.99)}.</div></div>
+    ${sticker(19.43, 'le booster', 70, 450, -1.5, 990)}${sticker(240.06, 'la boîte', 560, 450, 1.5, 990)}
+    ${src(`Contenu, date et prix conseillé&nbsp;: dbs-cardgame.com, relevé le 17/12/2026. Prix&nbsp;: TCGplayer, prix du marché, édition anglaise, relevé du 16/12/2026&nbsp;: 19,43&nbsp;$ et 240,06&nbsp;$ (prix conseillé 5,99&nbsp;$) convertis au taux BCE du ${RATE_FR}. ${SRC_END}`)}`],
+  ['7-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [110, 1050, 70, 4], [920, 1040, 80, -6]])}${track(6, 1200, .6)}${head('ET TOI ?', 'dragonball', 'Le guide des produits scellés')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:92px">Booster ou deck&nbsp;:<br><span style="color:${DB}">tu commences par quoi&nbsp;?</span></div>
+    ${shot('gsdb-fb11-pack.jpg', 280, 450, 220, 320, -8, 2)}${shot('gsdb-fs11-deck.jpg', 560, 450, 260, 320, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>

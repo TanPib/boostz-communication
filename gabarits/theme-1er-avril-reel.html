@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ 1er avril</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// Thème (type 16), Reel (thu. 01/04/2027, 10:00): 1er avril, the official joke cards. Copied from
+// theme-swu-3-ans-reel.html (08/03/2027): an intro, five beats, the end. Two games: yellow (SUN).
+// Facts (Scryfall JSON saved in donnees/pages/scry-*.json, read on 17/12/2026):
+// - Unglued (UGL), released 11/08/1998, the first « Un- » set; Blacker Lotus (UGL 70, art
+//   Christopher Rush, silver border): « Tear Blacker Lotus into pieces. Add four mana of any one
+//   color » (printed text on the scan).
+// - Unhinged (UNH), 19/11/2004: Gleemax (UNH 121, art Richard Thomas), mana cost {1000000}
+//   (printed « 1.000.000 »).
+// - Unstable (UST), 08/12/2017: Half-Kitten, Half- (UST 9, art Andrea Radeck), an Augment card:
+//   « Reveal this card from your hand: Combine it with target host ».
+// - Unfinity (UNF), 07/10/2022: « our fourth Un- set originally slated for April 1, 2022, will be
+//   delayed » (Wizards of the Coast, « Unfinity Release Date Change », 21/01/2022, saved in
+//   donnees/pages/mtg-unf-delay.html). Comet, Stellar Pup (UNF 166, art Jeff Miracola).
+// - Silver border = not tournament-legal; from Unfinity the acorn symbol replaces it, and
+//   Unfinity's other cards (« eternal cards ») are legal in Commander, Legacy and Vintage (Unfinity
+//   release notes, magic.wizards.com, saved in donnees/pages/mtg-unf-notes.html). Comet is one of
+//   those: Scryfall gives it the oval stamp and « legal » in Vintage.
+// - Imakuni ? (Pokémon): first a glossy promo in the September 1997 issue of CoroCoro Comic
+//   (released 15/08/1997, Japan, Bulbapedia « Imakuni? (CoroCoro promo) »); reprinted as Supporter
+//   63/83 of Générations (2016); French text « Votre Pokémon Actif est maintenant Confus. » (TCGdex,
+//   donnees/pages/tcgdex-fr-g1-63.json, and the scan): your own Active Pokémon.
+// No price: the app's catalogue has no card of the Un- sets.
+// Scans: Scryfall PNG (745 x 1040, English: the Un- sets were never printed in French), TCGdex
+// (600 x 825, French). Music: Mixkit n° 138.
+window.PUB = '2027-04-01';
+const C = SUN;
+const STEP = 3.8, T0 = 3.4;
+const mcard = (img, x, y, w, r, attrs) => card(img, x, y, w, r, 3, { h: Math.round(w * 1040 / 745), attrs });
+const pkcard = (img, x, y, w, r, attrs) => card(img, x, y, w, r, 3, { h: Math.round(w * 825 / 600), attrs });
+const BEATS = [
+  { k: 'UNGLUED · 1998 · MAGIC', t: 'Une carte<br>à déchirer.', b: 'Blacker Lotus&nbsp;: tu la déchires, tu gagnes 4 manas.<br>Bord argenté&nbsp;: interdite en tournoi.',
+    v: (a, o) => mcard('assets/avr-mg-blacker-lotus.png', 330, 250, 420, -3, A(a, o, -3)) },
+  { k: 'UNHINGED · 2004 · MAGIC', t: 'Elle coûte<br>1&nbsp;000&nbsp;000 de manas.', b: 'Gleemax. Et ce n’est pas<br>une faute de frappe.',
+    v: (a, o) => mcard('assets/avr-mg-gleemax.png', 330, 250, 420, 3, A(a, o, 3)) },
+  { k: 'UNSTABLE · 2017 · MAGIC', t: 'Une moitié<br>de chaton.', b: 'Half-Kitten, Half-&nbsp;: elle s’assemble<br>avec une créature «&nbsp;hôte&nbsp;».',
+    v: (a, o) => mcard('assets/avr-mg-half-kitten.png', 330, 250, 420, -3, A(a, o, -3)) },
+  { k: 'UNFINITY · MAGIC', t: 'Prévu pour<br>le 1er avril 2022…', b: '…le 4e set «&nbsp;Un-&nbsp;» est sorti le 7 octobre,<br>retardé par des soucis d’approvisionnement.',
+    v: (a, o) => mcard('assets/avr-mg-comet.png', 330, 250, 420, 3, A(a, o, 3)) },
+  { k: 'IMAKUNI ? · POKÉMON', t: 'Elle rend<br>ton Pokémon Confus.', b: 'Ton propre Pokémon&nbsp;! Promo japonaise de 1997,<br>rééditée dans Générations en 2016.',
+    v: (a, o) => pkcard('assets/avr-pk-imakuni-fr.png', 330, 250, 420, -3, A(a, o, -3)) },
+];
+const beat = (e, i) => {
+  const at = T0 + i * STEP, out = at + STEP - .3;
+  return `${e.v(at, out)}
+  <div class="abs lab" ${A(at, out, 0, 'rise')} style="left:0;top:930px;width:1080px;text-align:center;font-size:28px;letter-spacing:7px;color:${C}">${e.k}</div>
+  <div class="abs h" ${A(at + .2, out, 0, 'rise')} style="left:0;top:985px;width:1080px;text-align:center;font-size:84px">${e.t}</div>
+  <div class="abs mut" ${A(at + .8, out, 0, 'rise')} style="left:60px;right:60px;top:1225px;text-align:center;font-weight:600;font-size:40px;line-height:1.35">${e.b}</div>`;
+};
+const END = T0 + BEATS.length * STEP;
+reel(`${ghosts([[920, 150, 80, 6], [60, 320, 80, -8]])}
+  ${reelPath('M-20 1840 C160 1800 300 1890 520 1850 S860 1790 1100 1830')}
+  <div class="abs" ${A(.2, END - .3, 0, 'rise')} style="left:70px;top:130px;display:flex;align-items:center;gap:22px">${emblemDisc('magic', 84)}${emblemDisc('pokemon', 84)}<div><div class="lab" style="font-size:26px;letter-spacing:6px;color:${C}">1ER AVRIL</div><div class="lab" style="font-size:24px;letter-spacing:5px;color:${VSOFT};margin-top:6px">LES CARTES-BLAGUES OFFICIELLES</div></div></div>
+  ${mcard('assets/avr-mg-blacker-lotus.png', 170, 330, 360, -6, A(.3, T0 - .3, -6))}${pkcard('assets/avr-pk-imakuni-fr.png', 550, 340, 360, 6, A(.5, T0 - .3, 6))}
+  <div class="abs h" ${A(.8, T0 - .3, 0, 'rise')} style="left:0;top:1000px;width:1080px;text-align:center;font-size:92px">1er avril&nbsp;:<br><span style="color:${C}">ces cartes sont<br>de vraies blagues.</span></div>
+  ${BEATS.map(beat).join('')}
+  <div class="abs" ${A(.3, END - .3, 0, 'fade')} style="left:70px;right:70px;top:1590px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.45)">Sources&nbsp;: Scryfall (cartes et dates), Wizards of the Coast («&nbsp;Unfinity Release Date Change&nbsp;», 21/01/2022, et notes de sortie d’Unfinity), Bulbapedia et TCGdex (Imakuni&nbsp;?). Images&nbsp;: Scryfall, TCGdex. Magic&nbsp;: ©&nbsp;Wizards of the Coast. Pokémon&nbsp;: ©&nbsp;Pokémon / Nintendo / Creatures / GAME&nbsp;FREAK.</div>
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:470px;width:1080px;text-align:center;font-size:88px">Et toi, tu jouerais<br><span style="color:${C}">laquelle&nbsp;?</span></div>
+  <div ${A(END + .5, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, END + 3.6);
+</script></body></html>
