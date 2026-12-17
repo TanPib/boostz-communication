@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ pub avant d'échanger</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-04-25';
+// Pub BoostZ (sun. 25/04/2027, 18:00): « Avant d'échanger, regarde la cote des deux côtés ».
+// Copied from pub-cote-avant-ouvrir-reel.html (18/02), the latest Reel of the type.
+// The exchange as the app does it (TanPib/boostz-mobile at b7765cc7, read on 17/12/2026):
+// - exchanges between members are for 18 and over (wiki echanges.js « fiche-objet-propose »:
+//   before 18, a « Réservé aux 18 ans et + » banner replaces the button; the age screen of
+//   release 2026-09-13-2 lists « Échanger » under « Réservé aux 18 ans et + »);
+// - the proposal screen's scale: « Tu demandes X € » / « Tu proposes Y € »
+//   (components/exchange/TradeScale.js); its verdict from lib/exchangeStatus.js tradeBalance:
+//   tolerance max(1,50 €, 15 % of what is asked); « Il manque » = asked - tolerance - offered;
+//   « Équilibrée » within the tolerance; it never blocks sending (wiki « balance-de-lechange »).
+// The two trades are worked with those rules on the app's real cotes:
+// - asked: Maléfique, Maîtresse du Mal, enchantée 209/204 (Lorcana, Les Terres d'Encres)
+//   64,93 €; offered: Rey, Skywalker 149 (Star Wars Unlimited, Sans Foi Ni Loi, standard)
+//   14,81 €: tolerance 9,74 €, 64,93 - 9,7395 - 14,81 = 40,3805 -> « Il manque 40,38 € »
+//   (diff -50,12 €, label « Légère »);
+// - offered instead: Le Seigneur des Ténèbres, Monarque maléfique, enchantée 226/204 (Lorcana,
+//   Lueurs dans les Profondeurs) 71,38 €: diff +6,45 € <= 9,74 € -> « Équilibrée ».
+// Cotes: the BoostZ database (CardPrice, language '', TCGplayer market price of the English card
+// via tcgcsv, read on 17/12/2026): Maléfique 69,50 $ and Seigneur des Ténèbres 76,40 $ (updated
+// 17/12, ECB rate of 16/12, 0,93423), Rey 15,90 $ (updated 15/12, ECB rate of 15/12, 0,93171).
+// The dashed path sits 45 px lower than in the template: the five-line source line ended on it
+// (control of 17/12/2026).
+// Rey keeps the 15/12 rate: its TCGplayer price is dated 15/12 (priceUpdatedAt) and the app's
+// 14,81 € is 15,90 $ at that day's rate; the source lines say which rate goes with which cote.
+// They age: refreshed the day before (rafraichir), with both verdicts recomputed.
+// Scans: Ravensburger (French, 1468 x 2048) and starwarsunlimited.com (French, 716 x 1000).
+// Captures (real, beta, the app's release notes, boostz-mobile/mobile/assets/releases/):
+// 2026-09-13-2-echange18.jpg (a card's sheet: « Échange 18+ » and « Créer une alerte ») and
+// 2026-10-05-echange.jpg (an exchange's conversation), copied to shots/app-fiche-echange18.jpg
+// and shots/app-echange-conversation.jpg. No screen of the scale itself exists as a capture: the
+// scale is drawn in stickers and said « d'après les règles de l'appli ».
+const C1 = GAMES.lorcana[1], RED = '#F0899A', GREEN = '#5FD3A3';
+const ASK = 64.93, OFF1 = 14.81, OFF2 = 71.38;
+const tol = Math.max(1.5, ASK * .15), MISS = Math.round((ASK - tol - OFF1) * 100) / 100, GAP = Math.round((OFF2 - ASK) * 100) / 100;
+const center = (top, size, html, at, out, kind = 'rise') => `<div class="abs h" ${A(at, out, 0, kind)} style="left:60px;right:60px;top:${top}px;text-align:center;font-size:${size}px;z-index:5;line-height:1.08">${html}</div>`;
+const kick = (text, at, out, color = PINK) => `<div class="abs lab" ${A(at, out, 0, 'fade')} style="left:0;top:250px;width:1080px;text-align:center;font-size:30px;letter-spacing:8px;color:${color}">${text}</div>`;
+const tag = (x, y, w, text, fill, r, at, out, size = 64, h = 130) => st(x, y, w, h, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:${size}px;color:${DARK};white-space:nowrap">${text}</div>`, { fill, r, z: 7, attrs: A(at, out, r) });
+const side = (x, top, label, at, out) => `<div class="abs lab" ${A(at, out, 0, 'fade')} style="left:${x}px;top:${top}px;width:420px;text-align:center;font-size:28px;letter-spacing:6px;color:${VSOFT};z-index:6">${label}</div>`;
+const shot = (file, iw, ih, x, y, w, r, at, out, z = 5) => `<div class="abs" ${A(at, out, r)} style="left:${x}px;top:${y}px;width:${w}px;height:${Math.round(w * ih / iw)}px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};z-index:${z};background:#0B0812"><img src="shots/${file}" style="width:100%;height:100%;display:block;object-fit:cover"></div>`;
+const lc = (f, x, y, w, r, attrs, z = 3) => card(`assets/${f}`, x, y, w, r, z, { h: Math.round(w * 2048 / 1468), attrs });
+const B1 = .3, B2 = 3.4, B3 = 7.6, B4 = 11.6, END = 15.8;
+reel(`${ghosts([[60, 160, 90, -8], [930, 200, 80, 6]])}
+  ${reelPath('M-20 1885 C160 1835 300 1925 520 1890 S860 1830 1100 1865')}
+  ${kick('AVANT D’ÉCHANGER', .1, B4 - .2)}
+  ${center(320, 92, 'Sa Maléfique<br><span style="color:' + C1 + '">te fait envie&nbsp;?</span>', B1, B2 - .1)}
+  ${side(80, 590, 'TU DEMANDES', B1 + .4, B4 - .2)}${side(580, 590, 'TU PROPOSES', B2, B4 - .2)}
+  ${lc('ech-malefique-209.jpg', 120, 650, 340, -4, A(B1 + .4, B4 - .2, -4))}
+  ${tag(130, 1150, 320, eur(ASK), C1, -3, B1 + 1.0, B4 - .2, 68)}
+  ${center(1330, 52, '<span class="ui" style="font-weight:700">Ta carte d’un autre jeu<br>pour la sienne&nbsp;?</span>', B1 + 1.4, B2 - .1)}
+  ${card('assets/ech-rey-149.png', 620, 660, 340, 4, 3, { h: Math.round(340 * 1000 / 716), attrs: A(B2, B3 - .2, 4) })}
+  ${tag(630, 1150, 320, eur(OFF1), INK, 3, B2 + .5, B3 - .2, 68)}
+  ${tag(140, 1360, 800, 'Il manque ' + eur(MISS), RED, -2, B2 + 1.2, B3 - .2, 70, 150)}
+  ${center(1550, 40, '<span class="ui mut" style="font-weight:600">Écart toléré&nbsp;: 15&nbsp;% de ce que tu demandes.</span>', B2 + 1.8, B3 - .2, 'fade')}
+  ${lc('ech-seigneur-tenebres-226.jpg', 620, 650, 340, 4, A(B3, B4 - .2, 4))}
+  ${tag(630, 1150, 320, eur(OFF2), C1, 3, B3 + .5, B4 - .2, 68)}
+  ${tag(190, 1360, 700, 'Équilibrée', GREEN, 2, B3 + 1.2, B4 - .2, 76, 150)}
+  ${center(1550, 40, '<span class="ui mut" style="font-weight:600">Tu donnes ' + eur(GAP) + ' de plus&nbsp;: dans la marge.</span>', B3 + 1.8, B4 - .2, 'fade')}
+  <div class="abs" ${A(B1 + .4, B4 - .2, 0, 'fade')} style="left:70px;right:70px;top:1640px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.5);z-index:5">Maléfique, Maîtresse du Mal 209 et Le Seigneur des Ténèbres, Monarque maléfique 226 (Lorcana, enchantées)&nbsp;; Rey, Skywalker 149 (Star&nbsp;Wars&nbsp;Unlimited). Cotes de l’appli BoostZ le 17/12/2026&nbsp;: prix TCGplayer des cartes anglaises, 69,50&nbsp;$ et 76,40&nbsp;$ convertis au taux BCE du 16/12, 15,90&nbsp;$ au taux du 15/12, date de cette cote. Verdicts d’après les règles de la balance de l’appli. Disney&nbsp;Lorcana ©&nbsp;Disney&nbsp;; Star&nbsp;Wars ©&nbsp;Lucasfilm.</div>
+  ${center(320, 104, '<span class="grad">Regarde la cote<br>des deux côtés.</span>', B4, END - .2)}
+  ${shot('app-fiche-echange18.jpg', 540, 210, 110, 640, 860, -1.5, B4 + .5, END - .2)}
+  ${shot('app-echange-conversation.jpg', 600, 1217, 375, 1000, 320, 3, B4 + 1.0, END - .2, 4)}
+  ${tag(725, 1180, 300, 'Dès 18 ans', SUN, -3, B4 + 1.5, END - .2, 52)}
+  <div class="abs ui" ${A(B4 + 1.0, END - .2, 0, 'rise')} style="left:60px;top:1110px;width:280px;font-size:34px;line-height:1.3;z-index:6">La cote des cartes, des deux côtés de l’échange.</div>
+  <div class="abs" ${A(B4 + .6, END - .2, 0, 'fade')} style="left:70px;right:70px;top:1700px;text-align:center;font-family:Exo;font-size:26px;color:rgba(255,255,255,.5);z-index:5">Captures réelles de l’appli BoostZ (septembre et octobre 2026)</div>
+  <div class="abs" ${A(END, null, 0, 'rise')} style="left:0;top:0;width:1080px;height:1920px;z-index:5">${closing(620, 120)}
+    <div class="abs h" style="left:60px;right:60px;top:1080px;text-align:center;font-size:56px;line-height:1.2">Les 8 TCG, une seule appli.</div></div>`, END + 4);
+</script></body></html>

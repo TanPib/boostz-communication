@@ -1,0 +1,46 @@
+{
+  "id": "2027-08-30",
+  "date": "2027-08-30",
+  "heure": "10:00",
+  "note": "Carrousel de 7 slides, couleur Yu-Gi-Oh!, copié de « 10 alertes de prix » (19/04) : gabarits/fonction-alerte-yugioh.html. SUJET CORRIGÉ : le planning disait « sois prévenu quand une Quarter Century passe sous ton prix », ce que l'appli ne fait pas. 1) Une alerte n'est pas un prix cible : elle compare deux cotes successives de la carte et part quand l'écart atteint le seuil, dans le sens choisi (server/src/services/priceAlerts.js, checkAlerts ; l'appli n'envoie que des seuils en %, de 1 à 90 : lib/alertRules.js, components/AlertConfigSheet.js ; l'aide le dit, « une carte qui monte de 3 % par jour ne franchira jamais un seuil de 20 % »). 2) Aucune Quarter Century Secret Rare n'a de cote dans le catalogue de l'appli (0 impression cotée sur 1 045, CatalogCard lu le 17/12) : une alerte sur une Quarter Century ne peut pas être montrée avec une vraie cote. Et les cotes d'impression Yu-Gi-Oh! relayées par YGOPRODeck s'écartent beaucoup du marché (exemple vérifié : Crâne Invoqué MRD-003, 45,91 $ dans l'appli contre 31,64 $ en Unlimited et 450 $ en 1re édition chez TCGplayer, notre relevé du 17/12) : je n'ai donc pas mis de carte nommée avec un prix. L'exemple chiffré (une carte à 40,00 €, ±10 %) est marqué « exemple » et dessiné avec le dos Yu-Gi-Oh! de l'appli, comme le permet la fiche du type 12. Fonctionnement lu dans boostz-mobile (b7765cc7) le 17/12 : « Créer une alerte » sur la fiche d'une carte de la vitrine (une alerte suit TA carte : il faut l'avoir ajoutée) ; seuil ±5, 10, 20, 30 % ou personnalisé (1 à 90 %) ; « Hausse ou baisse », « Hausse seulement », « Baisse seulement » ; la cote d'un exemplaire Yu-Gi-Oh! est celle de son impression (prix TCGplayer relayé par YGOPRODeck, en euros) ; 10 alertes allumées, 30 avec le Pass ; une alerte en pause libère sa place ; une alerte déclenchée reste allumée. Les slides ne promettent pas de notification sur l'écran verrouillé. Captures réelles (bêta) : la fiche d'une carte Pokémon avec le bouton « Créer une alerte » (13/09/2026, le bouton est le même pour les 8 jeux, c'est dit) et la liste des impressions du Dragon Blanc aux Yeux Bleus (23/09/2026, déjà montrée le 25/01, ses cotes ont bougé, c'est dit). Sur TikTok, post photo à finir dans l'appli (tu choisis le son). Story : piste Mixkit n° 166. Pas encore dans Metricool : je le programme dès que tu le valides.",
+  "rafraichir": {
+    "avant": "2027-08-29",
+    "quoi": "Vérifier dans l'appli que l'offre est toujours 10 alertes allumées sans le Pass et 30 avec (slide 6, légende), et que le bouton « Créer une alerte » et les seuils (±5, 10, 20, 30 %, personnalisé 1 à 90 %) n'ont pas changé (mobile/src/components/AlertConfigSheet.js). Aucun prix réel à rafraîchir : l'exemple est fictif et dit comme tel."
+  },
+  "reseaux": {
+    "instagram": {
+      "texte": "Ta carte Yu-Gi-Oh! bouge ? BoostZ te prévient 🔔\n\nL'alerte de prix, en trois gestes :\n1. Ouvre la fiche de ta carte, dans ta vitrine, et touche « Créer une alerte ».\n2. Choisis un seuil : ±5, 10, 20, 30 %, ou le tien, de 1 à 90 %.\n3. Choisis le sens : hausse, baisse, ou les deux.\n\nCe n'est pas un prix cible : l'alerte part quand la cote de ta carte bouge d'au moins ton seuil d'une mise à jour à la suivante. Exemple avec ±10 % : 40,00 €, puis 41,20 €, puis 42,44 € (+3 % à chaque fois, rien), puis 47,00 € (+10,7 %) : l'alerte part.\nEn Yu-Gi-Oh!, ta carte a la cote de son impression (extension, code, rareté).\n\n10 alertes allumées à la fois sans le Pass, 30 avec. Une alerte en pause libère sa place.\n\nEt toi, quelle carte Yu-Gi-Oh! tu surveillerais ? Dis-le en commentaire 👇\n\nTélécharge BoostZ, lien en bio.\n\n#yugioh #yugiohtcg #yugiohfr #cartesyugioh #collectionyugioh #tcg #boostz",
+      "commentaire": "©️ Propriété intellectuelle\nYu-Gi-Oh! : © Studio Dice / Shueisha, TV TOKYO, KONAMI.\nCaptures de l'appli BoostZ.\nLes noms et les illustrations des cartes appartiennent à leurs ayants droit. BoostZ est une application indépendante, ni affiliée ni approuvée par ces sociétés.",
+      "type": "POST",
+      "musique": "Aucune par l'API sur un carrousel : à ajouter à la main dans Instagram si tu veux",
+      "alt": [
+        "Couverture : Fonction à la loupe, Yu-Gi-Oh!. Ta carte Yu-Gi-Oh! bouge ? BoostZ te prévient. Trois dos de cartes Yu-Gi-Oh! de l'appli, une cloche, et les seuils ±5, 10, 20 ou 30 %.",
+        "Une alerte en trois gestes : 1, ouvre la fiche de ta carte dans ta vitrine et touche « Créer une alerte » (capture de l'appli, le bouton entouré) ; 2, choisis un seuil, ±5, 10, 20, 30 %, ou le tien de 1 à 90 % ; 3, choisis le sens, hausse, baisse ou les deux.",
+        "Pas un prix cible : un écart d'une cote à la suivante. Exemple, ta carte avec une alerte à ±10 % : 40,00 € au départ, alerte posée ; 41,20 €, +3 %, sous ton seuil ; 42,44 €, +3 %, sous ton seuil ; 47,00 €, +10,7 %, l'alerte part. Chiffres d'exemple.",
+        "Yu-Gi-Oh! : la cote de ton impression. Capture de l'appli avec la liste des impressions d'une carte, leur code, leur rareté et leur cote. Choisis l'impression exacte de ta carte ; ton alerte suit la cote de cette impression.",
+        "Hausse, baisse ou les deux ? Hausse seulement : tu guettes le bon moment pour vendre. Baisse seulement : tu surveilles une carte qui perd de sa valeur. Hausse ou baisse, le choix par défaut, te prévient le plus souvent. Une alerte suit ta carte : ajoute-la d'abord à ta vitrine.",
+        "10 à la fois, 30 avec le Pass : dix cases de cloche, sept allumées, trois en pause qui ne comptent pas. Une alerte en pause libère sa place, sans rien payer ; une alerte déclenchée reste allumée ; sans le Pass, Yu-Gi-Oh! peut être l'un de tes 3 jeux au choix, en plus de Magic et Lorcana.",
+        "Fin : quelle carte Yu-Gi-Oh! tu surveillerais ? Dis-le en commentaire. Logo BoostZ, ton compagnon TCG, disponible sur ton téléphone. Télécharge BoostZ, lien en bio."
+      ]
+    },
+    "tiktok": {
+      "titre": "Ta carte Yu-Gi-Oh! bouge ? L'alerte de prix de BoostZ, en 3 gestes",
+      "texte": "Ta carte Yu-Gi-Oh! bouge ? BoostZ te prévient 🔔\n\nL'alerte de prix, en trois gestes :\n1. Ouvre la fiche de ta carte, dans ta vitrine, et touche « Créer une alerte ».\n2. Choisis un seuil : ±5, 10, 20, 30 %, ou le tien, de 1 à 90 %.\n3. Choisis le sens : hausse, baisse, ou les deux.\n\nCe n'est pas un prix cible : l'alerte part quand la cote de ta carte bouge d'au moins ton seuil d'une mise à jour à la suivante. Exemple avec ±10 % : 40,00 €, puis 41,20 €, puis 42,44 € (+3 % à chaque fois, rien), puis 47,00 € (+10,7 %) : l'alerte part.\nEn Yu-Gi-Oh!, ta carte a la cote de son impression (extension, code, rareté).\n\n10 alertes allumées à la fois sans le Pass, 30 avec. Une alerte en pause libère sa place.\n\nEt toi, quelle carte Yu-Gi-Oh! tu surveillerais ? Dis-le en commentaire 👇\n\nTélécharge BoostZ, lien en bio.\n\n©️ Propriété intellectuelle\nYu-Gi-Oh! : © Studio Dice / Shueisha, TV TOKYO, KONAMI.\nCaptures de l'appli BoostZ.\nLes noms et les illustrations des cartes appartiennent à leurs ayants droit. BoostZ est une application indépendante, ni affiliée ni approuvée par ces sociétés.\n\n#yugioh #yugiohtcg #cartesyugioh #tcg #boostz",
+      "mode": "À finir dans l'appli TikTok (son au choix)"
+    },
+    "facebook": {
+      "texte": "Ta carte Yu-Gi-Oh! bouge ? BoostZ te prévient 🔔\n\nL'alerte de prix, en trois gestes :\n1. Ouvre la fiche de ta carte, dans ta vitrine, et touche « Créer une alerte ».\n2. Choisis un seuil : ±5, 10, 20, 30 %, ou le tien, de 1 à 90 %.\n3. Choisis le sens : hausse, baisse, ou les deux.\n\nCe n'est pas un prix cible : l'alerte part quand la cote de ta carte bouge d'au moins ton seuil d'une mise à jour à la suivante. Exemple avec ±10 % : 40,00 €, puis 41,20 €, puis 42,44 € (+3 % à chaque fois, rien), puis 47,00 € (+10,7 %) : l'alerte part.\nEn Yu-Gi-Oh!, ta carte a la cote de son impression (extension, code, rareté).\n\n10 alertes allumées à la fois sans le Pass, 30 avec. Une alerte en pause libère sa place.\n\nEt toi, quelle carte Yu-Gi-Oh! tu surveillerais ? Dis-le en commentaire 👇\n\nTélécharge BoostZ.\n\n#yugioh #yugiohtcg #boostz",
+      "commentaire": "©️ Propriété intellectuelle\nYu-Gi-Oh! : © Studio Dice / Shueisha, TV TOKYO, KONAMI.\nCaptures de l'appli BoostZ.\nLes noms et les illustrations des cartes appartiennent à leurs ayants droit. BoostZ est une application indépendante, ni affiliée ni approuvée par ces sociétés.",
+      "type": "POST"
+    },
+    "story": {
+      "statut": "",
+      "lien": ""
+    }
+  },
+  "controle": {
+    "le": "2026-12-17",
+    "par": "contrôle qualité",
+    "resume": "Chaque affirmation relue dans le code (checkAlerts compare deux cotes successives, seuils 5/10/20/30 % et 1 à 90 %, trois sens, 10 et 30 alertes, cote d'impression TCGplayer via YGOPRODeck) et exemple recalculé (+3,0 %, +3,0 %, +10,7 %) ; corrigé : le contour fantôme de la couverture frôlait le titre, le verdict de la slide 3 était coupé sur deux lignes, et la question finale reprenait mot pour mot celle du post alertes du 19/04."
+  }
+}

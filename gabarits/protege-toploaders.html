@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ protège ta collection, les étuis</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-05-04';
+// Protège ta collection, the cases (tue. 04/05/2027, 18:00): the rigid toploader, the
+// magnetic holder (« one-touch »), the semi-rigid holder, the thickness in points, and which
+// one for what. Copied from protege-sleeves.html (11/02/2027, the redesigned type 18: the
+// cover shows protection, a sleeved card in a toploader with a shield). Every case is DRAWN
+// in our style with the app's own card backs: no product photo, no brand recommended (the
+// makers are only quoted for their sizes and rules). Sources read on 17/12/2026:
+// - toploader: rigid, 3 x 4 in (76 x 102 mm), the standard one for cards up to 35 pt; 55 pt for
+//   cards of 36 to 55 pt, 75 pt for 56 to 75, 100 pt for 76 to 100; 1 pt = 1/1000 in:
+//   support.ultrapro.com (« How do I know what thickness of toploader to buy »),
+//   cardboardconnection.com (Ultra Pro toploaders), cardshellz.com (« What size toploader »).
+//   A clear soft sleeve first, then the toploader: ultrapro.com toploader guide (as in the base
+//   template and the sleeves episode: soft sleeves up to 2-5/8 x 3-5/8 in fit a toploader).
+// - magnetic holder: two clear shells closed by magnets, for a standard card up to 35 pt
+//   (inside about 2.53 x 3.53 in, 64 x 90 mm), UV-blocking, PVC-free, acid-free plastic; the
+//   regular one holds a bare card, a deeper « X » version a sleeved one: Ultra Pro « UV ONE-TOUCH
+//   Magnetic Holder 35PT » sheets at shop.asmodee.ca (ULT15821) and gamestop.com (ONE-TOUCH X).
+// - semi-rigid holder: flexible, about 3-5/16 x 4-7/8 in (84 x 124 mm), the usual size for a
+//   PSA submission: thecardshopfinder.com (« Supplies for grading submission »,
+//   « Toploaders vs semi-rigids »); PSA: each card in a clear soft sleeve, then a semi-rigid
+//   holder, no toploader, no opaque sleeve: psacard.com, « PSA Shipping Guide » (as in the
+//   sleeves episode of 11/02).
+// Yu-Gi-Oh! cards (59 x 86 mm) are smaller: not discussed here, no size source for them in a case.
+// px per millimetre: the toploader (slide 2) and the semi-rigid (slide 4) share ONE scale so the
+// semi-rigid really looks bigger (control of 17/12/2026: it was drawn at 3.6 against 4.4, smaller
+// on screen than the toploader while the slide said « plus grand »). The magnetic slide, not to
+// scale, keeps its own size (KM).
+const K = 3.8, KM = 4.4;
+const backMm = (game, x, y, wmm, hmm, k, r = 0, z = 2) => `<div class="abs" style="left:${x}px;top:${y}px;width:${wmm * k}px;height:${hmm * k}px;transform:rotate(${r}deg);border:6px solid ${INK};border-radius:${wmm * k * .06}px;overflow:hidden;box-shadow:12px 12px 0 ${SHADOW};z-index:${z}"><img src="assets/dos-${game}.svg" style="width:100%;height:100%;display:block;object-fit:cover"></div>`;
+// A sleeve drawn around a card of cw x ch mm, the sleeve sw x sh mm, its
+// opening (top or bottom) left as a gap in the outline.
+const sleeveMm = (x, y, cw, ch, sw, sh, k, color, z, open = 'top') => sleevePx(x - (sw - cw) / 2 * k, y - (sh - ch) / 2 * k, sw * k, sh * k, color, z, open);
+// The sleeve itself: an outline open on one short side (the sleeve's mouth).
+const sleevePx = (L, T, W, H, color, z, open) => { const r = 18, o = 2.5;
+  const d = open === 'top'
+    ? `M${o} ${o} L${o} ${H - r} Q${o} ${H - o} ${r} ${H - o} L${W - r} ${H - o} Q${W - o} ${H - o} ${W - o} ${H - r} L${W - o} ${o}`
+    : `M${o} ${H - o} L${o} ${r} Q${o} ${o} ${r} ${o} L${W - r} ${o} Q${W - o} ${o} ${W - o} ${r} L${W - o} ${H - o}`;
+  return `<svg class="abs" width="${W}" height="${H}" style="left:${L}px;top:${T}px;overflow:visible;z-index:${z}"><path d="${d}" fill="${color}" fill-opacity=".16" stroke="${color}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`; };
+// A dimension line, as on a technical drawing: ticks at both ends, its label.
+const dimH = (x, y, w, label, color) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:4px;background:${color};z-index:8"><div class="abs" style="left:-2px;top:-12px;width:4px;height:28px;background:${color}"></div><div class="abs" style="right:-2px;top:-12px;width:4px;height:28px;background:${color}"></div>
+  <div class="abs ui" style="left:0;width:${w}px;top:-50px;text-align:center;font-size:28px;color:${color};white-space:nowrap">${label}</div></div>`;
+const dimV = (x, y, h, label, color, side = 'right') => `<div class="abs" style="left:${x}px;top:${y}px;width:4px;height:${h}px;background:${color};z-index:8"><div class="abs" style="left:-12px;top:-2px;width:28px;height:4px;background:${color}"></div><div class="abs" style="left:-12px;bottom:-2px;width:28px;height:4px;background:${color}"></div>
+  <div class="abs ui" style="${side === 'right' ? 'left:22px' : 'right:22px'};top:${h / 2 - 22}px;font-size:28px;color:${color};white-space:nowrap">${label}</div></div>`;
+const tip = (y, h, text, fill, r = 1, size = 35) => st(70, y, 940, h, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 46px;font-size:${size}px;line-height:1.3;color:${DARK}">${text}</div>`, { fill, r, z: 3 });
+const lab = (x, y, text, color, size = 24, align = 'left', w = 0) => `<div class="abs lab" style="left:${x}px;top:${y}px;${w ? `width:${w}px;` : ''}text-align:${align};white-space:nowrap;font-size:${size}px;color:${color};z-index:9">${text}</div>`;
+const side = (x, y, rows) => `<div class="abs" style="left:${x}px;top:${y}px;z-index:9">${rows.map(([k, v, c], i) => `<div class="lab" style="font-size:24px;color:${c};margin-top:${i ? 40 : 0}px">${k}</div><div class="h" style="font-size:46px;margin-top:6px">${v}</div>`).join('')}</div>`;
+// The cover (the redesigned type 18): a sleeved card in a rigid toploader, a
+// binder page behind, a shield sticker.
+const shield = (x, y, s, fill, r = 0) => `<svg class="abs" width="${s}" height="${s * 1.12}" viewBox="0 0 100 112" style="left:${x}px;top:${y}px;overflow:visible;transform:rotate(${r}deg);filter:drop-shadow(12px 12px 0 ${SHADOW});z-index:6">
+  <path d="M50 5 L90 19 L90 52 Q90 86 50 106 Q10 86 10 52 L10 19 Z" fill="${fill}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M50 16 L80 26.5 L80 52 Q80 78 50 94 Z" fill="#fff" opacity=".22"/>
+  <path d="M31 55 L45 69 L71 41" fill="none" stroke="${DARK}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const toploader = (x, y, w, game, r) => { const h = w * 1.36, cw = w - 64, ch = cw * 1.4;
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);z-index:4">
+  <div class="abs" style="inset:0;border:6px solid ${INK};border-radius:22px;background:rgba(196,181,253,.20);box-shadow:14px 14px 0 ${SHADOW}"></div>
+  <div class="abs" style="left:${w / 2 - 34}px;top:-2px;width:68px;height:24px;border-radius:0 0 34px 34px;background:#131020;border:6px solid ${INK};border-top:none"></div>
+  <div class="abs" style="left:24px;top:30px;width:${cw + 16}px;height:${ch + 26}px;border:4px solid ${SUN};border-radius:14px;background:rgba(252,211,77,.14)"></div>
+  ${back(game, 32, 50, cw, 0, 2)}
+  <div class="abs" style="left:-6px;top:${h * .18}px;width:${w + 12}px;height:46px;background:rgba(255,255,255,.22);transform:rotate(-28deg);z-index:3"></div>
+  <div class="abs" style="left:-6px;top:${h * .18 + 64}px;width:${w + 12}px;height:16px;background:rgba(255,255,255,.18);transform:rotate(-28deg);z-index:3"></div></div>`; };
+const binderPage = (x, y, w, games, r) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;padding:20px 20px 20px 54px;border:6px solid ${INK};border-radius:26px;background:#1D1730;box-shadow:14px 14px 0 ${SHADOW};display:grid;grid-template-columns:repeat(3,1fr);gap:12px;transform:rotate(${r}deg);z-index:2">
+  ${[0, 1, 2].map((i) => `<div class="abs" style="left:18px;top:${70 + i * ((w * 1.25 - 140) / 2)}px;width:20px;height:20px;border-radius:50%;background:#131020;border:4px solid ${INK}"></div>`).join('')}
+  ${games.map((g) => `<div style="aspect-ratio:.714;border-radius:10px;overflow:hidden;border:3px solid rgba(255,255,255,.55)"><img src="assets/dos-${g}.svg" style="width:100%;height:100%;object-fit:cover;display:block"></div>`).join('')}</div>`;
+// Cases drawn at the same scale as the cards (K px per mm).
+const caseMm = (x, y, wmm, hmm, k, color, z = 4, r = 22, fill = .14) => `<div class="abs" style="left:${x}px;top:${y}px;width:${wmm * k}px;height:${hmm * k}px;border:6px solid ${color};border-radius:${r}px;background:${color === SUN ? 'rgba(252,211,77,' + fill + ')' : 'rgba(196,181,253,' + fill + ')'};box-shadow:12px 12px 0 ${SHADOW};z-index:${z};box-sizing:border-box"></div>`;
+// The toploader's thumb notch on its open short side.
+const notch = (x, y, w, color) => `<div class="abs" style="left:${x + w / 2 - 40}px;top:${y - 2}px;width:80px;height:26px;border-radius:0 0 40px 40px;background:#131020;border:6px solid ${color};border-top:none;z-index:6"></div>`;
+// A glare, to say « clear plastic ».
+const glare = (x, y, w, h) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;overflow:hidden;z-index:6;pointer-events:none"><div class="abs" style="left:-20px;top:${h * .22}px;width:${w + 40}px;height:40px;background:rgba(255,255,255,.18);transform:rotate(-28deg)"></div><div class="abs" style="left:-20px;top:${h * .22 + 58}px;width:${w + 40}px;height:14px;background:rgba(255,255,255,.14);transform:rotate(-28deg)"></div></div>`;
+// The magnetic holder: a thick frame (two shells), magnets as small bars along the edge.
+const magnet = (x, y, wmm, hmm, k, color) => { const W = wmm * k, H = hmm * k, f = 34;
+  return `<div class="abs" style="left:${x - f}px;top:${y - f}px;width:${W + 2 * f}px;height:${H + 2 * f}px;border:6px solid ${INK};border-radius:30px;background:rgba(95,211,163,.18);box-shadow:14px 14px 0 ${SHADOW};z-index:2;box-sizing:border-box"></div>
+  <div class="abs" style="left:${x - 8}px;top:${y - 8}px;width:${W + 16}px;height:${H + 16}px;border:5px solid ${color};border-radius:16px;z-index:5;box-sizing:border-box"></div>
+  ${[0, 1, 2].map((i) => `<div class="abs" style="left:${x - f + 9}px;top:${y + H * (.2 + .3 * i) - 22}px;width:14px;height:44px;border-radius:7px;background:${color};border:3px solid ${INK};z-index:6"></div><div class="abs" style="left:${x + W + f - 23}px;top:${y + H * (.2 + .3 * i) - 22}px;width:14px;height:44px;border-radius:7px;background:${color};border:3px solid ${INK};z-index:6"></div>`).join('')}`; };
+// Thickness bars: 1 pt = 0,0254 mm, drawn 6 px per point.
+const thick = (y, pt, color, label) => `<div class="abs" style="left:110px;top:${y}px;width:${pt * 6}px;height:70px;border:5px solid ${INK};border-radius:12px;background:${color};box-shadow:8px 8px 0 ${SHADOW};z-index:4;box-sizing:border-box"></div>
+  <div class="abs" style="left:${130 + pt * 6}px;top:${y + 2}px;z-index:5"><div class="h" style="font-size:44px;line-height:1">${pt}&nbsp;pt</div><div class="ui mut" style="font-size:26px;margin-top:4px;white-space:nowrap">${label}</div></div>`;
+const SRC_TL = 'support.ultrapro.com et cardboardconnection.com (toploaders 3 × 4 pouces, 35 à 100 pt)';
+carousel([
+  ['1-couverture', `${track(0, 1140, .35)}${head('PROTÈGE TA COLLECTION', 'all')}
+    ${binderPage(575, 205, 350, ['magic', 'pokemon', 'lorcana', 'onepiece', 'yugioh', 'dragonball', 'starwarsunlimited', 'wow', 'pokemon'], 7)}
+    ${toploader(225, 175, 330, 'onepiece', -6)}
+    ${shield(455, 420, 200, SUN, 6)}
+    <div class="abs h" style="left:0;top:720px;width:1080px;text-align:center;font-size:96px">Rigide, magnétique,</div>
+    <div class="abs h" style="left:0;top:835px;width:1080px;text-align:center;font-size:96px">semi-rigide&nbsp;:</div>
+    <div class="abs h" style="left:0;top:955px;width:1080px;text-align:center;font-size:72px;color:${SUN}">quel étui pour quelle carte&nbsp;?</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ['2-le-toploader', `${track(1, 1232, .08)}${head('1 · LE TOPLOADER', 'all')}
+    <div class="abs h" style="left:70px;top:170px;font-size:96px">Le toploader,<br><span style="color:${SUN}">rigide.</span></div>
+    ${caseMm(150, 470, 76, 102, K, SUN, 4)}${notch(150, 470, 76 * K, SUN)}
+    ${sleeveMm(150 + 6.5 * K, 470 + 9 * K, 63, 88, 66.7, 92.1, K, VSOFT, 5, 'top')}${backMm('pokemon', 150 + 6.5 * K, 470 + 9 * K, 63, 88, K, 0, 3)}
+    ${glare(150, 470, 76 * K, 102 * K)}
+    ${dimH(150, 430, 76 * K, '76 mm (3 pouces)', SUN)}
+    ${dimV(150 + 76 * K + 22, 470, 102 * K, '102 mm', SUN)}
+    ${side(690, 520, [['POUR', 'Ranger,<br>envoyer', SUN], ['DEDANS', 'Une carte<br>en pochette fine', VSOFT]])}
+    ${tip(975, 215, 'D’abord la carte dans une pochette fine, puis la pochette dans le toploader, comme le conseille le fabricant.', SUN, -1, 34)}
+    ${src(`Sources : ${SRC_TL}, ultrapro.com (guide des toploaders), relevé le 17/12/2026. À l’échelle, comme le semi-rigide.`)}`],
+  ['3-le-magnetique', `${track(2, 1232, .08)}${head('2 · L’ÉTUI MAGNÉTIQUE', 'all')}
+    <div class="abs h" style="left:70px;top:170px;font-size:96px">Le magnétique,<br><span style="color:${DONE}">pour exposer.</span></div>
+    ${magnet(190, 510, 63, 88, KM, DONE)}${backMm('lorcana', 190, 510, 63, 88, KM, 0, 3)}${glare(190, 510, 63 * KM, 88 * KM)}
+    ${side(690, 520, [['POUR', 'Exposer ta<br>plus belle carte', DONE], ['LE PLASTIQUE', 'Anti-UV,<br>sans PVC', VSOFT]])}
+    ${tip(975, 215, 'Deux coques fermées par des aimants. La version standard prend la carte nue&nbsp;; une version plus profonde accepte une carte en pochette.', DONE, 1, 32)}
+    ${src('Sources : fiches Ultra Pro «&nbsp;UV ONE-TOUCH Magnetic Holder 35PT&nbsp;» et «&nbsp;ONE-TOUCH X&nbsp;» (shop.asmodee.ca, gamestop.com), relevé le 17/12/2026. Dessin, sans échelle pour l’étui.')}`],
+  ['4-le-semi-rigide', `${track(3, 1232, .08)}${head('3 · LE SEMI-RIGIDE', 'all')}
+    <div class="abs h" style="left:70px;top:170px;font-size:96px">Le semi-rigide,<br><span style="color:${PINK}">pour la gradation.</span></div>
+    ${caseMm(120, 470, 84, 124, K, PINK, 4, 16, .10)}
+    ${sleeveMm(120 + 10.5 * K, 470 + 22 * K, 63, 88, 66.7, 92.1, K, VSOFT, 5, 'top')}${backMm('magic', 120 + 10.5 * K, 470 + 22 * K, 63, 88, K, 0, 3)}
+    ${dimH(120, 430, 84 * K, '84 mm', PINK)}
+    ${dimV(120 + 84 * K + 22, 470, 124 * K, '124 mm', PINK)}
+    ${side(640, 520, [['POUR', 'L’envoyer<br>en gradation', PINK], ['LA TAILLE', 'Plus grand<br>qu’un toploader', VSOFT]])}
+    ${tip(975, 215, 'PSA demande la carte dans une pochette transparente, puis dans un semi-rigide. Pas de toploader, pas de pochette opaque.', PINK, -1, 32)}
+    ${src('Sources : psacard.com (guide d’envoi), thecardshopfinder.com (fournitures pour la gradation, 3-5/16 × 4-7/8 pouces), relevé le 17/12/2026. À la même échelle que le toploader.')}`],
+  ['5-l-epaisseur', `${track(4, 1232, .08)}${head('4 · L’ÉPAISSEUR', 'all')}
+    <div class="abs h" style="left:70px;top:170px;font-size:96px">35 pt,<br><span style="color:${SUN}">c’est quoi&nbsp;?</span></div>
+    <div class="abs ui" style="left:70px;top:420px;width:940px;font-size:36px;line-height:1.35">L’épaisseur maximale de la carte, en points&nbsp;: <span style="color:${SUN}">1&nbsp;point = 1/1000&nbsp;de&nbsp;pouce</span>, soit 0,0254&nbsp;mm.</div>
+    ${thick(560, 35, SUN, '≈ 0,89 mm · la taille standard')}
+    ${thick(670, 55, VSOFT, '≈ 1,40 mm')}
+    ${thick(780, 75, VSOFT, '≈ 1,91 mm')}
+    ${thick(890, 100, VSOFT, '≈ 2,54 mm')}
+    ${tip(1010, 180, 'Une carte de jeu en pochette fine&nbsp;: le 35&nbsp;pt standard. Si elle force, passe au 55&nbsp;pt.', SUN, 1, 32)}
+    ${src(`Sources : ${SRC_TL}, cardshellz.com, relevé le 17/12/2026. Barres à l’échelle entre elles.`)}`],
+  ['6-lequel-pour-quoi', `${track(5, 1150, .12)}${head('5 · LEQUEL POUR QUOI', 'all')}
+    <div class="abs h" style="left:70px;top:170px;font-size:96px">Lequel<br><span style="color:${SUN}">pour quoi&nbsp;?</span></div>
+    ${[['Ranger une carte chère', 'Pochette fine + toploader', SUN], ['L’envoyer par la poste', 'Pochette fine + toploader', SUN], ['L’exposer sur une étagère', 'L’étui magnétique', DONE], ['L’envoyer à PSA', 'Pochette fine + semi-rigide', PINK]].map(([k, v, c], i) => st(70, 405 + i * 165, 940, 140, `<div style="display:flex;align-items:center;gap:28px;height:100%;padding:0 40px">${disc(0, 0, 80, c, `<div class="h" style="font-size:42px;color:${DARK}">${i + 1}</div>`).replace('class="abs" style="left:0px;top:0px;', 'style="position:relative;flex:none;')}<div><div class="ui mut" style="font-size:28px">${k}</div><div class="h" style="font-size:44px;color:${c};margin-top:4px;white-space:nowrap">${v}</div></div></div>`, { r: [-1, 1, -1, 1][i], z: 3 })).join('')}
+    ${src('Toploader et pochette fine, pour ranger et envoyer : ultrapro.com, cardboardconnection.com. Étui magnétique anti-UV : fiches Ultra Pro. PSA : pochette transparente puis semi-rigide (psacard.com, guide d’envoi). Relevé le 17/12/2026.')}`],
+  ['7-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [120, 1090, 70, 4], [910, 1070, 80, -6]])}${track(6, 1290, .25)}${head('PROTÈGE TA COLLECTION', 'all')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:96px">Et dans BoostZ,<br><span style="color:${SUN}">suis leur valeur.</span></div>
+    ${back('onepiece', 330, 470, 180, -8, 2)}${back('dragonball', 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>
