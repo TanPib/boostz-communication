@@ -78,6 +78,8 @@ Ce dépôt est public exprès : Metricool, qui programme les publications, récu
 | `videos/2026-12-15-story-opening-collect-aura.mp4` | mar. 15/12/2026, 10 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
 | `images/2026-12-17-annonce-magic-star-wars/` | jeu. 17/12/2026, 13 h — Instagram, TikTok, Facebook | carrousel 4:5, 4 JPEG, couverture avec le visuel officiel de l'annonce (crédité) |
 | `videos/2026-12-17-story-annonce-magic-star-wars.mp4` | jeu. 17/12/2026, 13 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
+| `images/2026-12-17-annonce-pride-and-soul/` | jeu. 17/12/2026, 20 h 30 — Instagram, TikTok, Facebook | carrousel 4:5, 5 JPEG, illustrations officielles Konami (créditées) |
+| `videos/2026-12-17-story-annonce-pride-and-soul.mp4` | jeu. 17/12/2026, 20 h 30 — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
 | `images/2026-12-18-sortie-fb12/` | ven. 18/12/2026, 10 h — Instagram, TikTok, Facebook | carrousel 4:5, 4 JPEG, plus `story.jpg` et sa story vidéo |
 | `videos/2026-12-18-story-sortie-fb12.mp4` | ven. 18/12/2026, 10 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
 | `videos/2026-12-21-noel.mp4` | lun. 21/12/2026, 10 h — Instagram, TikTok, Facebook | Reel 9:16, 1080 × 1920, 17,2 s, musique originale |
