@@ -51,6 +51,11 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .clist li.fait{opacity:.6}.clist li.fait .tx{text-decoration:line-through}
 .clist .go{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:2px 8px;font-weight:800;font-size:13px;white-space:nowrap;min-height:32px}
 .clist .tx{white-space:pre-wrap;overflow-wrap:anywhere}
+.clist .tx img{display:block;max-width:160px;max-height:120px;border-radius:6px;margin-top:6px;border:1px solid var(--line)}
+.cdrop{border:2px dashed var(--line);border-radius:10px;padding:10px;display:flex;gap:10px;align-items:center;cursor:pointer;font-size:14px;min-height:44px}
+.cdrop.over,.cdrop:focus-visible{border-color:var(--acc);outline:none}
+.cdrop img{max-height:72px;max-width:120px;border-radius:6px}
+.cdrop .x{margin-left:auto;border:1px solid var(--line);background:var(--bg);border-radius:8px;min-height:32px;padding:0 10px;font-weight:700}
 .clist .tx small{display:block;color:var(--mute);font-size:12px}
 .clist .del{border:0;background:none;color:var(--mute);font-size:18px;min-width:32px;min-height:32px}
 .todo{border:2px solid var(--bad);border-radius:14px;padding:12px 16px;margin:16px 0;background:color-mix(in srgb,var(--bad) 8%,var(--panel))}
@@ -393,7 +398,11 @@ const JOURS = ['lun.','mar.','mer.','jeu.','ven.','sam.','dim.'];
 const MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl = (u) => /^https:\/\//.test(u || '') ? u : '';
-const safeMedia = (u) => /^m\/[\w.-]+$/.test(u || '') ? u : '';
+// Light media live in the artifact's asset store (a version holds at most 512 files):
+// media.json maps each 'm/<name>' a post doc names to its '/_blob/<id>' URL.
+let MEDIA = {};
+const safeMedia = (u) => { const k = /^m\/[\w.-]+$/.test(u || '') ? u : ''; const v = k && MEDIA[k]; return typeof v === 'string' && /^\/_blob\/[0-9a-f]{32}$/.test(v) ? v : ''; };
+fetch('media.json').then((r) => r.ok ? r.json() : {}).then((j) => { MEDIA = j && typeof j === 'object' ? j : {}; if (typeof render === 'function') render(); }).catch(() => {});
 const pad = (n) => String(n).padStart(2, '0');
 const iso = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
 const parse = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
@@ -402,6 +411,7 @@ const longDate = (k) => { const d = parse(k); return `${JOURS[(d.getDay() + 6) %
 const today = iso(new Date());
 const monday = (d) => { const m = new Date(d); m.setDate(m.getDate() - ((m.getDay() + 6) % 7)); return m; };
 
+let assetsNs = null, cpend = null;
 let posts = {}, types = {}, avis = {}, design = {}, gabs = {}, comms = {}, db = null, mcp = null, me = null;
 let view = 'cal', open = null, tab = 'instagram', pv = 'post', extraWeeks = 0, live = {}, firstScroll = true;
 const F = {type: '', game: '', format: '', statut: '', text: ''};
@@ -541,7 +551,7 @@ function renderDesign() {
         <p class="note" style="margin-bottom:10px">${esc(f.constat)}</p>
         <dl><dt>Fond</dt><dd>${esc(f.fond)}</dd><dt>Motif</dt><dd>${esc(f.motif)}</dd><dt>Typo</dt><dd>${esc(f.typo)}</dd><dt>Couverture</dt><dd>${esc(f.cover)}</dd><dt>En Reel</dt><dd>${esc(f.reel)}</dd></dl>
         <ul class="types">${f.types.map((n) => `<li><b>${n} · ${esc(types[n]?.nom || '')}</b> : ${esc(IDEAS[n] || '')}</li>`).join('')}</ul>
-        <div class="now">${ex.length ? '<span>Aujourd’hui :</span>' + ex.map((p) => `<img src="${esc(p.media.cover)}" alt="${esc(p.sujet)}" loading="lazy">`).join('') : '<span>Pas encore de visuel publié dans cette famille.</span>'}</div></div>
+        <div class="now">${ex.length ? '<span>Aujourd’hui :</span>' + ex.map((p) => `<img src="${esc(safeMedia(p.media.cover))}" alt="${esc(p.sujet)}" loading="lazy">`).join('') : '<span>Pas encore de visuel publié dans cette famille.</span>'}</div></div>
       <div class="fb box" data-fam="${f.id}"><h4>Ton avis</h4>
         <div class="btns">${[['oui', 'J’aime'], ['creuser', 'À creuser'], ['non', 'Pas ça']].map(([v, l]) => `<button data-v="${v}" aria-pressed="${d.etat === v}">${l}</button>`).join('')}</div>
         <textarea aria-label="Remarque sur ${esc(f.sig)}" placeholder="Ce que tu changerais, une référence que tu aimes…">${esc(d.remarque || '')}</textarea>
@@ -565,11 +575,11 @@ function renderGab() {
       const t = types[n] || {}, tp = TPL[n], g = gabs[String(n)] || {};
       const used = all.filter((p) => p.typeNum === n && safeMedia(p.media?.cover)).sort(byTime);
       const k = all.filter((p) => p.typeNum === n).length;
-      const strip = tp && safeMedia(tp.img) ? `<div class="gstrip${tp.reel ? ' reel' : ''}">${[...Array(tp.n)].map((_, i) => `<div tabindex="0" role="img" aria-label="Gabarit ${n}, image ${i + 1} sur ${tp.n}" data-z="${esc(tp.img)}" data-zn="${tp.n}" data-zi="${i}" data-zr="${tp.reel ? 1 : 0}" style="background-image:url('${esc(tp.img)}');background-size:100% ${tp.n * 100}%;background-position:0 ${tp.n > 1 ? (i / (tp.n - 1) * 100).toFixed(4) : 0}%"></div>`).join('')}</div>`
+      const strip = tp && safeMedia(tp.img) ? `<div class="gstrip${tp.reel ? ' reel' : ''}">${[...Array(tp.n)].map((_, i) => `<div tabindex="0" role="img" aria-label="Gabarit ${n}, image ${i + 1} sur ${tp.n}" data-z="${esc(safeMedia(tp.img))}" data-zn="${tp.n}" data-zi="${i}" data-zr="${tp.reel ? 1 : 0}" style="background-image:url('${esc(safeMedia(tp.img))}');background-size:100% ${tp.n * 100}%;background-position:0 ${tp.n > 1 ? (i / (tp.n - 1) * 100).toFixed(4) : 0}%"></div>`).join('')}</div>`
         : '<div class="none">Pas encore de gabarit de base pour ce type : il sera dessiné au premier post.</div>';
       html += `<article class="gab" style="--f:${f.f}"><div><h3>${n} · ${esc(t.nom || '')}</h3>
         <div class="meta">${esc(t.format || '')}${tp ? ` · page <code>gabarits/${esc(tp.page)}</code>` : ''} · ${k} post${k > 1 ? 's' : ''} au planning</div>${strip}
-        ${used.length ? `<div class="used"><span>Posts faits avec :</span>${used.slice(-8).map((p) => `<a href="#${esc(p.id)}"><img src="${esc(p.media.cover)}" alt="${esc(p.sujet)}" loading="lazy"></a>`).join('')}</div>` : ''}</div>
+        ${used.length ? `<div class="used"><span>Posts faits avec :</span>${used.slice(-8).map((p) => `<a href="#${esc(p.id)}"><img src="${esc(safeMedia(p.media.cover))}" alt="${esc(p.sujet)}" loading="lazy"></a>`).join('')}</div>` : ''}</div>
         <div class="gfb box" data-gab="${n}"><h4>Ton avis sur ce gabarit</h4>
           <div class="btns"><button data-v="ok" aria-pressed="${g.etat === 'ok'}">Il me va</button><button data-v="modifier" aria-pressed="${g.etat === 'modifier'}">À modifier</button></div>
           <textarea aria-label="Remarque sur le gabarit ${n}" placeholder="Ex. : titre plus gros, moins de texte, la source illisible, une autre mise en page…">${esc(g.remarque || '')}</textarea>
@@ -673,11 +683,11 @@ function netBox(p, nets, srcLine) {
 
 function mediaHtml(p) {
   const m = p.media || {};
-  if (pv === 'story' && safeMedia(m.story)) return `<video src="${esc(m.story)}" controls playsinline preload="metadata"></video><p class="note">La story : la couverture animée, 7 s, avec la musique du post.</p>`;
-  if (safeMedia(m.video)) return `<video src="${esc(m.video)}" ${safeMedia(m.cover) ? `poster="${esc(m.cover)}"` : ''} controls playsinline preload="metadata"></video>`;
+  if (pv === 'story' && safeMedia(m.story)) return `<video src="${esc(safeMedia(m.story))}" controls playsinline preload="metadata"></video><p class="note">La story : la couverture animée, 7 s, avec la musique du post.</p>`;
+  if (safeMedia(m.video)) return `<video src="${esc(safeMedia(m.video))}" ${safeMedia(m.cover) ? `poster="${esc(safeMedia(m.cover))}"` : ''} controls playsinline preload="metadata"></video>`;
   if (safeMedia(m.slides)) {
     const n = m.n || 1;
-    return `<div class="slides" id="slides" tabindex="0">${[...Array(n)].map((_, i) => `<div role="img" aria-label="Slide ${i + 1} sur ${n}" style="background-image:url('${esc(m.slides)}');background-size:100% ${n * 100}%;background-position:0 ${n > 1 ? (i / (n - 1) * 100).toFixed(4) : 0}%"></div>`).join('')}</div>
+    return `<div class="slides" id="slides" tabindex="0">${[...Array(n)].map((_, i) => `<div role="img" aria-label="Slide ${i + 1} sur ${n}" style="background-image:url('${esc(safeMedia(m.slides))}');background-size:100% ${n * 100}%;background-position:0 ${n > 1 ? (i / (n - 1) * 100).toFixed(4) : 0}%"></div>`).join('')}</div>
       <div class="nav"><button id="prev" aria-label="Slide précédente">‹</button><span id="pos">1 / ${n}</span><button id="next" aria-label="Slide suivante">›</button></div>`;
   }
   return `<div class="empty-state" style="margin:0">${p.statut === 'a_produire' ? 'Ce post n’est pas encore produit : ses visuels apparaîtront ici dès qu’il sera fait.' : 'Pas encore de visuel dans le calendrier pour ce post.'}</div>`;
@@ -698,8 +708,9 @@ function commentBox(p) {
   return `<div class="cbox"><h4>${kind === 'slides' ? 'Commenter cette slide' : 'Commenter cet instant de la vidéo'}</h4>
     <span class="ct" id="ctgt">${kind === 'slides' ? 'Slide ' + (cslide + 1) : 'À ' + fmtT(vtime)}</span>
     <textarea id="ctext" aria-label="Ton commentaire" placeholder="${kind === 'slides' ? 'Ce qui ne va pas sur cette slide : un texte, une image, un chiffre…' : 'Mets la vidéo en pause au bon moment, puis écris ce qui ne va pas.'}"></textarea>
+    ${assetsNs ? `<div class="cdrop" id="cdrop" tabindex="0" role="button" aria-label="Joindre une image à intégrer">${cpend && cpend.k === p.id ? `${cpend.preview ? `<img src="${cpend.preview}" alt="">` : ''}<span>${esc(cpend.file.name)} sera jointe : dis dans ton commentaire où la mettre.</span><button type="button" class="x" id="cdropx">Retirer</button>` : `<span>Une image à intégrer ${kind === 'slides' ? 'dans cette slide' : 'à cet instant'} ? Clique ou glisse-la ici.</span>`}<input type="file" id="cfile" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" hidden></div>` : ''}
     <div class="row"><button id="cadd">Ajouter le commentaire</button><small id="cmsg" class="note"></small></div>
-    ${list.length ? `<ul class="clist">${list.map((c) => `<li class="${c.fait ? 'fait' : ''}"><button class="go" data-go-s="${c.slide || ''}" data-go-t="${c.temps ?? ''}">${esc(lab(c))}</button><span class="tx">${esc(c.texte)}<small>${c.fait ? 'Intégré par Claude · ' : ''}${esc(when(c))}</small></span>${c.fait ? '<span></span>' : `<button class="del" data-cdel="${esc(c.id)}" aria-label="Supprimer ce commentaire">×</button>`}</li>`).join('')}</ul>` : ''}</div>`;
+    ${list.length ? `<ul class="clist">${list.map((c) => `<li class="${c.fait ? 'fait' : ''}"><button class="go" data-go-s="${c.slide || ''}" data-go-t="${c.temps ?? ''}">${esc(lab(c))}</button><span class="tx">${esc(c.texte)}${/^[0-9a-f]{32}$/.test(c.image || '') ? `<a href="/_blob/${c.image}" target="_blank" rel="noopener"><img src="/_blob/${c.image}" alt="Image jointe à intégrer" loading="lazy"></a>` : ''}<small>${c.fait ? 'Intégré par Claude · ' : ''}${esc(when(c))}</small></span>${c.fait ? '<span></span>' : `<button class="del" data-cdel="${esc(c.id)}" aria-label="Supprimer ce commentaire">×</button>`}</li>`).join('')}</ul>` : ''}</div>`;
 }
 
 function showPost(k, keep) {
@@ -769,16 +780,46 @@ function showPost(k, keep) {
   if (ct) {
     if (cdraft) ct.value = cdraft;
     ct.onfocus = () => vid?.pause();
+    // An image TanPib wants on this slide: kept in the asset store, its id saved with the comment.
+    const dz = body.querySelector('#cdrop'), fi = body.querySelector('#cfile');
+    const pick = (file) => {
+      const msg = body.querySelector('#cmsg');
+      if (!file) return;
+      if (!/^image\/(png|jpeg|webp|gif|svg\+xml)$/.test(file.type)) { msg.textContent = 'Formats acceptés : PNG, JPEG, WebP, GIF ou SVG.'; return; }
+      if (file.size > (file.type === 'image/svg+xml' ? 2 : 32) * 1048576) { msg.textContent = 'Image trop lourde (32 Mo au plus, 2 Mo pour un SVG).'; return; }
+      cpend = {k, file, preview: ''};
+      const keepText = ct.value;
+      const r = new FileReader();
+      r.onload = () => { if (cpend && cpend.file === file) { cpend.preview = typeof r.result === 'string' && r.result.startsWith('data:image/') ? r.result : ''; showPost(k, true); const c2 = body.querySelector('#ctext'); if (c2 && !c2.value) c2.value = keepText; } };
+      r.onerror = () => showPost(k, true);
+      r.readAsDataURL(file);
+    };
+    if (dz && fi) {
+      dz.onclick = (e) => { if (e.target.id === 'cdropx') { cpend = null; showPost(k, true); return; } fi.click(); };
+      dz.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fi.click(); } };
+      fi.onchange = () => pick(fi.files && fi.files[0]);
+      dz.ondragover = (e) => { e.preventDefault(); dz.classList.add('over'); };
+      dz.ondragleave = () => dz.classList.remove('over');
+      dz.ondrop = (e) => { e.preventDefault(); dz.classList.remove('over'); pick(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]); };
+    }
     body.querySelector('#cadd').onclick = async () => {
-      const msg = body.querySelector('#cmsg'), texte = ct.value.trim();
+      const msg = body.querySelector('#cmsg'), img = cpend && cpend.k === k ? cpend.file : null;
+      const texte = ct.value.trim() || (img ? 'Intégrer l’image jointe ici.' : '');
       if (!texte) { msg.textContent = 'Écris d’abord ton commentaire.'; return; }
       if (!db) { msg.textContent = 'La base n’est pas disponible ici.'; return; }
       const story = pv === 'story' && safeMedia(m.story), le = new Date().toISOString();
       const id = k + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-      msg.textContent = 'Enregistrement…';
+      msg.textContent = img ? 'Envoi de l’image…' : 'Enregistrement…';
       try {
-        await db.doc('commentaires/' + id).set({post: k, cible: story ? 'story' : 'post', slide: vid ? null : cslide + 1, temps: vid ? Math.round(vid.currentTime * 10) / 10 : null, texte, le, par: me || '', fait: false});
-        ct.value = '';
+        let image = null;
+        if (img) {
+          if (!assetsNs) { msg.textContent = 'L’envoi d’images n’est pas disponible ici.'; return; }
+          try { image = (await assetsNs.upload(img, {type: img.type})).id; }
+          catch (e) { msg.textContent = e?.code === 'unsupported_type' && e.message ? e.message : 'Échec de l’envoi de l’image (' + (e?.code || 'erreur') + ').'; return; }
+          msg.textContent = 'Enregistrement…';
+        }
+        await db.doc('commentaires/' + id).set({post: k, cible: story ? 'story' : 'post', slide: vid ? null : cslide + 1, temps: vid ? Math.round(vid.currentTime * 10) / 10 : null, texte, le, par: me || '', fait: false, ...(image ? {image, image_nom: String(img.name || '').slice(0, 120)} : {})});
+        ct.value = ''; if (image) cpend = null;
         // A comment means the post needs a change: it moves to « À modifier » unless it is already out.
         if (stat(p) !== 'publie' && rev(p) !== 'retours') await db.doc('avis/' + k).set({etat: 'retours', remarque: (avis[k] || {}).remarque || '', le, par: me || ''});
         msg.textContent = 'Commentaire ajouté. Le post passe « À modifier » : je m’en occupe.';
@@ -872,6 +913,7 @@ window.addEventListener('hashchange', fromHash);
   const user = await window.claude?.use?.('user') ?? null;
   try { me = user ? await user.id() : null; } catch (e) { me = null; }
   if (!db) { clearTimeout(timer); main.innerHTML = '<div class="empty-state">Connecte-toi à claude.ai pour voir le calendrier.</div>'; return; }
+  window.claude.use('assets').then((a) => { assetsNs = a; if (open) showPost(open, true); }).catch(() => {});
   window.claude.use('mcp').then((m) => { mcp = m; if (open) showPost(open); }).catch(() => {});
   let first = true;
   db.collection('posts').onSnapshot((s) => {
