@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ choisis ton invocation Yu-Gi-Oh!</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Choisis ton combattant", Yu-Gi-Oh! edition (fri. 07/05/2027, 18:00; swapped with the Warcraft Reel on 17/12): which summon
+// type? Copied from combattant-evolitions-reel.html (14/04/2027): six fighters,
+// one row of six in the roster, 2.6 s each, in the order they arrived.
+// One emblematic monster per summon type, each a French scan from Yugipedia
+// (Image workflow, 17/12/2026); type line, recipe (first line of the card text),
+// ATK and set code read on the cards themselves:
+// - Fusion: Dragon Ultime aux Yeux Bleus, LDK2-FRK40, [DRAGON/FUSION],
+//   « Dragon Blanc aux Yeux Bleus » x 3, ATK 4500 (1037 x 1500);
+// - Rituel: Soldat du Lustre Noir, DPYG-FR017, [GUERRIER/RITUEL], Invoqué
+//   Rituellement avec « Rituel du Lustre Noir », ATK 3000 (697 x 1000);
+// - Synchro: Dragon Rouge Archdémon, TU06-FR008, [DRAGON/SYNCHRO/EFFET],
+//   1 Syntoniseur + 1 monstre non-Syntoniseur ou plus, ATK 3000 (990 x 1454);
+// - Xyz: Numéro 62 : Dragon Photon Primordial aux Yeux Galactiques, BLLR-FR070,
+//   [DRAGON/XYZ/EFFET], 2 monstres de Niveau 8, ATK 4000 (681 x 1000);
+// - Pendule: Dragon Pendule aux Yeux Impairs, PEVO-FR023, [DRAGON/PENDULE/EFFET],
+//   Échelle Pendule 4, ATK 2500 (681 x 1000);
+// - Lien: Accècodeur Bavard, BLCR-FR093, [CYBERSE/LIEN/EFFET], « 2+ Monstres à
+//   Effet », ATK 2300, LINK-4 (824 x 1200).
+// Frame colours: Yugipedia's pages « Fusion Monster » (violet), « Ritual
+// Monster » (blue), « Synchro Monster » (white), « Xyz Monster » (black with
+// stars), « Pendulum Monster » (half green), « Link Monster » (dark blue),
+// saved in donnees/pages/ci-wiki-*.json on 17/12/2026. Years: Fusion and Ritual
+// since the start of the game (1999 in Japan); Synchro 2008 (Yugipedia: Starter
+// Deck 2008, Japan 15/03/2008, and the TCG's Starter Deck: Yu-Gi-Oh! 5D's,
+// 05/08/2008; checked in the control of 17/12/2026); Xyz 2011 (Konami's Starter Deck: Dawn
+// of the Xyz, cited by Yugipedia); Pendulum 2014 (Starter Deck 2014 and Super
+// Starter: Space-Time Showdown, Yugipedia); Link 2017 (New Master Rule,
+// Yugipedia; Starter Deck: Link Strike in the TCG on 20/07/2017).
+// « Le tout premier monstre Rituel » : Yugipedia, « Ritual Monster », trivia.
+// Not Stardust Dragon (Même carte, trois langues on 03/05), not Numéro 39 :
+// Utopie nor Décodeur Bavard (both in the Yu-Gi-Oh! quiz of 11/04), not the
+// Magicien Sombre (28/04).
+// Music: Mixkit n° 142.
+window.PUB = '2027-05-07';
+const C = GAMES.yugioh[1];
+// [image, type, frame colour, frame word, card name, recipe, ATK, since, ratio h/w]
+const FIGHTERS = [
+  ['ci-beud.png', 'Fusion', '#B57BFF', 'violet', 'Dragon Ultime aux Yeux Bleus', '3 «&nbsp;Dragon Blanc aux Yeux Bleus&nbsp;», fusionnés', 4500, 'Depuis 1999, le début du jeu', 1500 / 1037],
+  ['ci-bls.png', 'Rituel', '#3AA9FF', 'bleu', 'Soldat du Lustre Noir', 'la Magie Rituelle «&nbsp;Rituel du Lustre Noir&nbsp;»', 3000, 'Le tout premier monstre Rituel', 1000 / 697],
+  ['ci-rda.png', 'Synchro', '#F5F2FB', 'blanc', 'Dragon Rouge Archdémon', '1 Syntoniseur + 1 monstre non&#8209;Syntoniseur ou plus', 3000, 'Depuis 2008, avec Yu-Gi-Oh!&nbsp;5D’s', 1454 / 990],
+  ['ci-n62b.png', 'Xyz', '#B9B6C6', 'noir étoilé', 'Numéro 62 : Dragon Photon Primordial aux Yeux Galactiques', '2 monstres de Niveau 8', 4000, 'Depuis 2011, avec Yu-Gi-Oh!&nbsp;ZEXAL', 1000 / 681],
+  ['ci-oepd.png', 'Pendule', '#3DBE6C', 'mi-vert', 'Dragon Pendule aux Yeux Impairs', 'deux monstres Pendule posés dans les zones Pendule', 2500, 'Depuis 2014, avec Yu-Gi-Oh!&nbsp;ARC-V', 1000 / 681],
+  ['ci-act.png', 'Lien', '#6F8CFF', 'bleu foncé', 'Accècodeur Bavard', '2 monstres à Effet ou plus', 2300, 'Depuis 2017, avec Yu-Gi-Oh!&nbsp;VRAINS', 1200 / 824],
+];
+const S0 = 1.4, D = 2.6, ASK = S0 + FIGHTERS.length * D + .1, OUT = ASK + 3.4;
+// The roster: one row of six under the preview; it leaves with the question, before the end text.
+const RW = 140, RH = Math.round(RW * 1.46), RG = (940 - 6 * RW) / 5, RY = 1090;
+const RX = (i) => 70 + i * (RW + RG);
+const pcard = (img, x, y, w, r, z, attrs, ratio) => card(`assets/${img}`, x, y, w, r, z, { h: Math.round(w * ratio), attrs });
+
+// The preview: the hovered monster in large, its summon type in its frame colour, its recipe and its year.
+const preview = ([img, type, fc, frame, name, recipe, atk, since, ratio], k) => {
+  const s = S0 + k * D, o = s + D - .05;
+  return `${pcard(img, 70, 400, 380, -3, 3, A(s, o, -3), 1.46)}
+  <div class="abs" style="left:500px;top:405px;width:530px" ${A(s + .12, o, 0, 'rise')}>
+    <div class="lab" style="font-size:22px;letter-spacing:5px;color:${VSOFT}">INVOCATION</div>
+    <div class="h" style="font-size:92px;line-height:1;margin-top:10px;white-space:nowrap;color:${fc}">${type}</div>
+    <div class="ui" style="font-size:28px;line-height:1.25;margin-top:16px">${name}</div>
+    <div class="mut" style="font-weight:600;font-size:25px;margin-top:8px">Cadre ${frame} · ATK&nbsp;${atk}</div></div>
+  <div class="abs lab" style="left:500px;top:${name.length > 30 ? 700 : 665}px;font-size:22px;letter-spacing:5px;color:${VSOFT}" ${A(s + .25, o, 0, 'rise')}>POUR L’INVOQUER</div>
+  <div class="abs ui" style="left:500px;top:${name.length > 30 ? 738 : 703}px;width:530px;font-size:32px;line-height:1.25;color:${fc === '#F5F2FB' ? INK : fc}" ${A(s + .35, o, 0, 'rise')}>${recipe}</div>
+  <div class="abs mut" style="left:500px;top:870px;width:530px;font-weight:600;font-size:26px" ${A(s + .5, o, 0, 'rise')}>${since}</div>`;
+};
+const roster = FIGHTERS.map(([img, type, fc]) => [img, type, fc]).map(([img, type, fc], i) => `${pcard(img, RX(i), RY, RW, 0, 2, A(.5 + i * .07, OUT, 0), 1.46)}
+  <div class="abs ui" style="left:${RX(i) - 20}px;top:${RY + RH + 22}px;width:${RW + 40}px;text-align:center;font-size:27px;white-space:nowrap" ${A(.6 + i * .07, OUT, 0, 'rise')}>${type}</div>
+  <div class="abs" style="left:${RX(i) + RW / 2 - 34}px;top:${RY + RH + 66}px;width:68px;height:10px;border-radius:5px;background:${fc};border:2px solid ${INK}" ${A(.6 + i * .07, OUT, 0, 'fade')}></div>`).join('');
+const cursor = FIGHTERS.map((_, k) => `<div class="abs" style="left:${RX(k) - 14}px;top:${RY - 14}px;width:${RW + 28}px;height:${RH + 28}px;border:8px solid ${C};border-radius:22px;z-index:1" ${A(S0 + k * D, S0 + (k + 1) * D - .05, 0, 'fade')}>
+  <div class="ui" style="position:absolute;left:-18px;top:-34px;background:${VIOLET};color:#fff;border:5px solid ${INK};border-radius:16px;padding:2px 14px;font-size:26px;box-shadow:6px 6px 0 ${SHADOW}">P1</div></div>`).join('');
+
+// The ghost outlines sit in the empty band under the roster, and are gone before the end text.
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, OUT - .3, 0, 'fade')}>${ghosts([[120, 1450, 60, -8], [900, 1440, 60, 7]])}</div>
+  ${reelPath('M-20 1840 C160 1790 300 1890 520 1850 S860 1780 1100 1820')}
+  ${head('CHOISIS TON INVOCATION', 'yugioh', 'Les 6 invocations')}
+  <div class="abs h" style="left:70px;top:190px;width:940px;font-size:84px" ${A(.2, OUT, 0, 'rise')}>Six invocations.<br><span style="color:${C}">Tu joues laquelle&nbsp;?</span></div>
+  ${FIGHTERS.map(preview).join('')}
+  ${roster}${cursor}
+  ${st(120, 560, 840, 200, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:80px;color:${DARK}">Ton invocation&nbsp;?</div>`, { fill: C, r: -2, z: 6, attrs: A(ASK, OUT, -2) })}
+  <div class="abs mut" style="left:0;top:820px;width:1080px;text-align:center;font-weight:600;font-size:40px" ${A(ASK + .5, OUT, 0, 'rise')}>Une seule, réponds en commentaire</div>
+  <div class="abs" style="left:70px;right:70px;top:1620px;text-align:center;font-family:Exo;font-size:22px;line-height:1.35;color:rgba(255,255,255,.45)" ${A(.6, OUT, 0, 'fade')}>Cartes en version française (LDK2&#8209;FRK40, DPYG&#8209;FR017, TU06&#8209;FR008, BLLR&#8209;FR070, PEVO&#8209;FR023, BLCR&#8209;FR093)&nbsp;: types, matériels et ATK lus sur les cartes. Cadres, règle Pendule et années&nbsp;: Yugipedia et Konami. Images&nbsp;: Yugipedia. ©&nbsp;Kazuki Takahashi, Studio&nbsp;Dice/SHUEISHA, TV&nbsp;TOKYO, KONAMI.</div>
+  <div class="abs h" style="left:0;top:500px;width:1080px;text-align:center;font-size:88px" ${A(OUT + .2, null, 0, 'rise')}>Range tes monstres<br><span style="color:${C}">dans ta collection.</span></div>
+  <div ${A(OUT + .7, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, OUT + 3.6);
+</script></body></html>

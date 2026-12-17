@@ -17,8 +17,8 @@ ALL = 'PLMOYDSW'
 # Add an entry for every new post.
 POSTS = {  # date: (IPs, photo credit or '')
  '2027-04-22-2': (ALL, ''),
- '2027-04-27': ('Y', 'Images des cartes : Yugipedia (éditions françaises).'),
- '2027-05-07-2': ('W', 'Images des cartes : warcraft.wiki.gg.'),
+ '2027-05-07-2': ('Y', 'Images des cartes : Yugipedia (éditions françaises).'),
+ '2027-04-27': ('W', 'Images des cartes : warcraft.wiki.gg.'),
  '2027-05-12-2': ('L', 'Images des cartes : Ravensburger (éditions françaises).'),
  '2027-04-28-2': ('L', 'Image de la carte : Ravensburger (édition française).'),
  '2027-05-10': ('W', 'Image de la carte : warcraft.wiki.gg.'),

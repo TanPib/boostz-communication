@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ types de collectionneurs, l'ouvreur en live</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="collectionneurs.js"></script>
+</head><body><script>
+window.PUB = '2027-04-22';
+// "Les types de collectionneurs" (type 28), thu. 22/04/2027 18:00. Copied from
+// collectionneurs-jeux-arretes-reel.html (05/04), itself from the base template
+// rebuilt on 16/12/2026 (commit b52a52c, TanPib: « ultra cheap »): the stage,
+// the rig and the timing are in collectionneurs.js. Four types: the one who
+// opens his boosters live for his chat, the fan of a single Pokémon (his whole
+// binder is the same card), the one who never takes a card out of its
+// toploader, and the early bird of the flea market with his torch.
+// Humour with our own characters: no real person, no streamer, no shop, no
+// licensed character drawn (the « single Pokémon » is a plain yellow card), no
+// figure. Several games: yellow (SUN) for the bubbles, as in the base template.
+const SLAB = (w) => { const h = w * 1.4 + 22; return `<rect x="${-w / 2 - 10}" y="${-h / 2 - 6}" width="${w + 20}" height="${h + 12}" rx="8" fill="rgba(220,240,255,.28)" ${ln('#C9D6E6', 5)}/><path d="M${-w / 2 - 4} ${-h / 2 + 6} H${w / 2 + 4}" ${ln('rgba(255,255,255,.6)', 4)}/>`; };
+
+// 1 · The live opener: waves at the phone on its tripod (« EN DIRECT »), tears a
+// booster open, lifts the card to the camera with big eyes; it is a plain
+// common: a drop of sweat, a forced grin; « On enchaîne ! », a new booster.
+const LV_X = 320, PH_X = 800;
+const phone = (p) => `<g transform="translate(${PH_X} ${TT})">
+    <path d="M0 -150 L-70 0 M0 -150 L70 0 M0 -150 L0 0" ${ln('#4A4258', 9)}/>
+    <g transform="translate(0 -330) rotate(-4)"><rect x="-92" y="-170" width="184" height="340" rx="26" fill="#2A2238" ${ln(INK, 6)}/>
+      <rect x="-78" y="-150" width="156" height="300" rx="14" fill="#3B3050"/>
+      <circle id="${p}rec" cx="-48" cy="-118" r="11" fill="#F0485A"/>
+      <text x="-30" y="-108" font-family="Outfit" font-weight="800" font-size="27" fill="#F5F2FB">LIVE</text>
+      <circle cx="0" cy="-6" r="44" fill="#4E4166"/><path d="M-62 110 Q0 20 62 110" fill="#4E4166"/>
+      <text x="58" y="136" text-anchor="end" font-family="Outfit" font-weight="800" font-size="22" fill="rgba(245,242,251,.7)" id="${p}vw">3 en ligne</text></g>
+    ${Array.from({ length: 4 }, (_, i) => `<path id="${p}lk${i}" d="${heartD}" fill="#F0899A" ${ln('#E07A86')} opacity="0"/>`).join('')}</g>`;
+const packBody = (fill, dark) => `<g><rect x="-40" y="-44" width="80" height="104" rx="6" fill="${fill}" ${ln(dark, 4)}/><circle cx="0" cy="8" r="20" fill="rgba(255,255,255,.55)" ${ln(dark, 4)}/><path d="M-20 8 H20" ${ln(dark, 4)}/></g>`;
+const packTop = (fill, dark) => `<g><path d="M-40 -60 L-28 -68 L-16 -60 L-4 -68 L8 -60 L20 -68 L32 -60 L40 -64 L40 -44 L-40 -44 Z" fill="${fill}" ${ln(dark, 4)}/></g>`;
+const live = {
+  look: { shirt: C1, hair: 'curly', extra: `<path d="M70 196 Q70 40 200 40 Q330 40 330 196" fill="none" ${ln('#3A2A2E', 14)}/><rect x="52" y="176" width="34" height="58" rx="14" fill="#3A2A2E"/><rect x="314" y="176" width="34" height="58" rx="14" fill="#3A2A2E"/><path d="M330 220 Q330 290 262 286" fill="none" ${ln('#3A2A2E', 6)}/><circle cx="256" cy="286" r="9" fill="#3A2A2E"/>` },
+  c: C1, cx: LV_X,
+  name: 'L’ouvreur *en live*', line: ['Il ouvre ses boosters *en direct*.', 'Même pour *trois communes*.'],
+  bub: ['On enchaîne&nbsp;!', 330, 600, 3.45], bubTo: [150, 70],
+  table: (p) => phone(p),
+  under: (p) => `<g id="${p}pk">${packBody('#9FD3F5', '#5FA7DA')}<g id="${p}pt">${packTop('#9FD3F5', '#5FA7DA')}</g></g>
+    <g id="${p}cd" opacity="0"><g id="${p}cdf"><g id="${p}cbk"><rect x="-46" y="-64" width="92" height="129" rx="10" fill="#5A3E8C" ${ln('#3E2A66', 4)}/><rect x="-34" y="-52" width="68" height="105" rx="6" fill="none" ${ln('#8C76D6', 4)}/>${star4(0, 0, 18, '#C9A8F0')}</g>
+      <g id="${p}cfr" opacity="0">${pCard('#C9C2DA', '#8E8A9E', '<circle cx="30" cy="44" r="6" fill="#8E8A9E"/>', 92)}</g></g></g>
+    <g id="${p}pk2" opacity="0">${packBody('#F7A1A8', '#E07A86')}${packTop('#F7A1A8', '#E07A86')}</g>`,
+  over: (p) => `${fxDrop(p + 'dp')}${fxMark(p + 'mk', '!')}`,
+  act: (p, lt, P) => {
+    // A wave at the camera first, looking right, mouth open.
+    const wave = hump(lt, .15, 1.0);
+    if (wave > 0) { P.R = [mixv(272, 330, wave) + Math.sin(lt * 16) * 20 * wave, mixv(410, 220, wave)]; P.look = [16, -4]; P.mouth = [.9, .5 * wave, 17]; P.happy = wave > .4 ? 1 : 0; }
+    // The booster in both hands at his chest, torn open at 1.25 s: the top flies off.
+    const hold = prog(lt, .9, 1.15), tear = prog(lt, 1.25, 1.75);
+    const bx = 200, by = 330;
+    opa(p + 'pk', lt < 2.0 ? 1 : 0);
+    tf(p + 'pk', `translate(${bx} ${by - 10 + 60 * (1 - hold)}) rotate(${-6 + 4 * Math.sin(lt * 3)})`);
+    tf(p + 'pt', `translate(${120 * EASE.out(tear)} ${-110 * Math.sin(Math.PI * Math.min(tear, 1) * .8)}) rotate(${tear * 160})`);
+    opa(p + 'pt', tear < .95 ? 1 : 0);
+    if (lt > .9 && lt < 2.0) { P.L = [bx - 42, by + 10]; P.R = [bx + 42, by + 10]; P.bL = 14; P.bR = 14; P.look = [0, 10]; P.mouth = [.5, .2, 12]; }
+    // The card comes out and goes up to the camera, back to us, at 2.0 s; big eyes.
+    const up = kf(lt, [[1.85, 0], [2.25, 1, 'back']]), flip = prog(lt, 2.55, 2.8);
+    opa(p + 'cd', lt > 1.85 ? 1 : 0);
+    const cx = mixv(bx, 300, up), cy = mixv(by - 30, 200, up);
+    tf(p + 'cd', `translate(${cx} ${cy}) rotate(${mixv(0, 8, up)})`);
+    tf(p + 'cdf', `scale(${Math.max(.02, Math.abs(Math.cos(Math.PI * flip)))} 1)`); opa(p + 'cbk', flip < .5 ? 1 : 0); opa(p + 'cfr', flip >= .5 ? 1 : 0);
+    if (lt > 1.85) { P.R = [cx + 10, cy + 60]; P.bR = 12; P.L = [128, 410]; }
+    if (lt > 2.0 && lt < 2.6) { P.look = [14, -10]; P.eye = 1.3; P.brow = [12, 0]; P.mouth = [.2, .8, 12]; P.blink = 0; }
+    markAt(p + 'mk', lt, 2.05, 2.65, 120, 20, -10);
+    // It is a common: a drop of sweat, a forced grin to the camera.
+    const flat = prog(lt, 2.8, 3.0);
+    if (flat > 0 && lt < 3.4) { P.look = [16, 0]; P.mouth = [.15, .55, 19]; P.brow = [6, -6]; P.eye = .9; P.tilt -= 4 * flat; }
+    const d = prog(lt, 2.9, 3.8);
+    opa(p + 'dp', d > 0 && d < 1 ? 1 - d * d : 0); tf(p + 'dp', `translate(300 ${100 + 90 * EASE.in(d)})`);
+    // « On enchaîne ! »: the common goes down, a new booster comes up, a big grin.
+    const swap = prog(lt, 3.35, 3.7);
+    if (swap > 0) { opa(p + 'cd', 1 - swap); tf(p + 'cd', `translate(${cx - 80 * swap} ${cy + 220 * EASE.in(swap)}) rotate(${8 - 40 * swap})`); }
+    const nb = kf(lt, [[3.45, 0], [3.8, 1, 'back']]);
+    opa(p + 'pk2', nb > 0 ? 1 : 0);
+    tf(p + 'pk2', `translate(${mixv(200, 260, nb)} ${mixv(430, 250, nb)}) rotate(${mixv(0, 10, nb) + Math.sin(lt * 4) * 3})`);
+    if (nb > 0) { P.R = [mixv(272, 268, nb), mixv(410, 300, nb)]; P.bR = 12; P.mouth = [1, .45, 19]; P.happy = lt > 3.6 && lt < 4.8 ? 1 : 0; P.blush = 1; P.look = [16, 0]; P.y -= Math.max(0, Math.sin(Math.PI * prog(lt, 3.5, 3.85))) * 30; }
+    // The chat: little hearts rise beside the screen while he waves, then again at the new booster.
+    const on = (lt > .3 && lt < 1.6) || (lt > 3.6 && lt < 5.1) ? 1 : 0;
+    for (let i = 0; i < 4; i++) {
+      const k = (lt * .7 + i / 4) % 1;
+      opa(p + 'lk' + i, on * Math.sin(Math.PI * k));
+      tf(p + 'lk' + i, `translate(${120 + Math.sin(lt * 3 + i * 2) * 14} ${-260 - k * 220}) scale(${.6 + k * .4})`);
+    }
+    opa(p + 'rec', .55 + .45 * Math.round((Math.sin(lt * 5) + 1) / 2));
+  },
+};
+
+// 2 · The single-Pokémon fan: his binder lies open on the counter, every pocket
+// holds the same yellow card. He turns a page: the same again. He pulls one more
+// from his pocket and holds it up next to his face, delighted: « Elle est
+// différente ! » (it looks exactly the same).
+const FN_X = 320, BD_X = 780;
+const yel = (w) => pCard('#FFD66B', '#C98A2E', `<g transform="scale(${w / 80})">${star4(0, -22, 13, '#FFFFFF')}</g>`, w);
+const pocketPage = (x0) => { let s = `<rect x="${x0}" y="-170" width="170" height="236" rx="10" fill="#F5F2FB" ${ln('#A8A2B8', 5)}/>`;
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) s += `<g transform="translate(${x0 + 31 + c * 54} ${-130 + r * 74}) scale(.95)">${yel(46)}</g>`;
+  return s; };
+const binderOpen = (p) => `<g transform="translate(${BD_X} ${TT - 40}) rotate(-3)">
+    <rect x="-196" y="-184" width="392" height="264" rx="16" fill="#5A3E8C" ${ln('#3E2A66', 6)}/>
+    ${pocketPage(-184)}${pocketPage(14)}<path d="M0 -176 V72" ${ln('#3E2A66', 8)}/>
+    <g id="${p}pg">${pocketPage(14)}</g></g>`;
+const fanUnique = {
+  look: { shirt: C5, hair: 'bob' }, c: C5, cx: FN_X,
+  name: 'Le fan *d’un seul Pokémon*', line: ['Toutes ses cartes', 'montrent *le même Pokémon*.'],
+  bub: ['Elle est différente&nbsp;!', 340, 600, 3.0], bubTo: [150, 70],
+  table: (p) => binderOpen(p),
+  under: (p) => `<g id="${p}nc" opacity="0">${yel(96)}</g>`,
+  over: (p) => `${fxHearts(p, 3)}`,
+  act: (p, lt, P) => {
+    // He points at the binder, proud; the right page turns over twice (1.0 s and 1.8 s).
+    const point = kf(lt, [[.3, 0], [.6, 1, 'back']]) * (1 - prog(lt, 2.3, 2.5));
+    P.R = [mixv(272, 384, point), mixv(410, 360, point)]; P.bR = 16;
+    P.look = [16, 10]; P.mouth = [.9, .2, 15]; P.brow = [6, 0];
+    const turn = (a) => { const u = prog(lt, a, a + .45); return u > 0 && u < 1 ? u : 0; };
+    const u = turn(1.0) || turn(1.75);
+    // The page swings over the spine: its width shrinks to 0, then it lies on the left.
+    const sx = u < .5 ? 1 - 2 * u : -(2 * u - 1);
+    elc(p + 'pg').setAttribute('transform', `scale(${u ? sx : 1} 1)`);
+    if (lt > 1.0 && lt < 2.3) { P.eye = 1.1; P.mouth = [1, .3, 17]; P.blush = 1; }
+    // The new card from his pocket, up beside his face, at 2.55 s.
+    const up = kf(lt, [[2.45, 0], [2.85, 1, 'back']]);
+    opa(p + 'nc', up > 0 ? 1 : 0);
+    const cx = mixv(130, 46, up), cy = mixv(470, 220, up);
+    tf(p + 'nc', `translate(${cx} ${cy}) rotate(${mixv(0, -10, up) + Math.sin(lt * 4) * 3 * up})`);
+    if (up > 0) { P.L = [cx + 6, cy + 70]; P.bL = 12; }
+    if (lt > 2.7) { P.stars = lt < 4.5 ? 1 : 0; P.mouth = [1, .6, 20]; P.blush = 1; P.look = [-8, 0]; P.tilt -= 6; P.y -= Math.max(0, Math.sin(Math.PI * prog(lt, 2.8, 3.2))) * 40; }
+    fxHeartsAt(p, lt, lt > 3.1 && lt < 5 ? 1 : 0, 150, 120, 3, 110);
+  },
+};
+
+// 3 · The toploader keeper: holds his card, sealed in its toploader, close to
+// him; a hand reaches in from the right to take it: « Avec les yeux ! ». He puts
+// it in a hard case on the counter, the lid shuts, a padlock clicks, he hugs it.
+const TL_X = 320, CASE_X = 760;
+const tlCard = `${SLAB(84)}${pCard('#B9A6F2', '#8C76D6', '', 84)}`;
+const hardCase = (p) => `<g transform="translate(${CASE_X} ${TT - 4})">
+    <rect x="-130" y="-110" width="260" height="110" rx="14" fill="#3C3346" ${ln(INK, 6)}/><rect x="-112" y="-96" width="224" height="80" rx="8" fill="#2A2238"/>
+    <g id="${p}lid" transform="translate(0 -110)"><g id="${p}lidr"><rect x="-130" y="-40" width="260" height="40" rx="12" fill="#4E4166" ${ln(INK, 6)}/></g></g>
+    <g id="${p}lk" opacity="0"><path d="M-22 -112 V-140 Q-22 -168 0 -168 Q22 -168 22 -140 V-112" fill="none" ${ln('#C9C6D2', 9)}/><rect x="-34" y="-118" width="68" height="56" rx="10" fill="#F7C873" ${ln('#C98A2E', 5)}/><circle cx="0" cy="-92" r="8" fill="#C98A2E"/></g></g>`;
+const toploader = {
+  look: { shirt: C3, hair: 'brown', glasses: GLASSES_SQUARE }, c: C3, cx: TL_X,
+  name: 'Le gardien *du toploader*', line: ['Ses cartes ne sortent', '*jamais* de leur toploader.'],
+  bub: ['Avec les yeux&nbsp;!', 330, 600, 1.55], bubTo: [150, 70],
+  table: (p) => hardCase(p),
+  under: (p) => `<g id="${p}cd">${tlCard}</g>`,
+  top: (p) => `<g id="${p}fh" opacity="0"><path d="M0 0 H-170" ${ln('#7FB8EE', 44)}/><path d="M0 0 H-170" ${ln('#4F8FCF', 34)}/><circle cx="-176" cy="0" r="26" fill="${SKIN}" ${ln(SKIN_D)}/></g>${fxBang(p + 'bg', 8, 50, 100)}`,
+  over: (p) => `${fxHearts(p, 3)}`,
+  act: (p, lt, P) => {
+    // The hand slides in from the right edge towards his card (0.8 to 1.4 s), then leaves.
+    const hin = kf(lt, [[.8, 0], [1.4, 1, 'out'], [1.9, 1], [2.25, 0, 'in']]);
+    opa(p + 'fh', hin > 0 ? 1 : 0);
+    tf(p + 'fh', `translate(${mixv(1300, 800, hin)} ${1010 + Math.sin(lt * 5) * 6})`);
+    // He pulls the card back against his chest at 1.35 s, eyes wide, then puts it in the case.
+    const back = kf(lt, [[1.3, 0], [1.5, 1, 'out']]);
+    const toCase = kf(lt, [[2.4, 0], [3.0, 1, 'io']]);
+    const [kx, ky] = toChar(TL_X, CASE_X, TT - 70);
+    const cx = mixv(mixv(250, 150, back), kx, toCase), cy = mixv(mixv(330, 340, back), ky, toCase) - Math.sin(Math.PI * toCase) * 90;
+    opa(p + 'cd', lt < 3.05 ? 1 : 0);
+    tf(p + 'cd', `translate(${cx} ${cy - 40}) rotate(${mixv(mixv(6, -10, back), 90, toCase)}) scale(${1 - .2 * toCase})`);
+    P.R = [cx + 30, cy + 10]; P.bR = 12;
+    if (lt < 2.4) { P.L = [cx - 30, cy + 10]; P.bL = 12; }
+    if (lt < .8) { P.look = [0, 10]; P.mouth = [.8, .1, 13]; P.blush = 1; }
+    if (lt > .9 && lt < 2.3) { P.look = [16, 0]; P.eye = 1.25; P.brow = [10, 0]; P.mouth = [-.2, .5, 13]; P.rot -= 4 * back; P.blink = 0; }
+    bangAt(p + 'bg', lt, 1.35, 600, 1000);
+    // The lid shuts at 3.1 s, the padlock drops on at 3.4 s.
+    // The case stays shut until he needs it: the lid opens at 2.25 s, shuts at 3.05 s.
+    const lidA = kf(lt, [[2.2, 0], [2.45, -70, 'out'], [3.05, -70], [3.3, 0, 'back']]);
+    tf(p + 'lidr', `rotate(${lidA} -130 0)`);
+    const lock = prog(lt, 3.4, 3.65);
+    opa(p + 'lk', lock > 0 ? 1 : 0);
+    elc(p + 'lk').setAttribute('transform', `translate(0 ${-60 * (1 - EASE.back(lock))})`);
+    // Relief: he leans on the case, arms around it, eyes shut, hearts.
+    if (lt > 3.3) { const h = prog(lt, 3.3, 3.6); P.L = [mixv(128, 330, h), mixv(410, 420, h)]; P.R = [mixv(P.R[0], 400, h), mixv(P.R[1], 430, h)]; P.closed = lt > 3.7 ? 1 : 0; P.mouth = [1, .2, 16]; P.blush = 1; P.rot += 5 * h; }
+    fxHeartsAt(p, lt, lt > 3.7 && lt < 5 ? 1 : 0, 230, 120, 3, 100);
+  },
+};
+
+// 4 · The flea-market early bird: before dawn (a moon, stars), he sweeps the
+// stall with his torch, past a lamp and a teapot, onto a shoebox marked
+// « CARTES »; he lifts its lid: it glows, stars in his eyes, « Je prends tout ! ».
+const CH_X = 300, BOX_X = 820;
+const nightSky = `<g><path d="M950 560 A56 56 0 1 0 1006 640 A44 44 0 1 1 950 560 Z" fill="#F7E7A8" opacity=".9"/>
+    ${[[740, 540, 9], [840, 680, 7], [1010, 760, 6], [680, 700, 6], [860, 520, 7]].map(([x, y, r]) => star4(x, y, r, '#F7E7A8')).join('')}</g>`;
+const stall = (p) => `<g transform="translate(0 ${TT})">
+    <g transform="translate(560 0)"><path d="M-26 0 L-16 -60 L16 -60 L26 0 Z" fill="#8FD9A8" ${ln('#5DB07C', 5)}/><path d="M0 -60 V-110" ${ln('#6B4B3E', 6)}/><path d="M-44 -110 L44 -110 L28 -160 L-28 -160 Z" fill="#F7C873" ${ln('#C98A2E', 5)}/></g>
+    <g transform="translate(680 0)"><path d="M-46 0 Q-56 -70 0 -74 Q56 -70 46 0 Z" fill="#F7A1A8" ${ln('#E07A86', 5)}/><path d="M46 -40 Q84 -44 76 -70" fill="none" ${ln('#E07A86', 7)}/><path d="M-46 -46 Q-72 -40 -70 -16" fill="none" ${ln('#E07A86', 7)}/><circle cx="0" cy="-80" r="9" fill="#E07A86"/></g>
+    <g transform="translate(${BOX_X} 0) scale(1.3)"><g id="${p}gl" opacity="0"><circle cx="0" cy="-80" r="150" fill="url(#chGlow)"/>${star4(-60, -190, 18, '#FFF3B0')}${star4(50, -210, 14, '#FFF3B0')}${star4(0, -240, 20, '#FFF3B0')}</g>
+      <rect x="-90" y="-80" width="180" height="80" rx="8" fill="#C2905F" ${ln('#7A5232', 5)}/>
+      <text x="0" y="-28" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="28" fill="${DARK}">CARTES</text>
+      <g id="${p}bl"><rect x="-96" y="-98" width="192" height="24" rx="6" fill="#B07A48" ${ln('#7A5232', 5)}/></g></g></g>`;
+const chineur = {
+  look: { shirt: C4, hair: 'grey', extra: MOUSTACHE }, c: C4, cx: CH_X,
+  name: 'Le chineur *de brocante*', line: ['Il arrive à la brocante *à 6 h*', 'avec *sa lampe de poche*.'],
+  bub: ['Je prends tout&nbsp;!', 330, 600, 3.05], bubTo: [150, 70],
+  back: () => nightSky,
+  table: (p) => stall(p),
+  under: (p) => `<g id="${p}tc"><rect x="-16" y="-50" width="32" height="70" rx="8" fill="#4E4166" ${ln(INK, 4)}/><rect x="-22" y="-62" width="44" height="18" rx="5" fill="#9AA3B5" ${ln(INK, 4)}/></g>`,
+  // The beam stops at the counter's edge (control of 17/12/2026: it used to spill over the counter).
+  top: (p) => `<g clip-path="url(#chClip)"><g id="${p}bm" opacity="0"><path d="M0 -14 L620 -120 L620 120 L0 14 Z" fill="url(#chBeam)"/></g></g>
+    <svg width="0" height="0"><defs><linearGradient id="chBeam" x1="0" x2="1"><stop offset="0" stop-color="#FFF3B0" stop-opacity=".55"/><stop offset="1" stop-color="#FFF3B0" stop-opacity="0"/></linearGradient>
+      <radialGradient id="chGlow"><stop offset="0" stop-color="#FFE27A" stop-opacity=".6"/><stop offset=".5" stop-color="#FFE27A" stop-opacity=".22"/><stop offset="1" stop-color="#FFE27A" stop-opacity="0"/></radialGradient>
+      <clipPath id="chClip" clipPathUnits="userSpaceOnUse"><rect x="-400" y="-600" width="1880" height="${TT + 12 + 600}"/></clipPath></defs></svg>`,
+  over: (p) => `${fxMark(p + 'mk', '!')}`,
+  act: (p, lt, P) => {
+    // The torch in his right hand, arm out; the beam sweeps the stall from 0.5 s to 2.3 s.
+    const aim = kf(lt, [[.5, -14], [1.2, 6], [1.7, -4], [2.3, 10, 'io']]);
+    const raise = prog(lt, .2, .5);
+    P.R = [mixv(272, 360, raise), mixv(410, 340 - aim * 1.5, raise)]; P.bR = 18;
+    tf(p + 'tc', `translate(${P.R[0] + 10} ${P.R[1] - 12}) rotate(${80 + aim})`);
+    const [bx, by] = toPage(CH_X, P.R[0] + 50, P.R[1] - 14);
+    opa(p + 'bm', raise * (1 - prog(lt, 4.9, 5.2)));
+    tf(p + 'bm', `translate(${bx} ${by + P.y}) rotate(${aim + 8}) scale(${.6 + .4 * raise} 1)`);
+    P.look = [16, 10 + aim * .3]; P.brow = [4, -4]; P.mouth = [.2, .1, 12]; P.eye = .9;
+    markAt(p + 'mk', lt, 2.15, 2.8, 330, 50);
+    // Found: the lid swings open on its back-right hinge (it used to fly off the box and
+    // out of the frame: control of 17/12/2026), the box glows, stars in his eyes.
+    const lid = prog(lt, 2.5, 2.85);
+    tf(p + 'bl', `rotate(${80 * EASE.out(lid)} 96 -86)`);
+    opa(p + 'gl', prog(lt, 2.6, 2.9) * (.85 + .15 * Math.sin(lt * 6)));
+    if (lt > 2.3) { P.eye = 1.25; P.brow = [12, 0]; P.mouth = [.4, .6, 14]; P.blink = 0; }
+    if (lt > 2.75) { P.stars = lt < 4.7 ? 1 : 0; P.mouth = [1, .55, 20]; P.blush = 1; P.L = [mixv(128, 170, prog(lt, 2.8, 3.1)), mixv(410, 330, prog(lt, 2.8, 3.1))]; P.y -= Math.max(0, Math.sin(Math.PI * prog(lt, 2.85, 3.25))) * 44; P.sq += wob(lt, 3.25, .05, 3, 7); }
+  },
+};
+// Page -> character coordinates, for a prop that travels from a hand to the counter.
+const toChar = (cx, X, Y) => [(X - (cx - 200 * SC)) / SC, (Y - CTOP) / SC];
+
+const info = collectorReel([live, fanUnique, toploader, chineur], {
+  kicker: 'LES TYPES DE COLLECTIONNEURS',
+  title: `Quatre de plus.<br><span style="color:${SUN}">Tu es lequel ?</span>`, titleSize: 128,
+  ghosts: [[300, 1650, 64, -8], [720, 1660, 64, 7], [64, 1770, 70, 8], [930, 1770, 80, -6]],
+});
+// The drifting ghost outlines leave before the closing lines come in, and stay under the counter.
+const ghostEls = [...document.querySelectorAll('.ghost')], baseRender = window.render;
+window.render = (t) => { baseRender(t); const g = 1 - prog(t, info.E0 - .9, info.E0 - .2); ghostEls.forEach((el) => { el.style.opacity = g; }); };
+window.render(0);
+</script></body></html>
