@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ les signes d'une vraie enchantée Lorcana</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// Repère la contrefaçon (type 19), Lorcana variant (tue. 23/02/2027, 18:00): the signs of a REAL
+// enchantée, pointed at on real scans. No fake is shown: no credited photo of an actual counterfeit
+// Lorcana card was found (16/12/2026), and the type never draws a fake.
+// Card: Aladdin, Hors-la-loi héroïque, Premier Chapitre (2023), both genuine and both French:
+// the très rare 104/204 (Nicholas Kole) and the enchantée 211/204 (Massimiliano Narciso).
+// Scans: Ravensburger's official French images (api.lorcana.ravensburger.com, the app's catalogue
+// images, 1468 x 2048), fetched with the Image workflow on 16/12/2026.
+// Facts (searched on 16/12/2026):
+// - disneylorcana.com, « A Mysterious Sixth Rarity: Enchanted » (Gen Con 2023): enchanted cards are
+//   alternate-art versions of cards of the set, with a collector number above 204 and Inkwash foil
+//   (previously only on the D23 Expo 2022 promos); their gameplay is that of the standard card.
+// - disneylorcana.com, Fabled product page and « 8 stunning new rarities » (2025): Fabuleux (set 9,
+//   2025) adds the Epic and Iconic rarities, also numbered above the set's total (in the app's
+//   catalogue, e.g. Aladdin, Au seuil de l'aventure, épique 211 of Givresort).
+// - The hexagon is the enchanted rarity symbol (TCGplayer, « How to Tell the Rarity of a Disney
+//   Lorcana Card »; read on both scans: a multicoloured hexagon on 211, the très rare's silver
+//   symbol on 104).
+// The finish cannot be seen on a scan: the slide says so instead of drawing a shine on the card.
+window.PUB = '2027-02-23';
+const C = GAMES.lorcana[1];
+const NORM = 'assets/lc-aladdin-hors-la-loi-104-fr.jpg', ENCH = 'assets/lc-aladdin-hors-la-loi-211-fr.jpg';
+const SW = 1468, SH = 2048, ch = (w) => Math.round(w * SH / SW);
+const T0 = 4.2, STEP = 4.8;
+// A ring and an arrow in the game's colour, edged in ink with the hard shadow.
+const ring = (cx, cy, rx, ry, rot, attrs = '') => `<svg ${attrs} class="abs" width="${2 * rx + 60}" height="${2 * ry + 60}" style="left:${cx - rx - 30}px;top:${cy - ry - 30}px;overflow:visible;z-index:7;filter:drop-shadow(6px 6px 0 ${SHADOW})">${[[INK, 17], [C, 9]].map(([c, w]) => `<ellipse cx="${rx + 30}" cy="${ry + 30}" rx="${rx}" ry="${ry}" transform="rotate(${rot} ${rx + 30} ${ry + 30})" fill="none" stroke="${c}" stroke-width="${w}"/>`).join('')}</svg>`;
+const arrow = (x1, y1, x2, y2, bend, attrs = '') => {
+  const mx = (x1 + x2) / 2 - (y2 - y1) * bend, my = (y1 + y2) / 2 + (x2 - x1) * bend;
+  const a = Math.atan2(y2 - my, x2 - mx), L = 34, W = .55;
+  const tip = `${x2},${y2} ${x2 - L * Math.cos(a - W)},${y2 - L * Math.sin(a - W)} ${x2 - L * Math.cos(a + W)},${y2 - L * Math.sin(a + W)}`;
+  return `<svg ${attrs} class="abs" width="1080" height="1920" style="left:0;top:0;overflow:visible;z-index:7;filter:drop-shadow(6px 6px 0 ${SHADOW})">${[[INK, 17], [C, 9]].map(([c, w]) => `<path d="M${x1} ${y1} Q${mx} ${my} ${x2 - 14 * Math.cos(a)} ${y2 - 14 * Math.sin(a)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/><polygon points="${tip}" fill="${c}" stroke="${c}" stroke-width="${w - 9}" stroke-linejoin="round"/>`).join('')}</svg>`;
+};
+// A crop of a real scan, [x0, y0, x1, y1] in scan pixels, shown w px wide in a sticker frame.
+const crop = (img, [x0, y0, x1, y1], x, y, w, r, attrs) => {
+  const k = w / (x1 - x0), h = Math.round((y1 - y0) * k);
+  return `<div ${attrs} class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);border:8px solid ${INK};border-radius:24px;overflow:hidden;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box">
+    <img src="${img}" style="position:absolute;left:${-x0 * k}px;top:${-y0 * k}px;width:${SW * k}px;height:${SH * k}px;max-width:none"></div>`;
+};
+const lab = (x, y, w, text, color, attrs, align = 'left') => `<div ${attrs} class="abs lab" style="left:${x}px;top:${y}px;width:${w}px;text-align:${align};font-size:26px;letter-spacing:5px;color:${color}">${text}</div>`;
+const note = (y, h, html, r, attrs, size = 42) => st(70, y, 940, h, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 50px;font-size:${size}px;line-height:1.28;color:${DARK}"><div>${html}</div></div>`, { fill: C, r, z: 6, attrs });
+const more = (y, html, attrs) => `<div ${attrs} class="abs mut" style="left:70px;top:${y}px;width:940px;text-align:center;font-weight:600;font-size:32px;line-height:1.35">${html}</div>`;
+const srcLine = (html, attrs) => `<div ${attrs} class="abs" style="left:60px;right:60px;top:1560px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.5)">${html}</div>`;
+const OFF = 'disneylorcana.com, «&nbsp;A Mysterious Sixth Rarity: Enchanted&nbsp;», relevé le&nbsp;16/12/2026';
+
+// The four signs. Each returns its scene's visual; at/out frame it.
+const SIGNS = [
+  { t: 'Le numéro',
+    v: (at, out) => `${lab(70, 430, 940, 'LA NORMALE · TRÈS RARE', 'rgba(245,242,251,.7)', A(at, out, 0, 'rise'))}
+      ${crop(NORM, [40, 1915, 600, 2030], 70, 480, 940, -1, A(at, out, -1))}
+      ${lab(70, 750, 940, 'L’ENCHANTÉE', C, A(at + .5, out, 0, 'rise'))}
+      ${crop(ENCH, [40, 1915, 600, 2030], 70, 800, 940, 1, A(at + .5, out, 1))}
+      ${ring(203, 942, 128, 60, -1, A(at + 1.1, out, 0, 'fade'))}`,
+    n: '211 sur 204&nbsp;: son numéro <b>dépasse le total</b> du set.', ny: 1090,
+    m: 'Attention&nbsp;: depuis Fabuleux (2025), les épiques<br>et les iconiques aussi dépassent le total.',
+    s: `Scans officiels français, Ravensburger. Source&nbsp;: ${OFF}.` },
+  { t: 'Le symbole',
+    v: (at, out) => `${card(NORM, 160, 400, 260, -2, 3, { h: ch(260), attrs: A(at, out, -2) })}
+      ${card(ENCH, 660, 400, 260, 2, 3, { h: ch(260), attrs: A(at + .4, out, 2) })}
+      ${crop(NORM, [604, 1890, 864, 2048], 70, 810, 440, -2, A(at + .2, out, -2))}
+      ${crop(ENCH, [604, 1890, 864, 2048], 570, 810, 440, 2, A(at + .6, out, 2))}
+      ${ring(798, 948, 102, 98, 0, A(at + 1.1, out, 0, 'fade'))}
+      <div ${A(at + .3, out, 0, 'rise')} class="abs ui" style="left:70px;top:1110px;width:440px;text-align:center;font-size:32px;color:rgba(245,242,251,.75)">La normale (très rare)</div>
+      <div ${A(at + .7, out, 0, 'rise')} class="abs ui" style="left:570px;top:1110px;width:440px;text-align:center;font-size:32px;color:${C}">L’enchantée</div>`,
+    n: 'Son symbole de rareté&nbsp;: un <b>hexagone multicolore</b>, en bas au milieu.', ny: 1190, nh: 220,
+    s: 'Symboles lus sur les scans officiels français, Ravensburger. Source&nbsp;: TCGplayer, «&nbsp;How to Tell the Rarity of a Disney Lorcana Card&nbsp;», relevé le 16/12/2026.' },
+  { t: 'L’illustration',
+    v: (at, out) => `${card(NORM, 650, 470, 330, 4, 2, { h: ch(330), attrs: A(at, out, 4) })}
+      ${card(ENCH, 90, 430, 500, -2, 3, { h: ch(500), attrs: A(at + .4, out, -2) })}
+      ${ring(345, 1000, 262, 108, -2, A(at + 1.1, out, 0, 'fade'))}
+      <div ${A(at + .2, out, 0, 'rise')} class="abs ui" style="left:620px;top:960px;width:390px;text-align:center;font-size:30px;line-height:1.25;color:rgba(245,242,251,.75)">La normale&nbsp;: l’image<br>s’arrête au texte</div>`,
+    n: 'Une <b>autre illustration</b>, qui remplit toute la carte, jusque sous le texte.', ny: 1200,
+    m: 'Le nom et le texte de jeu, eux, ne changent pas.',
+    s: `Scans officiels français, Ravensburger. Source&nbsp;: ${OFF}.` },
+  { t: 'La finition',
+    v: (at, out) => `${card(ENCH, 330, 420, 420, -2, 3, { h: ch(420), attrs: A(at, out, -2) })}
+      ${lab(70, 1045, 940, 'À VÉRIFIER CARTE EN MAIN', C, A(at + .5, out, 0, 'rise'), 'center')}`,
+    n: 'Une finition brillante spéciale, appelée <b>«&nbsp;Inkwash&nbsp;»</b>. Elle se voit à la lumière, pas sur un&nbsp;scan.', ny: 1110, nh: 300, size: 40,
+    s: `Scan officiel français, Ravensburger. Source&nbsp;: ${OFF}.` },
+];
+const scene = (e, i) => {
+  const at = T0 + i * STEP, out = at + STEP - .3;
+  return `<div ${A(at, out, 0, 'rise')} class="abs h" style="left:70px;top:220px;font-size:96px"><span style="color:${C}">${i + 1}.</span> ${e.t}</div>
+  ${e.v(at + .15, out)}
+  ${note(e.ny, e.nh || 240, e.n, [-1.5, 1, -1, 1.5][i], A(at + .7, out, [-1.5, 1, -1, 1.5][i]), e.size)}
+  ${e.m ? more(e.ny + (e.nh || 240) + 40, e.m, A(at + 1.4, out, 0, 'rise')) : ''}
+  ${srcLine(e.s, A(at + 1.2, out, 0, 'fade'))}`;
+};
+const END = T0 + SIGNS.length * STEP;
+// The opening repeats the hook (accroche.html#signesenchantee) so the dissolve lands on it.
+const OUT0 = T0 - .3;
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[950, 150, 70, 7]])}</div>
+  ${reelPath('M-20 1800 C160 1750 300 1870 520 1820 S860 1740 1100 1790')}
+  <div ${A(-1, OUT0, 0, 'fade')} class="abs lab" style="left:0;top:290px;width:1080px;text-align:center;font-size:28px;letter-spacing:8px;color:${C}">REPÈRE LA CONTREFAÇON · LORCANA</div>
+  <div ${A(-1, OUT0, 0, 'fade')} class="abs h" style="left:70px;right:70px;top:350px;text-align:center;font-size:88px">Une vraie enchantée,<br><span style="color:${C}">ça se reconnaît.</span></div>
+  ${card(NORM, 110, 640, 380, -5, 3, { h: ch(380), attrs: A(-1, OUT0, -5) })}${card(ENCH, 590, 640, 380, 5, 4, { h: ch(380), attrs: A(-1, OUT0, 5) })}
+  <div ${A(.3, OUT0, 0, 'rise')} class="abs ui" style="left:70px;top:1225px;width:460px;text-align:center;font-size:30px;color:rgba(245,242,251,.75)">La normale · 104/204</div>
+  <div ${A(.3, OUT0, 0, 'rise')} class="abs ui" style="left:550px;top:1225px;width:460px;text-align:center;font-size:30px;color:${C}">L’enchantée · 211/204</div>
+  ${st(240, 1300, 600, 170, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:72px;color:${DARK};white-space:nowrap">4 signes à vérifier</div>`, { fill: C, r: -3, z: 8, attrs: A(-1, OUT0, -3) })}
+  ${srcLine('Aladdin, Hors-la-loi héroïque, Premier Chapitre (2023), deux vraies cartes françaises.<br>Scans officiels Ravensburger.', A(.6, OUT0, 0, 'fade'))}
+  ${SIGNS.map(scene).join('')}
+  <div ${A(END, null, 0, 'rise')} class="abs h" style="left:0;top:400px;width:1080px;text-align:center;font-size:84px">Un seul signe<br>ne prouve rien.</div>
+  <div ${A(END + .4, null, 0, 'rise')} class="abs ui" style="left:70px;top:640px;width:940px;text-align:center;font-size:46px;line-height:1.3;color:${C}">Achète chez un vendeur connu,<br>et vérifie chaque signe.</div>
+  <div ${A(END + .9, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(900, 110)}</div>`, END + 3.8);
+</script></body></html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ fonction collection Dragon Ball</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-03-05';
+// Fonction à la loupe (fri. 05/03/2027, 18:00): your Dragon Ball Super Card Game collection in
+// BoostZ, Masters only (BoostZ does not follow Fusion World), leaders and secret rares, each with
+// its cote. Copied from fonction-collection-swu-reel.html (02/02/2027).
+// Only what the app does (TanPib/boostz-mobile read on 16/12/2026):
+// - the catalogue is the Masters format only, scraped from Bandai's official French site
+//   (dbs-cardgame.com/europe-fr), BT1 to BT31 plus the promos, « deliberately NOT » the Fusion
+//   World API (server/src/services/dragonball.js); a leader is one catalogue row (its front), the
+//   awakened back is read but not stored as a second card (dragonball.leaders.test.js);
+// - each row has its own cote: TCGplayer's market price via tcgcsv, matched by the card number
+//   (« BT24-082 »), converted to euros at the ECB rate of the day (server/src/services/cardPrices/
+//   dragonball.js, lib/currency.js).
+// Figures: the app's catalogue (Supabase, CatalogCard, CatalogSet and CardPrice, game dragonball,
+// SELECT only) read on 16/12/2026: 5 979 cards in 32 sets (BT1 to BT31 and « Promotion Cartes »),
+// 5 407 with a cote (CardPrice language ''), 439 leaders (cardType LEADER), 86 secret rares
+// (rarity « Secret Rare[SCR] »). Leaders: Son Gohan BT9-128 (Reboot Leader Rare) 16,43 € (17,63 $),
+// Son Goku BT9-127 (Reboot Leader Rare) 10,09 € (10,83 $), Broly BT1-057 (Série 1) 3,66 € (3,93 $).
+// Secret rares: Buu, Majin sans Limite BT25-146 652,20 € (700 $), Gogeta SSB, Guerrier bleu
+// étincelant le Plus Puissant BT26-138 513,14 € (550,75 $), Son Goku, Aventure BT27-139 430,13 €
+// (461,66 $); all TCGplayer prices updated on 16/12/2026 between 10:13 and 10:24 UTC, converted
+// at the ECB rate of 15/12/2026 (1 $ = 0,93171 €, donnees/change/usd-eur.json). These are the
+// dearest secret rares and the dearest leaders whose price has a TCGplayer product id (the
+// leaders' SLR prints carry stale or unmatched prices and are left out). Quality control 16/12:
+// the leaders are NOT the dearest (P-211 19,07 €, BT9-126 and BT9-125 sit above Broly), so the
+// slide says « three of the 338 priced leaders »; God Rares sit above the secret rares, so « bien
+// plus haut » (than the leaders), not « tout en haut »; the catalogue has BT1-BT31 and promos but
+// no starter decks or theme boosters, so « les 31 séries », not « toutes les Masters ». Re-count and re-read on
+// the eve.
+// Scans: leaders, Bandai's official French images (dbs-cardgame.com, 260 x 363, shown at their
+// size); secret rares, TCGplayer's images of the English printings (714 x 1000), like the price.
+// Bandai prints « SAMPLE » across some of them. Screenshot: shots/app-vitrine-par-jeu.jpg, the
+// app's own release-note capture of 05/10/2026 (test account).
+const C = GAMES.dragonball[1];
+const T1 = 4.8, T2 = 10.8, T3 = 16.8, T4 = 21.2, END = 25.0;
+const dcard = (img, x, y, w, r, attrs) => card(img, x, y, w, r, 3, { h: Math.round(w * 1000 / 714), attrs });
+const tag = (x, y, w, kick, price, at, out, r, fill = C) => st(x, y, w, 150, `<div style="padding:18px 30px;color:${DARK}"><div class="lab" style="font-size:21px;letter-spacing:3px">${kick}</div><div class="h" style="font-size:66px;line-height:1.05;margin-top:4px;white-space:nowrap">${price}</div></div>`, { fill, r, z: 5, attrs: A(at, out, r) });
+const fig = (y, n, label, at, out, r) => st(70, y, 940, 170, `<div style="display:flex;align-items:center;height:100%;padding:0 46px;gap:36px"><div class="h" style="font-size:92px;color:${C};white-space:nowrap;min-width:300px">${n}</div><div class="ui" style="font-size:34px;line-height:1.22;color:${INK}">${label}</div></div>`, { r, z: 4, attrs: A(at, out, r) });
+const SRC = (t) => `<div class="abs" ${A(.2, T4 - .2, 0, 'fade')} style="left:70px;right:70px;top:1660px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.45)">${t}</div>`;
+const lead = (img, x, at, out, r) => card(img, x, 600, 290, r, 3, { h: Math.round(290 * 363 / 260), attrs: A(at, out, r) });
+const ltag = (x, kick, name, price, at, out, r, y = 1060, fill = C) => st(x, y, 300, 230, `<div style="padding:20px 24px;color:${DARK}"><div class="lab" style="font-size:19px;letter-spacing:3px">${kick}</div><div class="ui" style="font-size:26px;font-weight:700;margin-top:4px;line-height:1.15;min-height:60px;display:flex;align-items:flex-end">${name}</div><div class="h" style="font-size:56px;line-height:1.05;margin-top:4px;white-space:nowrap">${price}</div></div>`, { fill, r, z: 5, attrs: A(at, out, r) });
+reel(`${ghosts([[930, 300, 80, 6], [70, 1780, 90, 10], [900, 1790, 100, -6]])}
+  ${reelPath('M-20 1840 C160 1790 300 1890 520 1850 S860 1780 1100 1820')}
+  <div class="abs" ${A(.2, T4 - .2, 0, 'rise')} style="left:70px;top:130px;display:flex;align-items:center;gap:22px">${emblemDisc('dragonball', 84)}<div><div class="lab" style="font-size:26px;letter-spacing:6px;color:${C}">DRAGON BALL MASTERS</div><div class="lab" style="font-size:24px;letter-spacing:5px;color:${VSOFT};margin-top:6px">FONCTION À LA LOUPE · TA COLLECTION</div></div></div>
+
+  <div class="abs h" ${A(.3, T1 - .2, 0, 'rise')} style="left:70px;top:290px;font-size:88px">Les 31 séries Masters<br><span style="color:${C}">sont dans BoostZ.</span></div>
+  ${fig(560, '5 979', 'cartes au catalogue, de BT1 à BT31 et les promos', .9, T1 - .2, -.8)}
+  ${fig(770, '439', 'leaders, chacun sur sa fiche', 1.5, T1 - .2, .8)}
+  ${fig(980, '86', 'rares secrètes (SCR)', 2.1, T1 - .2, -.6)}
+  <div class="abs ui" ${A(2.8, T1 - .2, 0, 'rise')} style="left:70px;right:70px;top:1220px;font-size:36px;line-height:1.4;text-align:center"><b>5&nbsp;407</b> d’entre elles ont déjà leur cote.<br><span class="mut">Fusion World n’est pas au catalogue.</span></div>
+
+  <div class="abs h" ${A(T1 + .1, T2 - .2, 0, 'rise')} style="left:70px;top:290px;font-size:88px">Les leaders aussi<br><span style="color:${C}">ont leur cote.</span></div>
+  <div class="abs ui" ${A(T1 + .3, T2 - .2, 0, 'rise')} style="left:70px;top:500px;font-size:32px;color:${VSOFT}">Trois des 338 leaders déjà cotés</div>
+  ${lead('assets/fcd-bt9-128-fr.png', 70, T1 + .6, T2 - .2, -3)}${lead('assets/fcd-bt9-127-fr.png', 395, T1 + 1.2, T2 - .2, 2)}${lead('assets/fcd-bt1-057-fr.png', 720, T1 + 1.8, T2 - .2, -2)}
+  ${ltag(65, 'BT9-128', 'Son Gohan', eur(16.43), T1 + .9, T2 - .2, 2)}${ltag(390, 'BT9-127', 'Son Goku', eur(10.09), T1 + 1.5, T2 - .2, -2)}${ltag(715, 'BT1-057', 'Broly', eur(3.66), T1 + 2.1, T2 - .2, 2)}
+  <div class="abs ui" ${A(T1 + 2.6, T2 - .2, 0, 'rise')} style="left:70px;right:70px;top:1380px;font-size:34px;line-height:1.4;text-align:center">Son Gohan et Son Goku en <b>Reboot Leader Rare</b>,<br><span class="mut">Broly dans la toute première série.</span></div>
+
+  <div class="abs h" ${A(T2 + .1, T3 - .2, 0, 'rise')} style="left:70px;top:290px;font-size:88px">Et les rares secrètes,<br><span style="color:${C}">bien plus haut.</span></div>
+  <div class="abs ui" ${A(T2 + .3, T3 - .2, 0, 'rise')} style="left:70px;top:500px;font-size:32px;color:${VSOFT}">Les trois rares secrètes les plus chères</div>
+  ${dcard('assets/fcd-bt25-146-tcgp.jpg', 70, 600, 300, -3, A(T2 + .6, T3 - .2, -3))}${dcard('assets/fcd-bt26-138-tcgp.jpg', 390, 600, 300, 2, A(T2 + 1.2, T3 - .2, 2))}${dcard('assets/fcd-bt27-139-tcgp.jpg', 710, 600, 300, -2, A(T2 + 1.8, T3 - .2, -2))}
+  ${ltag(65, 'BT25-146', 'Buu, Majin sans Limite', eur(652.2), T2 + .9, T3 - .2, 2, 1100, INK)}${ltag(390, 'BT26-138', 'Gogeta SSB', eur(513.14), T2 + 1.5, T3 - .2, -2, 1100)}${ltag(715, 'BT27-139', 'Son Goku, Aventure', eur(430.13), T2 + 2.1, T3 - .2, 2, 1100)}
+  <div class="abs ui" ${A(T2 + 2.6, T3 - .2, 0, 'rise')} style="left:70px;right:70px;top:1380px;font-size:34px;line-height:1.4;text-align:center">Toutes les trois en rare secrète,<br><span class="mut">cote des éditions anglaises.</span></div>
+
+  <div class="abs h" ${A(T3 + .1, T4 - .2, 0, 'rise')} style="left:70px;top:290px;font-size:88px">Et ta vitrine<br><span style="color:${C}">fait le total.</span></div>
+  <div class="abs" ${A(T3 + .5, T4 - .2, 1)} style="left:150px;top:540px;width:780px;height:${Math.round(653 * 780 / 720)}px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};background:#F6F4FA;z-index:3"><img src="shots/app-vitrine-par-jeu.jpg" style="width:780px;display:block"></div>
+  <div class="abs ui" ${A(T3 + 1.2, T4 - .2, 0, 'rise')} style="left:70px;right:70px;top:1290px;font-size:36px;line-height:1.4;text-align:center">Rangée par jeu, avec la valeur de chacun.<br><span class="mut">Dragon Ball compris.</span></div>
+  <div class="abs mut" ${A(T3 + 1.2, T4 - .2, 0, 'fade')} style="left:70px;right:70px;top:1440px;font-weight:600;font-size:26px;text-align:center">Capture de l’appli BoostZ, compte de test.</div>
+
+  ${SRC('Catalogue et cotes de l’appli BoostZ au 16/12/2026&nbsp;: prix TCGplayer, éditions anglaises, convertis au taux BCE du 15/12/2026. Images&nbsp;: Bandai, TCGplayer. Dragon&nbsp;Ball Super Card&nbsp;Game&nbsp;: ©&nbsp;Bird Studio / Shueisha, Toei Animation, Bandai.')}
+
+  <div class="abs" ${A(T4 - .2, null, 0, 'fade')} style="left:0;top:0;width:1080px;height:1920px;background:#131020;z-index:20"></div>
+  <div class="abs h" ${A(T4 + .1, null, 0, 'rise')} style="left:0;top:480px;width:1080px;text-align:center;font-size:92px;z-index:21">Et toi, ta rare<br><span style="color:${C}">secrète préférée&nbsp;?</span></div>
+  <div class="abs" ${A(T4 + .6, null, 0, 'rise')} style="left:0;top:0;width:1080px;height:1920px;z-index:21">${closing(820)}</div>`, END);
+</script></body></html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ Star Wars Unlimited a 3 ans</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// Thème (type 16), Reel (mon. 08/03/2027, 10:00): Star Wars Unlimited a 3 ans, Spark of Rebellion
+// (Étincelle de Rébellion) released worldwide on 08/03/2024. Copied from theme-yugioh-28-ans-reel.html
+// (04/02/2027): an intro, five beats, the end.
+// Facts:
+// - Spark of Rebellion, the first set of Star Wars: Unlimited (Fantasy Flight Games), launched
+//   globally on 08/03/2024 (starwarsunlimited.com, product page « Set 1: Spark of Rebellion »;
+//   Gizmodo, Dot Esports, Asmodee UK 08/03/2024).
+// - 252 cards (the scans print « 014/252 »), 18 leaders, 12 bases (swu-db.com, the set's list,
+//   donnees/pages/swu-sor.json, Normal variants numbered 1 to 252), 16 Showcase leaders (same list,
+//   numbers 253 to 268).
+// - A leader is double-sided: its Epic Action « deploy this leader (Flip him, ready him...) », the
+//   unit side (swu-db, SOR 005 and 014; the French scan of Sabine Wren reads « Action Épique : Si
+//   vous contrôlez au moins 4 ressources, déployez ce leader »).
+// - Cotes: the app's catalogue (Supabase, CardPrice language '', game starwarsunlimited, read on
+//   16/12/2026): the three dearest SOR cards are Showcase leaders: Boba Fett, Récolte des Primes
+//   (265) 293,13 $ → 273,11 €, Empereur Palpatine, Souverain Galactique (257) 200,84 $ → 187,12 €,
+//   Leia Organa, Générale de l'Alliance (260) 199,09 $ → 185,49 €, TCGplayer market prices updated
+//   15/12/2026 at 23:27 UTC, converted at the ECB rate of 15/12/2026 (0,93171).
+// - Set 10, Legacy of Skywalker, announced for February 2027 with no exact day (Card Gamer,
+//   « First Cards and Details for Star Wars Unlimited Set 10, Legacy of Skywalker »). Between
+//   them: Shadows of the Galaxy, Twilight of the Republic, Jump to Lightspeed, Legends of the
+//   Force, Secrets of Power, A Lawless Time (13/03/2026), Ashes of the Empire (17/07/2026),
+//   Homeworlds (09/10/2026) (TCGIndex, Beckett). TO CHECK ON THE EVE: that Legacy of Skywalker is
+//   out and its day.
+// Quality control 16/12: « Les trois cartes les plus chères », not « Les cartes les plus chères »:
+// not every Showcase leader is above the other cards (Luke 317 at 76,06 € beats Chewbacca 255).
+// Luke Skywalker (SOR 005, 28/01) and Dark Vador (SOR 010, 12/02) are not shown. Boba Fett 265 was
+// the Zoom mystère of 30/12, ten weeks earlier: he is one of three, not the headline.
+// Scans: swu-db.com, English, 1560 x 1120 (the French official images are 418 x 300, too small).
+window.PUB = '2027-03-08';
+const C = GAMES.starwarsunlimited[1];
+const STEP = 3.8, T0 = 3.4;
+const lcard = (img, x, y, w, r, attrs) => card(img, x, y, w, r, 3, { h: Math.round(w * 1120 / 1560), attrs });
+const pcard = (img, x, y, w, r, attrs) => card(img, x, y, w, r, 3, { h: Math.round(w * 1560 / 1120), attrs });
+const ptag = (x, y, w, kick, price, at, out, r, fill = C) => st(x, y, w, 130, `<div style="padding:14px 26px;color:${DARK}"><div class="lab" style="font-size:19px;letter-spacing:3px">${kick}</div><div class="h" style="font-size:56px;line-height:1.05;margin-top:2px;white-space:nowrap">${price}</div></div>`, { fill, r, z: 5, attrs: A(at, out, r) });
+const BEATS = [
+  { k: '08/03/2024 · SORTIE MONDIALE', t: 'Étincelle<br>de Rébellion.', b: 'Le tout premier set<br>du jeu de Fantasy Flight Games.',
+    v: (a, o) => `${lcard('assets/sw3-palpatine-257-en.png', 110, 290, 520, -4, A(a, o, -4))}${lcard('assets/sw3-leia-260-en.png', 450, 500, 520, 4, A(a + .3, o, 4))}` },
+  { k: '252 CARTES', t: '18 leaders,<br>12 bases.', b: 'Plus leurs versions Hyperspace,<br>foil et Showcase.',
+    v: (a, o) => `${st(110, 400, 400, 300, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:${DARK}"><div class="h" style="font-size:150px;line-height:1">18</div><div class="lab" style="font-size:24px;letter-spacing:4px;margin-top:10px">LEADERS</div></div>`, { fill: C, r: -3, z: 4, attrs: A(a, o, -3) })}
+      ${st(570, 400, 400, 300, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%"><div class="h" style="font-size:150px;line-height:1">12</div><div class="lab" style="font-size:24px;letter-spacing:4px;margin-top:10px">BASES</div></div>`, { r: 3, z: 4, attrs: A(a + .3, o, 3) })}` },
+  { k: 'UN LEADER, DEUX FACES', t: 'Il se retourne<br>en plein combat.', b: 'Côté leader, puis côté unité&nbsp;:<br>ici, Sabine Wren.',
+    v: (a, o) => `${lcard('assets/sw3-sabine-014-en.png', 60, 360, 560, -3, A(a, o, -3))}${pcard('assets/sw3-sabine-014b-en.png', 660, 290, 340, 4, A(a + .6, o, 4))}` },
+  { k: '16 LEADERS EN SHOWCASE', t: 'Les trois cartes<br>les plus chères.', b: 'Cotes de l’appli BoostZ, éditions<br>anglaises, le 16/12/2026.',
+    v: (a, o) => `${lcard('assets/zm-swu-boba-sor-265-front.png', 70, 300, 560, -3, A(a, o, -3))}${ptag(650, 330, 360, 'BOBA FETT', eur(273.11), a + .4, o, 3, INK)}
+      ${ptag(650, 500, 360, 'PALPATINE', eur(187.12), a + .7, o, -2)}${ptag(650, 670, 360, 'LEIA ORGANA', eur(185.49), a + 1, o, 2)}` },
+  { k: 'TROIS ANS PLUS TARD', t: 'Déjà<br>10 extensions.', b: 'La 10e, Legacy of Skywalker,<br>est sortie en février 2027.',
+    v: (a, o) => `${st(290, 380, 500, 380, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:${DARK}"><div class="h" style="font-size:230px;line-height:1">10</div><div class="lab" style="font-size:26px;letter-spacing:5px;margin-top:6px">EXTENSIONS</div></div>`, { fill: C, r: -2, z: 4, attrs: A(a, o, -2) })}` },
+];
+const beat = (e, i) => {
+  const at = T0 + i * STEP, out = at + STEP - .3;
+  return `${e.v(at, out)}
+  <div class="abs lab" ${A(at, out, 0, 'rise')} style="left:0;top:930px;width:1080px;text-align:center;font-size:28px;letter-spacing:7px;color:${C}">${e.k}</div>
+  <div class="abs h" ${A(at + .2, out, 0, 'rise')} style="left:0;top:985px;width:1080px;text-align:center;font-size:84px">${e.t}</div>
+  <div class="abs mut" ${A(at + .8, out, 0, 'rise')} style="left:60px;right:60px;top:1225px;text-align:center;font-weight:600;font-size:40px;line-height:1.35">${e.b}</div>`;
+};
+const END = T0 + BEATS.length * STEP;
+reel(`${ghosts([[920, 150, 80, 6], [60, 320, 80, -8]])}
+  ${reelPath('M-20 1840 C160 1800 300 1890 520 1850 S860 1790 1100 1830')}
+  <div class="abs" ${A(.2, END - .3, 0, 'rise')} style="left:70px;top:130px;display:flex;align-items:center;gap:22px">${emblemDisc('starwarsunlimited', 84)}<div><div class="lab" style="font-size:26px;letter-spacing:6px;color:${C}">STAR WARS UNLIMITED</div><div class="lab" style="font-size:24px;letter-spacing:5px;color:${VSOFT};margin-top:6px">3 ANS · 08/03/2024 – 08/03/2027</div></div></div>
+  ${lcard('assets/sw3-sabine-014-en.png', 190, 360, 700, -2, A(.3, T0 - .3, -2))}
+  <div class="abs h" ${A(.8, T0 - .3, 0, 'rise')} style="left:0;top:1030px;width:1080px;text-align:center;font-size:92px">Il y a 3 ans,<br><span style="color:${C}">Star Wars Unlimited<br>sortait.</span></div>
+  ${BEATS.map(beat).join('')}
+  <div class="abs" ${A(.3, END - .3, 0, 'fade')} style="left:70px;right:70px;top:1590px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.45)">Sources&nbsp;: Fantasy Flight Games (sortie le 08/03/2024), swu-db.com (liste du set), Card Gamer (set 10)&nbsp;; cotes de l’appli BoostZ au 16/12/2026, prix TCGplayer convertis au taux BCE du 15/12/2026. Images&nbsp;: swu-db.com. Star Wars: Unlimited&nbsp;: ©&nbsp;&amp;&nbsp;™&nbsp;Lucasfilm&nbsp;Ltd.</div>
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:470px;width:1080px;text-align:center;font-size:88px">Et toi, c’était quoi<br><span style="color:${C}">ton premier leader&nbsp;?</span></div>
+  <div ${A(END + .5, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, END + 3.6);
+</script></body></html>
