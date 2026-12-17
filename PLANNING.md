@@ -926,6 +926,11 @@ Relevées le 05/10/2026, toutes reconfirmées le 07/10/2026 (Hyperia City : avan
 - Lorcana Hyperia City le 23/10, One Piece EB05 le 30/10, Pokémon Delta Reign le 06/11, Magic × Star Trek le 13/11, OP18 le 20/11 ([pokezenith](https://www.pokezenith.com/content/51-calendrier-sorties-tcg-2026), [Maison du Booster](https://maisondubooster.com/pages/calendrier-sorties-tcg)).
 - Yu-Gi-Oh! Magnificent Maestros le 13/11 ([ICv2](https://icv2.com/articles/news/view/63153/new-yu-gi-oh-tcg-booster-set-revealed)).
 
+Veille du 17/12/2026 (matin), rien qui appelle un post d'actu ni ne déplace un post :
+- Pokémon : JCC Pokémon Pocket « Légende des Océans d'Argent » (Lugia-ex, 132 cartes) sortie le 16/12, numérique donc hors appli ([pokemon.com](https://www.pokemon.com/uk/news/pokemon-tcg-pocket-legend-of-the-silver-ocean-expansion-now-available), [Pokébip](https://www.pokebip.com/news/7676/pokemon-pocket-nouvelle-extension-legende-des-oceans-dargent)).
+- Magic : Secret Lair Doomsdrop le 16/12 ; Arena Direct Lorwyn Eclipsed du 18 au 20/12 ; les dégels Commander du 14/12 (Griselbrand, Sylvan Primordial) sont déjà notés ([Wizards](https://magic.wizards.com/en/news/announcements/commander-banned-and-restricted-december-14-2026)).
+- One Piece ST-37 et ST-38 le 18/12, Dragon Ball Fusion World FB12 en anglais le 18/12 reconfirmé ([One Piece](https://en.onepiece-cardgame.com/), [dbs-cardgame.com](https://www.dbs-cardgame.com/fw/en/)) ; rien de neuf pour Lorcana, Yu-Gi-Oh!, Star Wars Unlimited et Warcraft.
+
 Check-in du 15/12/2026 :
 - FB12 Reach the God : sortie anglaise le 18/12 reconfirmée ([ICv2](https://icv2.com/articles/news/view/64013/new-dragon-ball-super-fusion-world-booster-set-incoming)) ; le Japon l'a eue le 12/12. Les posts du 18/12 restent tels quels.
 - Reel de Noël (21/12) : les trois cotes avaient bougé depuis octobre. Cadoizo passe de 2,92 € à 2,62 € et Givrali-ex de 168,02 € à 180,05 € (Cardmarket, moyenne 30 jours, relevé du 01/12). Elsa passe de 34,25 $ à 24,93 $ (TCGplayer via Lorcast, 15/12 ; stable autour de 25 $ depuis le 07/12). Le Reel est refait avec son accroche (« dès 2,62 € »), sa couverture et sa story ; la vidéo, la couverture et la légende sont remplacées dans les 4 posts (lus avant), et l'Instagram garde son morceau « Deck The Halls (Jazz) ».
