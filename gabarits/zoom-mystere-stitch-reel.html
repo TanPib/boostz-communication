@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ zoom mystère Stitch</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+window.PUB = '2027-04-28';
+// "Zoom mystère" episode 14 (type 30), Lorcana, wed. 28/04/2027 18:00, copied
+// from zoom-mystere-illidan-reel.html (episode 13: the source line and the cote
+// at the reveal, the ghost outlines faded before the end text), with the frame
+// of the Lorcana episodes (zoom-mystere-elsa-reel.html, 600 px).
+// The subject in PLANNING.md, « Stitch, Rock Star, enchanté », does not exist:
+// Stitch - Rock Star is a Très Rare of the First Chapter (23/204) and a promo
+// (30/P1, already in the Nicholas Kole spotlight of 26/01), never an enchantée
+// (the app's catalogue, 17/12/2026: Stitch has two enchantées, Surfeur
+// insouciant 206/204 and Expérience 626 220/204). This episode uses the more
+// recent one: Stitch, Expérience 626, enchantée, Le Règne de Jafar (set 8,
+// 06/06/2025) 220/204, art by Natalie Dombois (printed on the card).
+// Scan: Ravensburger's official French image (api.lorcana.ravensburger.com,
+// 1468 x 2048, the catalogue's image URL), the largest there is.
+// Cote: the app's own (CardPrice lorcana, language '', source tcgcsv, TCGplayer
+// product 633104, catalogCardId cms2afx4u01fwri30iq67iwvb): 458,72 EUR, from
+// 491,01 USD (TCGplayer market price, 17/12/2026 10:18 UTC) at the ECB rate of
+// 16/12 (0,93423). TCGplayer sells the English edition. To check again on 27/04/2027.
+// No other Stitch enchantée in PLANNING.md or the captions (grep of 17/12/2026).
+// Music: Mixkit n° 144, from 0 s.
+// Steps: the orange maraca and the purple swirl, top left (Légende, 4x on the
+// 584 px frame, 1.6x the scan: a little soft), the right ear, the blue claws and
+// a red sleeve (Expert), the tongue, the shirt and the feet (Intermédiaire), the
+// face and the ears (Débutant), the whole card (Noob). The small dancing
+// Stitches at the edges stay out of the first two frames. Before Noob every frame stays above the
+// name (y > .565, « STITCH Expérience 626 », x < .27) and the type line: no step
+// shows the name, the text, the number or the artist.
+const CARD = ['assets/zm-lor-stitch-626-220-fr.jpg', 0, 0, 'lorcana', 'Stitch', 'Expérience 626 · enchantée · Le Règne de Jafar'];
+const GC = GAMES[CARD[3]][1], COTE = eur(eurDu(491.01, '2026-12-16'));
+// Each step: level, zoom, the point of the scan at the centre of the frame.
+// Start on a corner nobody looks at (asked on 08/10/2026: not the centre of
+// the card, which gives it away), then move towards the subject.
+const STEPS = [['LÉGENDE', 4.0, '#F5C93B', .3, .15], ['EXPERT', 3.0, '#C4B5FD', .8, .33], ['INTERMÉDIAIRE', 2.5, '#35C6BC', .57, .43], ['DÉBUTANT', 1.9, '#3AA9FF', .5, .28], ['NOOB', 1, '#F0899A', .5, .5]];
+const S0 = 1.4, HOLD = 2.8, MOVE = .6, STEP = HOLD + MOVE, REV = S0 + STEPS.length * STEP - MOVE, END = REV + 2.6;
+// The frame has the card's own ratio (1468 x 2048): no squeeze.
+const W = 600, IW = W - 16, IH = Math.round(IW * 2048 / 1468), H = IH + 16, X = (1080 - W) / 2, Y = 470, [img, fx, fy, game, name, sub] = CARD;
+// The source line names what identifies the card (set, number, artist, price):
+// it only appears with the reveal and stays to the end (control, 16/12).
+const ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+// The drifting ghost outlines fade out before the end text, as on Tortank and Ahsoka (control, 17/12).
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[70, 760, 80, -8], [940, 980, 70, 7]])}</div>
+  <div class="abs lab" style="left:0;top:140px;width:1080px;text-align:center;font-size:28px;color:${VSOFT}" ${A(0, END, 0, 'fade')}>ZOOM MYSTÈRE · 5 ÉTAPES</div>
+  <div class="abs h" style="left:0;top:190px;width:1080px;text-align:center;font-size:100px" ${A(0, END, 0, 'rise')}>Tu la trouves<br><span style="color:${GC}">à quelle étape&nbsp;?</span></div>
+  <div class="abs" style="left:${X}px;top:${Y}px;width:${W}px;height:${H}px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};background:#000;z-index:3" ${A(.2, END, 0, 'fade')}>
+    <img id="im" src="${img}" style="position:absolute;left:0;top:0;width:${IW}px;height:${IH}px"></div>
+  ${STEPS.map(([lvl, , c], k) => { const s = S0 + k * STEP; return st(250, Y - 50, 580, 100, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:46px;color:${DARK}">Étape ${k + 1} · ${lvl}</div>`, { fill: c, r: k % 2 ? 2 : -2, z: 6, attrs: A(s, s + HOLD, k % 2 ? 2 : -2) }); }).join('')}
+  <div class="abs" style="left:0;top:${Y + H + 50}px;width:1080px;display:flex;justify-content:center;gap:22px;z-index:4" ${A(.3, REV, 0, 'fade')}>${STEPS.map(([, , c], k) => `<div id="d${k}" style="width:150px;height:22px;border-radius:11px;background:rgba(196,181,253,.15)"></div>`).join('')}</div>
+  ${st(140, Y + H - 130, 800, 190, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:${DARK}"><div class="h" style="font-size:64px;white-space:nowrap">${name}</div><div class="ui" style="font-size:28px;white-space:nowrap">${sub}</div></div>`, { fill: GC, r: -2, z: 6, attrs: A(REV + .1, END, -2) })}
+  ${st(330, Y + H + 110, 420, 150, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%"><div class="lab mut" style="font-size:20px;letter-spacing:3px">SA COTE · VERSION ANGLAISE</div><div class="h" style="font-size:76px;margin-top:2px">${COTE}</div></div>`, { r: 2, z: 6, attrs: A(REV + .7, END, 2) })}
+  <div class="abs src" style="left:70px;right:70px;bottom:215px;text-align:center;font-size:24px;color:rgba(255,255,255,.5)" ${A(REV + .7, null, 0, 'fade')}>Scan français&nbsp;: Ravensburger. Le Règne de Jafar, 220/204, illustration&nbsp;: Natalie Dombois. Cote de l’appli BoostZ&nbsp;: prix du marché TCGplayer, version anglaise, le 17/12/2026 (491,01&nbsp;$ convertis au taux BCE du&nbsp;16/12). Disney Lorcana&nbsp;: © Disney, édité par Ravensburger.</div>
+  <div class="abs h" style="left:0;top:250px;width:1080px;text-align:center;font-size:92px" ${A(END + .1, null, 0, 'rise')}>Tu l’as trouvée<br><span style="color:${GC}">à quelle étape&nbsp;?</span></div>
+  ${STEPS.map(([lvl, , c], k) => `<div class="abs h" style="left:0;top:${520 + k * 92}px;width:1080px;text-align:center;font-size:56px;color:${c}" ${A(END + .4 + k * .18, null, 0, 'rise')}>${k + 1} · ${lvl}</div>`).join('')}
+  <div class="abs ui" style="left:0;top:1010px;width:1080px;text-align:center;font-size:42px;color:${VSOFT}" ${A(END + 1.4, null, 0, 'rise')}>Dis-le en commentaire 👇</div>
+  <div ${A(END + 1.8, null, 0, 'fade')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(1220, 90)}</div>
+  ${reelPath('M-20 1830 C160 1780 300 1890 520 1840 S860 1760 1100 1820')}`, END + 6);
+const base = window.render;
+window.render = (t) => {
+  base(t);
+  // Held on each step's zoom, then a slow move to the next one.
+  let [, z, , px, py] = STEPS[0];
+  STEPS.forEach(([, zk, , xk, yk], k) => { if (k) { const a = S0 + k * STEP - MOVE, e = ease((t - a) / MOVE), [, zp, , xp, yp] = STEPS[k - 1];
+    z += (zk - zp) * e; px += (xk - xp) * e; py += (yk - yp) * e; } });
+  // The point (px, py) at the centre, the frame never leaving the card.
+  const im = document.getElementById('im'), w = IW * z, h = IH * z;
+  im.style.width = `${w}px`; im.style.height = `${h}px`;
+  im.style.left = `${Math.min(0, Math.max(IW - w, IW / 2 - px * w))}px`; im.style.top = `${Math.min(0, Math.max(IH - h, IH / 2 - py * h))}px`;
+  const cur = Math.min(STEPS.length - 1, Math.floor((t - S0) / STEP));
+  STEPS.forEach(([, , c], k) => { document.getElementById('d' + k).style.background = t >= S0 && k <= cur ? c : 'rgba(196,181,253,.15)'; });
+};
+window.render(0);
+</script></body></html>

@@ -327,6 +327,17 @@ const HOOKS = {
     ${card('assets/edp-n-feraligatr-hgss20.png', 600, 1110, 170, -6, 3, { h: 237 })}${card('assets/edp-n-oak-hgss101.png', 800, 1120, 170, 6, 3, { h: 237 })}
     <div class="abs" style="left:570px;top:1390px;width:440px;text-align:center;font-family:Exo;font-size:24px;color:rgba(255,255,255,.6)">Les deux cartes normales</div>
     <div class="abs" style="left:70px;right:70px;top:1470px;text-align:center"><div class="h" style="font-size:52px">5 cartes imprimées deux fois,</div><div class="h" style="font-size:52px;color:${SUN};margin-top:6px">ou même trois.</div></div>`,
+  // Erreurs d'impression, les cartes sans holo (08/05/2027, 18:00, erreurs-sans-foil-reel.html): the Reel's
+  // opening, CGC's photo of the Base Set 2 Charizard printed without its holo layer (CGC 9 « Missing Holo
+  // Layer »), its artwork ringed, stamped ERREUR, the normal holo card beside it.
+  'erreurssansfoil': `${kick('ERREUR D’IMPRESSION · POKÉMON · MAGIC', SUN)}${big(350, 'Le holo,<br><span style="color:' + SUN + '">oublié à l’usine.</span>', 88)}
+    <div class="abs" data-pop="1.06" style="left:90px;top:600px;width:440px;height:744px;overflow:hidden;border:7px solid ${INK};border-radius:22px;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box"><img src="assets/esf-cgc-charizard-bs2.jpg" style="width:100%;height:100%;display:block"></div>
+    ${errRing(317, 957, 158, 60, 0)}${errStamp(570, 640, 400, 126, -6, 80)}
+    <div class="abs ui pop" style="left:592px;top:830px;width:430px;font-size:40px;line-height:1.25">Un Dracaufeu holo…</div>
+    <div class="abs ui pop" style="left:592px;top:910px;width:430px;font-size:44px;line-height:1.2;color:${SUN}">…sans sa couche brillante&nbsp;!</div>
+    ${card('assets/esf-n-charizard-bs2.png', 700, 1080, 200, 5, 3, { h: 275 })}
+    <div class="abs" style="left:592px;top:1390px;width:430px;text-align:center;font-family:Exo;font-size:24px;color:rgba(255,255,255,.6)">La carte normale, holo</div>
+    <div class="abs" style="left:70px;right:70px;top:1470px;text-align:center"><div class="h" style="font-size:52px">4 cartes sans leur brillance,</div><div class="h" style="font-size:52px;color:${SUN};margin-top:6px">et ce qu’elles valent.</div></div>`,
   'erreurserrata': `${kick('ERREUR D’IMPRESSION · POKÉMON', GAMES.pokemon[1])}${big(350, 'Un Dracaufeu,<br>avec <span style="color:' + GAMES.pokemon[1] + '">un coût Combat</span>.', 92)}
     ${card('assets/err-pk-dracaufeu-136-tcgp.jpg', 720, 1070, 280, 6, 2, { h: 391, attrs: 'data-pop="1.06"' })}
     <div class="abs ui pop" style="left:660px;top:950px;width:360px;text-align:center;font-size:30px;line-height:1.15;color:#5FD3A3">La bonne&nbsp;:<br>l’énergie Feu</div>

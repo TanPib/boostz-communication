@@ -34,6 +34,7 @@ POSTS = {  # date: (IPs, photo credit or '')
  '2027-08-30': ('Y', "Captures de l'appli BoostZ."),
  '2027-05-01-2': ('D', 'Images des cartes : TCGplayer et visuels officiels Bandai (dbs-cardgame.com), éditions anglaises.'),
  '2027-04-30-2': ('PM', "Photos des cartes mal imprimées : CGC Cards et Magic Untapped. Images des cartes normales : pokemontcg.io et Scryfall."),
+ '2027-05-08-2': ('PM', "Photos des cartes mal imprimées : CGC Cards et PriceCharting. Images des cartes normales : pokemontcg.io."),
  '2027-05-10-2': (ALL, "Captures de l'appli BoostZ."),
  '2027-04-11-2': ('Y', 'Images des cartes : Yugipedia (éditions françaises).'),
  '2027-04-09-2': ('Y', 'Images des cartes : Yugipedia (éditions anglaises, européennes et françaises).'),

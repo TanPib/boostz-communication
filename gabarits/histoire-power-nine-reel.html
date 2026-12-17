@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ histoire du Power Nine</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// L'histoire d'une carte, in a Reel (mon. 19/04/2027, 18:00): the Power Nine, nine cards of
+// Magic's first sets (1993). Copied from histoire-anneau-unique-reel.html (beats under the
+// card, the source line from the first beat), with the nine cards in a 3 x 3 grid instead of
+// one card. Facts checked on 17/12/2026:
+//  - Wikipedia (Limited Edition, Magic: The Gathering) and mtg.wiki: Alpha released on
+//    05/08/1993, 295 cards, about 2.6 million cards printed; Beta in October 1993, Unlimited
+//    (white border) in December 1993 (Scryfall: 2ed released 01/12/1993).
+//  - Wikipedia (Power Nine), Card Kingdom (« A history of the Power 9 »): Black Lotus, the five
+//    Moxen, Ancestral Recall, Time Walk and Timetwister; the name comes from the players.
+//  - mtg.wiki (each card's page): restricted since January 1994.
+//  - mtg.wiki (Reserved List), StarCityGames: the Reserved List, 1996, cards Wizards of the
+//    Coast promised never to reprint; the nine are on it. Not reprinted for tournament play
+//    (Collectors' Edition 1993 and 30th Anniversary Edition 2022 are not legal), as in the
+//    Black Lotus carousel of 22/12/2026.
+//  - Prices: Cardmarket prices of the Unlimited and Alpha prints, in euros, as Scryfall gives
+//    them (donnees/pages/p9-scry.json, read on 17/12/2026; no conversion). The app's catalogue
+//    has no Alpha, Beta or Unlimited print.
+//  - A new car: 34 600 EUR on average in France in 2025 (catalogue prices, Institut Mobilités en
+//    transition and C-Ways, reported by CB News, L'Info durable and Connexion, January 2026).
+// Images: Scryfall (cards.scryfall.io, PNG 745 x 1040, Unlimited prints, English: the Power
+// Nine were never printed in French). No photo of any person.
+// To check again on 18/04/2027: the nine Unlimited prices and the Alpha total (Scryfall).
+window.PUB = '2027-04-19';
+const C = GAMES.magic[1];
+// Unlimited (2ed) Cardmarket prices in EUR, Scryfall, 17/12/2026; Alpha (lea) total the same day.
+const P9 = [['p9-u-black-lotus', 'Black Lotus', 13726.31], ['p9-u-ancestral', 'Ancestral Recall', 3041.84], ['p9-u-time-walk', 'Time Walk', 3048.43],
+  ['p9-u-timetwister', 'Timetwister', 4294.62], ['p9-u-mox-pearl', 'Mox Pearl', 2787.58], ['p9-u-mox-sapphire', 'Mox Sapphire', 3469.36],
+  ['p9-u-mox-jet', 'Mox Jet', 3479.22], ['p9-u-mox-ruby', 'Mox Ruby', 2911.03], ['p9-u-mox-emerald', 'Mox Emerald', 2925.96]];
+const TOTAL_U = Math.round(P9.reduce((s, [, , v]) => s + v * 100, 0)) / 100;
+const TOTAL_A = [20824.26, 16490.92, 19126.12, 33768.47, 10449.64, 19101.09, 8357.66, 8111.66, 20089.89].reduce((s, v) => s + v * 100, 0) / 100;
+const CAR = 34600;
+const STEP = 3.8, T0 = 3.2;
+const BEATS = [
+  { k: '05/08/1993 · ALPHA', t: 'Le tout premier set.', b: '295 cartes différentes, environ 2,6 millions<br>de cartes imprimées. Puis Beta en octobre,<br>Unlimited en décembre.' },
+  { k: 'LE POWER NINE', t: 'Neuf cartes trop fortes.', b: 'Du mana pour rien, trois cartes pour un mana,<br>un tour de plus : les joueurs les appellent<br>le Power Nine.' },
+  { k: 'JANVIER 1994', t: 'Restreintes.', b: 'Un seul exemplaire par deck :<br>les neuf sont restreintes<br>dès janvier 1994.' },
+  { k: '1996 · LA RESERVED LIST', t: 'Jamais réimprimées.', b: 'Wizards promet de ne plus les réimprimer :<br>aucune nouvelle version jouable<br>en tournoi depuis 1993.' },
+  { k: 'AUJOURD’HUI · UNLIMITED', t: 'Les neuf ensemble…', price: eur(TOTAL_U), b: 'Cote Cardmarket des neuf cartes Unlimited<br>(décembre 1993, bord blanc), le 17/12/2026.', tags: true },
+  { k: 'UNE VOITURE NEUVE', t: 'En moyenne en France…', price: eur(CAR), b: 'Prix catalogue moyen en 2025.<br>Les neuf en Alpha (bord noir) : ' + eur(TOTAL_A) + '.' },
+];
+// The grid: 3 x 3 cards in the upper part of the frame.
+const CW = 236, CH = 330, GX = 26, GY = 24, GW = 3 * CW + 2 * GX, GL = (1080 - GW) / 2, GT = 290;
+const at = (i) => [GL + (i % 3) * (CW + GX), GT + Math.floor(i / 3) * (CH + GY)];
+const END = T0 + BEATS.length * STEP;
+const TAGS = T0 + 4 * STEP, TAGS_OUT = T0 + 5 * STEP - .3;
+const beat = (e, i) => {
+  const a = T0 + i * STEP, out = a + STEP - .3;
+  return `<div class="abs lab" ${A(a, out, 0, 'rise')} style="left:0;top:1380px;width:1080px;text-align:center;font-size:28px;letter-spacing:7px;color:${C}">${e.k}</div>
+  <div class="abs h" ${A(a + .2, out, 0, 'rise')} style="left:0;top:1430px;width:1080px;text-align:center;font-size:${e.price ? 64 : 76}px">${e.t}</div>
+  ${e.price ? st(260, 1515, 560, 120, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:76px;color:${DARK};white-space:nowrap">${e.price}</div>`, { fill: C, r: -2, z: 6, attrs: A(a + .8, out, -2) })
+    + `<div class="abs mut" ${A(a + 1.2, out, 0, 'rise')} style="left:0;top:1655px;width:1080px;text-align:center;font-weight:600;font-size:30px;line-height:1.35">${e.b}</div>`
+    : `<div class="abs mut" ${A(a + .7, out, 0, 'rise')} style="left:60px;right:60px;top:1540px;text-align:center;font-weight:600;font-size:36px;line-height:1.35">${e.b}</div>`}`;
+};
+// Quality control, 17/12: the left ghost drifted under the header (emblem and « L’HISTOIRE DE NEUF
+// CARTES ») and both stayed over the end text: both now sit in the empty top right band and fade out
+// before the end text.
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[720, 140, 70, 6], [930, 175, 64, -8]])}</div>
+  ${reelPath('M-20 1892 C160 1878 300 1906 520 1892 S860 1874 1100 1888')}
+  <div class="abs" ${A(.2, END - .3, 0, 'rise')} style="left:70px;top:130px;display:flex;align-items:center;gap:22px">${emblemDisc('magic', 84)}<div><div class="lab" style="font-size:26px;letter-spacing:6px;color:${C}">MAGIC</div><div class="lab" style="font-size:24px;letter-spacing:5px;color:${VSOFT};margin-top:6px">L’HISTOIRE DE NEUF CARTES</div></div></div>
+  ${P9.map(([img], i) => { const [x, y] = at(i); return card(`assets/${img}.png`, x, y, CW, 0, 2, { h: CH, attrs: A(.3 + i * .12, END - .3, i % 2 ? 1.5 : -1.5) }); }).join('')}
+  ${P9.map(([, , v], i) => { const [x, y] = at(i); return st(x + 8, y + CH - 74, CW - 16, 62, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:${v >= 10000 ? 30 : 32}px;color:${DARK};white-space:nowrap">${eur(v)}</div>`, { fill: C, r: i % 2 ? 2 : -2, z: 5, attrs: A(TAGS + .3 + i * .1, TAGS_OUT, i % 2 ? 2 : -2) }); }).join('')}
+  <div class="abs h" ${A(1, T0 - .3, 0, 'rise')} style="left:0;top:1400px;width:1080px;text-align:center;font-size:84px">Neuf cartes de 1993.<br><span style="color:${C}">Le prix d’une voiture.</span></div>
+  ${BEATS.map(beat).join('')}
+  <div class="abs" ${A(T0, END - .3, 0, 'fade')} style="left:70px;right:70px;top:1764px;text-align:center;font-family:Exo;font-size:20px;line-height:1.35;color:rgba(255,255,255,.45)">Sources&nbsp;: Wikipedia et mtg.wiki (Alpha, restrictions, Reserved List), Card Kingdom. Cotes&nbsp;: Cardmarket, relevées par Scryfall le 17/12/2026 (pas des ventes). Voiture&nbsp;: Institut Mobilités en transition et C-Ways (2025). Images&nbsp;: Scryfall. Magic: The Gathering © Wizards of the Coast.</div>
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:470px;width:1080px;text-align:center;font-size:88px">Laquelle tu voudrais<br><span style="color:${C}">dans ton classeur&nbsp;?</span></div>
+  <div ${A(END + .5, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, END + 3.6);
+</script></body></html>
