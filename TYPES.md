@@ -137,6 +137,7 @@ Pour les étapes de l'app : lancement, bêta, sortie sur les stores, nouvelle fo
 
 ### 12 · Fonction à la loupe
 Une fonction de l'app, montrée en stickers, étape par étape : l'état, l'échange, les alertes prix, les extensions et les Boosties, la commu. Chaque post n'en montre qu'une, et ne promet que ce que l'app fait déjà en prod.
+- **L'appli, jamais un seul jeu** (TanPib, 18/12/2026 : « ce type de post ne doit pas être relatif à un TCG spécifique, cela doit être relatif à l'application en elle-même ») : en-tête « BOOSTZ · FONCTION À LA LOUPE · <nom> » sans emblème de jeu, couleurs de la marque (violet, dégradé ; jaune pour un bloc), accroche et titre sur la fonction, cartes et captures de plusieurs jeux mélangés, hashtags génériques. La colonne jeux du planning est « les 8 ».
 - **Données :** aucune cote ; des valeurs d'exemple, comme dans la vidéo de lancement.
 
 ### 13 · Mythe ou réalité
