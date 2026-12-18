@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ fonction vitrine</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-06-18';
+// Fonction à la loupe (fri. 18/06/2027, 10:00): the vitrine. Copied from fonction-alerte-yugioh.html
+// (30/08/2027), the latest carousel of the type. App-wide (TanPib, 18/12/2026: a « Fonction à la
+// loupe » is about BoostZ itself, never one TCG): the kicker « BOOSTZ · FONCTION À LA LOUPE », the
+// brand violet, captures that mix games (One Piece, Lorcana, Pokémon, Magic, Yu-Gi-Oh!).
+// Only what the app does (TanPib/boostz-mobile at b7765cc7, read on 18/12/2026):
+// - constants/wiki/vitrine.js « trier-et-filtrer »: the button left of the « + » opens « Trier &
+//   filtrer »; « Trier par » : « Récentes », « Plus chères », « Moins chères »; « Afficher seulement » :
+//   « Favoris », « À l'échange », « Pas proposables », « Alerte de prix », cumulative; « Le tri suit le
+//   prix affiché sur la vignette » (components/TCGCard.js: the band shows estimated_value, the field
+//   the sort reads);
+// - « mettre-en-favori »: the star in the top-left corner of a tile, also on sealed tiles;
+// - « regrouper-ma-vitrine »: « Regrouper par » Jeu, Langue, Gradation, Extension ou État (cards),
+//   up to three levels, saved groupings (up to ten per tab), « Tout déplier »;
+// - « badges-vignette » and components/TCGCard.js + TileBand.js: the band at the bottom holds the
+//   amount on the left and, on the right, the language flag and the exchange arrow when the card is
+//   offered; the dark badge bottom-right only shows for a non-standard print (« Reverse »,
+//   « 1re éd. »), a grade or a colour dot for an unusual condition, and a bell for a price alert;
+// - « couleur-du-montant » and TileBand.js TEINTE_PAR_SOURCE: gold #E8C86A with a lightning bolt =
+//   automatic cote from a catalogue, green #7BD88F with a price tag = median of the listings really
+//   for sale, cyan #6FD3E8 with a pencil = a price you typed yourself (glyph paths copied from
+//   TileBand.js GLYPHES).
+// Captures (real, beta, test accounts): shots/app-vitrine.jpg (dark grid, One Piece, Lorcana,
+// Pokémon), shots/app-vitrine-favori.jpg (release notes 2026-09-14-2: a filled star on a Magic card,
+// One Piece and Yu-Gi-Oh! next to it), shots/app-vitrine-par-jeu.jpg (release notes 2026-10-05:
+// grouped by game). The tile of slide 5 and the three bands of slide 6 are drawn after the app,
+// with example amounts, and say so.
+const C = VSOFT;
+const N = 7;
+const KICK = 'BOOSTZ · FONCTION À LA LOUPE · LA VITRINE';
+const hd = (i) => `<div class="abs lab" style="left:70px;top:66px;font-size:22px;letter-spacing:5px;color:${C}">${KICK}</div>
+  ${i ? `<div class="abs lab" style="right:70px;top:66px;font-size:22px;letter-spacing:4px;color:rgba(245,242,251,.6)">${i}/${N - 2}</div>` : ''}`;
+// A crop of a capture, [x0, y0, x1, y1] in capture pixels, drawn w px wide, with optional rings.
+const shot = (file, sw, sh, [x0, y0, x1, y1], x, y, w, r = 0, rings = [], z = 3) => {
+  const k = w / (x1 - x0), h = Math.round((y1 - y0) * k);
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};z-index:${z};background:#0B0812;box-sizing:content-box">
+    <img src="shots/${file}" style="position:absolute;left:${-x0 * k}px;top:${-y0 * k}px;width:${sw * k}px;height:${sh * k}px;max-width:none">
+    ${rings.map(([rx0, ry0, rx1, ry1]) => `<div style="position:absolute;left:${(rx0 - x0) * k}px;top:${(ry0 - y0) * k}px;width:${(rx1 - rx0) * k}px;height:${(ry1 - ry0) * k}px;border:7px solid ${SUN};border-radius:20px;box-shadow:0 0 0 4px ${SHADOW}"></div>`).join('')}</div>`;
+};
+const note = (x, y, w, h, html, r = 0, size = 36, fill = C) => st(x, y, w, h, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 44px;font-size:${size}px;line-height:1.28;color:${DARK}">${html}</div>`, { fill, r, z: 5 });
+const title = (html, size = 96, top = 180) => `<div class="abs h" style="left:70px;top:${top}px;width:940px;font-size:${size}px">${html}</div>`;
+const step = (y, n, html, size = 34) => `${disc(70, y, 90, C, `<span class="h" style="font-size:52px;color:${DARK}">${n}</span>`, -4)}
+  <div class="abs ui" style="left:190px;top:${y + 4}px;width:820px;font-size:${size}px;line-height:1.3">${html}</div>`;
+// The app's three price glyphs (components/TileBand.js) and colours.
+const GLY = {
+  auto: ['#E8C86A', 'M13 2 4 14h6l-1 8 9-12h-6l1-8z'],
+  market: ['#7BD88F', 'M11 2H4a2 2 0 0 0-2 2v7c0 .53.21 1.04.59 1.41l9 9a2 2 0 0 0 2.82 0l7-7a2 2 0 0 0 0-2.82l-9-9A2 2 0 0 0 11 2zM6.5 8A1.5 1.5 0 1 1 8 6.5 1.5 1.5 0 0 1 6.5 8z'],
+  manual: ['#6FD3E8', 'M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z'],
+};
+const glyph = (k, s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" style="flex:none"><path d="${GLY[k][1]}" fill="${GLY[k][0]}" fill-rule="evenodd"/></svg>`;
+const flagFr = (w) => `<svg width="${w}" height="${w * .68}" viewBox="0 0 3 2" style="flex:none;border-radius:3px"><rect width="1" height="2" fill="#2B4DB8"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#E2384D"/></svg>`;
+const swap = (s, c = '#fff') => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" style="flex:none"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const bellI = (s, c) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" style="flex:none"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6z" fill="${c}"/><circle cx="12" cy="19.5" r="2" fill="${c}"/></svg>`;
+const starI = (s, fill) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><polygon points="${starPts(12, 12.6, 10.5, 4.6, 5)}" fill="${fill ? SUN : 'none'}" stroke="${fill ? SUN : '#fff'}" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
+// The drawn tile (slide 5): the app's placeholder look (gradient, emblem), its four marks.
+const bigTile = (x, y, w) => {
+  const h = Math.round(w * 1.4);
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border:8px solid ${INK};border-radius:28px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};z-index:4;background:linear-gradient(160deg,#4A2A7A,#2A1748)">
+    <div style="position:absolute;left:${w * .34}px;top:${h * .26}px;width:${w * .32}px;height:${w * .45}px;border:6px solid rgba(255,255,255,.55);border-radius:16px"></div>
+    <div style="position:absolute;left:0;top:0;width:${w * .3}px;height:${w * .3}px;border-bottom-right-radius:${w * .3}px;background:rgba(19,16,32,.75);display:flex;align-items:flex-start;justify-content:flex-start;padding:${w * .04}px">${starI(w * .15, true)}</div>
+    <div style="position:absolute;right:${w * .04}px;bottom:${w * .2}px;display:flex;align-items:center;gap:10px;background:#2E2838;padding:10px 16px;border-radius:16px"><span class="ui" style="font-size:${w * .07}px;color:#fff">Reverse</span>${bellI(w * .08, '#fff')}</div>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:${w * .16}px;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:space-between;padding:0 ${w * .05}px">
+      <div style="display:flex;align-items:center;gap:8px">${glyph('auto', w * .08)}<span class="ui" style="font-size:${w * .075}px;color:#E8C86A">12,40&nbsp;€</span></div>
+      <div style="display:flex;align-items:center;gap:12px">${flagFr(w * .08)}${swap(w * .08)}</div></div></div>`;
+};
+// A label pointing at a mark of the drawn tile.
+const tag = (x, y, w, html, fill = C, r = 0, size = 28) => st(x, y, w, 'auto', `<div class="ui" style="padding:18px 28px;font-size:${size}px;line-height:1.25;color:${DARK}">${html}</div>`, { fill, r, z: 6 }).replace('height:autopx', 'height:auto');
+const arrow = (x1, y1, x2, y2) => {
+  const a = Math.atan2(y2 - y1, x2 - x1), L = 26, W = .5;
+  return `<svg class="abs" width="1080" height="1350" style="left:0;top:0;z-index:5;overflow:visible"><g stroke-linecap="round">
+    <line x1="${x1}" y1="${y1}" x2="${x2 - 10 * Math.cos(a)}" y2="${y2 - 10 * Math.sin(a)}" stroke="${SHADOW}" stroke-width="13"/><line x1="${x1}" y1="${y1}" x2="${x2 - 10 * Math.cos(a)}" y2="${y2 - 10 * Math.sin(a)}" stroke="${INK}" stroke-width="6"/>
+    <polygon points="${x2},${y2} ${x2 - L * Math.cos(a - W)},${y2 - L * Math.sin(a - W)} ${x2 - L * Math.cos(a + W)},${y2 - L * Math.sin(a + W)}" fill="${INK}" stroke="${SHADOW}" stroke-width="3" stroke-linejoin="round"/></g></svg>`;
+};
+// One price band of slide 6, drawn at the app's colours.
+const band = (y, k, amount, what, detail, r) => st(70, y, 940, 230, `<div style="display:flex;align-items:center;height:100%;padding:0 40px;gap:34px">
+  <div style="flex:none;width:300px;height:120px;border-radius:24px;background:rgba(0,0,0,.55);border:4px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;gap:14px">${glyph(k, 52)}<span class="ui" style="font-size:52px;color:${GLY[k][0]};white-space:nowrap">${amount}</span></div>
+  <div><div class="h" style="font-size:44px;color:${GLY[k][0]}">${what}</div><div class="ui" style="font-size:28px;line-height:1.3;margin-top:10px;color:rgba(245,242,251,.85)">${detail}</div></div></div>`, { r, z: 4 });
+const DESSIN = 'Écran dessiné d’après l’appli, montants d’exemple.';
+carousel([
+  ['1-couverture', `${ghosts([[960, 560, 56, 8], [30, 1100, 50, -8]])}${hd(0)}
+    ${title(`Ta vitrine,<br>tu la ranges<br><span style="color:${C}">comment&nbsp;?</span>`, 108, 150)}
+    ${shot('app-vitrine.jpg', 585, 1266, [0, 340, 585, 1100], 90, 590, 430, -3)}
+    ${shot('app-vitrine-favori.jpg', 480, 636, [0, 190, 480, 636], 560, 640, 440, 3)}
+    <div class="abs" style="left:70px;top:1230px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1238px;font-size:30px">Swipe →</div>`],
+  ['2-trier', `${track(1, 1240, .03)}${hd(1)}
+    ${title(`Les plus chères<br><span style="color:${C}">en premier.</span>`, 96)}
+    ${shot('app-vitrine-par-jeu.jpg', 720, 653, [0, 0, 720, 175], 130, 420, 820, -1, [[530, 2, 606, 76]])}
+    ${step(690, 1, 'Touche le bouton à gauche du «&nbsp;+&nbsp;»&nbsp;: «&nbsp;Trier&nbsp;&amp;&nbsp;filtrer&nbsp;» s’ouvre.')}
+    ${step(840, 2, '«&nbsp;Trier par&nbsp;»&nbsp;: <span style="color:${C}">Récentes, Plus chères ou Moins&nbsp;chères.</span>')}
+    ${note(70, 1010, 940, 150, 'Le tri suit le montant affiché sur chaque&nbsp;vignette.', -1, 36)}
+    ${src('Fonctionnement d’après l’aide et le code de l’appli BoostZ. Capture réelle de l’appli, version bêta, octobre 2026.')}`],
+  ['3-favorites', `${track(2, 132, .02)}${hd(2)}
+    ${title(`Garde<br><span style="color:${C}">tes favorites.</span>`, 100)}
+    ${shot('app-vitrine-favori.jpg', 480, 636, [10, 195, 470, 405], 70, 450, 570, -2, [[20, 203, 64, 245]])}
+    ${st(680, 450, 330, 280, `<div class="ui" style="padding:30px 30px 0;font-size:29px;line-height:1.28;color:${DARK}"><div class="h" style="font-size:40px;margin-bottom:10px">L’étoile</div>en haut à gauche de la vignette&nbsp;: un tap, elle se remplit.</div>`, { fill: SUN, r: 2, z: 5 })}
+    ${step(850, '★', '«&nbsp;Afficher seulement&nbsp;» › <span style="color:${C}">Favoris</span>&nbsp;: il ne reste&nbsp;qu’elles.')}
+    ${step(1000, '+', 'Et aussi «&nbsp;À l’échange&nbsp;», «&nbsp;Pas proposables&nbsp;», «&nbsp;Alerte de prix&nbsp;»&nbsp;: les filtres se cumulent.', 32)}
+    ${src('Fonctionnement d’après l’aide de l’appli BoostZ. Capture réelle de l’appli (une carte Magic en favori, à côté de One Piece), version bêta, septembre 2026.')}`],
+  ['4-regrouper', `${track(3, 132, .02)}${hd(3)}
+    ${title(`Range par jeu,<br><span style="color:${C}">ou par extension.</span>`, 92)}
+    ${shot('app-vitrine-par-jeu.jpg', 720, 653, [20, 260, 700, 653], 110, 420, 860, 1, [[160, 268, 272, 304]])}
+    ${note(70, 950, 940, 170, '<div>«&nbsp;Regrouper par&nbsp;»&nbsp;: Jeu, Langue, Gradation, Extension ou État. Jusqu’à 3&nbsp;niveaux&nbsp;: le jeu, puis l’extension…</div>', -1, 32)}
+    <div class="abs ui" style="left:70px;top:1150px;width:940px;font-size:28px;line-height:1.35;color:rgba(245,242,251,.85)">Enregistre tes regroupements&nbsp;: chaque groupe donne son nombre de cartes et sa valeur.</div>
+    ${src('Fonctionnement d’après l’aide de l’appli BoostZ. Capture réelle de l’appli, thème clair, version bêta, octobre 2026.')}`],
+  ['5-reperes', `${track(4, 132, .02)}${hd(4)}
+    ${title(`Ce que te dit<br><span style="color:${C}">une vignette.</span>`, 96)}
+    ${bigTile(330, 440, 420)}
+    ${tag(70, 420, 230, '<b>Favorite</b>', SUN, -3)}${arrow(240, 500, 365, 480)}
+    ${tag(800, 640, 220, 'Tirage, état, note, <b>alerte</b>', C, 2, 26)}${arrow(845, 780, 730, 900)}
+    ${tag(70, 1060, 300, '<b>La valeur</b>, en bas à gauche', SUN, -2, 26)}${arrow(250, 1058, 392, 1004)}
+    ${tag(760, 1070, 260, '<b>Sa langue</b> et l’échange', C, 2, 26)}${arrow(830, 1068, 712, 1014)}
+    <div class="abs ui" style="left:70px;top:1230px;width:940px;font-size:24px;line-height:1.3;color:rgba(245,242,251,.7)">Sur une carte ordinaire, la pastille sombre n’apparaît pas.</div>
+    ${src(DESSIN)}`],
+  ['6-couleurs', `${track(5, 132, .02)}${hd(5)}
+    ${title(`Doré, vert, cyan&nbsp;:<br><span style="color:${C}">d’où vient le prix.</span>`, 90)}
+    ${band(430, 'auto', '12,40&nbsp;€', 'La cote', 'arrivée toute seule d’un catalogue', -.6)}
+    ${band(690, 'market', '11,90&nbsp;€', 'Le marché', 'la médiane des annonces en vente', .5)}
+    ${band(950, 'manual', '15&nbsp;€', 'Ton prix', 'celui que tu as tapé toi-même', -.4)}
+    <div class="abs ui" style="left:70px;top:1215px;width:940px;font-size:28px;color:rgba(245,242,251,.8)">Aucun prix&nbsp;? Le bandeau disparaît.</div>
+    ${src(DESSIN + ' Si tu proposes la carte à l’échange, l’autre collectionneur voit lui aussi la couleur.')}`],
+  ['7-fin', `${ghosts([[100, 560, 80, -6], [900, 560, 90, 8]])}${track(6, 1230, .35)}${hd(0)}
+    <div class="abs h" style="left:0;top:190px;width:1080px;text-align:center;font-size:86px">Ta vitrine,<br>tu la tries comment&nbsp;?<br><span style="color:${C}">Dis-le en commentaire.</span></div>
+    ${back('onepiece', 250, 560, 170, -10, 2)}${back('magic', 455, 540, 170, 0, 3)}${back('lorcana', 660, 560, 170, 10, 2)}
+    ${closing(870)}`],
+]);
+</script></body></html>

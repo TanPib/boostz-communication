@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ fonction scan</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-07-16';
+// Fonction à la loupe (fri. 16/07/2027, 18:00): the camera scan. Copied from fonction-boosties-reel.html
+// (22/05/2027), the latest Reel of the type. App-wide (TanPib, 18/12/2026: never one TCG): the kicker
+// « BOOSTZ · FONCTION À LA LOUPE », the brand violet, cards of three games (Lorcana, Yu-Gi-Oh!, Pokémon).
+// Only what the app does (TanPib/boostz-mobile at b7765cc7, read on 18/12/2026):
+// - constants/wiki/ajouter.js « ajouter-une-carte »: « Scanner », then « Carte seule » (or « Gradée »,
+//   « Rafale », « Classeur »); « Galerie » for a photo already taken;
+// - « scanner-une-carte » and components/CardCaptureView.js FORMATS.carte: « Cadre ta carte », « Remplis le
+//   cadre, bien à plat et sans reflet. », the pictos « Nom lisible », « Sans reflet », « Carte seule »,
+//   « Lampe », the shutter; the photo is checked only once taken, nothing is measured while aiming;
+// - « photo-refusee » and lib/captureQuality.js: blurred (« La photo est floue… ») and too dark (« Il fait
+//   trop sombre… ») are refused, glare (« Des reflets couvrent une partie de la carte - incline-la
+//   légèrement. ») only warns; « Reprendre la photo » or « Utiliser quand même » is always offered;
+// - « analyse-en-cours » and VitrineAddWizard.js: « Analyse en cours… », « Comparaison au référentiel de
+//   cartes »; the text of the front is read and a fingerprint of the artwork is computed, both searched in
+//   the catalogues of the games you activated (« jeux-actives-et-scan »); free, no Boostie, no quota
+//   (header of ajouter.js: only the condition scan has a quota);
+// - « carte-reconnue » and VitrineAddWizard.js: « Carte reconnue ! », a badge « Confiance haute /
+//   moyenne / faible », the name, « <set> · #<number> », the language flag, « Oui, c'est bien elle ! »,
+//   « Ce n'est pas la bonne carte ? Rechercher manuellement »; « Reconnue avec l'aide d'une IA » when an AI
+//   read the name and number and the catalogue confirmed both (the help says it: kept on one line);
+// - « plusieurs-cartes-proposees »: the name was read but several cards carry it: touch the right one;
+// - « remplir-la-fiche » and CardEntryModal.js: Recto / Verso photos (optional), the condition (Mint,
+//   Near Mint, Excellent, Jouée, Mauvais état) or the grade, « Prix d'achat (optionnel) », « Hop, en
+//   vitrine ! ».
+// Screens: the viewfinder, the photo check, the analysis, « Carte reconnue ! », the candidates and the
+// sheet are DRAWN after the app (no capture of them exists), labelled on screen. The one real capture is
+// shots/app-cadrage-galerie.jpg (release notes 2026-10-18-3: a gallery photo of a graded Pikachu being
+// framed). Cards: Winnie l'Ourson, Magicien mellifique, enchantée de Fabuleux 227/204 (French scan, also
+// in the Zoom mystère of 05/01/2027, six months before), three Blue-Eyes White Dragon prints (LOB-EN001
+// 25th reprint, LC01-EN004 Quarter Century, MP24-EN001; not named on screen). The defect thumbnails are
+// the same Winnie scan blurred, darkened and given a glare by CSS filters: an illustration, said so.
+const C = VSOFT;
+const T1 = 5.4, T2 = 10.8, T3 = 16.2, T4 = 21.6, END = 27.0;
+const WIN = 'assets/zm-lor-winnie-227-fr.jpg';
+const BE = ['assets/carte-ygo-dragon-blanc-lob25.jpg', 'assets/fcy-bewd-lc25-qcsr.jpg', 'assets/ed-bewd-mp24-en.png'];
+const title = (html, at, out, size = 96) => `<div class="abs h" ${A(at, out, 0, 'rise')} style="left:70px;top:250px;width:940px;font-size:${size}px;line-height:1.05">${html}</div>`;
+const line = (top, html, at, out, size = 36, extra = '') => `<div class="abs ui" ${A(at, out, 0, 'rise')} style="left:70px;right:70px;top:${top}px;font-size:${size}px;line-height:1.38;text-align:center;${extra}">${html}</div>`;
+const label = (top, text, at, out) => `<div class="abs lab" ${A(at, out, 0, 'fade')} style="left:0;width:1080px;top:${top}px;text-align:center;font-size:22px;letter-spacing:4px;color:rgba(245,242,251,.5)">${text}</div>`;
+// A phone screen drawn after the app: dark, rounded, white outline, hard shadow.
+const screen = (x, y, w, h, inner, at, out, r = 0, z = 4) => `<div class="abs" ${A(at, out, r)} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border:8px solid ${INK};border-radius:44px;background:#0E0B18;box-shadow:16px 16px 0 ${SHADOW};overflow:hidden;z-index:${z}">${inner}</div>`;
+const img = (src, x, y, w, h, extra = '') => `<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${w * .045}px;overflow:hidden;${extra}"><img src="${src}" style="width:100%;height:100%;object-fit:cover;display:block"></div>`;
+const corners = (x, y, w, h, L = 46, c = '#fff') => [[x, y, 'top', 'left'], [x + w - L, y, 'top', 'right'], [x, y + h - L, 'bottom', 'left'], [x + w - L, y + h - L, 'bottom', 'right']]
+  .map(([cx, cy, v, hz]) => `<div style="position:absolute;left:${cx}px;top:${cy}px;width:${L}px;height:${L}px;border-${v}:7px solid ${c};border-${hz}:7px solid ${c};border-${v}-${hz}-radius:16px"></div>`).join('');
+const btn = (x, y, w, h, text, fill, color = DARK, size = 30, border = INK) => `<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${h / 2}px;background:${fill};border:4px solid ${border};display:flex;align-items:center;justify-content:center"><span class="ui" style="font-size:${size}px;color:${color};white-space:nowrap">${text}</span></div>`;
+const SRC = (t, at, out, top = 1680) => `<div class="abs" ${A(at, out, 0, 'fade')} style="left:70px;right:70px;top:${top}px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.45);z-index:5">${t}</div>`;
+const DESSIN = 'ÉCRAN DESSINÉ D’APRÈS L’APPLI';
+
+// Scene 1: the viewfinder (drawn), and the real gallery capture.
+const viseur = `<div style="position:absolute;left:0;right:0;top:34px;text-align:center" class="h"><span style="font-size:36px">Cadre ta carte</span></div>
+  <div class="ui" style="position:absolute;left:0;right:0;top:88px;text-align:center;font-size:20px;color:rgba(245,242,251,.75)">Remplis le cadre, bien à plat et sans reflet.</div>
+  <div class="ui" style="position:absolute;left:0;right:0;top:128px;text-align:center;font-size:18px;color:rgba(245,242,251,.6)">Nom lisible · Sans reflet · Carte seule</div>
+  ${img(WIN, 70, 180, 370, 516, 'transform:rotate(-1.5deg)')}${corners(52, 166, 406, 548)}
+  <div style="position:absolute;left:207px;top:748px;width:96px;height:96px;border-radius:50%;border:7px solid #fff;display:flex;align-items:center;justify-content:center"><div style="width:72px;height:72px;border-radius:50%;background:#fff"></div></div>
+  <div class="ui" style="position:absolute;left:372px;top:780px;font-size:22px;color:rgba(245,242,251,.8)">Lampe</div>`;
+
+// Scene 2: the same scan, blurred, darkened, glared (an illustration of the three checks).
+const defect = (x, y, w, filt, glare, verdict, sub, col, at, out, r) => `<div class="abs" ${A(at, out, r)} style="left:${x}px;top:${y}px;width:${w}px;z-index:4">
+  <div style="width:${w}px;height:${Math.round(w * 1.395)}px;border:7px solid ${INK};border-radius:22px;overflow:hidden;box-shadow:12px 12px 0 ${SHADOW};position:relative;background:#000"><img src="${WIN}" style="width:100%;height:100%;object-fit:cover;display:block;filter:${filt}">${glare ? `<div style="position:absolute;left:-20%;top:-10%;width:90%;height:70%;background:radial-gradient(ellipse at 45% 45%,rgba(255,255,255,.95),rgba(255,255,255,.55) 35%,rgba(255,255,255,0) 70%)"></div>` : ''}</div>
+  <div class="h" style="margin-top:26px;font-size:40px;text-align:center;color:${col}">${verdict}</div>
+  <div class="ui" style="margin-top:6px;font-size:25px;line-height:1.25;text-align:center;color:rgba(245,242,251,.8)">${sub}</div></div>`;
+
+// Scene 3: the analysis (drawn): the photo, a scanning line, the spinner text.
+const analyse = (t0) => `${img(WIN, 140, 70, 280, 390)}
+  <div class="scanline" data-t0="${t0}" style="position:absolute;left:120px;width:320px;height:8px;top:90px;border-radius:4px;background:${C};box-shadow:0 0 24px ${C}"></div>
+  <div style="position:absolute;left:0;right:0;top:500px;display:flex;justify-content:center"><div class="spin" data-t0="${t0}" style="width:54px;height:54px;border-radius:50%;border:7px solid rgba(196,181,253,.25);border-top-color:${C}"></div></div>
+  <div class="ui" style="position:absolute;left:0;right:0;top:580px;text-align:center;font-size:32px">Analyse en cours…</div>
+  <div style="position:absolute;left:0;right:0;top:628px;text-align:center;font-size:22px;color:rgba(245,242,251,.6);font-family:Poppins">Comparaison au référentiel de cartes</div>`;
+
+// Scene 4: « Carte reconnue ! » (drawn).
+const reconnue = `<div style="position:absolute;left:0;right:0;top:44px;display:flex;align-items:center;justify-content:center;gap:16px"><div style="width:46px;height:46px;border-radius:50%;background:#3ADC97;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 16 16"><polyline points="2.5,8.5 6,12 13.5,4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="h" style="font-size:44px">Carte reconnue&nbsp;!</span></div>
+  <div style="position:absolute;left:40px;right:40px;top:130px;height:330px;border-radius:30px;background:#1D1730;display:flex;gap:30px;padding:30px;box-sizing:border-box">
+    ${img(WIN, 30, 30, 196, 270).replace('position:absolute;left:30px;top:30px;', 'position:relative;flex:none;')}
+    <div style="flex:1;min-width:0;padding-top:6px">
+      <div style="display:inline-block;padding:6px 16px;border-radius:12px;border:3px solid #3ADC97;background:rgba(58,220,151,.1)"><span class="ui" style="font-size:22px;color:#3ADC97">Confiance haute</span></div>
+      <div class="ui" style="font-size:29px;line-height:1.2;margin-top:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Winnie l’ourson - Magicien mellifique</div>
+      <div style="font-family:Poppins;font-size:24px;color:rgba(245,242,251,.6);margin-top:6px">Fabuleux · #227</div>
+      <div style="display:flex;align-items:center;gap:12px;margin-top:16px"><svg width="34" height="23" viewBox="0 0 3 2" style="border-radius:3px"><rect width="1" height="2" fill="#2B4DB8"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#E2384D"/></svg><span class="ui" style="font-size:24px;color:rgba(245,242,251,.7)">Français</span></div></div></div>
+  <div class="ui" style="position:absolute;left:0;right:0;top:500px;text-align:center;font-size:23px;color:${C}">Ce n’est pas la bonne carte&nbsp;? Rechercher manuellement</div>
+  ${btn(90, 568, 680, 96, 'Oui, c’est bien elle&nbsp;!', '#0E0B18', INK, 34, '#FF4FA0')}`;
+
+// Scene 6: the sheet (drawn): condition, purchase price, « Hop, en vitrine ! ».
+const STATES = ['Mint', 'Near Mint', 'Excellent', 'Jouée', 'Mauvais état'];
+const fiche = `<div class="h" style="position:absolute;left:44px;top:40px;font-size:38px">État de la carte</div>
+  <div style="position:absolute;left:44px;right:44px;top:104px;display:flex;flex-wrap:wrap;gap:14px">${STATES.map((s, i) => `<div style="padding:14px 24px;border-radius:18px;border:3px solid ${i === 1 ? C : 'rgba(255,255,255,.2)'};background:${i === 1 ? 'rgba(196,181,253,.18)' : 'transparent'}"><span class="ui" style="font-size:26px;color:${i === 1 ? C : 'rgba(245,242,251,.75)'}">${s}</span></div>`).join('')}</div>
+  <div class="ui" style="position:absolute;left:44px;top:292px;font-size:26px;color:rgba(245,242,251,.75)">Prix d’achat (optionnel)</div>
+  <div style="position:absolute;left:44px;right:44px;top:340px;height:84px;border-radius:20px;border:3px solid rgba(255,255,255,.2)"></div>
+  ${btn(44, 470, 772, 100, 'Hop, en vitrine&nbsp;!', '#0E0B18', INK, 36, '#FF4FA0')}`;
+
+reel(`${ghosts([[930, 330, 80, 6], [40, 1520, 70, -8]])}
+  ${reelPath('M-20 1860 C160 1810 300 1905 520 1868 S860 1800 1100 1838')}
+  <div class="abs lab" ${A(.2, END - .4, 0, 'rise')} style="left:70px;top:150px;font-size:26px;letter-spacing:6px;color:${C}">BOOSTZ · FONCTION À LA LOUPE · LE SCAN</div>
+
+  ${title(`Ta carte,<br><span style="color:${C}">en une photo.</span>`, .3, T1 - .2, 104)}
+  ${screen(70, 520, 520, 880, viseur, .6, T1 - .2, -1.5)}
+  <div class="abs" ${A(1.2, T1 - .2, 3)} style="left:630px;top:640px;width:380px;height:${Math.round(380 * 900 / 432)}px;border:8px solid ${INK};border-radius:34px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};z-index:5;background:#000"><img src="shots/app-cadrage-galerie.jpg" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+  <div class="abs ui" ${A(1.6, T1 - .2, 0, 'rise')} style="left:630px;top:1470px;width:400px;font-size:26px;line-height:1.3;color:rgba(245,242,251,.8)">Ou une photo de ta galerie, calée dans le&nbsp;cadre <span style="color:${C}">(capture&nbsp;réelle&nbsp;: un&nbsp;boîtier&nbsp;gradé)</span></div>
+  ${line(1450, '«&nbsp;+&nbsp;» › Ajouter une carte<br>› Scanner › <b style="color:' + C + '">Carte seule</b>', 1.9, T1 - .2, 32, 'left:70px;right:auto;width:520px')}
+
+  ${title(`La photo<br><span style="color:${C}">est vérifiée.</span>`, T1 + .1, T2 - .2)}
+  ${defect(70, 560, 280, 'blur(9px)', false, 'Floue', 'à reprendre', '#F0899A', T1 + .5, T2 - .2, -3)}
+  ${defect(400, 560, 280, 'brightness(.22)', false, 'Trop sombre', 'à reprendre', '#F0899A', T1 + .8, T2 - .2, 1)}
+  ${defect(730, 560, 280, 'none', true, 'Des reflets', 'incline-la', SUN, T1 + 1.1, T2 - .2, 3)}
+  ${st(70, 1200, 940, 200, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 46px;font-size:34px;line-height:1.32;color:${DARK}">«&nbsp;Reprendre la photo&nbsp;», ou «&nbsp;Utiliser quand même&nbsp;»&nbsp;: c’est toi qui choisis.</div>`, { fill: C, r: -1, z: 5, attrs: A(T1 + 1.8, T2 - .2, -1) })}
+  ${line(1450, 'Rien n’est mesuré pendant que tu vises&nbsp;:<br>la photo est vérifiée <b style="color:' + C + '">une fois prise.</b>', T1 + 2.4, T2 - .2, 34)}
+
+  ${title(`Elle est<br><span style="color:${C}">reconnue.</span>`, T2 + .1, T3 - .2)}
+  ${screen(250, 520, 580, 720, analyse(T2 + .5), T2 + .5, T3 - .2, 1)}
+  ${st(70, 1290, 450, 200, `<div class="ui" style="padding:28px 34px 0;font-size:30px;line-height:1.28;color:${DARK}"><div class="h" style="font-size:40px;margin-bottom:6px">Son texte</div>est lu sur le recto.</div>`, { fill: C, r: -2, z: 6, attrs: A(T2 + 1.3, T3 - .2, -2) })}
+  ${st(560, 1290, 450, 200, `<div class="ui" style="padding:28px 34px 0;font-size:30px;line-height:1.28;color:${DARK}"><div class="h" style="font-size:40px;margin-bottom:6px">Son dessin</div>est comparé aussi.</div>`, { fill: SUN, r: 2, z: 6, attrs: A(T2 + 1.8, T3 - .2, 2) })}
+  ${line(1540, 'Dans les catalogues de tes jeux activés.<br><b style="color:' + C + '">Gratuit, sans quota.</b>', T2 + 2.4, T3 - .2, 34)}
+
+  ${title(`Tu vérifies<br><span style="color:${C}">que c’est elle.</span>`, T3 + .1, T4 - .2)}
+  ${screen(110, 530, 860, 700, reconnue, T3 + .5, T4 - .2, -1)}
+  ${line(1270, 'Compare l’image à la carte que tu tiens,<br>puis touche <b style="color:' + C + '">«&nbsp;Oui, c’est bien elle&nbsp;!&nbsp;»</b>', T3 + 1.4, T4 - .2, 34)}
+  ${line(1405, 'Plusieurs cartes portent ce nom&nbsp;? Touche la bonne.', T3 + 2.2, T4 - .2, 30, 'color:rgba(245,242,251,.85)')}
+  ${BE.map((s, i) => `<div class="abs" ${A(T3 + 2.6 + i * .2, T4 - .2, [-5, 0, 5][i])} style="left:${330 + i * 150}px;top:1478px;width:120px;height:175px;border:5px solid ${INK};border-radius:10px;overflow:hidden;box-shadow:8px 8px 0 ${SHADOW};z-index:5"><img src="${s}" style="width:100%;height:100%;object-fit:cover;display:block"></div>`).join('')}
+
+  ${title(`Et hop,<br><span style="color:${C}">dans ta vitrine.</span>`, T4 + .1, END - .4)}
+  ${screen(110, 520, 860, 640, fiche, T4 + .5, END - .4, 1)}
+  ${line(1210, 'Choisis son état, ton prix d’achat si tu veux, et elle rejoint ta&nbsp;vitrine.', T4 + 1.0, END - .4, 34)}
+  <div class="abs ui" ${A(T4 + 1.6, END - .4, 0, 'rise')} style="left:70px;right:70px;top:1360px;font-size:26px;line-height:1.35;text-align:center;color:rgba(245,242,251,.7)">Quand la lecture hésite, une IA peut relire le nom et le numéro&nbsp;: la carte n’est gardée que si le catalogue confirme les deux.</div>
+
+  ${label(484, DESSIN, .6, END - .4)}
+  ${SRC('Fonctionnement d’après l’aide et le code de l’appli BoostZ. Écrans dessinés d’après l’appli, sauf la galerie (capture réelle, bêta, octobre 2026). ©&nbsp;Disney / Ravensburger · ©&nbsp;KONAMI · ©&nbsp;Pokémon / Nintendo / Creatures / GAME FREAK.', .2, END - .4)}
+
+  <div class="abs" ${A(END - .4, null, 0, 'fade')} style="left:0;top:0;width:1080px;height:1920px;background:#131020;z-index:20"></div>
+  <div class="abs h" ${A(END - .1, null, 0, 'rise')} style="left:0;top:480px;width:1080px;text-align:center;font-size:92px;z-index:21">Tu scannes laquelle<br><span style="color:${C}">en premier&nbsp;?</span></div>
+  <div class="abs" ${A(END + .4, null, 0, 'rise')} style="left:0;top:0;width:1080px;height:1920px;z-index:21">${closing(820)}</div>`, END + 4);
+
+// The analysis scene's scanning line sweeps the photo; its spinner turns. Deterministic in t.
+const baseRender = window.render;
+window.render = (t) => {
+  baseRender(t);
+  document.querySelectorAll('.scanline').forEach((el) => { const p = ((t - +el.dataset.t0) / 1.6) % 1; el.style.top = `${90 + 360 * (p < 0 ? 0 : (p < .5 ? p * 2 : 2 - p * 2))}px`; });
+  document.querySelectorAll('.spin').forEach((el) => { el.style.transform = `rotate(${(t - +el.dataset.t0) * 300}deg)`; });
+};
+window.render(0);
+</script></body></html>
