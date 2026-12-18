@@ -1,0 +1,604 @@
+<!doctype html><html lang='en' class='optml_no_js' prefix='og: https://ogp.me/ns#'><head>
+<meta charset='utf-8'>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="/bc_rum.js?v=1" defer></script>
+<link href="https://mlpnk72yciwc.i.optimole.com" rel="preconnect">
+<style>
+    #sidebar, #test_sidebar {min-height:1750px;}
+    #breadcrumbs {min-height:24px;}
+    section.main-content {min-height:3000px;}
+    #article {min-height:1500px;}
+    @media only screen and (min-width: 64em) {
+        #sidebar, #test_sidebar {min-height:3000px;}
+    }
+    .bc-author-box{ min-height: 250px; }
+    #bc_sharing_is_caring{ min-height: 144px; }
+    #read_more section { min-height: 1445px;}
+    @media only screen and (min-width: 64em) {
+        #read_more section {min-height:712px;}
+    }
+    nav#keywords_banner { height: 19px;}
+  /*  #header-wrapper { height: 47px; }*/
+    .latest-headline {
+        color: black;
+        font-size: 1em;
+        margin: 0 2px 5px 2px;
+    }
+  /*  [data-spotim-module=spotlight] {
+        min-height: 375px;
+        overflow: hidden;
+    }
+    .main-menu, .main-menu li{
+        background-color: #060606;
+        z-index: 3000;
+        opacity: 1;
+    }*/
+
+    #top_spacer, #bottom_spacer {
+        height: 100px;
+        background-color: #DDDDDD;
+        overflow: hidden;
+    }
+    .sidebar_spacer {
+        height: 250px;
+        background-color: #DDDDDD;
+        overflow:hidden;
+    }
+
+    .post_content_spacer {
+        height: 400px;
+        overflow: clip;
+    }
+
+    @media only screen and (max-width: 64em) {
+  /*      #search_box {
+        width: 95% !important;
+        height: 30px !important;
+        box-sizing: border-box;
+        margin: auto;
+        display: block;
+        margin-bottom: 5px;
+        }*/
+    }
+
+    @media only screen and (min-width: 64em) {
+        #top_spacer, #bottom_spacer {
+        height: 250px;
+        }
+        .sidebar_spacer {
+        height: 600px;
+        }
+    }
+
+   </style>
+
+<link rel='stylesheet' href='/pure-min.css' />
+<link rel='stylesheet' href='/grids-responsive-min.css' />
+<link rel='stylesheet' href='/theme.css?version=22' />
+<script>
+  // Initialize a variable to hold the timeout ID
+  var timeoutId;
+
+  function loadScripts() {
+    // Clear the timeout to prevent multiple executions
+    clearTimeout(timeoutId);
+    // Initialize window.ramp object and queue
+    window.ramp = window.ramp || {};
+    window.ramp.que = window.ramp.que || [];
+    // Treatment-only listeners use the exact existing RAMP trigger. Event
+    // support or a treatment failure must never block ordinary RAMP startup.
+    try {
+      window.dispatchEvent(new Event('bc:ramp:before-load'));
+    } catch (eventError) {}
+    // Load the first script
+    var pw_main1 = document.createElement('script');
+    pw_main1.type = 'text/javascript';
+    pw_main1.async = true;
+    pw_main1.src = '//cdn.intergient.com/1002214/46776/ramp_config.js';
+    document.getElementsByTagName('head')[0].appendChild(pw_main1);
+    // Add tags to the ramp queue
+    window.ramp.que.push(function() {
+      window.ramp.addTag("bottom_medium_rectangle");
+      window.ramp.addTag("bottom_medium_rectangle1");
+      window.ramp.addTag("bottom_leaderboard");
+      window.ramp.addTag("bottom_leaderboard2");
+    });
+    // Load the second script
+    var pw_main2 = document.createElement('script');
+    pw_main2.type = 'text/javascript';
+    pw_main2.async = true;
+    pw_main2.src = '//cdn.intergient.com/ramp_core.js';
+    document.getElementsByTagName('footer')[0].appendChild(pw_main2);
+    // Remove event listeners since the scripts have been loaded
+    window.removeEventListener('scroll', cancelTimeout);
+    window.removeEventListener('click', cancelTimeout);
+  }
+
+  function cancelTimeout() {
+    // Clear the timeout to prevent the scripts from loading
+    clearTimeout(timeoutId);
+    // Load the scripts immediately upon user interaction
+    loadScripts();
+    // Remove these event listeners as they are no longer needed
+    window.removeEventListener('scroll', cancelTimeout);
+    window.removeEventListener('click', cancelTimeout);
+  }
+  // Attach the function to both 'scroll' and 'click' events
+  // These will cancel the timeout if triggered
+  window.addEventListener('scroll', cancelTimeout);
+  window.addEventListener('click', cancelTimeout);
+  // Add a 3-second timeout to load the scripts if no user interaction occurs
+  timeoutId = setTimeout(loadScripts, 3000);
+</script>
+
+<style>
+    #test_sidebar, #sidebar {
+        display: flex;
+        flex-direction: column;
+    }
+    .med_rect_wrapper {
+        height: 600px;
+        background-color: #DDDDDD;
+    }
+    body:has(.flex-skin-docked) .pw-sticky {
+        top:100px;
+    }
+    body {
+      padding-bottom: 100px
+    }
+</style>
+
+<script>
+  document.addEventListener('scroll', init_ga4_on_event);
+  document.addEventListener('mousemove', init_ga4_on_event);
+  document.addEventListener('touchstart', init_ga4_on_event);
+  document.addEventListener('DOMContentLoaded', () => { setTimeout(init_ga4, 5000); });
+  function init_ga4_on_event(event) {
+    event.currentTarget.removeEventListener(event.type, init_ga4_on_event);
+    init_ga4();
+  }
+  function init_ga4() {
+    if (window.ga4_did_init) {
+      return false;
+    }
+    window.ga4_did_init = true;
+    const ga_script = document.createElement('script');
+    ga_script.type = 'text/javascript';
+    ga_script.id = 'bc_ga4_script';
+    ga_script.onload = () => {
+      console.log('Starting custom GA4.');
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('set', {
+        "permalink" : "https://bleedingcool.com/games/the-cards-of-pokemon-tcg-151-part-2-venusaur-ex/",
+        "is_article" : "1",
+        "post_id" : "1947934",
+        "page_title" : "The Cards Of Pokémon TCG: 151 Part 2: Venusaur Ex | 1947934",
+        "author": "Theo Dwyer",
+        "categories": "Card Games,Games,Pokémon TCG,Tabletop",
+        "tags": "pokemon,pokemon cards,Scarlet &amp; Violet - 151,Venusaur",
+        "publish_time": "1704114728",
+        "publish_day": "20240101",
+        "publish_hour": "07",
+        "primary_category": "Games",
+      });
+      gtag('config', 'G-F25QJ8TZYF');
+      console.log('Done custom GA4.');
+(function () {
+  var script = document.createElement('script');
+  script.src =
+    'https://unpkg.com/web-vitals@3/dist/web-vitals.attribution.iife.js';
+  script.onload = function () {
+    // When loading `web-vitals` using a classic script, all the public
+    // methods can be found on the `webVitals` global namespace.
+    function sendToGoogleAnalytics({name, delta, value, id, attribution}) {
+      const eventParams = {
+        // Built-in params:
+        value: delta, // Use 'delta' so the value can be summed.
+        // Custom params:
+        metric_id: id, // Needed to aggregate events.
+      };
+    
+      switch (name) {
+        case 'CLS':
+          eventParams.debug_target = attribution.largestShiftTarget;
+          break;
+        case 'INP':
+          eventParams.debug_target = attribution.eventTarget;
+          break;
+        case 'LCP':
+          eventParams.debug_target = attribution.element;
+          break;
+      }
+    
+      // Assumes the global `gtag()` function exists, see:
+      // https://developers.google.com/analytics/devguides/collection/ga4
+      console.log(eventParams);
+      gtag('event', name, eventParams);
+    }
+    webVitals.onCLS(sendToGoogleAnalytics);
+    webVitals.onCLS(console.log);
+    webVitals.onINP(sendToGoogleAnalytics);
+    webVitals.onFID(console.log);
+    webVitals.onLCP(sendToGoogleAnalytics);
+    webVitals.onLCP(console.log);
+    console.log("Web vitals loaded.");
+  };
+  document.head.appendChild(script);
+})();;
+      console.log('Done web_vitals attribution.');
+      console.log('Now sending Playwire GA4.');
+      window._pwGA4PageviewId = ''.concat(Date.now());
+      gtag('js', new Date());
+      gtag('config', 'G-QRMCX9VK2M', { 'send_page_view': false });
+      gtag(
+        'event',
+        'ramp_js',
+        {
+          'send_to': 'G-QRMCX9VK2M',
+          'pageview_id': window._pwGA4PageviewId
+        }
+      );
+;
+    }
+    ga_script.src = 'https://www.googletagmanager.com/gtag/js?id=G-F25QJ8TZYF';
+    ga_script.async = true;
+    document.body.appendChild(ga_script);
+  }
+</script>
+<link rel="alternate" type="application/rss+xml" href="https://bleedingcool.com/feed/" />
+<link rel="alternate" type="application/rss+xml" href="https://bleedingcool.com/games/feed/" />
+         <meta name='generator' content='Optimole 2.3.1'>
+
+		<script type='application/javascript'>
+					document.documentElement.className += ' optimole_has_js';
+					(function(w, d){
+						var b = d.getElementsByTagName('head')[0];
+						var s = d.createElement('script');
+						var v = ('IntersectionObserver' in w && 'isIntersecting' in w.IntersectionObserverEntry.prototype) ? '_no_poly' : '';
+						s.async = true;
+						s.src = 'https://bleedingcool.com/optimole_lib' + v  + '.min.js';
+						b.appendChild(s);
+						w.optimoleData = {
+							lazyloadOnly: 'optimole-lazy-only',
+							backgroundReplaceClasses: [],
+							watchClasses: [],
+							backgroundLazySelectors: '',
+							network_optimizations: true,
+							ignoreDpr: true,
+							quality: 75
+						}
+
+					}(window, document));
+
+					document.addEventListener( 'DOMContentLoaded', function() { document.body.className = document.body.className.replace('optimole-no-script',''); } );
+		</script>
+<!-- This site is optimized with the Yoast SEO Premium plugin v15.5 - https://yoast.com/wordpress/plugins/seo/ --><title>The Cards Of Pok&eacute;mon TCG: 151 Part 2: Venusaur Ex</title>
+<meta name="description" content="Yuu Nishida and 5ban Graphics team up to illustrate the Bulbasaur evolutionary line culminating in Venusaur ex in Pok&eacute;mon TCG: 151.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://bleedingcool.com/games/the-cards-of-pokemon-tcg-151-part-2-venusaur-ex/">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Cards Of Pok&eacute;mon TCG: 151 Part 2: Venusaur Ex">
+<meta property="og:description" content="Yuu Nishida and 5ban Graphics team up to illustrate the Bulbasaur evolutionary line culminating in Venusaur ex in Pok&eacute;mon TCG: 151.">
+<meta property="og:url" content="https://bleedingcool.com/games/the-cards-of-pokemon-tcg-151-part-2-venusaur-ex/">
+<meta property="og:site_name" content="Bleeding Cool News">
+<meta property="article:publisher" content="https://www.facebook.com/bleedingcoolnews">
+<meta property="article:published_time" content="2024-01-01T07:12:08-06:00">
+<meta property="article:modified_time" content="2024-01-01T07:12:08-06:00">
+<meta property="og:image" content="https://bleedingcool.com/wp-content/uploads/2024/01/EitJnbZXkAAvp2T-1-copy-110-2000x1125.jpg">
+	<meta property="og:image:width" content="2000">
+	<meta property="og:image:height" content="1125">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@bleedingcool">
+<meta name="twitter:site" content="@bleedingcool">
+<meta name="twitter:label1" content="Est. reading time">
+	<meta name="twitter:data1" content="2 minutes">
+<!-- / Yoast SEO Premium plugin. -->
+
+<script type='application/ld+json'>{
+    "publisher": {
+        "url": "https:\/\/bleedingcool.com",
+        "name": "Bleeding Cool News",
+        "@type": "Organization",
+        "logo": {
+            "url": "https:\/\/www.bleedingcool.com\/wp-content\/uploads\/2019\/05\/cropped-bccircle.jpg",
+            "@context": "http:\/\/schema.org",
+            "@type": "ImageObject"
+        }
+    },
+    "datePublished": "2024-01-01T07:12:08-06:00",
+    "author": {
+        "name": "Theo Dwyer",
+        "url": "https:\/\/bleedingcool.com\/authortheod\/",
+        "@context": "http:\/\/schema.org",
+        "@type": "Person"
+    },
+    "mainEntityOfPage": "https:\/\/bleedingcool.com\/games\/the-cards-of-pokemon-tcg-151-part-2-venusaur-ex\/",
+    "description": "With Sword &amp; Shield officially concluded, the Scarlet &amp; Violet era of the Pok&eacute;mon TCG kicked off in March 2023 with a focus on the ninth generation of Pok&eacute;mon games and the new region: Paldea. It all began with the Scarlet &amp; Violet base set, which introduced major, lasting changes to the hobby, including an [&hellip;]\n",
+    "dateModified": "2024-01-01T07:12:08-06:00",
+    "headline": "The Cards Of Pok\u00e9mon TCG: 151 Part 2: Venusaur Ex",
+    "keywords": "pokemon,pokemon cards,Scarlet &amp; Violet - 151,Venusaur",
+    "speakable": {
+        "cssSelector": [
+            ".headline",
+            ".excerpt"
+        ],
+        "@context": "http:\/\/schema.org",
+        "@type": "SpeakableSpecification"
+    },
+    "inLanguage": "en-US",
+    "isAccessibleForFree": "http:\/\/schema.org\/True",
+    "image": [
+        "https:\/\/bleedingcool.com\/wp-content\/uploads\/2024\/01\/EitJnbZXkAAvp2T-1-copy-110-1200x675.jpg",
+        "https:\/\/bleedingcool.com\/wp-content\/uploads\/2024\/01\/EitJnbZXkAAvp2T-1-copy-110-1200x900.jpg",
+        "https:\/\/bleedingcool.com\/wp-content\/uploads\/2024\/01\/EitJnbZXkAAvp2T-1-copy-110-900x900.jpg"
+    ],
+    "articleBody": "\nWith Sword &amp; Shield officially concluded, the Scarlet &amp; Violet era of the Pok&eacute;mon TCG kicked off in March 2023 with a focus on the ninth generation of Pok&eacute;mon games and the new region: Paldea. It all began with the Scarlet &amp; Violet base set, which introduced major, lasting changes to the hobby, including an art-driven Secret Rare section made up of Illustration Rares and Special Illustration Rares. On September 22, 2023, the Pok&eacute;mon TCG released the first special set of this era, Scarlet &amp; Violet &ndash; 151. This set is notable, as it is the first time we have seen a new Kadabra card in 21 years. Kadabra has been absent from the Pok&eacute;mon TCG ever since magician Uri Geller sued the company for Kadabra's design, which he felt was inspired by his spoon-bending technique. Just three years ago, Geller withdrew his complaint and publicly apologized to Pok&eacute;mon fans for the limits that had been placed on the use of Kadabra due to this highly popularized lawsuit. Outside of the return of Kadabra, this expansion is notable because the card numbering is in Pok&eacute;dex order, where normal sets are ordered by type first and foremost. As a special set, Scarlet &amp; Violet &ndash; 151&nbsp;was released in special products rather than booster boxes. This is the first special set to have the era name as part of the set's title, which is another change introduced during the Scarlet &amp; Violet&nbsp;era. In today's installment of this Scarlet &amp; Violet &ndash; 151 art spotlight, we check out the first three cards from this set featuring the Grass-type Starter, Bulbasaur, and its evolutionary line.\nCards of Scarlet &amp; Violet &ndash; 151. Credit: Pok&eacute;mon TCG\nBulbasaur &amp; Ivysaur appear drawn by Yuu Nishida, who depicts the first two Pok&eacute;mon in both this set and the overall Dex basking in warm rays of sun with a smile on their faces. Nishida began contributing to the hobby when she won the first-ever Pok&eacute;mon TCG Illustration Grand Prix. A report from the official contest site says that Nishida wishes to \"fill the viewer with warmth\" with her cards, which this Bulbasaur certainly does.\nThe first Venusaur ex of the Scarlet &amp; Violet era is illustrated by 5ban Graphics, who is one of the most prolific Ultra Rare (now Double Rare, or RR) card artists of the entire hobby. An interesting quirk of this set that is unlike others is that even the standard cards of this set see one artist, Nishida, in this case, draw the entire evolutionary family except if that family culminates in an ex, like Venusaur. I would've liked to see Nishida's Venusaur ex, but this card is also cool as is.\nStay tuned for the journey through this special set as we continue to spotlight the cards and artwork of Pok&eacute;mon TCG: Scarlet &amp; Violet &ndash; 151. Next time, the spotlight continues with the main section of the set. You can read more about this iconic trading card game right here at Bleeding Cool.\n\n",
+    "dateCreated": "2024-01-01T07:12:08-06:00",
+    "copyrightYear": "2024",
+    "articleSection": "Games",
+    "url": "https:\/\/bleedingcool.com\/games\/the-cards-of-pokemon-tcg-151-part-2-venusaur-ex\/",
+    "@context": "http:\/\/schema.org",
+    "@type": "NewsArticle"
+}</script>
+
+</head>
+<body><div id='wrapper' style='min-height: 1000px; max-width:1024px !important;'><nav id="keywords_banner">
+<span>Breaking:</span> <a href="https://bleedingcool.com/tv/our-dexter-resurrection-late-night-preview-s02e08-rule-number-one/" rel="bookmark">Dexter: Resurrection</a> | <a href="https://bleedingcool.com/tv/yellowjackets-late-night-your-s04e05-feed-on-the-weak-preview/" rel="bookmark">Yellowjackets</a> | <a href="https://bleedingcool.com/tv/ghosts-hits-100-episodes-with-s06e06-the-100th-overview-images/" rel="bookmark">Ghosts</a> | <a href="https://bleedingcool.com/tv/tracker-january-2027-update-s04e11-cleaning-up-overview-images/" rel="bookmark">Tracker</a> | <a href="https://bleedingcool.com/tv/marshals-january-2027-update-s02e11-sidewinders-overview-images/" rel="bookmark">Marshals</a> | <a href="https://bleedingcool.com/pop-culture/2027-d-i-c-e-summit-reveals-first-round-of-speakers/" rel="bookmark">D.I.C.E. Summit</a> | <a href="https://bleedingcool.com/tv/ncis-universe-january-2027-preview-update-includes-new-images-more/" rel="bookmark">NCIS</a> | <a href="https://bleedingcool.com/tv/boston-blue-2027-preview-roll-on-s02e10-objects-of-utility-images/" rel="bookmark">Boston Blue</a> | <a href="https://bleedingcool.com/comics/crazy-taxi-gets-a-prequel-in-march-2027/" rel="bookmark">Crazy Taxi</a> | <a href="https://bleedingcool.com/games/every-avengers-doomsday-game-activation-happening/" rel="bookmark">Avengers: Doomsday</a> | <a href="https://bleedingcool.com/tv/wwe-worlds-collide-doomsday-review-rhodes-wins-the-main-event/" rel="bookmark">WWE Worlds Collide</a> | <a href="https://bleedingcool.com/pop-culture/miller-lite-reveals-the-new-millertoe-for-the-holidays/" rel="bookmark">Miller Lite</a> | <a href="https://bleedingcool.com/tv/i-love-lucy-75-years-of-laughter-preview-cbs-honors-classic-sitcom/" rel="bookmark">I Love Lucy</a> | <a href="https://bleedingcool.com/comics/stefano-simeones-fight-back-cosmo-at-image-comics-for-march-2027/" rel="bookmark">Stefano Simeone</a> | <a href="https://bleedingcool.com/tv/iheartradio-jingle-ball-2026-lands-in-abcs-stocking-tonight-preview/" rel="bookmark">iHeartRadio Jingle Ball 2026</a></nav>
+<div id="header-wrapper">
+  <header id="bc-masthead" class="pure-g" role="banner">
+    <div class="pure-u-1-5 pure-u-md-1-6 pure-u-lg-3-24">
+      <a href="https://bleedingcool.com/">
+	     <img class="pure-img bc-logos" src="/bc-logo-headless-white-min.png" alt="Bleeding Cool News and Rumors" width='76px' height='32px'>
+      </a>
+    </div>
+    <div class="pure-u-3-5 pure-u-md-4-6 pure-u-lg-18-24">
+    <nav id="menu" class="pure-u-1-1">
+  <label for="tm" id="toggle-menu">
+    <div class='hamburger'></div>
+    <div class='hamburger'></div>
+    <div class='hamburger'></div>
+    <span class="drop-icon menu-top-level">▾</span></label>
+  <input type="checkbox" id="tm">
+  <ul class="main-menu clearfix">
+    <li><a href="#"><label class='menu-dropdown-label' title="Toggle Dropdown" for="sm1">Comics <span class="drop-icon">▾</span></label></a>
+      <input type="checkbox" id="sm1">
+      <ul class="sub-menu">
+        <li><a href="/comics/">Comics</a></li>
+        <li><a href="/comics/vintage-paper/">Vintage Paper</a></li>
+        <li><a href="/sponsored/heritage-sponsored/">Heritage Auctions</a></li>
+        <li><a href="/sponsored/comic-connect-sponsored/">ComicConnect Auctions</a></li>
+        <li><a href="/comics/comics-publishers/marvel-comics/">Marvel</a></li>
+        <li><a href="/comics/comics-publishers/dc-comics/">DC Comics</a></li>
+	<li><a href="/comics/comics-publishers/image/">Image</a></li>
+        <li><a href="/comics/comics-publishers/dark-horse-comics/">Dark Horse Comics</a></li>
+        <li><a href="/comics/comics-publishers/idw/">IDW</a></li>
+        <li><a href="/comics/comics-publishers/boom/">Boom! Studios</a></li>
+        <li><a href="/comics/comics-publishers/dynamite/">Dynamite</a></li>
+        <li><a href="/comics/comics-publishers/titan/">Titan Comics</a></li>
+	<li><a href="/tag/penguin-random-house/">Penguin Random House</a></li>
+      </ul>
+    </li>
+    <li><a href="#" ><label class='menu-dropdown-label' title="Toggle Dropdown" for="sm2">Film<span class="drop-icon">▾</span></label></a>
+      <input type="checkbox" id="sm2">
+      <ul class="sub-menu">
+        <li><a href="/movies/">Movies</a></li>
+	<li><a href="/movies/blumhouse/">Blumhouse</a></li>
+        <li><a href="/movies/disney-film/">Disney</a></li>
+	<li><a href="/movies/fox-film/">Fox</a></li>
+	<li><a href="/movies/hbo-film/">HBO</a></li>
+	<li><a href="/movies/marvel-studios/">Marvel Studios</a></li>
+        <li><a href="/movies/netflix-film/">Netflix</a></li>
+	<li><a href="/movies/paramount-pictures/">Paramount Pictures</a></li>
+        <li><a href="/movies/sony/">Sony</a></li>
+	<li><a href="/movies/star-wars/">Star Wars</a></li>
+        <li><a href="/movies/universal/">Universal</a></li>
+        <li><a href="/movies/warner-bros/">Warner Bros</a></li>
+      </ul>
+    </li>
+    <li><a href="#"><label class='menu-dropdown-label' title="Toggle Dropdown" for="sm3">TV <span class="drop-icon">▾</span></label></a>
+      <input type="checkbox" id="sm3">
+      <ul class="sub-menu">
+        <li><a href="/tv/">TV</a></li>
+        <li><a href="/tv/abc/">ABC</a></li>
+	<li><a href="/tv/comedy-central/">Adult Swim</a></li>
+        <li><a href="/tv/amazon/">Amazon Prime</a></li>
+        <li><a href="/tv/amc/">AMC</a></li>
+	<li><a href="/tv/apple/">Apple</a></li>
+        <li><a href="/tv/cbs/">CBS</a></li>
+        <li><a href="/tv/cw/">The CW</a></li>
+        <li><a href="/tv/disney-tv/">Disney+</a></li>
+        <li><a href="/tv/fox/">Fox</a></li>
+        <li><a href="/tv/hbo/">HBO/HBO Max</a></li>
+	<li><a href="/tv/hulu/">Hulu</a></li>
+	<li><a href="/tv/nbc/">NBC</a></li>
+	<li><a href="/tv/netflix/">Netflix</a></li>
+      </ul>
+    </li>
+    <li><a href="#"><label class='menu-dropdown-label' title="Toggle Dropdown" for="sm4">Games <span class="drop-icon">▾</span></label></a>
+      <input type="checkbox" id="sm4">
+      <ul class="sub-menu">
+	<li><a href="https://bleedingcool.com/games/">Video Games</a></li>
+	<li><a href="https://bleedingcool.com/games/tabletop/">Tabletop</a></li>
+	<li><a href="https://bleedingcool.com/games/mobile-games/">Mobile</a></li>
+	<li><a href="https://bleedingcool.com/games/review-games/">Reviews</a></li>
+	<li><a href="https://bleedingcool.com/games/video-games-2/esports/">Esports</a></li>
+	<li><a href="https://bleedingcool.com/games/video-games-2/arcade/">Arcade</a></li>
+      </ul>
+    </li>
+    <!--<li><a href="/collectibles/">Collectibles</a></li>-->
+    <li><a href="#"><label class='menu-dropdown-label' title="Toggle Dropdown" for="sm5">Collect<span class="drop-icon">▾</span></label></a>
+      <input type="checkbox" id="sm5">
+      <ul class="sub-menu">
+	<li><a href="/collectibles/">Collectibles</a></li>
+	<li><a href="/collectibles/lego/">LEGO</a></li>
+	<li><a href="/collectibles/hasbro/">Hasbro</a></li>
+	<li><a href="/collectibles/funko/">Funko</a></li>
+	<li><a href="/collectibles/mattel/">Mattel</a></li>
+      </ul>
+    </li>
+    <li><a href="/tag/wrestling/">Wrestling</a></li>
+    <li><a href="/trends/">Trends</a></li>
+    <li><a href="/contact/">Contact</a></li>
+    <li><form method='GET' action='/search/' target='_self'><input id='search_box' name='s' placeholder='Search...' type='text'/></form></li>
+  </ul>
+</nav>
+
+    </div>
+    <div class="pure-u-1-5 pure-u-md-1-6 pure-u-lg-3-24">
+      <a rel="nofollow" style="float:right" href="https://www.cgccomics.com">
+	     <img class="pure-img bc-logos" src="/cgc-logo-headless-min.png" alt="CGC" width='72px' height='32px'>
+      </a>
+    </div>
+  </header>
+</div>
+<div id='main' class='pure-g'><ol id="breadcrumbs" class="breadcrumbs" style="padding:0;" itemscope itemtype="http://schema.org/BreadcrumbList">
+  <li style="display:inline-block;" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+    <a itemprop="item" itemscope itemtype="http://schema.org/WebPage" href="https://bleedingcool.com/" itemid="https://bleedingcool.com/">
+      <span itemprop="name">Home</span>
+    </a>
+    <meta itemprop="position" content="1" />
+  </li>
+  <li class="breadcrumb-spacer" style="margin: 0 9px 0 5px;">»</li>
+  <li style="display:inline-block;" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+    <a itemprop="item" itemscope itemtype="http://schema.org/WebPage" href="https://bleedingcool.com/games/" itemid="https://bleedingcool.com/games/">
+      <span itemprop="name">Games</span>
+    </a>
+    <meta itemprop="position" content="2" />
+  </li>
+  <li class="breadcrumb-spacer" style="margin: 0 9px 0 5px;">»</li>
+  <li style="display: inline-block" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+    <span itemprop="item" itemscope itemtype="http://schema.org/WebPage" itemid="https://bleedingcool.com/games/the-cards-of-pokemon-tcg-151-part-2-venusaur-ex/">
+      <span itemprop="name">The Cards Of Pokémon TCG: 151 Part 2: Venusaur Ex</span>
+    </span>
+    <meta itemprop="position" content="3" />
+  </li>
+</ol>
+<section class='main-content pure-u-1-2'><article id='article' data-post-id='1947934' itemscope itemtype='http://schema.org/Article'><p class="taxonomy">Posted in: <a href='/games/tabletop/card-games/' rel='category'>Card Games</a>, <a href='/games/' rel='category'>Games</a>, <a href='/games/tabletop/card-games/pokemon-tcg/' rel='category'>Pokémon TCG</a>, <a href='/games/tabletop/' rel='category'>Tabletop</a> | Tagged: <a href='/tag/pokemon/' rel='tag'>pokemon</a>, <a href='/tag/pokemon-cards/' rel='tag'>pokemon cards</a>, <a href='/tag/scarlet-violet-151/' rel='tag'>Scarlet &amp; Violet - 151</a>, <a href='/tag/venusaur/' rel='tag'>Venusaur</a></p><hr><h1 class='headline' style='margin-top: 0;' itemprop='headline'>The Cards Of Pokémon TCG: 151 Part 2: Venusaur Ex</h1><p class='excerpt' style='font-weight:lighter;margin:6px 0;font-size:1.1em;clear:both;'>Yuu Nishida and 5ban Graphics team up to illustrate the Bulbasaur evolutionary line culminating in Venusaur ex in Pokémon TCG: 151.</p><hr><div class="byline">Published <time itemprop="datePublished" datetime="2024-01-01T07:12:08-06:00" title="Mon, 01 Jan 2024 07:12:08 -0600">Mon, 01 Jan 2024 07:12:08 -0600</time> <address class="author">by <a rel='author' href='https://bleedingcool.com/author/theod/'>Theo Dwyer</a></address><div class="byline-separator"> | </div><div class="comments-link"><a id="jump_to_comments" href="#comments-placeholder">Comments</a></div></div></header><hr><div id='post_summary' style='margin:6px 0;clear:both;'><h2 style='margin-top: 0;font-size:1.1em;'>Article Summary</h2><ul>
+<li>The Pokémon TCG: Scarlet & Violet era begins with a focus on Paldea.</li>
+<li>Special set Scarlet & Violet – 151 features Pokédex order numbering.</li>
+<li>Yuu Nishida's art brings warmth to Bulbasaur & Ivysaur cards.</li>
+<li>5ban Graphics illustrates first Venusaur ex of the new TCG era.</li>
+</ul></div><hr><p>With<em> Sword &amp; Shield</em> officially concluded, the <em>Scarlet &amp; Violet</em> era of the <em>Pok&eacute;mon TCG</em> kicked off in March 2023 with a focus on the ninth generation of Pok&eacute;mon games and the new region: Paldea. It all began with the <em>Scarlet &amp; Violet</em> base set, which introduced major, lasting changes to the hobby, including an art-driven Secret Rare section made up of Illustration Rares and Special Illustration Rares. On September 22, 2023, the<em> Pok&eacute;mon TCG</em> released the first special set of this era, <em>Scarlet &amp; Violet &ndash; 151. </em>This set is notable, as it is the first time we have seen a new Kadabra card in 21 years. Kadabra has been absent from the <em>Pok&eacute;mon TCG</em> ever since magician <strong>Uri</strong> <strong>Geller</strong> sued the company for Kadabra's design, which he felt was inspired by his spoon-bending technique. Just three years ago, Geller withdrew his complaint and publicly apologized to Pok&eacute;mon fans for the limits that had been placed on the use of Kadabra due to this highly popularized lawsuit. Outside of the return of Kadabra, this expansion is notable because the card numbering is in Pok&eacute;dex order, where normal sets are ordered by type first and foremost. As a special set, <em>Scarlet &amp; Violet &ndash; 151&nbsp;</em>was released in special products rather than booster boxes. This is the first special set to have the era name as part of the set's title, which is another change introduced during the <em>Scarlet &amp; Violet&nbsp;</em>era. In today's installment of this <em>Scarlet &amp; Violet &ndash; 151</em> art spotlight, we check out the first three cards from this set featuring the Grass-type Starter, Bulbasaur, and its evolutionary line.</p>
+<figure id="attachment_1948345" aria-describedby="caption-attachment-1948345" style="width: 600px" class="wp-caption aligncenter"><a href="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:auto/h:auto/q:75/https://bleedingcool.com/wp-content/uploads/2024/01/EitJnbZXkAAvp2T-1-copy-110.jpg"><img data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:600/h:300/q:75/https://bleedingcool.com/wp-content/uploads/2024/01/EitJnbZXkAAvp2T-1-copy-110.jpg" class="wp-image-1948345 size-large" title="Cards of Scarlet &amp; Violet &ndash; 151. Credit: Pok&eacute;mon TCG" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20600%20300%22%20width%3D%22600%22%20height%3D%22300%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Cards of Scarlet &amp; Violet &ndash; 151. Credit: Pok&eacute;mon TCG" width="600" height="300"><noscript><img class="wp-image-1948345 size-large" title="Cards of Scarlet &amp; Violet &ndash; 151. Credit: Pok&eacute;mon TCG" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:600/h:300/q:75/https://bleedingcool.com/wp-content/uploads/2024/01/EitJnbZXkAAvp2T-1-copy-110.jpg" alt="Cards of Scarlet &amp; Violet &ndash; 151. Credit: Pok&eacute;mon TCG" width="600" height="300"></noscript></a><figcaption id="caption-attachment-1948345" class="wp-caption-text">Cards of Scarlet &amp; Violet &ndash; 151. Credit: <em>Pok&eacute;mon TCG</em></figcaption></figure>
+<p>Bulbasaur &amp; Ivysaur appear drawn by <strong>Yuu</strong> <strong>Nishida</strong>, who depicts the first two Pok&eacute;mon in both this set and the overall Dex basking in warm rays of sun with a smile on their faces. Nishida began contributing to the hobby when she won the first-ever <em>Pok&eacute;mon TCG</em> Illustration Grand Prix. A report from the official contest site says that Nishida wishes to "fill the viewer with warmth" with her cards, which this Bulbasaur certainly does.</p>
+<p>The first Venusaur ex of the Scarlet &amp; Violet era is illustrated by <strong>5ban</strong> <strong>Graphics</strong>, who is one of the most prolific Ultra Rare (now Double Rare, or RR) card artists of the entire hobby. An interesting quirk of this set that is unlike others is that even the standard cards of this set see one artist, Nishida, in this case, draw the entire evolutionary family <em>except</em> if that family culminates in an ex, like Venusaur. I would've liked to see Nishida's Venusaur ex, but this card is also cool as is.</p>
+<p>Stay tuned for the journey through this special set as we continue to <a href="https://tcg.pokemon.com/">spotlight</a> the cards and artwork of <em>Pok&eacute;mon TCG: Scarlet &amp; Violet &ndash; 151</em>. Next time, the spotlight continues with the main section of the set. You can read more about this iconic trading card game right <a href="https://bleedingcool.com/games/tabletop/card-games/pokemon-tcg/">here</a> at Bleeding Cool.</p>
+<hr><div style="margin-bottom: 10px" id="bc_sharing_is_caring"><center><p><strong>Enjoyed this? Please share on social media!</strong></p><a class='social_link' style='margin: 0 10px;' href='https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbleedingcool.com%2Fgames%2Fthe-cards-of-pokemon-tcg-151-part-2-venusaur-ex%2F' target='_blank' onClick='open_social_link(this);return false;'><img class='social_icon' style='width:100px;height:100px;' loading='lazy' alt='facebook' src='https://mlpnk72yciwc.i.optimole.com/w:auto/h:auto/q:auto/id:aecc72ca531213e21832d4dca9228961/directUpload/social-1_square-facebook.svg' width='100' height='100'/></a><a class='social_link' style='margin: 0 10px;' href='https://twitter.com/share?url=https%3A%2F%2Fbleedingcool.com%2Fgames%2Fthe-cards-of-pokemon-tcg-151-part-2-venusaur-ex%2F&text=The+Cards+Of+Pok%C3%A9mon+TCG%3A+151+Part+2%3A+Venusaur+Ex&via=bleedingcool' target='_blank' onClick='open_social_link(this);return false;'><img class='social_icon' style='width:100px;height:100px;' loading='lazy' alt='twitter' src='https://mlpnk72yciwc.i.optimole.com/w:auto/h:auto/q:auto/id:a82df8e436e61305c1f23ad120032ba6/directUpload/social-1_square-twitter.svg' width='100' height='100'/></a><a class='social_link' style='margin: 0 10px;' href='http://pinterest.com/pin/create/button/?url=https%3A%2F%2Fbleedingcool.com%2Fgames%2Fthe-cards-of-pokemon-tcg-151-part-2-venusaur-ex%2F&description=The+Cards+Of+Pok%C3%A9mon+TCG%3A+151+Part+2%3A+Venusaur+Ex' target='_blank' onClick='open_social_link(this);return false;'><img class='social_icon' style='width:100px;height:100px;' loading='lazy' alt='pinterest' src='https://mlpnk72yciwc.i.optimole.com/w:auto/h:auto/q:auto/id:5fd4a46f993aa7edbc0a05be17dce7fd/directUpload/social-1_square-pinterest.svg' width='100' height='100'/></a><a class='social_link' style='margin: 0 10px;' href='https://reddit.com/submit?url=https%3A%2F%2Fbleedingcool.com%2Fgames%2Fthe-cards-of-pokemon-tcg-151-part-2-venusaur-ex%2F&title=The+Cards+Of+Pok%C3%A9mon+TCG%3A+151+Part+2%3A+Venusaur+Ex' target='_blank' onClick='open_social_link(this);return false;'><img class='social_icon' style='width:100px;height:100px;' loading='lazy' alt='reddit' src='https://mlpnk72yciwc.i.optimole.com/w:auto/h:auto/q:auto/id:0fb560188fbd3a7bb57c829b74b7e900/directUpload/social-1_square-reddit.svg' width='100' height='100'/></a></center></div><script type='text/javascript'>
+function open_social_link(e) {
+  var href = e.getAttribute('href');
+  window.open(href, 'Share the Joy of Bleeding Cool', 'height=450, width=550, top=' + (window.innerHeight / 2 - 275) + ', left=' + (window.innerWidth / 2 - 225) + ', toolbar=0, location=0, menubar=0, directories=0, scrollbars=0');
+  return false;
+}
+</script>
+    <a style="
+            display: flex;
+            margin-top: 15px;
+            margin-bottom: 10px; 
+            text-decoration: none;
+        "
+        id="google_follow"
+        href="https://news.google.com/publications/CAAqBwgKMPHflgsw1IauAw?hl=en-US&gl=US&ceid=US:en">
+        <div
+            class="pure-u-1-4 align-center"
+        >
+            <img width=100 height=81" src="https://mlpnk72yciwc.i.optimole.com/w:auto/h:auto/q:auto/id:fdbfc74deb152a0223ed74df75ffb662/directUpload/Google_News_icon.png"/>
+        </div>
+        <div
+            class="pure-u-3-4"
+            style="
+            text-align: center;
+            font-size: 1.5em;
+            vertical-align: text-top;
+            color: #24292e;
+            text-decoration: none;
+        "
+        >
+            Stay up-to-date and support the site by following Bleeding Cool on Google News today!
+        </div>
+    </a></article><section class='bc-author-box'><h2 class='bc-author-name'><img class='bc-author-avatar' data-opt-src='https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:150/h:150/q:75/https://www.gravatar.com/avatar/f14502f38b3bcaa9328f94f47aa461d3?s=150' src='data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20150%20150%22%20width%3D%22150%22%20height%3D%22150%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E' width='150px' height='150px' alt='Theo Dwyer' />About <a href='/author/theod/'>Theo Dwyer</a></h2>Theo Dwyer writes about comics, film, and games.</section><div id="comments-placeholder" style="height:758px;overflow:scroll;"><div id="comments-message"><em>Comments will load 20 seconds after page.</em> <a id="load_spot" href="#comments-section">Click here</a> to load them now.</div><div id="comments-section" style="display:none;"></div></div><script type='text/javascript' defer>
+  document.addEventListener('DOMContentLoaded', function(){
+      function makecommentsvisible() {
+          var commentssection = document.querySelector('#comments-section');
+          commentssection.setAttribute('style', 'display:block;');
+          console.log('DEBUG: making comments visible.');
+      }
+      function nogtmloadspot() {
+    	  var commentssection = document.querySelector('#comments-section');
+	      if (commentssection)
+	        var loaded = commentssection.getAttribute('data-loaded');
+	      if (!loaded) {
+              commentssection.innerHTML = '';
+	          commentssection.setAttribute('data-loaded', true);
+              console.log('DEBUG: Injecting Spot.IM script in no GTM mode.');
+              var s = document.createElement('script');
+              s.setAttribute('type', 'text/javascript');
+              s.setAttribute('src', 'https://launcher.spot.im/spot/sp_2NZshbIg');
+              s.setAttribute('data-spotim-module', 'spotim-launcher');
+              s.setAttribute('data-messages-count', '1');
+              s.setAttribute('data-post-url', 'https://bleedingcool.com/games/the-cards-of-pokemon-tcg-151-part-2-venusaur-ex/');
+              s.setAttribute('data-article-tags', 'pokemon,pokemon cards,Scarlet &amp;amp; Violet - 151,Venusaur');
+              s.setAttribute('data-post-id', '1947934');
+              s.setAttribute('data-disqus-url', 'https://bleedingcool.com/games/the-cards-of-pokemon-tcg-151-part-2-venusaur-ex/');
+              s.setAttribute('data-disqus-identifier', '1947934 https://www.bleedingcool.com/?p=1947934');
+              document.getElementById('comments-section').appendChild(s);
+              console.log('DEBUG: Injected Spot.IM script.');
+              setTimeout(makecommentsvisible, 12000);
+          }
+      }
+      var loadspotlink = document.getElementById('load_spot');
+      loadspotlink.addEventListener('click',function(e){
+         e.preventDefault();
+         nogtmloadspot();
+      },false);
+      var jumptocomments = document.getElementById('jump_to_comments');
+      jumptocomments.addEventListener('click',function(e){
+         nogtmloadspot();
+      },false);
+      setTimeout(nogtmloadspot, 8000);
+  });
+  </script></section><aside id='test_sidebar' class='sidebar pure-u-1-2' role='complementary' data-nosnippet><div class="med_rect_wrapper"><div class="med_rect_unit"><div id="bottom_medium_rectangle" data-pw-desk="med_rect_atf" data-pw-mobi="med_rect_atf"></div></div></div><div class='google-news-source' style='padding-top:5px;text-align:center;'><a href='https://www.google.com/preferences/source?q=bleedingcool.com'><img title='Add Bleeding Cool as a preferred source in Google to support the site and see more BC results in your searches. May not be available in some regions.' src='https://mlpnk72yciwc.i.optimole.com/w:auto/h:auto/q:auto/id:25a99f8019c782d8784708b7db573400/directUpload/google_preferred_source_badge_light_bc_2x.png'/></a></div><h2 class='sidebar-header'>Popular Now</h2><ol id="popular_now">
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/every-avengers-doomsday-game-activation-happening/' rel='bookmark'><span>Every Avengers: Doomsday Game Activation Happening</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/final-fantasy-xv-march-comrades-update/' rel='bookmark'><span>Final Fantasy XV's March Comrades Update Adds New Characters, Costumes</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/you-can-now-freely-play-bard-music-in-neverwinter/' rel='bookmark'><span>You Can Now Freely Play Bard Music In Neverwinter</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/farmers-dynasty-receives-a-gameplay-trailer-release-date/' rel='bookmark'><span>"Farmer's Dynasty" Receives A Gameplay Trailer &#038; Release Date</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/a-holographic-history-of-the-pokemon-tcg-character-super-rares/' rel='bookmark'><span>A Holographic History Of The Pokémon TCG: Character Super Rares</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/activision-offers-update-on-anti-cheat-measures-for-call-of-duty/' rel='bookmark'><span>Activision Offers Update On Anti-Cheat Measures For Call Of Duty</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/adventure-is-family-as-we-played-children-of-morta-at-pax-west/' rel='bookmark'><span>Adventure is Family as We Played Children of Morta at PAX West</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/hail-king-crab-crab-war-2-0/' rel='bookmark'><span>All Hail The King Crab With Crab War's 2.0 Update</span></a></li></ol><div class="med_rect_wrapper"><div class="med_rect_unit"><div id="bottom_medium_rectangle1" data-pw-desk="med_rect_btf" data-pw-mobi="med_rect_btf"></div></div></div><h2 class='sidebar-header'>Popular Now</h2><ol id="popular_next">
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/among-ashes-will-release-a-free-demo-next-week/' rel='bookmark'><span>Among Ashes Will Release A Free Demo Next Week</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/angry-birds-launches-a-plethora-of-new-updates-crossovers/' rel='bookmark'><span>Angry Birds Launches a Plethora of New Updates &#038; Crossovers</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/apex-legends-kill-code-part-1-officially-launches-today/' rel='bookmark'><span>Apex Legends Kill Code: Part 1 Officially Launches Today</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/ataris-tempest-4000-will-release-on-vcs-nintendo-switch/' rel='bookmark'><span>Atari's Tempest 4000 Will Release On VCS &#038; Nintendo Switch</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/atlus-releases-a-new-trailer-for-persona-q2-with-a-release-date/' rel='bookmark'><span>Atlus Releases a New Trailer for Persona Q2 with a Release Date</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/battlefield-1-getting-shock-operations-mode-in-june/' rel='bookmark'><span>Battlefield 1 Getting Shock Operations Mode in June</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/bethesda-says-future-games-could-come-to-steam-despite-fallout-76-skipping-platform/' rel='bookmark'><span>Bethesda Says Future Games Could Come to Steam Despite Fallout 76 Skipping Platform</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/black-screen-records-reveals-othercide-risk-of-rain-2-vinyls/' rel='bookmark'><span>Black Screen Records Reveals Othercide &#038; Risk Of Rain 2 Vinyls</span></a></li></ol></aside><div id="read_more" data-nosnippet><section><div class='hub_section pure-u-1'><h2 class="hub_section_title"><a href="https://bleedingcool.com/author/theod/" rel="bookmark">Latest by Theo Dwyer</a></h2><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/pokemon-tcg-value-watch-paldean-fates-in-march-2026/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/03/EitJnbZXkAAvp2T-1-copy-92-2-copy-14-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Pokémon TCG Value Watch: Paldean Fates in March 2026" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/03/EitJnbZXkAAvp2T-1-copy-92-2-copy-14-350x350.jpg" alt="Pokémon TCG Value Watch: Paldean Fates in March 2026" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/pokemon-tcg-value-watch-paldean-fates-in-march-2026/"><h3 class="latest-headline" rel="bookmark">Pokémon TCG Value Watch: Paldean Fates in March 2026</h3></a></div><div class="latest-article-excerpt">Our monthly Pokémon TCG Value Watch series observes the Shiny-themed cards of Scarlet & Violet - Paldean Fates in March 2026.</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/pokemon-tcg-value-watch-scarlet-violet-151-in-march-2026/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/03/EitJnbZXkAAvp2T-1-copy-92-2-copy-11-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Pokémon TCG Value Watch: Scarlet &amp; Violet - 151 in March 2026" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/03/EitJnbZXkAAvp2T-1-copy-92-2-copy-11-350x350.jpg" alt="Pokémon TCG Value Watch: Scarlet &amp; Violet - 151 in March 2026" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/pokemon-tcg-value-watch-scarlet-violet-151-in-march-2026/"><h3 class="latest-headline" rel="bookmark">Pokémon TCG Value Watch: Scarlet &#038; Violet &#8211; 151 in March 2026</h3></a></div><div class="latest-article-excerpt">Our monthly Pokémon TCG Value Watch series observes the Generation One-themed cards of Scarlet & Violet - 151 in March 2026.</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/pokemon-tcg-value-watch-journey-together-in-march-2026/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/03/EitJnbZXkAAvp2T-1-copy-95-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Pokémon TCG Value Watch: Journey Together in March 2026" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/03/EitJnbZXkAAvp2T-1-copy-95-350x350.jpg" alt="Pokémon TCG Value Watch: Journey Together in March 2026" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/pokemon-tcg-value-watch-journey-together-in-march-2026/"><h3 class="latest-headline" rel="bookmark">Pokémon TCG Value Watch: Journey Together in March 2026</h3></a></div><div class="latest-article-excerpt">Our monthly Pokémon TCG Value Watch series observes the Trainer-themed set Scarlet & Violet - Journey Together in March 2026.</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/pokemon-tcg-value-watch-surging-sparks-in-march-2026/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/03/EitJnbZXkAAvp2T-1-copy-92-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Pokémon TCG Value Watch: Surging Sparks in March 2026" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/03/EitJnbZXkAAvp2T-1-copy-92-350x350.jpg" alt="Pokémon TCG Value Watch: Surging Sparks in March 2026" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/pokemon-tcg-value-watch-surging-sparks-in-march-2026/"><h3 class="latest-headline" rel="bookmark">Pokémon TCG Value Watch: Surging Sparks in March 2026</h3></a></div><div class="latest-article-excerpt">Our monthly Pokémon TCG Value Watch series observes the Pikachu-themed set Scarlet & Violet - Surging Sparks in March 2026.</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/pokemon-tcg-value-watch-twilight-masquerade-in-march-2026/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/03/EitJnbZXkAAvp2T-1-copy-92-2-copy-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Pokémon TCG Value Watch: Twilight Masquerade in March 2026" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/03/EitJnbZXkAAvp2T-1-copy-92-2-copy-350x350.jpg" alt="Pokémon TCG Value Watch: Twilight Masquerade in March 2026" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/pokemon-tcg-value-watch-twilight-masquerade-in-march-2026/"><h3 class="latest-headline" rel="bookmark">Pokémon TCG Value Watch: Twilight Masquerade in March 2026</h3></a></div><div class="latest-article-excerpt">Our monthly Pokémon TCG Value Watch series observes the Ogerpon-themed set Scarlet & Violet - Twilight Masquerade in March 2026.</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/silicobra-shiny-toedscool-costumed-corsola-debut-in-pokemon-go/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/03/Screenshot-2023-01-04-at-9.56.00-PM-10-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Silicobra, Shiny Toedscool, &amp; Costumed Corsola Debut in Pokémon GO" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/03/Screenshot-2023-01-04-at-9.56.00-PM-10-350x350.jpg" alt="Silicobra, Shiny Toedscool, &amp; Costumed Corsola Debut in Pokémon GO" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/silicobra-shiny-toedscool-costumed-corsola-debut-in-pokemon-go/"><h3 class="latest-headline" rel="bookmark">Silicobra, Shiny Toedscool, &#038; Costumed Corsola Debut in Pokémon GO</h3></a></div><div class="latest-article-excerpt">A newly announced Pokémon GO event harkens back to the old days of hype with a new costume, a new species drop, and a new Shiny.</div></div></a></article></div></section><div id="bottom_leaderboard2" class="center" data-pw-desk="leaderboard_btf" data-pw-mobi="leaderboard_btf"></div><section><div class='hub_section pure-u-1'><h2 class="hub_section_title"><a href="https://bleedingcool.com/games/" rel="bookmark">Latest in Games</a></h2><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/every-avengers-doomsday-game-activation-happening/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Marvel-Games-Avengers-Doomsday-Titles-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Every Avengers: Doomsday Game Activation Happening" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Marvel-Games-Avengers-Doomsday-Titles-350x350.jpg" alt="Every Avengers: Doomsday Game Activation Happening" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/every-avengers-doomsday-game-activation-happening/"><h3 class="latest-headline" rel="bookmark">Every Avengers: Doomsday Game Activation Happening</h3></a></div><div class="latest-article-excerpt">Disney released a list of every video game activation that is currently happening with Avengers: Doomsday in case you want it in your gaming.</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/steve-buscemi-unwraps-his-free-world-of-tanks-gifts/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/World-of-Tanks-Holiday-Ops-2026-Ambassador-Steve-Buscemi-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Steve Buscemi Unwraps His Free World of Tanks Gifts" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/World-of-Tanks-Holiday-Ops-2026-Ambassador-Steve-Buscemi-350x350.jpg" alt="Steve Buscemi Unwraps His Free World of Tanks Gifts" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/steve-buscemi-unwraps-his-free-world-of-tanks-gifts/"><h3 class="latest-headline" rel="bookmark">Steve Buscemi Unwraps His Free World of Tanks Gifts</h3></a></div><div class="latest-article-excerpt">Steve Buscemi has free gifts to give away to World of Tanks players, as the second half of the Holiday Ops event takes place now.</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/mega-man-dual-override-officially-launches-on-april-23-2027/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Mega-Man-Dual-Override-Collage-Powers-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Mega Man: Dual Override Officially Launches on April 23, 2027" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Mega-Man-Dual-Override-Collage-Powers-350x350.jpg" alt="Mega Man: Dual Override Officially Launches on April 23, 2027" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/mega-man-dual-override-officially-launches-on-april-23-2027/"><h3 class="latest-headline" rel="bookmark">Mega Man: Dual Override Officially Launches on April 23, 2027</h3></a></div><div class="latest-article-excerpt">Mega Man: Dual Override has been given an official release date, as the latest entry into the Capcom franchise arrives April 23, 2027</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/fiesta-online-console-beta-drops-for-xbox-game-preview/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Fiesta-Online-Console-Art-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Fiesta Online Console Beta Drops For Xbox Game Preview" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Fiesta-Online-Console-Art-350x350.jpg" alt="Fiesta Online Console Beta Drops For Xbox Game Preview" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/fiesta-online-console-beta-drops-for-xbox-game-preview/"><h3 class="latest-headline" rel="bookmark">Fiesta Online Console Beta Drops For Xbox Game Preview</h3></a></div><div class="latest-article-excerpt">Fiesta Online has launched the official Console Beta onto Xbox Game Preview, letting players test the game out before its PS5/XSX|S release</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/squadron-42-officially-set-for-release-on-june-30-2027/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Squadron-42-Main-Banner-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Squadron 42 Officially Set For Release on June 30, 2027" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Squadron-42-Main-Banner-350x350.jpg" alt="Squadron 42 Officially Set For Release on June 30, 2027" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/squadron-42-officially-set-for-release-on-june-30-2027/"><h3 class="latest-headline" rel="bookmark">Squadron 42 Officially Set For Release on June 30, 2027</h3></a></div><div class="latest-article-excerpt">Squadron 42 has a blast-off date as Cloud Imperium Games officially confirmed the game will launch on June 30, 2027.</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/angry-birds-launches-a-plethora-of-new-updates-crossovers/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Angry-Birds-Tower-Defense-002-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Angry Birds Launches a Plethora of New Updates &amp; Crossovers" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Angry-Birds-Tower-Defense-002-350x350.jpg" alt="Angry Birds Launches a Plethora of New Updates &amp; Crossovers" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/angry-birds-launches-a-plethora-of-new-updates-crossovers/"><h3 class="latest-headline" rel="bookmark">Angry Birds Launches a Plethora of New Updates &#038; Crossovers</h3></a></div><div class="latest-article-excerpt">December is a big month for Angry Birds as the franchise has several activations happening, as well as that third film coming out.</div></div></a></article></div></section></div><div id="bottom_spacer"><div id="bottom_leaderboard" class="center" data-pw-desk="leaderboard_btf" data-pw-mobi="leaderboard_btf"></div></div>
+</div><div id="footer-wrapper">
+  <footer id="colophon" class="pure-u-1-1 align-center" role="contentinfo">
+    <div id="ownership_statement">Bleeding Cool is owned and operated by Avatar Press, Inc.  For more information, visit our <a href='/contact/'>contact page</a>.</div>
+     &copy; 2021 <a href ="/">Bleeding Cool</a> | <a href='/contact/'>Contact Us</a> | <a href='/about/'>About Us</a> | <a href='/privacy-policy/'>Privacy Policy</a>
+  </footer>
+</div>
+</div><script>
+  setTimeout(function() {
+      if (document.querySelector('.gallery')) {
+          var css = document.createElement("link");
+          css.rel = "stylesheet";
+          css.type = "text/css";
+          css.href = "/simpleLightbox.min.css";
+          document.getElementsByTagName("head")[0].appendChild(css);
+          var js = document.createElement("script");
+          js.src = "/simpleLightbox.min.js";
+          document.getElementsByTagName("head")[0].appendChild(js);
+          setTimeout(function() {
+              new SimpleLightbox({elements: '.gallery a'});
+              console.log("Created lightbox for gallery.");
+              new SimpleLightbox({elements: 'figure a'});
+              console.log("Created lightbox for all images w/ captions.");
+          }, 2000);
+      }
+  }, 5000);
+</script>
+</body></html>
