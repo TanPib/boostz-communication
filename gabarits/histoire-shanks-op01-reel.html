@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ histoire du Shanks OP01-120</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// L'histoire d'une carte (type 22), Reel (fri. 28/05/2027, 10:00): Shanks OP01-120 of Romance
+// Dawn, copied from histoire-luffy-gear-5-reel.html (17/02/2027, the same game, the same three
+// versions). Facts checked on 18/12/2026:
+//  - Bandai, official pages saved in donnees/pages/hso-bandai-op01-jp.html and -en.html: Booster
+//    Pack ROMANCE DAWN [OP-01] released in Japan on 22/07/2022 (198 yen a pack, 6 cards), after the
+//    starter decks of 08/07/2022; 121 card types, 2 Secret Rares, 27 parallel versions; in English
+//    (NA/EU/OC/LATAM/ME) on 02/12/2022 (ICv2, 17/05/2022, says the same date).
+//  - Bandai's English card list (donnees/pages/op-cardlist-op01.html): OP01-120 Shanks SEC, The
+//    Four Emperors/Red-Haired Pirates, and two other versions, OP01-120_p1 (parallel) and _p2
+//    (manga), all « obtained » in ROMANCE DAWN [OP01]; the other SEC is OP01-121 Yamato.
+//  - The manga version is the game's very first manga card (« Manga Parallel »): SNKRDUNK
+//    magazine, two articles (snkrdunk.com/en/magazine/?p=515601 and the Shanks ranking of
+//    01/08/2026), read through a web search on 18/12/2026 (WebFetch is blocked). A retailer's
+//    magazine, said as « d'après SNKRDUNK ».
+//  - Reprinted in Premium Booster -The Best- (PRB-01), English edition in November 2024: TCGplayer
+//    lists « Shanks (Manga) » OP01-120 in its PRB01 group (published 08/11/2024, tcgcsv), and
+//    Limitless TCG (onepiece.limitlesstcg.com/cards/en/OP01-120) says the same.
+//  - Prices: TCGplayer through tcgcsv, read on 18/12/2026 06:30 UTC (the prices of 17/12; donnees/
+//    pages/hso-tcgcsv-68-3188-prices.json), English cards: OP01-120 market 4.12 $ (the app's own
+//    CardPrice says 3,85 EUR, the same figure), the parallel market 70.43 $, the manga lowest listing
+//    2 175 $ (its « market price » is 3 998.74 $ from too few sales, and the app's catalogue still
+//    has 1 532.80 $ of 06/10/2026: the Reel says « dès », the lowest asking price, as on Luffy).
+//    Converted at the ECB rate of 17/12/2026 (0.93362). To check again on 27/05/2027.
+//  - The planned subject (« la première chase du jeu ») has no source as such: the Reel says what
+//    the sources say, the first manga card of the game.
+// Images: Bandai's official English images (en.onepiece-cardgame.com, 600 x 838, with « SAMPLE »
+// printed by Bandai): OP01-120, OP01-120_p1 (parallel) and OP01-120_p2 (manga); the PRB-01 reprint
+// of the manga from TCGplayer (product 587708, 600 x 838, faint « SAMPLE »): the same art, with a
+// star next to « SEC » and a « ONE PIECE » mark, checked by eye on 18/12/2026.
+// Control 18/12/2026: the manga version now uses TCGplayer's image of the Romance Dawn print (product
+// 454666, 600 x 838, no « SAMPLE », no star) instead of Bandai's p2 with a large « SAMPLE »; and the
+// reprint beat says « 2024 », not « novembre 2024 »: PRB-01 came out on 27/07/2024 in Japan (Bandai,
+// relayed by SNKRDUNK) and on 08/11/2024 in English (en.onepiece-cardgame.com), and the Reel's
+// first date is a Japanese one.
+// Music: Mixkit n° 180 (see MUSIQUES.md).
+window.PUB = '2027-05-28';
+const C = GAMES.onepiece[1];
+const R = '2026-12-17';
+const P = { sec: [4.12, eurDu(4.12, R)], alt: [70.43, eurDu(70.43, R)], manga: [2175, eurDu(2175, R)] };
+const STEP = 4, T0 = 3.4;
+const IMG = { sec: 'assets/hso-shanks-op01-120-off.png', alt: 'assets/hso-shanks-op01-120-p1-off.png', manga: 'assets/hso-shanks-op01-manga-tcgp.jpg', prb: 'assets/hso-shanks-prb01-manga-tcgp.jpg' };
+const ocard = (img, x, y, w, r, z, attrs) => card(img, x, y, w, r, z, { h: Math.round(w * 838 / 600), attrs });
+const tag = (x, y, w, text, fill, r, at, out, size = 52) => st(x, y, w, 110, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:${size}px;color:${DARK};white-space:nowrap">${text}</div>`, { fill, r, z: 6, attrs: A(at, out, r) });
+const BEATS = [
+  { k: '22/07/2022 · AU JAPON', t: 'Le tout premier<br>booster du jeu.', b: 'Romance Dawn (OP-01)&nbsp;: 121 cartes,<br>dont deux rares secrètes&nbsp;:<br>Shanks et Yamato.',
+    v: (a, o) => ocard(IMG.sec, 360, 300, 360, -3, 3, A(a, o, -3)) },
+  { k: 'UNE CARTE, TROIS VERSIONS', t: 'La normale, la parallèle,<br>la manga.', b: 'La version manga pose Shanks<br>sur des cases du manga,<br>en noir et blanc.',
+    v: (a, o) => `${ocard(IMG.sec, 70, 330, 290, -6, 3, A(a, o, -6))}${ocard(IMG.alt, 395, 310, 290, 0, 3, A(a + .25, o, 0))}${ocard(IMG.manga, 720, 330, 290, 6, 4, A(a + .5, o, 6))}` },
+  { k: 'UNE PREMIÈRE', t: 'La toute première<br>carte manga.', b: 'Aucune carte manga avant elle<br>dans le jeu de cartes One Piece,<br>d’après SNKRDUNK.',
+    v: (a, o) => ocard(IMG.manga, 360, 300, 360, 3, 3, A(a, o, 3)) },
+  { k: '02/12/2022 · EN ANGLAIS', t: 'Romance Dawn<br>arrive en Occident.', b: 'Le premier booster sort en anglais,<br>en Europe et en Amérique du Nord.',
+    v: (a, o) => ocard(IMG.alt, 360, 300, 360, -2, 3, A(a, o, -2)) },
+  { k: '2024 · LA RÉÉDITION', t: 'La manga revient<br>dans PRB-01.', b: 'Même illustration, et une petite étoile<br>à côté de «&nbsp;SEC&nbsp;» sur la réédition.',
+    v: (a, o) => `${ocard(IMG.manga, 170, 320, 330, -5, 3, A(a, o, -5))}${ocard(IMG.prb, 580, 300, 330, 4, 4, A(a + .3, o, 4))}
+      <div class="abs lab" ${A(a + .5, o, 0, 'rise')} style="left:150px;top:800px;width:370px;text-align:center;font-size:24px;letter-spacing:4px;color:${VSOFT}">ROMANCE DAWN, 2022</div>
+      <div class="abs lab" ${A(a + .7, o, 0, 'rise')} style="left:560px;top:800px;width:370px;text-align:center;font-size:24px;letter-spacing:4px;color:${VSOFT}">PRB-01, 2024</div>` },
+  { k: 'SA COTE · 17/12/2026', t: 'De 3,85&nbsp;€<br>à plus de 2&nbsp;000&nbsp;€.', b: '',
+    v: (a, o) => `${ocard(IMG.sec, 70, 300, 280, -5, 3, A(a, o, -5))}${ocard(IMG.alt, 400, 300, 280, 0, 3, A(a + .2, o, 0))}${ocard(IMG.manga, 730, 300, 280, 5, 3, A(a + .4, o, 5))}
+      ${tag(60, 720, 300, eur(P.sec[1]), INK, -3, a + .9, o)}${tag(380, 720, 285, eur(P.alt[1]), INK, 2, a + 1.1, o)}${tag(690, 720, 340, 'dès ' + eur(P.manga[1]), C, -2, a + 1.4, o, 46)}
+      <div class="abs mut" ${A(a + 1.6, o, 0, 'rise')} style="left:60px;right:60px;top:1210px;text-align:center;font-weight:600;font-size:32px;line-height:1.4">Cartes anglaises de Romance Dawn, TCGplayer&nbsp;:<br>prix du marché pour la normale (${usd(P.sec[0])}) et la<br>parallèle (${usd(P.alt[0])}), la moins chère en vente pour<br>la manga (${usd(P.manga[0])}), convertis au taux BCE du 17/12/2026.</div>` },
+];
+const beat = (e, i) => {
+  const at = T0 + i * STEP, out = i === BEATS.length - 1 ? END - .3 : at + STEP - .3;
+  return `${e.v(at, out)}
+  <div class="abs lab" ${A(at, out, 0, 'rise')} style="left:0;top:930px;width:1080px;text-align:center;font-size:28px;letter-spacing:7px;color:${C}">${e.k}</div>
+  <div class="abs h" ${A(at + .2, out, 0, 'rise')} style="left:0;top:985px;width:1080px;text-align:center;font-size:84px;line-height:1.08">${e.t}</div>
+  ${e.b ? `<div class="abs mut" ${A(at + .8, out, 0, 'rise')} style="left:60px;right:60px;top:1210px;text-align:center;font-weight:600;font-size:40px;line-height:1.35">${e.b}</div>` : ''}`;
+};
+const END = T0 + BEATS.length * STEP + 1.6;
+// The ghost outlines sit in the empty band under the beats and fade out before the end text.
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[930, 1450, 80, 6], [70, 1470, 80, -8]])}</div>
+  ${reelPath('M-20 1840 C160 1800 300 1890 520 1850 S860 1790 1100 1830')}
+  <div class="abs" ${A(.2, END - .3, 0, 'rise')} style="left:70px;top:130px;display:flex;align-items:center;gap:22px">${emblemDisc('onepiece', 84)}<div><div class="lab" style="font-size:26px;letter-spacing:6px;color:${C}">ONE PIECE</div><div class="lab" style="font-size:24px;letter-spacing:5px;color:${VSOFT};margin-top:6px">L’HISTOIRE D’UNE CARTE</div></div></div>
+  ${ocard(IMG.manga, 350, 290, 380, -3, 3, A(.4, T0 - .3, -3))}
+  <div class="abs h" ${A(.9, T0 - .3, 0, 'rise')} style="left:0;top:950px;width:1080px;text-align:center;font-size:100px;line-height:1.08">Le Shanks<br><span style="color:${C}">de Romance Dawn.</span></div>
+  <div class="abs mut" ${A(1.5, T0 - .3, 0, 'rise')} style="left:0;top:1200px;width:1080px;text-align:center;font-weight:600;font-size:40px">Shanks, OP01-120.</div>
+  ${BEATS.map(beat).join('')}
+  <div class="abs" ${A(.3, END - .3, 0, 'fade')} style="left:70px;right:70px;top:1590px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.45)">Sources&nbsp;: Bandai (OP-01 au Japon le 22/07/2022, en anglais le 02/12/2022, 121 cartes, 2 rares secrètes), SNKRDUNK (première carte manga), TCGplayer et Limitless (réédition PRB-01), relevé BoostZ des prix TCGplayer du 17/12/2026. Images&nbsp;: Bandai («&nbsp;SAMPLE&nbsp;» d’origine), TCGplayer (version manga, réédition PRB-01). One&nbsp;Piece&nbsp;©&nbsp;Eiichiro&nbsp;Oda&nbsp;/ Shueisha, Toei&nbsp;Animation.</div>
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:470px;width:1080px;text-align:center;font-size:88px">Et toi, tu l’as déjà<br><span style="color:${C}">vue en vrai&nbsp;?</span></div>
+  <div ${A(END + .5, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, END + 3.6);
+</script></body></html>

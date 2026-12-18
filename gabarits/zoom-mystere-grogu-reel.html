@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ zoom mystère Grogu</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+window.PUB = '2027-06-02';
+// "Zoom mystère" episode 17 (type 30), Star Wars Unlimited, wed. 02/06/2027
+// 10:00, copied from zoom-mystere-jinzo-reel.html (episode 16, 20/05), itself
+// from Thrall (episode 15), with the landscape frame of the leader episodes
+// (Vador 12/02, Ahsoka 03/04). Earlier SWU episodes: Boba Fett (30/12),
+// Obi-Wan (16/01), Vador (12/02), Ahsoka (03/04).
+// The card: Grogu, Charming Companion (« Charmant Compagnon » in the app's
+// French catalogue), the Showcase version of his leader in Ashes of the Empire
+// (« Cendres de l'Empire », set 8, ASH), number 784, leader side; art by Borja
+// Pindado (printed on the card; swu-db.com says the same, donnees/pages/
+// zmg-swudb-ash-784.json: VariantType Showcase, Rarity Rare, read on
+// 18/12/2026). His normal leader is ASH 018 (art Afif Khaled): not this one.
+// Ashes of the Empire released on 17/07/2026 (Mighty Meeple, Zulus Games).
+// Scan: swu-db.com (cdn.swu-db.com/images/cards/ASH/784.png, 1560 x 1117,
+// English edition), the largest there is; the Légende step is 3.3 on a 944 px
+// inner frame, i.e. 2x the scan: readable, a little soft.
+// Cote: the app's own (CardPrice starwarsunlimited, language '', TCGplayer via
+// tcgcsv, product 703770, catalogCardId cmtrs8ren06hlti1vpptvyerf): 151,82 USD
+// (CatalogCard priceUpdatedAt 17/12/2026 23:19 UTC). The slide shows the euro
+// figure the app shows, 141,83 EUR (CardPrice valueEur), i.e. 151,82 USD at the
+// ECB rate of 16/12 (0,93423) that the app used, and says so, as the Lorcana
+// posts quoting the app's cote do (control, 18/12/2026). TCGplayer sells the
+// English edition. To check again on 01/06/2027: the app's valueEur and the rate it used.
+// No other post shows this Grogu (grep of PLANNING.md and the captions,
+// 18/12/2026; the SWU quiz of 27/05, produced, has no Grogu card).
+// Music: Mixkit n° 163, from 0 s.
+// Steps: the dust cloud and the grass at the bottom left (Légende), the huts
+// and the tip of the right ear (Expert), the left ear, the fur collar and an
+// eye (Intermédiaire), the face and the cup, between the name banner and
+// the ability box (Débutant: the 1.6 zoom showed « FORCE · When you play a…
+// If this leader is ready », control 18/12/2026), the whole card (Noob). No step shows the name, the subtitle,
+// the aspect icons, the artist or the number before the reveal.
+const CARD = ['assets/zm-swu-grogu-ash-784-swudb.png', 0, 0, 'starwarsunlimited', 'Grogu', 'Charmant Compagnon · leader showcase · 784'];
+const GC = GAMES[CARD[3]][1], COTE = eur(eurDu(151.82, '2026-12-16'));
+// Each step: level, zoom, the point of the scan at the centre of the frame.
+// Start on a corner nobody looks at (asked on 08/10/2026: not the centre of
+// the card, which gives it away), then move towards the subject.
+const STEPS = [['LÉGENDE', 3.3, '#F5C93B', .15, .72], ['EXPERT', 2.8, '#C4B5FD', .8, .505], ['INTERMÉDIAIRE', 2.5, '#35C6BC', .3, .45], ['DÉBUTANT', 2.05, '#3AA9FF', .47, .425], ['NOOB', 1, '#F0899A', .5, .5]];
+const S0 = 1.4, HOLD = 2.8, MOVE = .6, STEP = HOLD + MOVE, REV = S0 + STEPS.length * STEP - MOVE, END = REV + 2.6;
+// The frame has the card's own ratio (1560 x 1117): no squeeze.
+const W = 960, IW = W - 16, IH = Math.round(IW * 1117 / 1560), H = IH + 16, X = (1080 - W) / 2, Y = 620, [img, fx, fy, game, name, sub] = CARD;
+// The source line names what identifies the card (set, number, artist, price):
+// it only appears with the reveal and stays to the end (control, 16/12).
+const ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+// The drifting ghost outlines fade out before the end text, as on Tortank and Ahsoka (control, 17/12).
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[70, 1420, 70, -8], [945, 1425, 65, 7]])}</div>
+  <div class="abs lab" style="left:0;top:140px;width:1080px;text-align:center;font-size:28px;color:${VSOFT}" ${A(0, END, 0, 'fade')}>ZOOM MYSTÈRE · 5 ÉTAPES</div>
+  <div class="abs h" style="left:0;top:190px;width:1080px;text-align:center;font-size:100px" ${A(0, END, 0, 'rise')}>Tu la trouves<br><span style="color:${GC}">à quelle étape&nbsp;?</span></div>
+  <div class="abs" style="left:${X}px;top:${Y}px;width:${W}px;height:${H}px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};background:#000;z-index:3" ${A(.2, END, 0, 'fade')}>
+    <img id="im" src="${img}" style="position:absolute;left:0;top:0;width:${IW}px;height:${IH}px"></div>
+  ${STEPS.map(([lvl, , c], k) => { const s = S0 + k * STEP; return st(250, Y - 50, 580, 100, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:46px;color:${DARK}">Étape ${k + 1} · ${lvl}</div>`, { fill: c, r: k % 2 ? 2 : -2, z: 6, attrs: A(s, s + HOLD, k % 2 ? 2 : -2) }); }).join('')}
+  <div class="abs" style="left:0;top:${Y + H + 50}px;width:1080px;display:flex;justify-content:center;gap:22px;z-index:4" ${A(.3, REV, 0, 'fade')}>${STEPS.map(([, , c], k) => `<div id="d${k}" style="width:150px;height:22px;border-radius:11px;background:rgba(196,181,253,.15)"></div>`).join('')}</div>
+  ${st(140, Y + H - 130, 800, 190, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:${DARK}"><div class="h" style="font-size:64px;white-space:nowrap">${name}</div><div class="ui" style="font-size:28px;white-space:nowrap">${sub}</div></div>`, { fill: GC, r: -2, z: 6, attrs: A(REV + .1, END, -2) })}
+  ${st(330, Y + H + 110, 420, 150, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%"><div class="lab mut" style="font-size:20px;letter-spacing:3px">SA COTE · VERSION ANGLAISE</div><div class="h" style="font-size:76px;margin-top:2px">${COTE}</div></div>`, { r: 2, z: 6, attrs: A(REV + .7, END, 2) })}
+  <div class="abs src" style="left:56px;right:56px;bottom:165px;text-align:center;font-size:24px;color:rgba(255,255,255,.5)" ${A(REV + .7, null, 0, 'fade')}>Image&nbsp;: swu-db.com. Cendres de l’Empire, leader showcase 784, illustration&nbsp;: Borja&nbsp;Pindado. Cote de l’appli BoostZ&nbsp;: prix du marché TCGplayer, version anglaise, le 17/12/2026 (151,82&nbsp;$ convertis par l’appli au taux BCE du&nbsp;16/12). Star&nbsp;Wars:&nbsp;Unlimited&nbsp;: ©&nbsp;&amp;&nbsp;™&nbsp;Lucasfilm Ltd., édité par Fantasy Flight Games.</div>
+  <div class="abs h" style="left:0;top:250px;width:1080px;text-align:center;font-size:92px" ${A(END + .1, null, 0, 'rise')}>Tu l’as trouvée<br><span style="color:${GC}">à quelle étape&nbsp;?</span></div>
+  ${STEPS.map(([lvl, , c], k) => `<div class="abs h" style="left:0;top:${520 + k * 92}px;width:1080px;text-align:center;font-size:56px;color:${c}" ${A(END + .4 + k * .18, null, 0, 'rise')}>${k + 1} · ${lvl}</div>`).join('')}
+  <div class="abs ui" style="left:0;top:1010px;width:1080px;text-align:center;font-size:42px;color:${VSOFT}" ${A(END + 1.4, null, 0, 'rise')}>Dis-le en commentaire 👇</div>
+  <div ${A(END + 1.8, null, 0, 'fade')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(1220, 90)}</div>
+  ${reelPath('M-20 1870 C160 1845 300 1905 520 1878 S860 1840 1100 1866')}`, END + 6);
+const base = window.render;
+window.render = (t) => {
+  base(t);
+  // Held on each step's zoom, then a slow move to the next one.
+  let [, z, , px, py] = STEPS[0];
+  STEPS.forEach(([, zk, , xk, yk], k) => { if (k) { const a = S0 + k * STEP - MOVE, e = ease((t - a) / MOVE), [, zp, , xp, yp] = STEPS[k - 1];
+    z += (zk - zp) * e; px += (xk - xp) * e; py += (yk - yp) * e; } });
+  // The point (px, py) at the centre, the frame never leaving the card.
+  const im = document.getElementById('im'), w = IW * z, h = IH * z;
+  im.style.width = `${w}px`; im.style.height = `${h}px`;
+  im.style.left = `${Math.min(0, Math.max(IW - w, IW / 2 - px * w))}px`; im.style.top = `${Math.min(0, Math.max(IH - h, IH / 2 - py * h))}px`;
+  const cur = Math.min(STEPS.length - 1, Math.floor((t - S0) / STEP));
+  STEPS.forEach(([, , c], k) => { document.getElementById('d' + k).style.background = t >= S0 && k <= cur ? c : 'rgba(196,181,253,.15)'; });
+};
+window.render(0);
+</script></body></html>
