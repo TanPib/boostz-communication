@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ fête des mères, les mamans des cartes</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// Thème (type 16), Reel (sun. 30/05/2027, 10:00): la fête des mères in France is the last Sunday
+// of May unless it is Pentecost (then the first Sunday of June); Pentecost 2027 is 16/05, so
+// 30/05/2027 (icalendrier.fr, officeholidays.com, read on 18/12/2026). The mothers of the cards,
+// one card per beat, Pokémon, Dragon Ball, One Piece. Copied from theme-paques-reel.html (28/03).
+// Every fact is printed on the card shown (read on the scans, 18/12/2026), except Big Mom's:
+// - Pokémon, Flammes Obsidiennes (sv03, © 2023), Kangourex 165/197, Yuya Oka: « N° 0115 Pokémon
+//   Maternel », its baby in the pouch, and « Certains documents certifient que les Kangourex sans
+//   progéniture élevaient des enfants humains en détresse. »
+// - Pokémon, Écarlate et Violet (sv01, © 2023), Mamanbo 048/198, Shinji Kanda: « Pokémon
+//   Soigneur », « Il berce les Pokémon blessés ou affaiblis dans ses nageoires et les guérit grâce
+//   à la membrane dont il est recouvert. »
+// - Dragon Ball Super Card Game Masters, Z04 Booster -WILD RESURGENCE-, BT21-021: French name
+//   « Chichi, Mère protectrice » (the app's catalogue, from dbs-cardgame.com/europe-fr); the
+//   English card « Chi-Chi, Protecting Mother » is shown (TCGplayer, 715 x 1000, « SAMPLE »):
+//   Bandai's French image is only 260 x 363. Her sons Son Gohan and Son Goten: Dragon Ball, Akira
+//   Toriyama (Son Gohan is named on this card's text).
+// - One Piece, Pillars of Strength (OP-03), Charlotte Linlin OP03-114 SR: « The Four Emperors /
+//   Big Mom Pirates » on the card; her 85 children: stated in the manga itself (Pudding explains
+//   that her title is literal, « 85 children », volume 83, chapters 828-837), per Wikipedia's
+//   « List of One Piece chapters (807-1015) », read on 18/12/2026 (quality control); the One Piece
+//   Wiki and Fiction Horizon give the same 85. « longtemps l'une des Quatre Empereurs »: she lost
+//   the title after Wano, and the 30/07 post shows the Emperors.
+// Bulma, Mère (BT29-126) was left out: its only images are 260 x 363, too soft at this size.
+// None of these cards is elsewhere in PLANNING.md or the caption drafts (grep of 18/12/2026).
+// Two seasonal icons: a heart (drawn here, as on the Valentine's pages) and the gift of stickers.js.
+// No prices: the post is made to be warm. Music: Mixkit n° 199, from 0 s.
+window.PUB = '2027-05-30';
+ICONS.coeur = `<path d="M50 88 C18 64 6 46 10 30 C14 14 34 8 50 26 C66 8 86 14 90 30 C94 46 82 64 50 88 Z" fill="#FF8FB8"/><path d="M26 30 C28 22 34 20 38 22" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>`;
+const STEP = 4.6, T0 = 3.6;
+const P = 'pokemon', D = 'dragonball', O = 'onepiece';
+const TCGD = 825 / 600, TCP = 1000 / 715, OPB = 838 / 600;
+const one = (img, k, w = 420) => (a, o) => card(img, 540 - w / 2, 290, w, -3, 3, { h: Math.round(w * k), attrs: A(a, o, -3) });
+const BEATS = [
+  { g: P, k: 'POKÉMON · FLAMMES OBSIDIENNES', t: 'Sa catégorie&nbsp;:<br>«&nbsp;Pokémon Maternel&nbsp;».', b: 'Kangourex garde son petit dans sa poche,<br>et sa carte raconte&nbsp;: «&nbsp;Certains documents<br>certifient que les Kangourex sans progéniture<br>élevaient des enfants humains en détresse.&nbsp;»',
+    v: one('assets/fm-pk-kangourex-sv03-165.png', TCGD) },
+  { g: P, k: 'POKÉMON · ÉCARLATE ET VIOLET', t: 'Maman<br>dans son nom.', b: 'Mamanbo, «&nbsp;Pokémon Soigneur&nbsp;»&nbsp;:<br>«&nbsp;Il berce les Pokémon blessés ou affaiblis<br>dans ses nageoires et les guérit grâce<br>à la membrane dont il est recouvert.&nbsp;»',
+    v: one('assets/fm-pk-mamanbo-sv01-048.png', TCGD) },
+  { g: D, k: 'DRAGON BALL · WILD RESURGENCE', t: 'Touche pas<br>à ses fils.', b: '«&nbsp;Chichi, Mère protectrice&nbsp;», en français,<br>le poing serré. La maman de Son Gohan<br>et de Son Goten.',
+    v: one('assets/fm-db-chichi-bt21-021-tcp.jpg', TCP) },
+  { g: O, k: 'ONE PIECE · PILLARS OF STRENGTH', t: '85 enfants.<br>Oui, 85.', b: 'Charlotte Linlin, alias Big Mom,<br>longtemps l’une des Quatre Empereurs,<br>est la mère de 85 enfants.',
+    v: one('assets/fm-op-op03-114-off.png', OPB) },
+];
+const beat = (e, i) => {
+  const at = T0 + i * STEP, out = at + STEP - .3;
+  return `${e.v(at, out)}
+  <div class="abs lab" ${A(at, out, 0, 'rise')} style="left:0;top:930px;width:1080px;text-align:center;font-size:28px;letter-spacing:6px;color:${GAMES[e.g][1]}">${e.k}</div>
+  <div class="abs h" ${A(at + .2, out, 0, 'rise')} style="left:0;top:985px;width:1080px;text-align:center;font-size:84px;line-height:1.08">${e.t}</div>
+  <div class="abs mut" ${A(at + .8, out, 0, 'rise')} style="left:50px;right:50px;top:1200px;text-align:center;font-weight:600;font-size:38px;line-height:1.35">${e.b}</div>`;
+};
+const END = T0 + BEATS.length * STEP;
+// The opening repeats the hook (accroche.html#fete-des-meres), so the dissolve lands on it.
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[930, 1440, 80, 6], [70, 1450, 80, -8]])}</div>
+  ${reelPath('M-20 1840 C160 1800 300 1890 520 1850 S860 1790 1100 1830')}
+  ${deco([['coeur', 190, 110, 120, -8], ['cadeau', 790, 115, 115, 6]])}
+  <div class="abs lab" ${A(-1, T0 - .3, 0, 'fade')} style="left:0;top:290px;width:1080px;text-align:center;font-size:30px;letter-spacing:8px;color:${SUN}">BONNE FÊTE DES MÈRES</div>
+  <div class="abs h" ${A(-1, T0 - .3, 0, 'fade')} style="left:0;top:350px;width:1080px;text-align:center;font-size:96px;line-height:1.05">Les mamans<br><span style="color:${SUN}">des cartes.</span></div>
+  ${card('assets/fm-pk-kangourex-sv03-165.png', 90, 700, 330, -9, 3, { h: Math.round(330 * TCGD), attrs: A(-1, T0 - .3, -9) })}${card('assets/fm-op-op03-114-off.png', 660, 700, 330, 9, 3, { h: Math.round(330 * OPB), attrs: A(-1, T0 - .3, 9) })}${card('assets/fm-db-chichi-bt21-021-tcp.jpg', 365, 660, 350, 0, 4, { h: Math.round(350 * TCP), attrs: A(-1, T0 - .3, 0) })}
+  ${st(240, 1260, 600, 170, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:76px;color:${DARK};white-space:nowrap">4 mamans</div>`, { fill: SUN, r: -3, z: 8, attrs: A(-1, T0 - .3, -3) })}
+  <div class="abs mut" ${A(-1, T0 - .3, 0, 'fade')} style="left:0;top:1480px;width:1080px;text-align:center;font-weight:600;font-size:34px">Pokémon, Dragon Ball et One Piece</div>
+  ${BEATS.map(beat).join('')}
+  <div class="abs" ${A(T0, END - .3, 0, 'fade')} style="left:70px;right:70px;top:1580px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.45)">Textes lus sur les cartes. Scans&nbsp;: TCGdex, TCGplayer (Dragon Ball, carte anglaise), Bandai&nbsp;(«&nbsp;SAMPLE&nbsp;»). Big Mom&nbsp;: le manga One Piece, tome&nbsp;83.<br>Pokémon&nbsp;©&nbsp;Nintendo / Creatures / GAME&nbsp;FREAK. Dragon Ball&nbsp;©&nbsp;Bird Studio / Shueisha, Toei Animation. One Piece&nbsp;©&nbsp;Eiichiro Oda / Shueisha, Toei Animation.</div>
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:430px;width:1080px;text-align:center;font-size:88px">Bonne fête<br><span style="color:${SUN}">à toutes<br>les mamans.</span></div>
+  <div class="abs mut" ${A(END + .4, null, 0, 'rise')} style="left:0;top:760px;width:1080px;text-align:center;font-weight:600;font-size:36px">Et la tienne, elle collectionne quoi&nbsp;?</div>
+  <div ${A(END + .7, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(900, 110)}</div>`, END + 3.6);
+</script></body></html>

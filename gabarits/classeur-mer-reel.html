@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ classeur la mer</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-05-25';
+// "Le classeur à thème", page La mer (tue. 25/05/2027, 10:00), copied from the
+// knights page (classeur-chevaliers-reel.html, 17/05/2027, itself from the desert
+// page of 09/05): same binder, nine real cards from the sea from four games, slid
+// in one by one; the steel blue becomes a deep sea blue, the shields small fish,
+// the gold sparks bubbles rising. No seasonal icon (not a season).
+// None of these cards is elsewhere in PLANNING.md or donnees/calendrier/legendes
+// (grep of 18/12/2026; the Ariel cards of 16/01 and 14/02 are other prints).
+// Pokémon (French scans, TCGdex, 600 x 825; data read in TCGdex's French API on
+// 18/12/2026, donnees/pages/tcgd-c-*.json): Lokhlass 031/172 (Stars
+// Étincelantes, rare, Teeziro), Relicanth 173/162 (Forces Temporelles,
+// illustration rare, Mitsuhiro Arita), Wailord 162/159 (Aventures Ensemble,
+// illustration rare, Katsunori Sato).
+// Lorcana (French scans, Ravensburger, 1468 x 2048): Ariel, Sirène chantante (Le
+// Retour d'Ursula 3/204, Matthew Robert Davies), Polochon, Compagnon de la
+// collectionneuse (Le Retour d'Ursula 144/204, James C. Mulligan).
+// One Piece (Bandai's official images, 600 x 838, « SAMPLE » printed across them
+// by Bandai, the only images that exist): Shirahoshi OP03-116 and Camie OP03-101
+// (Pillars of Strength, type « Merfolk », read on Bandai's card list).
+// Magic (French scans, Scryfall, 745 x 1040, marked « lowres » by Scryfall, sharp
+// enough for a 236 px sleeve): Seigneur de l'Atlantide (Special Guests 1, Syd
+// Mills, « Créature : ondin »), Léviathan de l'Encrier (Double Masters 55,
+// Anthony Francisco).
+// No prices. Music: Mixkit n° 202, from 0 s.
+const SEA = '#5CC8F0', FOAM = '#BFF0FF';
+const CARDS = ['mer-pk-lokhlass-swsh9-031.png', 'mer-op-op03-116-off.png', 'mer-mg-seigneur-atlantide-spg-1.png',
+  'mer-lo-polochon-compagnon-set4-144.jpg', 'mer-pk-relicanth-sv05-173.png', 'mer-op-op03-101-off.png',
+  'mer-mg-leviathan-encrier-2xm-55.png', 'mer-pk-wailord-sv09-162.png', 'mer-lo-ariel-sirene-chantante-set4-3.jpg'];
+const T0 = 1.6, STEP = .55, HOLD = T0 + 9 * STEP + .4, END = HOLD + 3.4;
+const W = 236, H = 330, GX = 24, GY = 28, PAD = 36, PW = 3 * W + 2 * GX + 2 * PAD, PH = 3 * H + 2 * GY + 2 * PAD, PX = (1080 - PW) / 2, PY = 506;
+const pos = (i) => [PAD + (i % 3) * (W + GX), PAD + Math.floor(i / 3) * (H + GY)];
+// Sleeves: an empty pocket, the card, the blue sea glow that creeps in at its corners, then the sleeve's gloss.
+const pockets = CARDS.map((img, i) => { const [x, y] = pos(i); return `
+  <div class="abs" style="left:${x}px;top:${y}px;width:${W}px;height:${H}px;border-radius:14px;background:rgba(255,255,255,.07);border:3px solid rgba(255,255,255,.25)"></div>
+  <div id="c${i}" class="abs" style="left:${x}px;top:${y}px;width:${W}px;height:${H}px;border-radius:12px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.45);opacity:0"><img src="assets/${img}" style="width:100%;height:100%;object-fit:cover;display:block">
+    <div id="fr${i}" style="position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 0 0,rgba(92,200,240,.42),rgba(92,200,240,0) 30%),radial-gradient(circle at 100% 100%,rgba(191,240,255,.38),rgba(191,240,255,0) 26%)"></div></div>
+  <div class="abs" style="left:${x}px;top:${y}px;width:${W}px;height:${H}px;border-radius:14px;overflow:hidden;pointer-events:none"><div id="sh${i}" style="position:absolute;top:-20%;left:-60%;width:40%;height:140%;background:linear-gradient(90deg,transparent,rgba(220,250,255,.6),transparent);transform:rotate(18deg);opacity:0"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.18),transparent 40%,transparent 70%,rgba(255,255,255,.1))"></div></div>`; }).join('');
+// The page's bottom edge: a sand strip with a wave line, and under it nine small fish, one per card, that pop as the cards land.
+const ICL = Array.from({ length: 9 }, (_, i) => [PAD + (i % 3) * (W + GX) + W * (.2 + .3 * Math.floor(i / 3)), 14 + 7 * ((i * 5) % 3), 22 + 6 * (i % 2)]);
+// A fish: an oval body and a tail edged in INK, an eye, swimming left or right.
+const ball = (x, y, r, i) => { const c = ['#FF9E7A', '#F5C93B', '#7FD6F5'][i % 3], s = i % 2 ? 1 : -1, bw = r * .72, bh = r * .46;
+  const tail = `M${x - s * bw * .8} ${y} L${x - s * bw * 1.45} ${y - bh * .8} L${x - s * bw * 1.45} ${y + bh * .8} Z`;
+  return `<g id="ic${i}" style="transform-origin:${x}px ${y + bh}px;transform:scale(0)"><path d="${tail}" fill="${c}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><ellipse cx="${x}" cy="${y}" rx="${bw}" ry="${bh}" fill="${c}" stroke="${INK}" stroke-width="4"/><circle cx="${x + s * bw * .45}" cy="${y - bh * .15}" r="${r * .14}" fill="${INK}"/></g>`; };
+const icicles = `<svg class="abs" width="${PW}" height="140" viewBox="0 0 ${PW} 140" style="left:0;top:${PH - 14}px;z-index:4;overflow:visible;filter:drop-shadow(6px 6px 0 ${SHADOW})">
+  <rect x="8" y="10" width="${PW - 16}" height="18" rx="9" fill="#F2D49B" stroke="${INK}" stroke-width="4"/><path d="M30 19 Q${PW * .18} 13 ${PW * .33} 19 T${PW * .66} 19 T${PW - 30} 19" fill="none" stroke="${FOAM}" stroke-width="3"/>
+  ${ICL.map(([x, dy, r], i) => ball(x, 66 + dy * .3, r * .95, i)).join('')}</svg>`;
+// Bubbles rising, and a few glints of light on the water. Both stay in the margins and behind the page.
+const rnd = (i, k) => ((Math.sin(i * 127.1 + k * 311.7) * 43758.5453) % 1 + 1) % 1;
+const FLAKES = Array.from({ length: 36 }, (_, i) => [rnd(i, 1) * 1180, 120 + rnd(i, 2) * 1760, 6 + rnd(i, 3) * 8, 30 + rnd(i, 4) * 50, .3 + rnd(i, 5) * .4, rnd(i, 6) * 6]);
+const GLINT = Array.from({ length: 14 }, (_, i) => [i % 2 ? 985 + rnd(i, 7) * 45 : 25 + rnd(i, 7) * 45, 560 + rnd(i, 8) * 1000, 10 + rnd(i, 9) * 10, rnd(i, 10) * 6]);
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px;background:linear-gradient(180deg,#0C2A44 0%,#131020 52%,#0A2238 100%)"></div>
+  <div class="abs" style="left:-200px;top:380px;width:1480px;height:1400px;background:radial-gradient(ellipse at 50% 50%,rgba(92,200,240,.13),rgba(92,200,240,0) 60%)"></div>
+  ${FLAKES.map((_, i) => `<svg id="f${i}" class="abs" viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="rgba(191,240,255,.12)" stroke="${[SEA, FOAM, '#E6FAFF'][i % 3]}" stroke-width="9"/></svg>`).join('')}
+  ${GLINT.map(([x, y, s], i) => `<svg id="gl${i}" class="abs" width="${s * 2}" height="${s * 2}" viewBox="-10 -10 20 20" style="left:${x}px;top:${y}px"><polygon points="${starPts(0, 0, 10, 2.6, 4)}" fill="#E6FAFF"/></svg>`).join('')}
+    <div class="abs lab" style="left:0;top:170px;width:1080px;text-align:center;font-size:26px;letter-spacing:6px;color:${SEA}" ${A(0, END, 0, 'fade')}>LE CLASSEUR À THÈME</div>
+  <div class="abs h" style="left:0;top:250px;width:1080px;text-align:center;font-size:84px;white-space:nowrap" ${A(0, END, 0, 'rise')}>Page <span style="color:${SEA}">La mer</span></div>
+  <div class="abs mut" style="left:0;top:398px;width:1080px;text-align:center;font-weight:600;font-size:34px" ${A(.3, END, 0, 'rise')}>9 cartes venues de la mer, 4 jeux.</div>
+  <div id="page" class="abs" style="left:${PX}px;top:${PY}px;width:${PW}px;height:${PH}px;border-radius:30px;background:linear-gradient(160deg,rgba(92,200,240,.22),rgba(29,23,48,.92) 55%,rgba(191,240,255,.12));border:6px solid ${INK};box-shadow:16px 16px 0 ${SHADOW};z-index:2;transform-origin:50% 0" ${A(.4, END, 0, 'fade')}>${pockets}${icicles}</div>
+  <div class="abs src" style="left:60px;right:60px;bottom:84px;text-align:center;font-size:23px;color:rgba(255,255,255,.5)" ${A(.4, END, 0, 'fade')}>Pokémon&nbsp;: TCGdex. Lorcana&nbsp;: Ravensburger. Magic&nbsp;: Scryfall. Éditions françaises.<br>One Piece&nbsp;: images officielles Bandai, marquées «&nbsp;SAMPLE&nbsp;» par l’éditeur.</div>
+  <div class="abs" style="left:0;top:0;width:1080px;height:1920px;background:rgba(11,8,18,.88);z-index:8" ${A(END, null, 0, 'fade')}></div>
+  <div class="abs h" style="left:0;top:330px;width:1080px;text-align:center;font-size:96px;z-index:9" ${A(END + .2, null, 0, 'rise')}>Laquelle tu glisses<br><span style="color:${SEA}">dans ton classeur&nbsp;?</span></div>
+  <div class="abs ui" style="left:0;top:610px;width:1080px;text-align:center;font-size:40px;color:${VSOFT};z-index:9" ${A(END + .6, null, 0, 'rise')}>Propose le prochain thème en commentaire</div>
+  <div class="abs mut" style="left:0;top:700px;width:1080px;text-align:center;font-weight:600;font-size:32px;z-index:9" ${A(END + .9, null, 0, 'rise')}>Et toi, plutôt Lokhlass ou Ariel&nbsp;?</div>
+  <div class="abs" style="left:0;top:0;width:1080px;height:1920px;z-index:9" ${A(END + 1.2, null, 0, 'fade')}>${closing(1050)}</div>`, END + 5);
+const base = window.render;
+window.render = (t) => {
+  base(t);
+  FLAKES.forEach(([x, y, s, v, o, ph], i) => { const e = document.getElementById('f' + i), xx = x - 50 + Math.sin(t * .8 + ph) * 18, yy = 120 + (((y - 120 - t * v * 2) % 1760) + 1760) % 1760;
+    // The bubbles fade out over the title band and the source line: no decoration crosses text.
+    const keep = Math.min(yy > 150 && yy < 470 ? 0 : 1, yy > 1700 && yy < 1840 ? 0 : 1);
+    e.style.cssText = `position:absolute;width:${s}px;height:${s}px;opacity:${o * keep};z-index:0;left:${xx}px;top:${yy}px`; });
+  GLINT.forEach(([, , , ph], i) => { const e = document.getElementById('gl' + i), k = .5 + .5 * Math.sin(t * 1.8 + ph * 3);
+    e.style.opacity = .12 + .65 * k; e.style.transform = `translateY(${-t * 6}px) scale(${.6 + .5 * k}) rotate(${t * 14 + ph * 30}deg)`; });
+  CARDS.forEach((_, i) => { const at = T0 + i * STEP, p = clamp((t - at) / .4), e = document.getElementById('c' + i);
+    // The card slides down into its sleeve, the sleeve catches the light, a sea glow creeps in and its fish pops.
+    e.style.opacity = clamp(p / .15); e.style.transform = `translateY(${-90 * (1 - out3(p))}px) rotate(${4 * (1 - out3(p)) * (i % 2 ? 1 : -1)}deg)`;
+    const g = clamp((t - at - .35) / .6), sh = document.getElementById('sh' + i);
+    sh.style.opacity = g > 0 && g < 1 ? 1 : 0; sh.style.left = `${-60 + 190 * g}%`;
+    document.getElementById('fr' + i).style.opacity = (out3((t - at - .3) / .9) * (.85 + .15 * Math.sin(t * 2 + i))).toFixed(3);
+    document.getElementById('ic' + i).style.transform = `scale(${out3((t - at - .2) / .7).toFixed(3)})`; });
+  // A slow push in once the page is full, grown downwards so the title stays clear.
+  const z = out3((t - HOLD) / 3);
+  const pg = document.getElementById('page'); pg.style.transform = `${pg.style.transform} scale(${1 + .03 * z})`;
+};
+window.render(0);
+</script></body></html>

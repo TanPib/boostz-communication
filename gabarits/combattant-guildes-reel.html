@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ choisis ta guilde de Ravnica</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Choisis ton combattant", Magic: The Gathering edition (wed. 19/05/2027, 18:00): which guild
+// of Ravnica? Copied from combattant-classes-wow-reel.html (27/04/2027, nine fighters in two
+// rows): ten fighters, two rows of five, each shown for 2.5 s.
+// One coherent printing: the ten legendary rares of Dragon's Maze (Le Labyrinthe du dragon,
+// DGM, released 03/05/2013 per Scryfall), one per guild, each guild's champion in the race
+// through the Implicit Maze (mtg.wiki, « Ravnican guild », column « Mazerunner », read on
+// 18/12/2026). French names, type lines, colour identities and artists read in Scryfall's
+// French card data (donnees/pages/gd-dgm-<n>.json, 18/12/2026); scans: Scryfall's French
+// scans (Scryfall marks them « lowres »: see the note), Image workflow on 18/12/2026.
+// - Azorius (white-blue): Lavinia de la Dixième, DGM 80, Willian Murai;
+// - Dimir (blue-black): Mirko Vosk, buveur d'esprit, DGM 85, Chase Stone;
+// - Rakdos (black-red): Exava, sorcière sanguinaire de Rakdos, DGM 69, Aleksi Briclot;
+// - Gruul (red-green): Ruric Thar, l'insoumis, DGM 99, Tyler Jacobson;
+// - Selesnya (green-white): Emmara Tandris, DGM 68, Mark Winters;
+// - Orzhov (white-black): Teysa, plénipotentiaire de fantômes, DGM 108, Karla Ortiz;
+// - Izzet (blue-red): Melek, Parangon d'Izzet, DGM 84, Jason Chan;
+// - Golgari (black-green): Varolz, l'escarrifié, DGM 112, Adam Paquette;
+// - Boros (red-white): Tajic, lame de la Légion, DGM 107, James Ryman;
+// - Simic (green-blue): Vorel du Cladus Coque, DGM 115, Mike Bierek.
+// What each guild stands for: Wizards of the Coast's French page on the plane
+// (magic.wizards.com/fr/story/ravnica-plane, donnees/pages/wotc-fr-ravnica-plane.html, read on
+// 18/12/2026), in a few words each: Boros « la guilde militaire […] la vertu est le feu qui luit
+// à la lumière de la justice », Izzet « mêle magie élémentaire et technologie », Selesnya
+// « célèbre l'altruisme, la culture et le rassemblement spirituel », Golgari « adorateurs de la
+// mort […] dans les bas-fonds », Dimir « assassins phantasmatiques », Orzhov « régie par le faste
+// et les rituels, entièrement dépendante des affaires et de l'argent », Gruul « bandes de
+// pilleurs […] instincts primaires », Azorius « les législateurs principaux de Ravnica », Rakdos
+// « menée par un démon […] la recherche du plaisir », Simic « maintenir la nature, la modifiant
+// même afin qu'elle survive ». The order is mtg.wiki's (the five allied pairs, then the enemy pairs).
+// The coloured discs are drawn in our sticker style, not the game's mana symbols. None of these
+// ten cards is in another post of PLANNING.md or the caption drafts (grep of 18/12/2026).
+// No prices. Music: Mixkit n° 200, from 0 s (see MUSIQUES.md).
+window.PUB = '2027-05-19';
+const C = GAMES.magic[1];
+const MANA = { W: ['Blanc', '#F4EBD0'], U: ['Bleu', '#3AA9FF'], B: ['Noir', '#8E8A9C'], R: ['Rouge', '#E8485E'], G: ['Vert', '#3DBE6C'] };
+// [image, guild, colours, champion (French card name), number, what the guild stands for]
+const FIGHTERS = [
+  ['gd-dgm-80-lavinia-fr', 'Azorius', 'WU', 'Lavinia de la Dixième', 80, 'la loi, celle<br>des législateurs'],
+  ['gd-dgm-85-mirko-fr', 'Dimir', 'UB', 'Mirko Vosk, buveur d’esprit', 85, 'les secrets<br>et les assassins'],
+  ['gd-dgm-69-exava-fr', 'Rakdos', 'BR', 'Exava, sorcière<br>sanguinaire de Rakdos', 69, 'le plaisir et le chaos,<br>menés par un démon'],
+  ['gd-dgm-99-ruric-fr', 'Gruul', 'RG', 'Ruric Thar, l’insoumis', 99, 'l’instinct<br>et les pillards'],
+  ['gd-dgm-68-emmara-fr', 'Selesnya', 'GW', 'Emmara Tandris', 68, 'l’altruisme<br>et le groupe'],
+  ['gd-dgm-108-teysa-fr', 'Orzhov', 'WB', 'Teysa, plénipotentiaire<br>de fantômes', 108, 'l’argent, le faste<br>et les rituels'],
+  ['gd-dgm-84-melek-fr', 'Izzet', 'UR', 'Melek, Parangon d’Izzet', 84, 'l’innovation, entre<br>magie et technologie'],
+  ['gd-dgm-112-varolz-fr', 'Golgari', 'BG', 'Varolz, l’escarrifié', 112, 'la mort<br>et les bas-fonds'],
+  ['gd-dgm-107-tajic-fr', 'Boros', 'RW', 'Tajic, lame de la Légion', 107, 'l’armée<br>et la justice'],
+  ['gd-dgm-115-vorel-fr', 'Simic', 'GU', 'Vorel du Cladus Coque', 115, 'la nature, modifiée<br>pour survivre'],
+];
+const IMG = (f) => `assets/${f}.png`;
+// D 2.3 -> 2.5 at the quality control of 18/12/2026: each preview has five lines to read
+// (guild, colours, what it stands for, champion, number), as long as the OP and Magic colour ones.
+const S0 = 1.4, D = 2.5, ASK = S0 + FIGHTERS.length * D + .1, OUT = ASK + 3.4;
+const RATIO = 1040 / 745;
+// The roster: two rows of five.
+const RW = 150, RH = Math.round(RW * RATIO), RG = (940 - 5 * RW) / 4;
+const RX = (i) => 70 + (i % 5) * (RW + RG);
+const RY = (i) => (i < 5 ? 1010 : 1010 + RH + 120);
+const pcard = (img, x, y, w, r, z, attrs) => card(IMG(img), x, y, w, r, z, { h: Math.round(w * RATIO), attrs });
+const dot = (c, d) => `<span style="display:inline-block;width:${d}px;height:${d}px;border-radius:50%;background:${c};border:4px solid ${INK};box-shadow:4px 4px 0 ${SHADOW};vertical-align:middle"></span>`;
+const pair = (cols, d) => `<span style="display:inline-flex;gap:8px;vertical-align:middle">${[...cols].map((k) => dot(MANA[k][1], d)).join('')}</span>`;
+
+// The preview: the hovered champion's card in large, its guild, colours, what it stands for, the champion.
+const preview = ([img, guild, cols, champ, num, motto], k) => {
+  const s = S0 + k * D, o = s + D - .05;
+  return `${pcard(img, 70, 400, 380, -3, 3, A(s, o, -3))}
+  <div class="abs" style="left:500px;top:405px;width:540px" ${A(s + .12, o, 0, 'rise')}>
+    <div class="lab" style="font-size:24px;letter-spacing:5px;color:${VSOFT}">GUILDE</div>
+    <div class="h" style="font-size:92px;line-height:1;margin-top:10px;white-space:nowrap;color:${C}">${guild}</div>
+    <div class="ui" style="font-size:30px;margin-top:20px;display:flex;align-items:center;gap:16px">${pair(cols, 34)}<span>${MANA[cols[0]][0]} et ${MANA[cols[1]][0].toLowerCase()}</span></div>
+    <div class="ui" style="font-size:32px;line-height:1.25;margin-top:20px;color:rgba(245,242,251,.85)">${motto}</div></div>
+  <div class="abs" style="left:500px;top:735px;width:540px" ${A(s + .3, o, 0, 'rise')}>
+    <div class="lab" style="font-size:20px;letter-spacing:4px;color:${VSOFT}">SON CHAMPION</div>
+    <div class="ui" style="font-size:30px;line-height:1.2;margin-top:8px">${champ}</div>
+    <div class="mut" style="font-weight:600;font-size:24px;margin-top:10px">Le Labyrinthe du dragon, n°&nbsp;${num}</div></div>`;
+};
+const roster = FIGHTERS.map(([img, guild, cols], i) => `${pcard(img, RX(i), RY(i), RW, 0, 2, A(.5 + i * .05, OUT, 0))}
+  <div class="abs ui" style="left:${RX(i) - 30}px;top:${RY(i) + RH + 16}px;width:${RW + 60}px;text-align:center;font-size:26px;white-space:nowrap" ${A(.6 + i * .05, OUT, 0, 'rise')}>${guild}</div>
+  <div class="abs" style="left:${RX(i) + RW / 2 - 34}px;top:${RY(i) + RH + 58}px;width:68px;height:10px;border-radius:5px;background:linear-gradient(90deg,${MANA[cols[0]][1]} 50%,${MANA[cols[1]][1]} 50%)" ${A(.6 + i * .05, OUT, 0, 'fade')}></div>`).join('');
+const cursor = FIGHTERS.map((_, k) => `<div class="abs" style="left:${RX(k) - 14}px;top:${RY(k) - 14}px;width:${RW + 28}px;height:${RH + 28}px;border:8px solid ${C};border-radius:22px;z-index:1" ${A(S0 + k * D, S0 + (k + 1) * D - .05, 0, 'fade')}>
+  <div class="ui" style="position:absolute;left:-18px;top:-34px;background:${VIOLET};color:#fff;border:5px solid ${INK};border-radius:16px;padding:2px 14px;font-size:26px;box-shadow:6px 6px 0 ${SHADOW}">P1</div></div>`).join('');
+
+reel(`${reelPath('M-20 1840 C160 1790 300 1890 520 1850 S860 1780 1100 1820')}
+  ${head('CHOISIS TA GUILDE', 'magic', 'Ravnica')}
+  <div class="abs h" style="left:70px;top:190px;width:940px;font-size:84px" ${A(.2, OUT, 0, 'rise')}>Dix guildes.<br><span style="color:${C}">Tu es laquelle&nbsp;?</span></div>
+  ${FIGHTERS.map(preview).join('')}
+  ${roster}${cursor}
+  ${st(120, 560, 840, 200, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:84px;color:${DARK}">Ta guilde&nbsp;?</div>`, { fill: C, r: -2, z: 6, attrs: A(ASK, OUT, -2) })}
+  <div class="abs mut" style="left:0;top:820px;width:1080px;text-align:center;font-weight:600;font-size:40px" ${A(ASK + .5, OUT, 0, 'rise')}>Une seule, réponds en commentaire</div>
+  <div class="abs" style="left:70px;right:70px;top:1665px;text-align:center;font-family:Exo;font-size:22px;line-height:1.35;color:rgba(255,255,255,.45)" ${A(.6, OUT, 0, 'fade')}>Magic, Le Labyrinthe du dragon (2013), cartes françaises&nbsp;: le champion de chaque guilde. Guildes et couleurs&nbsp;: Wizards of the Coast (magic.wizards.com/fr), mtg.wiki. Images&nbsp;: Scryfall. ©&nbsp;Wizards of the Coast.</div>
+  <div class="abs h" style="left:0;top:500px;width:1080px;text-align:center;font-size:88px" ${A(OUT + .2, null, 0, 'rise')}>Suis la cote<br><span style="color:${C}">de tes cartes Magic.</span></div>
+  <div ${A(OUT + .7, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, OUT + 3.6);
+</script></body></html>
