@@ -5,40 +5,44 @@
 </head><body><script>
 window.PUB = '2027-04-19';
 // Fonction à la loupe (mon. 19/04/2027, 10:00): 10 price alerts at a time without the Pass, 30 with
-// it, and which ones to set first, shown on Dragon Ball Super Card Game Masters cards (the only
-// Dragon Ball the app catalogues: BT1 to BT31 and the promos, never Fusion World).
-// Copied from fonction-collection-warcraft.html (24/02/2027), the carousel of the series.
-// Only what the app does (TanPib/boostz-mobile at b7765cc7, mobile/src/constants/wiki/actualites.js,
-// read on 17/12/2026):
-// - from a card's or a sealed product's page in the vitrine, « Créer une alerte »; a threshold
-//   (±5, 10, 20, 30 % or a figure of one's own, kept between 1 and 90 %) and a direction (« Hausse ou
-//   baisse », « Hausse seulement », « Baisse seulement »); it fires when the cote shown by BoostZ
-//   crosses it, never on a price typed by hand; an object with no cote offers no alert;
-// - 10 active alerts at a time, 30 with the BoostZ Pass; only switched-on alerts count, one put on
-//   pause frees its place (« la façon gratuite de surveiller plus de cartes, chacune à son tour »);
-// - a card of a game other than Pokémon moves at the pace of its source, usually once a day; a
-//   fired alert stays on and fires again at the next big move.
-// The notices arrive in the app (the bell and the home screen's « Alertes » tile): the slides never
-// promise a push on the lock screen.
-// Figures: the app's catalogue (Supabase, CatalogCard and CardPrice, game dragonball, language '',
-// SELECT only) read on 17/12/2026: TCGplayer's market price of the English card via tcgcsv, updated
-// 16/12/2026 around 10:19 and 10:14 UTC, converted by the app at the ECB rate of 15/12 (0,93171):
-// Bardock, Commencement de la Légende BT18-148 God Rare (Z01 Dawn of the Z-Legends) 850 $ -> 791,95 €;
-// Piccolo, Fierté des Nameks BT18-115 commune (same set) 0,04 $ -> 0,04 €; Vegetto Kaioken SSB,
-// Véritable Pouvoir divin BT31-150 rare secrète (UB04 Impact Beyond Dimensions) 381,98 $ -> 355,89 €.
-// An alert compares two successive cotes (server/src/services/priceAlerts.js, checkAlerts: |new - old| / old
-// >= threshold), not the cote of the day it was set: the slides say « d’un relevé à l’autre » (control,
-// 17/12/2026; the help's « alerte-jamais-declenchee » says a slow climb never crosses a 20 % threshold).
-// The worked thresholds are 10 % and 20 % of those cotes, rounded to the euro and said « environ »:
-// the app's own preview gives the cents. None of these three cards was in the Dragon Ball collection
-// Reel of 05/03 or elsewhere in PLANNING.md (grep of 17/12/2026). Re-read the three cotes on the eve.
-// Scans: TCGplayer's images of the English printings (712 x 1000, 716 x 1000, 640 x 893), like the
-// price; Bandai prints « SAMPLE » across the Piccolo.
-// Screenshots: shots/app-accueil.jpg (the home screen's « Alertes » tile) and shots/app-pass.jpg (the
-// Pass sheet's table, cropped to its alert row), the app's own beta captures. Not shots/app-alertes.jpg:
-// that « Mes alertes de prix » screen is no longer reached by any button (wiki, same file).
-const G = GAMES.dragonball[1];
-const dcard = (f, x, y, w, r, z = 3, ratio = 1000 / 712) => card(`assets/fq-db-${f}-tcgp.jpg`, x, y, w, r, z, { h: Math.round(w * ratio) });
+// it, and which ones to set first. Redone on 18/12/2026 « en version appli » (TanPib: this type is
+// about the app itself, never one TCG): the kicker « BOOSTZ · FONCTION À LA LOUPE · LES ALERTES »
+// with no game emblem, the brand's violet (VSOFT) and the yellow (SUN) for the highlight blocks,
+// cards of two games (Dragon Ball Masters, Lorcana) and card backs of three more at the end
+// (Pokémon, Magic, One Piece: the control of 18/12 swapped the Lorcana back, a game already shown).
+// Only what the app does (TanPib/boostz-mobile at b7765cc7, read again on 18/12/2026):
+// - « Créer une alerte » on the sheet of a card or a sealed product of the vitrine (wiki
+//   actualites.js « creer-une-alerte », « alerte-sur-un-scelle »); a threshold ±5, 10, 20, 30 % or
+//   « Personnalisé », kept between 1 and 90 %, and « Hausse ou baisse », « Hausse seulement »,
+//   « Baisse seulement » (components/AlertConfigSheet.js, SEUILS, DIRECTIONS);
+// - an alert compares two successive cotes (server/src/services/priceAlerts.js, checkAlerts:
+//   |new - old| / old >= threshold), never a price typed by hand; an object with no cote offers none;
+// - 10 active alerts at a time, 30 with the BoostZ Pass (constants/passCopy.js FREE_ALERTS_MAX,
+//   PASS_ALERTS_MAX; server config/economy.js alerts.freeSlots); only switched-on alerts count, one
+//   put on pause frees its place (« emplacements-dalerte », « mettre-une-alerte-en-pause »); a
+//   fired alert stays on (« alerte-deja-declenchee »);
+// - cadence (« alertes-quels-jeux »): a Pokémon card's cote at best once an hour, the seven other
+//   games at the pace of their source, usually once a day.
+// The notices arrive in the app (the bell, the home screen's « Alertes » tile): no lock-screen push.
+// Figures: the app's catalogue (Supabase, CatalogCard and CardPrice, language '', SELECT only) read
+// on 18/12/2026: TCGplayer's market price of the English card via tcgcsv, converted by the app at the
+// ECB rate (0,93423 of 16/12 for the two updates of 17/12, 0,93171 of 15/12 for the Piccolo of 16/12):
+// Bardock, Commencement de la Légende BT18-148 God Rare (Z01 Dawn of the Z-Legends) 850 $ -> 794,10 €;
+// Piccolo, Fierté des Nameks BT18-115 commune (same set) 0,04 $ -> 0,04 €; Max Dingo, Star du
+// karaoké 229/204 enchantée (Lorcana, Hyperia City) 187,21 $ -> 174,90 €.
+// The worked thresholds are 10 % of the Bardock (79,41 €) and +20 % of the Max Dingo (209,88 €),
+// said « environ » to the euro: the app's own preview gives the cents. Re-read the cotes on the eve.
+// Scans: TCGplayer's images of the English printings (712 x 1000, 716 x 1000, 715 x 1000); Bandai
+// prints « SAMPLE » across the Piccolo. The Max Dingo is in no other post within six weeks (grep of
+// PLANNING.md and the captions, 18/12); the Aurore 223/204 of the progression Reel (29/04) is another card.
+// Screenshots: shots/app-accueil.jpg (the home screen's « Alertes » tile, the demo account's cards
+// of three games) and shots/app-pass.jpg (the Pass sheet's table, cropped to its alert row), the
+// app's own beta captures. Not shots/app-alertes.jpg: no button reaches that screen any more.
+const G = VSOFT;
+// A card scan from assets/, its height from the scan's ratio.
+const dcard = (f, x, y, w, r, z = 3, ratio = 1000 / 712) => card(`assets/${f}`, x, y, w, r, z, { h: Math.round(w * ratio) });
+// The brand's header, the slide number on the right (no game emblem: the type is about the app).
+const hdr = (i) => `${head('BOOSTZ · FONCTION À LA LOUPE · LES ALERTES')}${i ? `<div class="abs lab" style="right:70px;top:66px;font-size:24px;letter-spacing:4px;color:rgba(196,181,253,.6)">${i}/${N - 2}</div>` : ''}`;
 const shot = (file, sw, sh, [x0, y0, x1, y1], x, y, w, r = 0, rings = []) => {
   const k = w / (x1 - x0), h = Math.round((y1 - y0) * k);
   return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};z-index:3;background:#0B0812;box-sizing:content-box">
@@ -61,55 +65,54 @@ const priced = (f, x, y, w, r, name, sub, cote, ratio) => `${dcard(f, x, y, w, r
     <div class="ui" style="font-size:26px;line-height:1.25;margin-top:4px">${name}</div>
     <div style="font-family:Exo;font-weight:600;font-size:22px;color:${VSOFT};margin-top:2px">${sub}</div></div>`;
 const N = 7;
-const K = (i) => `FONCTION À LA LOUPE · ${i}/${N - 2}`;
-const PRIX = 'Cotes de l’appli BoostZ, cartes en anglais&nbsp;: prix de marché TCGplayer du 16/12/2026';
-const R_B = 1000 / 712, R_P = 1000 / 716, R_V = 893 / 640;
+const PRIX = 'Cotes de l’appli BoostZ du 17/12/2026, cartes en anglais&nbsp;: prix de marché TCGplayer';
+const R_B = 1000 / 712, R_P = 1000 / 716, R_L = 1000 / 715;
 carousel([
-  ['1-couverture', `${ghosts([[905, 330, 56, 8]])}${head('FONCTION À LA LOUPE', 'dragonball', 'Les alertes de prix')}
+  ['1-couverture', `${ghosts([[905, 330, 56, 8]])}${hdr(0)}
     ${title(`10 alertes de prix.<br><span style="color:${G}">Lesquelles poser<br>en premier&nbsp;?</span>`, 100, 180)}
     ${places(70, 545, 10, 80, 15)}
-    ${dcard('bt18-148-gdr', 170, 680, 300, -6, 3, R_B)}${dcard('bt31-150', 610, 690, 300, 6, 3, R_V)}
-    <div class="abs ui" style="left:70px;top:1130px;width:940px;text-align:center;font-size:34px;line-height:1.3">Sans le Pass, 10 à la fois.<br><span style="color:${G}">Exemples en Dragon Ball Masters.</span></div>
+    ${dcard('fq-db-bt18-148-gdr-tcgp.jpg', 170, 680, 300, -6, 3, R_B)}${dcard('carte-hyperia-229-max.jpg', 610, 690, 300, 6, 3, R_L)}
+    <div class="abs ui" style="left:70px;top:1130px;width:940px;text-align:center;font-size:34px;line-height:1.3">Sans le Pass, 10 à la fois.<br><span style="color:${G}">Dans tous tes jeux, cartes et scellés.</span></div>
     <div class="abs" style="left:70px;top:1268px">${wordmark(46)}</div>
     <div class="abs ui mut" style="right:70px;top:1276px;font-size:30px">Swipe →</div>`],
-  ['2-comment', `${track(1, 1228, .03)}${head(K(1), 'dragonball')}
+  ['2-comment', `${track(1, 1228, .03)}${hdr(1)}
     ${title(`Une alerte,<br><span style="color:${G}">comment ça marche&nbsp;?</span>`, 92)}
     ${step(430, 1, 'Sur la fiche d’une carte ou d’un scellé de ta vitrine, touche «&nbsp;Créer une alerte&nbsp;».')}
     ${step(590, 2, 'Choisis un seuil (±5, 10, 20, 30&nbsp;% ou le tien), puis hausse, baisse ou les&nbsp;deux.')}
     ${step(750, 3, 'Si la cote BoostZ bouge d’au moins ton seuil d’un relevé à l’autre, l’appli te prévient&nbsp;: la cloche, et la tuile «&nbsp;Alertes&nbsp;» de l’accueil.')}
     ${shot('app-accueil.jpg', 585, 1266, [20, 515, 565, 625], 120, 945, 840, -1, [[207, 525, 375, 615]])}
     ${src('Fonctionnement d’après l’aide de l’appli BoostZ. Capture réelle de l’appli (accueil, version bêta).')}`],
-  ['3-plafond', `${track(2, 150, .03)}${head(K(2), 'dragonball')}
+  ['3-plafond', `${track(2, 150, .03)}${hdr(2)}
     ${title(`10 à la fois,<br><span style="color:${G}">30 avec le Pass.</span>`, 100)}
     ${shot('app-pass.jpg', 585, 1266, [28, 918, 557, 1070], 90, 440, 900, 1, [[34, 1020, 551, 1066]])}
     ${noteTop(70, 760, 450, 290, '<div><div class="h" style="font-size:46px">Sans le Pass</div><div style="margin-top:12px">10&nbsp;alertes allumées en même temps.</div></div>', -2, 32, VSOFT)}
-    ${noteTop(560, 760, 450, 290, '<div><div class="h" style="font-size:46px">Avec le Pass</div><div style="margin-top:12px">Jusqu’à 30&nbsp;alertes allumées en même temps.</div></div>', 2, 32, G)}
-    <div class="abs ui" style="left:70px;top:1100px;width:940px;font-size:32px;line-height:1.35;color:${INK}">Seules les alertes allumées comptent&nbsp;: <span style="color:${G}">une alerte en pause libère sa place.</span> Sans le Pass, Dragon Ball peut être l’un de tes 3&nbsp;jeux au choix, en plus de Magic et Lorcana.</div>
+    ${noteTop(560, 760, 450, 290, '<div><div class="h" style="font-size:46px">Avec le Pass</div><div style="margin-top:12px">Jusqu’à 30&nbsp;alertes allumées en même temps.</div></div>', 2, 32, SUN)}
+    <div class="abs ui" style="left:70px;top:1100px;width:940px;font-size:32px;line-height:1.35;color:${INK}">Seules les alertes allumées comptent&nbsp;: <span style="color:${G}">une alerte en pause libère sa place.</span> Le compte est le même pour tes cartes et tes scellés, tous jeux confondus.</div>
     ${src('L’offre de lancement de BoostZ (14/01/2027). Capture réelle de l’appli (feuille du BoostZ Pass, version bêta).')}`],
-  ['4-cheres', `${track(3, 418, .03)}${head(K(3), 'dragonball')}
+  ['4-cheres', `${track(3, 418, .03)}${hdr(3)}
     ${title(`1. Tes cartes<br><span style="color:${G}">les plus chères.</span>`, 96)}
-    ${priced('bt18-148-gdr', 130, 455, 300, -3, 'Bardock, Commencement de la Légende', 'BT18-148 · God Rare', '791,95&nbsp;€', R_B)}
-    ${priced('bt18-115', 650, 455, 300, 3, 'Piccolo, Fierté des Nameks', 'BT18-115 · commune', '0,04&nbsp;€', R_P)}
-    ${note(70, 1090, 940, 120, 'Même booster, seuil ±10&nbsp;%&nbsp;: un écart d’environ 79&nbsp;€ pour l’une, moins d’un centime pour l’autre.', -1, 30)}
-    ${src(PRIX + ' (850&nbsp;$ et 0,04&nbsp;$ convertis au taux BCE du 15/12). Z01 Dawn of the Z-Legends. Images&nbsp;: TCGplayer (le Piccolo est marqué «&nbsp;SAMPLE&nbsp;» par Bandai).')}`],
-  ['5-vendre', `${track(4, 418, .03)}${head(K(4), 'dragonball')}
+    ${priced('fq-db-bt18-148-gdr-tcgp.jpg', 130, 455, 300, -3, 'Bardock, Commencement de la Légende', 'Dragon Ball · BT18-148 · God Rare', '794,10&nbsp;€', R_B)}
+    ${priced('fq-db-bt18-115-tcgp.jpg', 650, 455, 300, 3, 'Piccolo, Fierté des Nameks', 'Dragon Ball · BT18-115 · commune', '0,04&nbsp;€', R_P)}
+    ${note(70, 1090, 940, 120, 'Même booster, seuil ±10&nbsp;%&nbsp;: un écart d’environ 79&nbsp;€ pour l’une, moins d’un centime pour l’autre.', -1, 30, SUN)}
+    ${src(PRIX + ' (850&nbsp;$ et 0,04&nbsp;$), convertis en euros par l’appli au taux BCE de la veille. Z01 Dawn of the Z-Legends. Images&nbsp;: TCGplayer (le Piccolo est marqué «&nbsp;SAMPLE&nbsp;» par Bandai).')}`],
+  ['5-vendre', `${track(4, 418, .03)}${hdr(4)}
     ${title(`2. Celles que tu<br><span style="color:${G}">comptes vendre.</span>`, 96)}
-    ${priced('bt31-150', 110, 455, 320, -3, 'Vegetto Kaioken SSB, Véritable Pouvoir divin', 'BT31-150 · rare secrète', '355,89&nbsp;€', R_V)}
-    ${noteTop(530, 470, 480, 250, '<div><div class="h" style="font-size:40px">«&nbsp;Hausse seulement&nbsp;»</div><div style="margin-top:12px">Pour une carte à vendre, c’est la hausse que tu guettes.</div></div>', 2, 30, G)}
-    ${noteTop(530, 770, 480, 250, '<div><div class="h" style="font-size:40px">Seuil +20&nbsp;%</div><div style="margin-top:12px">Prévenu si sa cote gagne 20&nbsp;% d’un relevé à l’autre&nbsp;: environ 427&nbsp;€.</div></div>', -2, 30, VSOFT)}
-    ${note(530, 1070, 480, 130, 'Un seul sens, moins d’alertes&nbsp;: celles qui comptent.', 1, 30)}
-    ${src(PRIX + ' (381,98&nbsp;$ convertis au taux BCE du 15/12). UB04 Impact Beyond Dimensions. Image&nbsp;: TCGplayer, version anglaise.')}`],
-  ['6-tour', `${track(5, 150, .03)}${head(K(5), 'dragonball')}
+    ${priced('carte-hyperia-229-max.jpg', 110, 455, 320, -3, 'Max Dingo, Star du karaoké', 'Lorcana · 229/204 · enchantée', '174,90&nbsp;€', R_L)}
+    ${noteTop(530, 470, 480, 250, '<div><div class="h" style="font-size:40px">«&nbsp;Hausse seulement&nbsp;»</div><div style="margin-top:12px">Pour une carte à vendre, c’est la hausse que tu guettes.</div></div>', 2, 30, SUN)}
+    ${noteTop(530, 770, 480, 250, '<div><div class="h" style="font-size:40px">Seuil +20&nbsp;%</div><div style="margin-top:12px">Prévenu si sa cote gagne 20&nbsp;% d’un relevé à l’autre&nbsp;: environ 210&nbsp;€.</div></div>', -2, 30, VSOFT)}
+    ${note(530, 1060, 480, 150, 'Un seul sens, moins d’alertes&nbsp;: celles qui comptent.', 1, 30, SUN)}
+    ${src(PRIX.replace('Cotes', 'Cote').replace('cartes en anglais', 'carte en anglais') + ' (187,21&nbsp;$), converti en euros par l’appli au taux BCE de la veille. Hyperia City. Image&nbsp;: TCGplayer, version anglaise.')}`],
+  ['6-tour', `${track(5, 150, .03)}${hdr(5)}
     ${title(`3. Les autres,<br><span style="color:${G}">chacune son tour.</span>`, 96)}
     ${places(70, 440, 7, 80, 15)}
     <div class="abs ui" style="left:70px;top:560px;width:940px;font-size:28px;color:${VSOFT}">7 allumées, 3 en pause&nbsp;: elles ne comptent pas.</div>
     ${step(650, '↻', 'Mets en pause une alerte qui dort, allume celle d’une carte qui bouge&nbsp;: c’est gratuit.')}
     ${step(810, '★', 'Tes scellés aussi&nbsp;: une boîte de boosters qui a une cote peut avoir son alerte.')}
     ${step(970, '!', 'Une alerte déclenchée reste allumée&nbsp;: elle repartira au prochain gros écart.')}
-    ${src('Fonctionnement d’après l’aide de l’appli BoostZ. La cote d’une carte Dragon Ball suit celle de sa source, en général une fois par jour.')}`],
-  ['7-fin', `${ghosts([[100, 560, 80, -6], [900, 560, 90, 8]])}${track(6, 1230, .35)}${head('FONCTION À LA LOUPE', 'dragonball')}
+    ${src('Fonctionnement d’après l’aide de l’appli BoostZ. Une carte Pokémon est revue au mieux une fois par heure, celle des 7 autres jeux au rythme de sa source, en général une fois par jour.')}`],
+  ['7-fin', `${ghosts([[100, 560, 80, -6], [900, 560, 90, 8]])}${track(6, 1230, .35)}${hdr(0)}
     <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:84px">Ta première alerte,<br>sur quelle carte&nbsp;?<br><span style="color:${G}">Dis-le en commentaire.</span></div>
-    ${back('dragonball', 250, 560, 170, -10, 2)}${back('dragonball', 455, 540, 170, 0, 3)}${back('dragonball', 660, 560, 170, 10, 2)}
+    ${back('pokemon', 250, 560, 170, -10, 2)}${back('magic', 455, 540, 170, 0, 3)}${back('onepiece', 660, 560, 170, 10, 2)}
     ${closing(870)}`],
 ]);
 </script></body></html>

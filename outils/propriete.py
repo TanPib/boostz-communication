@@ -67,7 +67,7 @@ POSTS = {  # date: (IPs, photo credit or '')
  '2027-04-14-2': ('P', 'Images des cartes : TCGdex (éditions françaises).'),
  '2027-04-16-2': ('W', 'Image de la carte : warcraft.wiki.gg.'),
  '2027-04-18-2': ('PLMO', 'Images des cartes : TCGdex (Pokémon, éditions françaises), Ravensburger (Lorcana), Scryfall (Magic, éditions françaises), Bandai (One Piece).'),
- '2027-04-19': ('LDMO', "Images des cartes : TCGplayer (éditions anglaises). Captures de l'appli BoostZ."),
+ '2027-04-19': ('PLDMO', "Images des cartes : TCGplayer (éditions anglaises). Captures de l'appli BoostZ."),
  '2027-04-07-2': ('PMLY', 'Images des cartes : TCGdex (Pokémon), Scryfall (Magic) et Ravensburger (Lorcana), éditions françaises ; Yugipedia (Yu-Gi-Oh!, éditions française et anglaise).'),
  '2027-04-05-2': ('W', ''),
  '2027-03-22-2': ('O', "Photos d'une contrefaçon et d'une vraie carte : CGC Cards (alerte du 08/08/2024)."),
