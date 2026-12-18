@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ fonction sous le capot</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-09-22';
+// Fonction à la loupe (wed. 22/09/2027, 10:00): « Sous le capot », where the app's cards, cotes,
+// shops and photos come from. Copied from fonction-communaute.html (07/09). App-wide (TanPib,
+// 18/12/2026): brand colours, the kicker « BOOSTZ · FONCTION À LA LOUPE · SOUS LE CAPOT ».
+// Every line comes from the app (TanPib/boostz-mobile at b7765cc7, read on 18/12/2026):
+// - the catalogue sources, one per game: legal/MENTIONS-LEGALES.md « Sources de données et
+//   crédits » (TCGdex, Scryfall, YGOPRODeck, OPTCG API, LorcanaJSON and Ravensburger, Bandai's
+//   official Dragon Ball Super Card Game site, Fantasy Flight Games's official Star Wars:
+//   Unlimited site, warcraft.wiki.gg), matched with server/src/services/*.js;
+// - the cote's order: constants/wiki/sousLeCapot.js « dou-vient-le-prix » (your own price wins;
+//   the reference cote, Cardmarket relayed by TCGdex, Scryfall, YGOPRODeck, or TCGplayer relayed
+//   by tcgcsv, optcgapi, YGOPRODeck; the listings in the card's language, CardTrader's entry
+//   price, else the eBay median; else « pas de cote »), ECB rate (« le-taux-de-change »);
+// - « Cote toutes langues »: « cote-dans-sa-langue » and server/src/lib/priceScope.js
+//   (MAX_ASKING_PREMIUM 2, MIN_DISPLACING_SAMPLE 5, the eBay floor only; the guard applies to a
+//   Cardmarket figure: ANCHOR_SOURCES tcgdex, scryfall), mobile constants/languages.js
+//   priceScopeLabel (« Cote FR », « Cote toutes langues »), CardTrader's entry price: the mean of
+//   the 3 cheapest Near Mint listings at close prices (lib/cardtraderView.js entryCaption);
+// - shops: OpenStreetMap, checked against SIRENE (Insee), addresses from the Base Adresse
+//   Nationale (IGN Géoplateforme), brocantes from DataTourisme (MENTIONS-LEGALES.md;
+//   services/venues.js, services/brocantes.js); « dou-viennent-les-lieux »: an address error is
+//   fixed at the source; each place's sheet names its source;
+// - photos: « la-photo-ne-quitte-pas-le-telephone » (recognition sends text and a fingerprint;
+//   the photo goes to Claude, by Anthropic, only when recognition hesitates or to read a graded
+//   slab's label, without its GPS position), and the privacy policy shown in the app
+//   (constants/legal.js, from legal/CONFIDENTIALITE.md): metadata and GPS position removed,
+//   a private storage space (Supabase, Paris, France), opened only by a signed, temporary link
+//   the app receives with the screen; the avatar is a drawing, never a photo.
+// No promise beyond those texts. No capture: the in-app chapter has none either.
+const C = VSOFT;
+const KICK = 'BOOSTZ · FONCTION À LA LOUPE';
+const note = (x, y, w, h, html, r = 0, size = 34, fill = C) => st(x, y, w, h, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 44px;font-size:${size}px;line-height:1.28;color:${DARK}">${html}</div>`, { fill, r, z: 5 });
+const title = (html, size = 90, top = 180) => `<div class="abs h" style="left:70px;top:${top}px;width:940px;font-size:${size}px">${html}</div>`;
+// One game and its catalogue source.
+const gameRow = (y, g, name, source) => `<div class="abs" style="left:70px;top:${y}px;width:940px;display:flex;align-items:center;gap:26px;z-index:5">${emblemDisc(g, 68)}
+  <div class="ui" style="width:330px;font-size:31px">${name}</div><div class="ui" style="flex:1;font-size:29px;color:${C}">${source}</div></div>`;
+const step = (y, n, html, size = 31) => `${disc(70, y, 86, n === '4' ? SUN : C, `<span class="h" style="font-size:50px;color:${DARK}">${n}</span>`, -4)}
+  <div class="abs ui" style="left:190px;top:${y + 4}px;width:820px;font-size:${size}px;line-height:1.3">${html}</div>`;
+const row = (y, label, html, w = 330) => `<div class="abs" style="left:70px;top:${y}px;width:940px;display:flex;align-items:baseline;gap:26px;z-index:5">
+  <div class="h" style="flex:none;width:${w}px;font-size:40px;line-height:1.05;color:${SUN}">${label}</div><div class="ui" style="font-size:30px;line-height:1.3">${html}</div></div>`;
+const N = 7;
+const K = (i) => `${KICK} · ${i}/${N - 2}`;
+carousel([
+  ['1-couverture', `${ghosts([[960, 470, 56, 8]])}${head(`${KICK} · SOUS LE CAPOT`)}
+    ${title(`Tes cartes,<br>tes cotes, tes photos&nbsp;:<br><span style="color:${C}">d’où ça vient&nbsp;?</span>`, 96, 170)}
+    ${back('pokemon', 120, 640, 230, -12, 2)}${back('magic', 320, 610, 230, -4, 3)}${back('onepiece', 530, 610, 230, 4, 3)}${back('starwarsunlimited', 730, 640, 230, 12, 2)}
+    ${note(200, 960, 680, 120, '<div class="h" style="width:100%;text-align:center;font-size:52px">Sous le capot de BoostZ</div>', -2, 52, SUN)}
+    <div class="abs" style="left:70px;top:1220px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1228px;font-size:30px">Swipe →</div>`],
+  ['2-cartes', `${track(1, 1228, .03)}${head(K(1))}
+    ${title(`Les cartes&nbsp;:<br><span style="color:${C}">un catalogue par jeu.</span>`, 88, 160)}
+    ${gameRow(400, 'pokemon', 'Pokémon', 'TCGdex')}
+    ${gameRow(490, 'magic', 'Magic', 'Scryfall')}
+    ${gameRow(580, 'yugioh', 'Yu-Gi-Oh!', 'YGOPRODeck')}
+    ${gameRow(670, 'onepiece', 'One Piece', 'OPTCG API')}
+    ${gameRow(760, 'lorcana', 'Lorcana', 'LorcanaJSON et Ravensburger')}
+    ${gameRow(850, 'dragonball', 'Dragon Ball', 'le site de Bandai')}
+    ${gameRow(940, 'starwarsunlimited', 'Star Wars Unlimited', 'le site de Fantasy Flight Games')}
+    ${gameRow(1030, 'wow', 'Warcraft', 'warcraft.wiki.gg')}
+    <div class="abs ui" style="left:70px;top:1118px;width:940px;font-size:28px;line-height:1.35">Chaque jeu a ses sources, jamais les mêmes&nbsp;: c’est pour ça qu’un jeu est plus complet qu’un autre.</div>
+    ${src('D’après les mentions légales et l’aide de l’appli BoostZ (sources de données et crédits). Emblèmes des jeux dessinés par BoostZ.')}`],
+  ['3-cotes', `${track(2, 150, .03)}${head(K(2))}
+    ${title(`La cote d’une carte&nbsp;:<br><span style="color:${C}">un ordre fixe.</span>`, 88)}
+    ${step(410, '1', 'Ton prix, si tu l’as saisi à la main&nbsp;: il gagne toujours.')}
+    ${step(540, '2', 'La cote de référence&nbsp;: Cardmarket, relayée par TCGdex, Scryfall et YGOPRODeck, ou TCGplayer, relayé par tcgcsv, optcgapi et YGOPRODeck.')}
+    ${step(750, '3', 'Les annonces en vente dans la langue de ta carte&nbsp;: CardTrader d’abord, eBay France sinon.')}
+    ${step(910, '4', 'Rien de tout ça&nbsp;: «&nbsp;pas de cote&nbsp;». BoostZ n’invente jamais un chiffre.')}
+    ${note(70, 1060, 940, 130, 'Un prix en dollars passe en euros au taux du jour de la Banque centrale européenne.', 1, 31, C)}
+    ${src('D’après l’aide de l’appli BoostZ («&nbsp;Sous le capot&nbsp;»). La cote de la langue de ta carte passe devant la cote de référence quand elle tient la comparaison (slide suivante).')}`],
+  ['4-toutes-langues', `${track(3, 1228, .03)}${head(K(3))}
+    ${title(`Ta carte française<br>affiche «&nbsp;Cote<br><span style="color:${C}">toutes langues&nbsp;»&nbsp;?</span>`, 84, 160)}
+    ${row(470, 'Cardmarket', 'pas de cote par langue&nbsp;: sa moyenne mêle toute l’Europe, mais ce sont des ventes.', 230)}
+    ${row(625, 'Cote FR', 'elle vient d’annonces&nbsp;: la moyenne des 3&nbsp;moins chères en parfait état chez CardTrader, sinon la médiane des annonces eBay dont le titre dit «&nbsp;français&nbsp;».', 230)}
+    ${note(70, 860, 940, 190, 'Face à Cardmarket, elle ne passe devant que si elle ne dépasse pas le double et, pour une médiane eBay, repose sur au moins 5&nbsp;annonces.', -1, 32, SUN)}
+    <div class="abs ui" style="left:70px;top:1090px;width:940px;font-size:30px;line-height:1.35">Sinon, «&nbsp;Cote toutes langues&nbsp;», et la fiche dit juste dessous ce qu’elle a écarté, et pourquoi.</div>
+    ${src('D’après l’aide et le code de l’appli BoostZ. Une annonce est un prix demandé, pas un prix payé&nbsp;: sa médiane penche vers le haut.')}`],
+  ['5-boutiques', `${track(4, 150, .03)}${head(K(4))}
+    ${title(`Les boutiques<br><span style="color:${C}">et les brocantes.</span>`, 92)}
+    ${row(430, 'OpenStreetMap', 'l’annuaire libre des boutiques et des lieux de jeu', 360)}
+    ${row(590, 'SIRENE', 'le répertoire de l’Insee&nbsp;: la boutique est-elle toujours en activité&nbsp;?', 360)}
+    ${row(750, 'Base Adresse Nationale', 'l’adresse et le code postal, via la Géoplateforme de l’IGN', 360)}
+    ${row(910, 'DataTourisme', 'les brocantes et les vide-greniers publiés sur data.gouv.fr', 360)}
+    ${note(70, 1070, 940, 140, 'Chaque fiche de lieu affiche sa source. Une adresse fausse se corrige sur OpenStreetMap.', 1, 31, C)}
+    ${src('D’après les mentions légales et l’aide de l’appli BoostZ. ©&nbsp;les contributeurs d’OpenStreetMap, licence ODbL&nbsp;; SIRENE, BAN et DataTourisme&nbsp;: Licence Ouverte (Etalab).')}`],
+  ['6-photos', `${track(5, 1228, .03)}${head(K(5))}
+    ${title(`Et tes photos&nbsp;?`, 100)}
+    ${st(70, 340, 940, 380, `<div style="padding:36px 44px 0"><div class="lab" style="font-size:23px;color:${SUN}">QUAND TU SCANNES UNE CARTE</div>
+      <div class="ui" style="font-size:31px;line-height:1.32;margin-top:14px">Ta photo reste d’abord sur ton téléphone&nbsp;: seuls le texte lu et une empreinte de l’illustration partent.</div>
+      <div class="ui mut" style="font-size:27px;line-height:1.32;margin-top:16px">Elle part à une IA (Claude, d’Anthropic), sans sa position GPS, dans deux cas&nbsp;: la reconnaissance hésite, ou il faut lire l’étiquette d’un boîtier gradé.</div></div>`, { r: -1, z: 4 })}
+    ${st(70, 760, 940, 330, `<div style="padding:36px 44px 0"><div class="lab" style="font-size:23px;color:${SUN}">LES PHOTOS DE TES CARTES</div>
+      <div class="ui" style="font-size:31px;line-height:1.32;margin-top:14px">Sans leurs métadonnées, position GPS comprise, dans un stockage privé, en France.</div>
+      <div class="ui mut" style="font-size:27px;line-height:1.32;margin-top:16px">Elles ne s’ouvrent que par un lien temporaire, que l’appli reçoit avec l’écran qui les montre.</div></div>`, { r: 1, z: 4 })}
+    <div class="abs ui" style="left:70px;top:1118px;width:940px;font-size:29px;line-height:1.35;text-align:center">Ton avatar est un dessin fait dans l’appli&nbsp;: <span style="color:${C}">jamais une&nbsp;photo.</span></div>
+    ${src('D’après l’aide de l’appli BoostZ et sa politique de confidentialité.')}`],
+  ['7-fin', `${ghosts([[100, 560, 80, -6], [900, 560, 90, 8]])}${track(6, 1230, .35)}${head(KICK)}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:84px">Une question<br>sur tes données&nbsp;?<br><span style="color:${C}">Pose-la en commentaire.</span></div>
+    ${back('lorcana', 250, 560, 170, -10, 2)}${back('yugioh', 455, 540, 170, 0, 3)}${back('dragonball', 660, 560, 170, 10, 2)}
+    ${closing(870)}`],
+]);
+</script></body></html>

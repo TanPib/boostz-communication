@@ -119,15 +119,14 @@ const HOOKS = {
     ${card('assets/qz-swu-revan-lof017-en.png', 50, 690, 450, -8, 2, { h: 323 })}${card('assets/qz-swu-han-sor267-en.png', 580, 690, 450, 8, 2, { h: 323, over: qzMask([[24.6, 5.4, 11.6, 4.8, 12], [46.4, 76.6, 49, 12, 16]]) })}${card('assets/qz-swu-lando-law784-sho-fr.png', 250, 820, 580, -1, 4, { h: 416, over: qzMask([[46.4, 82.4, 3.4, 6.2, 18]]) })}
     <div class="abs pop" style="left:760px;top:1150px;width:190px;height:190px;border-radius:50%;background:${GAMES.starwarsunlimited[1]};border:7px solid ${INK};box-shadow:12px 12px 0 ${SHADOW};display:flex;align-items:center;justify-content:center;z-index:6"><span class="h" style="font-size:130px;color:${DARK}">?</span></div>
     ${price(200, 1350, 560, '5 questions', GAMES.starwarsunlimited[1], -3, 76)}${mark}`,
-  // Fonction à la loupe, la cote par langue (19/03/2027, 18:00, fonction-cote-langue-reel.html):
-  // the French and English Mélofée-ex de Lilie 184/159 and their two cotes of 17/12/2026,
-  // dated and sourced on the hook (it becomes the Reel's cover; control, 17/12/2026).
-  // Fonction à la loupe, la progression (29/04/2027, 18:00, fonction-progression-reel.html): three
-  // cards of Flammes Obsidiennes (TCGdex, French) and its real official count, no example figure.
-  'progression': `${kick('FONCTION À LA LOUPE · POKÉMON', GAMES.pokemon[1])}${big(330, 'Ton set,<br><span style="color:' + GAMES.pokemon[1] + '">il t’en manque combien&nbsp;?</span>', 100)}
-    ${card('assets/prog-sv03-164.png', 90, 700, 360, -8, 3, { h: 495, attrs: 'data-pop="1.06"' })}${card('assets/prog-sv03-134.png', 630, 700, 360, 8, 3, { h: 495, attrs: 'data-pop="1.06"' })}${card('assets/prog-sv03-125.png', 340, 660, 400, 0, 4, { h: 550, attrs: 'data-pop="1.06"' })}
-    ${price(190, 1290, 700, '197 cartes officielles', GAMES.pokemon[1], -2, 62)}
-    <div class="abs" style="left:90px;right:90px;top:1500px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.5)">Flammes Obsidiennes (Écarlate et Violet)&nbsp;: 230&nbsp;cartes avec les secrètes.<br>Images&nbsp;: TCGdex.</div>`,
+  // Fonction à la loupe, la progression (29/04/2027, 18:00, fonction-progression-reel.html), redone
+  // on 18/12/2026 « en version appli »: the brand's kicker and violet, cards of two games (Pokémon
+  // Dracaufeu-ex 125/197, TCGdex; Lorcana Mickey Mouse 023/204, Ravensburger) and a Dragon Ball card
+  // back, and the real reward range (100 to 500 Boosties, sets of 30 official cards or more).
+  'progression': `<div class="abs lab" style="left:0;top:270px;width:1080px;text-align:center;font-size:24px;letter-spacing:5px;color:${VSOFT}">BOOSTZ · FONCTION À LA LOUPE · LA PROGRESSION</div>${big(345, 'Ton set,<br><span style="color:' + VSOFT + '">il t’en manque combien&nbsp;?</span>', 100)}
+    ${back('dragonball', 90, 755, 340, -9, 3, 'data-pop="1.06"')}${card('assets/carte-hyperia-023-mickey-fr.jpg', 640, 735, 350, 8, 3, { h: 488, attrs: 'data-pop="1.06"' })}${card('assets/prog-sv03-125.png', 340, 695, 400, 0, 4, { h: 550, attrs: 'data-pop="1.06"' })}
+    ${price(150, 1315, 780, '100 à 500 Boosties', SUN, -2, 62)}
+    <div class="abs" style="left:90px;right:90px;top:1520px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.5)">Par extension complétée, dans les 8&nbsp;jeux (dès 30&nbsp;cartes officielles).<br>Images&nbsp;: TCGdex et Ravensburger.</div>`,
   // Pub BoostZ, avant d'échanger (25/04/2027, 18:00, pub-avant-echanger-reel.html): the lopsided trade
   // of the Reel's first scene, with the app's cotes of 17/12/2026 and the scale's verdict.
   'pub-echanger': `${kick('AVANT D’ÉCHANGER', PINK)}${big(330, 'Regarde la cote<br><span class="grad">des deux côtés.</span>', 104)}
@@ -135,11 +134,15 @@ const HOOKS = {
     ${price(110, 1200, 380, '64,93 €', GAMES.lorcana[1], -3, 72)}${price(590, 1200, 380, '14,81 €', INK, 3, 72)}
     ${price(190, 1390, 700, 'Il manque 40,38 €', '#F0899A', -2, 64)}
     <div class="abs" style="left:90px;right:90px;top:1590px;text-align:center;font-family:Exo;font-size:22px;line-height:1.4;color:rgba(255,255,255,.5)">Cotes de l’appli BoostZ le 17/12/2026 (TCGplayer, cartes anglaises)&nbsp;: 69,50&nbsp;$ au taux BCE du 16/12, 15,90&nbsp;$ au taux du 15/12, date de sa&nbsp;cote. Verdict d’après la balance de&nbsp;l’appli.</div>`,
-  'cote-langue': `${kick('FONCTION À LA LOUPE · POKÉMON', GAMES.pokemon[1])}${big(330, 'La même carte,<br><span style="color:' + GAMES.pokemon[1] + '">pas le même prix.</span>', 100)}
-    ${card('assets/jt-184-melofee-lilie-fr.png', 90, 640, 420, -5, 3, { h: 578, attrs: 'data-pop="1.06"' })}${card('assets/jt-184-melofee-lilie-en.png', 570, 680, 420, 5, 3, { h: 578, attrs: 'data-pop="1.06"' })}
-    ${price(70, 1250, 440, '<img src="assets/drapeau-fr.svg" style="width:70px;height:48px;border-radius:6px;border:4px solid ' + INK + ';margin-right:22px">155,66 €', GAMES.pokemon[1], -3, 70)}
-    ${price(570, 1290, 440, '<img src="assets/drapeau-en.svg" style="width:70px;height:48px;border-radius:6px;border:4px solid ' + INK + ';margin-right:22px">75,36 €', INK, 3, 70)}
-    <div class="abs" style="left:70px;right:70px;top:1484px;text-align:center;font-family:Exo;font-size:23px;line-height:1.35;color:rgba(255,255,255,.5)">Cotes de l’appli BoostZ au 17/12/2026&nbsp;:<br>FR, médiane des prix demandés sur eBay&nbsp;France&nbsp;; EN, TCGplayer converti en&nbsp;euros.</div>${mark}`,
+  // Fonction à la loupe, la cote par langue (19/03/2027, 18:00, fonction-cote-langue-reel.html),
+  // redone « en version appli » on 18/12/2026: three French cards of three games (Scryfall, TCGdex,
+  // Ravensburger) and the three labels the sheet writes (mobile constants/languages.js,
+  // priceScopeLabel). No price on the hook, so nothing on the cover ages.
+  'cote-langue': `<div class="abs lab" style="left:0;top:290px;width:1080px;text-align:center;font-size:24px;letter-spacing:5px;color:${VSOFT}">BOOSTZ · FONCTION À LA LOUPE · LA COTE PAR LANGUE</div>${big(360, 'Ta carte a une langue.<br><span style="color:' + VSOFT + '">Sa cote aussi.</span>', 92)}
+    ${card('assets/fcl-smaug-hobbit-110-fr.jpg', 90, 660, 300, -8, 2, { h: 418, attrs: 'data-pop="1.06"' })}${card('assets/fcl-bambi-lorcana-209-fr.jpg', 690, 660, 300, 8, 2, { h: 418, attrs: 'data-pop="1.06"' })}${card('assets/jt-184-melofee-lilie-fr.png', 375, 620, 330, 0, 3, { h: 454, attrs: 'data-pop="1.06"' })}
+    ${price(70, 1150, 430, '«&nbsp;Cote FR&nbsp;»', SUN, -3, 56)}${price(580, 1150, 430, '«&nbsp;Cote EN&nbsp;»', INK, 3, 56)}
+    ${price(150, 1340, 780, '«&nbsp;Cote toutes langues&nbsp;»', VSOFT, -1, 56)}
+    <div class="abs" style="left:90px;right:90px;top:1540px;text-align:center;font-family:Exo;font-size:22px;line-height:1.4;color:rgba(255,255,255,.5)">Les mentions de la fiche d’une carte dans l’appli BoostZ. Cartes françaises&nbsp;: Smaug le magnifique (Magic), Mélofée-ex de Lilie (Pokémon), Bambi (Lorcana). Images&nbsp;: Scryfall, TCGdex, Ravensburger.</div>`,
   // Zoom mystère n° 11, Tortank (23/03/2027, 18:00, zoom-mystere-tortank-base-reel.html): the Légende
   // step of the Reel, same photo, zoom (4.2) and point (.748, .39), on a 500 px frame (inner 484 x 682).
   'zoom-tortank': `${kick('ZOOM MYSTÈRE · ÉPISODE 11', GAMES.pokemon[1])}${big(330, 'Tu la trouves<br><span style="color:' + GAMES.pokemon[1] + '">à quelle étape&nbsp;?</span>', 108)}
@@ -530,6 +533,41 @@ const HOOKS = {
     ${price(330, 1150, 420, '32,70 €', GAMES.wow[1], 3, 84)}
     <div class="abs mut" style="left:0;top:1370px;width:1080px;text-align:center;font-weight:600;font-size:34px">Prince Kael’thas Sunstrider · carte anglaise de 2008</div>
     <div class="abs" style="left:60px;right:60px;top:1428px;text-align:center;font-family:Exo;font-size:25px;color:rgba(255,255,255,.5)">Cote BoostZ du 17/12/2026&nbsp;: 35&nbsp;$ TCGplayer convertis au taux BCE du&nbsp;16/12</div>${mark}`,
+  // Fonction à la loupe, le scan (16/07/2027, 18:00, fonction-scan-reel.html): app-wide (TanPib,
+  // 18/12/2026: never one TCG), brand violet; the Reel's Winnie l'Ourson (Fabuleux 227/204, French scan)
+  // inside the viewfinder's four white corners, as the drawn viewfinder of the Reel.
+  'fonctionscan': `${kick('BOOSTZ · FONCTION À LA LOUPE · LE SCAN')}${big(330, 'Ta carte,<br><span style="color:' + VSOFT + '">en une photo.</span>', 112)}
+    <div class="abs pop" style="left:290px;top:600px;width:500px;height:698px;transform:rotate(-1.5deg)">
+      <div style="position:absolute;left:24px;top:24px;width:452px;height:650px;border-radius:22px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW}"><img src="assets/zm-lor-winnie-227-fr.jpg" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+      ${[['top', 'left', 0, 0], ['top', 'right', 430, 0], ['bottom', 'left', 0, 628], ['bottom', 'right', 430, 628]].map(([v, h, x, y]) => `<div style="position:absolute;left:${x}px;top:${y}px;width:70px;height:70px;border-${v}:10px solid #fff;border-${h}:10px solid #fff;border-${v}-${h}-radius:22px;filter:drop-shadow(6px 6px 0 ${SHADOW})"></div>`).join('')}</div>
+    ${price(240, 1340, 600, 'Gratuit, sans quota', VSOFT, -2, 60)}${mark}`,
+  // Fonction à la loupe, le Marché (16/08/2027, 18:00, fonction-marche-reel.html): app-wide (TanPib,
+  // 18/12/2026: never one TCG), brand violet; the real Marché capture (release notes of 05/09/2026).
+  'fonctionmarche': `${kick('BOOSTZ · FONCTION À LA LOUPE · LE MARCHÉ')}${big(350, 'Elle se vend combien,<br><span style="color:' + VSOFT + '">ta carte ?</span>', 96)}
+    <div class="abs pop" style="left:160px;top:640px;width:760px;height:722px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-1.5deg);background:#0B0812"><img src="shots/app-marche-annonces.jpg" style="position:absolute;left:-17.7px;top:-103.1px;width:795.3px;max-width:none"></div>
+    ${price(200, 1290, 680, 'Les vraies annonces', SUN, 2, 64)}${mark}
+    <div class="abs" style="left:70px;right:70px;top:1648px;text-align:center;font-family:Exo;font-size:24px;color:rgba(255,255,255,.5)">Capture réelle de l’appli BoostZ (bêta, septembre 2026), annonces eBay France</div>`,
+  // Fonction à la loupe, l'aide dans l'appli (05/03/2027, 18:00, fonction-aide-reel.html): the real
+  // capture of the guide's five blocks (release note of 10/09/2026, count line cropped out) and the
+  // number of answers counted in constants/wiki on 18/12/2026.
+  'fonction-aide': `${kick('BOOSTZ · FONCTION À LA LOUPE · L’AIDE', VSOFT)}${big(370, 'Une question&nbsp;?<br><span style="color:' + VSOFT + '">La réponse<br>est dans l’appli.</span>', 96)}
+    <div class="abs pop" style="left:420px;top:730px;width:560px;height:${Math.round(674 * 560 / 500)}px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(1.5deg);background:#0B0812"><img src="shots/app-aide-accueil.jpg" style="position:absolute;left:${-20 * 560 / 500}px;top:${-196 * 560 / 500}px;width:${540 * 560 / 500}px;max-width:none"></div>
+    ${price(80, 990, 380, '487 réponses', SUN, -4, 54)}
+    <div class="abs" style="left:90px;top:1200px;width:320px;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.5)">Profil, «&nbsp;Questions fréquentes&nbsp;». Capture réelle de l’appli (version bêta), réponses comptées le 18/12/2026.</div>${mark}`,
+  // Fonction à la loupe, la bonne impression (02/02/2027, 18:00, fonction-impressions-reel.html):
+  // app-wide (TanPib, 18/12/2026), brand violet; the same Spectre hypnotiseur in Revised (English,
+  // white border) and Foreign Black Border (French, black border), the app's cotes of 18/12/2026.
+  'fonction-impressions': `<div class="abs lab" style="left:0;top:270px;width:1080px;text-align:center;font-size:24px;letter-spacing:5px;color:${VSOFT}">BOOSTZ · FONCTION À LA LOUPE · LA BONNE IMPRESSION</div>${big(340, 'La même carte,<br><span style="color:' + VSOFT + '">pas la même cote.</span>', 100)}
+    ${card('assets/imp-spectre-3ed-115.png', 130, 610, 370, -5, 3, { h: Math.round(370 * 1040 / 745), attrs: 'data-pop="1.06"' })}${card('assets/imp-spectre-fbb-115.png', 580, 610, 370, 5, 3, { h: Math.round(370 * 1040 / 745), attrs: 'data-pop="1.06"' })}
+    ${price(125, 1170, 380, '6,35 €', INK, -3, 76)}${price(575, 1170, 380, '44,70 €', SUN, 3, 76)}
+    <div class="abs" style="left:70px;right:70px;top:1380px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.5)">Spectre hypnotiseur&nbsp;: Révisée (anglais) et Foreign Black Border (français).<br>Cotes de l’appli BoostZ, Cardmarket via Scryfall, 18/12/2026</div>${mark}`,
+  // Fonction à la loupe, l'échange (13/02/2027, fonction-echange-reel.html, redone « en version
+  // appli » on 18/12/2026): three games on the scale, the app's cotes of 18/12/2026.
+  'fonction-echange-appli': `${kick('BOOSTZ · FONCTION À LA LOUPE · L’ÉCHANGE')}${big(340, 'Cet échange,<br><span style="color:' + VSOFT + '">il est équilibré&nbsp;?</span>', 100)}
+    ${card('assets/ech-bardock-bt27-095-tcgp.jpg', 90, 650, 400, -5, 3, { h: Math.round(400 * 1000 / 715), attrs: 'data-pop="1.06"' })}
+    ${card('assets/ech-faille-rtr-35.png', 560, 640, 220, 4, 4, { h: Math.round(220 * 1040 / 745), attrs: 'data-pop="1.06"' })}${card('assets/ech-tremaine-211.jpg', 760, 700, 220, -3, 4, { h: Math.round(220 * 2048 / 1468), attrs: 'data-pop="1.06"' })}
+    ${price(200, 1260, 680, 'Équilibrée · +0,56 €', DONE, -2, 62)}
+    <div class="abs" style="left:70px;right:70px;top:1430px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.5)">Bardock (Dragon Ball), Faille cyclonique (Magic), Madame de Trémaine (Lorcana).<br>Cotes de l’appli BoostZ, 18/12/2026</div>${mark}`,
   // Fonction à la loupe, les Boosties (22/05/2027, 18:00, fonction-boosties-reel.html): the app's
   // Boosties coin (components/icons.js) and the real Missions capture.
   'fonctionboosties': `${kick('FONCTION À LA LOUPE · LES BOOSTIES', SUN)}${big(330, 'Les Boosties,<br><span style="color:' + SUN + '">la monnaie de BoostZ.</span>', 84)}
