@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ quiz Star Wars Unlimited 2</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-05-27';
+// « Le quiz TCG » (type 37), Star Wars Unlimited n° 2, thu. 27/05/2027 18:00, copied
+// from quiz-dragonball-reel.html (01/05): portrait unit cards this time (the first
+// SWU quiz, 10/03, used landscape leaders and bases). The theme: the saga in cards,
+// one film or series behind each card. None of the questions of the first SWU quiz
+// (the deck of 50, Base Echo's 30 HP, the Showcase, Lando's 6 resources, Dark
+// Revan's set). Answers, checked on 18/12/2026:
+//  1. « Han Solo - Ours Mal-Léché Prétentieux », Icons 2027 Edition 161 (the app's
+//     catalogue, the official card data): Han in his Hoth gear, as in The Empire
+//     Strikes Back (1980). The name is masked; the subtitle stays.
+//  2. « Rancor de Boba Fett - Créature Aux Émotions Complexes », Cendres de l'Empire
+//     179, Legendary (catalogue): the Hutt twins give Boba Fett a rancor in The Book
+//     of Boba Fett, chapter 3 (starwars.com, databank « rancor keeper » and the chapter
+//     3 story gallery). The name is masked.
+//  3. « Clone de la Bête de Zillo - Expérience De L'Empereur », Mondes Natals 65: the
+//     Zillo Beast first appears in The Clone Wars, season 2, episodes 18 and 19
+//     (starwars.com databank « Zillo Beast »); Palpatine has it cloned, and a clone is
+//     held at Mount Tantiss in The Bad Batch, season 3, where Omega frees it
+//     (starwars.com « Zillo Beast 101 », « Flash Strike » and « The Cavalry Has
+//     Arrived » Declassified; control 18/12: it never hunts Clone Force 99).
+//  4. « Chasseur TIE/ln », Icons 2027 Edition 178: « SPATIALE » printed at the top
+//     (masked); a unit attacks only units of its own arena, or the base
+//     (Comprehensive Rules, Fantasy Flight Games).
+//  5. « Module de Course de Sebulba - Prend La Tête », Sans Foi Ni Loi 176: the Boonta
+//     Eve podrace of The Phantom Menace (1999), won by Anakin (starwars.com).
+// Cards: the official French images of starwarsunlimited.com (716 x 1000), fetched
+// with the Image workflow on 18/12/2026. None of them in a post from 15/04 to
+// 08/07/2027 (grep of PLANNING.md and the captions: the 04/05 Star Wars Day, the
+// 19/05 Dark Vador, the 26/05 rarities, the 02/06 Grogu are other cards).
+// Music: Mixkit n° 190, from 0 s.
+const GAME = 'starwarsunlimited', EPISODE = 'Quiz n° 2', C = GAMES[GAME][1];
+const IMG = {
+  han: 'assets/qs2-han-ic27-161.png', rancor: 'assets/qs2-rancor-ash-179.png', zillo: 'assets/qs2-zillo-hmw-065.png',
+  tie: 'assets/qs2-tie-ic27-178.png', sebulba: 'assets/qs2-sebulba-law-176.png',
+};
+// Masks over the clue, in % of the card: [left, top, width, height, font px].
+const MASK = {
+  han: [[36, 6.2, 56, 5.4, 26]],      // « HAN SOLO »
+  rancor: [[33, 6.2, 62, 5.4, 26]],   // « RANCOR DE BOBA FETT »
+  tie: [[50, 2.4, 36, 4.4, 20]],      // « SPATIALE »
+};
+const SRC_LINE = 'Réponses vérifiées le 18/12/2026&nbsp;: données officielles des cartes, règles de Fantasy Flight Games, starwars.com. Images&nbsp;: starwarsunlimited.com (cartes françaises). Star&nbsp;Wars&nbsp;: ©&nbsp;&amp;&nbsp;™&nbsp;Lucasfilm Ltd.';
+// [scan, kind, question, [three answers], index of the right one, full answer, mask or null]
+const Q = [
+  [IMG.han, 'QUI EST-CE ?', 'Sur sa carte, qui est l’«&nbsp;Ours <span style="white-space:nowrap">mal-léché</span> prétentieux&nbsp;»&nbsp;?', ['Han Solo', 'Chewbacca', 'Lando Calrissian'], 0,
+    'Han Solo, en tenue de Hoth, comme dans L’Empire contre-attaque (1980).', MASK.han],
+  [IMG.rancor, 'À QUI ?', 'Ce rancor «&nbsp;aux émotions complexes&nbsp;» appartient à…', ['Jabba le Hutt', 'Boba Fett', 'Bossk'], 1,
+    'Boba Fett&nbsp;: les jumeaux Hutt le lui offrent dans Le Livre de Boba&nbsp;Fett.', MASK.rancor],
+  [IMG.zillo, 'QUELLE SÉRIE ?', 'La Bête de Zillo apparaît d’abord dans quelle&nbsp;série&nbsp;?', ['Andor', 'The Mandalorian', 'The Clone Wars'], 2,
+    'The Clone Wars (saison&nbsp;2). Un clone, voulu par l’Empereur, apparaît dans The Bad&nbsp;Batch (saison&nbsp;3).', null],
+  [IMG.tie, 'QUELLE ARÈNE ?', 'Ce chasseur TIE se bat dans quelle&nbsp;arène&nbsp;?', ['Spatiale', 'Terrestre', 'Les deux'], 0,
+    'Spatiale, c’est écrit en haut&nbsp;: il n’attaque que les unités spatiales, ou la&nbsp;base.', MASK.tie],
+  [IMG.sebulba, 'QUEL FILM ?', 'Ce module de course fonce dans quel&nbsp;film&nbsp;?', ['Le Retour du Jedi', 'La Menace fantôme', 'L’Attaque des clones'], 1,
+    'La Menace fantôme (1999)&nbsp;: la course de modules de Tatooine, gagnée par&nbsp;Anakin.', null],
+];
+const SOURCE = SRC_LINE;
+// Timing (slow enough to read, asked twice): 2.6 s of title, then QD s a
+// question: question and answers by +1.0, 3-2-1 from +1.7 (0.8 s each),
+// the answer at +4.2, the next question at +QD.
+const S0 = 2.6, QD = 6.6, END = S0 + Q.length * QD;
+const CW = 480, CH = Math.round(CW * 1.396), CX = 540 - CW / 2, CY = 380;
+const OY = CY + CH + 52, OH = 104, OG = 22;
+const quiz = ([img, kind, text, answers, right, full, mask, ring], k) => {
+  const s = S0 + k * QD, o = s + QD - .45, rev = s + 4.2;
+  // The mask is already opaque when its card lands (control, 18/12/2026: faded in with
+  // the card, it let « HAN SOLO » and « RANCOR DE BOBA FETT » show for 0.2 s).
+  const over = (mask || []).map((m) => `<div ${A(s - .7, rev, 0, 'fade')} style="position:absolute;left:${m[0]}%;top:${m[1]}%;width:${m[2]}%;height:${m[3]}%;background:${DARK};border:3px solid ${C};border-radius:8px;display:flex;align-items:center;justify-content:center"><span class="h" style="font-size:${m[4]}px;color:${C}">?</span></div>`).join('')
+    // A ring on the clue the answer explains (the copyright line), shown with the answer.
+    + (ring || []).map((m) => `<div ${A(rev, o, 0, 'fade')} style="position:absolute;left:${m[0]}%;top:${m[1]}%;width:${m[2]}%;height:${m[3]}%;border:7px solid ${C};border-radius:50%;box-shadow:0 0 0 4px ${SHADOW}"></div>`).join('');
+  return `<div class="abs lab" style="left:70px;top:178px;font-size:28px;color:${C}" ${A(s, o, 0, 'fade')}>QUESTION ${k + 1}/5 · ${kind}</div>
+  <div class="abs h" style="left:70px;top:226px;width:940px;font-size:62px;line-height:1.08" ${A(s + .05, o, 0, 'rise')}>${text}</div>
+  ${card(img, CX, CY, CW, k % 2 ? 2 : -2, 3, { h: CH, attrs: A(s + .15, o, k % 2 ? 2 : -2), over })}
+  ${answers.map((a, j) => {
+    const y = OY + j * (OH + OG), ok = j === right;
+    const box = (fill, ink, letter) => `<div style="display:flex;align-items:center;gap:26px;height:100%;padding:0 34px"><span class="h" style="font-size:46px;color:${letter}">${'ABC'[j]}</span><span class="ui" style="font-size:40px;color:${ink}">${a}</span></div>`;
+    return st(110, y, 860, OH, box(), { r: 0, z: 4, attrs: A(s + .5 + j * .15, ok ? rev + .3 : o, 0, 'rise') })
+      + (ok ? st(110, y, 860, OH, box(0, DARK, DARK), { fill: C, r: -1, z: 5, attrs: A(rev, o, -1) })
+        : `<div class="abs" style="left:100px;top:${y - 10}px;width:890px;height:${OH + 20}px;border-radius:40px;background:rgba(11,8,18,.66);z-index:6" ${A(rev + .1, o, 0, 'fade')}></div>`);
+  }).join('')}
+  <div class="abs ui" style="left:90px;top:${OY + 3 * (OH + OG) + 10}px;width:900px;text-align:center;font-size:30px;line-height:1.3;color:${INK}" ${A(rev + .3, o, 0, 'rise')}>${full}</div>
+  ${[3, 2, 1].map((n, i) => `<div class="abs" style="left:${CX + CW - 100}px;top:${CY + 20}px;z-index:8" ${A(s + 1.7 + i * .8, s + 2.45 + i * .8, 0)}><div style="width:170px;height:170px;border-radius:50%;background:${C};border:7px solid ${INK};box-shadow:12px 12px 0 ${SHADOW};display:flex;align-items:center;justify-content:center"><span class="h" style="font-size:104px;color:${DARK}">${n}</span></div></div>`).join('')}`;
+};
+// The ghosts drift right 5 px/s: by the end screen the left one would cross
+// « Dis-le en commentaire » (seen in control, 16/12), so they leave at END.
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[70, 760, 70, -8], [945, 900, 64, 7]])}</div>${head('LE QUIZ TCG', GAME, EPISODE)}
+  <div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(0, S0 - .1, 0, 'fade')}>
+    <div class="abs h" style="left:0;top:430px;width:1080px;text-align:center;font-size:110px">Le quiz<br><span style="color:${C}">Star Wars<br>Unlimited</span></div>
+    <div class="abs ui" style="left:0;top:820px;width:1080px;text-align:center;font-size:46px;color:${INK}">La saga en cartes&nbsp;: 5&nbsp;questions.</div>
+    ${back(GAME, 330, 950, 190, -10, 2)}${back(GAME, 560, 930, 190, 8, 2)}
+  </div>
+  ${Q.map(quiz).join('')}
+  <div class="abs src" style="left:70px;right:70px;bottom:185px;text-align:center;font-size:23px;color:rgba(255,255,255,.5)" ${A(.3, END, 0, 'fade')}>${SOURCE}</div>
+  <div class="abs h" style="left:0;top:500px;width:1080px;text-align:center;font-size:110px" ${A(END + .1, null, 0, 'rise')}>Ton score<br><span style="color:${C}">sur 5 ?</span></div>
+  <div class="abs ui" style="left:0;top:800px;width:1080px;text-align:center;font-size:44px;color:${VSOFT}" ${A(END + .6, null, 0, 'rise')}>Dis-le en commentaire</div>
+  <div class="abs ui mut" style="left:0;top:880px;width:1080px;text-align:center;font-size:36px" ${A(END + .9, null, 0, 'rise')}>Et retrouve tes cartes Star Wars Unlimited dans BoostZ.</div>
+  <div ${A(END + 1.3, null, 0, 'fade')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(1100)}</div>
+  ${reelPath('M-20 1830 C160 1780 300 1890 520 1840 S860 1760 1100 1820')}`, END + 4.5);
+</script></body></html>

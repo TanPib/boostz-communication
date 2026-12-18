@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ quiz des 8 TCG</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-05-13';
+// « Le quiz TCG » (type 37), the 8 games, thu. 13/05/2027 18:00, copied from
+// quiz-dragonball-reel.html (01/05): one question per game instead of five on
+// one game, each in its game's colour (the frame stays yellow, several games).
+// The theme: one basic rule per game, « Tu connais les règles des 8 TCG ? ».
+// None of these questions was asked in the eight earlier quizzes (grep of the
+// quiz-*-reel.html pages, 18/12/2026: the deck of 50 in Star Wars Unlimited and
+// Dragon Ball, the 8 Life cards, the 8 000 LP and the 3 copies of Yu-Gi-Oh!,
+// the 2 inks of Lorcana, Upper Deck as the WoW publisher are left out).
+// Answers, checked on 18/12/2026 in the official rules:
+//  1. Pokémon: 6 Prize cards set aside face down; take them all to win (the
+//     official French rulebook on pokemon.com, « cartes Récompense »; Poképédia).
+//  2. Magic: « There are five colors in the Magic game: white, blue, black, red,
+//     and green » (Comprehensive Rules 105.1, Wizards of the Coast). Orange is not one.
+//  3. Yu-Gi-Oh!: « The Deck must be 40 to 60 cards » (Konami Official Rulebook
+//     v10); the Extra Deck is counted apart.
+//  4. One Piece: « DON!! deck: A deck made of exactly 10 DON!! cards » (Bandai,
+//     Official Rule Manual; the play guide: the main deck is 50 cards).
+//  5. Lorcana: « be the first player to gain 20 or more lore » (Ravensburger
+//     quick start; Comprehensive Rules 1.9.2.1).
+//  6. Star Wars Unlimited: at setup, « choose 2 cards from your hand and put them
+//     into play facedown » as resources; later, at most 1 a round, in the regroup
+//     phase (Fantasy Flight Games, Quickstart Rules and Comprehensive Rules).
+//  7. Dragon Ball Super Card Game (Masters): « a maximum of four copies of a card
+//     with the same card number » (Bandai, official tournament regulations and
+//     game FAQ, dbs-cardgame.com). BoostZ catalogues Masters: the card is Masters.
+//  8. World of Warcraft TCG: « Your deck must include at least 60 cards, not
+//     counting your starting hero » (official rulebook; Comprehensive Rules v7.4,
+//     23/07/2013: 60 in Constructed, 30 in Limited).
+// Cards (none of them in a post from 01/04 to 24/06/2027, grep of PLANNING.md and
+// the captions): Brindibou ME03 090 (TCGdex, French), Drakuseth, gueule de flammes
+// FDN 760 (Scryfall, French), Beauté Fantôme et Manoir Hanté (TCGplayer, alt art),
+// Monkey.D.Luffy leader OP13-001 (TCGplayer), Pongo, Sacripant (Ravensburger,
+// French), Le Mandalorien, Sauveteur dévoué (starwarsunlimited.com, French),
+// Hercule, Savior BT30-055 (TCGplayer), High Overlord Saurfang (warcraft.wiki.gg).
+// No mask: no card prints its question's answer.
+const GAME = 'all', EPISODE = 'Une règle par jeu', C = SUN;
+const IMG = {
+  pokemon: 'assets/lxp-brindibou-me03-090.png', magic: 'assets/mana-rouge-drakuseth-fdn760.png',
+  yugioh: 'assets/ygo-lx-ghostbelle.jpg', onepiece: 'assets/cbt-op13-001-luffy-tcgp.jpg',
+  lorcana: 'assets/hm-pongo.jpg', starwarsunlimited: 'assets/pc-swu-ash-mando-std.png',
+  dragonball: 'assets/sp-db-satan-bt30-055-tcgp.jpg', wow: 'assets/lxw-saurfang.png',
+};
+const SOURCE = 'Réponses vérifiées le 18/12/2026 dans les règles officielles (Pokémon, Wizards of the Coast, Konami, Bandai, Ravensburger, Fantasy Flight Games, World of Warcraft TCG v7.4). Images&nbsp;: TCGdex, Scryfall, TCGplayer, Ravensburger, starwarsunlimited.com, warcraft.wiki.gg.';
+// [game, question, [three answers], index of the right one, full answer]
+const Q = [
+  ['pokemon', 'Au début, tu mets de côté combien de cartes Récompense&nbsp;?', ['6', '4', '8'], 0,
+    '6, face cachée&nbsp;: le premier qui les récupère toutes gagne. Ici, Brindibou.'],
+  ['magic', 'Laquelle de ces couleurs n’existe pas dans&nbsp;Magic&nbsp;?', ['Vert', 'Noir', 'Orange'], 2,
+    'L’orange&nbsp;: Magic a 5&nbsp;couleurs, blanc, bleu, noir, rouge et vert. Ici, Drakuseth, en&nbsp;rouge.'],
+  ['yugioh', 'Ton Deck principal compte au moins combien de&nbsp;cartes&nbsp;?', ['20', '40', '60'], 1,
+    '40, et 60 au plus&nbsp;; l’Extra Deck se compte à part. Ici, Beauté Fantôme et Manoir&nbsp;Hanté.'],
+  ['onepiece', 'Ton deck DON!! contient combien de&nbsp;cartes&nbsp;?', ['10', '20', '50'], 0,
+    'Exactement 10, à côté de ton deck de 50&nbsp;cartes. Ici, le Leader Monkey.D.Luffy&nbsp;(OP13).'],
+  ['lorcana', 'Combien de points de lore faut-il pour gagner&nbsp;?', ['10', '25', '20'], 2,
+    '20&nbsp;: le premier à 20&nbsp;points de lore gagne la partie. Ici, Pongo, Sacripant.'],
+  ['starwarsunlimited', 'Au début, combien de cartes de ta main deviennent des ressources&nbsp;?', ['1', '2', '3'], 1,
+    '2, posées face cachée&nbsp;; ensuite, une au plus par manche. Ici, le&nbsp;Mandalorien.'],
+  ['dragonball', 'Combien d’exemplaires d’une même carte, au&nbsp;plus&nbsp;?', ['3', '5', '4'], 2,
+    '4 exemplaires d’un même numéro de carte. Ici, Hercule, Savior (Masters,&nbsp;BT30).'],
+  ['wow', 'Sans ton héros, ton deck compte au moins combien de&nbsp;cartes&nbsp;?', ['60', '40', '100'], 0,
+    '60, et ton héros commence la partie déjà en jeu. Ici, High Overlord&nbsp;Saurfang.'],
+];
+// Timing (slow enough to read, asked twice): 2.6 s of title, then QD s a
+// question: question and answers by +1.0, 3-2-1 from +1.7 (0.8 s each),
+// the answer at +4.2, the next question at +QD.
+const S0 = 2.6, QD = 6.6, END = S0 + Q.length * QD;
+const CW = 480, CH = Math.round(CW * 1.396), CX = 540 - CW / 2, CY = 380;
+const OY = CY + CH + 52, OH = 104, OG = 22;
+const quiz = ([game, text, answers, right, full], k) => {
+  const s = S0 + k * QD, o = s + QD - .45, rev = s + 4.2, GC = GAMES[game][1];
+
+  return `<div class="abs" style="left:70px;top:166px;display:flex;align-items:center;gap:18px" ${A(s, o, 0, 'fade')}>${emblemDisc(game, 52)}<span class="lab" style="font-size:28px;color:${GC}">QUESTION ${k + 1}/8 · ${GAMES[game][0]}</span></div>
+  <div class="abs h" style="left:70px;top:240px;width:940px;font-size:58px;line-height:1.08" ${A(s + .05, o, 0, 'rise')}>${text}</div>
+  ${card(IMG[game], CX, CY + 20, CW, k % 2 ? 2 : -2, 3, { h: CH, attrs: A(s + .15, o, k % 2 ? 2 : -2) })}
+  ${answers.map((a, j) => {
+    const y = OY + 20 + j * (OH + OG), ok = j === right;
+    const box = (fill, ink, letter) => `<div style="display:flex;align-items:center;gap:26px;height:100%;padding:0 34px"><span class="h" style="font-size:46px;color:${letter}">${'ABC'[j]}</span><span class="ui" style="font-size:40px;color:${ink}">${a}</span></div>`;
+    return st(110, y, 860, OH, box(0, INK, GC), { r: 0, z: 4, attrs: A(s + .5 + j * .15, ok ? rev + .3 : o, 0, 'rise') })
+      + (ok ? st(110, y, 860, OH, box(0, DARK, DARK), { fill: GC, r: -1, z: 5, attrs: A(rev, o, -1) })
+        : `<div class="abs" style="left:100px;top:${y - 10}px;width:890px;height:${OH + 20}px;border-radius:40px;background:rgba(11,8,18,.66);z-index:6" ${A(rev + .1, o, 0, 'fade')}></div>`);
+  }).join('')}
+  <div class="abs ui" style="left:90px;top:${OY + 20 + 3 * (OH + OG) + 10}px;width:900px;text-align:center;font-size:30px;line-height:1.3;color:${INK}" ${A(rev + .3, o, 0, 'rise')}>${full}</div>
+  ${[3, 2, 1].map((n, i) => `<div class="abs" style="left:${CX + CW - 100}px;top:${CY + 40}px;z-index:8" ${A(s + 1.7 + i * .8, s + 2.45 + i * .8, 0)}><div style="width:170px;height:170px;border-radius:50%;background:${GC};border:7px solid ${INK};box-shadow:12px 12px 0 ${SHADOW};display:flex;align-items:center;justify-content:center"><span class="h" style="font-size:104px;color:${DARK}">${n}</span></div></div>`).join('')}`;
+};
+// The ghosts drift right 5 px/s: they leave at END, before the end screen.
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[70, 760, 70, -8], [945, 900, 64, 7]])}</div>${head('LE QUIZ TCG', GAME, EPISODE)}
+  <div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(0, S0 - .1, 0, 'fade')}>
+    <div class="abs h" style="left:0;top:470px;width:1080px;text-align:center;font-size:120px">Le quiz<br><span style="color:${C}">des 8 TCG</span></div>
+    <div class="abs ui" style="left:0;top:760px;width:1080px;text-align:center;font-size:46px;color:${INK}">Une règle par jeu&nbsp;: 8&nbsp;questions.</div>
+    <div class="abs" style="left:0;top:880px;width:1080px;display:flex;flex-wrap:wrap;justify-content:center;gap:26px;padding:0 150px">${ALL8.map((g) => emblemDisc(g, 150)).join('')}</div>
+  </div>
+  ${Q.map(quiz).join('')}
+  <div class="abs src" style="left:70px;right:70px;bottom:185px;text-align:center;font-size:23px;color:rgba(255,255,255,.5)" ${A(.3, END, 0, 'fade')}>${SOURCE}</div>
+  <div class="abs h" style="left:0;top:500px;width:1080px;text-align:center;font-size:110px" ${A(END + .1, null, 0, 'rise')}>Ton score<br><span style="color:${C}">sur 8 ?</span></div>
+  <div class="abs ui" style="left:0;top:800px;width:1080px;text-align:center;font-size:44px;color:${VSOFT}" ${A(END + .6, null, 0, 'rise')}>Dis-le en commentaire</div>
+  <div class="abs ui mut" style="left:0;top:880px;width:1080px;text-align:center;font-size:36px" ${A(END + .9, null, 0, 'rise')}>Et retrouve tes cartes des 8 jeux dans BoostZ.</div>
+  <div ${A(END + 1.3, null, 0, 'fade')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(1100)}</div>
+  ${reelPath('M-20 1830 C160 1780 300 1890 520 1840 S860 1760 1100 1820')}`, END + 4.5);
+</script></body></html>

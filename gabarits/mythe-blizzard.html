@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ mythe ou réalité Blizzard</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Mythe ou réalité", Warcraft edition (wed. 02/06/2027, 18:00): « Le JCC World of Warcraft a
+// été fait par Blizzard ». One claim, copied from mythe-peser-boosters.html (02/04/2027).
+// Verdict: myth. Blizzard owns the world and granted the licence; the card game was published
+// by Upper Deck Entertainment, then by Cryptozoic Entertainment. The proof is printed on every
+// card: the copyright line names the publisher next to Blizzard (read on the scans, zoomed 3x:
+// « ©2006 UDC ©2006 Blizzard Entertainment, Inc. », « ©2010 CZE ©2010 Blizzard Entertainment,
+// Inc. », « ©2013 CZE ©2013 Blizzard Entertainment, Inc. »).
+// Facts (warcraft.wiki.gg, pages saved in donnees/pages/: wq-tcg.json, wq-cryptozoic.json,
+// myb-ude.json, myb-hoa.json, myb-hearthstone.json, read on 18/12/2026):
+// - Announced on 18/08/2005: « Upper Deck Entertainment Inks Deal With Blizzard Entertainment
+//   To Bring World Of Warcraft To Trading Card Game Players » (UDE press release, cited by the wiki).
+//   Designed by Mike Hummel, Brian Kibler, Danny Mandel; published by Upper Deck Entertainment
+//   (October 2005 - March 2010), then Cryptozoic Entertainment (March 2010 - August 2013).
+// - Heroes of Azeroth, the first set, publisher Upper Deck Entertainment, out on 25/10/2006, 361 cards.
+// - « In March 2010, they lost the license from Blizzard Entertainment and Cryptozoic
+//   Entertainment announced the acquisition of the game's license on 24 March 2010 »;
+//   Cryptozoic was founded in March 2010; its first set Wrathgate (May 2010). The wiki says
+//   « twelve sets », but its own list of Cryptozoic core sets has eleven, Wrathgate (May 2010)
+//   to Reign of Fire (July 2013), sets 11 to 21 of the game (control, 18/12/2026).
+// - « announced on 23 August 2013 that Set 21, Timewalkers: Reign of Fire would be the last set »
+//   (Blizzard's post of 23/08/2013 on battle.net; Reign of Fire itself came out on 23/07/2013), « a week after the closed beta started for the digital
+//   card game Hearthstone » (closed beta in the Americas on 16/08/2013); Hearthstone released on
+//   11/03/2014 (Windows, macOS).
+// Cards (warcraft.wiki.gg scans, 745 x 1040, English, the game's only edition): Boris Brightbeard,
+// Heroes of Azeroth 1/361 (2006); Thunderhead Hippogryph, Heroes of Azeroth Loot 2/3; Wooly White
+// Rhino, Icecrown 169/220 (2010); Drek'Thar, Frostwolf General, Reign of Fire 99/197 (2013). Not the
+// Spectral Tiger of the 20/04 myth (43 days before), nor the Timewalkers heroes of the 27/04 Reel.
+window.PUB = '2027-06-02';
+const G = 'wow', GC = GAMES.wow[1];
+const IMG = { boris: 'assets/pano-wow-hoa-1.png', hippo: 'assets/qz-wow-hippogryph-loot.png', rhino: 'assets/hcl-rhino-carte.png', drek: 'assets/qz-wow-drekthar-rof.png' };
+const SRC_IMG = 'Images&nbsp;: warcraft.wiki.gg (cartes anglaises). World of Warcraft&nbsp;: ©&nbsp;Blizzard Entertainment.';
+const WIKI = 'warcraft.wiki.gg, «&nbsp;World of Warcraft Trading Card Game&nbsp;»';
+// The copyright line of a scan, zoomed: the crop [x, y, w, h] in scan pixels shown W px wide.
+const LINE = [380, 986, 290, 26];
+const zline = (img, x, y, W, r) => { const [cx, cy, cw, ch] = LINE, k = W / cw; return `<div class="abs" style="left:${x}px;top:${y}px;width:${W}px;height:${Math.round(ch * k)}px;transform:rotate(${r}deg);border:6px solid ${INK};border-radius:18px;overflow:hidden;box-shadow:12px 12px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box">
+  <img src="${img}" style="position:absolute;left:${-cx * k}px;top:${-cy * k}px;width:${745 * k}px;height:${1040 * k}px;max-width:none"></div>`; };
+const ring = (x, y, w, h) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border:6px solid ${GC};border-radius:40%;box-shadow:0 0 0 3px ${SHADOW};z-index:3"></div>`;
+const verdict = (real, x, y, r) => `<div class="abs" style="left:${x}px;top:${y}px;padding:14px 30px;background:${real ? DONE : PINK};border:6px solid ${INK};border-radius:28px;box-shadow:12px 12px 0 ${SHADOW};transform:rotate(${r}deg);z-index:6"><div class="h" style="font-size:66px;color:${DARK};white-space:nowrap;letter-spacing:0">${real ? 'RÉALITÉ' : 'MYTHE'}</div></div>`;
+const box = (x, y, w, h, kick, text, fill = GC, r = 1.5) => st(x, y, w, h, `<div style="padding:24px 30px;color:${DARK}"><div class="lab" style="font-size:20px;letter-spacing:3px">${kick}</div><div class="ui" style="font-size:28px;line-height:1.3;margin-top:10px">${text}</div></div>`, { fill, r, z: 3 });
+// An era slide: the card on the left, its copyright line zoomed under it, the facts on the right.
+const era = (k, kick, title, img, text, boxKick, boxText, source) => `${track(k, 1196, .12)}${head(kick, G, 'Mythe ou réalité ?')}
+    <div class="abs h" style="left:70px;top:170px;width:940px;font-size:76px">${title}</div>
+    ${card(img, 90, 410, 380, -3, 2)}
+    ${zline(img, 70, 1062, 934, -1)}
+    <div class="abs ui" style="left:540px;top:420px;width:470px;font-size:30px;line-height:1.38">${text}</div>
+    ${box(540, 790, 470, 220, boxKick, boxText)}
+    ${src(source)}`;
+
+carousel([
+  ['1-couverture', `${ghosts([[60, 1010, 60, -6], [960, 1020, 60, 8]])}${track(0, 1170, .3)}${head('MYTHE OU RÉALITÉ ?', G, 'Le JCC World of Warcraft')}
+    ${card(IMG.boris, 150, 190, 250, -9, 2)}${card(IMG.rhino, 415, 170, 250, 0, 3)}${card(IMG.drek, 680, 190, 250, 9, 2)}
+    ${disc(450, 520, 180, VIOLET, `<div class="h" style="font-size:120px;color:#fff;line-height:1">?</div>`, -8)}
+    <div class="abs h" style="left:70px;top:740px;width:940px;text-align:center;font-size:68px;line-height:1.08">«&nbsp;Le JCC World of Warcraft<br><span style="color:${GC}">a été fait par Blizzard.&nbsp;»</span></div>
+    <div class="abs mut" style="left:0;top:930px;width:1080px;text-align:center;font-weight:600;font-size:36px">Vrai ou faux&nbsp;? La réponse, sources à l’appui.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ['2-lidee', `${track(1, 1185, .2)}${head('L’IDÉE', G, 'Mythe ou réalité ?')}
+    <div class="abs h" style="left:70px;top:170px;width:940px;font-size:84px">D’où vient<br>cette idée&nbsp;?</div>
+    ${card(IMG.hippo, 90, 410, 380, -4, 2)}
+    <div class="abs ui" style="left:540px;top:420px;width:470px;font-size:31px;line-height:1.38">Le jeu porte le nom du jeu vidéo de <b>Blizzard</b>. Ses cartes loot, comme cet hippogriffe, cachaient un code qui débloquait un objet <b>dans</b> World of Warcraft.</div>
+    ${box(540, 800, 470, 230, 'ET SUR CHAQUE CARTE', 'La mention «&nbsp;©&nbsp;Blizzard Entertainment&nbsp;». Mais elle n’est pas seule…')}
+    ${src(`Sur la photo&nbsp;: Thunderhead Hippogryph, carte loot de Heroes of Azeroth (2006). Source&nbsp;: ${WIKI}, «&nbsp;Loot card&nbsp;». ${SRC_IMG}`)}`],
+  ['3-upper-deck', era(2, '2005 · 2010', 'D’abord,<br><span style="color:' + GC + '">Upper Deck.</span>', IMG.boris,
+    'Le 18/08/2005, <b>Upper Deck Entertainment</b> annonce son accord avec Blizzard. Le premier set, Heroes of Azeroth, sort le <b>25/10/2006</b>&nbsp;: 361&nbsp;cartes.',
+    'EN BAS DE LA CARTE', '«&nbsp;©2006 UDC&nbsp;» (Upper Deck Company), à côté de Blizzard.',
+    `Sources&nbsp;: ${WIKI} (communiqué d’Upper Deck du 18/08/2005) et «&nbsp;Heroes of Azeroth&nbsp;». Sur la photo&nbsp;: Boris Brightbeard, Heroes of Azeroth 1/361. ${SRC_IMG}`)],
+  ['4-cryptozoic', era(3, '2010 · 2013', 'Puis,<br><span style="color:' + GC + '">Cryptozoic.</span>', IMG.rhino,
+    'En mars 2010, Upper Deck perd la licence. <b>Cryptozoic Entertainment</b>, fondée le même mois, la reprend le <b>24/03/2010</b> et publie 11&nbsp;sets, de Wrathgate (2010) à Reign of Fire&nbsp;(2013).',
+    'EN BAS DE LA CARTE', '«&nbsp;©2010 CZE&nbsp;» (Cryptozoic Entertainment), à côté de Blizzard.',
+    `Sources&nbsp;: ${WIKI} et «&nbsp;Cryptozoic Entertainment&nbsp;». Sur la photo&nbsp;: Wooly White Rhino, Icecrown 169/220 (septembre 2010). ${SRC_IMG}`)],
+  ['5-la-fin', era(4, '2013 · LA FIN', 'Et Blizzard&nbsp;?<br><span style="color:' + GC + '">Hearthstone.</span>', IMG.drek,
+    'Le <b>23/08/2013</b>, Blizzard annonce que Reign of Fire, sorti en juillet, sera le dernier set. Une semaine plus tôt, la bêta de <b>Hearthstone</b>, le jeu de cartes numérique de Blizzard, a commencé.',
+    'HEARTHSTONE', 'Sorti le 11/03/2014. Celui-là, oui, Blizzard l’a fait&nbsp;: en numérique.',
+    `Sources&nbsp;: ${WIKI} (annonce de Blizzard du 23/08/2013) et «&nbsp;Hearthstone&nbsp;». Sur la photo&nbsp;: Drek’Thar, Frostwolf General, Reign of Fire 99/197. ${SRC_IMG}`)],
+  ['6-verdict', `${ghosts([[90, 160, 70, -6], [950, 150, 70, 8]])}${track(5, 1225, .3)}${head('LE VERDICT', G, 'Mythe ou réalité ?')}
+    ${verdict(false, 380, 160, -3)}
+    <div class="abs" style="left:90px;top:330px;width:900px;text-align:center;font-weight:600;font-size:36px;line-height:1.36;color:rgba(245,242,251,.88)">Blizzard a prêté son univers et accordé la licence.<br>Le jeu de cartes, lui, a été édité<br>par <b class="ui" style="color:#fff">Upper Deck</b> (2006-2010),<br>puis par <b class="ui" style="color:#fff">Cryptozoic</b> (2010-2013).</div>
+    ${st(95, 680, 890, 120, `<div class="ui" style="display:flex;align-items:center;justify-content:center;height:100%;text-align:center;font-size:30px;padding:0 28px;white-space:nowrap;color:${DARK}">Et toi, tu as connu l’époque Upper Deck ou&nbsp;Cryptozoic&nbsp;?</div>`, { fill: GC, r: -2, z: 3 })}
+    ${closing(890, 96)}`],
+]);
+</script></body></html>
