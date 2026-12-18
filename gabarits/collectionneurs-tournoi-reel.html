@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ types de collectionneurs, en tournoi</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="collectionneurs.js"></script>
+</head><body><script>
+window.PUB = '2027-05-16';
+// "Les types de collectionneurs" (type 28), sun. 16/05/2027 18:00: the tournament
+// episode. Copied from collectionneurs-live-reel.html (22/04), the latest episode,
+// itself on the base rebuilt on 16/12/2026 (commit b52a52c, TanPib: « ultra
+// cheap »): the stage, the rig and the timing are in collectionneurs.js. Three
+// types at a tournament table: the competitor (shuffles at full speed, draws,
+// slams the card on his playmat: « Topdeck ! »), the Sunday player (his deck held
+// by a rubber band, a coffee and a croissant, reads a card with a « ? »: « Je
+// peux jouer ça ? ») and the one who only comes for the promo card (an
+// organiser's hand slides it to him, he hugs it and leaves before round one:
+// « Merci, au revoir ! »). Our own characters and generic cards, no real card,
+// no shop, no organiser, no figure. Several games: yellow (SUN) for the bubbles.
+const toChar = (cx, X, Y) => [(X - (cx - 200 * SC)) / SC, (Y - CTOP) / SC];
+// A small face-down card (our own back, violet with a star), w wide, centred.
+const tBack = (w = 70) => { const h = w * 1.4, s = w / 92;
+  return `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="${10 * s}" fill="#5A3E8C" ${ln('#3E2A66', 4)}/><rect x="${-w / 2 + 12 * s}" y="${-h / 2 + 12 * s}" width="${w - 24 * s}" height="${h - 24 * s}" rx="${6 * s}" fill="none" ${ln('#8C76D6', 4)}/>${star4(0, 0, 18 * s, '#C9A8F0')}`; };
+const tStack = (w, n = 4) => Array.from({ length: n }, (_, i) => `<g transform="translate(${i * 2.5} ${-i * 4})">${tBack(w)}</g>`).join('');
+
+// 1 · The competitor: a sweatband, a riffle shuffle at full speed, he draws the
+// top card, reads it with a smirk and slams it on his playmat: « Topdeck ! ».
+const CP_X = 320, MAT_X = 770;
+const BAND = `<path d="M80 128 Q200 92 320 128 L322 156 Q200 120 78 156 Z" fill="#F0485A" ${ln('#B8303F', 5)}/>`;
+const playmat = (p) => `<g transform="translate(${MAT_X} ${TT + 4})">
+    <path d="M-230 0 L230 0 L196 -50 L-196 -50 Z" fill="#3B2F5C" ${ln(INK, 6)}/>
+    <path d="M-150 -8 L-138 -42 M150 -8 L138 -42 M-40 -10 L-36 -40 L36 -40 L40 -10 Z" fill="none" ${ln('#6A5A94', 4)}/>
+    <g transform="translate(212 -34)"><rect x="-34" y="-58" width="68" height="62" rx="8" fill="#7FB8EE" ${ln('#4F8FCF', 5)}/><path d="M-34 -40 H34" ${ln('#4F8FCF', 5)}/></g></g>`;
+const competiteur = {
+  look: { shirt: C2, hair: 'spiky', extra: BAND }, c: C2, cx: CP_X,
+  name: 'Le *compétiteur*', line: ['Il a révisé *tous les decks*.', 'Même *ceux des autres*.'],
+  bub: ['Topdeck&nbsp;!', 330, 600, 3.0], bubTo: [150, 70],
+  table: (p) => playmat(p),
+  under: (p) => `<g id="${p}dkL">${tStack(66, 3)}</g><g id="${p}dkR">${tStack(66, 3)}</g>
+    ${Array.from({ length: 5 }, (_, i) => `<g id="${p}fc${i}" opacity="0">${tBack(58)}</g>`).join('')}
+    <g id="${p}cd" opacity="0"><g id="${p}cdf"><g id="${p}cbk">${tBack(80)}</g><g id="${p}cfr" opacity="0">${pCard('#F59A8C', '#D9705F', star4(0, -22, 14, '#FFFFFF'), 80)}</g></g></g>`,
+  over: (p) => `${fxBang(p + 'bg', 9, 46, 104)}${fxMark(p + 'mk', '!')}`,
+  act: (p, lt, P) => {
+    // The shuffle, 0.45 to 1.95 s: half a deck in each hand, cards arcing from left to right.
+    const sh = prog(lt, .35, .6) * (1 - prog(lt, 1.9, 2.1));
+    const jig = Math.sin(lt * 26) * 6 * sh;
+    P.L = [mixv(128, 96, sh), mixv(410, 392 + jig, sh)]; P.R = [mixv(272, 304, sh), mixv(410, 392 - jig, sh)]; P.bL = 16; P.bR = 16;
+    if (sh > 0) { P.look = [0, 12]; P.brow = [-4, -12]; P.mouth = [.2, 0, 11]; P.eye = .9; }
+    const merged = lt > 2.0;
+    opa(p + 'dkL', lt < 2.0 || lt > 2.0 ? 1 : 0);
+    tf(p + 'dkL', `translate(${merged ? 200 : P.L[0] + 18} ${(merged ? 360 : P.L[1]) - 18})`);
+    opa(p + 'dkR', merged ? 0 : 1);
+    tf(p + 'dkR', `translate(${P.R[0] - 18} ${P.R[1] - 18})`);
+    for (let i = 0; i < 5; i++) {
+      const k = (lt * 2.6 + i / 5) % 1, on = lt > .5 && lt < 1.9 ? 1 : 0;
+      opa(p + 'fc' + i, on * hump(k, 0, 1) * 1.6);
+      tf(p + 'fc' + i, `translate(${mixv(P.L[0] + 20, P.R[0] - 20, k)} ${mixv(P.L[1], P.R[1], k) - 30 - 46 * Math.sin(Math.PI * k)}) rotate(${-30 + 60 * k})`);
+    }
+    // The merged deck in his left hand; the right hand draws the top card to his face (2.05 to 2.4 s).
+    if (merged) { P.L = [190, 380]; P.bL = 18; }
+    const draw = kf(lt, [[2.05, 0], [2.4, 1, 'back']]);
+    const [mx, my] = toChar(CP_X, MAT_X, TT - 26);
+    const slam = kf(lt, [[2.6, 0], [2.82, 1, 'in']]);
+    let cx = mixv(205, 300, draw), cy = mixv(340, 196, draw);
+    cx = mixv(cx, mx, slam); cy = mixv(cy, my, slam) - Math.sin(Math.PI * slam) * 60;
+    opa(p + 'cd', lt > 2.05 ? 1 : 0);
+    tf(p + 'cd', `translate(${cx} ${cy}) rotate(${mixv(mixv(0, -6, draw), 0, slam)}) scale(${mixv(1, 1.25, slam)} ${mixv(1, .45, EASE.in(slam))})`);
+    opa(p + 'cbk', slam < 1 ? 1 : 0); opa(p + 'cfr', slam >= 1 ? 1 : 0);
+    if (lt > 2.05 && lt < 2.85) { P.R = [cx - 30, cy + 40]; P.bR = 12; }
+    if (lt > 2.1 && lt < 2.6) { P.look = [14, -12]; P.brow = [-6, -12]; P.mouth = [.8, 0, 12]; P.tilt += 4; P.eye = .85; }
+    if (lt > 2.6 && lt < 2.9) { P.rot += 5 * slam; P.look = [16, 8]; }
+    bangAt(p + 'bg', lt, 2.82, mx, my - 10, .5);
+    markAt(p + 'mk', lt, 2.85, 3.5, 330, 40, 12);
+    // The fist pump: right fist up, shaking; eyes shut, big grin, a hop.
+    const pump = prog(lt, 2.95, 3.25);
+    if (lt > 2.85) {
+      P.R = [mixv(cx - 30, 330, pump), mixv(cy + 40, 150 + Math.sin(lt * 18) * 10 * pump, pump)]; P.bR = 14;
+      P.happy = lt > 3.0 && lt < 4.7 ? 1 : 0; P.mouth = [1, .55, 20]; P.blush = 1; P.brow = [6, 0];
+      P.y -= Math.max(0, Math.sin(Math.PI * prog(lt, 3.0, 3.4))) * 40; P.sq += wob(lt, 3.4, .05, 3, 7);
+    }
+  },
+};
+
+// 2 · The Sunday player: his coffee and croissant on the table, his deck held by a
+// red rubber band; the band snaps off, he reads the top card with a « ? »,
+// shrugs, all smiles: « Je peux jouer ça ? ».
+const SP_X = 320;
+const breakfast = (p) => `<g transform="translate(0 ${TT})">
+    <g transform="translate(690 0)"><path d="M-46 -96 L-38 0 L38 0 L46 -96 Z" fill="#F5F2FB" ${ln('#A8A2B8', 5)}/><path d="M46 -76 Q84 -72 80 -44 Q76 -18 42 -22" fill="none" ${ln('#A8A2B8', 9)}/><path d="M-42 -76 H42" ${ln('#B98B55', 10)}/>
+      ${[0, 1, 2].map((i) => `<path id="${p}sm${i}" d="M${-20 + i * 20} -112 q-12 -20 0 -40 q12 -20 0 -40" fill="none" ${ln('rgba(245,242,251,.55)', 7)}/>`).join('')}</g>
+    <g transform="translate(880 0)"><ellipse cx="0" cy="-8" rx="110" ry="20" fill="#F5F2FB" ${ln('#A8A2B8', 5)}/>
+      <path d="M-74 -18 Q-80 -60 -40 -70 Q0 -96 40 -70 Q80 -60 74 -18 Q36 -34 0 -30 Q-36 -34 -74 -18 Z" fill="#F2B04E" ${ln('#C98A2E', 5)}/><path d="M-34 -64 Q-20 -40 -24 -24 M0 -78 Q6 -50 0 -30 M34 -64 Q22 -40 26 -24" fill="none" ${ln('#C98A2E', 5)}/></g></g>`;
+const RBAND = `<rect x="-38" y="-6" width="76" height="14" rx="6" fill="#F0485A" ${ln('#B8303F', 3)}/>`;
+const dimanche = {
+  look: { shirt: C4, hair: 'bun' }, c: C4, cx: SP_X,
+  name: 'Le joueur *du&nbsp;dimanche*', line: ['Son deck tient *avec un élastique*.', 'Il vient *pour l’ambiance*.'],
+  bub: ['Je peux jouer ça&nbsp;?', 330, 600, 2.95], bubTo: [150, 70],
+  table: (p) => breakfast(p),
+  under: (p) => `<g id="${p}dk">${tStack(72, 5)}</g><g id="${p}bd">${RBAND}</g>
+    <g id="${p}cd" opacity="0">${pCard('#9FD3F5', '#5FA7DA', '<path d="M-20 -24 L0 -40 L20 -24 L0 -8 Z" fill="#FFFFFF"/>', 84)}</g>`,
+  over: (p) => `${fxBang(p + 'bg', 7, 30, 70)}${fxMark(p + 'mk', '?')}${fxHearts(p, 3)}`,
+  act: (p, lt, P) => {
+    // The deck up at his chest from 0.4 s, proudly shown.
+    const show = kf(lt, [[.35, 0], [.75, 1, 'back']]);
+    const bx = 200, by = mixv(400, 316, show) + wob(lt, .75, 6, 2.5, 5);
+    tf(p + 'dk', `translate(${bx - 6} ${by + 10})`);
+    P.L = [bx - 44, by + 20]; P.R = [bx + 44, by + 20]; P.bL = 14; P.bR = 14;
+    if (lt < 1.2) { P.look = [0, 8]; P.mouth = [.9, .2, 15]; P.blush = 1; }
+    // The band snaps off at 1.25 s and flies up and away; he flinches.
+    const snap = prog(lt, 1.25, 1.85);
+    opa(p + 'bd', snap < 1 ? 1 - snap * snap : 0);
+    tf(p + 'bd', `translate(${bx - 6 + 220 * EASE.out(snap)} ${by + 6 - 260 * Math.sin(Math.PI * snap * .7)}) rotate(${snap * 420})`);
+    bangAt(p + 'bg', lt, 1.25, bx + 30, by - 10, .4);
+    if (lt > 1.25 && lt < 1.7) { P.eye = 1.3; P.brow = [12, 0]; P.mouth = [0, .7, 12]; P.blink = 0; P.rot -= 3; }
+    // He lifts the top card to his face (1.75 to 2.1 s) and frowns at it: « ? ».
+    const up = kf(lt, [[1.75, 0], [2.1, 1, 'back']]);
+    opa(p + 'cd', up > 0 ? 1 : 0);
+    let cx = mixv(bx, 300, up), cy = mixv(by, 200, up);
+    if (lt > 1.75) { P.R = [cx - 30, cy + 50]; P.bR = 12; }
+    if (lt > 2.1 && lt < 2.75) { P.look = [14, -6]; P.brow = [10, 10]; P.mouth = [-.3, .1, 10]; P.tilt -= 9; P.eye = 1.05; }
+    markAt(p + 'mk', lt, 2.15, 2.85, 110, 30, -12);
+    // The shrug, card in hand: both hands out and up, a big smile, from 2.75 s.
+    const shrug = kf(lt, [[2.75, 0], [3.05, 1, 'back']]);
+    if (shrug > 0) {
+      P.L = [mixv(P.L[0], 40, shrug), mixv(P.L[1], 300, shrug)]; P.bL = 18;
+      cx = mixv(cx, 352, shrug); cy = mixv(cy, 228, shrug);
+      P.R = [cx - 20, cy + 50]; P.bR = 18;
+      P.mouth = [1, .5, 20]; P.blush = 1; P.brow = [12, 0]; P.look = [0, 0]; P.tilt += 6 * shrug;
+      P.y -= Math.max(0, Math.sin(Math.PI * prog(lt, 2.8, 3.15))) * 26;
+    }
+    tf(p + 'cd', `translate(${cx} ${cy}) rotate(${mixv(-4, 10, shrug) + Math.sin(lt * 3) * 2})`);
+    if (lt > 3.6) { P.happy = 1; P.mouth = [1, .3, 17]; }
+    fxHeartsAt(p, lt, lt > 3.6 && lt < 5 ? 1 : 0, 200, 60, 3, 110);
+    // Steam over the coffee, all along.
+    for (let i = 0; i < 3; i++) { const k = (lt * .5 + i / 3) % 1; opa(p + 'sm' + i, Math.sin(Math.PI * k) * .9); tf(p + 'sm' + i, `translate(${Math.sin(lt * 2 + i) * 6} ${-30 * k})`); }
+  },
+};
+
+// 3 · The promo hunter, the one who comes for the promo card: an organiser's hand slides the shiny
+// promo card to him, he holds it up with stars in his eyes, hugs it, waves and
+// leaves before round one: « Merci, au revoir ! ».
+const PR_X = 380, GOLD = '#FFD66B';
+const promoCard = (w) => pCard(GOLD, '#C98A2E', `<g transform="scale(${w / 80})">${star4(0, -22, 14, '#FFFFFF')}<text x="0" y="44" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="15" fill="#C98A2E">PROMO</text></g>`, w);
+const signStand = (p) => `<g transform="translate(850 ${TT})"><path d="M-110 0 L-80 -150 L80 -150 L110 0 Z" fill="#F5F2FB" ${ln('#A8A2B8', 6)}/>
+    <text x="0" y="-86" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="30" fill="${DARK}">TOURNOI</text>
+    <text x="0" y="-46" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="22" fill="#8E8A9E">RONDE 1</text></g>`;
+const promo = {
+  look: { shirt: C1, hair: 'cap' }, c: C1, cx: PR_X,
+  name: 'Le chasseur&nbsp;*de promos*', line: ['Il s’inscrit *pour la carte promo*.', 'Il part *avant la première ronde*.'],
+  bub: ['Merci, au revoir&nbsp;!', 380, 600, 3.1, 4.25], bubTo: [150, 70],
+  table: (p) => signStand(p),
+  under: (p) => `<g id="${p}pc" opacity="0">${promoCard(90)}</g>`,
+  top: (p) => `<g id="${p}oh" opacity="0"><path d="M0 0 H-190" ${ln('#7FB8EE', 46)}/><path d="M0 0 H-190" ${ln('#4F8FCF', 36)}/>
+      <g id="${p}ohc" transform="translate(-214 -66) rotate(-8)">${promoCard(90)}</g><circle cx="-196" cy="0" r="27" fill="${SKIN}" ${ln(SKIN_D)}/></g>`,
+  over: (p) => `${[0, 1, 2, 3].map((i) => `<g id="${p}sp${i}" opacity="0">${star4(0, 0, 16, '#FFF3B0')}</g>`).join('')}${fxHearts(p, 3)}`,
+  act: (p, lt, P) => {
+    // The organiser's hand slides in from the right with the card (0.6 to 1.25 s), lets go, leaves.
+    const hin = kf(lt, [[.6, 0], [1.25, 1, 'out'], [1.55, 1], [1.95, 0, 'in']]);
+    const HX = mixv(1320, 860, hin), HY = 1050;
+    opa(p + 'oh', hin > 0 ? 1 : 0);
+    tf(p + 'oh', `translate(${HX} ${HY + Math.sin(lt * 5) * 5})`);
+    opa(p + 'ohc', lt < 1.45 ? 1 : 0);
+    // He spots it (0.9 s): wide eyes towards it; grabs it at 1.4 s.
+    if (lt > .85 && lt < 1.45) { P.look = [16, 6]; P.eye = 1.3; P.brow = [12, 0]; P.mouth = [.2, .7, 13]; P.blink = 0; P.rot += 3; }
+    const [gx, gy] = toChar(PR_X, 860 - 214, HY - 66);
+    const grab = kf(lt, [[1.05, 0], [1.4, 1, 'out']]);
+    if (lt < 1.45) { P.R = [mixv(272, gx - 20, grab), mixv(410, gy + 60, grab)]; P.bR = 14; }
+    // The card up beside his face (1.45 to 1.85 s), stars in his eyes, sparkles around it.
+    const up = kf(lt, [[1.45, 0], [1.85, 1, 'back']]);
+    const hug = kf(lt, [[2.4, 0], [2.75, 1, 'io']]) * (1 - kf(lt, [[3.0, 0], [3.3, 1, 'io']]));
+    let cx = mixv(gx, 316, up), cy = mixv(gy, 196, up);
+    cx = mixv(cx, 200, hug); cy = mixv(cy, 350, hug);
+    opa(p + 'pc', lt >= 1.45 ? 1 : 0);
+    tf(p + 'pc', `translate(${cx} ${cy}) rotate(${mixv(mixv(-8, 8, up), 0, hug) + Math.sin(lt * 4) * 2 * up})`);
+    if (lt >= 1.45) { P.R = [cx + 24, cy + 46]; P.bR = 12; }
+    if (lt > 1.6 && lt < 2.4) { P.stars = 1; P.mouth = [1, .6, 20]; P.blush = 1; P.look = [10, -4]; P.y -= Math.max(0, Math.sin(Math.PI * prog(lt, 1.6, 2.0))) * 36; }
+    for (let i = 0; i < 4; i++) {
+      const k = (lt * 1.3 + i / 4) % 1, on = lt > 1.6 && lt < 2.45 ? 1 : 0, a = i * 1.7 + 0.4;
+      opa(p + 'sp' + i, on * Math.sin(Math.PI * k));
+      tf(p + 'sp' + i, `translate(${cx + Math.cos(a) * 92} ${cy + Math.sin(a) * 104}) scale(${.5 + k * .6})`);
+    }
+    // The hug: both hands on the card at his chest, eyes shut, hearts.
+    if (hug > .3) { P.L = [cx - 30, cy + 40]; P.bL = 12; P.closed = 1; P.mouth = [1, .2, 16]; P.blush = 1; P.rot += 4 * hug; }
+    fxHeartsAt(p, lt, lt > 2.45 && lt < 3.2 ? 1 : 0, 200, 70, 3, 110);
+    // « Merci, au revoir ! »: the left hand waves, and he walks off to the left with little hops.
+    const wave = hump(lt, 3.1, 4.4);
+    if (wave > 0) { P.L = [mixv(128, 60, wave) + Math.sin(lt * 15) * 20 * wave, mixv(410, 230, wave)]; P.bL = 18; P.happy = 1; P.mouth = [1, .5, 18]; P.look = [0, 0]; }
+    const go = prog(lt, 3.9, 5.0);
+    P.x -= 420 * EASE.in(go); P.y -= Math.abs(Math.sin(Math.PI * 4 * go)) * 26 * (go > 0 ? 1 : 0); P.rot -= 6 * go;
+  },
+};
+
+const info = collectorReel([competiteur, dimanche, promo], {
+  kicker: 'LES TYPES DE COLLECTIONNEURS · EN TOURNOI',
+  title: `En tournoi,<br><span style="color:${SUN}">tu es lequel ?</span>`, titleSize: 128,
+  ghosts: [[300, 1650, 64, -8], [720, 1660, 64, 7], [64, 1770, 70, 8], [930, 1770, 80, -6]],
+});
+// The drifting ghost outlines leave before the closing lines come in, and stay under the counter.
+const ghostEls = [...document.querySelectorAll('.ghost')], baseRender = window.render;
+window.render = (t) => { baseRender(t); const g = 1 - prog(t, info.E0 - .9, info.E0 - .2); ghostEls.forEach((el) => { el.style.opacity = g; }); };
+window.render(0);
+</script></body></html>

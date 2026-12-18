@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ pub jeux arrêtés</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-05-18';
+// Pub BoostZ (tue. 18/05/2027, 18:00): « Même les jeux arrêtés ont leur place : le JCC
+// World of Warcraft est dans BoostZ ». Copied from pub-avant-echanger-reel.html (25/04),
+// the latest Reel of the type. One promise, one action: its cards still have a cote, add
+// yours. Warcraft colour (GAMES.wow[1]): a post about one game.
+// History (Blizzard's news of 23/08/2013, Engadget 26/08/2013, ICv2, warcraft.wiki.gg,
+// searched on 18/12/2026): Upper Deck launched the game with Heroes of Azeroth (2006,
+// printed on the card: « ©2006 UDC »), Cryptozoic took it over in March 2010, Blizzard
+// announced its end in August 2013, Timewalkers: Reign of Fire being the last set.
+// The app (TanPib/boostz-mobile at b7765cc7, read on 18/12/2026): Warcraft is one of the 8
+// games; without the Pass a member follows 3 games of his choice, Magic and Lorcana always
+// free on top (constants/wiki/progression.js « activer-un-jeu »: « aucun n'est imposé »),
+// the Pass opens the 8. Catalogue (Supabase, game 'wow', SELECT on CatalogCard, CatalogSet,
+// CardPrice only, 18/12/2026): 4 668 cards, 35 sets, 2 419 cards with a cote.
+// Cotes (CardPrice, language '', source tcgcsv = TCGplayer market price of the English
+// card, refreshed on 17/12/2026 around 23:50 UTC; valueEur is the dollar price at the ECB
+// rate of 16/12, 0,93423): Lady Jaina Proudmoore (Heroes of Azeroth 195/361) 35,50 $ ->
+// 33,17 €; Prince Kael'thas Sunstrider (Servants of the Betrayer 213/264) 35 $ -> 32,70 €;
+// Chromie (Heroes of Azeroth 277/361) 30 $ -> 28,03 €. None of them in another post within
+// six weeks (Jaina is in the hidden-details carousel of 01/03, eleven weeks earlier).
+// They age: refreshed the day before (rafraichir).
+// Scans: warcraft.wiki.gg (« TCG Card » files, 745 x 1040).
+const W = GAMES.wow[1];
+const JAINA = 33.17, KAEL = 32.70, CHROMIE = 28.03;
+const center = (top, size, html, at, out, kind = 'rise') => `<div class="abs h" ${A(at, out, 0, kind)} style="left:60px;right:60px;top:${top}px;text-align:center;font-size:${size}px;z-index:5;line-height:1.08">${html}</div>`;
+const kick = (text, at, out, color = W) => `<div class="abs lab" ${A(at, out, 0, 'fade')} style="left:0;top:250px;width:1080px;text-align:center;font-size:30px;letter-spacing:8px;color:${color}">${text}</div>`;
+const tag = (x, y, w, text, fill, r, at, out, size = 64, h = 130) => st(x, y, w, h, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:${size}px;color:${DARK};white-space:nowrap">${text}</div>`, { fill, r, z: 7, attrs: A(at, out, r) });
+const wc = (f, x, y, w, r, attrs, z = 3) => card(`assets/pjw-${f}-a.png`, x, y, w, r, z, { h: Math.round(w * 1040 / 745), attrs });
+const B1 = .3, B2 = 3.6, B3 = 9.0, END = 13.8;
+reel(`${ghosts([[40, 50, 80, -8], [960, 110, 70, 6]])}
+  ${reelPath('M-20 1885 C160 1835 300 1925 520 1890 S860 1830 1100 1865')}
+  ${kick('LE JCC WORLD OF WARCRAFT', .1, END - .2)}
+  ${center(330, 88, 'Arrêté en 2013.<br><span style="color:' + W + '">Toujours dans BoostZ.</span>', B1, B2 - .1)}
+  ${back('wow', 330, 640, 420, -4, 3, A(B1 + .4, B2 - .1, -4))}
+  ${tag(540, 1140, 460, '2006 – 2013', W, 4, B1 + .9, B2 - .1, 66)}
+  ${center(1400, 46, '<span class="ui" style="font-weight:700">Upper Deck puis Cryptozoic l’ont publié,<br>Blizzard y a mis fin en août 2013.</span>', B1 + 1.4, B2 - .1, 'fade')}
+
+  ${center(330, 92, 'Ses cartes<br><span style="color:' + W + '">ont toujours une cote.</span>', B2, B3 - .2)}
+  ${wc('kaelthas', 370, 640, 340, 0, A(B2 + .5, B3 - .2, 0), 4)}
+  ${wc('jaina', 60, 700, 320, -7, A(B2 + .9, B3 - .2, -7))}
+  ${wc('chromie', 700, 700, 320, 7, A(B2 + 1.3, B3 - .2, 7))}
+  ${tag(80, 1180, 280, eur(JAINA), W, -4, B2 + 1.7, B3 - .2, 62, 120)}
+  ${tag(400, 1150, 280, eur(KAEL), W, 2, B2 + 2.0, B3 - .2, 62, 120)}
+  ${tag(720, 1180, 280, eur(CHROMIE), W, 5, B2 + 2.3, B3 - .2, 62, 120)}
+  <div class="abs ui" ${A(B2 + 2.7, B3 - .2, 0, 'rise')} style="left:70px;right:70px;top:1360px;text-align:center;font-size:34px;line-height:1.35;z-index:5">Lady Jaina Proudmoore, Prince Kael’thas Sunstrider<br>et Chromie&nbsp;: <span class="mut">cartes anglaises de 2006 et 2008.</span></div>
+  <div class="abs" ${A(B2 + .5, B3 - .2, 0, 'fade')} style="left:70px;right:70px;top:1560px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.5);z-index:5">Heroes of Azeroth 195/361 et 277/361, Servants of the Betrayer 213/264. Cotes de l’appli BoostZ du 17/12/2026&nbsp;: prix de marché TCGplayer des cartes anglaises, 35,50&nbsp;$, 35&nbsp;$ et 30&nbsp;$ convertis au taux BCE du 16/12. Images&nbsp;: warcraft.wiki.gg. World of Warcraft&nbsp;: ©&nbsp;Blizzard Entertainment.</div>
+
+  ${center(330, 92, 'Ta collection Warcraft<br><span style="color:' + W + '">a sa place.</span>', B3, END - .2)}
+  ${st(70, 600, 940, 330, `<div style="display:flex;flex-direction:column;justify-content:center;height:100%;padding:0 50px;gap:18px">
+    <div style="display:flex;align-items:baseline;gap:26px"><span class="h" style="font-size:96px;color:${W}">4&nbsp;668</span><span class="ui" style="font-size:40px">cartes au catalogue</span></div>
+    <div style="display:flex;align-items:baseline;gap:26px"><span class="h" style="font-size:96px;color:${W}">35</span><span class="ui" style="font-size:40px">extensions et decks de raid</span></div></div>`, { r: -1, z: 5, attrs: A(B3 + .4, END - .2, -1) })}
+  ${st(70, 990, 940, 200, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 50px;font-size:38px;line-height:1.3;color:${DARK}">2&nbsp;419 de ces cartes ont déjà une cote. Ajoute les&nbsp;tiennes.</div>`, { fill: W, r: 1, z: 5, attrs: A(B3 + 1.2, END - .2, 1) })}
+  <div class="abs ui" ${A(B3 + 2.0, END - .2, 0, 'rise')} style="left:70px;right:70px;top:1260px;text-align:center;font-size:36px;line-height:1.4;z-index:5">Sans le Pass, Warcraft peut être <b style="color:${W}">l’un de tes 3 jeux</b>, Magic et Lorcana en plus.<br><span class="mut">Avec le BoostZ Pass, les 8.</span></div>
+  <div class="abs" ${A(B3 + .4, END - .2, 0, 'fade')} style="left:70px;right:70px;top:1600px;text-align:center;font-family:Exo;font-size:24px;color:rgba(255,255,255,.5);z-index:5">Catalogue de l’appli BoostZ, compté le 18/12/2026.</div>
+  <div class="abs" ${A(END, null, 0, 'rise')} style="left:0;top:0;width:1080px;height:1920px;z-index:5">${closing(620, 120)}
+    <div class="abs h" style="left:60px;right:60px;top:1080px;text-align:center;font-size:56px;line-height:1.2">Les 8 TCG, une seule appli.</div></div>`, END + 4);
+</script></body></html>

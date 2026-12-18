@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ types de collectionneurs, à la maison</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="collectionneurs.js"></script>
+</head><body><script>
+window.PUB = '2027-05-29';
+// "Les types de collectionneurs" (type 28), sat. 29/05/2027 18:00: at home.
+// Copied from collectionneurs-tournoi-reel.html (16/05), itself from
+// collectionneurs-live-reel.html (22/04) on the base rebuilt on 16/12/2026
+// (commit b52a52c): the stage, the rig and the timing are in collectionneurs.js.
+// Three types: the keeper of empty boxes (he tops his tower of empty boxes with
+// one more, it wobbles: « Elle peut servir ! »), the one who never tidies up (he
+// looks everywhere, under his mug, and the card falls out of his hair: « Elle
+// était là ! », then he puts it back on the pile) and the superstitious one (he
+// taps his booster three times and blows on it before opening: « Ça marche ! »).
+// The planned « celui qui filme chaque ouverture » was left out: too close to the
+// live opener of 22/04 (five weeks earlier). Our own characters, generic boxes
+// and cards, no real product, no figure. Several games: yellow (SUN) bubbles.
+const toChar = (cx, X, Y) => [(X - (cx - 200 * SC)) / SC, (Y - CTOP) / SC];
+
+// 1 · The keeper of empty boxes: a tower of four empty boxes on the counter; he
+// lifts one more on top, the tower wobbles, he freezes, it settles: relief.
+const BX_X = 300, TW_X = 770, BOXH = 88;
+const BOXC = [['#F7A1A8', '#E07A86'], ['#9FD3F5', '#5FA7DA'], ['#FFD66B', '#C98A2E'], ['#8FD9A8', '#5DB07C'], ['#C9A8F0', '#9B76CF']];
+// A box seen from the front, centred on its bottom edge: lid band, a disc emblem, « VIDE » on none.
+const emptyBox = (w, [f, d], h = BOXH, k = 1) => `<rect x="${-w / 2}" y="${-h}" width="${w}" height="${h}" rx="${8 * k}" fill="${f}" ${ln(d, 5 * k)}/><path d="M${-w / 2} ${-h + 20 * k} H${w / 2}" ${ln(d, 5 * k)}/><circle cx="0" cy="${-h / 2 + 10 * k}" r="${16 * k}" fill="rgba(255,255,255,.55)" ${ln(d, 4 * k)}/>`;
+const tower = (p) => `<g transform="translate(${TW_X} ${TT + 6})"><g id="${p}tw">${[0, 1, 2, 3].map((i) => `<g transform="translate(${[0, 8, -6, 4][i]} ${-i * BOXH}) rotate(${[0, 2, -2, 1][i]})">${emptyBox([270, 250, 260, 240][i], BOXC[i])}</g>`).join('')}
+    <g id="${p}t5" opacity="0" transform="translate(6 ${-4 * BOXH}) rotate(-2)">${emptyBox(236, BOXC[4])}</g></g></g>`;
+const gardienBoites = {
+  look: { shirt: C5, hair: 'brown', glasses: GLASSES_ROUND }, c: C5, cx: BX_X,
+  name: 'Le gardien *des boîtes*', line: ['Il garde *toutes ses boîtes*.', 'Même *vides*.'],
+  bub: ['Elle peut servir&nbsp;!', 330, 600, 3.3], bubTo: [150, 70],
+  table: (p) => tower(p),
+  under: (p) => `<g id="${p}nb">${emptyBox(236 / SC, BOXC[4], BOXH / SC, 1 / SC)}</g>`,
+  over: (p) => `${fxDrop(p + 'dp')}${fxMark(p + 'mk', '!')}${fxHearts(p, 3)}`,
+  act: (p, lt, P) => {
+    // He shows the new (empty) box at his chest, then shakes it by his ear: nothing inside.
+    const show = kf(lt, [[.35, 0], [.7, 1, 'back']]);
+    let bx = 200, by = mixv(460, 380, show);
+    const ear = kf(lt, [[1.0, 0], [1.3, 1, 'io']]) * (1 - kf(lt, [[1.85, 0], [2.05, 1, 'io']]));
+    bx = mixv(bx, 410, ear); by = mixv(by, 250, ear) + Math.sin(lt * 30) * 8 * ear;
+    // Then he lifts it to the top of the tower (2.05 to 2.6 s).
+    const [tx, ty] = toChar(BX_X, TW_X + 6, TT + 6 - 4 * BOXH);  // the top box's bottom centre
+    const lift = kf(lt, [[2.05, 0], [2.6, 1, 'io']]);
+    bx = mixv(bx, tx, lift); by = mixv(by, ty, lift) - Math.sin(Math.PI * lift) * 70;
+    tf(p + 'nb', `translate(${bx} ${by}) rotate(${Math.sin(lt * 30) * 4 * ear + mixv(0, -2, lift)})`);
+    if (lt < 2.75) { P.L = [bx - 70, by - 34]; P.R = [bx + 70, by - 34]; P.bL = 14; P.bR = 14; }
+    if (lt < 1.0) { P.look = [0, 10]; P.mouth = [.9, .2, 15]; P.blush = 1; }
+    if (ear > .5) { P.look = [14, -2]; P.closed = 1; P.mouth = [.6, 0, 12]; P.tilt += 8; P.L = [bx - 70, by - 20]; }
+    if (lt > 2.05 && lt < 2.75) { P.look = [16, -10]; P.brow = [8, 0]; P.mouth = [.4, .3, 12]; }
+    // The tower wobbles (2.7 s), he freezes with a drop of sweat, it settles (3.2 s).
+    const w = lt < 2.7 ? 0 : 6 * Math.exp(-2.2 * (lt - 2.7)) * Math.sin(2 * Math.PI * 1.6 * (lt - 2.7));
+    tf(p + 'tw', `rotate(${w} 0 0)`);
+    // Once placed, the box belongs to the tower (it sways and slides off with it).
+    opa(p + 'nb', lt < 2.6 ? 1 : 0); opa(p + 't5', lt < 2.6 ? 0 : 1);
+    if (lt > 2.75 && lt < 3.25) { P.L = [110, 300]; P.R = [290, 300]; P.bL = 20; P.bR = 20; P.eye = 1.3; P.brow = [12, 0]; P.mouth = [-.2, .5, 12]; P.blink = 0; P.look = [16, -12]; }
+    const d = prog(lt, 2.8, 3.7);
+    opa(p + 'dp', d > 0 && d < 1 ? 1 - d * d : 0); tf(p + 'dp', `translate(300 ${100 + 90 * EASE.in(d)})`);
+    markAt(p + 'mk', lt, 2.75, 3.3, 120, 20, -10);
+    // Relief: a proud smile at his tower, hands on hips, hearts.
+    if (lt > 3.25) { P.L = [80, 420]; P.R = [320, 420]; P.bL = 30; P.bR = 30; P.happy = lt > 3.5 ? 1 : 0; P.mouth = [1, .3, 17]; P.blush = 1; P.look = [16, -6]; P.tilt -= 4; }
+    fxHeartsAt(p, lt, lt > 3.7 && lt < 5 ? 1 : 0, 300, 60, 3, 100);
+  },
+};
+
+// 2 · The one who never tidies up: cards all over the counter, an empty binder
+// in the corner. He looks for one card everywhere, under his mug (a coffee
+// ring), scratches his head: it falls out of his hair. « Elle était là ! » He
+// puts it back on the pile.
+const MS_X = 320;
+const SCAT = [[650, -20, 24, 1], [770, -24, -8, 2], [860, -18, 34, 3], [710, -52, 12, 5], [820, -60, -14, 6], [640, -62, 40, 7]];
+const mess = (p) => `<g transform="translate(0 ${TT})">
+    <g transform="translate(975 -6) rotate(-3)"><rect x="-84" y="-170" width="168" height="170" rx="12" fill="#5A3E8C" ${ln('#3E2A66', 6)}/><path d="M-62 -170 V0" ${ln('#3E2A66', 8)}/>
+      <text x="12" y="-74" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="34" fill="#C9A8F0">VIDE</text></g>
+    ${SCAT.map(([x, y, r, i]) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(1 .55)">${pCard(PASTEL[i], PASTEL_D[i], '', 92)}</g>`).join('')}</g>`;
+const MUG = `<path d="M-40 -84 L-34 0 L34 0 L40 -84 Z" fill="#F7A1A8" ${ln('#E07A86', 5)}/><path d="M40 -66 Q74 -62 70 -38 Q66 -16 36 -20" fill="none" ${ln('#E07A86', 8)}/>`;
+const desordre = {
+  look: { shirt: C3, hair: 'spiky' }, c: C3, cx: MS_X,
+  name: 'Celui qui *ne range rien*', line: ['Ses cartes sont *partout*.', 'Sauf *dans son classeur*.'],
+  bub: ['Elle était là&nbsp;!', 330, 600, 3.05], bubTo: [150, 70],
+  table: (p) => mess(p),
+  under: (p) => `<g id="${p}ring" opacity="0"><ellipse cx="0" cy="-6" rx="34" ry="9" fill="none" ${ln('#B98B55', 5)}/></g><g id="${p}mg">${MUG}</g>`,
+  over: (p) => `<g id="${p}cd" opacity="0">${pCard('#FFD66B', '#C98A2E', star4(0, -22, 13, '#FFFFFF'), 76)}</g>${fxMark(p + 'mk', '?')}${fxHearts(p, 3)}`,
+  act: (p, lt, P) => {
+    // Looking around: left, right, under the counter's mess (0.4 to 1.5 s), a « ? ».
+    if (lt > .4 && lt < 1.55) { const s = Math.sin((lt - .4) * 5.5); P.look = [16 * s, 8]; P.tilt += 8 * s; P.brow = [8, 8]; P.mouth = [-.2, .1, 11]; P.hx = 10 * s; }
+    markAt(p + 'mk', lt, .55, 1.5, 110, 30, -12);
+    // The mug, on the counter at his right: he lifts it (1.6 to 1.9 s): only a coffee ring.
+    const [mx, my] = toChar(MS_X, 560, TT + 2);
+    const lift = kf(lt, [[1.6, 0], [1.9, 1, 'back'], [2.35, 1], [2.6, 0, 'io']]);
+    tf(p + 'mg', `translate(${mx} ${my - 130 * lift}) rotate(${-10 * lift})`);
+    tf(p + 'ring', `translate(${mx} ${my})`); opa(p + 'ring', lift > .2 ? 1 : 0);
+    if (lt > 1.45 && lt < 2.65) { P.R = [mx - 10, my - 80 - 130 * lift]; P.bR = 16; P.look = [16, 14]; }
+    if (lt > 1.9 && lt < 2.6) { P.brow = [4, -8]; P.mouth = [-.5, .05, 11]; P.eye = .9; }
+    // He scratches his head (2.6 to 2.95 s): the card falls out of his hair onto his palm.
+    const scr = hump(lt, 2.55, 3.0);
+    if (scr > 0) { P.L = [mixv(128, 110, scr) + Math.sin(lt * 30) * 8 * scr, mixv(410, 120, scr)]; P.bL = 14; P.closed = 1; P.mouth = [.2, .1, 10]; P.tilt -= 6 * scr; }
+    const fall = kf(lt, [[2.75, 0], [3.1, 1, 'in']]);
+    const catchY = 300, cx = mixv(150, 300, fall), cy = mixv(70, catchY, fall) - Math.sin(Math.PI * fall) * 50;
+    opa(p + 'cd', lt > 2.75 && lt < 4.2 ? 1 : 0);
+    // Back on the pile (3.7 to 4.15 s): it flies off to the mess, he smiles, job done.
+    const back = kf(lt, [[3.75, 0], [4.15, 1, 'in']]);
+    const [px, py] = toChar(MS_X, 770, TT - 40);
+    tf(p + 'cd', `translate(${mixv(cx, px, back)} ${mixv(cy, py, back) - Math.sin(Math.PI * back) * 80}) rotate(${mixv(fall * 380, 400, back)}) scale(1 ${mixv(1, .5, back)})`);
+    if (lt > 3.0 && lt < 3.75) { P.R = [mixv(300, 320, prog(lt, 3, 3.2)), catchY + 60]; P.bR = 12; P.stars = 1; P.mouth = [1, .6, 20]; P.blush = 1; P.look = [10, -2]; P.y -= Math.max(0, Math.sin(Math.PI * prog(lt, 3.05, 3.45))) * 36; }
+    if (lt > 3.75 && lt < 4.2) { P.R = [mixv(320, 420, back), mixv(catchY + 60, 380, back)]; P.bR = 16; P.look = [16, 10]; }
+    if (lt > 4.2) { P.happy = 1; P.mouth = [1, .3, 17]; P.blush = 1; P.L = [80, 420]; P.R = [320, 420]; P.bL = 30; P.bR = 30; }
+    fxHeartsAt(p, lt, lt > 4.25 && lt < 5.1 ? 1 : 0, 200, 60, 3, 110);
+  },
+};
+
+// 3 · The superstitious one: his lucky horseshoe and clover on the counter; he
+// taps the booster three times, blows on it, opens it eyes shut: a shiny card,
+// stars: « Ça marche ! ».
+const SU_X = 320;
+const charms = (p) => `<g transform="translate(0 ${TT})">
+    <g transform="translate(760 0)"><path d="M-30 0 L-22 -50 L22 -50 L30 0 Z" fill="#C2905F" ${ln('#7A5232', 5)}/>
+      ${[[-1, 0], [1, 0], [0, -1], [0, 1]].map(([dx, dy]) => `<circle cx="${dx * 22}" cy="${-110 + dy * 22}" r="22" fill="#8FD9A8" ${ln('#5DB07C', 5)}/>`).join('')}<path d="M0 -110 Q8 -80 0 -50" fill="none" ${ln('#5DB07C', 7)}/></g>
+    <g transform="translate(910 -6) rotate(180) translate(0 120)"><path d="M-66 0 L-56 -64 Q-52 -120 0 -120 Q52 -120 56 -64 L66 0 L38 0 L32 -62 Q30 -92 0 -92 Q-30 -92 -32 -62 L-38 0 Z" fill="#B98B55" ${ln('#7A5232', 6)}/>${[[-46, -40], [-42, -78], [-20, -106], [46, -40], [42, -78], [20, -106]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#7A5232"/>`).join('')}</g></g>`;
+const superstitieux = {
+  look: { shirt: C2, hair: 'bob' }, c: C2, cx: SU_X,
+  name: 'Le *superstitieux*', line: ['Avant d’ouvrir, il tapote', '*trois fois* son booster.'],
+  bub: ['Ça marche&nbsp;!', 330, 600, 3.55], bubTo: [150, 70],
+  table: (p) => charms(p),
+  back: () => `<g>${[[760, 600, 12], [900, 700, 9], [640, 520, 8], [980, 520, 10]].map(([x, y, r]) => star4(x, y, r, '#FFF3B0')).join('')}</g>`,
+  under: (p) => `<g id="${p}gl" opacity="0"><circle r="110" fill="url(#suGlow)"/></g><g id="${p}pk">${pPack('#C9A8F0', '#9B76CF', 96)}</g>
+    <g id="${p}cd" opacity="0">${pCard('#FFD66B', '#C98A2E', star4(0, -22, 13, '#FFFFFF'), 86)}</g>
+    <svg width="0" height="0"><defs><radialGradient id="suGlow"><stop offset="0" stop-color="#FFE27A" stop-opacity=".7"/><stop offset=".6" stop-color="#FFE27A" stop-opacity=".2"/><stop offset="1" stop-color="#FFE27A" stop-opacity="0"/></radialGradient></defs></svg>`,
+  over: (p) => `${[0, 1, 2].map((i) => fxBang(p + 'tk' + i, 6, 22, 52)).join('')}${fxPuff(p + 'pf')}${[0, 1, 2, 3].map((i) => `<g id="${p}sp${i}" opacity="0">${star4(0, 0, 16, '#FFF3B0')}</g>`).join('')}`,
+  act: (p, lt, P) => {
+    // The booster held up in his left hand from 0.35 s.
+    const up = kf(lt, [[.35, 0], [.7, 1, 'back']]);
+    const bx = mixv(200, 250, up), by = mixv(440, 372, up);
+    // Three taps with the right forefinger (0.95, 1.35, 1.75 s), eyes on the booster, serious.
+    const taps = [.95, 1.35, 1.75];
+    const tapAmt = taps.reduce((a, t0) => Math.max(a, hump(lt, t0 - .12, t0 + .12)), 0);
+    if (lt < 3.0) { P.L = [bx - 30, by + 50]; P.bL = 14; }
+    if (lt > .8 && lt < 1.95) { P.R = [mixv(330, bx + 34, tapAmt), mixv(300, by - 10, tapAmt)]; P.bR = 14; P.look = [8, 10]; P.brow = [-2, -10]; P.mouth = [.1, 0, 10]; }
+    taps.forEach((t0, i) => bangAt(p + 'tk' + i, lt, t0, bx + 40, by - 20, .35));
+    // He blows on it (2.05 to 2.5 s): pursed lips, a puff of air on the booster.
+    if (lt > 2.0 && lt < 2.55) { P.mouth = [0, .35, 6]; P.look = [6, 8]; P.closed = 1; P.blush = 1; P.R = [272, 410]; }
+    puffAt(p + 'pf', lt, 2.1, 232, 296);
+    // Eyes shut, he tears it open (2.75 s): a glow, the shiny card rises (2.9 to 3.3 s).
+    const tear = prog(lt, 2.7, 2.9);
+    opa(p + 'pk', lt < 2.95 ? 1 : 0);
+    tf(p + 'pk', `translate(${bx} ${by - 20 * tear}) rotate(${-4 + 8 * tear}) scale(${1 + .08 * tear})`);
+    if (lt > 2.55 && lt < 2.95) { P.closed = 1; P.mouth = [.3, .2, 12]; P.R = [bx + 30, by - 50]; P.bR = 12; P.brow = [6, 6]; }
+    const rise = kf(lt, [[2.9, 0], [3.3, 1, 'back']]);
+    const cx = mixv(bx, 300, rise), cy = mixv(by, 190, rise);
+    opa(p + 'cd', lt > 2.9 ? 1 : 0); tf(p + 'cd', `translate(${cx} ${cy}) rotate(${mixv(0, 8, rise) + Math.sin(lt * 4) * 2})`);
+    opa(p + 'gl', lt > 2.85 ? prog(lt, 2.85, 3.1) * (.85 + .15 * Math.sin(lt * 6)) * (1 - prog(lt, 4.9, 5.2)) : 0); tf(p + 'gl', `translate(${cx} ${cy})`);
+    if (lt > 2.95) { P.R = [cx - 20, cy + 60]; P.bR = 12; P.L = [128, 410]; }
+    if (lt > 3.1) { P.stars = lt < 4.8 ? 1 : 0; P.mouth = [1, .6, 20]; P.blush = 1; P.look = [12, -6]; P.y -= Math.max(0, Math.sin(Math.PI * prog(lt, 3.15, 3.55))) * 44; P.sq += wob(lt, 3.55, .05, 3, 7); }
+    for (let i = 0; i < 4; i++) {
+      const k = (lt * 1.3 + i / 4) % 1, on = lt > 3.1 && lt < 4.9 ? 1 : 0, a = i * 1.7 + .4;
+      opa(p + 'sp' + i, on * Math.sin(Math.PI * k));
+      tf(p + 'sp' + i, `translate(${cx + Math.cos(a) * 90} ${cy + Math.sin(a) * 100}) scale(${.5 + k * .6})`);
+    }
+  },
+};
+
+const info = collectorReel([gardienBoites, desordre, superstitieux], {
+  kicker: 'LES TYPES DE COLLECTIONNEURS · À LA MAISON',
+  title: `À la maison,<br><span style="color:${SUN}">tu es lequel ?</span>`, titleSize: 128,
+  ghosts: [[300, 1650, 64, -8], [720, 1660, 64, 7], [64, 1770, 70, 8], [930, 1770, 80, -6]],
+});
+// The drifting ghost outlines leave before the closing lines come in, and stay under the counter.
+const ghostEls = [...document.querySelectorAll('.ghost')], baseRender = window.render;
+window.render = (t) => { baseRender(t); const g = 1 - prog(t, info.E0 - .9, info.E0 - .2); ghostEls.forEach((el) => { el.style.opacity = g; }); };
+window.render(0);
+</script></body></html>

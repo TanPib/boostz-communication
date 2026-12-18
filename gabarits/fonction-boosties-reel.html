@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ fonction Boosties</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-05-22';
+// Fonction à la loupe (sat. 22/05/2027, 18:00): the Boosties, how you earn them and
+// what you spend them on. Copied from fonction-progression-reel.html (29/04), the
+// latest Reel of the type. Several games: yellow (SUN), which is also the coin's gold.
+// Only what the app does (TanPib/boostz-mobile at b7765cc7, read on 18/12/2026):
+// - server/src/config/economy.js: missions.daily open 20, add 35, fill 25, quote 20
+//   (dailyCap 100); cardAdd rewardFirstEver 50, reward 15, dailyCap 5000;
+//   setCompletion 100 (30 cards) to 500 (200 cards); exchange completionReward 15 each;
+//   referral refereeBoosties 150, referrerBoosties 100 (redeemWindowDays 7); venueVisits
+//   50, weeklyMax 5, from 14/01/2027; pass monthlyBoosties 1500;
+// - config/vanityBands.js: frames, banners and titles 150 to 30 000 Boosties by rarity
+//   (avatar options 300 to 20 000, inside that range);
+// - constants/wiki/boosties.js: Boosties buy only the shop's cosmetics (cadre, bannière,
+//   titre, option d'avatar), never move between accounts, never turn back into euros,
+//   give no advantage of price, ranking or visibility; exchanges are for 18 and over.
+// Packs of Boosties in euros exist (Google Play, 18 and over): not shown in the Reel,
+// said in the caption. Captures (real, beta): shots/app-missions.jpg (Missions, today's
+// four missions, 55 / 100), shots/app-parrainage.jpg (Parrainage), and the release-notes
+// capture of the leaderboard (boostz-mobile/mobile/assets/releases/2026-10-05-classement.jpg,
+// copied to shots/app-classement.jpg): its podium avatars wear shop frames.
+// The coin is the app's own icon (components/icons.js BoostiesIcon, BOOSTIE_B_PATH).
+const C = SUN;
+const B_PATH = 'M39.9 25.2 Q39.9 22.4 42.7 22.4 L44.3 22.4 Q47.1 22.4 47.1 25.2 L47.1 39.9 Q49.9 37.8 53.6 37.8 Q59.4 37.8 63.1 41.9 Q66.8 46 66.8 52.9 Q66.8 59.8 63.1 63.9 Q59.4 68 53.6 68 Q49.6 68 46.8 65.6 L46.8 65.7 Q46.6 68 44 68 L42.7 68 Q39.9 68 39.9 65.2 Z M53.2 44.4 Q50.1 44.4 48.2 46.7 Q46.3 49 46.3 52.9 Q46.3 56.8 48.2 59.1 Q50.1 61.4 53.2 61.4 Q56.3 61.4 58.2 59.1 Q60.1 56.8 60.1 52.9 Q60.1 49 58.2 46.7 Q56.3 44.4 53.2 44.4 Z';
+let coinN = 0;
+const coinSvg = (d) => { const id = 'cg' + coinN++; return `<svg width="${d}" height="${d}" viewBox="0 0 100 100" style="display:block;overflow:visible"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FCD34D"/><stop offset="1" stop-color="#D97706"/></linearGradient></defs>
+  <circle cx="50" cy="50" r="45" fill="url(#${id})" stroke="${INK}" stroke-width="5"/><circle cx="50" cy="50" r="37" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="2.5"/><path d="${B_PATH}" fill="#FFFFFF"/></svg>`; };
+const coin = (x, y, d, r, attrs) => `<div class="abs" ${attrs} style="left:${x}px;top:${y}px;width:${d}px;height:${d}px;z-index:4;filter:drop-shadow(10px 10px 0 ${SHADOW})">${coinSvg(d)}</div>`;
+const T1 = 5.2, T2 = 11.0, T3 = 17.4, T4 = 23.4, END = 23.4;
+const shot = (file, iw, ih, [x0, y0, x1, y1], x, y, w, r, at, out, z = 5) => {
+  const k = w / (x1 - x0), h = Math.round((y1 - y0) * k);
+  return `<div class="abs" ${A(at, out, r)} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};z-index:${z};background:#0B0812">
+    <img src="shots/${file}" style="position:absolute;left:${-x0 * k}px;top:${-y0 * k}px;width:${iw * k}px;height:${ih * k}px;max-width:none"></div>`;
+};
+const title = (html, at, out, size = 96) => `<div class="abs h" ${A(at, out, 0, 'rise')} style="left:70px;top:270px;width:940px;font-size:${size}px;line-height:1.05">${html}</div>`;
+// One way to earn: the amount on a gold block, then what pays it.
+const earn = (y, amt, html, at, out, r = 0) => `<div class="abs" ${A(at, out, r)} style="left:70px;top:${y}px;width:940px;height:168px;z-index:5">
+  ${st(0, 0, 940, 168, `<div style="display:flex;align-items:center;height:100%;gap:28px;padding:0 36px 0 24px">
+    <div style="flex:none;width:270px;height:118px;border-radius:26px;background:${C};border:5px solid ${INK};display:flex;align-items:center;justify-content:center;gap:${amt.length > 6 ? 8 : 10}px">${coinSvg(amt.length > 6 ? 44 : 54)}<span class="h" style="font-size:${amt.length > 6 ? 40 : 58}px;color:${DARK};white-space:nowrap">${amt}</span></div>
+    <div class="ui" style="font-size:33px;line-height:1.25">${html}</div></div>`, { z: 5 })}</div>`;
+const SRC = (t, at, out, top = 1660) => `<div class="abs" ${A(at, out, 0, 'fade')} style="left:70px;right:70px;top:${top}px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.45);z-index:5">${t}</div>`;
+reel(`${ghosts([[930, 330, 80, 6], [40, 40, 70, -8]])}
+  ${reelPath('M-20 1860 C160 1810 300 1905 520 1868 S860 1800 1100 1838')}
+  <div class="abs lab" ${A(.2, END - .4, 0, 'rise')} style="left:70px;top:150px;font-size:26px;letter-spacing:6px;color:${C}">FONCTION À LA LOUPE · LES BOOSTIES</div>
+
+  ${title(`Les Boosties,<br><span style="color:${C}">la monnaie<br>de BoostZ.</span>`, .3, T1 - .2, 104)}
+  ${coin(360, 760, 360, 0, A(.6, T1 - .2, 0))}
+  ${st(140, 850, 250, 120, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:60px;color:${DARK}">+20</div>`, { fill: C, r: -8, z: 6, attrs: A(1.1, T1 - .2, -8) })}
+  ${st(700, 1000, 250, 120, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:60px;color:${DARK}">+50</div>`, { fill: C, r: 6, z: 6, attrs: A(1.4, T1 - .2, 6) })}
+  <div class="abs ui" ${A(1.9, T1 - .2, 0, 'rise')} style="left:70px;right:70px;top:1220px;font-size:44px;line-height:1.35;text-align:center"><b style="color:${C}">Gagne-les</b> en collectionnant,<br><b style="color:${C}">dépense-les</b> pour ton profil.</div>
+
+  ${title(`Chaque jour,<br><span style="color:${C}">4 missions.</span>`, T1 + .1, T2 - .2)}
+  ${shot('app-missions.jpg', 585, 1266, [24, 340, 561, 1012], 350, 540, 660, 1.5, T1 + .5, T2 - .2)}
+  ${st(60, 1150, 250, 250, `<div style="padding:30px 30px 0"><div class="h" style="font-size:66px;color:${DARK}">100</div><div class="ui" style="font-size:30px;line-height:1.2;color:${DARK}">Boosties par jour, au plus</div></div>`, { fill: C, r: -3, z: 6, attrs: A(T1 + 1.3, T2 - .2, -3) })}
+  <div class="abs ui" ${A(T1 + 1.9, T2 - .2, 0, 'rise')} style="left:70px;right:70px;top:1470px;font-size:36px;line-height:1.4;text-align:center">Ouvrir l’appli, ajouter une carte, compléter une&nbsp;fiche, consulter une cote. Puis <b style="color:${C}">touche&nbsp;«&nbsp;Récupérer&nbsp;».</b></div>
+
+  ${title(`Et chaque fois<br><span style="color:${C}">que tu collectionnes.</span>`, T2 + .1, T3 - .2, 88)}
+  ${earn(540, '+50', 'Une carte que <b>personne</b> n’a encore ajoutée <span class="mut">(+15&nbsp;sinon)</span>', T2 + .5, T3 - .2, -.6)}
+  ${earn(730, '100 à 500', 'Une <b>extension complétée</b> à&nbsp;100&nbsp;%, selon sa taille <span class="mut">(dès&nbsp;30&nbsp;cartes)</span>', T2 + 1.1, T3 - .2, .5)}
+  ${earn(920, '+15', 'Un <b>échange conclu</b>, pour chacun des deux <span class="mut">(dès&nbsp;18&nbsp;ans)</span>', T2 + 1.7, T3 - .2, -.5)}
+  ${earn(1110, '+100', 'Un <b>ami parrainé</b>&nbsp;; lui en reçoit 150 s’il saisit ton code dans les 7&nbsp;jours', T2 + 2.3, T3 - .2, .6)}
+  ${earn(1300, '+50', 'Un <b>passage en boutique partenaire</b>&nbsp;: le QR code du&nbsp;comptoir', T2 + 2.9, T3 - .2, -.4)}
+
+  ${title(`Dépense-les<br><span style="color:${C}">pour ton profil.</span>`, T3 + .1, T4 - .4)}
+  <div class="abs ui" ${A(T3 + .5, T4 - .4, 0, 'rise')} style="left:70px;right:70px;top:500px;font-size:40px;line-height:1.35">Cadres, bannières, titres, options d’avatar&nbsp;: <b style="color:${C}">de 150 à 30&nbsp;000&nbsp;Boosties</b> selon la rareté.</div>
+  ${shot('app-classement.jpg', 720, 530, [30, 180, 690, 440], 70, 700, 940, -1, T3 + 1.1, T4 - .4)}
+  <div class="abs ui" ${A(T3 + 1.7, T4 - .4, 0, 'rise')} style="left:70px;right:70px;top:1110px;font-size:36px;line-height:1.35;text-align:center">Ton cadre se voit partout, <b>classement compris.</b></div>
+  ${st(70, 1260, 940, 190, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 46px;font-size:35px;line-height:1.3;color:${DARK}">De la déco, et rien d’autre&nbsp;: aucun avantage de prix ni de classement.</div>`, { fill: C, r: 1, z: 5, attrs: A(T3 + 2.4, T4 - .4, 1) })}
+  <div class="abs ui" ${A(T3 + 3.1, T4 - .4, 0, 'rise')} style="left:70px;right:70px;top:1500px;font-size:32px;line-height:1.35;text-align:center;color:${VSOFT}">Avec le BoostZ Pass&nbsp;: 1&nbsp;500&nbsp;Boosties par mois payé.</div>
+
+  ${SRC('Barème de l’appli BoostZ, lu le 18/12/2026. Captures réelles de l’appli (version bêta, 2026)&nbsp;: Missions, Classement. Pièce&nbsp;: l’icône des Boosties de l’appli.', .2, END - .4)}
+
+  <div class="abs" ${A(END - .4, null, 0, 'fade')} style="left:0;top:0;width:1080px;height:1920px;background:#131020;z-index:20"></div>
+  <div class="abs h" ${A(END - .1, null, 0, 'rise')} style="left:0;top:480px;width:1080px;text-align:center;font-size:92px;z-index:21">Et toi, tu en as<br><span style="color:${C}">combien&nbsp;?</span></div>
+  <div class="abs" ${A(END + .4, null, 0, 'rise')} style="left:0;top:0;width:1080px;height:1920px;z-index:21">${closing(820)}</div>`, END + 4);
+</script></body></html>
