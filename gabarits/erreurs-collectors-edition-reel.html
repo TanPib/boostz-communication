@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ Collectors' Edition</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// Erreurs d'impression (type 20), mon. 24/05/2027, 10:00, copied from erreurs-sans-foil-reel.html
+// (08/05/2027): the « error » at frame 0 (stamped, ringed), then one scene per point. Subject: the
+// Collectors' Edition of Magic (1993), square corners and a gold-bordered back. It is NOT a misprint:
+// the Reel asks « erreur ? » at frame 0 and answers « fait exprès » in its first scene. No Power Nine
+// card is shown (the Power Nine Reel is on 19/04). Facts read on 18/12/2026:
+// - MTG Wiki, « Collectors' Edition » (mtg.wiki/page/CED, donnees/pages/ced-mtgwiki.html): released on
+//   10/12/1993; 363 cards, one of each of the 302 cards of Beta plus 61 basic lands; retail US$49.95;
+//   « The faces are identical to the Beta printing but have square corners. The reverse side has gold
+//   borders around the edges and gold printing saying either "Collectors' Edition" or "International
+//   Edition" »; 10,000 sets for the U.S. and Canada, 5,000 international ones.
+// - Card Kingdom, « This Day in Magic History: Collectors' Edition (Dec. 10, 1993) » (Jacob Lackner,
+//   10/12/2022, donnees/pages/ced-ck-blog.html): « every single card from Beta, but they featured a
+//   different card back and they were not tournament legal »; $49.95; Beta cards rounded, CE square.
+// - Prices: Scryfall's Cardmarket figures in euros (no conversion), read on 18/12/2026
+//   (donnees/pages/ced-scry.json): Volcanic Island Beta (LEB 287) 11 908,87 €, Collectors' Edition
+//   (CED 287) 458,65 €; Serra Angel Beta (LEB 40) 345,50 €, CED 40) 39,12 €. Cotes, not sales; the
+//   app's catalogue does not hold these 1993 editions. To check again the day before publication.
+// Images: Scryfall scans (745 x 1040, English: never printed in French), the CE back and the box from
+// the MTG Wiki (606 x 833 and 374 x 268, the box is small: shown small).
+window.PUB = '2027-05-24';
+const C = GAMES.magic[1];
+const T0 = 4.2, STEP = 5.6;
+const RED = '#F2545B', GREEN = '#5FD3A3', PAPER = '#EFE9F7';
+const IMG = {
+  vi: ['assets/ced-ced-volcanic-island.png', 745, 1040], viB: ['assets/ced-leb-volcanic-island.png', 745, 1040],
+  sa: ['assets/ced-ced-serra-angel.png', 745, 1040], saB: ['assets/ced-leb-serra-angel.png', 745, 1040],
+  dos: ['assets/ced-dos-mtgwiki.jpg', 606, 833], box: ['assets/ced-boite-mtgwiki.jpg', 374, 268],
+};
+const hOf = ([, W, H], w) => Math.round(w * H / W);
+const ringMark = (cx, cy, rx, ry, color, attrs = '') => `<svg ${attrs} class="abs" width="${2 * rx + 60}" height="${2 * ry + 60}" style="left:${cx - rx - 30}px;top:${cy - ry - 30}px;overflow:visible;z-index:7;filter:drop-shadow(5px 5px 0 ${SHADOW})">${[[INK, 13], [color, 7]].map(([c, w]) => `<ellipse cx="${rx + 30}" cy="${ry + 30}" rx="${rx}" ry="${ry}" fill="none" stroke="${c}" stroke-width="${w}"/>`).join('')}</svg>`;
+// A scan shown as it is (no frame, so its own corners show), on a light panel when asked.
+const scan = ([img, W, H], x, y, w, attrs = '', r = 0, z = 4, shadow = true) => `<div ${attrs} class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${hOf([img, W, H], w)}px;transform:rotate(${r}deg);z-index:${z};${shadow ? `filter:drop-shadow(12px 12px 0 ${SHADOW})` : ''}"><img src="${img}" style="width:100%;height:100%;display:block"></div>`;
+// A photo in a sticker frame (the box, the back).
+const photo = ([img, W, H], x, y, w, attrs = '', r = 0) => `<div ${attrs} class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${hOf([img, W, H], w)}px;transform:rotate(${r}deg);overflow:hidden;border:7px solid ${INK};border-radius:22px;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box"><img src="${img}" style="width:100%;height:100%;display:block"></div>`;
+// The top-left corner of a scan, zoomed 4 times in a round loupe on the light panel.
+const corner = ([img, W, H], x, y, attrs, color, d = 220, k = 5) => { const w = 360 * k;
+  return `<div ${attrs} class="abs" style="left:${x}px;top:${y}px;width:${d}px;height:${d}px;border-radius:50%;overflow:hidden;border:8px solid ${color};background:${PAPER};box-shadow:10px 10px 0 ${SHADOW};z-index:6"><img src="${img}" style="position:absolute;max-width:none;width:${w}px;height:${w * H / W}px;left:${d * .34}px;top:${d * .34}px"></div>`; };
+const panel = (x, y, w, h, attrs) => `<div ${attrs} class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${PAPER};border:6px solid ${INK};border-radius:30px;box-shadow:14px 14px 0 ${SHADOW};z-index:2"></div>`;
+const stamp = (x, y, w, h, r, size, text, attrs) => st(x, y, w, h, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:${size}px;letter-spacing:5px;color:${INK}">${text}</div>`, { fill: RED, r, z: 8, attrs });
+// The opening (also the hook, accroche.html#collectorsedition): a CE Volcanic Island, its square
+// corner ringed, « ERREUR ? » stamped, and its gold-bordered back.
+const OPW = 440, OPH = hOf(IMG.vi, OPW);
+const opening = (a) => `${panel(60, 570, 500, OPH + 60, a(0, 'stick'))}${scan(IMG.vi, 90, 600, OPW, a(0, 'stick'))}
+  ${ringMark(96, 606, 62, 62, RED, a(1.1, 'fade'))}
+  ${stamp(570, 640, 420, 126, -6, 74, 'ERREUR&nbsp;?', a(.9, 'stick', -6))}
+  <div class="abs ui" ${a(1.3, 'rise')} style="left:592px;top:830px;width:440px;font-size:40px;line-height:1.25;color:${INK}">Des coins carrés…</div>
+  <div class="abs ui" ${a(1.6, 'rise')} style="left:592px;top:910px;width:440px;font-size:44px;line-height:1.2;color:${C}">…et un dos doré&nbsp;!</div>
+  ${photo(IMG.dos, 720, 1050, 210, a(1.9, 'rise', 5), 5)}
+  <div class="abs" ${a(2.1, 'rise')} style="left:600px;top:1395px;width:450px;text-align:center;font-family:Exo;font-size:24px;color:rgba(255,255,255,.6)">Son dos</div>`;
+const SRCW = 'MTG Wiki («&nbsp;Collectors’ Edition&nbsp;») et Card Kingdom (10/12/2022).';
+const title = (y, t, d, a, price) => `<div class="abs" ${a(.4, 'rise')} style="left:70px;right:70px;top:${y}px;z-index:5">
+    <div class="h" style="font-size:64px;${price ? `color:${C}` : ''}">${t}</div>
+    <div class="mut" style="font-weight:600;font-size:34px;line-height:1.3;margin-top:14px">${d}</div>
+    ${price ? `<div class="ui" style="font-size:27px;line-height:1.35;margin-top:14px;color:${INK}">${price}</div>` : ''}</div>`;
+const foot = (t, a) => `<div class="abs" ${a(1.4, 'fade')} style="left:50px;right:50px;top:1570px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.5)">${t}</div>`;
+const price = (v, label, x, y, color, a, d) => `<div class="abs" ${a(d, 'rise')} style="left:${x}px;top:${y}px;width:300px;text-align:center;z-index:6"><div class="lab" style="font-size:22px;color:${color}">${label}</div><div class="h" style="font-size:46px;margin-top:6px;white-space:nowrap">${v}</div></div>`;
+const SCENES = [
+  // 1. Not a misprint: the box.
+  (a) => `${photo(IMG.box, 90, 230, 520, a(0, 'rise'), -2)}
+    ${stamp(560, 560, 440, 112, 5, 50, 'FAIT EXPRÈS', a(.6, 'stick', 5))}
+    <div class="abs ui" ${a(.9, 'rise')} style="left:660px;top:280px;width:350px;font-size:34px;line-height:1.25">La boîte de la Collectors’&nbsp;Edition, 1993</div>
+    ${title(780, 'Pas une erreur&nbsp;: un tirage à part.', 'Le 10/12/1993, Wizards vend une boîte de 363&nbsp;cartes&nbsp;: une de chaque carte de Beta, plus des terrains, pour 49,95&nbsp;dollars.', a)}
+    ${foot(`Sources&nbsp;: ${SRCW} Photo de la boîte&nbsp;: MTG Wiki.`, a)}`,
+  // 2. The square corners, next to Beta's rounded ones: each top-left corner zoomed on the panel.
+  (a) => `${panel(60, 190, 960, 900, a(0, 'rise'))}
+    ${scan(IMG.saB, 130, 235, 360, a(.2, 'rise'), 0, 4, false)}${scan(IMG.sa, 590, 235, 360, a(.4, 'rise'), 0, 4, false)}
+    ${corner(IMG.saB, 200, 770, a(.9, 'rise'), GREEN)}${corner(IMG.sa, 660, 770, a(1.1, 'rise'), RED)}
+    <div class="abs ui" ${a(1, 'rise')} style="left:110px;top:1010px;width:400px;text-align:center;font-size:30px;color:${DARK}">Beta&nbsp;: coins arrondis</div>
+    <div class="abs ui" ${a(1.2, 'rise')} style="left:570px;top:1010px;width:400px;text-align:center;font-size:30px;color:${DARK}">Collectors’&nbsp;: coins carrés</div>
+    ${title(1150, 'Le même recto, coupé droit.', 'Même dessin, même texte que Beta. Seuls les coins changent&nbsp;: à angle droit.', a)}
+    ${foot('Ange de Serra (Serra Angel), Beta et Collectors’ Edition (1993), cartes anglaises (jamais imprimées en français). Images&nbsp;: Scryfall, coins grossis par nous. Source&nbsp;: MTG Wiki.', a)}`,
+  // 3. The gold-bordered back.
+  (a) => `${photo(IMG.dos, 90, 200, 470, a(0, 'rise'))}
+    ${ringMark(97 + 235, 207 + 278, 190, 40, RED, a(.9, 'fade'))}
+    ${stamp(600, 330, 400, 118, -5, 58, 'DOS DORÉ', a(.6, 'stick', -5))}
+    <div class="abs ui" ${a(.9, 'rise')} style="left:610px;top:500px;width:400px;font-size:34px;line-height:1.3">Une bordure et «&nbsp;Collectors’ Edition&nbsp;» en or. En Europe&nbsp;: «&nbsp;International&nbsp;Edition&nbsp;».</div>
+    ${title(910, 'Et interdite en tournoi.', 'Avec un dos différent du dos normal, ces cartes ne sont pas autorisées en tournoi officiel.', a)}
+    ${foot(`Photo du dos&nbsp;: MTG Wiki. Sources&nbsp;: ${SRCW}`, a)}`,
+  // 4. What they are worth: Beta against CE.
+  (a) => `${scan(IMG.viB, 90, 190, 230, a(0, 'rise'), -3)}${scan(IMG.vi, 340, 190, 230, a(.2, 'rise'), 3)}
+    ${scan(IMG.saB, 600, 190, 190, a(.4, 'rise'), -3)}${scan(IMG.sa, 810, 190, 190, a(.6, 'rise'), 3)}
+    ${price(eur(11908.87), 'BETA', 55, 540, GREEN, a, .5)}${price(eur(458.65), 'COLLECTORS’', 305, 540, RED, a, .7)}
+    ${price(eur(345.50), 'BETA', 545, 540, GREEN, a, .9)}${price(eur(39.12), 'COLLECTORS’', 755, 540, RED, a, 1.1)}
+    <div class="abs ui" ${a(.6, 'rise')} style="left:90px;top:680px;width:480px;text-align:center;font-size:30px">Volcanic Island</div>
+    <div class="abs ui" ${a(.8, 'rise')} style="left:600px;top:680px;width:400px;text-align:center;font-size:30px">Ange de Serra</div>
+    ${title(800, 'Jusqu’à 26 fois moins cher.', 'Même dessin que Beta, mais interdite en tournoi&nbsp;: la Collectors’ Edition coûte beaucoup moins.', a,
+      'Cotes Cardmarket relevées par Scryfall le 18/12/2026, cartes anglaises non gradées (pas des ventes).')}
+    ${foot('Volcanic Island et Ange de Serra (Serra Angel), Beta et Collectors’ Edition (1993). Images&nbsp;: Scryfall. Le catalogue BoostZ n’a pas ces éditions de 1993.', a)}`,
+];
+const END = T0 + SCENES.length * STEP;
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[930, 1700, 70, 6], [50, 1700, 60, -8]])}</div>
+  ${reelPath('M-20 1840 C160 1790 300 1900 520 1850 S860 1770 1100 1830')}
+  <div class="abs lab" ${A(-1, T0 - .3, 0, 'rise')} style="left:0;top:290px;width:1080px;text-align:center;font-size:28px;letter-spacing:8px;color:${C}">ERREUR D’IMPRESSION&nbsp;? · MAGIC</div>
+  <div class="abs h" ${A(-1, T0 - .3, 0, 'rise')} style="left:50px;right:50px;top:350px;text-align:center;font-size:88px;line-height:1.08">Coins carrés, dos doré&nbsp;:<br><span style="color:${C}">une erreur&nbsp;?</span></div>
+  ${opening((d, kind, r = 0) => A(d * .3, T0 - .3, r, kind))}
+  <div class="abs" ${A(.8, T0 - .3, 0, 'rise')} style="left:70px;right:70px;top:1470px;text-align:center">
+    <div class="h" style="font-size:52px">La Collectors’ Edition de 1993,</div>
+    <div class="h" style="font-size:52px;color:${C};margin-top:6px">et ce qu’elle vaut aujourd’hui.</div></div>
+  ${SCENES.map((f, i) => { const at0 = T0 + i * STEP, out = at0 + STEP - .3; return f((d, kind, r = 0) => A(at0 + d, out, r, kind)); }).join('')}
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:430px;width:1080px;text-align:center;font-size:84px">Pas une erreur,<br><span style="color:${C}">un tirage de collection.</span></div>
+  <div class="abs mut" ${A(END + .4, null, 0, 'rise')} style="left:90px;right:90px;top:660px;text-align:center;font-weight:600;font-size:34px;line-height:1.3">Tu en as déjà eu une entre les mains&nbsp;?<br>Dis-le en commentaire.</div>
+  <div ${A(END + .8, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(900, 110)}</div>`, END + 3.8);
+</script></body></html>

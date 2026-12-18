@@ -73,6 +73,18 @@ const HOOKS = {
   'zoom-black-lotus': `${kick('ZOOM MYSTÈRE · ÉPISODE 9', GAMES.magic[1])}${big(330, 'Tu la trouves<br><span style="color:' + GAMES.magic[1] + '">à quelle étape&nbsp;?</span>', 108)}
     <div class="abs pop" style="left:290px;top:640px;width:500px;height:700px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-2deg);background:#000"><img src="assets/zm-mg-lotus-lea-png.png" style="position:absolute;left:-210px;top:-432px;width:1750px;height:2443px"></div>
     ${price(250, 1290, 580, 'Étape 1 · Légende', '#F5C93B', 3, 60)}`,
+  // Le classeur à thème, page Les chevaliers (17/05/2027, 18:00, classeur-chevaliers-reel.html): the
+  // Reel's own steel-blue ground, no icon; the Chevalier du Roi in front of the Chevalière de la grâce and Arthur.
+  'classeur-chevaliers': `<svg class="abs" width="1080" height="1920" style="left:0;top:0"><defs><linearGradient id="clchbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16213A"/><stop offset=".52" stop-color="#131020"/><stop offset="1" stop-color="#121A30"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#clchbg)"/></svg>
+    ${kick('LE CLASSEUR À THÈME', '#BFD3E6')}${big(380, 'Page <span style="color:#BFD3E6">Les chevaliers</span>', 104)}<div class="abs mut pop" style="left:0;top:640px;width:1080px;text-align:center;font-weight:600;font-size:40px">9 cartes en armure, 4 jeux.</div>
+    ${card('assets/ch-mg-chevaliere-grace-dom-23.png', 120, 840, 330, -9, 2, { h: 461, attrs: 'data-pop="1.06"' })}${card('assets/ch-lo-arthur-jouteur-set14-193.jpg', 630, 840, 330, 9, 2, { h: 460, attrs: 'data-pop="1.06"' })}
+    ${card('assets/ch-yg-kingsknight-dpyg-fr.png', 360, 780, 360, -1, 3, { h: 528, attrs: 'data-pop="1.08"' })}${mark}`,
+  // Le classeur à thème, page La mer (25/05/2027, 10:00, classeur-mer-reel.html): the Reel's own
+  // deep-sea ground, no icon; Ariel in front of Lokhlass and Shirahoshi.
+  'classeur-mer': `<svg class="abs" width="1080" height="1920" style="left:0;top:0"><defs><linearGradient id="clmebg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0C2A44"/><stop offset=".52" stop-color="#131020"/><stop offset="1" stop-color="#0A2238"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#clmebg)"/></svg>
+    ${kick('LE CLASSEUR À THÈME', '#5CC8F0')}${big(380, 'Page <span style="color:#5CC8F0">La mer</span>', 110)}<div class="abs mut pop" style="left:0;top:640px;width:1080px;text-align:center;font-weight:600;font-size:40px">9 cartes venues de la mer, 4 jeux.</div>
+    ${card('assets/mer-pk-lokhlass-swsh9-031.png', 120, 840, 330, -9, 2, { h: 454, attrs: 'data-pop="1.06"' })}${card('assets/mer-op-op03-116-off.png', 630, 840, 330, 9, 2, { h: 461, attrs: 'data-pop="1.06"' })}
+    ${card('assets/mer-lo-ariel-sirene-chantante-set4-3.jpg', 360, 780, 360, -1, 3, { h: 502, attrs: 'data-pop="1.08"' })}${mark}`,
   // Le classeur à thème, page Le désert (09/05/2027, 18:00, classeur-desert-reel.html): the Reel's own
   // sunset ground, no icon; the Magic Désert in front of Khetanna and Crocorible.
   'classeur-desert': `<svg class="abs" width="1080" height="1920" style="left:0;top:0"><defs><linearGradient id="cldsbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E1A10"/><stop offset=".52" stop-color="#131020"/><stop offset="1" stop-color="#2A1A0E"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#cldsbg)"/></svg>
@@ -147,6 +159,19 @@ const HOOKS = {
     <div class="abs pop" style="left:445px;top:1120px;width:190px;height:190px;border-radius:50%;background:${GAMES.dragonball[1]};border:7px solid ${INK};box-shadow:12px 12px 0 ${SHADOW};display:flex;align-items:center;justify-content:center;z-index:6"><span class="h" style="font-size:130px;color:${DARK}">?</span></div>
     ${price(240, 1350, 600, '5 questions', GAMES.dragonball[1], -3, 76)}
     <div class="abs mut" style="left:0;top:1560px;width:1080px;text-align:center;font-weight:600;font-size:34px">Masters et Fusion World</div>`,
+  // Le quiz des 8 TCG (13/05/2027, 18:00, quiz-8-tcg-reel.html): three of its eight cards, no answer shown.
+  'quiz-8-tcg': `${kick('LE QUIZ TCG · LES 8 TCG', SUN)}${big(330, 'Tu connais les règles<br><span style="color:' + SUN + '">des 8 TCG ?</span>', 100)}
+    ${card('assets/lxp-brindibou-me03-090.png', 70, 720, 340, -9, 3, { h: 475 })}${card('assets/hm-pongo.jpg', 670, 720, 340, 9, 3, { h: 475 })}${card('assets/cbt-op13-001-luffy-tcgp.jpg', 360, 680, 360, 0, 4, { h: 503 })}
+    <div class="abs pop" style="left:445px;top:1120px;width:190px;height:190px;border-radius:50%;background:${SUN};border:7px solid ${INK};box-shadow:12px 12px 0 ${SHADOW};display:flex;align-items:center;justify-content:center;z-index:6"><span class="h" style="font-size:130px;color:${DARK}">?</span></div>
+    ${price(240, 1350, 600, '8 questions', SUN, -3, 76)}
+    <div class="abs mut" style="left:0;top:1560px;width:1080px;text-align:center;font-weight:600;font-size:34px">Une règle par jeu</div>`,
+  // Le quiz Star Wars Unlimited n° 2 (27/05/2027, 18:00, quiz-swu-2-reel.html): three of its five cards,
+  // Han's name masked as in the quiz (it is question 1's answer); never the rancor or the TIE (their answers are printed).
+  'quiz-swu-2': `${kick('LE QUIZ TCG · STAR WARS UNLIMITED', GAMES.starwarsunlimited[1])}${big(330, 'Tu connais vraiment<br><span style="color:' + GAMES.starwarsunlimited[1] + '">la saga ?</span>', 100)}
+    ${card('assets/qs2-zillo-hmw-065.png', 70, 720, 340, -9, 3, { h: 475 })}${card('assets/qs2-sebulba-law-176.png', 670, 720, 340, 9, 3, { h: 475 })}${card('assets/qs2-han-ic27-161.png', 360, 680, 360, 0, 4, { h: 503, over: qzMask([[36, 6.2, 56, 5.4, 24]]) })}
+    <div class="abs pop" style="left:445px;top:1120px;width:190px;height:190px;border-radius:50%;background:${GAMES.starwarsunlimited[1]};border:7px solid ${INK};box-shadow:12px 12px 0 ${SHADOW};display:flex;align-items:center;justify-content:center;z-index:6"><span class="h" style="font-size:130px;color:${DARK}">?</span></div>
+    ${price(240, 1350, 600, '5 questions', GAMES.starwarsunlimited[1], -3, 76)}
+    <div class="abs mut" style="left:0;top:1560px;width:1080px;text-align:center;font-weight:600;font-size:34px">La saga en cartes</div>`,
   'quiz-lorcana': `${kick('LE QUIZ TCG · LORCANA', GAMES.lorcana[1])}${big(330, 'Tu connais vraiment<br><span style="color:' + GAMES.lorcana[1] + '">tes enchantées ?</span>', 100)}
     ${card('assets/qz-lor-simba-215.jpg', 70, 720, 340, -9, 3, { h: 474 })}${card('assets/qz-lor-genie-209.jpg', 670, 720, 340, 9, 3, { h: 474 })}${card('assets/qz-lor-hades-205.jpg', 360, 680, 360, 0, 4, { h: 502 })}
     <div class="abs pop" style="left:445px;top:1120px;width:190px;height:190px;border-radius:50%;background:${GAMES.lorcana[1]};border:7px solid ${INK};box-shadow:12px 12px 0 ${SHADOW};display:flex;align-items:center;justify-content:center;z-index:6"><span class="h" style="font-size:130px;color:${DARK}">?</span></div>
@@ -227,6 +252,19 @@ const HOOKS = {
     ${card('assets/cw-lothar.png', 110, 760, 330, -9, 2, { h: 460, attrs: 'data-pop="1.06"' })}${card('assets/cw-azshara.png', 640, 760, 330, 9, 2, { h: 460, attrs: 'data-pop="1.06"' })}
     ${card('assets/cw-uther.png', 345, 700, 390, -1, 3, { h: 544, attrs: 'data-pop="1.08"' })}
     ${price(240, 1300, 600, 'Guerrier ou mage&nbsp;?', GAMES.wow[1], -3, 66)}${mark}`,
+  // Choisis ton combattant, Pokémon (31/05/2027, 18:00, combattant-oiseaux-legendaires-reel.html): the three
+  // illustration rares of 30ᵉ Anniversaire by mashu, Électhor 133 in front of Artikodin 132 and Sulfura 130
+  // (TCGdex's French scans).
+  'combattant-oiseaux-legendaires': `${kick('CHOISIS TON OISEAU · POKÉMON', GAMES.pokemon[1])}${big(350, 'Ton oiseau légendaire,<br><span style="color:' + GAMES.pokemon[1] + '">c’est lequel&nbsp;?</span>', 84)}
+    ${card('assets/cbl-artikodin-30th-132.png', 110, 760, 330, -9, 2, { h: 454, attrs: 'data-pop="1.06"' })}${card('assets/cbl-sulfura-30th-130.png', 640, 760, 330, 9, 2, { h: 454, attrs: 'data-pop="1.06"' })}
+    ${card('assets/cbl-electhor-30th-133.png', 345, 700, 390, -1, 3, { h: 536, attrs: 'data-pop="1.08"' })}
+    ${price(200, 1300, 680, 'Glace, foudre ou feu&nbsp;?', GAMES.pokemon[1], -3, 64)}${mark}`,
+  // Choisis ton combattant, Magic (19/05/2027, 18:00, combattant-guildes-reel.html): three of the ten
+  // champions of Le Labyrinthe du dragon, Scryfall's French scans; Lavinia (Azorius) in front.
+  'combattant-guildes': `${kick('CHOISIS TA GUILDE · MAGIC', GAMES.magic[1])}${big(350, 'Dix guildes.<br><span style="color:' + GAMES.magic[1] + '">Tu es laquelle&nbsp;?</span>', 100)}
+    ${card('assets/gd-dgm-84-melek-fr.png', 110, 760, 330, -9, 2, { h: 461, attrs: 'data-pop="1.06"' })}${card('assets/gd-dgm-69-exava-fr.png', 640, 760, 330, 9, 2, { h: 461, attrs: 'data-pop="1.06"' })}
+    ${card('assets/gd-dgm-80-lavinia-fr.png', 345, 700, 390, -1, 3, { h: 544, attrs: 'data-pop="1.08"' })}
+    ${price(210, 1300, 660, 'Azorius ou Rakdos&nbsp;?', GAMES.magic[1], -3, 62)}${mark}`,
   // Choisis ton combattant, Lorcana (12/05/2027, 18:00, combattant-princesses-reel.html): Belle (Saphir),
   // Raiponce (Émeraude) and Mulan (Rubis), Ravensburger's French scans.
   'combattant-princesses': `${kick('CHOISIS TA PRINCESSE · LORCANA', GAMES.lorcana[1])}${big(350, 'Ta princesse,<br><span style="color:' + GAMES.lorcana[1] + '">dans quelle encre&nbsp;?</span>', 100)}
@@ -330,6 +368,18 @@ const HOOKS = {
   // Erreurs d'impression, les cartes sans holo (08/05/2027, 18:00, erreurs-sans-foil-reel.html): the Reel's
   // opening, CGC's photo of the Base Set 2 Charizard printed without its holo layer (CGC 9 « Missing Holo
   // Layer »), its artwork ringed, stamped ERREUR, the normal holo card beside it.
+  // 24/05/2027, Erreurs d'impression : la Collectors' Edition (1993), same layout as the Reel's frame 0
+  // (erreurs-collectors-edition-reel.html): a CE Volcanic Island on a light panel, its square corner ringed, « ERREUR ? ».
+  'collectorsedition': `${kick('ERREUR D’IMPRESSION&nbsp;? · MAGIC', GAMES.magic[1])}${big(350, 'Coins carrés, dos doré&nbsp;:<br><span style="color:' + GAMES.magic[1] + '">une erreur&nbsp;?</span>', 88)}
+    <div class="abs" style="left:60px;top:570px;width:500px;height:674px;background:#EFE9F7;border:6px solid ${INK};border-radius:30px;box-shadow:14px 14px 0 ${SHADOW};z-index:2"></div>
+    <div class="abs" data-pop="1.05" style="left:90px;top:600px;width:440px;height:614px;z-index:4;filter:drop-shadow(12px 12px 0 ${SHADOW})"><img src="assets/ced-ced-volcanic-island.png" style="width:100%;height:100%;display:block"></div>
+    <svg class="abs pop" width="184" height="184" style="left:4px;top:514px;overflow:visible;z-index:7;filter:drop-shadow(5px 5px 0 ${SHADOW})">${[[INK, 13], [ERR_RED, 7]].map(([c, w]) => `<ellipse cx="92" cy="92" rx="62" ry="62" fill="none" stroke="${c}" stroke-width="${w}"/>`).join('')}</svg>
+    ${st(570, 640, 420, 126, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:74px;letter-spacing:5px;color:${INK}">ERREUR&nbsp;?</div>`, { fill: ERR_RED, r: -6, z: 8, attrs: 'data-pop="1.1"' })}
+    <div class="abs ui pop" style="left:592px;top:830px;width:440px;font-size:40px;line-height:1.25">Des coins carrés…</div>
+    <div class="abs ui pop" style="left:592px;top:910px;width:440px;font-size:44px;line-height:1.2;color:${GAMES.magic[1]}">…et un dos doré&nbsp;!</div>
+    <div class="abs" data-pop="1.06" style="left:720px;top:1050px;width:210px;height:289px;transform:rotate(5deg);overflow:hidden;border:7px solid ${INK};border-radius:22px;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box"><img src="assets/ced-dos-mtgwiki.jpg" style="width:100%;height:100%;display:block"></div>
+    <div class="abs" style="left:600px;top:1395px;width:450px;text-align:center;font-family:Exo;font-size:24px;color:rgba(255,255,255,.6)">Son dos</div>
+    <div class="abs" style="left:70px;right:70px;top:1470px;text-align:center"><div class="h" style="font-size:52px">La Collectors’ Edition de 1993,</div><div class="h" style="font-size:52px;color:${GAMES.magic[1]};margin-top:6px">et ce qu’elle vaut aujourd’hui.</div></div>`,
   'erreurssansfoil': `${kick('ERREUR D’IMPRESSION · POKÉMON · MAGIC', SUN)}${big(350, 'Le holo,<br><span style="color:' + SUN + '">oublié à l’usine.</span>', 88)}
     <div class="abs" data-pop="1.06" style="left:90px;top:600px;width:440px;height:744px;overflow:hidden;border:7px solid ${INK};border-radius:22px;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box"><img src="assets/esf-cgc-charizard-bs2.jpg" style="width:100%;height:100%;display:block"></div>
     ${errRing(317, 957, 158, 60, 0)}${errStamp(570, 640, 400, 126, -6, 80)}
@@ -464,6 +514,28 @@ const HOOKS = {
   // the four characters drawn by the Reel's page (#bonhommes), the Reel's opening title.
   'typeslive': `${kick('LES TYPES DE COLLECTIONNEURS')}${big(360, 'Quatre de plus.<br><span style="color:' + SUN + '">Tu es lequel ?</span>', 128)}
     <img class="abs pop" src="assets/types-bonhommes-live.png" style="left:0;top:820px;width:1080px">${mark}`,
+  // Les types de collectionneurs, en tournoi (16/05/2027, 18:00, collectionneurs-tournoi-reel.html):
+  // the three characters drawn by the Reel's page (#bonhommes), the Reel's opening title.
+  'typestournoi': `${kick('LES TYPES DE COLLECTIONNEURS · EN TOURNOI')}${big(360, 'En tournoi,<br><span style="color:' + SUN + '">tu es lequel ?</span>', 128)}
+    <img class="abs pop" src="assets/types-bonhommes-tournoi.png" style="left:0;top:820px;width:1080px">${mark}`,
+  // Les types de collectionneurs, à la maison (29/05/2027, 18:00, collectionneurs-boites-reel.html):
+  // the three characters drawn by the Reel's page (#bonhommes), the Reel's opening title.
+  'typesboites': `${kick('LES TYPES DE COLLECTIONNEURS · À LA MAISON')}${big(360, 'À la maison,<br><span style="color:' + SUN + '">tu es lequel ?</span>', 128)}
+    <img class="abs pop" src="assets/types-bonhommes-boites.png" style="left:0;top:820px;width:1080px">${mark}`,
+  // Pub BoostZ, les jeux arrêtés (18/05/2027, 18:00, pub-jeux-arretes-reel.html): the three
+  // Warcraft cards of the Reel and their cotes (TCGplayer, 17/12/2026, ECB rate of 16/12).
+  'pubjeuxarretes': `${kick('LE JCC WORLD OF WARCRAFT', GAMES.wow[1])}${big(330, 'Arrêté en 2013.<br><span style="color:' + GAMES.wow[1] + '">Toujours dans BoostZ.</span>', 88)}
+    ${card('assets/pjw-jaina-a.png', 60, 680, 320, -7, 3, { h: 447, attrs: 'data-pop="1.06"' })}${card('assets/pjw-chromie-a.png', 700, 680, 320, 7, 3, { h: 447, attrs: 'data-pop="1.06"' })}
+    ${card('assets/pjw-kaelthas-a.png', 370, 620, 340, 0, 4, { h: 475, attrs: 'data-pop="1.08"' })}
+    ${price(330, 1150, 420, '32,70 €', GAMES.wow[1], 3, 84)}
+    <div class="abs mut" style="left:0;top:1370px;width:1080px;text-align:center;font-weight:600;font-size:34px">Prince Kael’thas Sunstrider · carte anglaise de 2008</div>
+    <div class="abs" style="left:60px;right:60px;top:1428px;text-align:center;font-family:Exo;font-size:25px;color:rgba(255,255,255,.5)">Cote BoostZ du 17/12/2026&nbsp;: 35&nbsp;$ TCGplayer convertis au taux BCE du&nbsp;16/12</div>${mark}`,
+  // Fonction à la loupe, les Boosties (22/05/2027, 18:00, fonction-boosties-reel.html): the app's
+  // Boosties coin (components/icons.js) and the real Missions capture.
+  'fonctionboosties': `${kick('FONCTION À LA LOUPE · LES BOOSTIES', SUN)}${big(330, 'Les Boosties,<br><span style="color:' + SUN + '">la monnaie de BoostZ.</span>', 84)}
+    <div class="abs pop" style="left:430px;top:660px;width:560px;height:${Math.round(560 * 672 / 537)}px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(2deg);background:#0B0812"><img src="shots/app-missions.jpg" style="position:absolute;left:${-24 * 560 / 537}px;top:${-340 * 560 / 537}px;width:${585 * 560 / 537}px;max-width:none"></div>
+    <div class="abs pop" style="left:70px;top:760px;width:380px;height:380px;z-index:6;filter:drop-shadow(12px 12px 0 ${SHADOW})"><svg width="380" height="380" viewBox="0 0 100 100"><defs><linearGradient id="hkcoin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FCD34D"/><stop offset="1" stop-color="#D97706"/></linearGradient></defs><circle cx="50" cy="50" r="45" fill="url(#hkcoin)" stroke="${INK}" stroke-width="4"/><circle cx="50" cy="50" r="37" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="2.5"/><path d="M39.9 25.2 Q39.9 22.4 42.7 22.4 L44.3 22.4 Q47.1 22.4 47.1 25.2 L47.1 39.9 Q49.9 37.8 53.6 37.8 Q59.4 37.8 63.1 41.9 Q66.8 46 66.8 52.9 Q66.8 59.8 63.1 63.9 Q59.4 68 53.6 68 Q49.6 68 46.8 65.6 L46.8 65.7 Q46.6 68 44 68 L42.7 68 Q39.9 68 39.9 65.2 Z M53.2 44.4 Q50.1 44.4 48.2 46.7 Q46.3 49 46.3 52.9 Q46.3 56.8 48.2 59.1 Q50.1 61.4 53.2 61.4 Q56.3 61.4 58.2 59.1 Q60.1 56.8 60.1 52.9 Q60.1 49 58.2 46.7 Q56.3 44.4 53.2 44.4 Z" fill="#FFFFFF"/></svg></div>
+    ${price(90, 1240, 640, 'Jusqu’à 100 par jour', SUN, -3, 58)}${mark}`,
   // Les types de collectionneurs, au salon TCG (11/03/2027, 18:00, collectionneurs-salon-reel.html):
   // the four characters drawn by the Reel's page (#bonhommes).
   'typessalon': `${kick('LES TYPES DE COLLECTIONNEURS · AU SALON')}${big(360, 'Au salon TCG,<br><span style="color:' + SUN + '">tu es lequel ?</span>', 128)}
@@ -507,6 +579,14 @@ const HOOKS = {
     ${card('assets/luffy-op05-119-off.png', 120, 660, 390, -6, 3, { h: 545, attrs: 'data-pop="1.06"' })}${card('assets/luffy-manga-off.png', 570, 680, 390, 6, 4, { h: 545, attrs: 'data-pop="1.06"' })}
     ${price(110, 1300, 380, '19,15 €', INK, -3, 76)}${price(510, 1300, 490, 'dès 7 919,54 €', GAMES.onepiece[1], 3, 62)}
     <div class="abs" style="left:90px;right:90px;top:1505px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.5)">Cartes anglaises, TCGplayer, le 16/12/2026&nbsp;: prix du marché (20,55&nbsp;$) et la moins chère en vente (8&nbsp;500&nbsp;$), convertis au taux BCE du 15/12.</div>`,
+  // L'histoire d'une carte, le Shanks OP01-120 (28/05/2027, histoire-shanks-op01-reel.html): the regular SEC
+  // and the manga version (Bandai's official English image for the SEC, TCGplayer's for the manga, without
+  // « SAMPLE »: control 18/12/2026), prices of the Reel (TCGplayer, 17/12/2026:
+  // SEC market 4.12 $, manga lowest listing 2 175 $, ECB rate of 17/12).
+  'histoire-shanks-op01': `${kick('ONE PIECE · L’HISTOIRE D’UNE CARTE', GAMES.onepiece[1])}${big(340, 'Même carte, même set.<br><span style="color:' + GAMES.onepiece[1] + '">Pas le même prix.</span>', 84)}
+    ${card('assets/hso-shanks-op01-120-off.png', 120, 660, 390, -6, 3, { h: 545, attrs: 'data-pop="1.06"' })}${card('assets/hso-shanks-op01-manga-tcgp.jpg', 570, 680, 390, 6, 4, { h: 545, attrs: 'data-pop="1.06"' })}
+    ${price(110, 1300, 380, '3,85 €', INK, -3, 76)}${price(510, 1300, 490, 'dès 2 030,62 €', GAMES.onepiece[1], 3, 62)}
+    <div class="abs" style="left:90px;right:90px;top:1505px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.5)">Cartes anglaises, TCGplayer, le 17/12/2026&nbsp;: prix du marché (4,12&nbsp;$) et la moins chère en vente (2&nbsp;175&nbsp;$), convertis au taux BCE du 17/12.</div>`,
   // Pub BoostZ, « Regarde sa cote avant d'ouvrir » (18/02/2027, 18:00, pub-cote-avant-ouvrir-reel.html):
   // Cendrillon, Rêve qui se réalise, légendaire 155 and enchantée 236 (French scans, Ravensburger),
   // their cotes in the app on 16/12/2026 (TCGplayer, English cards, in euros).
@@ -556,6 +636,18 @@ const HOOKS = {
   'zoom-thrall': `${kick('ZOOM MYSTÈRE · ÉPISODE 15', GAMES.wow[1])}${big(330, 'Tu la trouves<br><span style="color:' + GAMES.wow[1] + '">à quelle étape&nbsp;?</span>', 108)}
     <div class="abs pop" style="left:290px;top:630px;width:500px;height:708px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-2deg);background:#000"><img src="assets/zm-wow-thrall-hoa-267-carte-crop.png" style="position:absolute;left:0px;top:-491px;width:1331px;height:1903px"></div>
     ${price(250, 1290, 580, 'Étape 1 · Légende', '#F5C93B', 3, 60)}`,
+  // Zoom mystère n° 16 (Yu-Gi-Oh!, 20/05/2027, 18:00, zoom-mystere-jinzo-reel.html): the Légende step of
+  // the Reel, same scan, zoom (3.2) and point (.27, .553), on a 500 px frame (inner 484 x 705); the
+  // shoulder pad and the leg on the pink background only, no name, no stars, no text of the card.
+  'zoom-jinzo': `${kick('ZOOM MYSTÈRE · ÉPISODE 16', GAMES.yugioh[1])}${big(330, 'Tu la trouves<br><span style="color:' + GAMES.yugioh[1] + '">à quelle étape&nbsp;?</span>', 108)}
+    <div class="abs pop" style="left:290px;top:630px;width:500px;height:721px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-2deg);background:#000"><img src="assets/zm-ygo-jinzo-sbc1-fr.png" style="position:absolute;left:-176px;top:-896px;width:1549px;height:2257px"></div>
+    ${price(250, 1300, 580, 'Étape 1 · Légende', '#F5C93B', 3, 60)}`,
+  // Zoom mystère n° 17 (Star Wars Unlimited, 02/06/2027, zoom-mystere-grogu-reel.html): the Légende step
+  // of the Reel, same scan, zoom (3.3) and point (.15, .72), on an 860 px frame (inner 844 x 604); the dust
+  // cloud and the edge of the robe only, no name, no text of the card.
+  'zoom-grogu': `${kick('ZOOM MYSTÈRE · ÉPISODE 17', GAMES.starwarsunlimited[1])}${big(330, 'Tu la trouves<br><span style="color:' + GAMES.starwarsunlimited[1] + '">à quelle étape&nbsp;?</span>', 108)}
+    <div class="abs pop" style="left:110px;top:650px;width:860px;height:620px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-2deg);background:#000"><img src="assets/zm-swu-grogu-ash-784-swudb.png" style="position:absolute;left:0px;top:-1134px;width:2785px;height:1994px"></div>
+    ${price(250, 1300, 580, 'Étape 1 · Légende', '#F5C93B', 3, 60)}`,
   // Zoom mystère n° 13 (Warcraft, 16/04/2027, 18:00, zoom-mystere-illidan-reel.html): the Légende step of
   // the Reel, same scan (cropped to the card), zoom (2.75) and point (.17, .31), on a 500 px frame
   // (inner 484 x 693); no name, no cost, no text of the card.
@@ -585,6 +677,13 @@ const HOOKS = {
     ${card('assets/hcl-slashdance-loot.png', 70, 700, 340, -9, 3, { h: 475 })}${card('assets/hcl-rhino-loot.png', 670, 700, 340, 9, 3, { h: 475 })}${card('assets/hcl-fortune-telling-loot.png', 350, 650, 380, 0, 4, { h: 530, attrs: 'data-pop="1.06"' })}
     ${price(240, 1290, 600, 'Les cartes loot', GAMES.wow[1], -3, 76)}
     <div class="abs mut" style="left:0;top:1500px;width:1080px;text-align:center;font-weight:600;font-size:34px">Le JCC World of Warcraft (2006-2013)</div>`,
+  // Thème, fête des mères (30/05/2027, theme-fete-des-meres-reel.html): the Reel's opening, its three
+  // cards and its two icons (the heart of the Valentine's hooks and the gift).
+  'fete-des-meres': `${(ICONS.coeur = ICONS.coeur || '<path d="M50 88 C18 64 6 46 10 30 C14 14 34 8 50 26 C66 8 86 14 90 30 C94 46 82 64 50 88 Z" fill="#FF8FB8"/><path d="M26 30 C28 22 34 20 38 22" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>', '')}${deco([['coeur', 190, 110, 120, -8], ['cadeau', 790, 115, 115, 6]])}
+    ${kick('BONNE FÊTE DES MÈRES', SUN)}${big(350, 'Les mamans<br><span style="color:' + SUN + '">des cartes.</span>', 96)}
+    ${card('assets/fm-pk-kangourex-sv03-165.png', 90, 700, 330, -9, 3, { h: 454 })}${card('assets/fm-op-op03-114-off.png', 660, 700, 330, 9, 3, { h: 461 })}${card('assets/fm-db-chichi-bt21-021-tcp.jpg', 365, 660, 350, 0, 4, { h: 490, attrs: 'data-pop="1.06"' })}
+    ${price(240, 1260, 600, '4 mamans', SUN, -3, 76)}
+    <div class="abs mut" style="left:0;top:1480px;width:1080px;text-align:center;font-weight:600;font-size:34px">Pokémon, Dragon Ball et One Piece</div>`,
   // Thème, Pâques (28/03/2027, theme-paques-reel.html): three of its five cards, the Reel's opening,
   // with its two icons (an Easter egg drawn in the Reel page, redrawn here, and a sparkle).
   'paques': `${(ICONS.oeuf = ICONS.oeuf || `<path d="M50 8 C72 8 86 44 86 62 C86 82 70 94 50 94 C30 94 14 82 14 62 C14 44 28 8 50 8 Z" fill="${PINK}"/><path d="M16 54 L26 46 L36 54 L46 46 L56 54 L66 46 L76 54 L85 47" fill="none" stroke="${SUN}" stroke-width="7" stroke-linejoin="round"/><g stroke="none"><circle cx="34" cy="72" r="5" fill="${BLUE}"/><circle cx="50" cy="78" r="5" fill="${BLUE}"/><circle cx="66" cy="72" r="5" fill="${BLUE}"/><circle cx="50" cy="28" r="5" fill="${VSOFT}"/></g>`, '')}${deco([['oeuf', 190, 110, 120, -8], ['etincelle', 790, 120, 110, 6]])}

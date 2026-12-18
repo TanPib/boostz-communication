@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ détail caché Dragon Ball</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Le détail caché" episode 7 (type 31), Dragon Ball, sat. 15/05/2027 18:00, copied from
+// detail-yugioh.html (episode 6, 28/04). Subject: the Dragon Balls hidden on the seven Shadow
+// Dragons (Dragons maléfiques) of Dragon Ball GT, in Dragon Ball Super Card Game MASTERS cards
+// (UW01 BT10, UW02 BT11, UW03 BT12: sets the app catalogues; never a Fusion World card).
+// Facts: Kanzenshuu, « Dragon Ball GT: Evil Dragons » (kanzenshuu.com/tidbits/dragon-ball-gt-evil-
+// dragons, saved in donnees/pages/dbb-kanzenshuu.html on 18/12/2026): the dragons « are named
+// according to the number of stars in the Dragon Balls they sprang from »: Yi (Ī) one, Liang (Ryan)
+// two, San three, Si (Sū) four, Wu (Ū) five, Liu (Ryū) six, Qi (Chī) seven, Chinese numbers read the
+// Japanese way. Everything else is what the scan shows: the ball, circled where it is; its stars are
+// counted on screen only where they can be counted (Uu Shenron's belly, Chi Shenron's head).
+// French card names: the app's catalogue (CatalogCard, dbs-cardgame.com/europe-fr). Scans: the
+// English cards at TCGplayer (716 x 1000, Bandai's official images marked SAMPLE), Image workflow,
+// 18/12/2026: Bandai's French images are only 260 x 363. No prices.
+window.PUB = '2027-05-15';
+const C = GAMES.dragonball[1];
+const T = (id) => `assets/dbb-tcp-${id}.jpg`;
+const R = 717 / 1000;
+// [id, image, width / height, x and y of the detail (fractions of the card), zoom, name, set, text, source]
+const DETAILS = [
+  ['li-shenron', T('bt10-116'), R, .49, .27, 4.2, 'Li Shenron', 'Leader des Dragons Maléfiques<br>BT10-116 · VO&nbsp;: Syn',
+    'Sur son front, une <b>Dragon Ball fêlée</b>. Son nom vient de «&nbsp;un&nbsp;» en chinois&nbsp;: il est né de la boule à <b>1&nbsp;étoile</b>.', 'Son nom&nbsp;: «&nbsp;yi&nbsp;» (un), lu «&nbsp;Ī&nbsp;» à la japonaise, d’après Kanzenshuu.'],
+  ['ryan-shenron', T('bt10-117'), R, .345, .275, 4.6, 'Ryan Shenron', 'Brume empoisonnée<br>BT10-117 · VO&nbsp;: Haze',
+    'Entre les deux yeux, une <b>Dragon Ball</b> minuscule. «&nbsp;Ryan&nbsp;» vient de «&nbsp;deux&nbsp;» en chinois&nbsp;: la boule à <b>2&nbsp;étoiles</b>.', 'Son nom&nbsp;: «&nbsp;liang&nbsp;» (deux, une paire), lu «&nbsp;Ryan&nbsp;» à la japonaise, d’après Kanzenshuu.'],
+  ['uu-shenron', T('bt12-112'), R, .645, .607, 2.6, 'Uu Shenron', 'l’Électromancien<br>BT12-112 · VO&nbsp;: Rage',
+    'Sur son ventre, une <b>Dragon Ball géante</b>. Compte les étoiles&nbsp;: <b>cinq</b>. Son nom vient de «&nbsp;cinq&nbsp;» en&nbsp;chinois.', 'Son nom&nbsp;: «&nbsp;wu&nbsp;» (cinq), lu «&nbsp;Ū&nbsp;» à la japonaise, d’après Kanzenshuu.', null, { r: 50 }],
+  ['ryu-shenron', T('bt12-113'), R, .505, .228, 4.4, 'Ryu Shenron', 'l’Anémancien<br>BT12-113 · VO&nbsp;: Oceanus',
+    'Sous sa coiffe, au milieu du front&nbsp;: une <b>Dragon Ball</b>. «&nbsp;Ryu&nbsp;» vient de «&nbsp;six&nbsp;» en chinois&nbsp;: la boule à <b>6&nbsp;étoiles</b>.', 'Son nom&nbsp;: «&nbsp;liu&nbsp;» (six), lu «&nbsp;Ryū&nbsp;» à la japonaise, d’après Kanzenshuu.'],
+  ['chi-shenron', T('bt11-114'), R, .49, .19, 2.7, 'Chi Shenron', 'le Terramancien<br>BT11-114 · VO&nbsp;: Naturon',
+    'Sur le haut de son crâne, une <b>Dragon Ball fêlée</b>. «&nbsp;Chi&nbsp;» vient de «&nbsp;sept&nbsp;» en chinois&nbsp;: la boule à <b>7&nbsp;étoiles</b>.', 'Son nom&nbsp;: «&nbsp;qi&nbsp;» (sept), lu «&nbsp;Chī&nbsp;» à la japonaise, d’après Kanzenshuu.', null, { r: 54, fx: .496, fy: .163 }],
+];
+const N = DETAILS.length, CW = 470, D = 440;
+const loupe = (img, ratio, fx, fy, z, x, y, d) => `<div class="abs" style="left:${x}px;top:${y}px;width:${d}px;height:${d}px;border-radius:50%;overflow:hidden;border:9px solid ${C};box-shadow:14px 14px 0 ${SHADOW};z-index:5;background:#000">
+      <img src="${img}" style="position:absolute;width:${CW * z * d / D}px;height:${CW / ratio * z * d / D}px;left:${d / 2 - fx * CW * z * d / D}px;top:${d / 2 - fy * (CW / ratio) * z * d / D}px"></div>`;
+// ring: an optional { r, fx, fy } for the ring on the card when the default one (centred on the
+// magnifier's point, radius D / 2z) would cross the card's printed title or text box.
+const slide = ([id, img, ratio, fx, fy, z, name, set, txt, source, limg, ring = {}], i) => {
+  const CH = CW / ratio, cx = 80, cy = 250, rx = cx + (ring.fx ?? fx) * CW, ry = cy + (ring.fy ?? fy) * CH, rr = ring.r || D / (2 * z);
+  const ix = 580, iy = 270;
+  return [`${i + 2}-${id}`, `${head(`LE DÉTAIL CACHÉ · ${i + 1}/${N}`, 'dragonball')}
+    ${card(img, cx, cy, CW, 0, 2, { h: CH })}
+    <svg class="abs" width="1080" height="1350" style="left:0;top:0;z-index:4;overflow:visible"><line x1="${rx + rr * .7}" y1="${ry - rr * .7}" x2="${ix + D * .15}" y2="${iy + D * .85}" stroke="${C}" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="${rx}" cy="${ry}" r="${rr}" fill="none" stroke="${C}" stroke-width="9"/></svg>
+    ${loupe(limg || img, ratio, fx, fy, z, ix, iy, D)}
+    <div class="abs" style="left:600px;top:735px;width:410px">
+      <div class="h" style="font-size:46px;line-height:1.05">${name}</div><div class="ui mut" style="font-size:28px;margin-top:8px">${set}</div></div>
+    ${st(70, 945, 940, 250, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 44px;font-size:33px;line-height:1.28;font-weight:600;color:${DARK}"><span>${txt}</span></div>`, { fill: C, r: -1, z: 6 })}
+    ${src(`${source} Image&nbsp;: visuel officiel Bandai via TCGplayer (marqué SAMPLE), carte anglaise (VO&nbsp;: son nom anglais) ; nom français de l’appli BoostZ. Le cercle est le nôtre. Dragon&nbsp;Ball Super Card&nbsp;Game&nbsp;: © Bird Studio / Shueisha, Toei Animation, Bandai.`)}`];
+};
+carousel([
+  ['1-couverture', `${ghosts([[90, 300, 80, -6], [930, 280, 80, 8]])}${track(0, 1215, .15)}${head('LE DÉTAIL CACHÉ', 'dragonball')}
+    <div class="abs h" style="left:0;top:180px;width:1080px;text-align:center;font-size:104px">Tu l’avais<br><span style="color:${C}">déjà vu&nbsp;?</span></div>
+    <div class="abs ui mut" style="left:0;top:425px;width:1080px;text-align:center;font-size:34px;font-weight:600">Cinq Dragons maléfiques et leur Dragon&nbsp;Ball</div>
+    ${card(T('bt12-112'), 150, 520, 430, -3, 2, { h: 430 / R })}
+    <div class="abs" style="left:560px;top:640px;width:400px;height:400px;border-radius:50%;overflow:hidden;border:9px solid ${C};box-shadow:14px 14px 0 ${SHADOW};z-index:5;background:#000">
+      <img src="${T('bt12-112')}" style="position:absolute;width:${430 * 2.6}px;left:${200 - .645 * 430 * 2.6}px;top:${200 - .6 * (430 / R) * 2.6}px"></div>
+    <div class="abs" style="left:70px;top:1250px">${wordmark(46)}</div><div class="abs ui mut" style="right:70px;top:1258px;font-size:30px">Swipe →</div>`],
+  ...DETAILS.map(slide),
+  [`${N + 2}-fin`, `${ghosts([[110, 600, 80, -6], [900, 610, 90, 8]])}${track(N + 1, 1200, .6)}${head('LE DÉTAIL CACHÉ', 'dragonball')}
+    <div class="abs h" style="left:0;top:220px;width:1080px;text-align:center;font-size:92px">Tu connais un autre<br><span style="color:${C}">détail caché ?</span></div>
+    <div class="abs ui mut" style="left:0;top:470px;width:1080px;text-align:center;font-size:38px;line-height:1.3">Dis-le en commentaire,<br>on le met dans le prochain&nbsp;👇</div>
+    ${closing(800)}`],
+]);
+</script></body></html>

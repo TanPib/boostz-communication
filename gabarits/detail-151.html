@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ détail caché 151</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Le détail caché" episode 8 (type 31), Pokémon, tue. 01/06/2027 18:00, copied from
+// detail-yugioh.html (episode 6, 28/04) and reshaped: the hidden detail is a story. In 151
+// (Écarlate et Violet, MEW), each starter's Special Illustration Rare (Florizarre-ex 198/165,
+// Dracaufeu-ex 199/165, Tortank-ex 200/165) ends a scene that begins on the Illustration Rares of
+// its pre-evolutions (166 to 171), drawn by the same artist: the signatures are zoomed from the
+// scans. Facts read on 18/12/2026 (donnees/pages/p151-bc-*.html):
+// - Bleeding Cool, 20/06/2023 (Charmander line): « miki kudo takes on the Charmander line of
+//   Illustration Rares [...] these cards tell a story. Charmander looks up at the sky, yearning to
+//   fly. Charmeleon stands at the precipice of a cliff [...] Then, finally, Charizard takes to the air ».
+// - Bleeding Cool, 12/06/2023 (Blastoise SIR): « Mitsuhiro Arita on the Blastoise line of
+//   Illustration Rares, which culminate here in this Blastoise Special Illustration Rare ex. In the
+//   original Base Set, Arita illustrated Venusaur and, of course, Charizard [...] Blastoise was the
+//   only Starter final evolution illustration in Base Set that Arita didn't draw. »
+// - Grass line: no text source found for a story; the slide only says what the scans show (same
+//   signature, Yoriyuki Ikegami; jungle, pond, flowers).
+// Scans: TCGdex, French cards (600 x 825). Base Set Florizarre and Dracaufeu: TCGdex, French cards
+// (assets of earlier posts). No prices.
+window.PUB = '2027-06-01';
+const C = GAMES.pokemon[1];
+const F = (n) => `assets/p151-fr-${n}.png`;
+const R = 600 / 825, CW = 290, CH = Math.round(CW / R);
+// The signature and number of a card, zoomed: crop [x0, y0, x1, y1] in fractions.
+const SIG = [.05, .902, .34, .975];
+const sigZoom = (img, x, y, w, crop = SIG) => { const iw = w / (crop[2] - crop[0]), ih = iw / R, h = Math.round((crop[3] - crop[1]) * ih);
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;overflow:hidden;border:6px solid ${C};border-radius:18px;box-shadow:10px 10px 0 ${SHADOW};z-index:6;background:#000;box-sizing:content-box">
+    <img src="${img}" style="position:absolute;max-width:none;width:${iw}px;height:${ih}px;left:${-crop[0] * iw}px;top:${-crop[1] * ih}px"></div>`; };
+// A ring on the signature of a card drawn at (x, y), w wide.
+const sigRing = (x, y, w, h) => { const cx = x + 8 + (SIG[0] + SIG[2]) / 2 * (w - 16), cy = y + 8 + (SIG[1] + SIG[3]) / 2 * (h - 16), rx = (SIG[2] - SIG[0]) / 2 * w + 10, ry = (SIG[3] - SIG[1]) / 2 * h + 10;
+  return `<svg class="abs" width="1080" height="1350" style="left:0;top:0;z-index:5;overflow:visible"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="${C}" stroke-width="6"/></svg>`; };
+const XS = [70, 395, 720], CY = 290;
+// [id, title, card numbers, captions, artist, text, source]
+const FAMILIES = [
+  ['florizarre', `Bulbizarre, Herbizarre,<br><span style="color:${C}">Florizarre-ex</span>`, [166, 167, 198], ['La jungle', 'L’étang', 'Les fleurs'], 'Yoriyuki Ikegami',
+    'Trois cartes, <b>une seule signature</b>&nbsp;: Yoriyuki Ikegami. Bulbizarre dans la jungle, Herbizarre au bord de l’étang, puis Florizarre au milieu des fleurs.',
+    'L’histoire&nbsp;: Bleeding Cool (Bulbizarre qui somnole dans la jungle, Herbizarre à l’étang devant son reflet). Illustrations rares 166 et 167, illustration spéciale 198/165.'],
+  ['dracaufeu', `Salamèche, Reptincel,<br><span style="color:${C}">Dracaufeu-ex</span>`, [168, 169, 199], ['Il regarde le ciel', 'Au bord du vide', 'Il s’envole'], 'miki kudo',
+    'Signé <b>miki kudo</b> trois fois. Salamèche regarde le ciel depuis le canyon, Reptincel attend au bord de la falaise, et Dracaufeu s’envole enfin.',
+    'L’histoire en trois cartes&nbsp;: Bleeding Cool, 20/06/2023. Illustrations rares 168 et 169, illustration spéciale 199/165.'],
+  ['tortank', `Carapuce, Carabaffe,<br><span style="color:${C}">Tortank-ex</span>`, [170, 171, 200], ['La plage', 'Sous l’eau', 'Les profondeurs'], 'Mitsuhiro Arita',
+    'Signé <b>Mitsuhiro Arita</b>. Carapuce au bord de l’eau, Carabaffe qui plonge, et Tortank tout au fond, dans un nuage de bulles.',
+    'La famille dessinée par Arita&nbsp;: Bleeding Cool, 12/06/2023. Illustrations rares 170 et 171, illustration spéciale 200/165.'],
+];
+const N = FAMILIES.length + 1;
+const family = ([id, title, nums, caps, artist, txt, source], i) => [`${i + 2}-${id}`, `${head(`LE DÉTAIL CACHÉ · ${i + 1}/${N}`, 'pokemon')}
+    <div class="abs h" style="left:70px;top:140px;font-size:62px;line-height:1.05">${title}</div>
+    ${nums.map((n, k) => card(F(n), XS[k], CY, CW, 0, 2, { h: CH })).join('')}
+    ${nums.map((n, k) => sigRing(XS[k], CY, CW, CH)).join('')}
+    ${[0, 1].map((k) => `<div class="abs h" style="left:${XS[k] + CW + 4}px;top:${CY + CH / 2 - 40}px;width:31px;text-align:center;font-size:58px;color:${C};z-index:7">›</div>`).join('')}
+    ${nums.map((n, k) => sigZoom(F(n), XS[k], CY + CH + 28, CW - 12)).join('')}
+    ${caps.map((c, k) => `<div class="abs ui" style="left:${XS[k] - 10}px;top:${CY + CH + 152}px;width:${CW + 20}px;text-align:center;font-size:30px;line-height:1.15">${k + 1}. ${c}</div>`).join('')}
+    ${st(70, 935, 940, 230, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 44px;font-size:32px;line-height:1.28;font-weight:600;color:${DARK}"><span>${txt}</span></div>`, { fill: C, r: -1, z: 6 })}
+    ${src(`${source} Images&nbsp;: TCGdex, cartes françaises (Écarlate et Violet, 151). Les cercles et les zooms sont les nôtres. Pokémon&nbsp;: ©&nbsp;Pokémon / Nintendo / Creatures / GAME FREAK.`)}`];
+// The Arita bonus: the Base Set Florizarre and Dracaufeu he drew, then his Tortank-ex.
+const BW = 250, BH = Math.round(BW / R), TW = 360, TH = Math.round(TW / R);
+carousel([
+  ['1-couverture', `${ghosts([[90, 300, 80, -6], [930, 280, 80, 8]])}${track(0, 1215, .15)}${head('LE DÉTAIL CACHÉ', 'pokemon')}
+    <div class="abs h" style="left:0;top:170px;width:1080px;text-align:center;font-size:104px">Tu l’avais<br><span style="color:${C}">déjà vu&nbsp;?</span></div>
+    <div class="abs ui mut" style="left:0;top:415px;width:1080px;text-align:center;font-size:34px;font-weight:600">Les illustrations spéciales de 151 finissent une histoire</div>
+    ${card(F(198), 95, 560, 300, -8, 2, { h: Math.round(300 / R) })}
+    ${card(F(200), 685, 560, 300, 8, 2, { h: Math.round(300 / R) })}
+    ${card(F(199), 380, 520, 320, 0, 3, { h: Math.round(320 / R) })}
+    <div class="abs" style="left:70px;top:1250px">${wordmark(46)}</div><div class="abs ui mut" style="right:70px;top:1258px;font-size:30px">Swipe →</div>`],
+  ...FAMILIES.map(family),
+  [`5-arita`, `${head(`LE DÉTAIL CACHÉ · ${N}/${N}`, 'pokemon')}
+    <div class="abs h" style="left:70px;top:140px;font-size:62px;line-height:1.05">Et cette fois,<br><span style="color:${C}">Arita signe Tortank</span></div>
+    ${card('assets/pd-florizarre-base-fr.png', 70, 330, BW, -4, 2, { h: BH })}
+    ${card('assets/pd-dracaufeu-base-fr.png', 260, 360, BW, 4, 3, { h: BH })}
+    <div class="abs ui" style="left:70px;top:${360 + BH + 30}px;width:440px;text-align:center;font-size:30px;line-height:1.2">Le set de base</div>
+    ${card(F(200), 620, 300, TW, 0, 3, { h: TH })}
+    ${sigRing(620, 300, TW, TH)}
+    <div class="abs ui" style="left:600px;top:${300 + TH + 30}px;width:400px;text-align:center;font-size:30px;line-height:1.2">151 (2023)</div>
+    ${st(70, 935, 940, 230, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 44px;font-size:32px;line-height:1.28;font-weight:600;color:${DARK}"><span>Dans le set de base, Mitsuhiro Arita dessinait <b>Florizarre et Dracaufeu</b>, mais <b>pas Tortank</b>. Dans 151, il signe la lignée, de Carapuce à Tortank-ex.</span></div>`, { fill: C, r: 1, z: 6 })}
+    ${src('Source&nbsp;: Bleeding Cool, 12/06/2023 («&nbsp;Tortank était la seule évolution finale de starter du set de base qu’Arita n’avait pas dessinée&nbsp;»). Images&nbsp;: TCGdex, cartes françaises (set de base, 151). Pokémon&nbsp;: ©&nbsp;Pokémon / Nintendo / Creatures / GAME FREAK.')}`],
+  [`6-fin`, `${ghosts([[110, 600, 80, -6], [900, 610, 90, 8]])}${track(5, 1200, .6)}${head('LE DÉTAIL CACHÉ', 'pokemon')}
+    <div class="abs h" style="left:0;top:220px;width:1080px;text-align:center;font-size:92px">Tu connais un autre<br><span style="color:${C}">détail caché ?</span></div>
+    <div class="abs ui mut" style="left:0;top:470px;width:1080px;text-align:center;font-size:38px;line-height:1.3">Dis-le en commentaire,<br>on le met dans le prochain&nbsp;👇</div>
+    ${closing(800)}`],
+]);
+</script></body></html>

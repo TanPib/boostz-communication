@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ protège tes scellés</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-05-28';
+// Protège ta collection, the sealed products (fri. 28/05/2027, 18:00): storing displays, ETBs and
+// boxes without crushing their corners. Copied from protege-toploaders.html (04/05/2027, the
+// redesigned type 18: the cover shows protection, a case and a shield). Every box and case is DRAWN
+// in our style: no product photo, no brand recommended. Source, read on 18/12/2026
+// (donnees/pages/ps-tcgprotectors.html): TCG Protectors (a maker of cases), « How to Store Sealed
+// Booster Boxes & ETBs: Humidity, UV & Cases », updated 14/10/2026, which itself quotes the NEDCC,
+// the EPA and the Library of Congress:
+// - risks: crushed corners, damp, sunlight, dust, big temperature swings; « prevention is the whole game »;
+// - climate: a steady 18-22 °C and about 35-50 % relative humidity, « stability matters more than the
+//   exact number » (NEDCC 18-22 °C and 30-60 %; EPA below 60 %, ideally 30-50 %); avoid garages, attics
+//   and basements (Library of Congress), away from heaters and outside walls, off the floor;
+// - light: out of direct sun; a UV-filtering acrylic case « slows fading but doesn't stop visible light »;
+// - cases: thick acrylic is rigid and holds its shape when stacked; thin plastic (PET) protectors stop
+//   dust and scuffs but bend under weight; avoid PVC (NEDCC); a case that fits: « If the box only goes in
+//   by pressing on the corners, the case is too small »; ETBs and booster boxes need different cases;
+// - stacking: level shelf, heaviest at the bottom, no higher than the case is rated for; « Store ETBs
+//   upright so their lids aren't crushed »;
+// - shrink wrap: leave it on, « the main sign that a box has not been opened »; handle by the sides.
+// Geeky Domain (« Protecting Sealed Product the Right Way », 03/09/2026, donnees/pages/ps-geeky.html)
+// says the same on PVC, humidity (30-50 %) and handling by the box, never by the wrap.
+const C = SUN;
+const tip = (y, h, text, fill, r = 1, size = 34) => st(70, y, 940, h, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 46px;font-size:${size}px;line-height:1.3;color:${DARK}">${text}</div>`, { fill, r, z: 3 });
+const side = (x, y, rows) => `<div class="abs" style="left:${x}px;top:${y}px;z-index:9">${rows.map(([k, v, c], i) => `<div class="lab" style="font-size:24px;color:${c};margin-top:${i ? 40 : 0}px">${k}</div><div class="h" style="font-size:46px;margin-top:6px">${v}</div>`).join('')}</div>`;
+const shield = (x, y, s, fill, r = 0) => `<svg class="abs" width="${s}" height="${s * 1.12}" viewBox="0 0 100 112" style="left:${x}px;top:${y}px;overflow:visible;transform:rotate(${r}deg);filter:drop-shadow(12px 12px 0 ${SHADOW});z-index:8">
+  <path d="M50 5 L90 19 L90 52 Q90 86 50 106 Q10 86 10 52 L10 19 Z" fill="${fill}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M50 16 L80 26.5 L80 52 Q80 78 50 94 Z" fill="#fff" opacity=".22"/>
+  <path d="M31 55 L45 69 L71 41" fill="none" stroke="${DARK}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+// A sealed box drawn in three faces (front, top, right side), d px deep, with the app's game emblems
+// on its front and a glare of shrink wrap. Generic: never a named product.
+const box = (x, y, w, h, d, fill, games, label, z = 4, r = 0) => {
+  const dx = d * .7, dy = d * .5;
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${w + dx}px;height:${h + dy}px;transform:rotate(${r}deg);z-index:${z}">
+  <svg class="abs" width="${w + dx + 20}" height="${h + dy + 20}" style="left:0;top:0;overflow:visible;filter:drop-shadow(12px 12px 0 ${SHADOW})">
+    <path d="M3 ${dy} L${dx} 3 L${w + dx - 3} 3 L${w - 3} ${dy} Z" fill="${fill}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M${w - 3} ${dy} L${w + dx - 3} 3 L${w + dx - 3} ${h} L${w - 3} ${h + dy - 3} Z" fill="${fill}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M${w - 3} ${dy} L${w + dx - 3} 3 L${w + dx - 3} ${h} L${w - 3} ${h + dy - 3} Z" fill="#000" opacity=".28"/>
+    <rect x="3" y="${dy}" width="${w - 6}" height="${h - 3}" rx="6" fill="${fill}" stroke="${INK}" stroke-width="6"/>
+    <rect x="18" y="${dy + 16}" width="${w - 36}" height="${h - 34}" rx="10" fill="#1D1730" opacity=".9"/>
+  </svg>
+  <div class="abs" style="left:18px;top:${dy + 16}px;width:${w - 36}px;height:${h - 34}px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:${h > 250 ? 18 : 10}px">
+    <div style="display:flex;gap:10px">${games.map((g) => emblemDisc(g, Math.min(70, (w - 80) / games.length))).join('')}</div>
+    <div class="lab" style="font-size:${Math.max(18, Math.min(26, w / 10))}px;letter-spacing:4px;color:${INK}">${label}</div></div>
+  <div class="abs" style="left:6px;top:${dy + h * .16}px;width:${w - 12}px;height:26px;background:rgba(255,255,255,.22);transform:skewY(-14deg)"></div></div>`;
+};
+// A rigid acrylic case around a box: a thick clear outline a little larger than it.
+const acrylic = (x, y, w, h, d, z = 6) => { const dx = d * .7, dy = d * .5, m = 16;
+  return `<svg class="abs" width="${w + dx + 2 * m + 20}" height="${h + dy + 2 * m + 20}" style="left:${x - m}px;top:${y - m}px;overflow:visible;z-index:${z}">
+    <path d="M4 ${dy + m} L${dx + m} 4 L${w + dx + 2 * m - 4} 4 L${w + dx + 2 * m - 4} ${h + m} L${w + m * 2 - 4} ${h + dy + 2 * m - 4} L4 ${h + dy + 2 * m - 4} Z" fill="rgba(196,181,253,.16)" stroke="${VSOFT}" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M4 ${dy + m} L${w + 2 * m - 4} ${dy + m} L${w + dx + 2 * m - 4} 4 M${w + 2 * m - 4} ${dy + m} L${w + 2 * m - 4} ${h + dy + 2 * m - 4}" fill="none" stroke="${VSOFT}" stroke-width="5" opacity=".75"/>
+    <path d="M${w * .15} ${dy + m + 30} L${w * .4} ${dy + m + 30 - 40}" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".35"/></svg>`; };
+// A thin plastic protector: a dashed outline that bows under a weight.
+const film = (x, y, w, h, z = 6) => `<svg class="abs" width="${w + 40}" height="${h + 40}" style="left:${x - 14}px;top:${y - 14}px;overflow:visible;z-index:${z}"><path d="M4 30 Q${w / 2 + 14} 70 ${w + 24} 30 L${w + 24} ${h + 24} L4 ${h + 24} Z" fill="rgba(255,255,255,.06)" stroke="${PINK}" stroke-width="6" stroke-dasharray="18 12" stroke-linejoin="round"/></svg>`;
+const weight = (x, y, w) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:90px;border:6px solid ${INK};border-radius:16px;background:#5B5470;box-shadow:10px 10px 0 ${SHADOW};z-index:8;display:flex;align-items:center;justify-content:center"><span class="h" style="font-size:40px;color:${INK}">Poids</span></div>`;
+const arrowDown = (x, y, color) => `<svg class="abs" width="60" height="90" style="left:${x}px;top:${y}px;z-index:9;overflow:visible"><path d="M30 4 L30 70 M10 50 L30 74 L50 50" fill="none" stroke="${color}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const cross = (x, y, s) => `<svg class="abs" width="${s}" height="${s}" style="left:${x}px;top:${y}px;z-index:9;overflow:visible;filter:drop-shadow(6px 6px 0 ${SHADOW})"><path d="M10 10 L${s - 10} ${s - 10} M${s - 10} 10 L10 ${s - 10}" stroke="${INK}" stroke-width="22" stroke-linecap="round"/><path d="M10 10 L${s - 10} ${s - 10} M${s - 10} 10 L10 ${s - 10}" stroke="#F2545B" stroke-width="12" stroke-linecap="round"/></svg>`;
+const check = (x, y, s) => `<svg class="abs" width="${s}" height="${s}" style="left:${x}px;top:${y}px;z-index:9;overflow:visible;filter:drop-shadow(6px 6px 0 ${SHADOW})"><path d="M12 ${s * .55} L${s * .4} ${s - 14} L${s - 10} 14" fill="none" stroke="${INK}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 ${s * .55} L${s * .4} ${s - 14} L${s - 10} 14" fill="none" stroke="${DONE}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const sun = (x, y, s) => `<svg class="abs" width="${s}" height="${s}" viewBox="0 0 100 100" style="left:${x}px;top:${y}px;z-index:5;overflow:visible;filter:drop-shadow(8px 8px 0 ${SHADOW})">${Array.from({ length: 8 }, (_, i) => `<rect x="45" y="2" width="10" height="20" rx="5" fill="${SUN}" stroke="${INK}" stroke-width="3" transform="rotate(${i * 45} 50 50)"/>`).join('')}<circle cx="50" cy="50" r="24" fill="${SUN}" stroke="${INK}" stroke-width="5"/></svg>`;
+const big = (y, v, unit, label, color) => `<div class="abs" style="left:70px;top:${y}px;z-index:5"><div class="h" style="font-size:120px;line-height:1;color:${color}">${v}<span style="font-size:60px;margin-left:10px">${unit}</span></div><div class="ui mut" style="font-size:30px;margin-top:6px">${label}</div></div>`;
+const SRC = 'Source&nbsp;: TCG Protectors, guide des scellés du 14/10/2026 (d’après le NEDCC, l’EPA et la Bibliothèque du Congrès), lu le 18/12/2026. Dessins&nbsp;: BoostZ.';
+carousel([
+  ['1-couverture', `${track(0, 1140, .35)}${head('PROTÈGE TA COLLECTION', 'all')}
+    ${box(150, 300, 420, 230, 150, '#3B2F5C', ['pokemon', 'magic', 'onepiece'], 'DISPLAY', 4, -3)}${acrylic(150, 300, 420, 230, 150, 6)}
+    ${box(660, 250, 220, 300, 110, '#2C4C5C', ['lorcana', 'dragonball'], 'ETB', 4, 4)}${acrylic(660, 250, 220, 300, 110, 6)}
+    ${shield(520, 470, 190, SUN, 6)}
+    <div class="abs h" style="left:0;top:760px;width:1080px;text-align:center;font-size:96px">Displays, ETB,<br>coffrets&nbsp;:</div>
+    <div class="abs h" style="left:0;top:990px;width:1080px;text-align:center;font-size:70px;color:${SUN}">protège tes scellés</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ['2-les-dangers', `${track(1, 1205, .08)}${head('1 · CE QUI ABÎME UNE BOÎTE', 'all')}
+    <div class="abs h" style="left:70px;top:170px;font-size:96px">Les coins,<br><span style="color:${SUN}">d’abord.</span></div>
+    ${[['Un choc, une pile trop lourde', 'Les coins écrasés', SUN], ['L’humidité', 'Le carton gondole, moisit', VSOFT], ['Le soleil', 'Les couleurs passent', VSOFT], ['La poussière', 'Le film se ternit', VSOFT], ['Le chaud, le froid', 'La colle et le film lâchent', VSOFT]].map(([k, v, c], i) => st(70, 430 + i * 150, 940, 124, `<div style="display:flex;flex-direction:column;justify-content:center;height:100%;padding:0 40px"><div class="ui mut" style="font-size:26px">${k}</div><div class="h" style="font-size:42px;color:${c};margin-top:4px;white-space:nowrap">${v}</div></div>`, { r: [-1, 1, -1, 1, -1][i], z: 3 })).join('')}
+    ${src(SRC)}`],
+  ['3-la-boite-rigide', `${track(2, 1205, .08)}${head('2 · UN ÉTUI RIGIDE QUI VA', 'all')}
+    <div class="abs h" style="left:70px;top:170px;font-size:96px">Rigide,<br><span style="color:${DONE}">pas du film.</span></div>
+    ${box(110, 520, 300, 170, 110, '#3B2F5C', ['pokemon'], 'DISPLAY', 4)}${acrylic(110, 520, 300, 170, 110, 6)}${weight(150, 412, 280)}${check(380, 430, 90)}
+    <div class="abs ui" style="left:80px;top:790px;width:440px;text-align:center;font-size:30px;line-height:1.2;color:${DONE}">Acrylique épais&nbsp;:<br>il garde sa forme</div>
+    ${box(600, 560, 300, 170, 110, '#3B2F5C', ['magic'], 'DISPLAY', 4)}${film(600, 535, 377, 250, 6)}${weight(640, 452, 280)}${cross(870, 440, 90)}
+    <div class="abs ui" style="left:570px;top:820px;width:440px;text-align:center;font-size:30px;line-height:1.2;color:${PINK}">Film fin&nbsp;:<br>il plie sous le poids</div>
+    ${tip(965, 220, 'Un étui à la taille de la boîte, sans PVC&nbsp;: si elle n’entre qu’en appuyant sur les coins, il est trop&nbsp;petit.', DONE, -1, 33)}
+    ${src(`${SRC} Le film fin arrête la poussière et les rayures.`)}`],
+  ['4-debout-et-bas', `${track(3, 1236, .04)}${head('3 · L’ETB DEBOUT, LA PILE BASSE', 'all')}
+    <div class="abs h" style="left:70px;top:170px;font-size:96px">Debout,<br><span style="color:${SUN}">et pas trop haut.</span></div>
+    ${box(90, 690, 170, 230, 80, '#2C4C5C', ['pokemon'], 'ETB', 4)}${box(290, 690, 170, 230, 80, '#2C4C5C', ['lorcana'], 'ETB', 4)}${check(390, 560, 90)}
+    <div class="abs ui" style="left:80px;top:985px;width:420px;text-align:center;font-size:30px;line-height:1.2;color:${DONE}">Les ETB debout&nbsp;:<br>couvercle épargné</div>
+    ${box(620, 760, 320, 150, 90, '#3B2F5C', ['magic'], 'DISPLAY', 4)}${box(640, 635, 280, 130, 80, '#4A3A6E', ['onepiece'], 'COFFRET', 5)}${box(660, 525, 240, 115, 70, '#2C4C5C', ['yugioh'], 'COFFRET', 6)}
+    <div class="abs ui" style="left:590px;top:985px;width:420px;text-align:center;font-size:30px;line-height:1.2;color:${SUN}">Le plus lourd en bas,<br>trois ou quatre de haut</div>
+    ${tip(1085, 115, 'Jamais plus haut que ce que l’étui supporte.', SUN, 1, 34)}
+    ${src(`${SRC} «&nbsp;Trois ou quatre&nbsp;»&nbsp;: un exemple, vois ton étui.`)}`],
+  ['5-le-climat', `${track(4, 1205, .08)}${head('4 · LA PIÈCE', 'all')}
+    <div class="abs h" style="left:70px;top:170px;font-size:96px">Ni cave,<br><span style="color:${BLUE}">ni grenier.</span></div>
+    ${big(430, '18 à 22', '°C', 'Une température stable', SUN)}
+    ${big(640, '35 à 50', '%', 'd’humidité, à mesurer avec un hygromètre', BLUE)}
+    ${tip(870, 290, 'Garage, cave, grenier&nbsp;: c’est là que la température et l’humidité varient le plus. Une pièce à vivre, loin du radiateur et des murs extérieurs, et pas au sol.', BLUE, -1, 33)}
+    ${src('Source&nbsp;: TCG Protectors, guide des scellés du 14/10/2026, lu le 18/12/2026. Repères officiels&nbsp;: NEDCC, 64 à 72&nbsp;°F (18 à 22&nbsp;°C) et 30 à 60&nbsp;% d’humidité pour le papier&nbsp;; EPA, idéalement 30 à 50&nbsp;% contre la moisissure. La stabilité compte plus que le chiffre exact. Dessins&nbsp;: BoostZ.')}`],
+  ['6-la-lumiere', `${track(5, 1205, .08)}${head('5 · LA LUMIÈRE', 'all')}
+    <div class="abs h" style="left:70px;top:170px;font-size:96px">Loin<br><span style="color:${SUN}">de la fenêtre.</span></div>
+    ${sun(110, 470, 230)}${box(430, 560, 330, 190, 120, '#3B2F5C', ['starwarsunlimited', 'wow'], 'DISPLAY', 4)}${cross(800, 470, 120)}
+    ${tip(910, 250, 'Le soleil fait passer les couleurs, et ça ne revient pas. Même un étui anti-UV ralentit seulement l’effet&nbsp;: la lumière visible les fait aussi passer.', SUN, 1, 33)}
+    ${src(`${SRC} Pour éclairer&nbsp;: des LED, presque sans UV.`)}`],
+  ['7-le-film', `${track(6, 1205, .08)}${head('6 · LE FILM D’ORIGINE', 'all')}
+    <div class="abs h" style="left:70px;top:170px;font-size:96px">Garde<br><span style="color:${PINK}">le film.</span></div>
+    ${box(300, 470, 420, 240, 150, '#3B2F5C', ['pokemon', 'lorcana', 'onepiece'], 'DISPLAY', 4)}${shield(780, 430, 150, PINK, 6)}
+    ${tip(910, 250, 'Le film plastique d’usine prouve que la boîte n’a jamais été ouverte&nbsp;: sans lui, beaucoup d’acheteurs ne la paient plus au prix d’un scellé. Tiens-la par les côtés, pas par le film.', PINK, -1, 33)}
+    ${src(SRC)}`],
+  ['8-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [120, 1090, 70, 4], [910, 1070, 80, -6]])}${track(7, 1290, .25)}${head('PROTÈGE TA COLLECTION', 'all')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:96px">Et dans BoostZ,<br><span style="color:${SUN}">suis leur valeur.</span></div>
+    ${box(380, 450, 260, 150, 100, '#3B2F5C', ['dragonball', 'magic'], 'DISPLAY', 4, -3)}
+    ${closing(800)}`],
+]);
+</script></body></html>
