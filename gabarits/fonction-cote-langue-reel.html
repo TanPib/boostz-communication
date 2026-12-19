@@ -1,79 +1,114 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><title>BoostZ fonction cote par langue</title>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ fonction la cote par langue</title>
 <link rel="stylesheet" href="fonts/local.css">
 <script src="posts-emblems.js"></script><script src="stickers.js"></script>
 </head><body><script>
 window.PUB = '2027-03-19';
-// Fonction à la loupe (fri. 19/03/2027, 18:00): the cote by language, on one
-// Pokémon card. Copied from fonction-collection-dragonball-reel.html (05/03).
-// Only what the app does (TanPib/boostz-mobile, origin/main read on 17/12/2026):
-// - the app keeps one cote per language for a Pokémon card (CardPrice:
-//   language 'fr' = median of eBay France asking prices with its number of
-//   listings, 'en' = TCGplayer's market price in euros, '' = Cardmarket via
-//   TCGdex, all languages);
-// - a card's sheet shows the cote of the copy's own language and says which
-//   market the figure describes: « Cote FR », « Cote EN » or « Cote toutes
-//   langues » (constants/languages.js, priceScopeLabel);
-// - an eBay median only replaces Cardmarket with at least 5 listings and when
-//   it is not more than twice Cardmarket; otherwise the sheet keeps « Cote
-//   toutes langues » and its « i » says what it set aside, the amount, the
-//   number of listings and why (server/src/lib/priceScope.js setAsideReason,
-//   MIN_DISPLACING_SAMPLE 5, MAX_ASKING_PREMIUM 2; languages.js
-//   setAsidePriceNote; wiki « cote-dans-sa-langue »).
-// PLANNING said « sur une seule fiche »: the app does NOT show the three
-// figures side by side on one sheet (each copy shows its own language), so the
-// Reel shows the three cotes the app holds, then what a sheet says.
-// The card: Mélofée-ex de Lilie (Lillie's Clefairy ex), illustration spéciale
-// rare 184/159 of Aventures Ensemble (Journey Together), art Susumu Maeya
-// (printed). Not used in any post of 2027 (grep of PLANNING.md and the
-// captions, 17/12/2026), and not the 27/01 Noctali-ex.
-// Figures, the app's CardPrice (Supabase, SELECT only), tcgdexId sv09-184,
-// read on 17/12/2026: fr 155,66 € (source market, 5 listings, 17/12 05:42 UTC);
-// en 75,36 € (TCGplayer, converted by the app, 17/12 01:11 UTC); '' 94,60 €
-// (Cardmarket via TCGdex, 17/12 01:11 UTC). 155,66 / 75,36 = 2,07: « deux
-// fois ». The French median passes the rule (5 listings, 155,66 < 2 x 94,60 =
-// 189,20), so a French copy shows « Cote FR ». All three age: the captions
-// JSON asks for them again on the eve, with the rule re-checked.
-// Scans: TCGdex, French and English (600 x 825, shown at about 380 px).
-// Music: Mixkit n° 97 « Dim The Lights » (Ahjay Stelino), from 0 s; n° 129 was
-// replaced in control (17/12/2026): a steady ~120 BPM house pulse, not lo-fi.
-const C = GAMES.pokemon[1];
-const FR = 155.66, EN = 75.36, ALLL = 94.60, NFR = 5, DAY = '17/12/2026';
-const T1 = 6.0, T2 = 13.4, T3 = 20.4, END = 24.4;
-const pcard = (img, x, y, w, r, attrs) => card(img, x, y, w, r, 3, { h: Math.round(w * 825 / 600), attrs });
+// Fonction à la loupe (fri. 19/03/2027, 18:00): the cote by language. Redone on 18/12/2026 « en
+// version appli » (TanPib: this type is about the app, never one game); the first version (git
+// history of this file) showed one Pokémon card in Pokémon yellow. Rebranded like
+// fonction-boosties-reel.html: header « BOOSTZ · FONCTION À LA LOUPE · … », no game emblem, the
+// brand's violet, SUN for the filled blocks; cards of three games.
+// Only what the app does (TanPib/boostz-mobile at b7765cc7, read on 18/12/2026):
+// - server/src/lib/priceScope.js resolvePriceScope: a copy of language L is served (1) the row of
+//   its own language, (2) else the product row '' , (3-4) else the English row; the label is
+//   priceScopeLabel (mobile constants/languages.js): « Cote FR », « Cote EN », « Cote EN (carte FR) »,
+//   « Cote toutes langues »;
+// - the guard setAsideReason: a French figure from listings displaces a Cardmarket figure
+//   (sources tcgdex, scryfall) only if it is not above twice that figure, and, for an eBay median,
+//   rests on at least 5 listings; otherwise the sheet shows « Cote toutes langues » and, under it,
+//   setAsidePriceNote: « Annonces FR écartées : <montant> sur <n> annonces, plus du double de
+//   Cardmarket »;
+// - MARKET_OF_SOURCE: a '' row from tcgcsv (Lorcana, Dragon Ball, SWU, Warcraft) or scryfall-usd is
+//   the English market, so a French Lorcana copy reads « Cote EN (carte FR) », never « toutes langues »;
+// - wiki sousLeCapot.js « cote-dans-sa-langue »: French = CardTrader's entry price (the average of
+//   the three cheapest near-mint French listings at close prices), else the median of eBay listings
+//   whose title says French; Cardmarket mixes every European listing of the product, from real sales.
+// The app's figures (Supabase, CardPrice, read-only, read on 18/12/2026 around 10:30 UTC):
+// - Mélofée-ex de Lilie, sv09-184 (Pokémon, Aventures Ensemble, ISR 184/159): fr 145.78 (market =
+//   eBay, sampleSize 6, 18/12 10:12), en 75.29 (tcgplayer), '' 94.60 (tcgdex). 145.78 < 2 x 94.60
+//   and 6 >= 5: « Cote FR ».
+// - Méga-Amphinobi-ex, me04-116 (Pokémon, Chaos Ascendant, ISR 116/086): fr 299.99 (market, 7),
+//   en 111.97, '' 117.38. 299.99 > 2 x 117.38 = 234.76: set aside, « Cote toutes langues ».
+// - Smaug le magnifique (Magic, The Hobbit, mythic 110): '' 22.18 (scryfall = Cardmarket), en 18.28
+//   (scryfall-usd = TCGplayer converted), fr status no_market (no French listing found).
+// - Bambi, Petit prince (Lorcana, Le Règne de Jafar, enchantée 209/204): '' 224.07 (tcgcsv =
+//   TCGplayer, converted, 17/12 10:18) and no other row.
+// Scans: TCGdex (French, 600 x 825), Scryfall (French print, 672 x 936), Ravensburger (French,
+// 1468 x 2048), fetched by the Image workflow on 18/12/2026.
+const C = VSOFT;
+const T1 = 5.4, T2 = 11.8, T3 = 18.2, T4 = 24.8, END = 31.2;
+const P = { melFR: 145.78, melN: 6, melEN: 75.29, melALL: 94.60, amFR: 299.99, amN: 7, amEN: 111.97, amALL: 117.38, smALL: 22.18, smEN: 18.28, baEN: 224.07 };
+const DAY = '18/12/2026';
+const eu = (v) => eur(v).replace(/ /g, '&nbsp;');
+const cardI = (img, ratio, x, y, w, r, at, out, z = 3) => card(img, x, y, w, r, z, { h: Math.round(w * ratio), attrs: A(at, out, r) });
+const MEL = 'assets/jt-184-melofee-lilie-fr.png', AMP = 'assets/fcl-amphinobi-me04-116-fr.png', SMA = 'assets/fcl-smaug-hobbit-110-fr.jpg', BAM = 'assets/fcl-bambi-lorcana-209-fr.jpg';
+const RP = 825 / 600, RS = 936 / 672, RB = 2048 / 1468;
 const flagI = (k, w = 72, h = 50) => `<img src="assets/drapeau-${k}.svg" style="width:${w}px;height:${h}px;border-radius:7px;border:4px solid ${INK};object-fit:cover;box-shadow:5px 5px 0 ${SHADOW};flex:none">`;
-// Cardmarket's product is the international print (English, French, German, Italian…):
-// Japanese cards are separate products there (server/src/lib/priceScope.js), so no
-// Japanese flag on « Toutes langues » (control, 17/12/2026): French, English and a « + ».
-const flags3 = `<span style="display:inline-flex;align-items:center;gap:6px;flex:none">${['fr', 'en'].map((k) => flagI(k, 44, 32)).join('')}<span class="h" style="font-size:44px;line-height:1;margin-left:4px">+</span></span>`;
-// One cote: flag(s), the version, where it comes from, the price.
-const row = (y, flag, name, from, price, at, out, r, fill) => st(70, y, 940, 190, `<div style="display:flex;align-items:center;height:100%;padding:0 40px;gap:30px;color:${fill ? DARK : INK}"><div style="width:150px;display:flex;justify-content:center">${flag}</div><div style="flex:1"><div class="h" style="font-size:44px;line-height:1.1">${name}</div><div class="ui" style="font-size:27px;line-height:1.25;margin-top:6px;opacity:.85">${from}</div></div><div class="h" style="font-size:72px;white-space:nowrap">${eur(price)}</div></div>`, { fill, r, z: 5, attrs: A(at, out, r) });
-const SRC = (t) => `<div class="abs" ${A(.2, T3 - .2, 0, 'fade')} style="left:70px;right:70px;top:1638px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.45)">${t}</div>`;
-reel(`${ghosts([[930, 330, 80, 6], [940, 1480, 80, 10]])}
-  ${reelPath('M-20 1840 C160 1790 300 1890 520 1850 S860 1780 1100 1820')}
-  <div class="abs" ${A(.2, T3 - .2, 0, 'rise')} style="left:70px;top:130px;display:flex;align-items:center;gap:22px">${emblemDisc('pokemon', 84)}<div><div class="lab" style="font-size:26px;letter-spacing:6px;color:${C}">POKÉMON</div><div class="lab" style="font-size:24px;letter-spacing:5px;color:${VSOFT};margin-top:6px">FONCTION À LA LOUPE · LA COTE PAR LANGUE</div></div></div>
+// Cardmarket's product is the international print: Japanese cards are separate products there,
+// so « toutes langues » shows the French and English flags and a « + », never a Japanese flag.
+const flags3 = (w = 44, h = 32) => `<span style="display:inline-flex;align-items:center;gap:6px;flex:none">${['fr', 'en'].map((k) => flagI(k, w, h)).join('')}<span class="h" style="font-size:44px;line-height:1;margin-left:4px">+</span></span>`;
+// A label as the sheet writes it.
+const label = (x, y, w, flag, text, at, out, r, fill) => st(x, y, w, 130, `<div style="display:flex;align-items:center;gap:22px;height:100%;padding:0 32px;color:${fill ? DARK : INK}">${flag}<span class="h" style="font-size:46px;white-space:nowrap">${text}</span></div>`, { fill, r, z: 6, attrs: A(at, out, r) });
+// Where a scope comes from.
+const from = (y, flag, name, html, at, out, r) => st(70, y, 940, 230, `<div style="display:flex;align-items:center;height:100%;padding:0 40px;gap:30px"><div style="width:150px;display:flex;justify-content:center">${flag}</div><div style="flex:1"><div class="h" style="font-size:46px;line-height:1.1">${name}</div><div class="ui" style="font-size:29px;line-height:1.28;margin-top:8px;color:rgba(245,242,251,.85)">${html}</div></div></div>`, { r, z: 5, attrs: A(at, out, r) });
+// One of the app's cotes for a card: the scope, the figure.
+const cote = (x, y, w, flag, name, sub, price, at, out, r, fill, strike) => st(x, y, w, 128, `<div style="display:flex;align-items:center;height:100%;padding:0 26px;gap:18px;color:${fill ? DARK : INK}">${flag}<div style="flex:1;min-width:0"><div class="h" style="font-size:32px;line-height:1.1">${name}</div><div class="ui" style="font-size:22px;line-height:1.2;margin-top:4px;opacity:.85">${sub}</div></div><div class="h" style="font-size:48px;white-space:nowrap;${strike ? 'text-decoration:line-through;text-decoration-thickness:5px;opacity:.75' : ''}">${eu(price)}</div></div>`, { fill, r, z: 5, attrs: A(at, out, r) });
+const SRC = (t, at, out, top = 1650) => `<div class="abs" ${A(at, out, 0, 'fade')} style="left:70px;right:70px;top:${top}px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.45);z-index:5">${t}</div>`;
+const title = (html, at, out, size = 96, top = 250) => `<div class="abs h" ${A(at, out, 0, 'rise')} style="left:70px;top:${top}px;width:940px;font-size:${size}px;line-height:1.05">${html}</div>`;
+reel(`${ghosts([[900, 36, 70, 6], [40, 36, 70, -8]])}
+  ${reelPath('M-20 1860 C160 1810 300 1905 520 1868 S860 1800 1100 1838')}
+  <div class="abs lab" ${A(.2, END - .4, 0, 'rise')} style="left:70px;top:150px;font-size:26px;letter-spacing:6px;color:${C}">BOOSTZ · FONCTION À LA LOUPE · LA COTE PAR LANGUE</div>
 
-  <div class="abs h" ${A(.3, T1 - .2, 0, 'rise')} style="left:70px;top:290px;font-size:96px">La même carte,<br><span style="color:${C}">trois cotes.</span></div>
-  ${pcard('assets/jt-184-melofee-lilie-fr.png', 110, 560, 410, -4, A(.8, T1 - .2, -4))}
-  ${pcard('assets/jt-184-melofee-lilie-en.png', 560, 600, 410, 4, A(1.3, T1 - .2, 4))}
-  <div class="abs" ${A(1.1, T1 - .2, 0, 'rise')} style="left:270px;top:1150px;z-index:6">${flagI('fr', 96, 66)}</div>
-  <div class="abs" ${A(1.6, T1 - .2, 0, 'rise')} style="left:720px;top:1190px;z-index:6">${flagI('en', 96, 66)}</div>
-  <div class="abs ui" ${A(2.0, T1 - .2, 0, 'rise')} style="left:70px;right:70px;top:1330px;font-size:38px;line-height:1.35;text-align:center"><b>Mélofée-ex de Lilie</b><br><span class="mut">Illustration spéciale rare 184/159<br>Aventures Ensemble</span></div>
+  ${title(`Ta carte a une langue.<br><span style="color:${C}">Sa cote aussi.</span>`, .3, T1 - .2, 92)}
+  ${cardI(SMA, RS, 90, 560, 290, -8, .7, T1 - .2, 2)}${cardI(BAM, RB, 700, 560, 290, 8, .9, T1 - .2, 2)}${cardI(MEL, RP, 380, 520, 320, 0, 1.1, T1 - .2, 3)}
+  ${label(70, 1060, 430, flagI('fr', 66, 46), '«&nbsp;Cote FR&nbsp;»', 1.6, T1 - .2, -2, SUN)}
+  ${label(580, 1060, 430, flagI('en', 66, 46), '«&nbsp;Cote EN&nbsp;»', 1.9, T1 - .2, 2)}
+  ${label(170, 1220, 740, flags3(), '«&nbsp;Cote toutes langues&nbsp;»', 2.2, T1 - .2, -1)}
+  <div class="abs ui" ${A(2.7, T1 - .2, 0, 'rise')} style="left:70px;right:70px;top:1420px;font-size:38px;line-height:1.35;text-align:center">Sur ta fiche, la cote dit toujours<br><b style="color:${C}">de quelle langue elle parle.</b></div>
+  ${SRC(`Cartes françaises&nbsp;: Smaug le magnifique (Magic), Mélofée-ex de Lilie (Pokémon), Bambi, Petit prince (Lorcana). Images&nbsp;: Scryfall, TCGdex, Ravensburger.`, .7, T1 - .2)}
 
-  <div class="abs h" ${A(T1 + .1, T2 - .2, 0, 'rise')} style="left:70px;top:290px;font-size:96px">Selon sa langue,<br><span style="color:${C}">pas le même prix.</span></div>
-  ${row(560, flagI('fr'), 'Version française', `médiane de ${NFR}&nbsp;annonces eBay France`, FR, T1 + .6, T2 - .2, -1, C)}
-  ${row(790, flagI('en'), 'Version anglaise', 'prix de marché TCGplayer', EN, T1 + 1.3, T2 - .2, 1)}
-  ${row(1020, flags3, 'Toutes langues', 'ventes Cardmarket', ALLL, T1 + 2.0, T2 - .2, -1)}
-  <div class="abs ui" ${A(T1 + 2.8, T2 - .2, 0, 'rise')} style="left:70px;right:70px;top:1285px;font-size:38px;line-height:1.4;text-align:center">En français, elle est cotée<br><b style="color:${C}">deux fois plus haut</b> qu’en anglais.</div>
+  ${title(`D’où vient<br><span style="color:${C}">chaque cote&nbsp;?</span>`, T1 + .1, T2 - .2)}
+  ${from(520, flagI('fr'), 'Français', 'Les annonces françaises&nbsp;: CardTrader, sinon la médiane des annonces eBay.', T1 + .6, T2 - .2, -1)}
+  ${from(790, flagI('en'), 'Anglais', 'Le prix de marché TCGplayer, converti en&nbsp;euros.', T1 + 1.2, T2 - .2, 1)}
+  ${from(1060, flags3(), 'Toutes langues', 'Cardmarket&nbsp;: de vraies ventes, toutes langues mêlées.', T1 + 1.8, T2 - .2, -1)}
+  <div class="abs ui" ${A(T1 + 2.6, T2 - .2, 0, 'rise')} style="left:70px;right:70px;top:1340px;font-size:36px;line-height:1.38;text-align:center">Une annonce, c’est un prix <b style="color:${C}">demandé</b>.<br>Cardmarket, c’est un prix <b style="color:${C}">payé</b>.</div>
+  ${SRC(`D’après l’aide et le code de l’appli BoostZ, lus le ${DAY}. Sur Cardmarket, les cartes japonaises sont des produits à part.`, T1 + .2, T2 - .2)}
 
-  <div class="abs h" ${A(T2 + .1, T3 - .2, 0, 'rise')} style="left:70px;top:290px;font-size:92px">Ta fiche dit<br><span style="color:${C}">de quelle langue</span><br>parle sa cote.</div>
-  <div class="abs h" ${A(T2 + .6, T3 - .2, 0, 'rise')} style="left:70px;right:70px;top:660px;font-size:66px;line-height:1.3;text-align:center;color:${C}">«&nbsp;Cote FR&nbsp;» · «&nbsp;Cote EN&nbsp;»<br>«&nbsp;Cote toutes langues&nbsp;»</div>
-  <div class="abs ui" ${A(T2 + 1.6, T3 - .2, 0, 'rise')} style="left:70px;right:70px;top:965px;font-size:36px;line-height:1.4;text-align:center">Ta carte française a sa cote française,<br><span class="mut">ta carte anglaise la sienne.</span></div>
-  ${st(70, 1130, 940, 300, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 50px;font-size:35px;line-height:1.35;color:${DARK}">Moins de 5&nbsp;annonces eBay, ou plus du double de Cardmarket&nbsp;? La fiche garde la cote toutes langues, et te dit ce qu’elle a écarté.</div>`, { fill: C, r: 1, z: 5, attrs: A(T2 + 2.4, T3 - .2, 1) })}
+  ${title(`Mélofée-ex de Lilie,<br><span style="color:${C}">en français.</span>`, T2 + .1, T3 - .2, 84)}
+  ${cardI(MEL, RP, 60, 500, 360, -3, T2 + .4, T3 - .2)}
+  ${cote(460, 510, 560, flagI('fr', 54, 38), 'Français', `${P.melN}&nbsp;annonces eBay`, P.melFR, T2 + .8, T3 - .2, 1, SUN)}
+  ${cote(460, 660, 560, flagI('en', 54, 38), 'Anglais', 'TCGplayer', P.melEN, T2 + 1.2, T3 - .2, -1)}
+  ${cote(460, 810, 560, flags3(36, 26), 'Cardmarket', 'toutes langues', P.melALL, T2 + 1.6, T3 - .2, 1)}
+  ${st(70, 1130, 940, 250, `<div class="ui" style="display:flex;flex-direction:column;justify-content:center;height:100%;padding:0 46px;font-size:34px;line-height:1.3;color:${DARK}"><div>Ta carte française affiche</div><div class="h" style="font-size:66px;margin-top:6px">«&nbsp;Cote FR&nbsp;» ${eu(P.melFR)}</div></div>`, { fill: SUN, r: -1, z: 5, attrs: A(T2 + 2.3, T3 - .2, -1) })}
+  <div class="abs ui" ${A(T2 + 3.0, T3 - .2, 0, 'rise')} style="left:70px;right:70px;top:1430px;font-size:32px;line-height:1.38;text-align:center;color:rgba(245,242,251,.85)">${P.melN}&nbsp;annonces, moins du double de Cardmarket&nbsp;: elle&nbsp;passe.</div>
+  ${SRC(`Pokémon, Aventures Ensemble, illustration spéciale rare 184/159. Cotes de l’appli BoostZ le ${DAY}&nbsp;: FR, médiane des prix demandés de ${P.melN}&nbsp;annonces eBay&nbsp;; EN, TCGplayer converti en euros&nbsp;; Cardmarket via TCGdex. Image&nbsp;: TCGdex.`, T2 + .2, T3 - .2)}
 
-  ${SRC(`Cotes de l’appli BoostZ au ${DAY}&nbsp;: version française, médiane des prix demandés de ${NFR}&nbsp;annonces eBay France&nbsp;; version anglaise, prix de marché TCGplayer converti au taux BCE&nbsp;; toutes langues, Cardmarket via TCGdex, hors cartes japonaises. Images&nbsp;:&nbsp;TCGdex. Pokémon&nbsp;: ©&nbsp;Pokémon / Nintendo / Creatures / GAME FREAK.`)}
+  ${title(`Plus du double&nbsp;?<br><span style="color:${C}">Elle est écartée.</span>`, T3 + .1, T4 - .2, 92)}
+  ${cardI(AMP, RP, 60, 500, 360, 3, T3 + .4, T4 - .2)}
+  ${cote(460, 510, 560, flagI('fr', 54, 38), 'Français', `${P.amN}&nbsp;annonces eBay`, P.amFR, T3 + .8, T4 - .2, -1, PINK, true)}
+  ${cote(460, 660, 560, flags3(36, 26), 'Cardmarket', 'toutes langues', P.amALL, T3 + 1.2, T4 - .2, 1)}
+  <div class="abs ui" ${A(T3 + 1.6, T4 - .2, 0, 'rise')} style="left:470px;top:830px;width:540px;font-size:30px;line-height:1.3;color:rgba(245,242,251,.85)">${eu(P.amFR)}, c’est plus que 2&nbsp;×&nbsp;${eu(P.amALL)}.</div>
+  ${st(70, 1130, 940, 300, `<div class="ui" style="display:flex;flex-direction:column;justify-content:center;height:100%;padding:0 46px;font-size:34px;line-height:1.3;color:${DARK}"><div>Ta carte française affiche</div><div class="h" style="font-size:58px;margin-top:6px">«&nbsp;Cote toutes langues&nbsp;» ${eu(P.amALL)}</div><div style="font-size:26px;margin-top:12px">et juste dessous&nbsp;: «&nbsp;Annonces FR écartées&nbsp;: ${eu(P.amFR)} sur ${P.amN}&nbsp;annonces, plus du double de Cardmarket&nbsp;»</div></div>`, { fill: SUN, r: 1, z: 5, attrs: A(T3 + 2.3, T4 - .2, 1) })}
+  <div class="abs ui" ${A(T3 + 3.0, T4 - .2, 0, 'rise')} style="left:70px;right:70px;top:1470px;font-size:30px;line-height:1.38;text-align:center;color:rgba(245,242,251,.85)">Et une médiane eBay doit reposer sur au moins 5&nbsp;annonces.</div>
+  ${SRC(`Pokémon, Chaos Ascendant, illustration spéciale rare 116/086. Cotes de l’appli BoostZ le ${DAY} (Cardmarket via TCGdex). Règle et texte de la fiche d’après le code de l’appli. Image&nbsp;: TCGdex.`, T3 + .2, T4 - .2)}
 
-  <div class="abs" ${A(T3 - .2, null, 0, 'fade')} style="left:0;top:0;width:1080px;height:1920px;background:#131020;z-index:20"></div>
-  <div class="abs h" ${A(T3 + .1, null, 0, 'rise')} style="left:0;top:480px;width:1080px;text-align:center;font-size:92px;z-index:21">Et toi, tes cartes<br><span style="color:${C}">sont en quelle langue&nbsp;?</span></div>
-  <div class="abs" ${A(T3 + .6, null, 0, 'rise')} style="left:0;top:0;width:1080px;height:1920px;z-index:21">${closing(820)}</div>`, END);
+  ${title(`Et dans<br><span style="color:${C}">les autres jeux&nbsp;?</span>`, T4 + .1, END - .4)}
+  ${cardI(SMA, RS, 70, 520, 300, -3, T4 + .4, END - .4)}
+  <div class="abs" ${A(T4 + .8, END - .4, 0, 'rise')} style="left:410px;top:530px;width:600px;z-index:5">
+    <div class="lab" style="font-size:22px;color:${C}">MAGIC · SMAUG LE MAGNIFIQUE</div>
+    <div class="ui" style="font-size:30px;line-height:1.3;margin-top:10px">Aucune annonce française&nbsp;: ta carte française affiche</div>
+    <div class="h" style="font-size:42px;margin-top:10px">«&nbsp;Cote toutes langues&nbsp;»</div><div class="h" style="font-size:56px;margin-top:4px;color:${SUN}">${eu(P.smALL)}</div>
+    <div class="ui" style="font-size:26px;line-height:1.3;margin-top:10px;color:rgba(245,242,251,.75)">Une carte anglaise&nbsp;: «&nbsp;Cote EN&nbsp;» ${eu(P.smEN)}</div></div>
+  ${cardI(BAM, RB, 710, 1040, 300, 3, T4 + 1.6, END - .4)}
+  <div class="abs" ${A(T4 + 2.0, END - .4, 0, 'rise')} style="left:70px;top:1060px;width:600px;z-index:5">
+    <div class="lab" style="font-size:22px;color:${C}">LORCANA · BAMBI, PETIT PRINCE</div>
+    <div class="ui" style="font-size:30px;line-height:1.3;margin-top:10px">Seul TCGplayer la cote, en anglais&nbsp;: ta carte française affiche</div>
+    <div class="h" style="font-size:42px;margin-top:10px">«&nbsp;Cote EN (carte&nbsp;FR)&nbsp;»</div><div class="h" style="font-size:56px;margin-top:4px;color:${SUN}">${eu(P.baEN)}</div></div>
+  <div class="abs ui" ${A(T4 + 2.8, END - .4, 0, 'rise')} style="left:70px;top:1470px;width:940px;text-align:center;font-size:34px;line-height:1.35;color:${C}">Jamais une cote anglaise présentée comme&nbsp;française.</div>
+  ${SRC(`Cotes de l’appli BoostZ le ${DAY}&nbsp;: Smaug (The Hobbit, rare mythique 110), Cardmarket et TCGplayer via Scryfall&nbsp;; Bambi (Le Règne de Jafar, enchantée 209/204), TCGplayer, converti en euros. Images&nbsp;: Scryfall, Ravensburger.`, T4 + .2, END - .4)}
+
+  <div class="abs" ${A(END - .4, null, 0, 'fade')} style="left:0;top:0;width:1080px;height:1920px;background:#131020;z-index:20"></div>
+  <div class="abs h" ${A(END - .1, null, 0, 'rise')} style="left:0;top:480px;width:1080px;text-align:center;font-size:92px;z-index:21">Et toi, tes cartes<br><span style="color:${C}">sont en quelle langue&nbsp;?</span></div>
+  <div class="abs" ${A(END + .4, null, 0, 'rise')} style="left:0;top:0;width:1080px;height:1920px;z-index:21">${closing(820)}</div>`, END + 4);
 </script></body></html>

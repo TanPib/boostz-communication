@@ -1,35 +1,102 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><title>Boostz echange</title>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ fonction l'échange</title>
 <link rel="stylesheet" href="fonts/local.css">
 <script src="posts-emblems.js"></script><script src="stickers.js"></script>
 </head><body><script>
-// Fonction à la loupe, l'échange: each side of a trade with its value, then the
-// gap. The cards and figures are real: Cardmarket 30-day averages from our
-// record of 03/10/2026 (donnees/cotes/pokemon/2026-10-03.json):
-// Dracaufeu-ex 151 199/165: 364.87 €; Givrali-ex Évolutions Prismatiques 150: 168.02 €;
-// Ectoplasma VMAX Poing de Fusion 271/264: 832.63 €.
-const GIVE = [['assets/carte-dracaufeu-ex-sv035-199.jpg', 'Dracaufeu-ex', 364.87], ['assets/carte-givrali-ex-sv085-150.jpg', 'Givrali-ex', 168.02]];
-const GET = [['assets/carte-ectoplasma-vmax-swsh8-271.jpg', 'Ectoplasma VMAX', 832.63]];
-const sum = (l) => Math.round(l.reduce((a, c) => a + c[2], 0) * 100) / 100;
-const S1 = sum(GIVE), S2 = sum(GET), GAP = Math.round((S2 - S1) * 100) / 100;
-const col = (x, title, list, t, color) => `<div class="abs lab" ${A(t, null, 0, 'rise')} style="left:${x}px;top:470px;width:440px;text-align:center;font-size:30px;letter-spacing:6px;color:${color}">${title}</div>
-  ${list.map(([img, name, v], i) => {
-    const n = list.length, w = n > 1 ? 210 : 300, cx = x + (n > 1 ? i * 230 : 70), r = n > 1 ? [-5, 4][i] : 3;
-    return `${card(img, cx, 540, w, r, 3, { attrs: A(t + .3 + i * .4, null, r) })}
-    <div class="abs" ${A(t + .6 + i * .4, null, 0, 'rise')} style="left:${cx - 10}px;top:${540 + w * 1.4 + 30}px;width:${w + 20}px;text-align:center"><div class="ui" style="font-size:28px">${name}</div><div class="h" style="font-size:44px;color:${color};margin-top:4px">${eur(v)}</div></div>`;
-  }).join('')}`;
-reel(`${ghosts([[930, 300, 80, 6], [70, 1760, 90, 10], [900, 1780, 100, -6]])}
-  ${reelPath('M-20 1800 C160 1750 300 1870 520 1820 S860 1740 1100 1790')}
-  <div class="abs lab" ${A(.2, null, 0, 'rise')} style="left:70px;top:160px;font-size:26px;letter-spacing:6px;color:${VSOFT}">FONCTION À LA LOUPE · L’ÉCHANGE</div>
-  <div class="abs h" ${A(.4, null, 0, 'rise')} style="left:70px;top:230px;font-size:96px">Cet échange,<br><span class="acc">il est juste ?</span></div>
-  ${col(70, 'TU DONNES', GIVE, 1.6, PINK)}
-  ${col(570, 'TU REÇOIS', GET, 3, DONE)}
-  ${st(90, 1260, 900, 200, `<div style="display:flex;align-items:center;justify-content:space-between;height:100%;padding:0 50px"><div><div class="lab" style="font-size:22px;color:${PINK}">TU DONNES</div><div class="h" style="font-size:66px">${eur(S1)}</div></div><div class="h" style="font-size:70px;color:${VSOFT}">→</div><div style="text-align:right"><div class="lab" style="font-size:22px;color:${DONE}">TU REÇOIS</div><div class="h" style="font-size:66px">${eur(S2)}</div></div></div>`, { r: -1, z: 5, attrs: A(5, null, -1) })}
-  ${st(190, 1500, 700, 150, `<div class="ui" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:44px;color:${DARK}">+${eur(GAP)} pour toi</div>`, { fill: DONE, r: 2, z: 6, attrs: A(6.2, null, 2) })}
-  <div class="abs" ${A(6.6, null, 0, 'fade')} style="left:70px;right:70px;top:1690px;text-align:center;font-family:Exo;font-size:26px;color:rgba(255,255,255,.5)">Cotes Cardmarket, moyenne 30 jours, relevé du 03/10/2026.</div>
-  <div class="abs" ${A(8.6, null, 0, 'fade')} style="left:0;top:0;width:1080px;height:1920px;background:#131020;z-index:20"></div>
-  <div class="abs h" ${A(8.9, null, 0, 'rise')} style="left:0;top:500px;width:1080px;text-align:center;font-size:88px;z-index:21">Échange en voyant<br><span class="acc">la valeur des deux côtés.</span></div>
-  <div class="abs" ${A(9.4, null, 0, 'rise')} style="left:0;top:850px;width:1080px;display:flex;flex-direction:column;align-items:center;gap:26px;z-index:21">${wordmark(110)}
-    <div class="mut" style="font-weight:600;font-size:38px">Ton compagnon TCG, disponible sur ton téléphone</div>
-    <div class="ui" style="font-size:36px;color:${VSOFT}">Télécharge Boostz, lien en bio</div></div>`, 12.4);
+window.PUB = '2027-02-13';
+// Fonction à la loupe (sat. 13/02/2027, 10:00): the exchange. Rebuilt in place on 18/12/2026 « en
+// version appli » (TanPib: this type is about the app itself, never one TCG): the earlier version
+// weighed three Pokémon cards on Cardmarket figures of 03/10/2026. Structure of
+// fonction-boosties-reel.html, brand violet, kicker « BOOSTZ · FONCTION À LA LOUPE · L'ÉCHANGE ».
+// It does not repeat the 25/04 ad « Avant d'échanger » (Maléfique, Rey, Seigneur des Ténèbres).
+// Only what the app does (TanPib/boostz-mobile at b7765cc7, read on 18/12/2026):
+// - mobile/src/lib/exchangeStatus.js tradeBalance: tolerance max(1,50 €, 15 % of what is asked);
+//   « Équilibrée » within it, « Généreuse » above it, short: « Correcte » down to 10 € of gap,
+//   « Légère » beyond; « missing » = asked - tolerance - offered; components/exchange/TradeScale.js:
+//   « Tu demandes X € » left, « Tu proposes Y € » right, the pill « Il manque X € » / label, or
+//   « Équilibrée · +X € » / « C'est le moment »; the beam leans at most 7°, by tradeTilt;
+// - wiki echanges.js: « balance-de-lechange » (never blocks sending), « proposer-un-echange »
+//   (from Parcourir or a member's profile, long press), « mettre-une-carte-a-lechange » (18 and over,
+//   recto and verso photos taken by you), « confirmer-lechange » (« C'est fait » on both sides);
+//   wiki boosties.js: 15 Boosties each when the exchange is done.
+// The worked example uses the app's real cotes (CatalogCard.marketPriceEur / CardPrice language '',
+// read on 18/12/2026): asked Bardock, Volonté de Changer le Destin BT27-095 SPR (Dragon Ball
+// Masters, Z10 -HISTORY OF Z-) 52,66 € (TCGplayer via tcgcsv, 17/12); offered Madame de Trémaine,
+// Reine impérieuse enchantée 211/204 (Lorcana, L'Ascension des Floodborn) 27,25 € (TCGplayer via
+// tcgcsv, 17/12), then also Faille cyclonique RTR 35 (Magic, Return to Ravnica) 24,85 € (Cardmarket
+// via Scryfall). Tolerance 7,899 €. Trémaine alone: diff -25,41, missing 52,66 - 7,899 - 27,25 =
+// 17,511 -> « Il manque 17,51 € », « Légère »; both: 52,10 €, diff -0,56 -> « Équilibrée · +0,56 € ».
+// Scans: TCGplayer (Bardock, 715 x 1000), Ravensburger (French, 1468 x 2048), Scryfall (French,
+// 745 x 1040). Capture: shots/app-echange-conversation.jpg (release notes of 05/10/2026, demo
+// accounts). The scale has no capture: drawn after TradeScale.js, labelled.
+const C = VSOFT, RED = '#F0899A', GREEN = DONE;
+const ASK = 52.66, O1 = 27.25, O2 = 24.85;
+const TOL = Math.max(1.5, ASK * .15);
+const r2 = (v) => Math.round(v * 100) / 100;
+const MISS = r2(ASK - TOL - O1), GAP = r2(ASK - (O1 + O2));
+const tilt = (diff) => { const t = Math.min(1, Math.pow(Math.abs(diff) / TOL / 10, Math.log(.2) / Math.log(.1))); return (diff < 0 ? -t : t) * 7; };
+const T1 = 5.0, T2 = 10.6, T3 = 16.0, T4 = 21.6, END = 27.2;
+const dbc = (x, y, w, r, attrs, z = 3) => card('assets/ech-bardock-bt27-095-tcgp.jpg', x, y, w, r, z, { h: Math.round(w * 1000 / 715), attrs });
+const lor = (x, y, w, r, attrs, z = 3) => card('assets/ech-tremaine-211.jpg', x, y, w, r, z, { h: Math.round(w * 2048 / 1468), attrs });
+const mtg = (x, y, w, r, attrs, z = 3) => card('assets/ech-faille-rtr-35.png', x, y, w, r, z, { h: Math.round(w * 1040 / 745), attrs });
+const title = (html, at, out, size = 96) => `<div class="abs h" ${A(at, out, 0, 'rise')} style="left:70px;top:270px;width:940px;font-size:${size}px;line-height:1.05">${html}</div>`;
+const lab = (x, y, w, html, at, out, size = 26, color = '#C9C2D9') => `<div class="abs ui" ${A(at, out, 0, 'fade')} style="left:${x}px;top:${y}px;width:${w}px;text-align:center;font-size:${size}px;line-height:1.25;color:${color};z-index:6">${html}</div>`;
+const tag = (x, y, w, text, fill, r, at, out, size = 50, h = 100) => st(x, y, w, h, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:${size}px;color:${DARK};white-space:nowrap">${text}</div>`, { fill, r, z: 7, attrs: A(at, out, r) });
+const line = (y, html, at, out, size = 38) => `<div class="abs ui" ${A(at, out, 0, 'rise')} style="left:70px;right:70px;top:${y}px;font-size:${size}px;line-height:1.35;text-align:center;z-index:6">${html}</div>`;
+const SRC = (t, at, out, top = 1650) => `<div class="abs" ${A(at, out, 0, 'fade')} style="left:70px;right:70px;top:${top}px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.45);z-index:5">${t}</div>`;
+// The scale, drawn after TradeScale.js: the two totals, the beam leaning by tradeTilt, the pill.
+const scale = (y, offered, deg, big, small, fill, at, out) => `<div class="abs" ${A(at, out, 0, 'rise')} style="left:70px;top:${y}px;width:940px;height:370px;z-index:6">
+  ${st(0, 0, 940, 370, `<div style="position:relative;height:100%">
+    <div style="position:absolute;left:40px;top:30px"><div class="lab" style="font-size:22px;color:${C}">TU DEMANDES</div><div class="h" style="font-size:56px;margin-top:6px">${eur(ASK)}</div></div>
+    <div style="position:absolute;right:40px;top:30px;text-align:right"><div class="lab" style="font-size:22px;color:${C}">TU PROPOSES</div><div class="h" style="font-size:56px;margin-top:6px">${eur(offered)}</div></div>
+    <div style="position:absolute;left:150px;top:170px;width:640px;height:14px;border-radius:7px;background:#F5F2FB;transform:rotate(${deg}deg)"></div>
+    <svg style="position:absolute;left:452px;top:176px" width="36" height="22" viewBox="0 0 22 13"><path d="M11 0 L21 12 Q11 9 1 12 Z" fill="#F5F2FB"/></svg>
+    <div style="position:absolute;left:170px;right:170px;top:212px;height:124px;border-radius:26px;background:${fill};border:5px solid ${INK};display:flex;flex-direction:column;align-items:center;justify-content:center">
+      <div class="h" style="font-size:50px;color:${DARK};white-space:nowrap">${big}</div><div class="ui" style="font-size:28px;color:${DARK};margin-top:2px">${small}</div></div></div>`, { r: 0, z: 6 })}</div>`;
+const shot = (file, iw, ih, [x0, y0, x1, y1], x, y, w, r, at, out, z = 5) => {
+  const k = w / (x1 - x0), h = Math.round((y1 - y0) * k);
+  return `<div class="abs" ${A(at, out, r)} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};z-index:${z};background:#0B0812">
+    <img src="shots/${file}" style="position:absolute;left:${-x0 * k}px;top:${-y0 * k}px;width:${iw * k}px;height:${ih * k}px;max-width:none"></div>`;
+};
+const rule = (y, word, html, at, out, color = C) => `<div class="abs" ${A(at, out, 0, 'rise')} style="left:70px;top:${y}px;width:940px;display:flex;align-items:baseline;gap:24px;z-index:6">
+  <div class="h" style="flex:none;width:280px;font-size:46px;color:${color}">${word}</div><div class="ui" style="font-size:32px;line-height:1.3">${html}</div></div>`;
+reel(`${ghosts([[950, 30, 70, 6], [40, 40, 70, -8]])}
+  ${reelPath('M-20 1860 C160 1810 300 1905 520 1868 S860 1800 1100 1838')}
+  <div class="abs lab" ${A(.2, END - .4, 0, 'rise')} style="left:70px;top:150px;font-size:24px;letter-spacing:5px;color:${C}">BOOSTZ · FONCTION À LA LOUPE · L’ÉCHANGE</div>
+
+  ${title(`Cet échange,<br><span style="color:${C}">il est équilibré&nbsp;?</span>`, .3, T2 - .2, 96)}
+  ${lab(70, 560, 440, 'TU DEMANDES', .5, T2 - .2, 28, C)}${lab(570, 560, 440, 'TU PROPOSES', .5, T2 - .2, 28, C)}
+  ${dbc(140, 615, 300, -4, A(.7, T2 - .2, -4))}
+  ${tag(150, 1060, 280, eur(ASK), INK, -3, 1.1, T2 - .2, 54, 100)}
+  ${lab(90, 1180, 400, 'Bardock, Dragon Ball', 1.2, T2 - .2, 28)}
+  ${lor(640, 615, 300, 4, A(1.6, T2 - .2, 4))}
+  ${tag(650, 1060, 280, eur(O1), INK, 3, 2.0, T2 - .2, 54, 100)}
+  ${lab(590, 1180, 400, 'Madame de Trémaine, Lorcana', 2.1, T2 - .2, 28)}
+  ${line(1330, `Une carte d’un autre jeu&nbsp;?<br><b style="color:${C}">La balance compare les cotes.</b>`, 2.6, T1 - .2, 40)}
+  ${scale(1255, O1, tilt(O1 - ASK).toFixed(2), `Il manque ${eur(MISS)}`, 'Légère', RED, T1 + .2, T2 - .2)}
+
+  ${title(`Ajoute<br><span style="color:${C}">une carte Magic.</span>`, T2 + .1, T3 - .2, 96)}
+  ${dbc(70, 560, 300, -4, A(T2 + .3, T3 - .2, -4))}
+  ${lor(420, 580, 270, 3, A(T2 + .4, T3 - .2, 3))}${mtg(720, 600, 270, -2, A(T2 + .7, T3 - .2, -2), 4)}
+  ${lab(70, 1000, 300, `Bardock<br>${eur(ASK)}`, T2 + .4, T3 - .2, 28)}${lab(420, 1000, 270, `Trémaine<br>${eur(O1)}`, T2 + .5, T3 - .2, 28)}${lab(720, 1000, 270, `Faille cyclonique<br>${eur(O2)}`, T2 + .9, T3 - .2, 28)}
+  ${scale(1130, r2(O1 + O2), tilt(O1 + O2 - ASK).toFixed(2), `Équilibrée · +${eur(GAP)}`, 'C’est le moment', GREEN, T2 + 1.4, T3 - .2)}
+
+  ${title(`La règle<br><span style="color:${C}">de la balance.</span>`, T3 + .1, T4 - .2, 96)}
+  ${st(70, 530, 940, 200, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 46px;font-size:36px;line-height:1.3;color:${DARK}">Un écart de 15&nbsp;% de ce que tu demandes est accepté, 1,50&nbsp;€ au moins.</div>`, { fill: SUN, r: -1, z: 6, attrs: A(T3 + .5, T4 - .2, -1) })}
+  ${rule(800, 'Équilibrée', 'dans l’écart&nbsp;: c’est le moment.', T3 + 1.0, T4 - .2, GREEN)}
+  ${rule(920, 'Généreuse', 'tu donnes plus, au-delà de l’écart.', T3 + 1.4, T4 - .2, '#7CC4FF')}
+  ${rule(1040, 'Il manque', 'combien poser en plus&nbsp;: «&nbsp;Correcte&nbsp;» jusqu’à 10&nbsp;€ d’écart, «&nbsp;Légère&nbsp;» au-delà.', T3 + 1.8, T4 - .2, RED)}
+  ${line(1300, `Elle ne bloque jamais l’envoi&nbsp;:<br><b style="color:${C}">c’est toi qui décides.</b>`, T3 + 2.5, T4 - .2, 40)}
+
+  ${title(`Puis<br><span style="color:${C}">vous vous voyez.</span>`, T4 + .1, END - .4, 96)}
+  ${shot('app-echange-conversation.jpg', 600, 1217, [0, 0, 600, 860], 70, 520, 500, -1.5, T4 + .4, END - .4)}
+  ${st(610, 540, 400, 260, `<div class="ui" style="padding:30px 32px 0;font-size:29px;line-height:1.3;color:${DARK}"><div class="h" style="font-size:38px">Dès 18 ans</div><div style="margin-top:10px">et des photos recto et verso prises par toi.</div></div>`, { fill: SUN, r: 2, z: 6, attrs: A(T4 + 1.0, END - .4, 2) })}
+  ${st(610, 850, 400, 260, `<div class="ui" style="padding:30px 32px 0;font-size:29px;line-height:1.3;color:${DARK}"><div class="h" style="font-size:38px">«&nbsp;C’est fait&nbsp;»</div><div style="margin-top:10px">des deux côtés, et 15&nbsp;Boosties chacun.</div></div>`, { fill: C, r: -2, z: 6, attrs: A(T4 + 1.6, END - .4, -2) })}
+  ${line(1300, 'On discute, on fixe le rendez-vous, on se rencontre.', T4 + 2.2, END - .4, 34)}
+
+  ${SRC('Cotes de l’appli BoostZ, relevées le 18/12/2026&nbsp;: TCGplayer (Dragon Ball, Lorcana), Cardmarket via Scryfall (Magic). Balance dessinée d’après l’appli. Images&nbsp;: TCGplayer, Ravensburger, Scryfall.', .2, END - .4)}
+
+  <div class="abs" ${A(END - .4, null, 0, 'fade')} style="left:0;top:0;width:1080px;height:1920px;background:#131020;z-index:20"></div>
+  <div class="abs h" ${A(END - .1, null, 0, 'rise')} style="left:0;top:480px;width:1080px;text-align:center;font-size:92px;z-index:21">Ton meilleur échange,<br><span style="color:${C}">c’était quoi&nbsp;?</span></div>
+  <div class="abs" ${A(END + .4, null, 0, 'rise')} style="left:0;top:0;width:1080px;height:1920px;z-index:21">${closing(820)}</div>`, END + 4);
 </script></body></html>

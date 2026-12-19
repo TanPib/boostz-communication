@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ fonction la bonne impression</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-02-02';
+// Fonction à la loupe (tue. 02/02/2027, 18:00): the right print. Redone on 18/12/2026 « en version
+// appli » (TanPib: this type is about the app itself, never one TCG): it replaces « Ta collection Star
+// Wars Unlimited » (fonction-collection-swu-reel.html). Copied from fonction-boosties-reel.html (the
+// latest app-level Reel of the type), brand violet, kicker « BOOSTZ · FONCTION À LA LOUPE · … ».
+// Only what the app does (TanPib/boostz-mobile at b7765cc7, read on 18/12/2026):
+// - Magic: the catalogue holds one card per printing (CatalogCard per Scryfall print, its own set,
+//   number and cote): searching « Spectre hypnotiseur » lists every edition;
+// - Lorcana: the enchanted version is its own card (another number, 216/204 next to 189/204);
+// - lib/printingChoice.js + server/src/lib/finishes.js (11/12/2026): Magic, Lorcana and Dragon Ball
+//   ask « Finition » (Normale, Foil, Etched for Magic) when the card exists in both, and the cote
+//   follows the choice; Pokémon asks « Tirage » (Standard, Reverse, 1re édition…: wiki ajouter.js
+//   « choisir-le-tirage »);
+// - Yu-Gi-Oh!: « Impression » (wiki « choisir-l-impression », components/collection/CardEntryModal.js):
+//   the list of extension, code, rarity and cote; « Non précisée » keeps the cote of the card's
+//   cheapest version; the search takes the code printed on the card, a French code included
+//   (LC01-FR005 finds LC01-EN005);
+// - the language: « celle du catalogue où tu as trouvé la carte » (CardEntryModal.js), shown, not
+//   chosen; a card is quoted in its language first (wiki sousLeCapot.js « cote-dans-sa-langue »).
+// Cotes: the BoostZ database (CatalogCard.marketPriceEur / CardPrice language '', read on 18/12/2026):
+// Magic = Cardmarket via Scryfall (Spectre hypnotiseur: Revised Edition 115 6,35 €, Fourth Edition
+// 142 4,87 €, Ninth Edition 141 2,02 €, Foreign Black Border 115 44,70 €; Magic 2010 100: 2,78 €,
+// foil 5,48 €, finishPrices.foil.eur); Lorcana = TCGplayer market price via tcgcsv, already in euros
+// (Namaari, Brume matinale 189 Légendaire 0,47 €, 216 Enchantée 29,99 €).
+// Foreign Black Border: the first non-English Revised, black-bordered, in French, German or Italian
+// (mtg.wiki « FBB », read on 18/12/2026). Scans: Scryfall (745 x 1040; French for FBB and M10),
+// Ravensburger (French, 1468 x 2048). Capture: shots/app-ygo-impressions.jpg (release notes of
+// 23/09/2026, the prints of the Dragon Blanc aux Yeux Bleus; their cotes have moved since).
+// None of these cards elsewhere in PLANNING.md (checked on 18/12/2026).
+const C = VSOFT;
+const T1 = 5.0, T2 = 10.6, T3 = 16.0, T4 = 21.6, END = 27.0;
+const mtg = (f, x, y, w, r, attrs, z = 3) => card(`assets/imp-spectre-${f}.png`, x, y, w, r, z, { h: Math.round(w * 1040 / 745), attrs });
+const lor = (f, x, y, w, r, attrs, z = 3) => card(`assets/imp-namaari-${f}.jpg`, x, y, w, r, z, { h: Math.round(w * 2048 / 1468), attrs });
+const tag = (x, y, w, text, fill, r, at, out, size = 56, h = 110) => st(x, y, w, h, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:${size}px;color:${DARK};white-space:nowrap">${text}</div>`, { fill, r, z: 7, attrs: A(at, out, r) });
+const lab = (x, y, w, html, at, out, size = 26) => `<div class="abs ui" ${A(at, out, 0, 'fade')} style="left:${x}px;top:${y}px;width:${w}px;text-align:center;font-size:${size}px;line-height:1.25;color:#C9C2D9;z-index:6">${html}</div>`;
+const title = (html, at, out, size = 96) => `<div class="abs h" ${A(at, out, 0, 'rise')} style="left:70px;top:270px;width:940px;font-size:${size}px;line-height:1.05">${html}</div>`;
+const line = (y, html, at, out, size = 38) => `<div class="abs ui" ${A(at, out, 0, 'rise')} style="left:70px;right:70px;top:${y}px;font-size:${size}px;line-height:1.35;text-align:center">${html}</div>`;
+const SRC = (t, at, out, top = 1640) => `<div class="abs" ${A(at, out, 0, 'fade')} style="left:70px;right:70px;top:${top}px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.45);z-index:5">${t}</div>`;
+const shot = (file, iw, ih, [x0, y0, x1, y1], x, y, w, r, at, out, z = 5) => {
+  const k = w / (x1 - x0), h = Math.round((y1 - y0) * k);
+  return `<div class="abs" ${A(at, out, r)} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};z-index:${z};background:#0B0812">
+    <img src="shots/${file}" style="position:absolute;left:${-x0 * k}px;top:${-y0 * k}px;width:${iw * k}px;height:${ih * k}px;max-width:none"></div>`;
+};
+// A choice row as the add form draws it (pills, the chosen one in violet): drawn, labelled.
+const pills = (x, y, label, opts, on, at, out) => `<div class="abs" ${A(at, out, 0, 'rise')} style="left:${x}px;top:${y}px;z-index:6">
+  <div class="lab" style="font-size:22px;color:${C}">${label}</div>
+  <div style="display:flex;gap:14px;margin-top:12px">${opts.map((o, i) => `<div class="ui" style="padding:14px 26px;border-radius:20px;font-size:30px;${i === on ? 'background:#8B3DFF;color:#fff;border:4px solid #fff' : 'background:#241C38;color:#E7E1F5;border:4px solid rgba(255,255,255,.35)'}">${o}</div>`).join('')}</div></div>`;
+reel(`${ghosts([[940, 1500, 70, 6], [40, 40, 70, -8]])}
+  ${reelPath('M-20 1860 C160 1810 300 1905 520 1868 S860 1800 1100 1838')}
+  <div class="abs lab" ${A(.2, END - .4, 0, 'rise')} style="left:70px;top:150px;font-size:24px;letter-spacing:5px;color:${C}">BOOSTZ · FONCTION À LA LOUPE · LA BONNE IMPRESSION</div>
+
+  ${title(`La même carte,<br><span style="color:${C}">pas la même cote.</span>`, .3, T1 - .2, 96)}
+  ${mtg('3ed-115', 100, 600, 400, -5, A(.6, T1 - .2, -5))}${mtg('fbb-115', 580, 600, 400, 5, A(1.0, T1 - .2, 5))}
+  ${tag(120, 1090, 360, eur(6.35), INK, -3, 1.3, T1 - .2, 64, 120)}${tag(600, 1090, 360, eur(44.70), SUN, 3, 1.6, T1 - .2, 64, 120)}
+  ${lab(100, 1240, 400, 'Révisée, en anglais', 1.4, T1 - .2, 30)}${lab(580, 1240, 400, 'la même, bord noir,<br>en français', 1.7, T1 - .2, 30)}
+  ${line(1390, `Ta version,<br><b style="color:${C}">c’est laquelle&nbsp;?</b>`, 2.2, T1 - .2, 44)}
+
+  ${title(`Une fiche<br><span style="color:${C}">par édition.</span>`, T1 + .1, T2 - .2)}
+  ${line(520, 'Cherche «&nbsp;Spectre hypnotiseur&nbsp;»&nbsp;: chaque édition de Magic sort avec sa propre cote.', T1 + .4, T2 - .2, 34)}
+  ${[['4ed-142', '4e édition', 4.87], ['9ed-141', '9e édition', 2.02], ['3ed-115', 'Révisée', 6.35], ['fbb-115', 'Foreign<br>Black Border', 44.70]].map(([f, n, v], i) => {
+    const x = 50 + i * 248, r = [-3, 2, -2, 3][i], at = T1 + .9 + i * .35;
+    return `${mtg(f, x, 720, 222, r, A(at, T2 - .2, r))}${lab(x - 10, 1060, 242, n, at + .2, T2 - .2, 26)}${tag(x + 6, 1150, 210, eur(v), i === 3 ? SUN : INK, r, at + .3, T2 - .2, 44, 90)}`;
+  }).join('')}
+  ${st(70, 1310, 940, 200, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 46px;font-size:33px;line-height:1.3;color:${DARK}">Foreign Black Border&nbsp;: la Révisée imprimée en français, allemand ou italien, à bord noir.</div>`, { fill: C, r: -1, z: 6, attrs: A(T1 + 2.6, T2 - .2, -1) })}
+
+  ${title(`L’enchantée,<br><span style="color:${C}">une autre fiche.</span>`, T2 + .1, T3 - .2)}
+  ${lor('189', 100, 560, 390, -4, A(T2 + .5, T3 - .2, -4))}${lor('216', 590, 560, 390, 4, A(T2 + .9, T3 - .2, 4))}
+  ${tag(130, 1150, 330, eur(0.47), INK, -3, T2 + .8, T3 - .2, 60, 116)}${tag(620, 1150, 330, eur(29.99), SUN, 3, T2 + 1.2, T3 - .2, 60, 116)}
+  ${lab(100, 1290, 390, 'Légendaire, 189/204', T2 + .9, T3 - .2, 30)}${lab(590, 1290, 390, 'Enchantée, 216/204', T2 + 1.3, T3 - .2, 30)}
+  ${line(1400, `Lorcana&nbsp;: même Namaari, <b style="color:${C}">un numéro à elle</b>,<br>et sa propre cote.`, T2 + 1.9, T3 - .2, 38)}
+
+  ${title(`Normale<br><span style="color:${C}">ou foil&nbsp;?</span>`, T3 + .1, T4 - .2)}
+  ${mtg('m10-100', 90, 540, 360, -3, A(T3 + .4, T4 - .2, -3))}
+  ${pills(500, 560, 'FINITION', ['Normale', 'Foil'], 1, T3 + .9, T4 - .2)}
+  ${tag(500, 730, 230, eur(2.78), INK, -2, T3 + 1.1, T4 - .2, 48, 96)}${tag(760, 730, 230, eur(5.48), SUN, 2, T3 + 1.3, T4 - .2, 48, 96)}
+  <div class="abs ui" ${A(T3 + 1.5, T4 - .2, 0, 'rise')} style="left:500px;top:880px;width:510px;font-size:30px;line-height:1.35">Magic, Lorcana, Dragon Ball&nbsp;: la cote suit ta finition.</div>
+  ${st(70, 1100, 940, 290, `<div style="padding:34px 46px 0">
+    <div class="ui" style="font-size:33px;line-height:1.35;color:${DARK}"><b>Pokémon</b>&nbsp;: le «&nbsp;Tirage&nbsp;» (standard, reverse, 1re&nbsp;édition…).</div>
+    <div class="ui" style="font-size:33px;line-height:1.35;color:${DARK};margin-top:22px"><b>La langue</b>&nbsp;: celle du catalogue où tu trouves ta carte.</div></div>`, { fill: C, r: 1, z: 6, attrs: A(T3 + 2.3, T4 - .2, 1) })}
+
+  ${title(`Yu-Gi-Oh!&nbsp;:<br><span style="color:${C}">choisis l’impression.</span>`, T4 + .1, END - .4, 92)}
+  ${shot('app-ygo-impressions.jpg', 500, 667, [0, 0, 500, 667], 70, 540, 560, -1.5, T4 + .5, END - .4)}
+  ${st(660, 560, 350, 320, `<div class="ui" style="padding:34px 32px 0;font-size:29px;line-height:1.3;color:${DARK}"><div class="h" style="font-size:38px">Non précisée&nbsp;?</div><div style="margin-top:12px">ta carte garde la cote de sa version la moins chère.</div></div>`, { fill: SUN, r: 2, z: 6, attrs: A(T4 + 1.2, END - .4, 2) })}
+  ${st(660, 930, 350, 300, `<div class="ui" style="padding:34px 32px 0;font-size:29px;line-height:1.3;color:${DARK}"><div class="h" style="font-size:38px">Le code suffit</div><div style="margin-top:12px">LC01&#8209;FR005<br>trouve LC01&#8209;EN005.</div></div>`, { fill: C, r: -2, z: 6, attrs: A(T4 + 1.8, END - .4, -2) })}
+  ${line(1400, 'Extension, code, rareté&nbsp;: chaque impression a sa cote.', T4 + 2.4, END - .4, 34)}
+
+  ${SRC('Cotes de l’appli BoostZ au 18/12/2026&nbsp;: Cardmarket via Scryfall (Magic), TCGplayer (Lorcana, édition anglaise). Images&nbsp;: Scryfall, Ravensburger. Capture réelle de l’appli (23/09/2026, cotes d’alors).', .2, END - .4)}
+
+  <div class="abs" ${A(END - .4, null, 0, 'fade')} style="left:0;top:0;width:1080px;height:1920px;background:#131020;z-index:20"></div>
+  <div class="abs h" ${A(END - .1, null, 0, 'rise')} style="left:0;top:480px;width:1080px;text-align:center;font-size:92px;z-index:21">Ta carte la plus chère,<br><span style="color:${C}">en quelle version&nbsp;?</span></div>
+  <div class="abs" ${A(END + .4, null, 0, 'rise')} style="left:0;top:0;width:1080px;height:1920px;z-index:21">${closing(820)}</div>`, END + 4);
+</script></body></html>

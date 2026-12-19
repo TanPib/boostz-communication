@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ fonction l'aide dans l'appli</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-03-05';
+// Fonction à la loupe (fri. 05/03/2027, 18:00): the in-app help, « Questions fréquentes ». Made on
+// 18/12/2026 « en version appli » (TanPib: this type is about the app, never one game); replaces
+// « Ta collection Dragon Ball Masters » at this slot. Copied from fonction-boosties-reel.html (22/05),
+// rebranded: header « BOOSTZ · FONCTION À LA LOUPE · … », no game emblem, the brand's violet, SUN for
+// the one filled block.
+// Only what the app does (TanPib/boostz-mobile at b7765cc7, read on 18/12/2026):
+// - ProfileScreen.js: section « L'APP », row « Questions fréquentes », « Consultable hors connexion »,
+//   placed before « Contacter le support »;
+// - screens/wiki/WikiScreen.js: a search first (« Ta question en un mot : prix, échange, scan… »),
+//   then five blocks (constants/wikiPoles.js: Débuter, Ma collection, Ce que ça vaut, Avec les
+//   autres, Mon compte et l’appli); « {total} réponses, lisibles même sans connexion. »; a search
+//   that finds nothing offers « Poser la question au support »;
+// - the count: 487 fiches in 13 chapters (constants/wiki/*.js, counted with compter() on 18/12/2026;
+//   the release capture of 10/09/2026 still read 444, so the count line is cropped out of it);
+// - WikiFicheScreen.js: numbered steps, « À retenir », « M’y emmener » when the fiche names a screen
+//   (192 of 487), « Voir aussi » (every fiche);
+// - the six questions are real fiche titles, quoted as written: ajouter.js « ajouter-une-carte »,
+//   « choisir-l-impression », « jeux-actives-et-scan »; echanges.js « balance-de-lechange »;
+//   sousLeCapot.js « cote-dans-sa-langue »; compte.js « supprimer-mon-compte »;
+// - compte.js « analyse-automatique-de-ma-demande »: an AI assistant reads the request, the guide and
+//   the account and may propose an answer; it explains and never changes the account; « Non,
+//   envoyer ma demande » sends it to the support team as written, captures included.
+// Captures (real, beta, from boostz-mobile/mobile/assets/releases/): 2026-09-10-guide.jpg ->
+// shots/app-aide-accueil.jpg, 2026-10-19-3-guide.jpg -> shots/app-aide-fiche.jpg (a fiche, light
+// theme), 2026-09-14-3-agent.jpg -> shots/app-aide-assistant.jpg.
+const C = VSOFT;
+const T1 = 5.6, T2 = 12.4, T3 = 18.6, END = 24.8;
+const NB = 487;
+const shot = (file, iw, ih, [x0, y0, x1, y1], x, y, w, r, at, out, z = 5, bg = '#0B0812') => {
+  const k = w / (x1 - x0), h = Math.round((y1 - y0) * k);
+  return `<div class="abs" ${A(at, out, r)} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};z-index:${z};background:${bg}">
+    <img src="shots/${file}" style="position:absolute;left:${-x0 * k}px;top:${-y0 * k}px;width:${iw * k}px;height:${ih * k}px;max-width:none"></div>`;
+};
+const title = (html, at, out, size = 96, top = 250) => `<div class="abs h" ${A(at, out, 0, 'rise')} style="left:70px;top:${top}px;width:940px;font-size:${size}px;line-height:1.05">${html}</div>`;
+// A real question of the guide, quoted as written.
+const q = (x, y, w, text, at, out, r, fill) => st(x, y, w, 118, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 34px;font-size:31px;line-height:1.22;color:${fill ? DARK : INK}">${text}</div>`, { fill, r, z: 6, attrs: A(at, out, r) });
+const SRC = (t, at, out, top = 1650) => `<div class="abs" ${A(at, out, 0, 'fade')} style="left:70px;right:70px;top:${top}px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.45);z-index:5">${t}</div>`;
+const KICK = `<div class="abs lab" ${A(.2, END - .4, 0, 'rise')} style="left:70px;top:150px;font-size:26px;letter-spacing:6px;color:${C}">BOOSTZ · FONCTION À LA LOUPE · L’AIDE</div>`;
+reel(`${ghosts([[900, 36, 70, 6], [40, 36, 70, -8]])}
+  ${reelPath('M-20 1860 C160 1810 300 1905 520 1868 S860 1800 1100 1838')}
+  ${KICK}
+
+  ${title(`Une question&nbsp;?<br><span style="color:${C}">La réponse est<br>dans l’appli.</span>`, .3, T1 - .2, 104)}
+  ${shot('app-aide-accueil.jpg', 540, 885, [20, 196, 520, 870], 420, 640, 590, 1.5, .7, T1 - .2)}
+  ${st(70, 900, 330, 250, `<div style="padding:34px 30px 0"><div class="h" style="font-size:84px;color:${DARK}">${NB}</div><div class="ui" style="font-size:32px;line-height:1.2;color:${DARK}">réponses</div></div>`, { fill: SUN, r: -4, z: 6, attrs: A(1.3, T1 - .2, -4) })}
+  <div class="abs ui" ${A(1.9, T1 - .2, 0, 'rise')} style="left:70px;right:70px;top:1470px;font-size:38px;line-height:1.35;text-align:center">Profil, puis <b style="color:${C}">«&nbsp;Questions fréquentes&nbsp;»</b>.<br>Lisibles même sans connexion.</div>
+
+  ${title(`Tape ta question<br><span style="color:${C}">en un mot.</span>`, T1 + .1, T2 - .2)}
+  ${shot('app-aide-accueil.jpg', 540, 885, [20, 78, 520, 140], 70, 520, 940, 0, T1 + .4, T2 - .2)}
+  ${q(70, 700, 820, '«&nbsp;Je veux ajouter une carte à ma collection&nbsp;»', T1 + .9, T2 - .2, -1.2)}
+  ${q(190, 845, 820, '«&nbsp;Ma carte Yu-Gi-Oh existe en dix versions&nbsp;: comment dire laquelle j’ai&nbsp;?&nbsp;»', T1 + 1.5, T2 - .2, 1)}
+  ${q(70, 990, 820, '«&nbsp;Pourquoi ma carte Magic (ou Lorcana, One&nbsp;Piece…) n’est pas reconnue&nbsp;?&nbsp;»', T1 + 2.1, T2 - .2, -.8)}
+  ${q(190, 1135, 820, '«&nbsp;Comment lire la balance de l’échange&nbsp;?&nbsp;»', T1 + 2.7, T2 - .2, 1.1)}
+  ${q(70, 1280, 820, '«&nbsp;Pourquoi ma carte française affiche parfois “&nbsp;Cote toutes langues&nbsp;”&nbsp;?&nbsp;»', T1 + 3.3, T2 - .2, -1)}
+  ${q(190, 1425, 820, '«&nbsp;Je veux supprimer mon compte&nbsp;»', T1 + 3.9, T2 - .2, .8, SUN)}
+
+  ${title(`Chaque réponse,<br><span style="color:${C}">pas à pas.</span>`, T2 + .1, T3 - .2)}
+  ${shot('app-aide-fiche.jpg', 720, 657, [0, 0, 720, 657], 70, 520, 940, -1, T2 + .5, T3 - .2, 5, '#FFFFFF')}
+  ${st(70, 1430, 450, 170, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 34px;font-size:31px;line-height:1.25;color:${DARK}">«&nbsp;M’y emmener&nbsp;» ouvre le bon écran.</div>`, { fill: C, r: -2, z: 6, attrs: A(T2 + 1.4, T3 - .2, -2) })}
+  ${st(560, 1430, 450, 170, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 34px;font-size:31px;line-height:1.25">«&nbsp;Voir aussi&nbsp;» mène aux questions voisines.</div>`, { r: 2, z: 6, attrs: A(T2 + 2.0, T3 - .2, 2) })}
+
+  ${title(`Pas trouvé&nbsp;?<br><span style="color:${C}">Écris au support.</span>`, T3 + .1, END - .4)}
+  ${shot('app-aide-assistant.jpg', 540, 625, [0, 0, 540, 625], 140, 500, 800, 1, T3 + .5, END - .4)}
+  <div class="abs ui" ${A(T3 + 1.3, END - .4, 0, 'rise')} style="left:70px;right:70px;top:1460px;font-size:34px;line-height:1.38;text-align:center">Un assistant IA peut d’abord te proposer une réponse, avec sa fiche du guide. Il explique, <b style="color:${C}">il ne touche jamais à ton compte.</b> «&nbsp;Non, envoyer ma demande&nbsp;»&nbsp;: elle part au support.</div>
+
+  ${SRC(`Captures réelles de l’appli (version bêta, 2026). Nombre de réponses compté dans l’aide de l’appli BoostZ le 18/12/2026.`, .2, END - .4)}
+
+  <div class="abs" ${A(END - .4, null, 0, 'fade')} style="left:0;top:0;width:1080px;height:1920px;background:#131020;z-index:20"></div>
+  <div class="abs h" ${A(END - .1, null, 0, 'rise')} style="left:0;top:480px;width:1080px;text-align:center;font-size:92px;z-index:21">Et toi, tu cherches<br><span style="color:${C}">quoi en premier&nbsp;?</span></div>
+  <div class="abs" ${A(END + .4, null, 0, 'rise')} style="left:0;top:0;width:1080px;height:1920px;z-index:21">${closing(820)}</div>`, END + 4);
+</script></body></html>
