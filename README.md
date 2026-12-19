@@ -86,6 +86,8 @@ Ce dépôt est public exprès : Metricool, qui programme les publications, récu
 | `videos/2026-12-18-story-record-smogo-snap.mp4` | ven. 18/12/2026, 20 h 30 — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
 | `videos/2026-12-19-meme-carte-langues.mp4` | sam. 19/12/2026, 12 h — Instagram, TikTok, Facebook | Reel 9:16, accroche, musique Mixkit n° 764 intégrée, couverture `images/couvertures/2026-12-19-meme-carte-langues.jpg` |
 | `videos/2026-12-19-story-meme-carte-langues.mp4` | sam. 19/12/2026, 12 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
+| `images/2026-12-20-mur-des-prix-swu/` | dim. 20/12/2026, 10 h — Instagram, TikTok, Facebook | carrousel 4:5, 5 JPEG, scans TCGplayer |
+| `videos/2026-12-20-story-mur-des-prix-swu.mp4` | dim. 20/12/2026, 10 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, piste « mondesnatals » |
 | `images/2026-12-21-mythe-yugioh/` | lun. 21/12/2026, 18 h — Instagram, TikTok, Facebook | carrousel 4:5, 7 JPEG, scans TCGplayer |
 | `videos/2026-12-21-story-mythe-yugioh.mp4` | lun. 21/12/2026, 18 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, Mixkit n° 97 |
 | `videos/2026-12-21-noel.mp4` | lun. 21/12/2026, 10 h — Instagram, TikTok, Facebook | Reel 9:16, 1080 × 1920, 17,2 s, musique originale |

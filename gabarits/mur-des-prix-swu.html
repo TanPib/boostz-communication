@@ -7,9 +7,10 @@
 // valuable cards of Mondes Natals (HMW, the latest main set, out on 09/10/2026)
 // by the app's own cote: CardPrice, game starwarsunlimited, language '' =
 // TCGplayer market price of the English edition via tcgcsv, converted by the
-// app at the ECB rate of 15/12/2026 (1 $ = 0.93171 EUR), refreshed on
-// 15/12/2026 around 23:00 UTC (read-only query of 16/12). Scorch (Serialized
-// Prestige, 900) is left out: its cote was not refreshed on 15/12 and its
+// app at the ECB rate of 17/12/2026 (1 $ = 0.93362 EUR), refreshed on
+// 18/12/2026 around 23:15 UTC (read-only query of 19/12; first edition read
+// on 16/12 with the cotes of 15/12). Scorch (Serialized
+// Prestige, 900) is left out: its dollar price dates from 14/12 and its
 // euro value does not match its dollar price at that day's rate.
 // The CatalogPriceHistory has no point for these cards, so the zoom slides
 // compare each Showcase leader with the same leader's Standard and Hyperspace
@@ -17,20 +18,20 @@
 // Scans: TCGplayer product images (Image workflow), English edition.
 window.PUB = '2026-12-20';
 const GAME = 'starwarsunlimited', GC = GAMES[GAME][1];
-const SET = 'Mondes Natals', DAY = '15/12/2026';
+const SET = 'Mondes Natals', DAY = '18/12/2026';
 // [file, cote EUR, landscape?]
 const WALL = [
-  ['maul', 285.37, 1], ['hemlock', 262.64, 1], ['wicket', 259.43, 1], ['vador', 258.35, 1], ['sidious', 195.67, 1],
-  ['grievous-prestige', 195.35, 0], ['tarfful', 190.51, 1], ['tarkin', 184.33, 1], ['grievous', 163.92, 1], ['ventress', 159.04, 1],
-  ['luke-prestige', 152.19, 0], ['jarjar', 143.8, 1], ['bossk', 131.09, 1], ['chewbacca', 129.82, 1], ['omega', 127.52, 1],
+  ['maul', 277.03, 1], ['hemlock', 263.18, 1], ['wicket', 259.97, 1], ['vador', 258.71, 1], ['sidious', 196.07, 1],
+  ['grievous-prestige', 195.75, 0], ['tarfful', 190.9, 1], ['tarkin', 184.71, 1], ['grievous', 164.25, 1], ['ventress', 159.37, 1],
+  ['luke-prestige', 152.51, 0], ['jarjar', 144.09, 1], ['bossk', 131.36, 1], ['chewbacca', 130.08, 1], ['omega', 123, 1],
 ];
 // The top 3: [file, name, subtitle, number, base rarity, Showcase EUR, USD, Hyperspace EUR, Standard EUR, line]
 const TOP = [
-  ['maul', 'Maul', 'Vieux Maître', '798', 'rare', 285.37, 306.29, 0.32, 0.26, 'En version Standard,<br>le même leader vaut <span style="color:' + GC + '">0,26 €</span>.'],
-  ['hemlock', 'Docteur Hemlock', 'L’Émotion n’a pas sa place ici', '785', 'commune', 262.64, 281.89, 0.16, 0.14, 'En version Standard, c’est<br>une <span style="color:' + GC + '">commune</span> à 0,14 €.'],
-  ['wicket', 'Wicket', 'Rares sont les batailles plus grandes à mener', '796', 'commune', 259.43, 278.45, 0.18, 0.14, 'Lui aussi, en Standard,<br>une <span style="color:' + GC + '">commune</span> à 0,14 €.'],
+  ['maul', 'Maul', 'Vieux Maître', '798', 'rare', 277.03, 296.73, 0.32, 0.25, 'En version Standard,<br>le même leader vaut <span style="color:' + GC + '">0,25 €</span>.'],
+  ['hemlock', 'Docteur Hemlock', 'L’Émotion n’a pas sa place ici', '785', 'commune', 263.18, 281.89, 0.16, 0.14, 'En version Standard, c’est<br>une <span style="color:' + GC + '">commune</span> à 0,14 €.'],
+  ['wicket', 'Wicket', 'Rares sont les batailles plus grandes à mener', '796', 'commune', 259.97, 278.45, 0.18, 0.14, 'Lui aussi, en Standard,<br>une <span style="color:' + GC + '">commune</span> à 0,14 €.'],
 ];
-const SRC = `Cotes de l’appli BoostZ au ${DAY}&nbsp;: prix de marché TCGplayer des cartes en anglais, convertis au taux BCE du jour (1&nbsp;$&nbsp;=&nbsp;0,93171&nbsp;€). Images&nbsp;: TCGplayer.`;
+const SRC = `Cotes de l’appli BoostZ au ${DAY}&nbsp;: prix de marché TCGplayer des cartes en anglais, convertis par l’appli au taux BCE du 17/12 (1&nbsp;$&nbsp;=&nbsp;0,93362&nbsp;€). Images&nbsp;: TCGplayer.`;
 const img = (f) => `assets/mur-hmw-${f}.jpg`;
 const short = (v) => v >= 100 ? Math.round(v) + ' €' : eur(v);
 const SLIDES = [];
@@ -46,7 +47,7 @@ SLIDES.push(['1-couverture', `${head('LE MUR DES PRIX', GAME, SET)}
     return `<div class="abs h" style="left:${x}px;top:${y}px;width:${SW}px;text-align:center;font-size:34px;white-space:nowrap">${short(v)}</div>
       ${card(img(f), cx, y + 44, w, 0, 2, { h: SH })}
       <div class="abs h" style="left:${cx + w - 50}px;top:${y + 44 + SH - 34}px;width:62px;height:48px;border-radius:14px;background:${GC};color:${DARK};border:4px solid ${INK};font-size:27px;display:flex;align-items:center;justify-content:center;z-index:4">#${i + 1}</div>`; }).join('')}
-  <div class="src" style="bottom:22px">Cotes de l’appli BoostZ au ${DAY}&nbsp;: prix TCGplayer des cartes en anglais, au taux BCE du jour (1&nbsp;$&nbsp;=&nbsp;0,93171&nbsp;€). Scorch (Prestige numérotée) n’est pas classé&nbsp;: sa cote n’a pas été mise à jour avec les autres. Images&nbsp;: TCGplayer.</div>`]);
+  <div class="src" style="bottom:22px">Cotes de l’appli BoostZ au ${DAY}&nbsp;: prix TCGplayer des cartes en anglais, au taux BCE du 17/12 (1&nbsp;$&nbsp;=&nbsp;0,93362&nbsp;€). Scorch (Prestige numérotée) n’est pas classé&nbsp;: sa cote n’a pas été mise à jour avec les autres. Images&nbsp;: TCGplayer.</div>`]);
 
 // 2 to 4 - The top 3, one by one.
 TOP.forEach(([f, name, sub, num, rar, sc, us, hy, stdv, line], i) => {
