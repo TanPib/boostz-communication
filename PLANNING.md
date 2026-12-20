@@ -928,6 +928,9 @@ Relevées le 05/10/2026, toutes reconfirmées le 07/10/2026 (Hyperia City : avan
 - Lorcana Hyperia City le 23/10, One Piece EB05 le 30/10, Pokémon Delta Reign le 06/11, Magic × Star Trek le 13/11, OP18 le 20/11 ([pokezenith](https://www.pokezenith.com/content/51-calendrier-sorties-tcg-2026), [Maison du Booster](https://maisondubooster.com/pages/calendrier-sorties-tcg)).
 - Yu-Gi-Oh! Magnificent Maestros le 13/11 ([ICv2](https://icv2.com/articles/news/view/63153/new-yu-gi-oh-tcg-booster-set-revealed)).
 
+Veille du 20/12/2026 (soir), rien qui appelle un post d'actu :
+- Rien de neuf, officiel et daté du jour, pour les 8 jeux. À noter pour l'agenda de janvier : le Pokémon Day 2027 Collection (3 boosters, une pièce et la promo Pikachu 055/217 d'Ascended Heroes tamponnée Pokémon Day 2027, 14,99 $) sort le 29/01/2027 aux États-Unis, annoncé en novembre ; sortie européenne pas confirmée ([ICv2](https://icv2.com/articles/news/view/63870/pokemon-day-2027-collection-hits-preorder), [God is a Geek](https://godisageek.com/2026/11/pokemon-day-2027-collection/)).
+
 Veilles du 19/12 (soir) et du 20/12/2026 (matin, faites le 20/12 à 13 h UTC), rien qui appelle un post d'actu :
 - Rien d'officiel de neuf, vérifié et daté, pour les 8 jeux depuis le 18/12 : One Piece annonce l'événement de sortie de l'EB-06 (18/12), Dragon Ball Fusion World publie une news FB13 (19/12, hors appli, qui ne catalogue que Masters), et au Japon des produits sont datés du 19/12 (Jump Festa) sans annonce pour l'Europe ([One Piece](https://en.onepiece-cardgame.com/), [dbs-cardgame.com](https://www.dbs-cardgame.com/fw/en/)). Magic : pas de nouvelle annonce d'interdictions depuis celle de Commander du 14/12, déjà notée ([Wizards](https://magic.wizards.com/en/news/announcements/commander-banned-and-restricted-december-14-2026)).
 
