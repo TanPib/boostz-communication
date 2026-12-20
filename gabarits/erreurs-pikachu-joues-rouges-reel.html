@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ le Pikachu aux joues rouges</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// Erreurs d'impression (type 20), wed. 16/06/2027, 18:00, copied from erreurs-sans-foil-reel.html
+// (08/05/2027): the « error » at frame 0 (stamped ERREUR ?, ringed), then one scene per point, the
+// red-cheeked print next to a yellow-cheeked one. Subject: the red-cheeked Pikachu of the English
+// Base Set (1999), 58/102. Facts read on 20/12/2026:
+// - Bulbapedia, « Pikachu (Base Set 58) » (saved in donnees/pages/prodc-bulba-pika58.html, last
+//   edited 12/12/2026): artwork by Mitsuhiro Arita, first released in the Japanese Expansion Pack;
+//   the English release has two versions, the original yellow-cheeked one and a red-cheeked variant;
+//   the split is « estimated to be 50% in 1st Edition and Shadowless print runs; however, the
+//   Unlimited print runs only feature the yellow cheeks version »; « the red cheek version is
+//   generally considered more valuable »; « The original Japanese version depicts Pikachu with yellow
+//   cheeks. However, Wizards of the Coast [...] deliberately recolored Pikachu's cheeks red [...]
+//   Wizards would later reverse this decision [...] the original red cheeks are commonly mistaken to
+//   be an error » — flagged « citation needed » on Bulbapedia, hence « d'après Bulbapedia, sans
+//   source officielle » on screen. Also: the red-cheeked E3 promo (13-15/05/1999) and the
+//   yellow-cheeked Nintendo Power insert (09/1999), in the caption only.
+// - PSA labels it: its price guide has a « 1ST EDITION-RED CHEEKS » entry (psacard.co.jp/
+//   auctionprices/tcg-cards/1999-pokemon-game/pikachu/544077, seen in a web search): caption only.
+// - Prices: TCGplayer market prices via tcgcsv, BoostZ record of 16/12/2026 (donnees/sets/pokemon-
+//   base-set-2026-12-16.json), English cards, ungraded: Base Set (Shadowless) « Pikachu (Red
+//   Cheeks) » 1st Edition 329.50 $, « Pikachu » 1st Edition 208.90 $; Shadowless Unlimited 112.65 $
+//   and 60.17 $; Base Set (with the shadow) Pikachu 5.04 $. At the ECB rate of 16/12/2026 (0.93423,
+//   donnees/change/usd-eur.json): 307,83 €, 195,16 €, 105,24 €, 56,21 €, 4,71 €. +57,7 % for red in
+//   1st Edition. To check again the day before publication (rafraichir in the caption JSON).
+// Photos: PriceCharting's product photos (storage.googleapis.com/images.pricecharting.com, through the
+// Image workflow on 20/12/2026): 1st Edition red cheeks (1070 x 1494), 1st Edition yellow cheeks
+// (610 x 835) and the Unlimited print with the shadow (1160 x 1600).
+// Music: Mixkit n° 768 (see MUSIQUES.md).
+window.PUB = '2027-06-16';
+const C = GAMES.pokemon[1];
+const T0 = 4.2, STEP = 5.6;
+const RED = '#F2545B', GREEN = '#5FD3A3';
+const RATE = 0.93423, enEur = (v) => (Math.round(v * RATE * 100) / 100).toFixed(2).replace('.', ',') + '&nbsp;€';
+const usd2 = (v) => v.toFixed(2).replace('.', ',') + '&nbsp;$';
+const PRIX = { r1: 329.5, j1: 208.9, rs: 112.65, js: 60.17, ill: 5.04 };
+const pct = (a, b) => ((a / b - 1) * 100).toFixed(1).replace('.', ',') + '&nbsp;%';
+const IMG = {
+  rouge: ['assets/epr-pc-rouge-1ed.jpg', 1070, 1494], jaune: ['assets/epr-pc-jaune-1ed.jpg', 610, 835],
+  ill: ['assets/epr-pc-illimitee.jpg', 1160, 1600],
+};
+// Where the cheek is on each photo (fractions), for the rings.
+// Measured on each scan with a grid on 20/12/2026 (control): the cheek centre, not the lower face.
+const CHEEK = { rouge: [.57, .32], jaune: [.565, .32], ill: [.57, .325] };
+const ringMark = (cx, cy, rx, ry, color, attrs = '') => `<svg ${attrs} class="abs" width="${2 * rx + 60}" height="${2 * ry + 60}" style="left:${cx - rx - 30}px;top:${cy - ry - 30}px;overflow:visible;z-index:7;filter:drop-shadow(5px 5px 0 ${SHADOW})">${[[INK, 13], [color, 7]].map(([c, w]) => `<ellipse cx="${rx + 30}" cy="${ry + 30}" rx="${rx}" ry="${ry}" fill="none" stroke="${c}" stroke-width="${w}"/>`).join('')}</svg>`;
+// A photo, unrotated, w px wide, optionally cropped to [x0, y0, x1, y1] (fractions).
+const photo2 = ([img, W, H], x, y, w, attrs = '', crop = [0, 0, 1, 1], border = INK) => {
+  const [x0, y0, x1, y1] = crop, iw = w / (x1 - x0), ih = iw * H / W, h = Math.round((y1 - y0) * ih);
+  return `<div ${attrs} class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;overflow:hidden;border:7px solid ${border};border-radius:22px;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box">
+    <img src="${img}" style="position:absolute;max-width:none;width:${iw}px;height:${ih}px;left:${-x0 * iw}px;top:${-y0 * ih}px"></div>`;
+};
+const hOf = ([, W, H], w, crop = [0, 0, 1, 1]) => Math.round((crop[3] - crop[1]) * (w / (crop[2] - crop[0])) * H / W);
+const ringOn = (x, y, w, h, fx, fy, frx, fry, color, attrs) => ringMark(x + 7 + fx * w, y + 7 + fy * h, frx * w, fry * h, color, attrs);
+// The opening (also the hook, accroche.html#erreurs-pikachu): the red cheeks, ringed, stamped.
+const OPW = 440, OPH = hOf(IMG.rouge, OPW);
+const opening = (a) => `${photo2(IMG.rouge, 90, 600, OPW, a(0, 'stick'))}
+  ${ringOn(90, 600, OPW, OPH, ...CHEEK.rouge, .085, .06, RED, a(1.1, 'fade'))}
+  ${st(570, 640, 420, 126, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:74px;letter-spacing:5px;color:${INK}">ERREUR&nbsp;?</div>`, { fill: RED, r: -6, z: 8, attrs: a(.9, 'stick', -6) })}
+  <div class="abs ui" ${a(1.3, 'rise')} style="left:592px;top:830px;width:440px;font-size:40px;line-height:1.25;color:${INK}">Joues rouges ici…</div>
+  <div class="abs ui" ${a(1.6, 'rise')} style="left:592px;top:910px;width:440px;font-size:44px;line-height:1.2;color:${C}">…joues jaunes là&nbsp;!</div>
+  ${photo2(IMG.jaune, 700, 1080, 200, a(1.9, 'rise'))}
+  <div class="abs" ${a(2.1, 'rise')} style="left:592px;top:1390px;width:430px;text-align:center;font-family:Exo;font-size:24px;color:rgba(255,255,255,.6)">Joues jaunes</div>
+  <div class="abs" ${a(0, 'fade')} style="left:50px;right:50px;top:1645px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.5)">Pikachu, Set de Base 58/102, cartes anglaises, 1<sup>re</sup> édition. Photos PriceCharting.</div>`;
+// A scene: the main photo on the left (ringed cheek), a smaller one on the right, a title, a detail.
+const SCENES = [
+  { m: IMG.rouge, mk: 'rouge', n: IMG.jaune, nk: 'jaune', nl: 'Joues jaunes, 1<sup>re</sup> édition', ml: 'Joues rouges, 1<sup>re</sup> édition',
+    title: 'Deux Pikachu, en 1999.', detail: 'En 1<sup>re</sup> édition et dans les premiers tirages sans ombre, environ moitié rouges, moitié jaunes, d’après Bulbapedia.',
+    src: 'Pikachu, Set de Base 58/102, cartes anglaises, 1<sup>re</sup> édition. Photos PriceCharting. Répartition&nbsp;: Bulbapedia («&nbsp;estimée&nbsp;»).' },
+  { m: IMG.jaune, mk: 'jaune', n: IMG.rouge, nk: 'rouge', nl: 'La version rouge', ml: 'Joues jaunes',
+    title: 'Le jaune, c’est l’original.', detail: 'L’illustration japonaise de Mitsuhiro Arita a les joues jaunes. Wizards les aurait passées en rouge pour l’anglais, puis remises en jaune.',
+    src: 'D’après Bulbapedia («&nbsp;Pikachu (Base Set 58)&nbsp;»), sans source officielle sur le choix de Wizards&nbsp;: d’où le «&nbsp;?&nbsp;» de l’erreur. Photos PriceCharting.' },
+  { m: IMG.ill, mk: 'ill', n: IMG.rouge, nk: 'rouge', nl: 'Plus de version rouge', ml: 'Édition illimitée',
+    title: 'Ensuite&nbsp;: jaune seulement.', detail: 'L’édition illimitée, avec l’ombre à droite de l’illustration, n’a plus que les joues jaunes.',
+    price: `Cote TCGplayer du 16/12/2026, non gradée&nbsp;: ${usd2(PRIX.ill)}, soit ${enEur(PRIX.ill)} convertis au taux BCE du 16/12/2026.`,
+    src: 'Pikachu, Set de Base 58/102, édition illimitée anglaise. Photos PriceCharting. Tirages&nbsp;: Bulbapedia.' },
+  { m: IMG.rouge, mk: 'rouge', n: IMG.jaune, nk: 'jaune', nl: 'Joues jaunes', ml: 'Joues rouges', big: true,
+    title: `${enEur(PRIX.r1)} contre ${enEur(PRIX.j1)}.`, detail: `En 1<sup>re</sup> édition, la rouge vaut ${pct(PRIX.r1, PRIX.j1)} de plus. Sans ombre&nbsp;: ${enEur(PRIX.rs)} contre ${enEur(PRIX.js)}.`,
+    price: `Prix du marché TCGplayer du 16/12/2026, cartes anglaises non gradées&nbsp;: ${usd2(PRIX.r1)} et ${usd2(PRIX.j1)} (1<sup>re</sup> édition), ${usd2(PRIX.rs)} et ${usd2(PRIX.js)} (sans ombre), convertis au taux BCE du 16/12/2026.`,
+    src: 'Relevé BoostZ des prix TCGplayer (tcgcsv), 16/12/2026. Photos PriceCharting.' },
+];
+const scene = (e, i) => {
+  const at0 = T0 + i * STEP, out = at0 + STEP - .3, a = (d, kind, r = 0) => A(at0 + d, out, r, kind);
+  const MW = 500, MY = 190, mh = hOf(e.m, MW), NW = 290, nh = hOf(e.n, NW), NX = 680, NY = MY + 60;
+  const ty = MY + mh + 70;
+  const [fx, fy] = CHEEK[e.mk], [gx, gy] = CHEEK[e.nk];
+  return `${photo2(e.m, 90, MY, MW, a(0, 'rise'))}
+  ${ringOn(90, MY, MW, mh, fx, fy, .085, .06, e.mk === 'rouge' ? RED : GREEN, a(.9, 'fade'))}
+  <div class="abs ui" ${a(.5, 'rise')} style="left:90px;top:${MY + mh + 22}px;width:${MW + 14}px;text-align:center;font-size:26px;color:${e.mk === 'rouge' ? RED : VSOFT}">${e.ml}</div>
+  ${photo2(e.n, NX, NY, NW, a(.5, 'rise'))}
+  ${ringOn(NX, NY, NW, nh, gx, gy, .1, .07, e.nk === 'rouge' ? RED : GREEN, a(1.1, 'fade'))}
+  <div class="abs ui" ${a(.7, 'rise')} style="left:${NX - 20}px;top:${NY + nh + 26}px;width:${NW + 54}px;text-align:center;font-size:26px;color:${e.nk === 'rouge' ? RED : GREEN}">${e.nl}</div>
+  <div class="abs" ${a(.4, 'rise')} style="left:70px;right:70px;top:${ty + 40}px;z-index:5">
+    <div class="h" style="font-size:${e.big ? 70 : 64}px;${e.price || e.big ? `color:${C}` : ''}">${e.title}</div>
+    <div class="mut" style="font-weight:600;font-size:34px;line-height:1.3;margin-top:14px">${e.detail}</div>
+    ${e.price ? `<div class="ui" style="font-size:26px;line-height:1.35;margin-top:14px;color:${INK}">${e.price}</div>` : ''}</div>
+  <div class="abs" ${a(1.4, 'fade')} style="left:50px;right:50px;top:1600px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.5)">${e.src}</div>`;
+};
+const END = T0 + SCENES.length * STEP;
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[930, 1710, 70, 6], [50, 1710, 60, -8]])}</div>
+  ${reelPath('M-20 1850 C160 1800 300 1900 520 1860 S860 1780 1100 1840')}
+  <div class="abs lab" ${A(-1, T0 - .3, 0, 'rise')} style="left:0;top:290px;width:1080px;text-align:center;font-size:28px;letter-spacing:8px;color:${C}">ERREUR D’IMPRESSION · POKÉMON</div>
+  <div class="abs h" ${A(-1, T0 - .3, 0, 'rise')} style="left:50px;right:50px;top:350px;text-align:center;font-size:88px;line-height:1.08">Des joues rouges,<br><span style="color:${C}">puis jaunes.</span></div>
+  ${opening((d, kind, r = 0) => A(d * .3, T0 - .3, r, kind))}
+  <div class="abs" ${A(.8, T0 - .3, 0, 'rise')} style="left:70px;right:70px;top:1470px;text-align:center">
+    <div class="h" style="font-size:52px">Le Pikachu du Set de Base,</div>
+    <div class="h" style="font-size:52px;color:${C};margin-top:6px">et ce que vaut la version rouge.</div></div>
+  ${SCENES.map(scene).join('')}
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:430px;width:1080px;text-align:center;font-size:84px">Rouge ou jaune,<br><span style="color:${C}">tu as lequel&nbsp;?</span></div>
+  <div class="abs mut" ${A(END + .4, null, 0, 'rise')} style="left:90px;right:90px;top:660px;text-align:center;font-weight:600;font-size:34px;line-height:1.3">Regarde bien ses joues,<br>et dis-le en commentaire.</div>
+  <div ${A(END + .8, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(900, 110)}</div>`, END + 3.8);
+</script></body></html>

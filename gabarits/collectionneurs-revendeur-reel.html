@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ types de collectionneurs, vendre ou garder</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="collectionneurs.js"></script>
+</head><body><script>
+window.PUB = '2027-06-20';
+// "Les types de collectionneurs" (type 28), sun. 20/06/2027 18:00: sell, keep or trade.
+// Copied from collectionneurs-boites-reel.html (29/05), on the base rebuilt on
+// 16/12/2026 (the stage, the rig and the timing are in collectionneurs.js).
+// Three types: the one who never sells (a hand slides a banknote across the
+// counter, he hugs his binder and shakes his head: « Pas à vendre ! »), the one
+// who sells everything (he opens a booster and every card flies straight into his
+// « À VENDRE » box, even the shiny one he hesitates over: « Tout part ! ») and
+// the one who trades even his doubles of doubles (he slides his double across the
+// counter, a hand slides back... the very same card: « Échange réussi ! »).
+// The reseller of 12/01 tags his stall and says « Prix ferme ! »: this one never
+// looks at a price, he sells on reflex. Our own characters, generic cards and
+// boxes, no real product, no figure. Several games: yellow (SUN) bubbles.
+const toChar = (cx, X, Y) => [(X - (cx - 200 * SC)) / SC, (Y - CTOP) / SC];
+// A hand coming in from the right edge (another collector, never seen).
+const otherArm = (id, sleeve, dark, held = '') => `<g id="${id}" opacity="0"><path d="M380 10 Q200 -10 20 0" fill="none" ${ln(dark, 66)}/><path d="M380 10 Q200 -10 20 0" fill="none" ${ln(sleeve, 54)}/>
+  ${held}<ellipse cx="0" cy="2" rx="38" ry="31" fill="${SKIN}" ${ln(SKIN_D, 6)}/><ellipse cx="-12" cy="-26" rx="13" ry="18" fill="${SKIN}" ${ln(SKIN_D, 6)} transform="rotate(-30 -12 -26)"/>
+  <path d="M-28 -2 H-4 M-26 14 H-4" ${ln(SKIN_D, 5)}/></g>`;
+// A binder seen from the front (char units), centred: cover, spine, rings, a star sticker.
+const binder = (k = 1) => `<rect x="${-80 * k}" y="${-100 * k}" width="${160 * k}" height="${200 * k}" rx="${14 * k}" fill="#5A3E8C" ${ln('#3E2A66', 6 * k)}/>
+  <path d="M${-58 * k} ${-100 * k} V${100 * k}" ${ln('#3E2A66', 8 * k)}/>${[-60, 0, 60].map((y) => `<circle cx="${-58 * k}" cy="${y * k}" r="${7 * k}" fill="#C9A8F0" ${ln('#3E2A66', 3 * k)}/>`).join('')}
+  ${star4(12 * k, -8 * k, 34 * k, SUN)}`;
+// A banknote with the euro sign only (no amount).
+const note = `<g transform="rotate(-8)"><rect x="-74" y="-40" width="148" height="80" rx="10" fill="#B9E3C6" ${ln('#5DB07C', 5)}/><rect x="-60" y="-28" width="120" height="56" rx="6" fill="none" ${ln('#8FD9A8', 4)}/>
+  <text x="0" y="16" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="46" fill="#3E7A55">€</text></g>`;
+
+// 1 · The one who never sells: he holds his binder; a hand slides a banknote across
+// the counter; he looks at it, hugs the binder tighter, shakes his head, eyes shut:
+// « Pas à vendre ! ». The hand withdraws; he smiles at his binder, hearts.
+const NV_X = 330;
+const neVendRien = {
+  look: { shirt: C1, hair: 'curly' }, c: C1, cx: NV_X,
+  name: 'Celui qui *ne vend rien*', line: ['On lui fait *une offre*.', 'Sa réponse&nbsp;? *Toujours non*.'],
+  bub: ['Pas à vendre&nbsp;!', 330, 600, 3.0], bubTo: [150, 70],
+  under: (p) => `<g id="${p}bd">${binder()}</g>`,
+  top: (p) => otherArm(p + 'oh', '#9FD3F5', '#5FA7DA', `<g transform="translate(-60 -6)">${note}</g>`),
+  over: (p) => `${fxMark(p + 'mk', '!')}${fxHearts(p, 3)}`,
+  act: (p, lt, P) => {
+    // The binder at his chest, both hands on it; it comes closer when he hugs it.
+    const hug = kf(lt, [[1.85, 0], [2.15, 1, 'back'], [3.9, 1], [4.3, .55, 'io']]);
+    const bx = 200, by = mixv(392, 352, hug);
+    tf(p + 'bd', `translate(${bx} ${by}) rotate(${mixv(-4, 2, hug)}) scale(${mixv(1, 1.1, hug)})`);
+    P.L = [mixv(128, 132, hug), mixv(400, by - 10, hug)]; P.R = [mixv(272, 268, hug), mixv(400, by + 20, hug)];
+    P.bL = 22; P.bR = 22;
+    if (lt < .9) { P.look = [0, 10]; P.mouth = [.9, .15, 15]; P.blush = 1; }
+    // The hand with the banknote slides in on the counter (0.9 to 1.4 s), wiggles it.
+    const reach = kf(lt, [[.9, 0], [1.4, 1, 'out'], [3.55, 1], [3.95, 0, 'in']]);
+    opa(p + 'oh', reach > .01 ? 1 : 0);
+    tf(p + 'oh', `translate(${1500 - 680 * reach} ${TT - 20}) rotate(${-4 + 4 * Math.sin(lt * 7) * reach * (lt > 1.4 && lt < 1.9 ? 1 : .3)})`);
+    // He looks at the offer, a « ! » (1.3 to 1.9 s).
+    if (lt > 1.2 && lt < 1.9) { P.look = [16, 8]; P.brow = [10, 0]; P.mouth = [-.1, .3, 11]; P.eye = 1.15; }
+    markAt(p + 'mk', lt, 1.3, 1.95, 120, 20, -10);
+    // Then he hugs the binder and shakes his head, eyes shut (2.15 to 3.4 s).
+    const shake = prog(lt, 2.15, 2.3) * (1 - prog(lt, 3.2, 3.4));
+    if (lt > 2.1 && lt < 3.45) { P.closed = 1; P.tilt += 9 * Math.sin((lt - 2.15) * 14) * shake; P.hx = 6 * Math.sin((lt - 2.15) * 14) * shake; P.mouth = [-.4, .05, 12]; P.brow = [6, 10]; }
+    // Relief once the hand has gone: a soft smile at the binder, hearts.
+    if (lt > 3.6) { P.happy = 1; P.mouth = [1, .3, 17]; P.blush = 1; P.look = [0, 10]; P.tilt -= 5; }
+    fxHeartsAt(p, lt, lt > 3.8 && lt < 5.1 ? 1 : 0, 200, 60, 3, 110);
+  },
+};
+
+// 2 · The one who sells everything: an « À VENDRE » box on the counter; he tears a
+// booster open and, without a look, flicks each card into the box; the last one
+// shines, he stops, it glows... and it goes in too: « Tout part ! ».
+const RT_X = 320, BOX_X = 800;
+const sellBox = (p) => `<g transform="translate(${BOX_X} ${TT + 4})">
+    <path d="M-150 -150 L150 -150 L136 0 L-136 0 Z" fill="#C2905F" ${ln('#7A5232', 6)}/><path d="M-150 -150 L-118 -190 L118 -190 L150 -150 Z" fill="#A87A4C" ${ln('#7A5232', 6)}/>
+    <rect x="-112" y="-118" width="224" height="64" rx="10" fill="${SUN}" stroke="${INK}" stroke-width="5"/>
+    <text x="0" y="-74" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="40" fill="${DARK}">À VENDRE</text></g>`;
+const revendTout = {
+  look: { shirt: C2, hair: 'spiky' }, c: C2, cx: RT_X,
+  name: 'Celui qui *revend tout*', line: ['Il ouvre un booster.', 'Tout est *déjà en vente*.'],
+  bub: ['Tout part&nbsp;!', 330, 600, 3.55], bubTo: [150, 70],
+  table: (p) => sellBox(p),
+  under: (p) => `<g id="${p}gl" opacity="0"><circle r="110" fill="url(#rtGlow)"/></g><g id="${p}pk">${pPack('#7FB8EE', '#4F8FCF', 96)}</g>
+    ${[0, 1, 2, 3].map((i) => `<g id="${p}c${i}" opacity="0">${pCard(i === 3 ? '#FFD66B' : PASTEL[[0, 3, 6][i]], i === 3 ? '#C98A2E' : PASTEL_D[[0, 3, 6][i]], i === 3 ? star4(0, -22, 13, '#FFFFFF') : '', 80)}</g>`).join('')}
+    <svg width="0" height="0"><defs><radialGradient id="rtGlow"><stop offset="0" stop-color="#FFE27A" stop-opacity=".7"/><stop offset=".6" stop-color="#FFE27A" stop-opacity=".2"/><stop offset="1" stop-color="#FFE27A" stop-opacity="0"/></radialGradient></defs></svg>`,
+  over: (p) => `${fxPuff(p + 'pf')}${fxMark(p + 'mk', '?')}${[0, 1, 2, 3].map((i) => fxBang(p + 'bg' + i, 6, 20, 46)).join('')}`,
+  act: (p, lt, P) => {
+    // The booster up in his left hand (0.35 s), torn open at 0.95 s.
+    const up = kf(lt, [[.35, 0], [.7, 1, 'back']]);
+    const bx = mixv(190, 230, up), by = mixv(440, 360, up);
+    const tear = prog(lt, .9, 1.05);
+    opa(p + 'pk', lt < 3.3 ? 1 : 0);
+    tf(p + 'pk', `translate(${bx} ${by + 30 * prog(lt, 2.9, 3.3)}) rotate(${-6 + 10 * tear}) scale(${1 - .25 * prog(lt, 2.9, 3.3)})`);
+    puffAt(p + 'pf', lt, .95, bx, by - 90);
+    P.L = [bx - 26, by + 56]; P.bL = 14;
+    // The box's opening, in character coordinates.
+    const [ox, oy] = toChar(RT_X, BOX_X, TT - 200);
+    // Three cards flicked in without a look (1.2, 1.6, 2.0 s): each arcs into the box.
+    const flicks = [1.2, 1.6, 2.0, 3.05];
+    flicks.forEach((t0, i) => {
+      const last = i === 3;
+      const f = last ? prog(lt, 3.05, 3.5) : prog(lt, t0, t0 + .4);
+      const hold = last ? kf(lt, [[2.35, 0], [2.6, 1, 'back']]) : 0;
+      // The last card first rises from the pack and hangs in front of his eyes.
+      const sx = last ? mixv(bx, 400, hold) : bx, sy = last ? mixv(by - 40, 200, hold) : by - 40;
+      const x = mixv(sx, ox, EASE.io(f)), y = mixv(sy, oy, EASE.io(f)) - Math.sin(Math.PI * f) * (last ? 120 : 160);
+      const vis = last ? lt > 2.35 && f < 1 : f > 0 && f < 1;
+      opa(p + 'c' + i, vis ? 1 : 0);
+      tf(p + 'c' + i, `translate(${x} ${y}) rotate(${(last ? 4 + Math.sin(lt * 4) * 2 * (1 - f) : 0) + f * (last ? 360 : 540)}) scale(${1 - .35 * f})`);
+      bangAt(p + 'bg' + i, lt, t0 + .4 + (last ? .05 : 0), ox, oy + 20, .35);
+    });
+    // Each flick: the right hand snaps from the pack towards the box, his eyes stay on us, smug.
+    const snap = [1.2, 1.6, 2.0].reduce((a, t0) => Math.max(a, hump(lt, t0 - .1, t0 + .22)), 0);
+    if (lt > 1.05 && lt < 2.3) { P.R = [mixv(bx + 40, 340, snap), mixv(by - 20, 300, snap)]; P.bR = 14; P.look = [0, 0]; P.mouth = [1, .2, 17]; P.brow = [6, -4]; P.closed = snap > .5 ? 1 : 0; }
+    // The shiny one: it hangs in front of him, glowing; he stares, « ? » (2.4 to 3.0 s).
+    const g = lt > 2.35 && lt < 3.5 ? prog(lt, 2.35, 2.6) * (1 - prog(lt, 3.05, 3.4)) : 0;
+    opa(p + 'gl', g * (.85 + .15 * Math.sin(lt * 6))); tf(p + 'gl', `translate(400 200)`);
+    if (lt > 2.4 && lt < 3.0) { P.look = [16, -4]; P.eye = 1.2; P.brow = [12, 0]; P.mouth = [0, .35, 10]; P.R = [272, 410]; }
+    markAt(p + 'mk', lt, 2.45, 3.0, 110, 20, -10);
+    // ... then a shrug and a flick: it goes in the box too.
+    if (lt > 3.0 && lt < 3.4) { P.R = [mixv(300, 360, hump(lt, 3.0, 3.35)), mixv(260, 300, hump(lt, 3.0, 3.35))]; P.bR = 14; P.closed = 1; P.mouth = [.8, .1, 15]; }
+    if (lt > 3.45) { P.stars = lt < 4.9 ? 1 : 0; P.mouth = [1, .55, 20]; P.blush = 1; P.L = [128, 410]; P.R = [272, 410];
+      P.y -= Math.max(0, Math.sin(Math.PI * prog(lt, 3.5, 3.9))) * 40; P.sq += wob(lt, 3.9, .05, 3, 7); }
+  },
+};
+
+// 3 · The one who trades everything: two identical green cards, one in each hand; he
+// slides one across the counter; a hand slides back... the very same card. He
+// compares the two, side by side, then glows: « Échange réussi ! ».
+const ET_X = 320;
+const greenCard = (w = 84) => pCard(PASTEL[3], PASTEL_D[3], star4(0, -22 * w / 84, 12 * w / 84, '#FFFFFF'), w);
+const echangeTout = {
+  look: { shirt: C4, hair: 'cap' }, c: C4, cx: ET_X,
+  name: 'Celui qui *échange tout*', line: ['Il échange même', 'ses *doubles de doubles*.'],
+  bub: ['Échange réussi&nbsp;!', 360, 600, 3.6], bubTo: [150, 70],
+  table: (p) => `<g transform="translate(0 ${TT})"><g id="${p}sl" opacity="0">${greenCard(84 * SC)}</g></g>`,
+  under: (p) => `<g id="${p}ca">${greenCard()}</g><g id="${p}cb">${greenCard()}</g>`,
+  top: (p) => otherArm(p + 'oh', '#F7A1A8', '#E07A86', `<g id="${p}hc" transform="translate(-30 -96)">${greenCard(84 * SC)}</g>`),
+  over: (p) => `${fxMark(p + 'mk', '!')}${fxHearts(p, 3)}`,
+  act: (p, lt, P) => {
+    // He shows his two identical cards at chest height (0.35 to 1.0 s).
+    const show = kf(lt, [[.35, 0], [.7, 1, 'back']]);
+    const ay = mixv(420, 330, show);
+    // The right card goes down onto the counter and slides away to the right (1.0 to 1.6 s).
+    const down = kf(lt, [[1.0, 0], [1.2, 1, 'io']]), slide = prog(lt, 1.2, 1.65);
+    const [cx0, cy0] = toChar(ET_X, 600, TT - 82);
+    const rx = mixv(300, cx0, down), ry = mixv(ay, cy0, down);
+    opa(p + 'cb', lt < 1.22 ? 1 : 0); tf(p + 'cb', `translate(${rx} ${ry}) rotate(${mixv(6, 0, down)})`);
+    opa(p + 'sl', lt > 1.2 && lt < 1.7 ? 1 : 0); tf(p + 'sl', `translate(${600 + 560 * EASE.in(slide)} -82)`);
+    // The other hand slides back in with a card (1.8 to 2.25 s), pushes it, leaves.
+    const reach = kf(lt, [[1.75, 0], [2.2, 1, 'out'], [2.5, 1], [2.85, 0, 'in']]);
+    opa(p + 'oh', reach > .01 ? 1 : 0); tf(p + 'oh', `translate(${1520 - 820 * reach} ${TT - 40})`);
+    opa(p + 'hc', lt < 2.45 ? 1 : 0);
+    // He picks the new card up (2.45 to 2.75 s): the very same green card.
+    const pick = kf(lt, [[2.45, 0], [2.8, 1, 'back']]);
+    const [hx0, hy0] = toChar(ET_X, 1520 - 820 - 30, TT - 136);
+    const nx = mixv(hx0, 300, pick), ny = mixv(hy0, 330, pick);
+    if (lt > 2.45) { opa(p + 'cb', 1); tf(p + 'cb', `translate(${nx} ${ny}) rotate(${mixv(0, 6, pick)})`); }
+    opa(p + 'ca', 1); tf(p + 'ca', `translate(${lt > 2.8 ? mixv(100, 150, prog(lt, 2.8, 3.0)) : 100} ${ay}) rotate(-6)`);
+    P.L = [lt > 2.8 ? mixv(100, 150, prog(lt, 2.8, 3.0)) : 100, ay + 50]; P.bL = 16;
+    if (lt < 1.0) P.R = [300, ay + 50];
+    else if (lt < 1.7) P.R = [mixv(300, cx0, down) + 40 * slide, mixv(ay, cy0, down) + 30];
+    else if (lt < 2.45) P.R = [272, 410];
+    else P.R = [nx, ny + 50];
+    P.bR = 16;
+    if (lt < 1.0) { P.look = [0, 6]; P.mouth = [.9, .2, 15]; P.blush = 1; }
+    if (lt > 1.1 && lt < 2.4) { P.look = [16, 10]; P.mouth = [.6, .25, 13]; P.brow = [6, 0]; }
+    // He compares them, left, right, left (2.9 to 3.4 s), a « ! », then he beams.
+    if (lt > 2.85 && lt < 3.45) { const s = Math.sin((lt - 2.85) * 11); P.look = [14 * s, 10]; P.tilt += 5 * s; P.brow = [8, 0]; P.mouth = [0, .2, 10]; }
+    markAt(p + 'mk', lt, 3.15, 3.7, 120, 20, -10);
+    if (lt > 3.5) { P.happy = 1; P.mouth = [1, .4, 18]; P.blush = 1; P.y -= Math.max(0, Math.sin(Math.PI * prog(lt, 3.55, 3.95))) * 36; }
+    fxHeartsAt(p, lt, lt > 3.9 && lt < 5.1 ? 1 : 0, 200, 60, 3, 110);
+  },
+};
+
+const info = collectorReel([neVendRien, revendTout, echangeTout], {
+  kicker: 'LES TYPES DE COLLECTIONNEURS · À VENDRE&nbsp;?',
+  title: `Vendre, garder<br><span style="color:${SUN}">ou échanger&nbsp;?</span>`, titleSize: 120,
+  ghosts: [[300, 1650, 64, -8], [720, 1660, 64, 7], [64, 1770, 70, 8], [930, 1770, 80, -6]],
+});
+// The drifting ghost outlines leave before the closing lines come in, and stay under the counter.
+const ghostEls = [...document.querySelectorAll('.ghost')], baseRender = window.render;
+window.render = (t) => { baseRender(t); const g = 1 - prog(t, info.E0 - .9, info.E0 - .2); ghostEls.forEach((el) => { el.style.opacity = g; }); };
+window.render(0);
+</script></body></html>

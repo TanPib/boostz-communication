@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ repère les faux scellés Pokémon</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// Repère la contrefaçon (type 19), Pokémon (fri. 18/06/2027, 18:00, slug contrefacon-coffrets-pokemon):
+// counterfeit sealed Pokémon products, sign by sign, on photos of real counterfeits.
+// Copied from contrefacon-luffy-cgc-reel.html (22/03/2027: one sign per scene, a note sticker, a
+// source line).
+// Photos: Cardmarket's help page « Reconnaître une contrefaçon » (help.cardmarket.com/Counterfeits,
+// French version, saved in donnees/pages/prodc-cm-counterfeits.html, read on 20/12/2026): four
+// annotated photos of real counterfeit sealed products, 800 x 600 (the only size served), the red
+// frames and numbers are Cardmarket's: CF_Box_1 (the bottom of a fake XY Evolutions booster box),
+// CF_Box_2 (a genuine Evolutions box next to a fake), CF_Tin (a fake tin, front and back) and
+// CF_Box_Tin (two fakes). Zooms are kept at about 2x or less so they stay readable.
+// What Cardmarket says, in its own order: on the fake, defects or burn marks from cheaper plastic
+// that bears heat badly (box 1, 1); always read the text: a wrong copyright year (2a), a description
+// that refers to another product (2b: an Evolutions display « containing » Steam Siege boosters);
+// not sealed properly: The Pokémon Company never uses more than one seal on the side of a box (3);
+// sealed product always carries the Pokémon watermark (a Poké Ball with « Pokémon » under it),
+// some fakes copy it but forget the © after the N (box 2, 1; tin, 6); bubbles near the seal from
+// the heat (box 2, 3); on the tin: a product that does not exist (1), Nintendo's name (2), Ash in
+// the art (3), « Pokémon USA, Inc. », gone since 2009 (4), an image from the video game (5).
+// Not on screen (no photo shows them): the weight and the price, in the caption only.
+window.PUB = '2027-06-18';
+const C = GAMES.pokemon[1], FAKE = '#F2545B';
+const IMG = {
+  b1: ['assets/cfc-cm-box1.jpg', 800, 600], b2: ['assets/cfc-cm-box2.jpg', 800, 600],
+  tin: ['assets/cfc-cm-tin.jpg', 800, 600], bt: ['assets/cfc-cm-boxtin.jpg', 800, 600],
+};
+const T0 = 4.2, STEP = 5.2;
+// A region [x0, y0, x1, y1] of a photo (its pixels), w px wide, in a sticker frame of the given colour.
+const crop = ([img, iw, ih], [x0, y0, x1, y1], x, y, w, r, attrs, b = INK) => {
+  const k = w / (x1 - x0), h = Math.round((y1 - y0) * k);
+  return `<div ${attrs} class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);border:8px solid ${b};border-radius:24px;overflow:hidden;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box">
+    <img src="${img}" style="position:absolute;left:${-x0 * k}px;top:${-y0 * k}px;width:${iw * k}px;height:${ih * k}px;max-width:none"></div>`;
+};
+const whole = (p, x, y, w, r, attrs, b) => crop(p, [0, 0, p[1], p[2]], x, y, w, r, attrs, b);
+const ring = (cx, cy, rx, ry, attrs = '', c = C) => `<svg ${attrs} class="abs" width="${2 * rx + 60}" height="${2 * ry + 60}" style="left:${cx - rx - 30}px;top:${cy - ry - 30}px;overflow:visible;z-index:7;filter:drop-shadow(6px 6px 0 ${SHADOW})">${[[INK, 17], [c, 9]].map(([cc, w]) => `<ellipse cx="${rx + 30}" cy="${ry + 30}" rx="${rx}" ry="${ry}" fill="none" stroke="${cc}" stroke-width="${w}"/>`).join('')}</svg>`;
+const tag = (x, y, w, text, color, attrs, align = 'center') => `<div ${attrs} class="abs ui" style="left:${x}px;top:${y}px;width:${w}px;text-align:${align};font-size:30px;letter-spacing:3px;color:${color}">${text}</div>`;
+const note = (y, h, html, r, attrs, size = 40) => st(70, y, 940, h, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 48px;font-size:${size}px;line-height:1.28;color:${DARK}"><div>${html}</div></div>`, { fill: C, r, z: 6, attrs });
+const srcLine = (html, attrs) => `<div ${attrs} class="abs" style="left:60px;right:60px;top:1590px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.5)">${html}</div>`;
+const SRC = 'Photos de vraies contrefaçons, cadres et numéros d’origine&nbsp;: Cardmarket, «&nbsp;Reconnaître une contrefaçon&nbsp;» (help.cardmarket.com), relevé le 20/12/2026.';
+// The photo of a scene: 700 px wide (0.875x), centred, at y 360; a point of it in page px.
+const PW = 700, PX = 190, PY = 360, PK = PW / 800;
+const at2 = (x, y) => [PX + 8 + x * PK, PY + 8 + y * PK];
+const ringAt = (x, y, rx, ry, attrs) => { const [cx, cy] = at2(x, y); return ring(cx, cy, rx * PK, ry * PK, attrs); };
+
+// The five signs. z: the zoom [region, width] (at most about 2.2x), under the note.
+const SIGNS = [
+  { t: 'Le filigrane', img: IMG.b2, rings: [[85, 355, 62, 62]],
+    z: [[10, 300, 440, 420], 940], zl: 'Le film de la vraie&nbsp;: une Poké Ball et «&nbsp;Pokémon&nbsp;»',
+    n: 'Un vrai scellé a toujours ce <b>filigrane</b> sur son film. Les faux l’oublient, ou oublient le <b>©</b> après le N.', size: 38 },
+  { t: 'Le plastique', img: IMG.b2, rings: [[543, 437, 62, 50]],
+    z: [[420, 360, 760, 490], 760], zl: 'La fausse&nbsp;: des bulles près de la soudure',
+    n: 'Un plastique <b>de moins bonne qualité</b>, qui supporte mal la chaleur&nbsp;: bulles, marques de brûlure.', size: 38 },
+  { t: 'La soudure', img: IMG.b1, rings: [[719, 292, 58, 100]],
+    z: [[660, 195, 800, 400], 260], zl: 'Ici, plus d’une soudure sur le côté',
+    n: 'The Pokémon Company ne met <b>jamais plus d’une soudure</b> sur le côté d’une boîte.', size: 38 },
+  { t: 'Le texte', img: IMG.b1, rings: [[399, 262, 105, 42], [200, 158, 40, 30]],
+    z: [[175, 140, 640, 300], 940], zl: 'Une boîte Évolutions qui contient… des boosters Offensive Vapeur',
+    n: 'Lis tout&nbsp;: ici, une <b>année fausse</b> dans le copyright, et la description d’<b>un autre produit</b>.', size: 38 },
+  { t: 'Les noms', img: IMG.tin, rings: [[172, 150, 50, 30], [322, 438, 58, 28]],
+    z: [[110, 120, 420, 290], 680], zl: 'Le logo Nintendo, et Sacha sur la boîte',
+    n: 'Pas de <b>logo Nintendo</b> sur un produit du JCC, <b>Pokémon USA, Inc.</b> n’existe plus depuis 2009, et pas de Sacha sur un produit européen.', size: 34 },
+];
+const scene = (e, i) => {
+  const at = T0 + i * STEP, out = at + STEP - .3, a = (d, kind = 'rise', r = 0) => A(at + d, out, r, kind);
+  const ph = Math.round(600 * PK);
+  const [zr, zw] = e.z, zk = zw / (zr[2] - zr[0]), zh = Math.round((zr[3] - zr[1]) * zk);
+  const ny = PY + ph + 40, nh = 200, zy = ny + nh + 60, zx = e.zx != null ? e.zx : Math.round((1080 - zw) / 2) - 8;
+  return `<div ${a(0)} class="abs h" style="left:70px;top:210px;font-size:96px"><span style="color:${C}">${i + 1}.</span> ${e.t}</div>
+  ${whole(e.img, PX, PY, PW, 0, a(.15), INK)}
+  ${e.rings.map((r, j) => ringAt(...r, a(.9 + j * .3, 'fade'))).join('')}
+  ${note(ny, nh, e.n, [-1.5, 1, -1, 1.5, -1][i], a(.8, 'rise', [-1.5, 1, -1, 1.5, -1][i]), e.size)}
+  ${crop(e.img, zr, zx, zy, zw, 0, a(1.5), C)}
+  ${tag(70, zy + zh + 26, 940, e.zl, VSOFT, a(1.7))}`;
+};
+const END = T0 + SIGNS.length * STEP;
+const OUT0 = T0 - .3;
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[950, 150, 70, 7]])}</div>
+  ${reelPath('M-20 1830 C160 1780 300 1890 520 1850 S860 1770 1100 1820')}
+  <div ${A(-1, OUT0, 0, 'fade')} class="abs lab" style="left:0;top:290px;width:1080px;text-align:center;font-size:28px;letter-spacing:8px;color:${C}">REPÈRE LA CONTREFAÇON · POKÉMON</div>
+  <div ${A(-1, OUT0, 0, 'fade')} class="abs h" style="left:70px;right:70px;top:350px;text-align:center;font-size:92px">Scellées…<br><span style="color:${C}">et fausses.</span></div>
+  ${whole(IMG.bt, 70, 640, 940, -2, A(-1, OUT0, -2), FAKE)}
+  ${st(240, 1290, 600, 170, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:72px;color:${DARK};white-space:nowrap">5 signes à vérifier</div>`, { fill: C, r: -3, z: 8, attrs: A(-1, OUT0, -3) })}
+  ${srcLine('Deux vrais faux scellés Pokémon de la série Évolutions.<br>Photo Cardmarket (help.cardmarket.com).', A(-1, OUT0, 0, 'fade'))}
+  ${SIGNS.map(scene).join('')}
+  <div class="abs" ${A(T0, END - .3, 0, 'fade')} style="left:60px;right:60px;top:1700px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.45)">${SRC}<br>Pokémon&nbsp;: ©&nbsp;Nintendo / Creatures / GAME FREAK / The Pokémon Company.</div>
+  <div ${A(END, null, 0, 'rise')} class="abs h" style="left:0;top:400px;width:1080px;text-align:center;font-size:84px">Un prix trop beau&nbsp;?<br><span style="color:${C}">Méfiance.</span></div>
+  <div ${A(END + .4, null, 0, 'rise')} class="abs ui" style="left:70px;top:640px;width:940px;text-align:center;font-size:44px;line-height:1.3;color:${INK}">Compare avec les photos du vrai produit,<br>et achète chez un vendeur de confiance.</div>
+  <div ${A(END + .9, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(900, 110)}</div>`, END + 3.8);
+</script></body></html>

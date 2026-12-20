@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ histoire des Carddass Dragon Ball</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// L'histoire d'une carte (type 22), Reel (thu. 17/06/2027, 18:00): the Dragon Ball Carddass of
+// Bandai (1988), the vending-machine cards, before the trading card games. Copied from
+// histoire-shanks-op01-reel.html (28/05/2027). Facts checked on 20/12/2026:
+//  - Bandai, Dragon Ball Official Site, « Loved by Fans for Over a Quarter of a Century – The Story
+//    Behind Dragon Ball Carddass » (en.dragon-ball-official.com/news/01_644.html, 11/11/2021, saved
+//    in donnees/pages/prodc-dbo-644.html), an interview of Bandai's Takaaki Orihara (Dragon Ball
+//    Carddass project leader from 1992), Wataru Higuchi and Yoshito Moteki: the « Dragon Ball
+//    Carddass Series » first appeared in Bandai's card vending machines, « Carddass », in 1988; the
+//    cards were sold 20 yen each; the name was inspired by AMeDAS, the automated weather data system,
+//    as Carddass was meant to be « a sort of information hub for kids »; prism (« kira ») cards, e.g.
+//    Super Saiyan 3 Goku (Set 20, Card No. 154) and Super Saiyan Gotenks (Set 21, Card No. 172);
+//    by summer 1995 Dragon Ball had sold 1.5 billion cards, YuYu Hakusho 200 million and Saint Seiya
+//    14 million; « In September 1997, Dragon Ball Carddass briefly came to an end », ended « while it
+//    was still going strong »; Yoshito Moteki created the Dragon Ball Super Card Game, « primarily
+//    available in the USA and Europe ».
+//  - Anime News Network, « Bandai Remakes Complete Dragon Ball 1988-1990 Card Set » (04/01/2009,
+//    saved in donnees/pages/prodc-ann-2009.html), after Bandai: the Carddas Dragon Ball Complete Box
+//    Volume 1 Premium Set (on sale 26/12/2008, 20th anniversary) replicates all 168 cards of the
+//    first four 42-card series (1988-1990), with a binder.
+//  - Magic: The Gathering came out in 1993 (Alpha), hence « cinq ans avant Magic ».
+//  - On the vending machine photo: « 20えん », « カードダス20 », « BANDAI 1988 », « 42種類・各20円 ».
+//    On the card: ① 孫悟空 (Goku, n° 1), 攻 300 (attack), 守 0 (defence). The Reel does not date the
+//    photographed card itself (no source says which print it is).
+//  - No sourced, dated sale of a 1988 Carddass was found (Sotheby's offered a « Carddass Hondan
+//    Part 1 #1 Goku Prism » in 2021, a 1995 reprint, result not published): no price beat.
+// Images: Bandai's own photos in that article (en.dragon-ball-official.com/dragonball/jp/news/2021/
+// 11/1.jpg to 8.jpg, 1230 px wide), fetched with the Image workflow on 20/12/2026.
+// The app catalogues Dragon Ball Super Card Game Masters only (not Fusion World): the last beat
+// says « Masters ».
+// Music: Mixkit n° 221 (see MUSIQUES.md).
+window.PUB = '2027-06-17';
+const C = GAMES.dragonball[1];
+const STEP = 4.2, T0 = 3.4;
+const IMG = {
+  goku: ['assets/hcd-dbo-2.jpg', 1230, 922], machine: ['assets/hcd-dbo-3.jpg', 1230, 1000],
+  prism: ['assets/hcd-dbo-4.jpg', 1230, 922], many: ['assets/hcd-dbo-1.jpg', 1230, 922],
+  box: ['assets/hcd-dbo-8.jpg', 1230, 922], dbs: ['assets/hcd-dbo-5.jpg', 1230, 922],
+};
+// A region [x0, y0, x1, y1] of a photo, w px wide, in a sticker frame.
+const crop = ([img, iw, ih], [x0, y0, x1, y1], x, y, w, r, attrs, b = INK) => {
+  const k = w / (x1 - x0), h = Math.round((y1 - y0) * k);
+  return `<div ${attrs} class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);border:8px solid ${b};border-radius:24px;overflow:hidden;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box">
+    <img src="${img}" style="position:absolute;left:${-x0 * k}px;top:${-y0 * k}px;width:${iw * k}px;height:${ih * k}px;max-width:none"></div>`;
+};
+const CARD = [30, 75, 1195, 895], STATS = [905, 760, 1170, 870], MACH = [270, 0, 960, 1000];
+const BEATS = [
+  { k: '1988 · AU JAPON', t: 'Une pièce de 20 yens,<br>une carte.', b: 'Les distributeurs Carddass de Bandai.<br>Dragon Ball y arrive en 1988,<br>cinq ans avant Magic.',
+    v: (a, o) => crop(IMG.machine, MACH, 340, 290, 400, -2, A(a, o, -2)) },
+  { k: 'LE NOM', t: 'Carddass,<br>comme AMeDAS.', b: 'Le nom vient du réseau météo japonais&nbsp;:<br>Bandai voulait faire de ses cartes<br>un «&nbsp;centre d’infos&nbsp;» pour les enfants.',
+    v: (a, o) => crop(IMG.goku, CARD, 150, 340, 780, 2, A(a, o, 2)) },
+  { k: 'AVANT LES TCG', t: 'Déjà des chiffres<br>de combat.', b: 'En bas de la carte&nbsp;: 攻, l’attaque,<br>et 守, la défense.',
+    v: (a, o) => `${crop(IMG.goku, CARD, 110, 280, 560, -4, A(a, o, -4))}${crop(IMG.goku, STATS, 560, 560, 420, 3, A(a + .5, o, 3), C)}` },
+  { k: 'LES CARTES PRISMES', t: 'Les «&nbsp;kira&nbsp;»,<br>les plus convoitées.', b: 'Goku Super Saiyan 3 (série 20, n°&nbsp;154),<br>Gotenks Super Saiyan (série 21, n°&nbsp;172)&nbsp;:<br>les plus belles poses finissaient en prisme.',
+    v: (a, o) => crop(IMG.prism, [20, 30, 1210, 915], 150, 330, 780, -2, A(a, o, -2)) },
+  { k: 'ÉTÉ 1995', t: '1,5 milliard<br>de cartes.', b: 'Loin devant les Carddass YuYu Hakusho<br>(200 millions) et Saint Seiya<br>(14 millions), d’après Bandai.',
+    v: (a, o) => crop(IMG.many, [0, 0, 1230, 922], 150, 330, 780, 2, A(a, o, 2)) },
+  { k: 'SEPTEMBRE 1997', t: 'Bandai arrête<br>en pleine forme.', b: 'Une pause, pas une fin&nbsp;:<br>Bandai préfère couper<br>avant que la série ne décline.',
+    v: (a, o) => crop(IMG.machine, MACH, 340, 290, 400, 2, A(a, o, 2)) },
+  { k: '2008 · LES 20 ANS', t: 'Les 168 premières<br>cartes rééditées.', b: 'Les quatre premières séries de 42 cartes<br>(1988-1990), en coffret avec un classeur.',
+    v: (a, o) => crop(IMG.box, [0, 0, 1230, 922], 150, 330, 780, 2, A(a, o, 2)) },
+  { k: 'AUJOURD’HUI', t: 'Dragon Ball<br>a son TCG.', b: 'Le Dragon Ball Super Card Game de Bandai.<br>Ses cartes Masters ont leur cote<br>dans BoostZ.',
+    v: (a, o) => crop(IMG.dbs, [0, 0, 1230, 922], 150, 330, 780, -2, A(a, o, -2)) },
+];
+const beat = (e, i) => {
+  const at = T0 + i * STEP, out = i === BEATS.length - 1 ? END - .3 : at + STEP - .3;
+  return `${e.v(at, out)}
+  <div class="abs lab" ${A(at, out, 0, 'rise')} style="left:0;top:960px;width:1080px;text-align:center;font-size:28px;letter-spacing:7px;color:${C}">${e.k}</div>
+  <div class="abs h" ${A(at + .2, out, 0, 'rise')} style="left:0;top:1015px;width:1080px;text-align:center;font-size:84px;line-height:1.08">${e.t}</div>
+  <div class="abs mut" ${A(at + .8, out, 0, 'rise')} style="left:60px;right:60px;top:1235px;text-align:center;font-weight:600;font-size:40px;line-height:1.35">${e.b}</div>`;
+};
+const END = T0 + BEATS.length * STEP + 1.6;
+// The ghost outlines sit in the empty band under the beats (1440-1540, clear of the source line at
+// 1600 even after their drift: the control of 20/12/2026 found them crossing it) and fade out before the end text.
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[930, 1440, 64, 6], [70, 1450, 64, -8]])}</div>
+  ${reelPath('M-20 1840 C160 1800 300 1890 520 1850 S860 1790 1100 1830')}
+  <div class="abs" ${A(.2, END - .3, 0, 'rise')} style="left:70px;top:130px;display:flex;align-items:center;gap:22px">${emblemDisc('dragonball', 84)}<div><div class="lab" style="font-size:26px;letter-spacing:6px;color:${C}">DRAGON BALL</div><div class="lab" style="font-size:24px;letter-spacing:5px;color:${VSOFT};margin-top:6px">L’HISTOIRE D’UNE CARTE</div></div></div>
+  ${crop(IMG.goku, CARD, 120, 330, 840, -3, A(.4, T0 - .3, -3))}
+  <div class="abs h" ${A(.9, T0 - .3, 0, 'rise')} style="left:0;top:1000px;width:1080px;text-align:center;font-size:100px;line-height:1.08">Avant les TCG,<br><span style="color:${C}">les Carddass.</span></div>
+  <div class="abs mut" ${A(1.5, T0 - .3, 0, 'rise')} style="left:0;top:1250px;width:1080px;text-align:center;font-weight:600;font-size:40px">Une carte prisme Dragon Ball&nbsp;: Goku, n°&nbsp;1.</div>
+  ${BEATS.map(beat).join('')}
+  <div class="abs" ${A(.3, END - .3, 0, 'fade')} style="left:70px;right:70px;top:1600px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.45)">Sources&nbsp;: Bandai, Dragon Ball Official Site, «&nbsp;The Story Behind Dragon Ball Carddass&nbsp;», 11/11/2021 (1988, 20&nbsp;yens, AMeDAS, les prismes, 1,5&nbsp;milliard de cartes à l’été 1995, l’arrêt de septembre 1997)&nbsp;; Anime News Network, 04/01/2009, d’après Bandai (réédition de 2008). Photos&nbsp;: Bandai. Dragon&nbsp;Ball&nbsp;©&nbsp;Bird&nbsp;Studio&nbsp;/ Shueisha, Toei&nbsp;Animation.</div>
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:470px;width:1080px;text-align:center;font-size:88px">Et toi, tu as eu<br><span style="color:${C}">des Carddass&nbsp;?</span></div>
+  <div ${A(END + .5, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, END + 3.6);
+</script></body></html>
