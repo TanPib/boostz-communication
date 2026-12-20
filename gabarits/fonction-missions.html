@@ -74,7 +74,7 @@ carousel([
     ${amount(680, 250, '+20', 3)}
     ${shotM([28, 82, 557, 306], 70, 500, 640, 1.5, [[48, 140, 184, 200]])}
     ${yes(890, 'Être connecté ce jour-là, à l’heure de Paris. Puis touche la <b>case du jour</b> dans «&nbsp;Ma semaine&nbsp;».')}
-    ${no(1060, 'Un jour sans connexion garde sa croix rouge&nbsp;: <b>pas de rattrapage</b>.')}
+    ${no(1060, 'Un jour non récupéré garde sa croix rouge&nbsp;: <b>pas de rattrapage</b>.')}
     ${src('Capture réelle de l’appli (version bêta, 2026). ' + SRC_APP)}`],
   ['4-ajouter', `${track(3, 1240, .03)}${head(K(3))}
     ${lab(190, 'MISSION 2')}
@@ -82,7 +82,7 @@ carousel([
     ${amount(680, 250, '+35', -3)}
     ${back('pokemon', 120, 520, 190, -12, 2)}${back('magic', 320, 500, 190, -4, 3)}${back('lorcana', 520, 500, 190, 4, 3)}${back('onepiece', 720, 520, 190, 12, 2)}
     ${yes(830, 'Une carte ajoutée aujourd’hui à ta collection, <b>dans n’importe lequel de tes jeux</b>&nbsp;: au scan, depuis ta galerie ou par la recherche.')}
-    ${yes(1030, 'En plus de ce que rapporte la carte, la première fois que tu l’ajoutes&nbsp;: <b>+15</b>, ou <b>+50</b> si aucun membre ne l’avait jamais ajoutée.')}
+    ${yes(1030, 'La carte rapporte aussi sa propre prime, la première fois que tu l’ajoutes&nbsp;: <b>+15</b>, ou <b>+50</b> si aucun membre ne l’avait jamais ajoutée.')}
     ${src('Les dos de cartes de l’appli. ' + SRC_APP)}`],
   ['5-completer', `${track(4, 150, .03)}${head(K(4))}
     ${lab(190, 'MISSION 3')}
@@ -97,23 +97,23 @@ carousel([
     ${lab(190, 'MISSION 4')}
     ${title(`Consulter<br><span style="color:${G}">une cote.</span>`, 104, 230)}
     ${amount(680, 250, '+20', -3)}
-    ${st(70, 500, 940, 200, `<div style="display:flex;align-items:center;height:100%;padding:0 44px;gap:30px"><div class="h" style="font-size:60px;white-space:nowrap">42,00&nbsp;€</div><div class="ui" style="font-size:38px;color:#6FA8FF;white-space:nowrap">↻ Cardmarket</div><div class="lab" style="margin-left:auto;font-size:20px;line-height:1.3;text-align:right;color:${VSOFT}">ÉCRAN DESSINÉ<br>EXEMPLE</div></div>`, { r: 1, z: 4 })}
+    ${st(70, 500, 940, 200, `<div style="display:flex;align-items:center;height:100%;padding:0 44px;gap:30px"><div class="h" style="font-size:60px;white-space:nowrap">42,00&nbsp;€</div><div class="ui" style="font-size:38px;color:#6FA8FF;white-space:nowrap">↻ Cardmarket</div><div class="lab" style="margin-left:auto;font-size:20px;line-height:1.3;text-align:right;color:${VSOFT}">MAQUETTE<br>PRIX D’EXEMPLE</div></div>`, { r: 1, z: 4 })}
     ${yes(770, 'Toucher <b>«&nbsp;↻&nbsp;» et le nom de la source</b>, à droite du prix, sur la fiche d’une de tes cartes ou d’un de tes scellés.')}
     ${no(960, 'La mise à jour automatique des cotes&nbsp;: seul <b>ton</b> geste compte.')}
     ${no(1080, 'Une carte écrite à la main, sans lien au catalogue&nbsp;: elle n’a pas ce bouton.')}
-    ${src('Écran dessiné d’après l’appli, prix d’exemple. Le libellé bleu nomme la source de la cote&nbsp;: Cardmarket, TCGplayer, CardTrader… ' + SRC_APP)}`],
+    ${src('Maquette d’après l’appli, prix d’exemple. Le libellé bleu nomme la source de la cote&nbsp;: Cardmarket, TCGplayer, CardTrader… ' + SRC_APP)}`],
   ['7-recuperer', `${track(6, 150, .03)}${head(K(6))}
     ${title(`Rien ne tombe<br><span style="color:${G}">tout seul.</span>`, 96)}
-    ${st(70, 410, 940, 220, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 46px;font-size:36px;line-height:1.3;color:${DARK}">Touche «&nbsp;Récupérer&nbsp;», ou «&nbsp;Tout récupérer&nbsp;». Remise à zéro chaque nuit&nbsp;: ce qui n’est pas récupéré est perdu.</div>`, { fill: SUN, r: -1, z: 5 })}
+    ${st(70, 410, 940, 220, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 46px;font-size:36px;line-height:1.3;color:${DARK}">Touche «&nbsp;Récupérer&nbsp;», ou «&nbsp;Tout récupérer&nbsp;». Remise à zéro chaque nuit&nbsp;: ce qui n’est pas récupéré dans la journée est perdu.</div>`, { fill: SUN, r: -1, z: 5 })}
     ${lab(700, 'ET CHAQUE SEMAINE, JUSQU’AU DIMANCHE MINUIT')}
     ${yes(760, '<b>15 cartes</b> ajoutées&nbsp;: une analyse d’état offerte.')}
-    ${yes(880, '<b>5 jours</b> de connexion sur 7&nbsp;: 200&nbsp;Boosties.')}
+    ${yes(880, '<b>5 jours</b> récupérés sur 7&nbsp;: 200&nbsp;Boosties.')}
     ${yes(1000, '<b>10 fiches</b> enrichies&nbsp;: 150&nbsp;Boosties.')}
     <div class="abs ui" style="left:70px;top:1130px;width:940px;font-size:28px;line-height:1.35;color:${VSOFT}">Le BoostZ Pass ne multiplie aucune mission&nbsp;: c’est le même barème pour tout le monde.</div>
     ${src(SRC_APP)}`],
-  ['8-fin', `${ghosts([[100, 560, 80, -6], [900, 560, 90, 8]])}${track(7, 1230, .35)}${head(KICK('LES MISSIONS'))}
+  ['8-fin', `${ghosts([[60, 600, 70, -6], [950, 600, 70, 8]])}${track(7, 1230, .35)}${head(KICK('LES MISSIONS'))}
     <div class="abs h" style="left:0;top:210px;width:1080px;text-align:center;font-size:88px">Tu les fais<br><span style="color:${SUN}">toutes les quatre&nbsp;?</span></div>
-    ${coin(270, 560, 150, -10)}${coin(465, 530, 150, 0)}${coin(660, 560, 150, 10)}
+    ${coin(190, 570, 150, -12)}${coin(375, 530, 150, -4)}${coin(560, 530, 150, 4)}${coin(745, 570, 150, 12)}
     ${closing(870)}`],
 ]);
 </script></body></html>
