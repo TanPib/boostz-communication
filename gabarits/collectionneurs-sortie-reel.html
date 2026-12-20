@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ types de collectionneurs, le soir d'une sortie</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="collectionneurs.js"></script>
+</head><body><script>
+window.PUB = '2027-06-09';
+// "Les types de collectionneurs" (type 28), wed. 09/06/2027 18:00: the evening of a release.
+// Copied from collectionneurs-boites-reel.html (29/05), itself from collectionneurs-tournoi-reel.html
+// (16/05), on the base rebuilt on 16/12/2026 (collectionneurs.js: the stage, the rig, the timing).
+// Three types: the one who pre-ordered (his parcel arrives on the day: he opens it, a display rises
+// out, he hugs it: « Pile le jour J ! »), the one who waits for the cote to drop (arms crossed in
+// front of the price line on his phone: it dips, he nods, then it shoots up; sweat, then arms crossed
+// again: « Ça va baisser ! ») and the one who opens everything (five boosters torn open one after
+// the other, the wrappers pile up, the display is empty: « Encore un ! »). Not the hasty opener of
+// 22/02 (on the car park) nor the live opener of 22/04: this one opens a whole display at home.
+// Our own characters, generic parcel, display, boosters and phone curve: no real product, no
+// figure. Several games: yellow (SUN) bubbles.
+const toChar = (cx, X, Y) => [(X - (cx - 200 * SC)) / SC, (Y - CTOP) / SC];
+
+// 1 · The one who pre-ordered: a parcel on the counter; he opens its flaps, a display rises out of
+// it, flies into his arms and he hugs it.
+const PR_X = 320, PO_X = 790, POW = 270, POH = 170;
+const parcel = (p) => `<g transform="translate(${PO_X} ${TT + 6})">
+    <rect x="${-POW / 2}" y="${-POH}" width="${POW}" height="${POH}" rx="10" fill="#C99A62" ${ln('#8E6436', 6)}/>
+    <path d="M${-POW / 2} ${-POH + 40} H${POW / 2}" ${ln('#B38552', 4)}/><rect x="-22" y="${-POH}" width="44" height="${POH}" fill="#E8D3A8" opacity=".75"/>
+    <rect x="${POW / 2 - 96}" y="${-74}" width="74" height="46" rx="6" fill="#F5F2FB" ${ln('#8E6436', 3)}/><path d="M${POW / 2 - 86} -60 H${POW / 2 - 34} M${POW / 2 - 86} -46 H${POW / 2 - 50}" ${ln('#B9B2C9', 4)}/>
+    <g id="${p}fl0" transform="translate(${-POW / 2} ${-POH})"><rect x="0" y="-12" width="${POW / 2}" height="14" rx="5" fill="#B38552" ${ln('#8E6436', 5)}/></g>
+    <g id="${p}fl1" transform="translate(${POW / 2} ${-POH})"><rect x="${-POW / 2}" y="-12" width="${POW / 2}" height="14" rx="5" fill="#B38552" ${ln('#8E6436', 5)}/></g></g>`;
+// A display box seen from the front (local units of the character, centred on 0,0).
+const displayBox = `<rect x="-90" y="-62" width="180" height="124" rx="10" fill="#9B76CF" ${ln('#6B4AA6', 5)}/><rect x="-90" y="-62" width="180" height="30" rx="9" fill="#B9A6F2" ${ln('#6B4AA6', 5)}/>
+  <circle cx="0" cy="14" r="26" fill="rgba(255,255,255,.6)" ${ln('#6B4AA6', 4)}/><path d="M-26 14 H26" ${ln('#6B4AA6', 4)}/>${star4(58, 36, 12, '#FFF3B0')}`;
+const precommande = {
+  look: { shirt: C4, hair: 'bun' }, c: C4, cx: PR_X,
+  name: 'Celui qui a *précommandé*', line: ['Sa précommande arrive', '*le jour de la sortie*.'],
+  bub: ['Pile le jour J&nbsp;!', 330, 600, 3.0], bubTo: [150, 70],
+  table: (p) => parcel(p),
+  under: (p) => `<g id="${p}gw" opacity="0"><circle r="120" fill="url(#prGlow)"/></g><g id="${p}dx" opacity="0">${displayBox}</g>
+    <svg width="0" height="0"><defs><radialGradient id="prGlow"><stop offset="0" stop-color="#FFE27A" stop-opacity=".65"/><stop offset=".6" stop-color="#FFE27A" stop-opacity=".18"/><stop offset="1" stop-color="#FFE27A" stop-opacity="0"/></radialGradient></defs></svg>`,
+  over: (p) => `${fxMark(p + 'mk', '!')}${fxHearts(p, 3)}${[0, 1, 2].map((i) => `<g id="${p}sp${i}" opacity="0">${star4(0, 0, 15, '#FFF3B0')}</g>`).join('')}`,
+  act: (p, lt, P) => {
+    // He spots the parcel: « ! », eyes on it, hands rubbing (0.35 to 1.0 s).
+    markAt(p + 'mk', lt, .35, 1.0, 130, 20, -10);
+    if (lt > .35 && lt < 1.0) { P.look = [16, 6]; P.eye = 1.2; P.mouth = [1, .45, 18]; P.L = [180 + Math.sin(lt * 26) * 10, 380]; P.R = [220 - Math.sin(lt * 26) * 10, 380]; P.bL = 14; P.bR = 14; }
+    // He flips the flaps open with his right hand (1.0 to 1.3 s).
+    const [fx, fy] = toChar(PR_X, PO_X, TT + 6 - POH - 10);
+    const reach = kf(lt, [[.95, 0], [1.2, 1, 'io'], [1.4, 0, 'io']]);
+    if (reach > 0) { P.R = [mixv(272, fx, reach), mixv(410, fy, reach)]; P.look = [16, 10]; }
+    const flap = kf(lt, [[1.1, 0], [1.35, 1, 'back']]);
+    tf(p + 'fl0', `translate(${-POW / 2} ${-POH}) rotate(${-120 * flap})`); tf(p + 'fl1', `translate(${POW / 2} ${-POH}) rotate(${120 * flap})`);
+    // The display rises out of the parcel (1.35 to 1.85 s), glowing, then flies into his arms (2.0 to 2.4 s).
+    const rise = kf(lt, [[1.35, 0], [1.85, 1, 'back']]), fly = kf(lt, [[2.0, 0], [2.4, 1, 'io']]);
+    const [rx0, ry0] = toChar(PR_X, PO_X, TT + 6 - POH), [rx1, ry1] = toChar(PR_X, PO_X, TT - 330);
+    let dx = mixv(rx0, rx1, rise), dy = mixv(ry0, ry1, rise);
+    dx = mixv(dx, 200, fly); dy = mixv(dy, 352, fly) - Math.sin(Math.PI * fly) * 60;
+    const sc = mixv(.35, 1, rise);
+    opa(p + 'dx', lt > 1.35 ? 1 : 0); tf(p + 'dx', `translate(${dx} ${dy}) rotate(${mixv(0, -4, fly) + (fly >= 1 ? Math.sin(lt * 3) * 2 : 0)}) scale(${sc})`);
+    opa(p + 'gw', lt > 1.35 ? prog(lt, 1.35, 1.7) * (1 - prog(lt, 2.0, 2.3)) : 0); tf(p + 'gw', `translate(${dx} ${dy})`);
+    if (lt > 1.4 && lt < 2.0) { P.look = [16, -10]; P.stars = 1; P.mouth = [1, .7, 20]; P.L = [100, 300]; P.R = [300, 300]; P.bL = 20; P.bR = 20; P.y -= Math.max(0, Math.sin(Math.PI * prog(lt, 1.45, 1.85))) * 30; }
+    for (let i = 0; i < 3; i++) { const k = (lt * 1.4 + i / 3) % 1, on = lt > 1.5 && lt < 2.1 ? 1 : 0, a = i * 2.1 + .5;
+      opa(p + 'sp' + i, on * Math.sin(Math.PI * k)); tf(p + 'sp' + i, `translate(${dx + Math.cos(a) * 120} ${dy + Math.sin(a) * 90}) scale(${.5 + k * .6})`); }
+    // The hug: both hands round the box, eyes shut with joy, a sway, hearts.
+    if (lt > 2.3) { P.L = [118, 362]; P.R = [282, 362]; P.bL = 34; P.bR = 34; P.happy = 1; P.mouth = [1, .35, 18]; P.blush = 1; P.tilt += Math.sin(lt * 3) * 5; P.rot += Math.sin(lt * 3) * 1.5; }
+    fxHeartsAt(p, lt, lt > 2.5 && lt < 4.9 ? 1 : 0, 200, 70, 3, 110);
+  },
+};
+
+// 2 · The one who waits for the cote to drop: arms crossed in front of the price line on his phone.
+// It dips (he nods, smug), then it shoots up (sweat, « ! »); arms crossed again, eyes shut.
+const AT_X = 320, PH_X = 800;
+// The line on the phone, u from 0 to 1: a slow dip (0 to .55), then a climb off the top.
+const curveY = (u) => (u < .55 ? -10 + 60 * EASE.sine(u / .55) : 50 - 175 * EASE.in((u - .55) / .45));
+const CURVE = Array.from({ length: 41 }, (_, i) => { const u = i / 40; return `${(-62 + 124 * u).toFixed(1)} ${curveY(u).toFixed(1)}`; });
+const phoneStand = (p) => `<g transform="translate(${PH_X} ${TT})">
+    <path d="M0 -150 L-60 0 M0 -150 L60 0" ${ln('#4A4258', 9)}/>
+    <g transform="translate(0 -330) rotate(3)"><rect x="-92" y="-170" width="184" height="340" rx="26" fill="#2A2238" ${ln(INK, 6)}/>
+      <rect x="-78" y="-150" width="156" height="300" rx="14" fill="#3B3050"/>
+      <text x="-62" y="-112" font-family="Outfit" font-weight="800" font-size="30" fill="${VSOFT}">€</text>
+      ${[-80, -20, 40, 100].map((y) => `<path d="M-64 ${y} H64" ${ln('rgba(245,242,251,.12)', 3)}/>`).join('')}
+      <path id="${p}cv" d="M${CURVE.join(' L')}" pathLength="1" fill="none" ${ln(DONE, 8)} stroke-dasharray="1 1" stroke-dashoffset="1"/>
+      <circle id="${p}dot" r="11" fill="${DONE}" ${ln(INK, 4)}/></g></g>`;
+const attente = {
+  look: { shirt: C3, hair: 'curly', glasses: GLASSES_SQUARE }, c: C3, cx: AT_X,
+  name: 'Celui qui *attend la baisse*', line: ['Il attend que la cote', '*baisse un peu*.'],
+  bub: ['Ça va baisser&nbsp;!', 330, 600, 3.2], bubTo: [150, 70],
+  table: (p) => phoneStand(p),
+  over: (p) => `${fxDrop(p + 'dp')}${fxMark(p + 'mk', '!')}`,
+  act: (p, lt, P) => {
+    // The line: it dips until 1.7 s, holds, then climbs (2.0 to 2.6 s).
+    const u = kf(lt, [[.4, 0], [1.7, .55, 'io'], [2.0, .55], [2.6, 1, 'in']]);
+    elc(p + 'cv').setAttribute('stroke-dashoffset', (1 - Math.max(.001, u)).toFixed(4));
+    tf(p + 'dot', `translate(${(-62 + 124 * u).toFixed(1)} ${curveY(u).toFixed(1)})`);
+    const crossed = (lt > .3 && lt < 1.95) || lt > 2.95;
+    if (crossed) { P.L = [262, 372]; P.R = [138, 372]; P.bL = 10; P.bR = 10; }
+    // Smug: half-shut eyes on the phone, a slow nod while it dips.
+    if (lt > .3 && lt < 1.95) { P.look = [16, 2]; P.blink = Math.max(P.blink, .4); P.brow = [6, -6]; P.mouth = [.9, 0, 14]; P.hy = 8 * hump(lt, 1.0, 1.35) + 8 * hump(lt, 1.35, 1.7); P.tilt += 4; }
+    // It climbs: he leans in, eyes wide, mouth open, a drop of sweat and a « ! ».
+    const shock = prog(lt, 2.0, 2.2) * (1 - prog(lt, 2.8, 3.0));
+    if (shock > 0) { P.L = [mixv(128, 330, shock), mixv(410, 330, shock)]; P.R = [mixv(272, 350, shock), mixv(410, 290, shock)]; P.bL = 18; P.bR = 18;
+      P.hx = 22 * shock; P.look = [18, -8]; P.eye = 1.35; P.brow = [14, 0]; P.mouth = [-.4, .6, 13]; P.blink = 0; P.rot += 3 * shock; }
+    markAt(p + 'mk', lt, 2.05, 2.85, 130, 20, -10);
+    const d = prog(lt, 2.2, 3.1);
+    opa(p + 'dp', d > 0 && d < 1 ? 1 - d * d : 0); tf(p + 'dp', `translate(300 ${100 + 90 * EASE.in(d)})`);
+    // Stubborn: arms crossed again, chin up, eyes shut.
+    if (lt > 2.95) { P.closed = 1; P.tilt -= 8; P.hy = -6; P.mouth = [.35, 0, 12]; P.brow = [8, -4]; P.blush = 1; }
+  },
+};
+
+// 3 · The one who opens everything: five boosters in an open display on the counter; he takes them
+// one after the other, tears each open, throws the wrapper on a pile; the display is empty.
+const OU_X = 320, TRAY_X = 760, PILE_X = 975, NPK = 5, CYC = .5, C0 = .55;
+const PKC = [0, 2, 5, 3, 7];
+const tray = (p) => `<g transform="translate(${TRAY_X} ${TT + 4})">
+    ${Array.from({ length: NPK }, (_, i) => `<g id="${p}sk${i}" transform="translate(${-88 + i * 44} -92) rotate(${[-6, 3, -2, 5, -4][i]})">${pPack(PASTEL[PKC[i]], PASTEL_D[PKC[i]], 70)}</g>`).join('')}
+    <path d="M-130 -96 L-120 0 L120 0 L130 -96 Z" fill="#9B76CF" ${ln('#6B4AA6', 6)}/><circle cx="0" cy="-46" r="22" fill="rgba(255,255,255,.55)" ${ln('#6B4AA6', 4)}/><path d="M-22 -46 H22" ${ln('#6B4AA6', 4)}/></g>
+  <g transform="translate(${PILE_X} ${TT + 6})">${Array.from({ length: NPK }, (_, i) => `<g id="${p}wr${i}" opacity="0" transform="translate(${[-30, 26, -4, 34, -20][i]} ${-18 - i * 26}) rotate(${[-20, 30, -8, 16, -34][i]})">
+    <path d="M-38 -16 L-14 -26 L6 -14 L32 -22 L40 4 L22 20 L-6 14 L-32 22 Z" fill="${PASTEL[PKC[i]]}" ${ln(PASTEL_D[PKC[i]], 4)}/></g>`).join('')}</g>`;
+const ouvreTout = {
+  look: { shirt: C2, hair: 'spiky' }, c: C2, cx: OU_X,
+  name: 'Celui qui *ouvre tout*', line: ['Le soir de la sortie,', 'il a *tout ouvert*.'],
+  bub: ['Encore un&nbsp;!', 330, 600, 3.75], bubTo: [150, 70],
+  table: (p) => tray(p),
+  under: (p) => `<g id="${p}pk" opacity="0"><g id="${p}pkb">${pPack('#F7A1A8', '#E07A86', 84)}</g></g>`,
+  over: (p) => `${fxBang(p + 'bg', 6, 20, 46)}${fxMark(p + 'mk', '?')}${[0, 1, 2, 3].map((i) => `<g id="${p}sp${i}" opacity="0">${star4(0, 0, 14, '#FFF3B0')}</g>`).join('')}`,
+  top: (p) => Array.from({ length: NPK }, (_, i) => `<g id="${p}fly${i}" opacity="0"><path d="M-34 -14 L-12 -24 L6 -12 L30 -20 L36 4 L20 18 L-6 12 L-30 20 Z" fill="${PASTEL[PKC[i]]}" ${ln(PASTEL_D[PKC[i]], 4)}/></g>`).join(''),
+  act: (p, lt, P) => {
+    const [sx, sy] = toChar(OU_X, TRAY_X, TT - 120);
+    const k = Math.floor((lt - C0) / CYC), u = (lt - C0) / CYC - k, cyc = lt > C0 && k < NPK;
+    // Packs leave the display one by one, wrappers land on the pile one by one.
+    for (let i = 0; i < NPK; i++) {
+      opa(p + 'sk' + i, lt < C0 + i * CYC + .15 ? 1 : 0);
+      opa(p + 'wr' + i, lt > C0 + i * CYC + .62 ? 1 : 0);
+      const f = prog(lt, C0 + i * CYC + .32, C0 + i * CYC + .62), [hx, hy] = toPage(OU_X, 310, 350), [wx, wy] = [PILE_X + [-30, 26, -4, 34, -20][i], TT - 12 - i * 26];
+      opa(p + 'fly' + i, f > 0 && f < 1 ? 1 : 0);
+      tf(p + 'fly' + i, `translate(${mixv(hx, wx, f)} ${mixv(hy, wy, f) - Math.sin(Math.PI * f) * 90}) rotate(${f * 400})`);
+    }
+    if (cyc) {
+      // Reach into the display (u 0 to .3), the pack at his chest (.3 to .65), torn at .45.
+      const r = hump(u, 0, .34);
+      const hold = u > .25 && u < .7;
+      if (hold) { const tear = prog(u, .42, .52); P.L = [140, 382]; P.R = [mixv(262, 300, tear), mixv(382, 330, tear)]; P.bL = 14; P.bR = 14; }
+      else { P.R = [mixv(272, sx, r), mixv(410, sy, r)]; P.L = [140, 380]; P.bR = 18; }
+      opa(p + 'pk', hold && u < .5 ? 1 : 0); tf(p + 'pk', `translate(200 376) rotate(${-6 + 12 * prog(u, .25, .45)})`);
+      P.look = u < .3 ? [18, 6] : [4, 10]; P.eye = 1.15; P.mouth = [1, .5 * hump(u, .4, .8), 18]; P.brow = [6, 0];
+      P.sq += .03 * hump(u, .42, .6); P.tilt += 3 * Math.sin(lt * 12);
+    }
+    if (!cyc) opa(p + 'pk', 0);
+    // The tear: impact lines at the pack's top corner, every cycle (called every frame: frames are drawn in any order).
+    const kk = Math.max(0, Math.min(NPK - 1, k));
+    bangAt(p + 'bg', lt, C0 + kk * CYC + .23, 300, 330, .3);
+    for (let i = 0; i < 4; i++) { const q = (lt * 2 + i / 4) % 1, on = cyc && u > .4 && u < .8 ? 1 : 0, a = [0, 1, 2, 3][i];
+      opa(p + 'sp' + i, on * Math.sin(Math.PI * q)); tf(p + 'sp' + i, `translate(${200 + [-150, 150, -130, 130][a]} ${[350, 350, 410, 410][a] - q * 30}) scale(${.5 + q * .5})`); }
+    // The display is empty (from 3.1 s): he gropes inside, « ? », then turns to us, grinning.
+    const grope = kf(lt, [[3.05, 0], [3.3, 1, 'io'], [3.6, 1], [3.8, 0, 'io']]);
+    if (lt > 3.05 && lt < 3.8) { P.R = [mixv(272, sx, grope) + Math.sin(lt * 22) * 10 * grope, mixv(410, sy + 30, grope)]; P.look = [18, 10]; P.brow = [4, 8]; P.mouth = [-.2, .1, 11]; }
+    markAt(p + 'mk', lt, 3.15, 3.8, 130, 20, -10);
+    if (lt > 3.8) { P.look = [0, 4]; P.mouth = [1, .55, 20]; P.blush = 1; P.L = [120, 400]; P.R = [mixv(272, 340, prog(lt, 3.8, 4.0)), mixv(410, 300, prog(lt, 3.8, 4.0))]; P.bL = 20; P.bR = 14; P.tilt += -6; P.eye = 1.2; P.brow = [8, 0]; P.y -= Math.max(0, Math.sin(Math.PI * prog(lt, 3.85, 4.25))) * 30; }
+  },
+};
+
+const info = collectorReel([precommande, attente, ouvreTout], {
+  kicker: 'LES TYPES DE COLLECTIONNEURS · LA SORTIE',
+  title: `Soir de sortie,<br><span style="color:${SUN}">tu es lequel ?</span>`, titleSize: 116,
+  ghosts: [[300, 1650, 64, -8], [720, 1660, 64, 7], [64, 1770, 70, 8], [930, 1770, 80, -6]],
+});
+// The drifting ghost outlines leave before the closing lines come in, and stay under the counter.
+const ghostEls = [...document.querySelectorAll('.ghost')], baseRender = window.render;
+// Each scene's counter props fade as they slide off (control of 20/12/2026): the tall parcel used to
+// pass in front of the next character's face as it rose.
+window.render = (t) => { baseRender(t); const g = 1 - prog(t, info.E0 - .9, info.E0 - .2); ghostEls.forEach((el) => { el.style.opacity = g; });
+  for (let k = 0; k < info.N; k++) { const lt = t - (info.I0 + k * info.SD); if (lt > info.SD - .5 && lt < info.SD + .05) opa('s' + k + 'tb', 1 - prog(lt, info.SD - .45, info.SD - .3)); } };
+window.render(0);
+</script></body></html>

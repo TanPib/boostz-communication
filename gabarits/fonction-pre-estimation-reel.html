@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ fonction pré-estimation</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-06-03';
+// Fonction à la loupe (thu. 03/06/2027, 18:00): the condition pre-estimation, recto and verso. Copied from
+// fonction-scan-reel.html (16/07/2027), the closest Reel of the type (drawn screens). App-wide (TanPib,
+// 18/12/2026: never one TCG): the kicker « BOOSTZ · FONCTION À LA LOUPE », the brand violet, cards of
+// three games (Pokémon, Magic, Lorcana). Words: « pré-estimation » and « bulletin », never the
+// other words the rules forbid; no grading-company value.
+// Only what the app does (TanPib/boostz-mobile at b7765cc7, read on 20/12/2026), the path validated by
+// TanPib on 29/10/2026 (ConditionScannerScreen.js and screens/scan/):
+// - PhotosView: a Recto / Verso toggle, « Photographie le recto » (« La carte entière, cadrée comme son
+//   image ») then « le verso » (« Le dos de la carte, en entier »), the aids « Fond uni et sombre », « À
+//   plat, hors sleeve », « Sans reflet ni flash »; each photo is checked as soon as it is added
+//   (« Vérification de la photo… », « Photo conforme »; refused: card not found, too small, at an angle,
+//   blurred, hidden by glare, wrong face, per the « Comment marche l'estimation ? » sheet);
+// - ConfirmationView: « Photos · Recto et verso », the count (« Analyses offertes » n → n-1) and the box
+//   « Je comprends que ce résultat n'a aucune valeur auprès de PSA, PCA, CGC ou d'une autre société de
+//   gradation », unticked at each opening; the button stays grey until it is ticked; the credit is taken
+//   at the confirmation, never on the first tap;
+// - AnalyseView: an arc graduated from 1 to 10 whose band swings while it measures, the four sections
+//   Centrage, Coins, Bords, Surface, coloured only at the result (Net green, Léger yellow, Marqué orange,
+//   Fort red), « Photos vérifiées », « Tes photos restent privées et ne servent qu'à cette analyse. »;
+//   « C'est de la mesure d'image » (the info sheet: borders to the tenth of a millimetre, whitening of
+//   corners and edges, creases and spots of the border);
+// - BulletinView: « PRÉ-ESTIMATION D'ÉTAT », « Jusqu'à 9 », the rounds « au moins » / « au mieux », the
+//   10 « bloqué » with a padlock when a criterion forbids it, « Les coins empêchent le 10 » (SUJETS in
+//   lib/rapportEtat.js), « Estimation indicative, sans valeur auprès de PSA, PCA, CGC ou d'une autre
+//   société de gradation. », the stamp « NON OFFICIEL »; the lowest criterion decides (« trois critères
+//   parfaits ne rattrapent pas un coin abîmé »); then « Valider et mettre à jour l'état ».
+// - Quota: 3 pre-estimations per rolling 30 days without the Pass, 15 with it (the launch offer,
+//   CLAUDE.md; wiki ajouter.js « 3 offertes tous les 30 jours, sans Boosties »).
+// No capture of the new path exists (PLANNING.md asks TanPib for some): every screen is DRAWN after the
+// code and labelled so on screen; the values are examples, said so. Cards: Mélofée-ex de Lilie
+// (Aventures Ensemble 184/159, TCGdex French scan) recto with the app's own Pokémon card back as the
+// verso; Regard plein d'étoiles (Magic, Scryfall French scan) and Simba, Roi de retour (Lorcana,
+// Premier Chapitre 215, Ravensburger French scan) in the opening fan; not named on screen.
+const C = VSOFT;
+const T1 = 5.4, T2 = 10.8, T3 = 16.2, T4 = 21.6, END = 27.0;
+const RECTO = 'assets/nu-pk-melofee-lilie-sv09-184.png', VERSO = 'assets/dos-pokemon.svg';
+const FAN = ['assets/nu-mg-regard-etoiles-soa-34.png', 'assets/nu-pk-melofee-lilie-sv09-184.png', 'assets/qz-lor-simba-215.jpg'];
+const AMB = '#E8A013';
+const title = (html, at, out, size = 96) => `<div class="abs h" ${A(at, out, 0, 'rise')} style="left:70px;top:250px;width:940px;font-size:${size}px;line-height:1.05">${html}</div>`;
+const line = (top, html, at, out, size = 36, extra = '') => `<div class="abs ui" ${A(at, out, 0, 'rise')} style="left:70px;right:70px;top:${top}px;font-size:${size}px;line-height:1.38;text-align:center;${extra}">${html}</div>`;
+const label = (top, text, at, out) => `<div class="abs lab" ${A(at, out, 0, 'fade')} style="left:0;width:1080px;top:${top}px;text-align:center;font-size:22px;letter-spacing:4px;color:rgba(245,242,251,.5)">${text}</div>`;
+// The phone screens rise into place (a 'stick' landing scales them up over the title for a few frames).
+const screen = (x, y, w, h, inner, at, out, r = 0, z = 4) => `<div class="abs" ${A(at, out, r, 'rise')} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border:8px solid ${INK};border-radius:44px;background:#0E0B18;box-shadow:16px 16px 0 ${SHADOW};overflow:hidden;z-index:${z}">${inner}</div>`;
+const img = (src, x, y, w, h, extra = '') => `<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${w * .045}px;overflow:hidden;${extra}"><img src="${src}" style="width:100%;height:100%;object-fit:cover;display:block"></div>`;
+const btn = (x, y, w, h, text, fill, color = DARK, size = 30, border = INK) => `<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${h / 2}px;background:${fill};border:4px solid ${border};display:flex;align-items:center;justify-content:center"><span class="ui" style="font-size:${size}px;color:${color};white-space:nowrap">${text}</span></div>`;
+const SRC = (t, at, out, top = 1680) => `<div class="abs" ${A(at, out, 0, 'fade')} style="left:70px;right:70px;top:${top}px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.45);z-index:5">${t}</div>`;
+const check = (s = 28, c = '#3ADC97') => `<svg width="${s}" height="${s}" viewBox="0 0 16 16"><polyline points="2.5,8.5 6,12 13.5,4" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const DESSIN = 'ÉCRANS DESSINÉS D’APRÈS L’APPLI · VALEURS D’EXEMPLE';
+
+// Scene 1: the photos (drawn). A Recto / Verso toggle; the recto photo, then the verso (t0 + 2.4 s).
+const toggle = (on) => `<div style="position:absolute;left:60px;right:60px;top:34px;height:74px;border-radius:37px;background:#1D1730;display:flex;padding:6px;box-sizing:border-box">
+  ${['Recto', 'Verso'].map((s, i) => `<div class="tg${i}" style="flex:1;border-radius:31px;display:flex;align-items:center;justify-content:center;gap:10px;background:${i === on ? 'rgba(196,181,253,.22)' : 'transparent'}"><span class="ui" style="font-size:28px;color:${i === on ? C : 'rgba(245,242,251,.6)'}">${s}</span>${check(24)}</div>`).join('')}</div>`;
+const photos = (t0) => `<div class="face" data-t0="${t0}">
+  <div class="f0">${toggle(0)}<div class="h" style="position:absolute;left:0;right:0;top:134px;text-align:center;font-size:34px;color:${C}">Photographie le recto</div>
+    <div class="ui" style="position:absolute;left:0;right:0;top:182px;text-align:center;font-size:21px;color:rgba(245,242,251,.7)">La carte entière, cadrée comme son image</div>
+    ${img(RECTO, 120, 236, 296, 432)}</div>
+  <div class="f1" style="opacity:0">${toggle(1)}<div class="h" style="position:absolute;left:0;right:0;top:134px;text-align:center;font-size:34px;color:${C}">Photographie le verso</div>
+    <div class="ui" style="position:absolute;left:0;right:0;top:182px;text-align:center;font-size:21px;color:rgba(245,242,251,.7)">Le dos de la carte, en entier</div>
+    ${img(VERSO, 120, 236, 296, 432)}</div>
+  <div style="position:absolute;left:110px;right:110px;top:696px;height:56px;border-radius:28px;background:rgba(58,220,151,.14);border:3px solid rgba(58,220,151,.6);display:flex;align-items:center;justify-content:center;gap:10px">${check(26)}<span class="ui" style="font-size:24px;color:#3ADC97">Photo conforme</span></div>
+  <div class="ui" style="position:absolute;left:20px;right:20px;top:790px;display:flex;justify-content:space-around;font-size:19px;line-height:1.2;text-align:center;color:rgba(245,242,251,.7)"><div>Fond uni<br>et sombre</div><div>À plat,<br>hors sleeve</div><div>Sans reflet<br>ni flash</div></div></div>`;
+
+// Scene 2: the confirmation sheet (drawn), the box ticks itself at t0.
+const confirm = (t0) => `<div class="h" style="position:absolute;left:44px;top:40px;font-size:36px">Lancer l’analyse&nbsp;?</div>
+  <div style="position:absolute;left:44px;right:44px;top:112px;border-radius:24px;border:3px solid rgba(255,255,255,.18);background:#1D1730">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:22px 28px"><span class="ui" style="font-size:25px;color:rgba(245,242,251,.65)">Photos</span><span style="display:flex;align-items:center;gap:8px">${check(24)}<span class="ui" style="font-size:25px;color:#3ADC97">Recto et verso</span></span></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:22px 28px;border-top:3px solid rgba(255,255,255,.12)"><span class="ui" style="font-size:25px;color:rgba(245,242,251,.65)">Analyses offertes</span><span class="h" style="font-size:30px">3 <span style="color:rgba(245,242,251,.5)">→</span> <span style="color:${C}">2</span></span></div></div>
+  <div class="cbox" data-t0="${t0}" style="position:absolute;left:44px;right:44px;top:320px;border-radius:24px;border:4px solid rgba(255,255,255,.2);padding:26px 28px;display:flex;gap:22px;align-items:flex-start">
+    <div style="flex:none;width:44px;height:44px;border-radius:12px;border:4px solid rgba(245,242,251,.6);position:relative"><div class="tick" style="position:absolute;inset:-4px;border-radius:12px;background:${VIOLET};display:flex;align-items:center;justify-content:center;opacity:0">${check(34, '#fff')}</div></div>
+    <div class="ui" style="font-size:26px;line-height:1.36">Je comprends que ce résultat n’a aucune valeur auprès de PSA, PCA, CGC ou d’une autre société de gradation</div></div>
+  <div class="go" style="position:absolute;left:44px;right:44px;top:560px;height:96px;border-radius:48px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center"><span class="ui" style="font-size:32px;color:rgba(245,242,251,.45)">Confirmer et lancer</span></div>`;
+
+// Scene 3: the analysis (drawn): the arc from 1 to 10 and its swinging band, the recto, four sections.
+const ARC_R = 230, ACX = 380, ACY = 300;
+const arcPt = (v, r = ARC_R) => { const a = Math.PI * (1 - (v - 1) / 9); return [ACX + r * Math.cos(a), ACY - r * Math.sin(a)]; };
+const arcPath = (v0, v1, r = ARC_R) => { const [x0, y0] = arcPt(v0, r), [x1, y1] = arcPt(v1, r); return `M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`; };
+// The app's own step labels (ANALYSIS_STEPS in AnalyseView.js), the last one left out (it names the range with a word our posts never use).
+const STEPS = [[12, 'Qualité des photos'], [34, 'Centrage'], [58, 'Coins et bords'], [80, 'Plis et taches']];
+const QUAL = [['Centrage', '#2FAE7A', 'Net'], ['Coins', '#E9B824', 'Léger'], ['Bords', '#2FAE7A', 'Net'], ['Surface', '#2FAE7A', 'Net']];
+const analyse = (t0) => `<svg style="position:absolute;left:0;top:0" width="760" height="380" viewBox="0 0 760 380">
+    <path d="${arcPath(1, 10)}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="34" stroke-linecap="round"/>
+    ${Array.from({ length: 10 }, (_, i) => { const [x0, y0] = arcPt(i + 1, ARC_R - 30), [x1, y1] = arcPt(i + 1, ARC_R - 46); return `<line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="rgba(245,242,251,.45)" stroke-width="4" stroke-linecap="round"/>`; }).join('')}
+    <path class="band" data-t0="${t0}" d="${arcPath(1, 2)}" fill="none" stroke="${C}" stroke-width="34" stroke-linecap="round"/>
+    <text x="${ACX - ARC_R - 4}" y="${ACY + 46}" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="28" fill="rgba(245,242,251,.6)">1</text>
+    <text x="${ACX + ARC_R + 4}" y="${ACY + 46}" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="28" fill="rgba(245,242,251,.6)">10</text>
+    <g class="bornes" style="opacity:0">${[8, 9].map((v) => { const [x, y] = arcPt(v, ARC_R + 46); return `<text x="${x.toFixed(1)}" y="${(y + 10).toFixed(1)}" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="36" fill="${C}">${v}</text>`; }).join('')}</g></svg>
+  ${img(RECTO, 300, 150, 160, 233)}
+  <div class="ui pct" data-t0="${t0}" style="position:absolute;left:0;right:0;top:410px;text-align:center;font-size:30px">Qualité des photos · 0 %</div>
+  <div style="position:absolute;left:40px;right:40px;top:476px;display:grid;grid-template-columns:1fr 1fr;gap:18px">${QUAL.map(([n, c, q], i) => `<div class="tile" data-i="${i}" data-c="${c}" style="height:104px;border-radius:22px;border:3px solid rgba(196,181,253,.4);background:rgba(196,181,253,.1);padding:16px 22px;box-sizing:border-box">
+    <div class="ui" style="font-size:27px">${n}</div><div class="ui q" style="font-size:22px;color:${C}">mesuré</div><div class="ui q2" style="font-size:22px;color:${c};display:none">${q}</div></div>`).join('')}</div>
+  <div style="position:absolute;left:0;right:0;top:730px;text-align:center;font-family:Poppins;font-size:20px;color:rgba(245,242,251,.6)">Tes photos restent privées et ne servent qu’à cette analyse.</div>`;
+
+// Scene 4: the bulletin (drawn).
+const round = (n, leg, fill, lock = false) => `<div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div style="position:relative;width:96px;height:96px;border-radius:50%;background:${fill};border:${lock ? '4px solid rgba(255,255,255,.25)' : 'none'};box-sizing:border-box;display:flex;align-items:center;justify-content:center"><span class="h" style="font-size:44px;color:${lock ? 'rgba(245,242,251,.35)' : '#fff'}">${n}</span>${lock ? `<div style="position:absolute;right:-8px;bottom:-6px;width:40px;height:40px;border-radius:50%;background:${AMB};display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="#1A1225"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#1A1225" stroke-width="2.6"/></svg></div>` : ''}</div><span class="ui" style="font-size:22px;color:${lock ? '#B07A0A' : '#6B6380'}">${leg}</span></div>`;
+const bulletin = `<div style="position:absolute;left:36px;right:36px;top:34px;bottom:34px;border-radius:28px;background:#F7F4FC;color:${DARK}">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:26px 30px 0"><span class="lab" style="font-size:19px;letter-spacing:3px;color:#6B6380">PRÉ-ESTIMATION D’ÉTAT</span><span style="font-family:Outfit;font-weight:800;font-size:28px;color:${DARK}">boost<span style="background:linear-gradient(90deg,#FF4FA0,#8B3DFF,#3AA9FF);-webkit-background-clip:text;color:transparent">Z</span></span></div>
+    <div style="text-align:center;margin-top:14px"><span class="h" style="font-size:76px;color:${DARK}">Jusqu’à </span><span class="h" style="font-size:76px;background:linear-gradient(90deg,#FF4FA0,#8B3DFF,#3AA9FF);-webkit-background-clip:text;color:transparent">9</span></div>
+    <div style="display:flex;justify-content:center;gap:44px;margin-top:12px">${round(8, 'au moins', VIOLET)}${round(9, 'au mieux', VIOLET)}<div style="filter:none">${round(10, 'bloqué', '#E6E1EF', true).replace(/rgba\(245,242,251,\.35\)/, '#A9A3B8')}</div></div>
+    <div class="ui" style="text-align:center;font-size:27px;color:#B07A0A;margin-top:12px">Les coins empêchent le 10</div>
+    <div class="lab" style="margin:20px 30px 0;font-size:18px;letter-spacing:3px;color:#6B6380">DÉTAIL PAR FACE</div>
+    <div style="display:flex;gap:18px;margin:12px 30px 0">${[['Recto', '1 repère'], ['Verso', 'Aucun repère']].map(([f, r]) => `<div style="flex:1;border-radius:16px;background:#EDE8F5;padding:14px 20px"><div class="ui" style="font-size:24px">${f}</div><div style="font-family:Poppins;font-size:19px;color:#6B6380">${r}</div></div>`).join('')}</div>
+    <div style="position:absolute;left:30px;right:30px;bottom:20px;display:flex;align-items:center;gap:20px"><div style="flex:1;font-family:Poppins;font-size:18px;line-height:1.35;color:#6B6380">Estimation indicative, sans valeur auprès de PSA, PCA, CGC ou d’une autre société de gradation.</div>
+      <div style="flex:none;border:4px solid ${VIOLET};border-radius:10px;padding:6px 12px;transform:rotate(-6deg)"><span class="lab" style="font-size:18px;letter-spacing:2px;color:${VIOLET}">NON OFFICIEL</span></div></div></div>`;
+
+reel(`${ghosts([[930, 330, 80, 6], [40, 1585, 56, -8]])}
+  ${reelPath('M-20 1860 C160 1810 300 1905 520 1868 S860 1800 1100 1838')}
+  <div class="abs lab" ${A(.2, END - .4, 0, 'rise')} style="left:70px;top:150px;font-size:26px;letter-spacing:6px;color:${C}">BOOSTZ · FONCTION À LA LOUPE · LA PRÉ-ESTIMATION</div>
+
+  ${title(`Le recto,<br><span style="color:${C}">puis le verso.</span>`, .3, T1 - .2, 104)}
+  ${screen(70, 520, 540, 900, photos(1.0), .6, T1 - .2, -1.5)}
+  ${FAN.map((s, i) => `<div class="abs" ${A(1.4 + i * .25, T1 - .2, [-6, 2, 8][i])} style="left:${650 + i * 95}px;top:${600 + i * 40}px;width:200px;height:280px;border:6px solid ${INK};border-radius:14px;overflow:hidden;box-shadow:10px 10px 0 ${SHADOW};z-index:${5 + i}"><img src="${s}" style="width:100%;height:100%;object-fit:cover;display:block"></div>`).join('')}
+  ${st(650, 1010, 380, 250, `<div class="ui" style="padding:28px 30px 0;font-size:28px;line-height:1.3;color:${DARK}"><div class="h" style="font-size:38px;margin-bottom:6px">Deux photos</div>la face et le dos de ta&nbsp;carte.</div>`, { fill: C, r: 2, z: 8, attrs: A(2.2, T1 - .2, 2) })}
+  ${line(1470, 'Chaque photo est vérifiée dès que tu l’ajoutes&nbsp;:<br>floue, de biais, cachée par un reflet&nbsp;? <b style="color:' + C + '">À reprendre.</b>', 2.8, T1 - .2, 32)}
+
+  ${title(`Tu coches<br><span style="color:${C}">la case.</span>`, T1 + .1, T2 - .2)}
+  ${screen(110, 520, 860, 720, confirm(T1 + 1.9), T1 + .5, T2 - .2, 1)}
+  ${line(1290, 'Sans elle, rien ne se lance.<br>Et <b style="color:' + C + '">rien n’est décompté</b> si l’analyse échoue.', T1 + 2.4, T2 - .2, 34)}
+
+  ${title(`L’arc<br><span style="color:${C}">de 1 à 10.</span>`, T2 + .1, T3 - .2)}
+  ${screen(140, 520, 800, 820, analyse(T2 + .5), T2 + .5, T3 - .2, -1)}
+  ${line(1390, 'Centrage au dixième de millimètre, coins, bords,<br>plis et taches&nbsp;: <b style="color:' + C + '">de la mesure d’image.</b>', T2 + 1.2, T3 - .2, 32)}
+
+  ${title(`Ton<br><span style="color:${C}">bulletin.</span>`, T3 + .1, T4 - .2)}
+  ${screen(110, 520, 860, 720, bulletin, T3 + .5, T4 - .2, 1)}
+  ${line(1290, 'Le critère le plus faible décide&nbsp;: trois critères<br>parfaits ne rattrapent pas <b style="color:' + C + '">un coin abîmé.</b>', T3 + 1.4, T4 - .2, 34)}
+
+  ${title(`Une estimation,<br><span style="color:${C}">pas une gradation.</span>`, T4 + .1, END - .4, 92)}
+  ${st(70, 540, 940, 220, `<div class="ui" style="padding:40px 46px 0;font-size:37px;line-height:1.34;color:${DARK}">Aucune valeur auprès de PSA, PCA ou CGC&nbsp;:<br><b>seul un vrai envoi en gradation fait&nbsp;foi.</b></div>`, { fill: SUN, r: -1.5, z: 5, attrs: A(T4 + .5, END - .4, -1.5) })}
+  <div class="abs" ${A(T4 + 1.1, END - .4, 1)} style="left:120px;top:900px;width:840px;height:110px;z-index:5">${btn(0, 0, 840, 110, 'Valider et mettre à jour l’état', '#0E0B18', INK, 36, '#FF4FA0').replace('position:absolute;left:0px;top:0px;', 'position:absolute;left:0;top:0;')}</div>
+  ${line(1050, 'Le bulletin propose l’état de ta carte&nbsp;: tu valides,<br>et ta vitrine est à jour.', T4 + 1.5, END - .4, 32)}
+  ${line(1240, '<b style="color:' + C + '">3 pré-estimations</b> tous les 30&nbsp;jours sans le Pass,<br><b style="color:' + C + '">15</b> avec le Pass BoostZ.', T4 + 2.1, END - .4, 36)}
+
+  ${label(484, DESSIN, .6, T4 - .2)}
+  ${SRC('Fonctionnement d’après le code et l’aide de l’appli BoostZ. Écrans dessinés d’après l’appli, valeurs d’exemple. ©&nbsp;Pokémon / Nintendo / Creatures / GAME&nbsp;FREAK · ©&nbsp;Wizards of the Coast · ©&nbsp;Disney&nbsp;/&nbsp;Ravensburger.', .2, END - .4)}
+
+  <div class="abs" ${A(END - .4, null, 0, 'fade')} style="left:0;top:0;width:1080px;height:1920px;background:#131020;z-index:20"></div>
+  <div class="abs h" ${A(END - .1, null, 0, 'rise')} style="left:0;top:480px;width:1080px;text-align:center;font-size:88px;z-index:21">Tu pré-estimes laquelle<br><span style="color:${C}">en premier&nbsp;?</span></div>
+  <div class="abs" ${A(END + .4, null, 0, 'rise')} style="left:0;top:0;width:1080px;height:1920px;z-index:21">${closing(820)}</div>`, END + 4);
+
+// Deterministic in t: the recto/verso switch, the box that ticks, the swinging band that settles on
+// the example range (8 to 9) at the result, and the sections taking their colour.
+const baseRender = window.render;
+window.render = (t) => {
+  baseRender(t);
+  document.querySelectorAll('.face').forEach((el) => { const k = clamp((t - +el.dataset.t0 - 2.0) / .35);
+    el.querySelector('.f0').style.opacity = 1 - k; el.querySelector('.f1').style.opacity = k; });
+  document.querySelectorAll('.cbox').forEach((el) => { const k = clamp((t - +el.dataset.t0) / .25);
+    el.querySelector('.tick').style.opacity = k; el.style.borderColor = k > .5 ? VSOFT : 'rgba(255,255,255,.2)';
+    const go = el.parentNode.querySelector('.go'); go.style.background = k > .5 ? 'linear-gradient(90deg,#FF4FA0,#8B3DFF)' : 'rgba(255,255,255,.12)'; go.firstChild.style.color = k > .5 ? '#fff' : 'rgba(245,242,251,.45)'; });
+  document.querySelectorAll('.band').forEach((el) => { const lt = t - +el.dataset.t0, RES = 2.6;
+    let a, b;
+    if (lt < RES) { const c = 5.5 - 4 * Math.cos(lt * 2.6); a = c - .5; b = c + .5; }
+    else { const k = out3((lt - RES) / .6), c0 = 5.5 - 4 * Math.cos(RES * 2.6); a = c0 - .5 + (8 - (c0 - .5)) * k; b = c0 + .5 + (9 - (c0 + .5)) * k; }
+    el.setAttribute('d', arcPath(Math.max(1, a), Math.min(10, b)));
+    const svg = el.ownerSVGElement; svg.querySelector('.bornes').style.opacity = clamp((lt - RES - .4) / .3);
+    const pct = svg.parentNode.querySelector('.pct'); const pc = lt < RES ? Math.min(99, Math.max(0, Math.round(lt / RES * 100))) : 100; const step = STEPS.find((s) => pc < s[0]); pct.textContent = step ? `${step[1]} · ${pc} %` : '100 %';
+    svg.parentNode.querySelectorAll('.tile').forEach((tile) => { const done = lt > RES + .1 + +tile.dataset.i * .12;
+      tile.style.borderColor = done ? tile.dataset.c : 'rgba(196,181,253,.4)'; tile.style.background = done ? tile.dataset.c + '22' : 'rgba(196,181,253,.1)';
+      tile.querySelector('.q').style.display = done ? 'none' : 'block'; tile.querySelector('.q2').style.display = done ? 'block' : 'none'; }); });
+};
+window.render(0);
+</script></body></html>

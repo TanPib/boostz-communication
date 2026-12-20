@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ histoire Elsa enchantée</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// "L'histoire d'une carte" (type 22), thu. 03/06/2027 10:00: Elsa, Esprit de l'hiver, the enchanted
+// card of the Premier Chapitre (The First Chapter, set 1), 207/204. Copied from histoire-black-lotus.html
+// (22/12/2026), the latest carousel of the type. Facts checked on 20/12/2026:
+// - Release: 18/08/2023 in specialist stores, 01/09/2023 in mass retail (StarCityGames, Hipsters of the
+//   Coast; French sites play-in.com and the French press give the same two dates for France).
+// - The set: 204 cards plus 12 enchanted numbered 205 to 216 (the app's catalogue, CatalogCard of the
+//   set « Premier Chapitre »: 204 numbered cards up to 204, 12 « Enchantée » 205 to 216).
+// - The card (Ravensburger's French text, in the app's catalogue): Personnage, Améthyste, 8 encres,
+//   Floodborn • Héros • Reine • Mage, Alter 6, « GEL INTENSE Lorsque vous jouez ce personnage,
+//   choisissez jusqu'à 2 personnages et épuisez-les. Ils ne peuvent pas être redressés au début de leur
+//   prochain tour. »; the regular one is the légendaire 42/204; both illustrated by Matthew Robert Davies
+//   (catalogue attributes, printed on both scans). Reprinted as a légendaire in Fabuleux (43/204).
+// - Enchanted: « alternate artwork », « alternate art and foiling », a new rarity symbol and a collector
+//   number over 204 (disneylorcana.com, « Enchanted reveal », 2023).
+// - Pull rate: Ravensburger publishes none; players' estimates range from about 1 in 70 to 1 in 100
+//   boosters (NerdSnack, CardGamer, Dexerto, read 20/12/2026).
+// - September 2023: TCGplayer market price 697,92 $, median listing 997 $, the highest of the
+//   enchanted cards (WDWNT, « Holofoil Elsa card sells for over $1,000 », September 2023; Comicbook.com
+//   relays an average sale of about 710 $). Shown in dollars, as published (before the ECB file).
+// - Today: the app's cotes (CardPrice lorcana, language '', source tcgcsv = TCGplayer, English
+//   edition), updated 20/12/2026: Elsa enchantée 207 (product 510153) 886,73 $ = 828,41 €; Mickey,
+//   Sorcier renégat 208 (510154, the set's second card) 359,12 $ = 335,50 €; Elsa légendaire 42,
+//   normal 2,93 $ = 2,74 €; ECB rate of 18/12/2026 (0,93423), the app's own valueEur matches.
+// Images: Ravensburger's official French scans (1468 x 2048), the catalogue's image URLs.
+window.PUB = '2027-06-03';
+const G = 'lorcana', GC = GAMES.lorcana[1];
+const SUB = 'L’histoire d’une carte';
+const IMG = 'assets/zm-lor-elsa-tfc-207-fr.jpg', LEG = 'assets/he-elsa-tfc-042-fr.jpg', MICKEY = 'assets/he-mickey-sorcier-tfc-208-fr.jpg';
+const CR = '©&nbsp;Disney · Ravensburger.';
+// The ECB rate of 18/12 is in donnees/change/usd-eur.json but not yet in change-donnees.js.
+if (!window.CHANGE.taux['2026-12-18']) window.CHANGE.taux['2026-12-18'] = 0.93423;
+const DAY = '2026-12-18';
+const [rateDay, rate] = tauxDu(DAY);
+const ELSA_USD = 886.73, MICKEY_USD = 359.12, LEG_USD = 2.93;
+const elsaEur = eurDu(ELSA_USD, DAY), mickeyEur = eurDu(MICKEY_USD, DAY), legEur = eurDu(LEG_USD, DAY);
+const frDate = (d) => d.split('-').reverse().join('/');
+const rateFr = String(rate).replace('.', ',');
+
+carousel([
+  ['1-couverture', `${ghosts([[100, 440, 80, -6], [900, 460, 80, 8]])}${track(0, 1170, .4)}${head('L’HISTOIRE D’UNE CARTE', G, 'Elsa enchantée')}
+    ${card(IMG, 330, 175, 420, -4, 3, { h: 586 })}
+    <div class="abs h" style="left:0;top:820px;width:1080px;text-align:center;font-size:88px">La première reine<br><span style="color:${GC}">de Lorcana.</span></div>
+    <div class="abs mut" style="left:90px;right:90px;top:1045px;text-align:center;font-weight:600;font-size:34px;line-height:1.3">L’Elsa enchantée du Premier Chapitre,<br>la carte que tout le monde voulait.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ['2-origine', `${track(1, 1180, .3)}${head('2023', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:92px">Née avec<br><span style="color:${GC}">le jeu.</span></div>
+    <div class="abs ui" style="left:70px;right:70px;top:420px;font-size:38px;line-height:1.4">Le 18 août 2023, Disney Lorcana arrive dans les boutiques spécialisées avec son tout premier set, le <b>Premier Chapitre</b>. Les grandes surfaces suivent le 1<sup>er</sup>&nbsp;septembre.</div>
+    ${[['18/08', 'la sortie<br>en boutique'], ['204', 'cartes dans<br>le set'], ['+ 12', 'enchantées,<br>de 205 à 216']].map(([n, k], i) =>
+      st(70 + i * 320, 720, 300, 260, `<div style="padding:30px 32px"><div class="h" style="font-size:92px;color:${[GC, '#F5F2FB', DONE][i]};white-space:nowrap">${n}</div><div class="ui" style="font-size:28px;line-height:1.2;margin-top:6px">${k}</div></div>`, { r: [-3, 2, -2][i], z: 3 })).join('')}
+    <div class="abs mut" style="left:70px;right:70px;top:1035px;font-weight:600;font-size:28px;text-align:center">Douze cartes du set y reviennent en version enchantée.<br>Parmi elles, Elsa.</div>
+    ${src('Sources : StarCityGames, Hipsters of the Coast (dates de sortie), catalogue de l’appli BoostZ (liste du set), relevé le 20/12/2026.')}`],
+  ['3-deux-elsa', `${track(2, 1185, .2)}${head('LA CARTE', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:84px">Une Elsa,<br><span style="color:${GC}">deux raretés.</span></div>
+    ${card(LEG, 90, 410, 330, -3, 3, { h: 460 })}${card(IMG, 470, 400, 340, 3, 4, { h: 474 })}
+    <div class="abs lab" style="left:90px;top:900px;width:330px;text-align:center;font-size:22px;color:${VSOFT}">LÉGENDAIRE · 42/204</div>
+    <div class="abs lab" style="left:470px;top:900px;width:340px;text-align:center;font-size:22px;color:${GC}">ENCHANTÉE · 207/204</div>
+    <div class="abs ui" style="left:840px;top:430px;width:180px;font-size:28px;line-height:1.3">8&nbsp;encres<br>Améthyste<br><span style="color:${GC}">Gel intense</span></div>
+    <div class="abs ui" style="left:70px;right:70px;top:960px;font-size:31px;line-height:1.36">Quand on la joue, elle épuise jusqu’à deux personnages, qui ne se redressent pas au début de leur prochain tour. Les deux versions sont peintes par Matthew&nbsp;Robert&nbsp;Davies.</div>
+    ${src('Texte : carte française (Ravensburger), catalogue de l’appli BoostZ. Images officielles Ravensburger, éditions françaises. ' + CR)}`],
+  ['4-enchantee', `${ghosts([[100, 1030, 70, -6], [910, 1030, 70, 8]])}${track(3, 1180, .3)}${head('L’ENCHANTÉE', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:92px">Plus rare<br><span style="color:${GC}">qu’une légendaire.</span></div>
+    <div class="abs ui" style="left:70px;right:70px;top:420px;font-size:38px;line-height:1.4">Une enchantée reprend une carte du set avec une autre illustration, une finition brillante, un symbole de rareté à elle et un numéro après la fin du set&nbsp;: <b>207 sur 204</b> pour Elsa.</div>
+    ${st(70, 720, 940, 270, `<div style="padding:36px 46px;color:${DARK}"><div class="lab" style="font-size:22px;letter-spacing:3px">LE SAVAIS-TU ?</div><div class="ui" style="font-size:35px;line-height:1.35;margin-top:14px">Ravensburger ne publie aucun taux de tirage. Les joueurs l’estiment entre une enchantée pour 70 boosters et une pour 100.</div></div>`, { fill: GC, r: -1.5, z: 3 })}
+    ${src('Sources : disneylorcana.com (annonce des cartes enchantées), NerdSnack, CardGamer, Dexerto (estimations des joueurs), relevé le 20/12/2026.')}`],
+  ['5-la-chase', `${track(4, 1198, .1)}${head('SEPTEMBRE 2023', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:88px">Dès sa sortie,<br><span style="color:${GC}">la plus chère.</span></div>
+    <div class="abs ui" style="left:70px;right:70px;top:420px;font-size:37px;line-height:1.4">Trois semaines après la sortie, aucune autre enchantée du set ne vaut autant. Les annonces flirtent déjà avec les 1&nbsp;000&nbsp;$.</div>
+    ${st(70, 660, 940, 160, `<div style="display:flex;align-items:center;justify-content:space-between;height:100%;padding:0 44px"><div><div class="lab" style="font-size:21px;color:${VSOFT}">8 SEPTEMBRE 2023 · TCGPLAYER</div><div class="ui" style="font-weight:600;font-size:27px;margin-top:6px;color:rgba(245,242,251,.85)">prix du marché</div></div><div class="h" style="font-size:72px;white-space:nowrap">${usd(697.92)}</div></div>`, { r: .6, z: 3 })}
+    ${st(70, 860, 940, 160, `<div style="display:flex;align-items:center;justify-content:space-between;height:100%;padding:0 44px;color:${DARK}"><div><div class="lab" style="font-size:21px">8 SEPTEMBRE 2023 · TCGPLAYER</div><div class="ui" style="font-size:27px;margin-top:6px">prix médian des annonces</div></div><div class="h" style="font-size:72px;white-space:nowrap">${usd(997)}</div></div>`, { fill: GC, r: -.8, z: 3 })}
+    <div class="abs mut" style="left:70px;right:70px;top:1062px;font-weight:600;font-size:28px;text-align:center">Montants en dollars, tels que publiés en 2023, version anglaise.</div>
+    ${src('Sources : WDWNT («&nbsp;Holofoil Elsa card sells for over $1,000&nbsp;», septembre 2023), Comicbook.com, relevé le 20/12/2026.')}`],
+  ['6-aujourdhui', `${track(5, 1198, .1)}${head('CE QU’ELLE VAUT', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:88px">Toujours<br><span style="color:${GC}">la reine du set.</span></div>
+    ${st(70, 410, 940, 210, `<div style="display:flex;align-items:center;gap:30px;height:100%;padding:0 40px;color:${DARK}"><div style="width:118px;height:165px;border-radius:8px;overflow:hidden;border:4px solid ${INK};flex:none"><img src="${IMG}" style="width:100%;height:100%;object-fit:cover;display:block"></div><div style="flex:1"><div class="lab" style="font-size:20px">ELSA · ENCHANTÉE 207</div><div class="ui" style="font-weight:600;font-size:24px;margin-top:6px">${usd(ELSA_USD)} · la plus chère du set</div></div><div class="h" style="font-size:76px;white-space:nowrap">${eur(elsaEur)}</div></div>`, { fill: GC, r: -1, z: 3 })}
+    ${st(70, 650, 940, 190, `<div style="display:flex;align-items:center;gap:30px;height:100%;padding:0 40px"><div style="width:104px;height:145px;border-radius:8px;overflow:hidden;border:4px solid ${INK};flex:none"><img src="${MICKEY}" style="width:100%;height:100%;object-fit:cover;display:block"></div><div style="flex:1"><div class="lab" style="font-size:20px;color:${VSOFT}">MICKEY · ENCHANTÉE 208</div><div class="ui" style="font-weight:600;font-size:24px;margin-top:6px;color:rgba(245,242,251,.85)">${usd(MICKEY_USD)} · la 2<sup>e</sup> du set</div></div><div class="h" style="font-size:62px;white-space:nowrap">${eur(mickeyEur)}</div></div>`, { r: .6, z: 3 })}
+    ${st(70, 870, 940, 190, `<div style="display:flex;align-items:center;gap:30px;height:100%;padding:0 40px"><div style="width:104px;height:145px;border-radius:8px;overflow:hidden;border:4px solid ${INK};flex:none"><img src="${LEG}" style="width:100%;height:100%;object-fit:cover;display:block"></div><div style="flex:1"><div class="lab" style="font-size:20px;color:${VSOFT}">ELSA · LÉGENDAIRE 42 · NORMALE</div><div class="ui" style="font-weight:600;font-size:24px;margin-top:6px;color:rgba(245,242,251,.85)">${usd(LEG_USD)} · 300 fois moins chère</div></div><div class="h" style="font-size:62px;white-space:nowrap">${eur(legEur)}</div></div>`, { r: -.5, z: 3 })}
+    ${src(`Cotes de l’appli BoostZ le 20/12/2026 (TCGplayer, éditions anglaises), en dollars convertis au taux BCE du ${frDate(rateDay)} (1&nbsp;$ = ${rateFr}&nbsp;€). Images officielles Ravensburger. ${CR}`)}`],
+  ['7-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(6, 1200, .6)}${head('SUR BOOSTZ', G, SUB)}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:96px">Et toi, tu l’as déjà<br><span style="color:${GC}">sortie d’un booster ?</span></div>
+    ${back(G, 330, 470, 180, -8, 2)}${back(G, 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>
