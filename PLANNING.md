@@ -4,6 +4,8 @@
 
 ## À reprendre
 
+- **TikTok, rattrapage des carrousels** (20/12/2026) : les carrousels TikTok programmés en photo à finir dans l'appli (`autoPublish: false`) ne sont pas partis du 25/11 au 20/12. Tous les carrousels TikTok encore programmés sont devenus des vidéos diaporama automatiques (24 posts), et 5 rattrapages partent sur TikTok seul à 13 h : Smogo (22/12, 477516027), Star Wars × Magic (23/12, 477516364), raretés Lorcana (24/12, 477516383), Pride and Soul (25/12, 477516694), mur des prix SWU (26/12, 477516706). Restent absents de TikTok, chiffres périmés : radar des scellés (25/11), cotes qui bougent n° 2 (01/12), un mois après Règne Delta (06/12), sortie FB12 (18/12). Tyler est deux fois sur TikTok (03/11 et 06/11) : TanPib peut en retirer un.
+
 - **Coffret Saint-Valentin Pokémon** : annoncé le 15/01/2027 aux États-Unis (ICv2, 30/10), pas le 27/01. Le Reel du 26/01 « Demain : le coffret Saint-Valentin » est à repenser (date française à chercher), relevé le 16/12/2026 par l'agenda de janvier.
 
 - **Reel « Estime l'état de tes cartes » du 08/04/2027** (`gabarits/fonction-etat-reel.html`, son accroche, sa story) : à refaire dès que le nouveau parcours de l'appli (code du 29/10/2026) est en production. Il montre encore une « Note estimée 9,5 », les sous-notes par critère et « 3 analyses offertes », et sa couverture « PSA 10 ou pas ? » suggère une prédiction PSA. Le nouveau : pré-estimation recto et verso, bulletin « Jusqu'à 9 » sur un arc de 1 à 10, la case « aucune valeur auprès de PSA, PCA, CGC… », « Valider et mettre à jour l'état » ; 3 pré-estimations par 30 jours glissants sans Pass, 15 avec. Demander à TanPib des captures du nouveau parcours.
