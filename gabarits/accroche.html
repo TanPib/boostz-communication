@@ -79,6 +79,12 @@ const HOOKS = {
     ${kick('LE CLASSEUR À THÈME', '#BFD3E6')}${big(380, 'Page <span style="color:#BFD3E6">Les chevaliers</span>', 104)}<div class="abs mut pop" style="left:0;top:640px;width:1080px;text-align:center;font-weight:600;font-size:40px">9 cartes en armure, 4 jeux.</div>
     ${card('assets/ch-mg-chevaliere-grace-dom-23.png', 120, 840, 330, -9, 2, { h: 461, attrs: 'data-pop="1.06"' })}${card('assets/ch-lo-arthur-jouteur-set14-193.jpg', 630, 840, 330, 9, 2, { h: 460, attrs: 'data-pop="1.06"' })}
     ${card('assets/ch-yg-kingsknight-dpyg-fr.png', 360, 780, 360, -1, 3, { h: 528, attrs: 'data-pop="1.08"' })}${mark}`,
+  // Le classeur à thème, page La nuit étoilée (08/06/2027, 18:00, classeur-nuit-reel.html): the Reel's
+  // own night-blue ground, no icon; La Deuxième Étoile sur la Droite in front of Cresselia and Mickey.
+  'classeur-nuit': `<svg class="abs" width="1080" height="1920" style="left:0;top:0"><defs><linearGradient id="clnubg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1036"/><stop offset=".55" stop-color="#131020"/><stop offset="1" stop-color="#0D1233"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#clnubg)"/></svg>
+    ${kick('LE CLASSEUR À THÈME', '#F5E6A8')}${big(380, 'Page <span style="color:#F5E6A8">La nuit étoilée</span>', 96)}<div class="abs mut pop" style="left:0;top:640px;width:1080px;text-align:center;font-weight:600;font-size:40px">9 cartes sous la lune, 4 jeux.</div>
+    ${card('assets/nu-pk-cresselia-30th-074.png', 120, 840, 330, -9, 2, { h: 454, attrs: 'data-pop="1.06"' })}${card('assets/nu-lo-mickey-veilleur-set6-187.jpg', 630, 840, 330, 9, 2, { h: 460, attrs: 'data-pop="1.06"' })}
+    ${card('assets/nu-lo-deuxieme-etoile-set4-210.jpg', 360, 780, 360, -1, 3, { h: 502, attrs: 'data-pop="1.08"' })}${mark}`,
   // Le classeur à thème, page La mer (25/05/2027, 10:00, classeur-mer-reel.html): the Reel's own
   // deep-sea ground, no icon; Ariel in front of Lokhlass and Shirahoshi.
   'classeur-mer': `<svg class="abs" width="1080" height="1920" style="left:0;top:0"><defs><linearGradient id="clmebg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0C2A44"/><stop offset=".52" stop-color="#131020"/><stop offset="1" stop-color="#0A2238"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#clmebg)"/></svg>
@@ -168,6 +174,13 @@ const HOOKS = {
     <div class="abs pop" style="left:445px;top:1120px;width:190px;height:190px;border-radius:50%;background:${SUN};border:7px solid ${INK};box-shadow:12px 12px 0 ${SHADOW};display:flex;align-items:center;justify-content:center;z-index:6"><span class="h" style="font-size:130px;color:${DARK}">?</span></div>
     ${price(240, 1350, 600, '8 questions', SUN, -3, 76)}
     <div class="abs mut" style="left:0;top:1560px;width:1080px;text-align:center;font-weight:600;font-size:34px">Une règle par jeu</div>`,
+  // Le quiz Pokémon n° 2 (13/06/2027, 18:00, quiz-pokemon-2-reel.html): three of its five cards, each
+  // with its answer masked as in the quiz (Mackogneur's pre-evolution, Ronflex's weight, Métamorph's number).
+  'quiz-pokemon-2': `${kick('LE QUIZ TCG · POKÉMON', GAMES.pokemon[1])}${big(330, 'Tu connais vraiment<br><span style="color:' + GAMES.pokemon[1] + '">tes Pokémon ?</span>', 100)}
+    ${[['068', 70, 720, 340, -9, 3, [[1.5, 5.4, 16.5, 11.8, 22], [19, 8.7, 28.5, 3, 12]]], ['132', 670, 720, 340, 9, 3, [[22.6, 47.4, 9.2, 3.2, 12], [16, 94, 12, 3.8, 12]]], ['143', 360, 680, 360, 0, 4, [[61.8, 47.4, 16.4, 3.2, 12]]]].map(([n, x, y, w, r, z, ms]) => card(`assets/qz2-sv035-${n}.png`, x, y, w, r, z, { h: Math.round(w * 825 / 600), over: ms.map((m) => `<div style="position:absolute;left:${m[0]}%;top:${m[1]}%;width:${m[2]}%;height:${m[3]}%;background:${DARK};border:3px solid ${GAMES.pokemon[1]};border-radius:6px;display:flex;align-items:center;justify-content:center"><span class="h" style="font-size:${m[4]}px;color:${GAMES.pokemon[1]}">?</span></div>`).join('') })).join('')}
+    <div class="abs pop" style="left:445px;top:1120px;width:190px;height:190px;border-radius:50%;background:${GAMES.pokemon[1]};border:7px solid ${INK};box-shadow:12px 12px 0 ${SHADOW};display:flex;align-items:center;justify-content:center;z-index:6"><span class="h" style="font-size:130px;color:${DARK}">?</span></div>
+    ${price(240, 1350, 600, '5 questions', GAMES.pokemon[1], -3, 76)}
+    <div class="abs mut" style="left:0;top:1560px;width:1080px;text-align:center;font-weight:600;font-size:34px">Les Pokémon des cartes</div>`,
   // Le quiz Star Wars Unlimited n° 2 (27/05/2027, 18:00, quiz-swu-2-reel.html): three of its five cards,
   // Han's name masked as in the quiz (it is question 1's answer); never the rancor or the TIE (their answers are printed).
   'quiz-swu-2': `${kick('LE QUIZ TCG · STAR WARS UNLIMITED', GAMES.starwarsunlimited[1])}${big(330, 'Tu connais vraiment<br><span style="color:' + GAMES.starwarsunlimited[1] + '">la saga ?</span>', 100)}
@@ -249,6 +262,12 @@ const HOOKS = {
     ${card('assets/ci-beud.png', 110, 760, 330, -9, 2, { h: 482, attrs: 'data-pop="1.06"' })}${card('assets/ci-act.png', 640, 760, 330, 9, 2, { h: 482, attrs: 'data-pop="1.06"' })}
     ${card('assets/ci-oepd.png', 345, 700, 390, -1, 3, { h: 573, attrs: 'data-pop="1.08"' })}
     ${price(240, 1300, 600, 'Fusion ou Lien&nbsp;?', GAMES.yugioh[1], -3, 72)}${mark}`,
+  // Choisis ton combattant, Warcraft (12/06/2027, 18:00, combattant-races-wow-reel.html): three of the
+  // eight Heroes of Azeroth heroes (Moonshadow 6/361, Radak Doombringer 13/361, Timmo Shadestep 7/361).
+  'combattant-races-wow': `${kick('CHOISIS TA RACE · WARCRAFT', GAMES.wow[1])}${big(350, 'Huit races.<br><span style="color:' + GAMES.wow[1] + '">Tu joues laquelle&nbsp;?</span>', 100)}
+    ${card('assets/pano-wow-hoa-6.png', 110, 760, 330, -9, 2, { h: 460, attrs: 'data-pop="1.06"' })}${card('assets/pano-wow-hoa-7.png', 640, 760, 330, 9, 2, { h: 460, attrs: 'data-pop="1.06"' })}
+    ${card('assets/pano-wow-hoa-13.png', 345, 700, 390, -1, 3, { h: 544, attrs: 'data-pop="1.08"' })}
+    ${price(240, 1300, 600, 'Orc ou gnome&nbsp;?', GAMES.wow[1], -3, 66)}${mark}`,
   // Choisis ton combattant, Warcraft (07/05/2027, 18:00, combattant-classes-wow-reel.html): three of the
   // nine Timewalkers heroes (Anduin Lothar 1/30, Uther 10/30, Queen Azshara 27/30).
   'combattant-classes-wow': `${kick('CHOISIS TA CLASSE · WARCRAFT', GAMES.wow[1])}${big(350, 'Neuf classes.<br><span style="color:' + GAMES.wow[1] + '">Tu joues laquelle&nbsp;?</span>', 100)}
@@ -383,6 +402,21 @@ const HOOKS = {
     <div class="abs" data-pop="1.06" style="left:720px;top:1050px;width:210px;height:289px;transform:rotate(5deg);overflow:hidden;border:7px solid ${INK};border-radius:22px;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box"><img src="assets/ced-dos-mtgwiki.jpg" style="width:100%;height:100%;display:block"></div>
     <div class="abs" style="left:600px;top:1395px;width:450px;text-align:center;font-family:Exo;font-size:24px;color:rgba(255,255,255,.6)">Son dos</div>
     <div class="abs" style="left:70px;right:70px;top:1470px;text-align:center"><div class="h" style="font-size:52px">La Collectors’ Edition de 1993,</div><div class="h" style="font-size:52px;color:${GAMES.magic[1]};margin-top:6px">et ce qu’elle vaut aujourd’hui.</div></div>`,
+  // Repère la contrefaçon, les faux scellés Pokémon (18/06/2027, 18:00, contrefacon-coffrets-pokemon-reel.html):
+  // the Reel's opening, two real counterfeit Evolutions products photographed by Cardmarket.
+  'contrefacon-coffrets': `${kick('REPÈRE LA CONTREFAÇON · POKÉMON', GAMES.pokemon[1])}${big(350, 'Scellées…<br><span style="color:' + GAMES.pokemon[1] + '">et fausses.</span>', 92)}
+    <div class="abs" data-pop="1.06" style="left:70px;top:640px;width:940px;height:705px;transform:rotate(-2deg);overflow:hidden;border:8px solid #F2545B;border-radius:24px;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box"><img src="assets/cfc-cm-boxtin.jpg" style="width:100%;height:100%;display:block"></div>
+    ${price(240, 1290, 600, '5 signes à vérifier', GAMES.pokemon[1], -3, 72)}`,
+  // Erreurs d'impression, le Pikachu aux joues rouges (16/06/2027, 18:00, erreurs-pikachu-joues-rouges-reel.html):
+  // the Reel's opening, the 1st Edition red-cheeked print ringed (PriceCharting photo), the yellow one beside it.
+  'erreurs-pikachu': `${kick('ERREUR D’IMPRESSION · POKÉMON', GAMES.pokemon[1])}${big(350, 'Des joues rouges,<br><span style="color:' + GAMES.pokemon[1] + '">puis jaunes.</span>', 88)}
+    <div class="abs" data-pop="1.06" style="left:90px;top:600px;width:440px;height:614px;overflow:hidden;border:7px solid ${INK};border-radius:22px;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box"><img src="assets/epr-pc-rouge-1ed.jpg" style="width:100%;height:100%;display:block"></div>
+    ${errRing(350, 840, 37, 37, 0)}${st(570, 640, 420, 126, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:74px;letter-spacing:5px;color:${INK}">ERREUR&nbsp;?</div>`, { fill: ERR_RED, r: -6, z: 8, attrs: 'data-pop="1.1"' })}
+    <div class="abs ui pop" style="left:592px;top:830px;width:440px;font-size:40px;line-height:1.25">Joues rouges ici…</div>
+    <div class="abs ui pop" style="left:592px;top:910px;width:440px;font-size:44px;line-height:1.2;color:${GAMES.pokemon[1]}">…joues jaunes là&nbsp;!</div>
+    <div class="abs" data-pop="1.06" style="left:700px;top:1080px;width:200px;height:274px;overflow:hidden;border:7px solid ${INK};border-radius:22px;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box"><img src="assets/epr-pc-jaune-1ed.jpg" style="width:100%;height:100%;display:block"></div>
+    <div class="abs" style="left:592px;top:1390px;width:430px;text-align:center;font-family:Exo;font-size:24px;color:rgba(255,255,255,.6)">Joues jaunes</div>
+    <div class="abs" style="left:70px;right:70px;top:1470px;text-align:center"><div class="h" style="font-size:52px">Le Pikachu du Set de Base,</div><div class="h" style="font-size:52px;color:${GAMES.pokemon[1]};margin-top:6px">et ce que vaut la version rouge.</div></div>`,
   'erreurssansfoil': `${kick('ERREUR D’IMPRESSION · POKÉMON · MAGIC', SUN)}${big(350, 'Le holo,<br><span style="color:' + SUN + '">oublié à l’usine.</span>', 88)}
     <div class="abs" data-pop="1.06" style="left:90px;top:600px;width:440px;height:744px;overflow:hidden;border:7px solid ${INK};border-radius:22px;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box"><img src="assets/esf-cgc-charizard-bs2.jpg" style="width:100%;height:100%;display:block"></div>
     ${errRing(317, 957, 158, 60, 0)}${errStamp(570, 640, 400, 126, -6, 80)}
@@ -523,6 +557,14 @@ const HOOKS = {
     <img class="abs pop" src="assets/types-bonhommes-tournoi.png" style="left:0;top:820px;width:1080px">${mark}`,
   // Les types de collectionneurs, à la maison (29/05/2027, 18:00, collectionneurs-boites-reel.html):
   // the three characters drawn by the Reel's page (#bonhommes), the Reel's opening title.
+  // Les types de collectionneurs, vendre ou pas (20/06/2027, 18:00, collectionneurs-revendeur-reel.html):
+  // the three characters drawn by the Reel's page (#bonhommes), the Reel's opening title.
+  'typesrevendeur': `${kick('LES TYPES DE COLLECTIONNEURS · À VENDRE ?')}${big(360, 'Vendre, garder<br><span style="color:' + SUN + '">ou échanger ?</span>', 120)}
+    <img class="abs pop" src="assets/types-bonhommes-revendeur.png" style="left:0;top:820px;width:1080px">${mark}`,
+  // Les types de collectionneurs, soir de sortie (09/06/2027, 18:00, collectionneurs-sortie-reel.html):
+  // the three characters drawn by the Reel's page (#bonhommes), the Reel's opening title.
+  'typessortie': `${kick('LES TYPES DE COLLECTIONNEURS · LA SORTIE')}${big(360, 'Soir de sortie,<br><span style="color:' + SUN + '">tu es lequel ?</span>', 116)}
+    <img class="abs pop" src="assets/types-bonhommes-sortie.png" style="left:0;top:820px;width:1080px">${mark}`,
   'typesboites': `${kick('LES TYPES DE COLLECTIONNEURS · À LA MAISON')}${big(360, 'À la maison,<br><span style="color:' + SUN + '">tu es lequel ?</span>', 128)}
     <img class="abs pop" src="assets/types-bonhommes-boites.png" style="left:0;top:820px;width:1080px">${mark}`,
   // Pub BoostZ, les jeux arrêtés (18/05/2027, 18:00, pub-jeux-arretes-reel.html): the three
@@ -533,6 +575,13 @@ const HOOKS = {
     ${price(330, 1150, 420, '32,70 €', GAMES.wow[1], 3, 84)}
     <div class="abs mut" style="left:0;top:1370px;width:1080px;text-align:center;font-weight:600;font-size:34px">Prince Kael’thas Sunstrider · carte anglaise de 2008</div>
     <div class="abs" style="left:60px;right:60px;top:1428px;text-align:center;font-family:Exo;font-size:25px;color:rgba(255,255,255,.5)">Cote BoostZ du 17/12/2026&nbsp;: 35&nbsp;$ TCGplayer convertis au taux BCE du&nbsp;16/12</div>${mark}`,
+  // Fonction à la loupe, la pré-estimation (03/06/2027, 18:00, fonction-pre-estimation-reel.html):
+  // app-wide, brand violet; the Reel's recto (Mélofée-ex de Lilie, Aventures Ensemble 184, TCGdex French
+  // scan) and the app's own Pokémon card back as the verso, the example bulletin and its no-value line.
+  'fonctionpreestimation': `<div class="abs lab" style="left:0;top:290px;width:1080px;text-align:center;font-size:24px;letter-spacing:5px;color:${VSOFT}">BOOSTZ · FONCTION À LA LOUPE · LA PRÉ-ESTIMATION</div>${big(340, 'Le recto,<br><span style="color:' + VSOFT + '">puis le verso.</span>', 112)}
+    ${card('assets/nu-pk-melofee-lilie-sv09-184.png', 150, 650, 360, -6, 3, { h: 495, attrs: 'data-pop="1.06"' })}${card('assets/dos-pokemon.svg', 570, 650, 360, 6, 3, { h: 495, attrs: 'data-pop="1.06"' })}
+    ${price(290, 1180, 500, 'Jusqu’à 9', VSOFT, -2, 84)}
+    <div class="abs mut" style="left:90px;right:90px;top:1390px;text-align:center;font-weight:600;font-size:30px">Un exemple, sans valeur auprès de PSA, PCA ou&nbsp;CGC</div>${mark}`,
   // Fonction à la loupe, le scan (16/07/2027, 18:00, fonction-scan-reel.html): app-wide (TanPib,
   // 18/12/2026: never one TCG), brand violet; the Reel's Winnie l'Ourson (Fabuleux 227/204, French scan)
   // inside the viewfinder's four white corners, as the drawn viewfinder of the Reel.
@@ -623,6 +672,13 @@ const HOOKS = {
   // and the manga version (Bandai's official English image for the SEC, TCGplayer's for the manga, without
   // « SAMPLE »: control 18/12/2026), prices of the Reel (TCGplayer, 17/12/2026:
   // SEC market 4.12 $, manga lowest listing 2 175 $, ECB rate of 17/12).
+  // L'histoire d'une carte, les Carddass Dragon Ball (17/06/2027, 18:00, histoire-carddass-reel.html):
+  // Bandai's photos of a Goku prism and of the 1988 vending machine, and its price, 20 yens a card.
+  'histoire-carddass': `${kick('DRAGON BALL · L’HISTOIRE D’UNE CARTE', GAMES.dragonball[1])}${big(340, 'Avant les TCG,<br><span style="color:' + GAMES.dragonball[1] + '">les Carddass.</span>', 100)}
+    <div class="abs" data-pop="1.06" style="left:40px;top:710px;width:620px;height:436px;transform:rotate(-4deg);overflow:hidden;border:8px solid ${INK};border-radius:24px;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box"><img src="assets/hcd-dbo-2.jpg" style="position:absolute;left:-16px;top:-39.9px;width:654.6px;height:490.7px;max-width:none"></div>
+    <div class="abs" data-pop="1.06" style="left:710px;top:640px;width:310px;height:449px;transform:rotate(4deg);overflow:hidden;border:8px solid ${INK};border-radius:24px;box-shadow:14px 14px 0 ${SHADOW};z-index:5;background:#000;box-sizing:content-box"><img src="assets/hcd-dbo-3.jpg" style="position:absolute;left:-121.3px;top:0;width:552.6px;height:449.3px;max-width:none"></div>
+    ${price(300, 1260, 480, '1988 · 20 yens', GAMES.dragonball[1], -3, 72)}
+    <div class="abs" style="left:90px;right:90px;top:1490px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.5)">Photos&nbsp;: Bandai (Dragon Ball Official Site, 11/11/2021).</div>`,
   'histoire-shanks-op01': `${kick('ONE PIECE · L’HISTOIRE D’UNE CARTE', GAMES.onepiece[1])}${big(340, 'Même carte, même set.<br><span style="color:' + GAMES.onepiece[1] + '">Pas le même prix.</span>', 84)}
     ${card('assets/hso-shanks-op01-120-off.png', 120, 660, 390, -6, 3, { h: 545, attrs: 'data-pop="1.06"' })}${card('assets/hso-shanks-op01-manga-tcgp.jpg', 570, 680, 390, 6, 4, { h: 545, attrs: 'data-pop="1.06"' })}
     ${price(110, 1300, 380, '3,85 €', INK, -3, 76)}${price(510, 1300, 490, 'dès 2 030,62 €', GAMES.onepiece[1], 3, 62)}
@@ -682,6 +738,12 @@ const HOOKS = {
   'zoom-jinzo': `${kick('ZOOM MYSTÈRE · ÉPISODE 16', GAMES.yugioh[1])}${big(330, 'Tu la trouves<br><span style="color:' + GAMES.yugioh[1] + '">à quelle étape&nbsp;?</span>', 108)}
     <div class="abs pop" style="left:290px;top:630px;width:500px;height:721px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-2deg);background:#000"><img src="assets/zm-ygo-jinzo-sbc1-fr.png" style="position:absolute;left:-176px;top:-896px;width:1549px;height:2257px"></div>
     ${price(250, 1300, 580, 'Étape 1 · Légende', '#F5C93B', 3, 60)}`,
+  // Zoom mystère n° 18 (Lorcana, 11/06/2027, 18:00, zoom-mystere-iconique-reel.html): the Légende step of
+  // the Reel, same scan, zoom (4.0) and point (.82, .1), on a 500 px frame (inner 484 x 675); the swirls
+  // of the night sky and the edge of the bouquet only, no name, no cost, no text of the card.
+  'zoom-iconique': `${kick('ZOOM MYSTÈRE · ÉPISODE 18', GAMES.lorcana[1])}${big(330, 'Tu la trouves<br><span style="color:' + GAMES.lorcana[1] + '">à quelle étape&nbsp;?</span>', 108)}
+    <div class="abs pop" style="left:290px;top:630px;width:500px;height:691px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-2deg);background:#000"><img src="assets/zm-lor-cendrillon-242-fr.jpg" style="position:absolute;left:-1345px;top:0px;width:1936px;height:2700px"></div>
+    ${price(250, 1270, 580, 'Étape 1 · Légende', '#F5C93B', 3, 60)}`,
   // Zoom mystère n° 17 (Star Wars Unlimited, 02/06/2027, zoom-mystere-grogu-reel.html): the Légende step
   // of the Reel, same scan, zoom (3.3) and point (.15, .72), on an 860 px frame (inner 844 x 604); the dust
   // cloud and the edge of the robe only, no name, no text of the card.

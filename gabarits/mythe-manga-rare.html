@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ mythe ou réalité Manga Rare</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Mythe ou réalité", One Piece edition (fri. 11/06/2027, 10:00): « Les Manga Rare sont des
+// dessins inédits d'Eiichiro Oda ». One claim, copied from mythe-blizzard.html (02/06/2027).
+// Verdict: myth. It is Oda's line, but nothing is new: the background is made of panels of the
+// published manga, speech bubbles included, and the colour character in front is « an excerpt
+// of the original work » (Gamepedia: 「原作の一部を抜粋したキャラクターイラストの背景に原作漫画の
+// 名シーンが描かれている」, « コミパラ », nickname of the スーパーパラレル, the game's highest rarity;
+// torecamap: « 背景に原作漫画のコマが使われている »; SNKRDUNK: named after the manga scenes in
+// the background).
+// Proof read on the scans themselves:
+// - Portgas.D.Ace OP02-013 (Paramount War, SR★ manga): « THANK YOU... » « ...FOR LOVING ME!! »,
+//   Ace's last words to Luffy, chapter 574 (Escapist, Ranker; chapter 574 = anime episode 483).
+// - Gol.D.Roger OP09-118 (Emperors in the New World, SEC manga): « WE'LL CALL IT "LAUGH TALE." »,
+//   chapter 967 (ComicBook.com, as in the détail caché of 24/01).
+// Cards: Bandai's official visuals, printed « SAMPLE » by Bandai (Ace and Sabo 716 x 1000 via
+// TCGplayer, Roger and Law 600 x 838 from onepiece-cardgame.com). Not the Shanks OP01-120 of
+// 28/05, not the Luffy OP05-119 of 04/07, not the Nico Robin OP18-031.
+window.PUB = '2027-06-11';
+const G = 'onepiece', GC = GAMES.onepiece[1];
+const IMG = {
+  ace: ['assets/lxop-manga-ace-op02-013.jpg', 716 / 1000],
+  sabo: ['assets/lxop-manga-sabo-op04-083.jpg', 716 / 1000],
+  law: ['assets/lxop-manga-law-op05-069.jpg', 600 / 838],
+  roger: ['assets/mr-op09-118-roger-p2-off.png', 600 / 837],
+};
+const SAMPLE = 'Visuels officiels Bandai, marqués SAMPLE par Bandai. One&nbsp;Piece&nbsp;Card&nbsp;Game&nbsp;: © Eiichiro Oda / Shueisha, Toei Animation, Bandai.';
+const crd = (k, x, y, w, r = 0, z = 2) => card(IMG[k][0], x, y, w, r, z, { h: Math.round(w / IMG[k][1]) });
+// A round magnifier on the card k: (fx, fy) is the centre of the detail as a fraction of the
+// card, z the zoom relative to a card drawn W px wide.
+const loupe = (k, fx, fy, z, x, y, d, W = 600) => { const H = W / IMG[k][1], s = z * d / 440;
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${d}px;height:${d}px;border-radius:50%;overflow:hidden;border:9px solid ${GC};box-shadow:14px 14px 0 ${SHADOW};z-index:5;background:#000">
+    <img src="${IMG[k][0]}" style="position:absolute;max-width:none;width:${W * s}px;height:${H * s}px;left:${d / 2 - fx * W * s}px;top:${d / 2 - fy * H * s}px"></div>`; };
+const verdict = (real, x, y, r) => `<div class="abs" style="left:${x}px;top:${y}px;padding:14px 30px;background:${real ? DONE : PINK};border:6px solid ${INK};border-radius:28px;box-shadow:12px 12px 0 ${SHADOW};transform:rotate(${r}deg);z-index:6"><div class="h" style="font-size:66px;color:${DARK};white-space:nowrap;letter-spacing:0">${real ? 'RÉALITÉ' : 'MYTHE'}</div></div>`;
+const box = (x, y, w, h, kick, text, fill = GC, r = 1.5) => st(x, y, w, h, `<div style="padding:24px 30px;color:${DARK}"><div class="lab" style="font-size:20px;letter-spacing:3px">${kick}</div><div class="ui" style="font-size:28px;line-height:1.3;margin-top:10px">${text}</div></div>`, { fill, r, z: 3 });
+// A proof slide: the card on the left, a magnifier on its bubble, the facts on the right.
+const proof = (k, kick, title, card0, lp, text, boxKick, boxText, source) => `${track(k, 1196, .12)}${head(kick, G, 'Mythe ou réalité ?')}
+    <div class="abs h" style="left:70px;top:170px;width:940px;font-size:76px">${title}</div>
+    ${card0}${lp}
+    <div class="abs ui" style="left:540px;top:775px;width:470px;font-size:30px;line-height:1.38">${text}</div>
+    ${box(70, 1000, 940, 150, boxKick, boxText)}
+    ${src(source)}`;
+
+carousel([
+  ['1-couverture', `${ghosts([[60, 1010, 60, -6], [960, 1020, 60, 8]])}${track(0, 1170, .3)}${head('MYTHE OU RÉALITÉ ?', G, 'One Piece Card Game')}
+    ${crd('sabo', 150, 190, 250, -9, 2)}${crd('ace', 415, 170, 250, 0, 3)}${crd('law', 680, 190, 250, 9, 2)}
+    ${disc(450, 520, 180, VIOLET, `<div class="h" style="font-size:120px;color:#fff;line-height:1">?</div>`, -8)}
+    <div class="abs h" style="left:70px;top:740px;width:940px;text-align:center;font-size:68px;line-height:1.08">«&nbsp;Les Manga Rare sont<br><span style="color:${GC}">des dessins inédits d’Oda.&nbsp;»</span></div>
+    <div class="abs mut" style="left:0;top:930px;width:1080px;text-align:center;font-weight:600;font-size:36px">Vrai ou faux&nbsp;? La réponse est écrite sur les cartes.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ['2-lidee', `${track(1, 1185, .2)}${head('L’IDÉE', G, 'Mythe ou réalité ?')}
+    <div class="abs h" style="left:70px;top:170px;width:940px;font-size:84px">D’où vient<br>cette idée&nbsp;?</div>
+    ${crd('law', 90, 410, 380, -4, 2)}
+    <div class="abs ui" style="left:540px;top:420px;width:470px;font-size:31px;line-height:1.38">Noir et blanc, trames, bulles&nbsp;: une Manga Rare ressemble à une <b>planche d’Eiichiro Oda</b>, le créateur de One&nbsp;Piece. Et c’est la rareté la plus haute du jeu.</div>
+    ${box(540, 800, 470, 170, 'ALORS, INÉDITE&nbsp;?', 'Approche-toi et lis les bulles…')}
+    ${src(`Sur la photo&nbsp;: Trafalgar Law (OP05-069), Manga Rare d’Awakening of the New Era (OP-05). Rareté la plus haute&nbsp;: torecamap.co.jp et Gamepedia (2026). ${SAMPLE}`)}`],
+  ['3-ace', proof(2, 'PREUVE N°&nbsp;1', 'Ces mots,<br><span style="color:' + GC + '">tu les as lus.</span>',
+    crd('ace', 90, 410, 400, -3, 2), loupe('ace', .29, .105, 1.75, 545, 360, 380),
+    '«&nbsp;THANK YOU… FOR LOVING ME!!&nbsp;»&nbsp;: les derniers mots d’Ace, dans les bras de Luffy à&nbsp;Marineford, au <b>chapitre&nbsp;574</b>.',
+    'UNE CASE DU MANGA', 'Pas un dessin nouveau&nbsp;: la case publiée, bulles comprises.',
+    `Sur la photo&nbsp;: Portgas.D.Ace (OP02-013), Manga Rare de Paramount War (OP-02), bulles lues sur la carte. Chapitre 574&nbsp;: The Escapist, Ranker. ${SAMPLE}`)],
+  ['4-roger', proof(3, 'PREUVE N°&nbsp;2', 'Et sur<br><span style="color:' + GC + '">une autre carte.</span>',
+    crd('roger', 90, 410, 400, -3, 2), loupe('roger', .88, .395, 2.7, 545, 360, 380),
+    '«&nbsp;WE’LL CALL IT “LAUGH TALE.”&nbsp;»&nbsp;: Roger nomme la dernière île, au <b>chapitre&nbsp;967</b>.',
+    'DE MARINEFORD À WANO', 'Près de 400&nbsp;chapitres d’écart&nbsp;: des cases de toute la série.',
+    `Sur la photo&nbsp;: Gol.D.Roger (OP09-118), Manga Rare d’Emperors in the New World (OP-09), bulle lue sur la carte. Chapitre 967&nbsp;: ComicBook.com. ${SAMPLE}`)],
+  ['5-personnage', `${track(4, 1196, .12)}${head('ET LE PERSONNAGE&nbsp;?', G, 'Mythe ou réalité ?')}
+    <div class="abs h" style="left:70px;top:170px;width:940px;font-size:76px">Lui aussi,<br><span style="color:${GC}">un extrait.</span></div>
+    ${crd('sabo', 90, 410, 400, -3, 2)}
+    <div class="abs ui" style="left:540px;top:420px;width:470px;font-size:30px;line-height:1.38">Le personnage en couleur, au premier plan, est lui aussi <b>tiré de l’œuvre d’origine</b>, posé sur les grandes scènes du manga.</div>
+    ${box(540, 760, 470, 230, 'AU JAPON', 'On les appelle コミパラ, «&nbsp;komipara&nbsp;»&nbsp;: les parallèles «&nbsp;comic&nbsp;».')}
+    ${src(`Sur la photo&nbsp;: Sabo (OP04-083), Manga Rare de Kingdoms of Intrigue (OP-04). Source&nbsp;: Gamepedia, «&nbsp;ワンピースカードのコミパラ一覧&nbsp;» (2026), et torecamap.co.jp. ${SAMPLE}`)}`],
+  ['6-verdict', `${ghosts([[90, 160, 70, -6], [950, 150, 70, 8]])}${track(5, 1225, .3)}${head('LE VERDICT', G, 'Mythe ou réalité ?')}
+    ${verdict(false, 380, 160, -3)}
+    <div class="abs" style="left:90px;top:330px;width:900px;text-align:center;font-weight:600;font-size:36px;line-height:1.36;color:rgba(245,242,251,.88)">C’est bien le trait d’<b class="ui" style="color:#fff">Eiichiro Oda</b>.<br>Mais rien d’inédit&nbsp;: des cases et des personnages<br>du manga <b class="ui" style="color:#fff">déjà publié</b>, remontés en carte.</div>
+    ${st(95, 680, 890, 120, `<div class="ui" style="display:flex;align-items:center;justify-content:center;height:100%;text-align:center;font-size:30px;padding:0 28px;white-space:nowrap;color:${DARK}">Et toi, ta Manga Rare préférée, c’est&nbsp;laquelle&nbsp;?</div>`, { fill: GC, r: -2, z: 3 })}
+    ${closing(890, 96)}`],
+]);
+</script></body></html>

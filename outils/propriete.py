@@ -16,6 +16,18 @@ ALL = 'PLMOYDSW'
 # Games and photo credits of the posts already scheduled, by publication date.
 # Add an entry for every new post.
 POSTS = {  # date: (IPs, photo credit or '')
+ '2027-06-03': ('L', 'Images des cartes : Ravensburger (éditions françaises).'),
+ '2027-06-03-2': ('PML', "Écrans dessinés d'après l'appli BoostZ. Images des cartes : TCGdex (Pokémon), Scryfall (Magic) et Ravensburger (Lorcana), éditions françaises."),
+ '2027-06-08-2': ('PMLY', "Images des cartes : TCGdex (Pokémon), Ravensburger (Lorcana), Scryfall (Magic) et Yugipedia (Yu-Gi-Oh!), éditions françaises. Yue, l'esprit de la Lune (Avatar, le dernier maître de l'air) : ™ & © Viacom."),
+ '2027-06-09-2': (ALL, ''),
+ '2027-06-16-2': ('P', 'Photos des cartes : PriceCharting (éditions anglaises).'),
+ '2027-06-11': ('O', "Images des cartes : visuels officiels Bandai (onepiece-cardgame.com et TCGplayer), éditions anglaises."),
+ '2027-06-11-2': ('L', 'Image de la carte : Ravensburger (édition française).'),
+ '2027-06-12-2': ('W', 'Images des cartes : warcraft.wiki.gg (éditions anglaises).'),
+ '2027-06-13-2': ('P', 'Images des cartes : TCGdex (éditions françaises).'),
+ '2027-06-20-2': (ALL, ''),
+ '2027-06-18-2': ('P', 'Photos de vraies contrefaçons : Cardmarket (help.cardmarket.com).'),
+ '2027-06-17-2': ('D', 'Photos des cartes et du distributeur : Bandai (Dragon Ball Official Site).'),
  '2027-05-20-2': ('Y', 'Image de la carte : Yugipedia (édition française).'),
  '2027-06-02': ('S', 'Image de la carte : swu-db.com (édition anglaise).'),
  '2027-05-31-2': ('P', 'Images des cartes : TCGdex (éditions françaises).'),

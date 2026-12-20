@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ choisis ta race Warcraft</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Choisis ton combattant", World of Warcraft TCG edition (sat. 12/06/2027, 18:00): which race?
+// Copied from combattant-classes-wow-reel.html (27/04/2027): eight fighters, two rows of four.
+// The eight playable races of the original World of Warcraft, one hero each, all from one
+// printing: the Hero cards of Heroes of Azeroth, the game's first set (Upper Deck, 25/10/2006),
+// which has exactly two heroes per race (warcraft.wiki.gg, « Heroes of Azeroth », saved in
+// donnees/pages/wiki-hoa.json on 16/12/2026: « Both factions have eight heroes, two per playable
+// race and one per class playable in the original World of Warcraft »). One per race, eight
+// different classes, read on the cards themselves (type line, set line, health), 20/12/2026:
+// - Litori Frostburn, Hero, Human Mage, Azeroth 5/361, 25 health, Alliance;
+// - Warrax, Hero, Dwarf Warrior, 8/361, 30, Alliance;
+// - Timmo Shadestep, Hero, Gnome Rogue, 7/361, 27, Alliance;
+// - Moonshadow, Hero, Night Elf Druid, 6/361, 27, Alliance;
+// - Radak Doombringer, Hero, Orc Warlock, 13/361, 28, Horde;
+// - Grennan Stormspeaker, Hero, Tauren Shaman, 10/361, 29, Horde;
+// - Omedus the Punisher, Hero, Undead Priest, 12/361, 26, Horde;
+// - Sen'zir Beastwalker, Hero, Troll Hunter, 14/361, 28, Horde.
+// Faction from the banner at the card's top left (lion: Alliance, red: Horde). Not Boris
+// Brightbeard (the other dwarf, in the Mythe ou réalité of 02/06), not the Timewalkers heroes of
+// the 27/04 Reel, not Thrall (Zoom mystère of 10/05). Race names as in the French World of
+// Warcraft (« Orc », « Mort-vivant »); the cards keep their English names.
+// Scans: warcraft.wiki.gg (745 x 1040), already in assets for the panorama of 07/02/2027.
+// Music: Mixkit n° 229, from 0 s.
+window.PUB = '2027-06-12';
+const C = GAMES.wow[1];
+const ALLY = '#4F8FE8', HORDE = '#E5484D';
+// [image, race, hero name, class, faction, faction colour, health, number]
+const FIGHTERS = [
+  ['pano-wow-hoa-5.png', 'Humain', 'Litori Frostburn', 'Mage', 'Alliance', ALLY, 25, 5],
+  ['pano-wow-hoa-8.png', 'Nain', 'Warrax', 'Guerrier', 'Alliance', ALLY, 30, 8],
+  ['pano-wow-hoa-7.png', 'Gnome', 'Timmo Shadestep', 'Voleur', 'Alliance', ALLY, 27, 7],
+  ['pano-wow-hoa-6.png', 'Elfe de la nuit', 'Moonshadow', 'Druide', 'Alliance', ALLY, 27, 6],
+  ['pano-wow-hoa-13.png', 'Orc', 'Radak Doombringer', 'Démoniste', 'Horde', HORDE, 28, 13],
+  ['pano-wow-hoa-10.png', 'Tauren', 'Grennan Stormspeaker', 'Chaman', 'Horde', HORDE, 29, 10],
+  ['pano-wow-hoa-12.png', 'Mort-vivant', 'Omedus the Punisher', 'Prêtre', 'Horde', HORDE, 26, 12],
+  ['pano-wow-hoa-14.png', 'Troll', 'Sen’zir Beastwalker', 'Chasseur', 'Horde', HORDE, 28, 14],
+];
+// 2.4 s per hero, as in the classes Reel after its control (five lines to read per hero).
+const S0 = 1.4, D = 2.4, ASK = S0 + FIGHTERS.length * D + .1, OUT = ASK + 3.4;
+const RATIO = 1040 / 745;
+// The roster: two rows of four, the Alliance above, the Horde below.
+const RW = 150, RH = Math.round(RW * RATIO), RG = (940 - 4 * RW) / 3;
+const RX = (i) => 70 + (i % 4) * (RW + RG);
+const RY = (i) => (i < 4 ? 1010 : 1010 + RH + 130);
+const pcard = (img, x, y, w, r, z, attrs) => card(`assets/${img}`, x, y, w, r, z, { h: Math.round(w * RATIO), attrs });
+
+// The preview: the hovered hero's card in large, its class, race, faction and health.
+const preview = ([img, race, name, cls, fac, fc, hp, num], k) => {
+  const s = S0 + k * D, o = s + D - .05;
+  return `${pcard(img, 70, 400, 380, -3, 3, A(s, o, -3))}
+  <div class="abs" style="left:500px;top:415px;width:530px" ${A(s + .12, o, 0, 'rise')}>
+    <div class="lab" style="font-size:24px;letter-spacing:5px;color:${VSOFT}">RACE</div>
+    <div class="h" style="font-size:${race.length > 12 ? 70 : race.length > 8 ? 78 : 92}px;line-height:1;margin-top:12px;white-space:nowrap;color:${C}">${race}</div>
+    <div class="ui" style="font-size:34px;line-height:1.25;margin-top:26px">${name}</div>
+    <div class="ui" style="font-size:30px;line-height:1.3;margin-top:10px;color:rgba(245,242,251,.8)">${cls}, <span style="color:${fc}">${fac}</span></div>
+    <div class="mut" style="font-weight:600;font-size:26px;margin-top:14px">Heroes of Azeroth ${num}/361</div></div>
+  <div class="abs h" style="left:500px;top:790px;width:530px;font-size:50px;line-height:1.1" ${A(s + .3, o, 0, 'rise')}>${hp}&nbsp;<span style="font-size:32px;color:rgba(245,242,251,.8)">points de vie</span></div>`;
+};
+const roster = FIGHTERS.map(([img, cls, , , , fc], i) => `${pcard(img, RX(i), RY(i), RW, 0, 2, A(.5 + i * .06, OUT, 0))}
+  <div class="abs ui" style="left:${RX(i) - 30}px;top:${RY(i) + RH + 18}px;width:${RW + 60}px;text-align:center;font-size:${cls.length > 12 ? 22 : 26}px;white-space:nowrap" ${A(.6 + i * .06, OUT, 0, 'rise')}>${cls}</div>
+  <div class="abs" style="left:${RX(i) + RW / 2 - 32}px;top:${RY(i) + RH + 60}px;width:64px;height:10px;border-radius:5px;background:${fc}" ${A(.6 + i * .06, OUT, 0, 'fade')}></div>`).join('');
+const cursor = FIGHTERS.map((_, k) => `<div class="abs" style="left:${RX(k) - 14}px;top:${RY(k) - 14}px;width:${RW + 28}px;height:${RH + 28}px;border:8px solid ${C};border-radius:22px;z-index:1" ${A(S0 + k * D, S0 + (k + 1) * D - .05, 0, 'fade')}>
+  <div class="ui" style="position:absolute;left:-18px;top:-34px;background:${VIOLET};color:#fff;border:5px solid ${INK};border-radius:16px;padding:2px 14px;font-size:26px;box-shadow:6px 6px 0 ${SHADOW}">P1</div></div>`).join('');
+
+// The ghost outlines sit right of the title and of the preview (the roster rows fill the width), and are gone before the end text.
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, OUT - .3, 0, 'fade')}>${ghosts([[960, 215, 56, 7], [930, 890, 50, -6]])}</div>
+  ${reelPath('M-20 1840 C160 1790 300 1890 520 1850 S860 1780 1100 1820')}
+  ${head('CHOISIS TA RACE', 'wow', 'JCC World of Warcraft')}
+  <div class="abs h" style="left:70px;top:190px;width:940px;font-size:84px" ${A(.2, OUT, 0, 'rise')}>Huit races.<br><span style="color:${C}">Tu joues laquelle&nbsp;?</span></div>
+  ${FIGHTERS.map(preview).join('')}
+  ${roster}${cursor}
+  ${st(120, 560, 840, 200, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:84px;color:${DARK}">Ta race&nbsp;?</div>`, { fill: C, r: -2, z: 6, attrs: A(ASK, OUT, -2) })}
+  <div class="abs mut" style="left:0;top:820px;width:1080px;text-align:center;font-weight:600;font-size:40px" ${A(ASK + .5, OUT, 0, 'rise')}>Une seule, réponds en commentaire</div>
+  <div class="abs" style="left:70px;right:70px;top:1660px;text-align:center;font-family:Exo;font-size:22px;line-height:1.35;color:rgba(255,255,255,.45)" ${A(.6, OUT, 0, 'fade')}>JCC World of Warcraft, cartes Héros de Heroes of Azeroth (2006), le premier set, en version anglaise. Races, classes, factions et points de vie&nbsp;: lus sur les cartes. Images&nbsp;: warcraft.wiki.gg. ©&nbsp;Blizzard Entertainment.</div>
+  <div class="abs h" style="left:0;top:500px;width:1080px;text-align:center;font-size:88px" ${A(OUT + .2, null, 0, 'rise')}>Suis la cote<br><span style="color:${C}">de tes cartes Warcraft.</span></div>
+  <div ${A(OUT + .7, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, OUT + 3.6);
+</script></body></html>
