@@ -23,14 +23,17 @@ window.PUB = '2027-02-13';
 // read on 18/12/2026): asked Bardock, Volonté de Changer le Destin BT27-095 SPR (Dragon Ball
 // Masters, Z10 -HISTORY OF Z-) 52,66 € (TCGplayer via tcgcsv, 17/12); offered Madame de Trémaine,
 // Reine impérieuse enchantée 211/204 (Lorcana, L'Ascension des Floodborn) 27,25 € (TCGplayer via
-// tcgcsv, 17/12), then also Faille cyclonique RTR 35 (Magic, Return to Ravnica) 24,85 € (Cardmarket
-// via Scryfall). Tolerance 7,899 €. Trémaine alone: diff -25,41, missing 52,66 - 7,899 - 27,25 =
-// 17,511 -> « Il manque 17,51 € », « Légère »; both: 52,10 €, diff -0,56 -> « Équilibrée · +0,56 € ».
+// tcgcsv, 17/12), then also Faille cyclonique RTR 35 (Magic, Return to Ravnica) 24,93 € (Cardmarket
+// via Scryfall; 24,85 € on 18/12, re-read by the quality control on 20/12/2026, when Bardock and
+// Trémaine were unchanged; TCGplayer prices are converted by the app at the ECB rate, lib/currency.js).
+// Tolerance 7,899 €. Trémaine alone: diff -25,41, missing 52,66 - 7,899 - 27,25 = 17,511 -> « Il manque
+// 17,51 € », « Légère »; both: 52,18 €, diff -0,48 -> « Équilibrée · +0,48 € » (readerGap: + when you
+// receive more than you give).
 // Scans: TCGplayer (Bardock, 715 x 1000), Ravensburger (French, 1468 x 2048), Scryfall (French,
 // 745 x 1040). Capture: shots/app-echange-conversation.jpg (release notes of 05/10/2026, demo
 // accounts). The scale has no capture: drawn after TradeScale.js, labelled.
 const C = VSOFT, RED = '#F0899A', GREEN = DONE;
-const ASK = 52.66, O1 = 27.25, O2 = 24.85;
+const ASK = 52.66, O1 = 27.25, O2 = 24.93;
 const TOL = Math.max(1.5, ASK * .15);
 const r2 = (v) => Math.round(v * 100) / 100;
 const MISS = r2(ASK - TOL - O1), GAP = r2(ASK - (O1 + O2));
@@ -85,7 +88,7 @@ reel(`${ghosts([[950, 30, 70, 6], [40, 40, 70, -8]])}
   ${st(70, 530, 940, 200, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 46px;font-size:36px;line-height:1.3;color:${DARK}">Un écart de 15&nbsp;% de ce que tu demandes est accepté, 1,50&nbsp;€ au moins.</div>`, { fill: SUN, r: -1, z: 6, attrs: A(T3 + .5, T4 - .2, -1) })}
   ${rule(800, 'Équilibrée', 'dans l’écart&nbsp;: c’est le moment.', T3 + 1.0, T4 - .2, GREEN)}
   ${rule(920, 'Généreuse', 'tu donnes plus, au-delà de l’écart.', T3 + 1.4, T4 - .2, '#7CC4FF')}
-  ${rule(1040, 'Il manque', 'combien poser en plus&nbsp;: «&nbsp;Correcte&nbsp;» jusqu’à 10&nbsp;€ d’écart, «&nbsp;Légère&nbsp;» au-delà.', T3 + 1.8, T4 - .2, RED)}
+  ${rule(1040, 'Il manque', 'combien poser en plus&nbsp;: «&nbsp;Correcte&nbsp;» jusqu’à 10&nbsp;€ d’écart, «&nbsp;Légère&nbsp;»&nbsp;au&#8209;delà.', T3 + 1.8, T4 - .2, RED)}
   ${line(1300, `Elle ne bloque jamais l’envoi&nbsp;:<br><b style="color:${C}">c’est toi qui décides.</b>`, T3 + 2.5, T4 - .2, 40)}
 
   ${title(`Puis<br><span style="color:${C}">vous vous voyez.</span>`, T4 + .1, END - .4, 96)}
@@ -94,7 +97,7 @@ reel(`${ghosts([[950, 30, 70, 6], [40, 40, 70, -8]])}
   ${st(610, 850, 400, 260, `<div class="ui" style="padding:30px 32px 0;font-size:29px;line-height:1.3;color:${DARK}"><div class="h" style="font-size:38px">«&nbsp;C’est fait&nbsp;»</div><div style="margin-top:10px">des deux côtés, et 15&nbsp;Boosties chacun.</div></div>`, { fill: C, r: -2, z: 6, attrs: A(T4 + 1.6, END - .4, -2) })}
   ${line(1300, 'On discute, on fixe le rendez-vous, on se rencontre.', T4 + 2.2, END - .4, 34)}
 
-  ${SRC('Cotes de l’appli BoostZ, relevées le 18/12/2026&nbsp;: TCGplayer (Dragon Ball, Lorcana), Cardmarket via Scryfall (Magic). Balance dessinée d’après l’appli. Images&nbsp;: TCGplayer, Ravensburger, Scryfall.', .2, END - .4)}
+  ${SRC('Cotes de l’appli BoostZ, relevées le 20/12/2026&nbsp;: TCGplayer converti par l’appli au taux BCE (Dragon Ball, Lorcana, éditions anglaises), Cardmarket via Scryfall (Magic). Balance dessinée d’après l’appli. Images&nbsp;: TCGplayer, Ravensburger, Scryfall.', .2, END - .4)}
 
   <div class="abs" ${A(END - .4, null, 0, 'fade')} style="left:0;top:0;width:1080px;height:1920px;background:#131020;z-index:20"></div>
   <div class="abs h" ${A(END - .1, null, 0, 'rise')} style="left:0;top:480px;width:1080px;text-align:center;font-size:92px;z-index:21">Ton meilleur échange,<br><span style="color:${C}">c’était quoi&nbsp;?</span></div>

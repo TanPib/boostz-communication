@@ -121,7 +121,7 @@ POSTS = {  # date: (IPs, photo credit or '')
  '2027-02-09-2': ('D', "Images des cartes : visuels officiels Bandai (via TCGplayer)."),
  '2027-02-11': ('PLMO', "Images des cartes : pokemontcg.io (éditions anglaises), Ravensburger, Scryfall, visuels officiels Bandai (via TCGplayer)."),
  '2027-02-12-2': ('S', "Image de la carte : swu-db.com."),
- '2027-01-25-2': (ALL, "Images des cartes : Ravensburger (Lorcana, édition française), Scryfall (Magic, édition française) et TCGplayer (Dragon Ball, édition anglaise). Captures de l'appli BoostZ ; avatars, cadres, bannières et sceaux dessinés par l'appli BoostZ."),
+ '2027-01-25-2': (ALL, "Images des cartes : Ravensburger (Lorcana, édition française), Scryfall (Magic, édition anglaise) et TCGplayer (Dragon Ball, édition anglaise). Captures de l'appli BoostZ ; avatars, cadres, bannières et sceaux dessinés par l'appli BoostZ."),
  '2027-01-08': ('Y', "Images des cartes : TCGplayer."),
  '2027-01-10-2': ('YPML', ''),
  '2027-01-12': (ALL, "Captures de l'appli BoostZ."),
