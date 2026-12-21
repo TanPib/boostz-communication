@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ guide des scellés Yu-Gi-Oh! 2</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// "Le guide des produits scellés" (type 21), Yu-Gi-Oh!, part 2 (mon. 26/07/2027, 18:00). Copied from
+// guide-scelles-swu-carbonite.html (07/07/2027, the latest part 2: products cut out with
+// outils/detoure.py, prices set by set). Part 1 (05/05, produits-scelles.html#yugioh) showed each format
+// once (« un deck prêt à jouer d’environ 45 cartes », « 3 Méga-Packs de 13 cartes »); part 2 goes into
+// the Structure Decks and the tins, with what is inside and their prices.
+// Facts, read on 21/12/2026:
+// - Structure Deck: Blue-Eyes White Destiny (« Deck de Structure : La Destinée Blanche aux Yeux Bleus »,
+//   yugioh-card.com/eu/fr, out on 13/02/2025 in Europe): a 50-card deck, 5 Ultra Rares, 3 Super Rares,
+//   42 Commons, plus 1 bonus card, a second copy of one of three cards in Secret Rare, 51 cards in all
+//   (yugioh-card.com/eu, en, fr, es, it; play-in.com). Fire Kings (« Les Rois du Feu »): 48 cards,
+//   5 Ultra Rares, 3 Super Rares, 40 Commons (yugioh-card.com/eu/fr, « Faites fondre la neige… »).
+// - French names: yugioh-card.com/eu/fr (L’Assaut d’Albaz, Les Rois du Feu, La Destinée Blanche aux Yeux
+//   Bleus; « Le Deck de Structure Le Roi Cramoisi » in its box-openings page), play-in.com (Le Monde
+//   Ténébreux). Years: TCGplayer's release dates of the English editions (donnees/scelles/produits.json).
+// - 2025 Mega-Pack Tin (« Boîte 2025 Méga-Pack », yugioh-card.com/eu/fr; « Méga-Tin 2025 » at play-in):
+//   3 Mega-Packs of 13 cards, each 1 Starlight Rare, 1 Prismatic Secret Rare, 3 Ultra Rares, 8 Commons:
+//   3 Starlight Rares, 3 Prismatic Secret Rares, 9 Ultra Rares and 24 Commons a tin (yugioh-card.com, en,
+//   fr), and three deck dividers (ICv2, 2025 Mega-Pack Tin announcement).
+// - 25th Anniversary Tin: Dueling Mirrors (« Boîte du 25e Anniversaire : Les Miroirs du Duel », 2024):
+//   3 Mega-Packs of 13 cards, a tin 3 Quarter Century Secret Rares, 3 Prismatic Secret Rares, 9 Ultra
+//   Rares, 24 Commons (yugioh-card.com/eu, Yugipedia).
+// - 25th Anniversary Tin: Dueling Heroes (« Les Héros du Duel », 2023): 3 Mega-Packs of 18 cards, each
+//   2 Prismatic Secret Rares, 2 Ultra Rares, 1 Super Rare, 1 Rare, 12 Commons (yugioh-card.com/eu/fr).
+// - Prices: TCGplayer market price, English editions, our record of 16/12/2026
+//   (donnees/scelles/2026-12-16.json, outils/scelles.py; product ids 588110, 516551, 497832, 283525,
+//   257371, 631999, 631994, 544442, 493308), converted with the ECB rate of that day (eurDu). The app
+//   quotes the French editions of these products with the same English price (« Réf. anglaise »), so
+//   the slides say « édition anglaise ». To check again on 25/07/2027 (rafraichir).
+// Photos: TCGplayer, 1000 px, Image workflow, 21/12/2026, cut out with outils/detoure.py (--tol 8 for
+// the two white tins).
+window.PUB = '2027-07-26';
+// #tiktok renders the cover without « Swipe → » for the TikTok slideshow (a video, nothing to swipe).
+const TIKTOK = location.hash === '#tiktok';
+const DAY = '2026-12-16';
+const YC = GAMES.yugioh[1];
+const SUB = 'Les produits scellés';
+const cut = (img) => img.replace(/\.\w+$/, '-detoure.png');
+const shot = (img, x, y, w, h, r, z = 1) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;z-index:${z};display:flex;align-items:center;justify-content:center">
+  <div style="position:relative;display:flex;transform:rotate(${r}deg)">
+    <div class="abs" style="left:-22%;top:-16%;right:-22%;bottom:-16%;background:radial-gradient(closest-side,${YC}66,${YC}22 60%,transparent);filter:blur(8px)"></div>
+    <img src="assets/${cut(img)}" style="position:relative;display:block;max-width:${w}px;max-height:${h}px;filter:drop-shadow(14px 16px 0 rgba(5,4,10,.85)) drop-shadow(0 26px 34px rgba(0,0,0,.55))"></div></div>`;
+const price = (v) => eur(eurDu(v, DAY));
+const [RATE_DAY] = tauxDu(DAY);
+const RATE_FR = RATE_DAY.split('-').reverse().join('/');
+const usdFr = (v) => v.toFixed(2).replace('.', ',') + '&nbsp;$';
+const SRC_PRICE_OF = (...v) => `Prix&nbsp;: TCGplayer, prix de marché, édition anglaise, relevé BoostZ du 16/12/2026&nbsp;: ${v.map(usdFr).join(', ')} convertis au taux BCE du ${RATE_FR}.`;
+const SRC_END = 'Photos&nbsp;: TCGplayer. Yu-Gi-Oh!&nbsp;: ©&nbsp;Studio Dice/Shueisha, TV TOKYO, KONAMI.';
+const sticker = (v, label, x = 250, w = 580, r = 1.5, y = 1098) => st(x, y, w, 100, `<div style="height:100%;display:flex;align-items:center;justify-content:center;gap:16px;color:${DARK}"><span class="h" style="font-size:54px;white-space:nowrap">${price(v)}</span><span class="ui" style="font-size:24px;line-height:1.15">${label},<br>édition anglaise</span></div>`, { fill: YC, r, z: 4 });
+const fact = (big, label, top) => `<div style="margin-top:${top}px"><span class="h" style="font-size:64px;color:${YC}">${big}</span><span class="ui" style="font-size:32px;margin-left:14px">${label}</span></div>`;
+const line = (n, label, top = 14, size = 31) => `<div style="margin-top:${top}px;font-size:${size}px;display:flex;line-height:1.2"><span class="h" style="color:${YC};flex:0 0 56px">${n}</span><span>${label}</span></div>`;
+// Deck by deck: [image, French name, year, USD], record of 16/12/2026, cheapest first.
+const DECKS = [
+  ['gsy-albaz.jpg', 'L’Assaut d’Albaz', 2022, 9.48], ['gsy-dark-world.jpg', 'Le Monde Ténébreux', 2022, 9.92],
+  ['gsy-bewd.jpg', 'La Destinée Blanche aux Yeux Bleus', 2025, 14.48], ['gsy-crimson-king.jpg', 'Le Roi Cramoisi', 2023, 19.86],
+  ['gsy-fire-kings.jpg', 'Les Rois du Feu', 2023, 20.38],
+];
+const deckRows = DECKS.map(([img, n, y, v], i) => `<div style="display:flex;align-items:center;height:132px;border-top:${i ? '2px solid rgba(255,255,255,.1)' : 'none'}">
+  <div style="width:90px;height:120px;display:flex;align-items:center;justify-content:center"><img src="assets/${cut(img)}" style="max-width:84px;max-height:116px;filter:drop-shadow(6px 6px 0 rgba(5,4,10,.85))"></div>
+  <div style="flex:1;margin-left:26px"><div class="ui" style="font-size:31px;line-height:1.15">${n}</div><div class="mut" style="font-weight:600;font-size:24px;margin-top:4px">${y}</div></div>
+  <span class="h" style="width:200px;text-align:right;font-size:44px;color:${i === DECKS.length - 1 ? YC : '#F5F2FB'}">${price(v)}</span></div>`).join('');
+// The tins: [image, name, year, contents, USD, highlight].
+const TINS = [
+  ['gsy-tin-heroes.jpg', 'Les Héros du Duel', 2023, '3 Méga-Packs<br>de 18 cartes', 16.83],
+  ['gsy-tin-mirrors.jpg', 'Les Miroirs du Duel', 2024, '3 Méga-Packs<br>de 13 cartes', 34.79],
+  ['gsy-tin-2025.jpg', 'Méga-Pack 2025', 2025, '3 Méga-Packs<br>de 13 cartes', 26.82],
+];
+carousel([
+  ['1-couverture', `${ghosts([[60, 1000, 80, -6], [940, 990, 70, 8]])}${track(0, 1180, .4)}${head('LE GUIDE · PARTIE 2', 'yugioh', SUB)}
+    ${shot('gsy-bewd.jpg', 50, 190, 330, 470, -7, 3)}${shot('gsy-tin-2025.jpg', 330, 250, 420, 400, 1, 4)}${shot('gsy-fire-kings.jpg', 700, 190, 330, 470, 7, 3)}
+    <div class="abs h" style="left:0;top:690px;width:1080px;text-align:center;font-size:92px">Deck de Structure<br><span style="color:${YC}">ou Méga-Tin&nbsp;?</span></div>
+    <div class="abs mut" style="left:0;top:950px;width:1080px;text-align:center;font-weight:600;font-size:36px">Ce qu’il y a dedans,<br>et ce que ça vaut aujourd’hui.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    ${TIKTOK ? '' : '<div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>'}`],
+  ['2-structure', `${track(1, 335, .1)}${head('LE DECK DE STRUCTURE', 'yugioh', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:92px;white-space:nowrap">Prêt à jouer</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${YC}">La Destinée Blanche aux Yeux Bleus (2025)</div>
+    ${shot('gsy-bewd.jpg', 60, 340, 420, 720, -3)}
+    <div class="abs ui" style="left:520px;top:370px;width:500px">
+      ${fact('50', 'cartes, un deck complet', 0)}
+      ${line(5, 'Ultra Rares', 26)}${line(3, 'Super Rares')}${line(42, 'Communes')}
+      ${fact('+1', 'carte bonus', 30)}
+      <div class="mut" style="font-weight:600;font-size:27px;line-height:1.25;margin-top:8px">une 2ᵉ copie de l’une de trois de ses cartes, en Secrète Rare</div></div>
+    ${sticker(14.48, 'le deck')}
+    ${src(`Contenu&nbsp;: yugioh-card.com (Konami Europe), page du deck en français. ${SRC_PRICE_OF(14.48)} ${SRC_END}`)}`],
+  ['3-decks', `${track(2, 1188, .03)}${head('DECK PAR DECK', 'yugioh', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:88px;white-space:nowrap">D’un deck à l’autre</div>
+    <div class="abs ui" style="left:72px;top:256px;font-size:32px;color:${YC}">Cinq Decks de Structure récents, édition anglaise</div>
+    <div class="abs" style="left:70px;top:330px;width:940px">${deckRows}</div>
+    <div class="abs ui" style="left:70px;right:70px;top:1030px;font-size:30px;line-height:1.3">Les Rois du Feu&nbsp;: <span style="color:${YC}">plus de 2 fois</span> le prix de L’Assaut d’Albaz.<br>Un deck de 48 cartes, dont 8 brillantes.</div>
+    ${src(`Noms français et contenu des Rois du Feu&nbsp;: yugioh-card.com (Konami Europe), play-in.com. Années&nbsp;: sorties des éditions anglaises (TCGplayer). Prix&nbsp;: TCGplayer, prix de marché, éditions anglaises, relevé BoostZ du 16/12/2026 (${DECKS.map((d) => usdFr(d[3])).join(', ')}), convertis au taux BCE du ${RATE_FR}. ${SRC_END}`)}`],
+  ['4-mega-tin', `${track(3, 335, .1)}${head('LA MÉGA-TIN', 'yugioh', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:96px;white-space:nowrap">La Méga-Tin</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${YC}">La Boîte 2025 Méga-Pack · 2025 Mega-Pack Tin</div>
+    ${shot('gsy-tin-2025.jpg', 40, 360, 470, 470, -3)}${shot('gsy-megapack-2025.jpg', 300, 700, 200, 330, 8, 2)}
+    <div class="abs ui" style="left:540px;top:360px;width:490px">
+      ${fact('3', 'Méga-Packs de 13 cartes', 0)}
+      <div class="mut" style="font-weight:600;font-size:27px;margin-top:10px">dans chaque Méga-Pack&nbsp;:</div>
+      ${line(1, 'Starlight Rare', 16, 29)}${line(1, 'Secrète Rare Prismatique', 10, 29)}${line(3, 'Ultra Rares', 10, 29)}${line(8, 'Communes', 10, 29)}
+      <div class="mut" style="font-weight:600;font-size:26px;line-height:1.25;margin-top:20px">Et 3 intercalaires, dans<br>une boîte en métal.</div></div>
+    ${sticker(26.82, 'la Méga-Tin', 70, 450, -1.5, 1098)}${sticker(4.95, 'un Méga-Pack seul', 560, 450, 1.5, 1098)}
+    ${src(`Contenu&nbsp;: yugioh-card.com (Konami), ICv2 (les intercalaires). ${SRC_PRICE_OF(26.82, 4.95)} ${SRC_END}`)}`],
+  ['5-tins', `${track(4, 1158, .04)}${head('TROIS ANNÉES DE TINS', 'yugioh', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:88px;white-space:nowrap">Une tin par an</div>
+    <div class="abs ui" style="left:72px;top:256px;font-size:32px;color:${YC}">Les trois dernières, éditions anglaises</div>
+    ${TINS.map(([img, n, y, c, v], i) => `${shot(img, 40 + i * 340, 350, 320, 300, [-3, 2, -2][i], 2)}
+      <div class="abs" style="left:${45 + i * 340}px;top:690px;width:310px;text-align:center"><div class="ui" style="font-weight:700;font-size:29px;line-height:1.15">${n}</div><div class="mut" style="font-weight:600;font-size:25px;margin-top:6px">${y}</div><div class="ui" style="font-size:26px;line-height:1.25;margin-top:14px">${c}</div><div class="h" style="font-size:52px;color:${i === 1 ? YC : '#F5F2FB'};margin-top:16px">${price(v)}</div></div>`).join('')}
+    <div class="abs ui" style="left:70px;right:70px;top:1040px;font-size:32px;line-height:1.3;text-align:center">Celle de 2024, Les Miroirs du Duel, vaut<br>aujourd’hui <span style="color:${YC}">plus de 2 fois</span> celle de 2023.</div>
+    ${src(`Contenus&nbsp;: yugioh-card.com (Konami Europe), Yugipedia. Les deux premières sont les Boîtes du 25ᵉ&nbsp;Anniversaire. ${SRC_PRICE_OF(...TINS.map((t) => t[4]))} ${SRC_END}`)}`],
+  ['6-choisir', `${track(5, 1090, .03)}${head('DECK OU TIN ?', 'yugioh', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:92px;white-space:nowrap">Lequel choisir&nbsp;?</div>
+    ${shot('gsy-bewd.jpg', 60, 300, 300, 400, -4, 2)}${shot('gsy-tin-2025.jpg', 590, 300, 420, 400, 3, 2)}
+    <div class="abs" style="left:70px;top:740px;width:430px">
+      <div class="h" style="font-size:46px;color:${YC}">Pour jouer</div>
+      <div class="ui" style="font-size:30px;line-height:1.3;margin-top:12px">Le Deck de Structure&nbsp;: 50&nbsp;cartes qui vont ensemble, dont 8 brillantes.</div>
+      <div class="h" style="font-size:52px;margin-top:20px">${price(14.48)}</div></div>
+    <div class="abs" style="left:580px;top:740px;width:430px">
+      <div class="h" style="font-size:46px;color:${YC}">Pour ouvrir</div>
+      <div class="ui" style="font-size:30px;line-height:1.3;margin-top:12px">La Méga-Tin&nbsp;: 39&nbsp;cartes au hasard, dont 15 brillantes.</div>
+      <div class="h" style="font-size:52px;margin-top:20px">${price(26.82)}</div></div>
+    ${src(`Exemples&nbsp;: La Destinée Blanche aux Yeux Bleus (5 Ultra Rares et 3 Super Rares, plus la carte bonus) et la Boîte 2025 Méga-Pack (3 Starlight Rares, 3 Secrètes Rares Prismatiques, 9 Ultra Rares). ${SRC_PRICE_OF(14.48, 26.82)} ${SRC_END}`)}`],
+  ['7-boostz', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [110, 1050, 70, 4], [920, 1040, 80, -6]])}${track(6, 1200, .6)}${head('SUR BOOSTZ', 'yugioh', 'Le guide des produits scellés')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:92px">Tes scellés Yu-Gi-Oh!<br><span style="color:${YC}">ont une cote aussi.</span></div>
+    ${back('yugioh', 330, 470, 180, -8, 2)}${back('yugioh', 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>

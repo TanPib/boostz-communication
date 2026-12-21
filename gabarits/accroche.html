@@ -432,7 +432,14 @@ const HOOKS = {
   'contrefacon-faux-slabs': `${kick('REPÈRE LA CONTREFAÇON · LES BOÎTIERS', SUN)}${big(350, 'Un faux boîtier peut<br><span style="color:' + SUN + '">avoir un vrai numéro.</span>', 82)}
     ${card('assets/erreur-discard-enchantee-psa10.jpg', 110, 640, 400, -4, 3, { h: 685, attrs: 'data-pop="1.06"' })}${card('assets/edp-cgc-celestus.jpg', 580, 650, 400, 4, 4, { h: 676, attrs: 'data-pop="1.06"' })}
     ${price(240, 1290, 600, '5 choses à vérifier', SUN, -3, 68)}
-    <div class="abs" style="left:60px;right:60px;top:1500px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.5)">Deux vrais boîtiers, PSA et CGC.<br>Photos&nbsp;: Screen Rant (PSA), CGC Cards (CGC).</div>`,
+    <div class="abs ui" style="left:60px;right:60px;top:1495px;text-align:center;font-size:34px;color:${INK}">Ces deux boîtiers sont vrais.</div>
+    <div class="abs" style="left:60px;right:60px;top:1555px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.5)">Photos&nbsp;: Screen Rant (PSA), CGC Cards (CGC).</div>`,
+  // L'histoire d'une carte, le JCC World of Warcraft (29/07/2027, histoire-jcc-wow-reel.html): three cards of the
+  // Reel, from the first set (Elendril, 2006), the first Cryptozoic set (Angrathar, 2010) and the last (Muradin, 2013).
+  'histoire-jcc-wow': `${kick('WARCRAFT · L’HISTOIRE D’UNE CARTE', GAMES.wow[1])}${big(340, '21 sets en sept ans.<br><span style="color:' + GAMES.wow[1] + '">Puis, la fin.</span>', 96)}
+    ${card('assets/jw-elendril-hoa.png', 60, 700, 330, -8, 3, { h: 461 })}${card('assets/jw-muradin-rof.png', 690, 700, 330, 8, 3, { h: 461 })}${card('assets/jw-angrathar-wrathgate.png', 360, 650, 360, 0, 4, { h: 503, attrs: 'data-pop="1.06"' })}
+    ${price(290, 1250, 500, '2006-2013', GAMES.wow[1], -3, 80)}
+    <div class="abs mut" style="left:0;top:1470px;width:1080px;text-align:center;font-weight:600;font-size:34px">Le JCC World of Warcraft</div>`,
   // Repère la contrefaçon, les faux scellés Pokémon (18/06/2027, 18:00, contrefacon-coffrets-pokemon-reel.html):
   // the Reel's opening, two real counterfeit Evolutions products photographed by Cardmarket.
   'contrefacon-coffrets': `${kick('REPÈRE LA CONTREFAÇON · POKÉMON', GAMES.pokemon[1])}${big(350, 'Scellées…<br><span style="color:' + GAMES.pokemon[1] + '">et fausses.</span>', 92)}

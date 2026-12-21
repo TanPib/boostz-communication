@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ choisis ton illustrateur</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Choisis ton combattant", Pokémon edition (tue. 27/07/2027, 18:00): which illustrator? Copied from
+// combattant-oiseaux-legendaires-reel.html (31/05/2027): the preview, the roster with the P1 cursor,
+// a beat on the four together, the question, the end; four fighters, 3.6 s each.
+// The fighters are the four artists of the planned subject, each with one card of the first sets, in
+// French, TCGdex's French scans (600 x 825), each credit read on the scan (« Illus. … »), 21/12/2026:
+// - Mitsuhiro Arita: Léviator, Set de Base 6/102 (not his Dracaufeu: a « Dracaufeu contre un dragon de
+//   Magic » is planned on 10/07); facts: Bulbapedia and pokemon.com, as in the spotlight of 05/04/2027
+//   (zoom-artiste.html#arita): the Base Set Charizard is his, he drew the symbols of the first six
+//   Energy types.
+// - Atsuko Nishida: Carapuce, Team Rocket 68/82 (not her Pikachu 047 of 30th Celebration, shown on
+//   16/07, nor an Évoli, the day before the Évoli-ex post of 28/07); facts: Bulbapedia, Wikipedia (she
+//   designed Pikachu), over 400 cards (Bulbapedia), as in the spotlight of 02/05/2027.
+// - Ken Sugimori: Tortank, Set de Base 2/102; facts: English Wikipedia (he drew and finalised most of
+//   the original 151 Pokémon), TCGdex (44 of the 102 Base Set cards credit him), as in the spotlight of
+//   15/02/2027. Tortank was last shown on 23/03 (zoom mystère), 18 weeks earlier.
+// - Kagemaru Himeno: Pyroli, Jungle 3/64; facts: CGC « Artist Showcase: Kagemaru Himeno » (the three
+//   Jungle Eeveelutions are among her first TCG cards, Jungle being her first set) and Bulbapedia (635
+//   cards: « plus de 600 »). Aquali 12/64 and Voltali 4/64 (same artist, read on the scans) are in the
+//   beat on the four, not as fighters.
+// None of these five cards in a post between 06/07 and 17/08 (grep of PLANNING.md and the captions,
+// 21/12/2026; the Base Set Carapuce of the 24/08 « Devine la note » is another card).
+// No price: the type shows no cote.
+// Music: see MUSIQUES.md and the captions JSON.
+window.PUB = '2027-07-27';
+const C = GAMES.pokemon[1];
+// [image, name, the card, line 1, line 2]
+const FIGHTERS = [
+  ['cil-leviator-base1-6.png', 'Mitsuhiro Arita', 'Léviator · Set de Base · 6/102', 'Le Dracaufeu du Set de Base,<br>c’est lui.', 'Il a aussi dessiné les symboles<br>des six premiers types d’Énergie.'],
+  ['carte-carapuce-base5-68.png', 'Atsuko Nishida', 'Carapuce · Team Rocket · 68/82', 'C’est elle qui a imaginé<br>Pikachu.', 'Plus de 400 cartes illustrées<br>depuis les débuts du jeu.'],
+  ['sug-tortank-fr.png', 'Ken Sugimori', 'Tortank · Set de Base · 2/102', 'Il a dessiné la plupart<br>des 151 premiers Pokémon.', '44 des 102 cartes<br>du Set de Base sont de lui.'],
+  ['cil-pyroli-base2-3.png', 'Kagemaru Himeno', 'Pyroli · Jungle · 3/64', 'Parmi ses premières cartes&nbsp;:<br>Pyroli, Voltali et Aquali.', 'Plus de 600 cartes illustrées<br>depuis Jungle.'],
+];
+const S0 = 1.4, D = 3.6, ALL = S0 + FIGHTERS.length * D + .1, ASK = ALL + 4.2, OUT = ASK + 3.4;
+const RATIO = 825 / 600;
+// The roster: one row of four under the preview; it leaves with the beat on the four, before the end text.
+const RW = 200, RH = Math.round(RW * RATIO), RG = (940 - 4 * RW) / 3, RY = 1070;
+const RX = (i) => 70 + i * (RW + RG);
+const pcard = (img, x, y, w, r, z, attrs) => card(`assets/${img}`, x, y, w, r, z, { h: Math.round(w * RATIO), attrs });
+
+// The preview: the hovered artist's card in large, the name, the card, two facts.
+const preview = ([img, name, cardl, l1, l2], k) => {
+  // Each preview leaves .4 s before the next one comes in (its leave takes .35 s).
+  const s = S0 + k * D, o = s + D - .4;
+  return `${pcard(img, 70, 400, 380, -3, 3, A(s, o, -3))}
+  <div class="abs" style="left:500px;top:400px;width:540px" ${A(s + .12, o, 0, 'rise')}>
+    <div class="h" style="font-size:64px;line-height:1.02">${name.replace(' ', '<br>')}</div>
+    <div class="ui" style="font-size:26px;margin-top:16px;color:${C}">${cardl}</div></div>
+  <div class="abs ui" style="left:500px;top:640px;width:540px;font-size:32px;line-height:1.25" ${A(s + .35, o, 0, 'rise')}>${l1}</div>
+  <div class="abs ui" style="left:500px;top:780px;width:540px;font-size:28px;line-height:1.3;color:rgba(245,242,251,.8)" ${A(s + .55, o, 0, 'rise')}>${l2}</div>`;
+};
+const roster = FIGHTERS.map(([img, name], i) => `${pcard(img, RX(i), RY, RW, 0, 2, A(.5 + i * .08, ALL - .1, 0))}
+  <div class="abs ui" style="left:${RX(i) - 30}px;top:${RY + RH + 24}px;width:${RW + 60}px;text-align:center;font-size:26px;line-height:1.15" ${A(.6 + i * .08, ALL - .1, 0, 'rise')}>${name.replace(' ', '<br>')}</div>`).join('');
+const cursor = FIGHTERS.map((_, k) => `<div class="abs" style="left:${RX(k) - 16}px;top:${RY - 16}px;width:${RW + 32}px;height:${RH + 32}px;border:9px solid ${C};border-radius:24px;z-index:1" ${A(S0 + k * D, S0 + (k + 1) * D - .05, 0, 'fade')}>
+  <div class="ui" style="position:absolute;left:-18px;top:-34px;background:${VIOLET};color:#fff;border:5px solid ${INK};border-radius:16px;padding:2px 14px;font-size:28px;box-shadow:6px 6px 0 ${SHADOW}">P1</div></div>`).join('');
+// The four together: the first sets, 1999 and 2000 in French.
+const TW = 230, TX = (i) => 60 + i * (TW + 13);
+const quatre = `${FIGHTERS.map(([img], i) => pcard(img, TX(i), 440, TW, [-4, -1, 2, 5][i], 3 + i, A(ALL + i * .15, OUT, [-4, -1, 2, 5][i]))).join('')}
+  <div class="abs lab" style="left:0;top:850px;width:1080px;text-align:center;font-size:28px;letter-spacing:7px;color:${C}" ${A(ALL + .6, ASK - .1, 0, 'rise')}>QUATRE STYLES</div>
+  <div class="abs h" style="left:60px;right:60px;top:900px;text-align:center;font-size:58px;line-height:1.14" ${A(ALL + .8, ASK - .1, 0, 'rise')}>Tous les quatre signent<br><span style="color:${C}">les premières extensions.</span></div>`;
+
+// The ghost outlines sit in the empty band under the roster, and are gone before the end text.
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, OUT - .3, 0, 'fade')}>${ghosts([[120, 1560, 60, -8], [900, 1550, 60, 7]])}</div>
+  ${reelPath('M-20 1840 C160 1790 300 1890 520 1850 S860 1780 1100 1820')}
+  ${head('CHOISIS TON ILLUSTRATEUR', 'pokemon', 'Les artistes des cartes')}
+  <div class="abs h" style="left:70px;top:190px;width:940px;font-size:84px" ${A(.2, OUT, 0, 'rise')}>Ton illustrateur,<br><span style="color:${C}">c’est lequel&nbsp;?</span></div>
+  ${FIGHTERS.map(preview).join('')}
+  ${roster}${cursor}${quatre}
+  ${st(120, 920, 840, 200, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:80px;color:${DARK}">Tu prends lequel&nbsp;?</div>`, { fill: C, r: -2, z: 6, attrs: A(ASK, OUT, -2) })}
+  <div class="abs mut" style="left:0;top:1160px;width:1080px;text-align:center;font-weight:600;font-size:40px" ${A(ASK + .5, OUT, 0, 'rise')}>Arita, Nishida, Sugimori ou Himeno&nbsp;?</div>
+  <div class="abs" style="left:70px;right:70px;top:1660px;text-align:center;font-family:Exo;font-size:22px;line-height:1.35;color:rgba(255,255,255,.45)" ${A(.6, OUT, 0, 'fade')}>Cartes en version française&nbsp;: Léviator et Tortank (Set de Base, 6/102 et 2/102), Carapuce (Team Rocket, 68/82), Pyroli (Jungle, 3/64), crédits lus sur les cartes. Sources&nbsp;: Bulbapedia, pokemon.com, Wikipedia, CGC, TCGdex. Images&nbsp;: TCGdex. Pokémon&nbsp;: ©&nbsp;Nintendo, Creatures, GAME FREAK.</div>
+  <div class="abs h" style="left:0;top:500px;width:1080px;text-align:center;font-size:88px" ${A(OUT + .2, null, 0, 'rise')}>Range ses cartes<br><span style="color:${C}">dans ta collection.</span></div>
+  <div ${A(OUT + .7, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, OUT + 3.6);
+</script></body></html>

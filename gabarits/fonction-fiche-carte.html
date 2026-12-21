@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ fonction la fiche d'une carte</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-07-24';
+// Fonction à la loupe (sat. 24/07/2027, 10:00): the sheet of a card, top to bottom. Copied from
+// fonction-vitrine.html (18/06, the drawn-screen carousel of the type): header « BOOSTZ · FONCTION À LA
+// LOUPE · … » with no game emblem, the brand's violet, SUN for the filled blocks; cards of three games.
+// The previous posts of the type already went deep into one part each (the print, 02/02; the cote by
+// language, 19/03): this one is the map of the whole sheet, so it names each part once.
+// Only what the app does (TanPib/boostz-mobile at b7765cc7, read on 21/12/2026):
+// - screens/CardDetailScreen.js, the panel under the card: the name, with the language flag only when
+//   the language is declared; the amount, the pencil (« Saisir un prix ») and the refresh control that
+//   names the source of the shown figure, « ↻ <source> » (lib/priceDisplay.js priceSourceLabel: the
+//   label before « ( », so « Cardmarket », « TCGplayer », « CardTrader »; « ✎ Manuel » on a typed price;
+//   server lib/priceSource.js SOURCE_LABELS);
+// - the scope line under it (constants/languages.js priceScopeLabel): « Cote FR », « Cote EN »,
+//   « Cote EN (carte FR) », « Cote toutes langues »;
+// - « Ton exemplaire (<état>) : ≈ <montant> » with its « i » (lib/conditionLine.js, shown only when the
+//   condition lowers the value), captions « D’après les annonces CardTrader de cette carte, par état »…
+//   and the fixed scale « Excellent 80 % · Jouée 65 % · Mauvais état 40 % »;
+// - the change « ▲ +x,x % (n j) » from the first to the last point, and the curve from 2 points;
+// - the two actions: « Proposer à l’échange » (18+, and « 2 photos requises » recto and verso until both
+//   are there; « Échange 18+ » for a minor) and « Créer une alerte » (greyed with no automatic cote);
+// - the tabs « Détails », « Marché », « Photos · n »; Détails: « Scanner ma carte » (greyed on a graded
+//   card: « Indisponible sur les cartes déjà gradées »), then « Fiche » with the pencil and the rows Jeu,
+//   Série (Pokémon and Dragon Ball), Extension, N° de carte, Langue, then « Impression » (Yu-Gi-Oh!),
+//   « Finition » (Normale, Foil… where the game has finishes: Magic, Lorcana, Dragon Ball) or « Tirage »
+//   (Pokémon: Standard, Reverse, 1re édition…), Gradation, Note, État;
+// - Marché (components/collection/MarketTabs.js, lib/marketSources.js): one page per source,
+//   Cardmarket (only for a card with a TCGdex id, i.e. Pokémon), CardTrader, eBay, Échanges; a source
+//   with nothing shrinks to its mark: « Pas de données … pour cette carte », « Pas d’échange proposé
+//   pour cette carte »;
+// - Photos: RECTO, VERSO and three DÉTAIL slots.
+// The screens are drawn after the app with example amounts and say so (type 12's rule: « aucune cote,
+// des valeurs d'exemple »); the card scans are real: Grincheux, Chevalier sceptique (Lorcana, Ciel
+// Scintillant 186/204, Ravensburger), Chevalier de diamant (Magic, Édition de base 2020 224, Scryfall),
+// Chevalier du Roi (Yu-Gi-Oh!, Duelist Pack Yugi DPYG-FR011, Yugipedia's photo of the French card). None of them in a post between 17/06 and 14/08 (grep of
+// PLANNING.md and the captions, 21/12/2026; last seen 17/05 and 22/06).
+// #tiktok renders the cover without « Swipe → » for the TikTok slideshow.
+const TIKTOK = location.hash === '#tiktok';
+const C = VSOFT;
+const N = 7;
+const KICK = 'BOOSTZ · FONCTION À LA LOUPE · LA FICHE D’UNE CARTE';
+const hd = (i) => `<div class="abs lab" style="left:70px;top:66px;font-size:22px;letter-spacing:5px;color:${C}">${KICK}</div>
+  ${i ? `<div class="abs lab" style="right:70px;top:66px;font-size:22px;letter-spacing:4px;color:rgba(245,242,251,.6)">${i}/${N - 2}</div>` : ''}`;
+const note = (x, y, w, h, html, r = 0, size = 36, fill = C) => st(x, y, w, h, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 44px;font-size:${size}px;line-height:1.28;color:${DARK}">${html}</div>`, { fill, r, z: 5 });
+const title = (html, size = 96, top = 160) => `<div class="abs h" style="left:70px;top:${top}px;width:940px;font-size:${size}px">${html}</div>`;
+const tag = (x, y, w, html, fill = C, r = 0, size = 28) => st(x, y, w, 'auto', `<div class="ui" style="padding:18px 28px;font-size:${size}px;line-height:1.25;color:${DARK}">${html}</div>`, { fill, r, z: 6 }).replace('height:autopx', 'height:auto');
+const arrow = (x1, y1, x2, y2) => {
+  const a = Math.atan2(y2 - y1, x2 - x1), L = 26, W = .5;
+  return `<svg class="abs" width="1080" height="1350" style="left:0;top:0;z-index:5;overflow:visible"><g stroke-linecap="round">
+    <line x1="${x1}" y1="${y1}" x2="${x2 - 10 * Math.cos(a)}" y2="${y2 - 10 * Math.sin(a)}" stroke="${SHADOW}" stroke-width="13"/><line x1="${x1}" y1="${y1}" x2="${x2 - 10 * Math.cos(a)}" y2="${y2 - 10 * Math.sin(a)}" stroke="${INK}" stroke-width="6"/>
+    <polygon points="${x2},${y2} ${x2 - L * Math.cos(a - W)},${y2 - L * Math.sin(a - W)} ${x2 - L * Math.cos(a + W)},${y2 - L * Math.sin(a + W)}" fill="${INK}" stroke="${SHADOW}" stroke-width="3" stroke-linejoin="round"/></g></svg>`;
+};
+// The app's dark theme, as drawn: panel, muted text, the blue of the source control, up green.
+const FPANEL = '#17122A', FMUTED = '#A8A2B8', SRCBLUE = '#8FB4FF', FUP = '#5FD3A3';
+const MOCK = (left) => `<div class="lab" style="position:absolute;${left ? 'left:40px;text-align:left' : 'right:26px;text-align:right'};bottom:20px;font-size:16px;letter-spacing:3px;line-height:1.3;color:${VSOFT}">MAQUETTE<br>CHIFFRES D’EXEMPLE</div>`;
+const flagFr = (w) => `<svg width="${w}" height="${w * .68}" viewBox="0 0 3 2" style="flex:none;border-radius:3px;vertical-align:-2px"><rect width="1" height="2" fill="#2B4DB8"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#E2384D"/></svg>`;
+const pencil = (s, c = FMUTED) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" style="flex:none"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" fill="${c}"/></svg>`;
+const bell = (s, c) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" style="flex:none"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6z" fill="none" stroke="${c}" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="19.5" r="1.8" fill="${c}"/></svg>`;
+const swap = (s, c) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" style="flex:none"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const info = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" style="flex:none"><circle cx="12" cy="12" r="9.5" fill="none" stroke="${FMUTED}" stroke-width="2"/><path d="M12 10.5v6M12 7.2v.1" stroke="${FMUTED}" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+// The curve: example points only (the drawn screen says so).
+const spark = (w, h, pts) => {
+  const lo = Math.min(...pts), hi = Math.max(...pts), X = (i) => (i / (pts.length - 1)) * w, Y = (v) => h - 6 - ((v - lo) / (hi - lo)) * (h - 12);
+  const d = pts.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join(' ');
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="display:block"><path d="${d} L${w} ${h} L0 ${h}Z" fill="${FUP}22"/><path d="${d}" fill="none" stroke="${FUP}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+};
+const PTS = [21.4, 21.9, 21.6, 22.3, 22.1, 22.8, 23.6, 23.2, 23.9, 24.6, 24.2, 24.9];
+// A drawn panel of the sheet (dark theme): a frame with the « maquette » mark.
+const panel = (x, y, w, h, inner, r = 0, z = 4, left = false) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);background:${FPANEL};border:8px solid ${INK};border-radius:30px;box-shadow:16px 16px 0 ${SHADOW};z-index:${z};overflow:hidden">${MOCK(left)}${inner}</div>`;
+// The top of the sheet: name, amount, pencil, source control, scope, the condition line, the change, the curve.
+const priceBlock = (s = 1, o = {}) => `<div style="padding:${58 * s}px ${40 * s}px 0">
+  <div class="ui" style="font-size:${28 * s}px;color:${FMUTED};white-space:nowrap">${flagFr(30 * s)} Grincheux, Chevalier sceptique</div>
+  <div style="display:flex;align-items:center;gap:${14 * s}px;margin-top:${10 * s}px">
+    <span class="h" style="font-size:${84 * s}px;white-space:nowrap">24,90&nbsp;€</span>${pencil(34 * s)}
+    <span class="ui" style="font-size:${26 * s}px;color:${SRCBLUE};margin-left:${8 * s}px;white-space:nowrap">↻ TCGplayer</span></div>
+  <div class="ui" style="font-size:${25 * s}px;color:${FMUTED};margin-top:${6 * s}px">Cote EN (carte FR)</div>
+  ${o.cond === false ? '' : `<div style="display:flex;align-items:center;gap:${10 * s}px;margin-top:${12 * s}px"><span class="ui" style="font-size:${26 * s}px;white-space:nowrap">Ton exemplaire (Excellent)&nbsp;: ≈&nbsp;19,92&nbsp;€</span>${info(26 * s)}</div>`}
+  ${o.delta === false ? '' : `<div class="ui" style="font-size:${26 * s}px;color:${FUP};margin-top:${12 * s}px">▲ +16,4&nbsp;% (30&nbsp;j)</div>
+  <div style="margin-top:${12 * s}px">${spark(o.sw || 300 * s, 70 * s, PTS)}</div>`}</div>`;
+// The two actions, as icon and words (no pills: TanPib's rule).
+const actions = (s = 1) => `<div style="display:flex;gap:${44 * s}px;padding:${26 * s}px ${40 * s}px 0">
+  <div style="display:flex;align-items:center;gap:${10 * s}px">${swap(30 * s, VSOFT)}<span class="ui" style="font-size:${26 * s}px;color:${VSOFT};white-space:nowrap">Proposer à l’échange</span></div>
+  <div style="display:flex;align-items:center;gap:${10 * s}px">${bell(30 * s, SUN)}<span class="ui" style="font-size:${26 * s}px;color:${SUN};white-space:nowrap">Créer une alerte</span></div></div>`;
+const tabs = (on, s = 1) => `<div style="display:flex;gap:${46 * s}px;padding:${30 * s}px ${40 * s}px 0">${['Détails', 'Marché', 'Photos · 2'].map((t) => `<span class="ui" style="font-size:${28 * s}px;${t.startsWith(on) ? `color:${VSOFT};text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:4px` : `color:${FMUTED}`}">${t}</span>`).join('')}</div>`;
+const row = (k, v, last = false, hl = false) => `<div style="display:flex;justify-content:space-between;align-items:center;height:68px;border-bottom:${last ? 'none' : '2px solid rgba(255,255,255,.09)'}">
+  <span class="ui" style="font-size:28px;color:${FMUTED}">${k}</span><span class="ui" style="font-size:28px;color:${hl ? SUN : '#F5F2FB'};white-space:nowrap">${v}</span></div>`;
+const LO = 'assets/ch-lo-grincheux-chevalier-set5-186.jpg', MG = 'assets/ch-mg-chevalier-diamant-m20-224.png', YG = 'assets/ch-yg-kingsknight-dpyg-fr.png';
+const SRC_APP = 'Fonctionnement d’après le code de l’appli BoostZ, lu le 21/12/2026.';
+const DESSIN = 'Écrans dessinés d’après l’appli, montants d’exemple.';
+const SRC_CARDS = 'Cartes&nbsp;: Grincheux, Chevalier sceptique (Lorcana, Ciel Scintillant 186/204, ©&nbsp;Disney, Ravensburger), Chevalier de diamant (Magic, Édition de base 2020, 224, Scryfall, ©&nbsp;Wizards of the Coast), Chevalier du Roi (Yu-Gi-Oh!, Duelist Pack Yugi, DPYG-FR011, Yugipedia, ©&nbsp;Studio Dice/Shueisha, TV TOKYO, KONAMI).';
+carousel([
+  ['1-couverture', `${ghosts([[980, 300, 50, 8], [40, 975, 44, -8]])}${hd(0)}
+    ${title(`Une carte,<br><span style="color:${C}">tout sur une page.</span>`, 104, 150)}
+    ${card(MG, 70, 470, 300, -7, 2, { h: Math.round(300 * 1040 / 745) })}
+    ${card(LO, 300, 430, 330, 3, 3, { h: Math.round(330 * 2048 / 1468) })}
+    ${panel(540, 520, 490, 430, priceBlock(.72, { sw: 330 }), 3, 5)}
+    <div class="abs mut" style="left:70px;top:1100px;width:940px;font-weight:600;font-size:34px">Sa cote, ses versions, ses langues&nbsp;: la fiche, de haut en bas.</div>
+    <div class="abs" style="left:70px;top:1230px">${wordmark(46)}</div>
+    ${TIKTOK ? '' : '<div class="abs ui mut" style="right:70px;top:1238px;font-size:30px">Swipe →</div>'}`],
+  ['2-cote', `${track(1, 122, .02)}${hd(1)}
+    ${title(`La cote,<br><span style="color:${C}">et d’où elle vient.</span>`, 92)}
+    ${panel(70, 440, 680, 340, priceBlock(1, { cond: false, delta: false }), -1)}
+    ${tag(780, 420, 240, '<b>↻ La source</b>, nommée&nbsp;: touche-la pour la revérifier', SUN, 2, 25)}${arrow(800, 600, 690, 590)}
+    ${tag(70, 820, 330, '<b>Le marché</b>&nbsp;: Cote FR, Cote EN, Cote toutes langues…', C, -2, 26)}${arrow(240, 822, 220, 708)}
+    ${tag(430, 820, 580, '<b>✎ Le crayon</b>&nbsp;: tape ton prix, marqué «&nbsp;Manuel&nbsp;»', SUN, 2, 26)}${arrow(456, 822, 446, 632)}
+    ${note(70, 1040, 940, 150, 'Une carte française de Lorcana, cotée sur le marché anglais&nbsp;: la fiche l’écrit.', -1, 32)}
+    ${src(`${SRC_APP} ${DESSIN} Carte&nbsp;: Grincheux, Chevalier sceptique (Lorcana, Ciel Scintillant 186/204, ©&nbsp;Disney, Ravensburger).`)}`],
+  ['3-exemplaire', `${track(2, 122, .02)}${hd(2)}
+    ${title(`Ton exemplaire,<br><span style="color:${C}">selon son état.</span>`, 92)}
+    ${card(LO, 70, 440, 330, -3, 3, { h: Math.round(330 * 2048 / 1468) })}
+    ${panel(440, 430, 580, 500, priceBlock(.86, { sw: 420 }), 1.5)}
+    <div class="abs ui" style="left:70px;top:1000px;width:940px;font-size:31px;line-height:1.35">La cote, c’est un exemplaire propre. Ton total compte <span style="color:${C}">le tien, selon son état</span>, et le «&nbsp;i&nbsp;» dit d’où vient la décote.</div>
+    <div class="abs ui" style="left:70px;top:1130px;width:940px;font-size:26px;line-height:1.35;color:rgba(245,242,251,.8)">Puis l’écart et la courbe de la cote, dès deux relevés.</div>
+    ${src(`${SRC_APP} D’après les annonces CardTrader par état, sinon un barème&nbsp;: Excellent 80&nbsp;%, Jouée 65&nbsp;%, Mauvais état 40&nbsp;%. ${DESSIN} Carte&nbsp;: Grincheux, Chevalier sceptique (Lorcana, Ciel Scintillant 186/204, ©&nbsp;Disney, Ravensburger).`)}`],
+  ['4-versions', `${track(3, 122, .02)}${hd(3)}
+    ${title(`Sa langue,<br><span style="color:${C}">sa version.</span>`, 96)}
+    ${panel(70, 420, 560, 640, `<div style="padding:64px 36px 0">
+      <div class="lab" style="font-size:20px;letter-spacing:4px;color:${FMUTED}">FICHE</div>
+      ${row('Jeu', 'Disney Lorcana')}${row('Extension', 'Ciel Scintillant')}${row('N° de carte', '186')}
+      ${row('Langue', `${flagFr(30)} Français`, false, true)}${row('Finition', 'Normale', false, true)}${row('Gradation', 'Non gradée')}${row('État', 'Excellent', true)}</div>`, -1)}
+    <div class="abs ui" style="left:670px;top:440px;width:350px;font-size:30px;line-height:1.3">
+      <div class="h" style="font-size:40px;color:${SUN}">La version</div>
+      <div style="margin-top:12px"><b>Finition</b> sur Magic, Lorcana, Dragon&nbsp;Ball&nbsp;: Normale ou Foil.</div>
+      <div style="margin-top:12px"><b>Tirage</b> sur Pokémon&nbsp;: Standard, Reverse, 1re&nbsp;édition…</div>
+      <div style="margin-top:12px"><b>Impression</b> sur <span style="white-space:nowrap">Yu-Gi-Oh!</span>&nbsp;: l’extension, le code, la rareté.</div>
+      <div class="h" style="margin-top:26px;font-size:36px;line-height:1.15;color:${C}">La cote suit la version choisie.</div></div>
+    ${card(YG, 890, 1000, 110, 6, 3, { h: Math.round(110 * 1000 / 682) })}
+    ${src(`${SRC_APP} ${DESSIN} La version se change depuis le crayon&nbsp;; la langue, fixée à l’ajout, est celle du catalogue d’où vient la carte. Cartes&nbsp;: Grincheux (Lorcana, ©&nbsp;Disney, Ravensburger), Chevalier du Roi (Yu-Gi-Oh!, DPYG-FR011, Yugipedia, ©&nbsp;Studio Dice/Shueisha, TV TOKYO, KONAMI).`)}`],
+  ['5-marche', `${track(4, 122, .02)}${hd(4)}
+    ${title(`L’onglet Marché,<br><span style="color:${C}">une page par source.</span>`, 92)}
+    ${[['Cardmarket', 'la cote et ses moyennes, sur les cartes Pokémon', '#5AA9FF'], ['CardTrader', 'les moins chères, dans la langue de ta carte, avec leur état', '#4FD1C5'], ['eBay', 'les annonces, avec leur prix moyen', SUN], ['Échanges', 'les membres qui la proposent à l’échange', VSOFT]].map(([n, t, c], i) => `<div class="abs" style="left:70px;top:${410 + i * 150}px;width:940px;display:flex;align-items:baseline;gap:28px">
+      <span class="h" style="flex:none;width:310px;font-size:50px;color:${c};white-space:nowrap">${n}</span><span class="ui" style="font-size:31px;line-height:1.3">${t}</span></div>`).join('')}
+    ${note(70, 1020, 940, 120, 'Une source sans rien&nbsp;? Elle le dit, au lieu de disparaître.', -1, 32)}
+    ${src(`${SRC_APP} Les sources présentes dépendent du jeu de la carte. eBay, CardTrader et Cardmarket sont des marques de leurs propriétaires&nbsp;; aucune affiliation.`)}`],
+  ['6-gestes', `${track(5, 122, .02)}${hd(5)}
+    ${title(`Et tout ce que<br><span style="color:${C}">tu en fais.</span>`, 96)}
+    ${card(MG, 70, 440, 280, -4, 3, { h: Math.round(280 * 1040 / 745) })}
+    <div class="abs ui" style="left:400px;top:440px;width:610px;font-size:30px;line-height:1.3">
+      <div style="display:flex;gap:18px;align-items:flex-start">${bell(44, SUN)}<div><b style="color:${SUN}">Créer une alerte</b>&nbsp;: prévenu quand sa cote bouge.</div></div>
+      <div style="display:flex;gap:18px;align-items:flex-start;margin-top:30px">${swap(44, VSOFT)}<div><b style="color:${VSOFT}">Proposer à l’échange</b>, dès 18&nbsp;ans, une fois le recto et le verso photographiés.</div></div>
+      <div style="display:flex;gap:18px;align-items:flex-start;margin-top:30px"><span class="h" style="flex:none;width:44px;text-align:center;font-size:40px;color:${SUN}">Z</span><div><b style="color:${SUN}">Scanner ma carte</b>&nbsp;: sa <span style="white-space:nowrap">pré-estimation</span> d’état, sauf sur une carte déjà gradée.</div></div></div>
+    ${note(70, 1050, 940, 150, 'L’onglet Photos garde ton recto, ton verso et trois photos de détail.', 1, 32)}
+    ${src(`${SRC_APP} La pré-estimation n’a aucune valeur auprès de PSA, PCA ou CGC. Carte&nbsp;: Chevalier de diamant (Magic, Édition de base 2020, 224, Scryfall, ©&nbsp;Wizards of the Coast).`)}`],
+  ['7-fin', `${ghosts([[90, 640, 70, -6], [920, 640, 70, 8]])}${track(6, 1230, .35)}${hd(0)}
+    <div class="abs h" style="left:0;top:190px;width:1080px;text-align:center;font-size:80px">Ouvre la fiche<br>d’une de tes cartes.<br><span style="color:${C}">Tu regardes quoi<br>en premier&nbsp;?</span></div>
+    ${back('lorcana', 250, 620, 160, -10, 2)}${back('magic', 460, 600, 160, 0, 3)}${back('yugioh', 670, 620, 160, 10, 2)}
+    ${closing(900)}`],
+]);
+</script></body></html>

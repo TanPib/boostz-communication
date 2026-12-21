@@ -16,11 +16,16 @@ ALL = 'PLMOYDSW'
 # Games and photo credits of the posts already scheduled, by publication date.
 # Add an entry for every new post.
 POSTS = {  # date: (IPs, photo credit or '')
+ '2027-07-29': ('W', "Images des cartes : warcraft.wiki.gg (éditions anglaises)."),
  '2027-07-28': ('PLM', "Photos : étiquette PSA de Malangone77g, CC BY-SA 4.0 (Wikimedia Commons) ; boîtiers CGC : CGC Cards ; boîtier PSA : Screen Rant. PSA et CGC sont des marques de leurs propriétaires."),
  '2026-12-22-3': ('P', 'Images des cartes : TCGdex (éditions françaises) ; version japonaise de Méga-Rayquaza-ex : samuraiswordtokyo.com, serebii.net.'),
  '2027-07-06': ('L', 'Images des cartes : Ravensburger (éditions françaises). Peter Pan, Winnie l’Ourson : © Disney.'),
  '2027-07-06-2': ('D', 'Images des cartes : scans TCGplayer (éditions anglaises).'),
  '2027-07-07': ('S', 'Photos des produits : TCGplayer (éditions anglaises).'),
+ '2027-07-24': ('LMY', "Écrans dessinés d'après l'appli BoostZ. Images des cartes : Ravensburger (Lorcana) et Scryfall (Magic), éditions françaises ; Yugipedia (Yu-Gi-Oh!, photo de l'édition française)."),
+ '2027-07-24-2': ('P', 'Image de la carte : pokemontcg.io (édition anglaise).'),
+ '2027-07-26-2': ('Y', 'Photos des produits : TCGplayer (éditions anglaises).'),
+ '2027-07-27-2': ('P', 'Images des cartes : TCGdex (éditions françaises).'),
  '2027-07-08': ('PLM', "Images des cartes : TCGdex (Pokémon), Ravensburger (Lorcana) et Scryfall (Magic), éditions françaises. Le Seigneur des Anneaux : ™ Middle-earth Enterprises."),
  '2027-07-09': ('M', 'Images des cartes : Scryfall (éditions anglaises).'),
  '2027-07-10': (ALL, ''),
