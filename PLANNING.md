@@ -930,6 +930,9 @@ Relevées le 05/10/2026, toutes reconfirmées le 07/10/2026 (Hyperia City : avan
 - Lorcana Hyperia City le 23/10, One Piece EB05 le 30/10, Pokémon Delta Reign le 06/11, Magic × Star Trek le 13/11, OP18 le 20/11 ([pokezenith](https://www.pokezenith.com/content/51-calendrier-sorties-tcg-2026), [Maison du Booster](https://maisondubooster.com/pages/calendrier-sorties-tcg)).
 - Yu-Gi-Oh! Magnificent Maestros le 13/11 ([ICv2](https://icv2.com/articles/news/view/63153/new-yu-gi-oh-tcg-booster-set-revealed)).
 
+Veille du 21/12/2026 (matin), rien qui appelle un post d'actu :
+- Rien d'officiel et daté de neuf pour les 8 jeux depuis la veille. À noter pour le post « 2026, l'année des records » (30/12) et l'histoire du Pikachu Illustrateur (08/05/2027) : un Pikachu Illustrateur PSA 8 (MBA Bronze Diamond) vendu 1 687 500 $ chez Heritage les 11-12/12, enchère phare d'une vente de plus de 15 M$ (Boing Boing, 15/12, seule source trouvée), loin du record de 16 492 000 $ ([Boing Boing](https://boingboing.net/2026/12/15/pikachu-illustrator-heritage.html)).
+
 Veille du 20/12/2026 (soir), rien qui appelle un post d'actu :
 - Rien de neuf, officiel et daté du jour, pour les 8 jeux. À noter pour l'agenda de janvier : le Pokémon Day 2027 Collection (3 boosters, une pièce et la promo Pikachu 055/217 d'Ascended Heroes tamponnée Pokémon Day 2027, 14,99 $) sort le 29/01/2027 aux États-Unis, annoncé en novembre ; sortie européenne pas confirmée ([ICv2](https://icv2.com/articles/news/view/63870/pokemon-day-2027-collection-hits-preorder), [God is a Geek](https://godisageek.com/2026/11/pokemon-day-2027-collection/)).
 
