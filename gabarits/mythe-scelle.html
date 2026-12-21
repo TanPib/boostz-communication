@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ mythe ou réalité scellé</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// "Mythe ou réalité", all 8 games (wed. 23/06/2027, 18:00): « Un produit scellé prend toujours
+// de la valeur ». Copied from mythe-manga-rare.html (11/06/2027): six slides, one claim, the
+// verdict at the end; yellow (SUN) since it covers several games.
+// Verdict: myth. Our own records say so: outils/scelles.py records the TCGplayer market price
+// (US dollars, English editions) of every sealed product of the 8 games from the last five
+// years (donnees/scelles/<date>.json). Between the records of 17/10/2026 and 16/12/2026 (tcgcsv
+// builds of 16/10 and 15/12), 4 225 products have a market price in both: 1 808 went down
+// (42,8 %), 2 194 went up (51,9 %), 223 did not move (5,3 %), counted on the dollar prices
+// (the dollar itself gained 5,1 % against the euro between the two days, which a count in
+// euros would mistake for rises). Per game, the share that went down: Star Wars Unlimited
+// 70 of 98, One Piece 193 of 345, Yu-Gi-Oh! 109 of 205, Pokémon 543 of 1 250, Lorcana 140 of
+// 334, Dragon Ball 99 of 238, Magic 652 of 1 744, Warcraft 2 of 11.
+// The three products (TCGplayer productId, the release date of produits.json):
+// - 256141 Brilliant Stars Booster Box (Pokémon, « Stars Étincelantes », 25/02/2022):
+//   557,47 $ → 645,09 $, i.e. 495,40 € → 602,66 €; it kept rising at every record (558,23,
+//   561,44, 592,64 between them).
+// - 704190 30th Celebration Ultra-Premium Collection [Day] (Pokémon; produits.json gives the set's date,
+//   16/09/2026, but the collection itself came out on 06/11/2026: GameStop and ICv2, checked by the
+//   control of 21/12/2026, so it was in pre-order on 17/10 and 01/11 too): 560,92 $ →
+//   301,24 $, i.e. 498,46 € → 281,43 €; down at every record (506,09, 337,13, 317,76).
+// - 711214 Magnificent Maestros Display (Yu-Gi-Oh!, 13/11/2026: still in pre-order on 17/10):
+//   473,27 $ → 157,79 $, i.e. 420,57 € → 147,41 €; down at every record (348,39, 198,69, 176,78).
+// Euros: each dollar price at the ECB rate of its record's day, or the last day before it
+// (17/10 was a Saturday: the rate of 16/10, 0,88865; 16/12: 0,93423), and the moves are computed
+// on those euro prices, as in the radar des scellés (so they include the dollar's own move).
+// Photos: TCGplayer, Image workflow on 21/12/2026 (assets/scelle-<id>.jpg).
+// Not the One Piece displays of the radar of 28/06, not the Pokémon guide of 07/06.
+// To redo the day before (rafraichir): the same count and the three products between the two
+// most recent records about two months apart.
+window.PUB = '2027-06-23';
+// Music: Mixkit n° 389, from 0 s (story and TikTok slideshow).
+const GC = SUN, UP = '#5FD3A3', DOWN = '#F0899A';
+const D0 = '17/10/2026', D1 = '16/12/2026', DAY0 = '2026-10-17', DAY1 = '2026-12-16';
+const N = 4225, NDOWN = 1808, NUP = 2194, NEQ = 223;
+// [productId, name, game, French set name or null, release, $ at D0, $ at D1]
+const PR = {
+  bs: [256141, 'Display de Stars Étincelantes', 'Pokémon', 'février 2022', 557.47, 645.09],
+  upc: [704190, 'Coffret Ultra-Premium 30th Celebration [Day]', 'Pokémon', 'novembre 2026', 560.92, 301.24],
+  mm: [711214, 'Display de Magnificent Maestros', 'Yu-Gi-Oh!', 'novembre 2026', 473.27, 157.79],
+};
+const E = (k, i) => eurDu(PR[k][i], i === 4 ? DAY0 : DAY1);
+const pctOf = (a, b) => { const v = (b - a) / a * 100; return (v > 0 ? '+' : '−') + Math.abs(v).toFixed(1).replace('.', ',') + ' %'; };
+const share = (n) => (n / N * 100).toFixed(1).replace('.', ',') + ' %';
+const nb = (n) => n.toLocaleString('fr-FR').replace(/\u202f/g, ' ');
+const rate = (d) => String(tauxDu(d)[1]).replace('.', ',');
+const RATES = `Dollars convertis au taux BCE de chaque jour (${rate(DAY0)} puis ${rate(DAY1)} € pour 1 $)`;
+const SOURCE = `Prix de marché TCGplayer, éditions anglaises, relevés BoostZ du ${D0} et du ${D1}`;
+// The Magnificent Maestros photo is cropped to the box (TCGplayer's « x10 » badge, which says the display holds
+// ten, left out: the name says display).
+const img = (k) => `assets/scelle-${PR[k][0]}${k === 'mm' ? '-boite' : ''}.jpg`;
+// A sealed product: its photo on a white tile, like a shop shelf (as in the radar).
+const tile = (k, x, y, w, h, r = 0, z = 3) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);background:#fff;border:7px solid ${INK};border-radius:22px;box-shadow:14px 14px 0 ${SHADOW};z-index:${z};display:flex;align-items:center;justify-content:center;overflow:hidden"><img src="${img(k)}" style="max-width:90%;max-height:90%;object-fit:contain;display:block"></div>`;
+const verdict = (real, x, y, r) => `<div class="abs" style="left:${x}px;top:${y}px;padding:14px 30px;background:${real ? DONE : PINK};border:6px solid ${INK};border-radius:28px;box-shadow:12px 12px 0 ${SHADOW};transform:rotate(${r}deg);z-index:6"><div class="h" style="font-size:66px;color:${DARK};white-space:nowrap;letter-spacing:0">${real ? 'RÉALITÉ' : 'MYTHE'}</div></div>`;
+const box = (x, y, w, h, kick, text, fill = GC, r = 1.5) => st(x, y, w, h, `<div style="padding:24px 30px;color:${DARK}"><div class="lab" style="font-size:20px;letter-spacing:3px">${kick}</div><div class="ui" style="font-size:28px;line-height:1.3;margin-top:10px">${text}</div></div>`, { fill, r, z: 3 });
+// Two prices of one product, D0 then D1, and the move in colour.
+const move = (k, x, y, w) => { const a = E(k, 4), b = E(k, 5), c = b > a ? UP : DOWN;
+  return st(x, y, w, 200, `<div style="display:flex;align-items:center;justify-content:space-between;height:100%;padding:0 40px">
+    <div><div class="lab mut" style="font-size:20px;letter-spacing:3px">LE 17/10/2026</div><div class="h" style="font-size:52px;margin-top:6px">${eur(a)}</div></div>
+    <div class="h" style="font-size:52px;color:rgba(245,242,251,.5)">→</div>
+    <div style="text-align:right"><div class="lab mut" style="font-size:20px;letter-spacing:3px">LE 16/12/2026</div><div class="h" style="font-size:52px;margin-top:6px;color:${c}">${eur(b)}</div><div class="h" style="font-size:38px;color:${c}">${pctOf(a, b)}</div></div></div>`, { r: -1, z: 4 }); };
+// A product slide: the photo on the left, what it is on the right, its move, a box, the source.
+const proof = (k, kick, title, text, boxKick, boxText) => { const [, name, game] = PR[k];
+  return `${track(['', 'bs', 'stats', 'upc', 'mm'].indexOf(k), 1196, .08)}${head(kick, 'all', 'Mythe ou réalité ?')}
+    <div class="abs h" style="left:70px;top:170px;width:940px;font-size:76px">${title}</div>
+    ${tile(k, 90, 380, 380, 360, -3, 2)}
+    <div class="abs" style="left:530px;top:385px;width:480px">
+      <div class="lab" style="font-size:22px;letter-spacing:4px;color:${GC}">${game.toUpperCase()}</div>
+      <div class="h" style="font-size:40px;line-height:1.12;margin-top:10px">${name}</div>
+      <div class="ui" style="font-size:29px;line-height:1.36;margin-top:16px">${text}</div></div>
+    ${move(k, 70, 790, 940)}
+    ${box(70, 1025, 940, 140, boxKick, boxText, GC, 1)}
+    `; };
+const srcLine = (k) => { const [, , , , a, b] = PR[k];
+  return src(`${SOURCE} (${String(a).replace('.', ',')}&nbsp;$ puis ${String(b).replace('.', ',')}&nbsp;$). ${RATES}&nbsp;; la variation est calculée en euros, hausse du dollar comprise. Photo&nbsp;: TCGplayer.`); };
+
+carousel([
+  ['1-couverture', `${ghosts([[60, 1010, 60, -6], [960, 1020, 60, 8]])}${track(0, 1170, .3)}${head('MYTHE OU RÉALITÉ ?', 'all', 'Produits scellés')}
+    ${tile('bs', 120, 200, 280, 330, -8, 2)}${tile('upc', 380, 175, 330, 330, 0, 3)}${tile('mm', 690, 200, 280, 330, 8, 2)}
+    ${disc(450, 490, 180, VIOLET, `<div class="h" style="font-size:120px;color:#fff;line-height:1">?</div>`, -8)}
+    <div class="abs h" style="left:70px;top:720px;width:940px;text-align:center;font-size:68px;line-height:1.08">«&nbsp;Un produit scellé prend<br><span style="color:${GC}">toujours de la valeur.&nbsp;»</span></div>
+    <div class="abs mut" style="left:0;top:910px;width:1080px;text-align:center;font-weight:600;font-size:36px">Vrai ou faux&nbsp;? On a suivi ${nb(N)} produits.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">La réponse →</div>`],
+  ['2-lidee', `${proof('bs', 'L’IDÉE', 'D’où vient<br>cette idée&nbsp;?',
+    'Sortie en février 2022, cette boîte de 36 boosters <b>monte encore</b> plus de quatre ans après.',
+    'ALORS, TOUJOURS&nbsp;?', 'C’est vrai pour elle. Et pour les ' + nb(N - 1) + ' autres&nbsp;?')}
+    ${srcLine('bs')}`],
+  ['3-releves', `${track(2, 1205, .12)}${head('PREUVE N°&nbsp;1', 'all', 'Mythe ou réalité ?')}
+    <div class="abs h" style="left:70px;top:170px;width:940px;font-size:76px">${nb(N)} scellés,<br><span style="color:${GC}">deux mois plus tard.</span></div>
+    <div class="abs ui" style="left:70px;top:400px;width:940px;font-size:31px;line-height:1.38">Displays, coffrets, decks, boîtes métal&nbsp;: les produits scellés des 8&nbsp;jeux sortis depuis fin 2021 (tous ceux de Warcraft), relevés le ${D0} puis le ${D1}.</div>
+    <div class="abs" style="left:70px;top:560px;width:940px;height:96px;display:flex;border:7px solid ${INK};border-radius:24px;overflow:hidden;box-shadow:14px 14px 0 ${SHADOW}">
+      <div style="width:${NDOWN / N * 100}%;background:${DOWN}"></div><div style="width:${NEQ / N * 100}%;background:#C9C3D9"></div><div style="flex:1;background:${UP}"></div></div>
+    <div class="abs" style="left:70px;top:700px;width:940px;display:flex;justify-content:space-between">
+      <div><div class="h" style="font-size:64px;color:${DOWN}">${share(NDOWN)}</div><div class="ui" style="font-size:28px;margin-top:4px">en baisse<br><span class="mut">${nb(NDOWN)} produits</span></div></div>
+      <div style="text-align:center"><div class="h" style="font-size:64px;color:#C9C3D9">${share(NEQ)}</div><div class="ui" style="font-size:28px;margin-top:4px">sans changement<br><span class="mut">${nb(NEQ)} produits</span></div></div>
+      <div style="text-align:right"><div class="h" style="font-size:64px;color:${UP}">${share(NUP)}</div><div class="ui" style="font-size:28px;margin-top:4px">en hausse<br><span class="mut">${nb(NUP)} produits</span></div></div></div>
+    ${box(70, 1010, 940, 150, 'PLUS DE DEUX SUR CINQ', 'En deux mois, ' + nb(NDOWN) + ' produits scellés ont perdu de la valeur.')}
+    ${src(`${SOURCE}, en dollars (le décompte ignore la hausse du dollar face à l’euro, +5,1&nbsp;% entre ces deux jours). Produits avec un prix de marché aux deux relevés.`)}`],
+  ['4-coffret', `${proof('upc', 'PREUVE N°&nbsp;2', 'Le neuf qui<br><span style="color:' + GC + '">dégringole.</span>',
+    'Sorti le 6&nbsp;novembre 2026&nbsp;: <b>en baisse à chaque relevé</b>, avant comme après sa sortie.',
+    pctOf(E('upc', 4), E('upc', 5)).replace(' ', '&nbsp;') + ' EN DEUX MOIS', 'Le prix de la sortie n’est pas un prix plancher.')}
+    ${srcLine('upc')}`],
+  ['5-display', `${proof('mm', 'PREUVE N°&nbsp;3', 'Le piège de<br><span style="color:' + GC + '">la précommande.</span>',
+    'Dix boîtes, en précommande le 17/10, sortie le 13/11&nbsp;: elle a perdu près des <b>deux tiers</b> de son prix.',
+    'LA PRÉCOMMANDE', 'Ici, le prix le plus haut, c’était avant la sortie.')}
+    ${srcLine('mm')}`],
+  ['6-verdict', `${ghosts([[90, 160, 70, -6], [950, 150, 70, 8]])}${track(5, 1225, .3)}${head('LE VERDICT', 'all', 'Mythe ou réalité ?')}
+    ${verdict(false, 380, 160, -3)}
+    <div class="abs" style="left:90px;top:330px;width:900px;text-align:center;font-weight:600;font-size:36px;line-height:1.36;color:rgba(245,242,251,.88)">Un scellé peut monter quand il <b class="ui" style="color:#fff">n’est plus imprimé</b><br>et que la demande suit. Mais à la sortie,<br>beaucoup <b class="ui" style="color:#fff">perdent</b> de la valeur.</div>
+    ${st(95, 680, 890, 120, `<div class="ui" style="display:flex;align-items:center;justify-content:center;height:100%;text-align:center;font-size:30px;padding:0 28px;white-space:nowrap;color:${DARK}">Et toi, tu gardes tes scellés fermés&nbsp;?</div>`, { fill: GC, r: -2, z: 3 })}
+    ${closing(890, 96)}`],
+]);
+</script></body></html>

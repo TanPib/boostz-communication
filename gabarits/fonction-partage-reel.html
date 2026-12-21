@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ fonction partage</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-06-22';
+// Music: Mixkit n° 233, from 0 s (Reel and story).
+// Fonction à la loupe (tue. 22/06/2027, 18:00): sharing a card. Built like fonction-pre-estimation-reel.html
+// (03/06/2027): drawn screens, the kicker « BOOSTZ · FONCTION À LA LOUPE · LE PARTAGE », the brand violet,
+// cards of three games (Lorcana in the sheet, Pokémon and Magic in the opening fan). App-wide (TanPib,
+// 18/12/2026: never one TCG).
+// Only what the app does (TanPib/boostz-mobile, origin/main 77b8b420 and feat/vc3, read on 21/12/2026; the
+// « Parcours de partage » validated by TanPib on 11/12/2026):
+// - components/share/ShareSheet.js: the sheet « Partager cette carte » (« Partager ce scellé » for a sealed
+//   product), opened from the card's page (CardDetailScreen) or the sealed product's (SealedDetailScreen).
+//   Its settings and their defaults: « Fond de l'image » Clair / Sombre (starts on the app's theme), « Ajouter
+//   le verso » (off; greyed with « Pas encore de photo du verso, à ajouter dans Photos » when the member has
+//   no photo of the back), « Afficher la cote » (OFF by default: an image that says what a card is worth,
+//   with its owner's pseudo, points at a target; greyed when there is no cote with a known source), « Afficher
+//   mon pseudo » and « Ajouter mon code parrain » (on; the code only when GET /referral returns it). Every
+//   opening starts from those defaults. The button « Partager » opens the phone's share sheet (iPhone, and
+//   the Google Play builds through expo-sharing; lib/shareImageFile.js); the APKs of main save the file.
+// - lib/shareImage.js: a 1080 x 1440 PNG, 3:4, « le format d'une photo de téléphone, qui passe tel quel dans
+//   une conversation WhatsApp, un SMS ou Discord sans être recadré »; the facts (NUMÉRO, LANGUE, FINITION,
+//   ÉTAT or GRADATION) only when known; the cote only with its source (« Cardmarket », « TCGplayer »,
+//   « Annonces », « Prix saisi ») and its scope and day (« Cote toutes langues · <date> »).
+// - components/share/ShareImage.js: the drawing, redrawn here at its own coordinates (viewBox 1080 x 1440)
+//   and scaled down: the logo, « Dans la collection de <pseudo> », the panel, the faces (one, or recto and
+//   verso side by side with their labels), the name, the line under it, the cote column, the fact tiles, «
+//   Ta collection TCG sur boostz.fr » and the code. Two departures, for our own rule (no chips or pills,
+//   CLAUDE.md): the source of the cote is plain coloured text with its dot (the app draws it in a rounded
+//   tag), and the code is plain text (the app draws a dashed frame).
+// - Referral (server/src/config/economy.js, referral): the friend who enters the code gets 150 Boosties, the
+//   sponsor 100 per friend; the code is entered within 7 days of signing up (redeemWindowDays).
+// Example values, said so on screen: the pseudo « TonPseudo » and the code « AB12CD », which can never be a
+// real code (lib/referral.js: no 0, O, 1, I or L in a code). The card: Génie, Fait le show, Premier Chapitre
+// 209/204 (Lorcana, enchantée; Ravensburger French scan, assets/qz-lor-genie-209.jpg, as in the quiz of
+// 27/03), with the app's Lorcana card back as its verso; its cote is the app's own (CardPrice lorcana,
+// language '', source tcgcsv, catalogCardId cms2aex7z0067ri30urkj3tn7): 125,51 EUR on 20/12/2026, to check
+// again the day before (rafraichir). The fan: Pyrax (Pokémon, Foudre Noire SV10.5 100, French scan from
+// TCGdex, never used in a post) and Liliana Vess (Magic, Lorwyn, French scan from Scryfall, last seen in the
+// quiz of 08/02). Control of 21/12/2026: Wailord (25/05) and Chevalier de diamant (17/05) were replaced, both
+// shown less than six weeks before.
+const C = VSOFT, VI = '#8B3DFF';
+const T1 = 1.6, T2 = 7.0, T3 = 12.4, T4 = 17.8, T5 = 23.2, END = 29.0;
+const ON_COTE = T2 + 1.2, ON_VERSO = T3 + 1.2, ON_LIGHT = T5 + 1.2, PRESS = T5 + 3.4;
+const CARD = { name: 'Génie - Fait le show', meta: 'Lorcana · Premier Chapitre', recto: 'assets/qz-lor-genie-209.jpg', verso: 'assets/dos-lorcana.svg',
+  facts: [['NUMÉRO', '209/204'], ['LANGUE', 'Français'], ['ÉTAT', 'Near Mint']],
+  price: { amount: '125,51 €', source: 'TCGplayer', detail: ['Cote toutes langues ·', '20/12/2026'] } };
+const PSEUDO = 'TonPseudo', CODE = 'AB12CD';
+const FAN = ['assets/pap-pk-pyrax-sv105b-100.png', 'assets/qz-lor-genie-209.jpg', 'assets/qz-mg-liliana-lrw-fr.png'];
+const PAL = {
+  dark: { bg: 'linear-gradient(170deg,#08070B,#120D1A 35%,#1B1025 70%,#150E1F)', ink: '#F5F2EC', muted: '#A8A2B8', accent: '#C4B5FD', panel: '#2E2838', border: 'rgba(255,255,255,0.22)', tile: 'rgba(255,255,255,0.07)', slot: 'rgba(196,181,253,0.16)', back: 'rgba(58,169,255,0.14)' },
+  light: { bg: 'linear-gradient(170deg,#FFFFFF,#FBFAFD 35%,#F6F4FA 70%,#F8F5FB)', ink: '#1A1225', muted: '#756A83', accent: '#7C3AED', panel: '#FFFFFF', border: 'rgba(26,18,37,0.14)', tile: '#F6F4FA', slot: '#EDE9FE', back: '#E6F1FB' },
+};
+// The share image, at the app's own coordinates (ShareImage.js), 1080 x 1440.
+const shareImage = ({ verso, cote, light, pseudo = true, code = true }) => {
+  const c = light ? PAL.light : PAL.dark, P = 56, IN = { x: 100, y: 200, w: 880 };
+  const faces = verso ? [[120, 200, 400, 558], [560, 200, 400, 558]] : [[305, 200, 470, 656]];
+  const bottom = verso ? 200 + 558 + 48 : 200 + 656, top = bottom + 44;
+  const lw = cote ? IN.w - 340 - 24 : IN.w;
+  const lines = cote ? ['Génie - Fait le', 'show'] : [CARD.name];
+  const base = lines.map((_, i) => top + 46 + i * 58), metaY = base[base.length - 1] + 46;
+  const fw = (IN.w - 16 * 2) / 3, fy = 1296 - 44 - 110;
+  const face = ([x, y, w, h], i) => `<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:24px;background:${i ? c.back : c.slot}"><img src="${i ? CARD.verso : CARD.recto}" style="position:absolute;left:14px;top:14px;width:${w - 28}px;height:${h - 28}px;border-radius:14px;object-fit:contain"></div>
+    ${verso ? `<div style="position:absolute;left:${x}px;top:${y + h + 12}px;width:${w}px;text-align:center;font-family:'DM Sans';font-weight:700;font-size:22px;color:${c.muted}">${i ? 'Verso' : 'Recto'}</div>` : ''}`;
+  return `<div style="position:absolute;inset:0;background:${c.bg}"></div>
+    <div style="position:absolute;left:${P}px;top:58px;display:flex;align-items:baseline"><span style="font-family:'DM Sans';font-weight:700;font-size:40px;color:${c.ink}">boost</span><span style="font-family:Poppins;font-weight:800;font-size:70px;line-height:1;display:inline-block;background:linear-gradient(135deg,#FF4FA0,#8B3DFF,#3AA9FF);-webkit-background-clip:text;color:transparent;margin-left:4px">z</span></div>
+    ${pseudo ? `<div class="hl-pseudo" style="position:absolute;right:${P}px;top:64px;text-align:right;line-height:1.25"><div style="font-family:'DM Sans';font-size:23px;color:${c.muted}">Dans la collection de</div><div style="font-family:'DM Sans';font-weight:600;font-size:30px;color:${c.ink}">${PSEUDO}</div></div>` : ''}
+    <div style="position:absolute;left:${P}px;top:156px;width:968px;height:1140px;border-radius:52px;background:${c.panel};box-shadow:inset 0 0 0 3px ${c.border}"></div>
+    ${faces.map(face).join('')}
+    ${lines.map((l, i) => `<div style="position:absolute;left:${IN.x}px;top:${base[i] - 46}px;font-family:Poppins;font-weight:800;font-size:50px;line-height:58px;color:${c.ink};white-space:nowrap">${l}</div>`).join('')}
+    <div style="position:absolute;left:${IN.x}px;top:${metaY - 28}px;font-family:'DM Sans';font-size:28px;color:${c.muted}">${CARD.meta}</div>
+    ${cote ? `<div style="position:absolute;right:100px;top:${top}px;text-align:right">
+      <div style="font-family:'DM Sans';font-weight:700;font-size:22px;letter-spacing:3px;color:${c.muted}">COTE</div>
+      <div style="font-family:Sora;font-weight:600;font-size:54px;line-height:1.1;color:${c.ink}">${CARD.price.amount}</div>
+      <div style="margin-top:8px;font-family:'DM Sans';font-weight:700;font-size:24px;color:${c.accent}"><span style="display:inline-block;width:14px;height:14px;border-radius:7px;background:${c.accent};margin-right:10px"></span>${CARD.price.source}</div>
+      <div style="margin-top:12px;font-family:'DM Sans';font-size:22px;line-height:30px;color:${c.muted}">${CARD.price.detail.join('<br>')}</div></div>` : ''}
+    ${CARD.facts.map(([k, v], i) => `<div style="position:absolute;left:${IN.x + i * (fw + 16)}px;top:${fy}px;width:${fw}px;height:110px;border-radius:24px;background:${c.tile}"><div style="position:absolute;left:22px;top:22px;font-family:'DM Sans';font-weight:700;font-size:19px;letter-spacing:2px;color:${c.muted}">${k}</div><div style="position:absolute;left:22px;top:52px;font-family:'DM Sans';font-weight:600;font-size:28px;color:${c.ink}">${v}</div></div>`).join('')}
+    <div style="position:absolute;left:${P}px;top:1350px;font-family:'DM Sans';font-size:28px;color:${c.muted}">Ta collection TCG sur <span style="color:${c.accent};font-weight:600">boostz.fr</span></div>
+    ${code ? `<div class="hl-code" style="position:absolute;right:${P}px;top:1346px;font-family:'DM Sans';font-weight:700;font-size:28px;color:${c.accent}">Code ${CODE}</div>` : ''}`;
+};
+// The sheet (ShareSheet.js), drawn: its title, the preview, the five settings, the button.
+const IMW = 370, IMS = IMW / 1080, IMH = 1440 * IMS;
+const ROWS = [['fond', 'Fond de l’image'], ['verso', 'Ajouter le verso'], ['cote', 'Afficher la cote'], ['pseudo', 'Afficher mon pseudo'], ['code', 'Ajouter mon code parrain']];
+const SW = 860, SX = (1080 - SW) / 2, SY = 420, RH = 82;
+const sheet = `<div class="abs" ${A(.5, END - .4, 0, 'rise')} style="left:${SX}px;top:${SY}px;width:${SW}px;height:1290px;border-radius:52px;background:#231E2C;border:6px solid ${INK};box-shadow:16px 16px 0 ${SHADOW};overflow:hidden;z-index:4">
+  <div style="position:absolute;left:44px;top:34px;font-family:Poppins;font-weight:800;font-size:42px;color:#F5F2EC">Partager cette carte</div>
+  <div style="position:absolute;right:40px;top:34px;width:62px;height:62px;border-radius:31px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 12 12"><path d="M2 2 L10 10 M10 2 L2 10" stroke="#A8A2B8" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+  <div style="position:absolute;left:34px;right:34px;top:120px;height:${IMH + 40}px;border-radius:36px;background:rgba(255,255,255,.06)">
+    <div id="img" style="position:absolute;left:${(SW - 68 - IMW) / 2}px;top:20px;width:${IMW}px;height:${IMH}px;border-radius:18px;overflow:hidden"><div id="imgin" style="position:absolute;left:0;top:0;width:1080px;height:1440px;transform:scale(${IMS});transform-origin:0 0"></div></div></div>
+  <div style="position:absolute;left:34px;right:34px;top:${120 + IMH + 64}px;border:3px solid rgba(255,255,255,.16);border-radius:34px">
+    ${ROWS.map(([k, l], i) => `<div class="row" data-k="${k}" style="position:relative;height:${RH}px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 34px;${i < ROWS.length - 1 ? 'border-bottom:2px solid rgba(255,255,255,.12);' : ''}">
+      <span style="font-family:'DM Sans';font-weight:700;font-size:32px;color:#F5F2EC">${l}</span>
+      ${k === 'fond' ? `<div style="width:330px;height:62px;border-radius:31px;border:3px solid rgba(255,255,255,.16);display:flex;padding:4px;box-sizing:border-box;position:relative">
+          <div class="seg" style="position:absolute;top:4px;bottom:4px;width:158px;border-radius:27px;background:rgba(196,181,253,.24);border:2px solid ${C}"></div>
+          <div style="flex:1;display:flex;align-items:center;justify-content:center;font-family:'DM Sans';font-weight:700;font-size:28px;color:#F5F2EC;z-index:1" class="seg-l">Clair</div><div style="flex:1;display:flex;align-items:center;justify-content:center;font-family:'DM Sans';font-weight:700;font-size:28px;color:#F5F2EC;z-index:1" class="seg-d">Sombre</div></div>`
+        : `<div class="sw" style="width:96px;height:55px;border-radius:28px;background:rgba(255,255,255,.18);position:relative"><div class="kn" style="position:absolute;top:5px;left:5px;width:45px;height:45px;border-radius:23px;background:#fff"></div></div>`}</div>`).join('')}</div>
+  <div class="cta" style="position:absolute;left:34px;right:34px;bottom:34px;height:104px;border-radius:34px;background:#3B2D57;border:3px solid #6E5A9C;display:flex;align-items:center;justify-content:center;gap:16px">
+    <svg width="34" height="34" viewBox="0 0 24 24"><path d="M12 15V3 M7 8l5-5 5 5 M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="${C}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span style="font-family:'DM Sans';font-weight:700;font-size:36px;color:${C}">Partager</span></div>
+</div>`;
+// A step: its number and words at the top, between at and out.
+const title = (n, html, sub, at, out) => `<div class="abs" ${A(at, out, 0, 'rise')} style="left:70px;top:196px;width:940px;z-index:6">
+    <div class="h" style="font-size:74px;line-height:1.05;white-space:nowrap"><span style="color:${C}">${n}.</span> ${html}</div>
+    <div class="ui" style="font-size:32px;line-height:1.32;margin-top:14px;color:rgba(245,242,251,.88)">${sub}</div></div>`;
+// A ring around the row being explained.
+const ring = (k, at, out) => { const i = ROWS.findIndex((r) => r[0] === k), y = SY + 6 + 120 + IMH + 64 + 3 + i * RH;
+  return `<div class="abs" ${A(at, out, 0, 'fade')} style="left:${SX + 22}px;top:${y - 6}px;width:${SW - 32}px;height:${RH + 12}px;border:6px solid ${SUN};border-radius:26px;z-index:7;box-sizing:border-box"></div>`; };
+const DESSIN = 'ÉCRANS DESSINÉS D’APRÈS L’APPLI · VALEURS D’EXEMPLE';
+
+reel(`${ghosts([[950, 1540, 70, 7], [30, 1585, 56, -8]])}
+  ${reelPath('M-20 1888 C160 1858 300 1910 520 1890 S860 1866 1100 1880')}
+  <div class="abs lab" ${A(.2, END - .4, 0, 'rise')} style="left:70px;top:140px;font-size:26px;letter-spacing:6px;color:${C}">BOOSTZ · FONCTION À LA LOUPE · LE PARTAGE</div>
+  ${FAN.map((s, i) => `<div class="abs" ${A(.1 + i * .12, T1 - .1, [-9, 0, 9][i])} style="left:${150 + i * 260}px;top:${[300, 260, 300][i]}px;width:260px;height:${Math.round(260 * 1.39)}px;border:6px solid ${INK};border-radius:16px;overflow:hidden;box-shadow:10px 10px 0 ${SHADOW};z-index:${8 + (i === 1)}"><img src="${s}" style="width:100%;height:100%;object-fit:cover;display:block"></div>`).join('')}
+
+  ${title(1, 'Une image <span style="color:' + C + '">prête à poster</span>', 'En 1080 × 1440, le format photo du téléphone&nbsp;:<br>elle passe telle quelle dans WhatsApp ou Discord.', T1, T2 - .2)}
+  ${title(2, 'Avec <span style="color:' + C + '">ou sans</span> sa cote', 'Éteinte au départ&nbsp;: c’est toi qui choisis<br>de la montrer, toujours avec sa source.', T2, T3 - .2)}
+  ${ring('cote', T2 + .5, T3 - .2)}
+  ${title(3, 'Et <span style="color:' + C + '">son verso</span>', 'Ta photo du dos, à côté du recto&nbsp;:<br>on voit les deux faces de ta carte.', T3, T4 - .2)}
+  ${ring('verso', T3 + .5, T4 - .2)}
+  ${title(4, 'Ton pseudo, <span style="color:' + C + '">ton code</span>', 'Un ami s’inscrit et le saisit dans ses 7 jours&nbsp;:<br>150 Boosties pour lui, 100 pour toi.', T4, T5 - .2)}
+  ${ring('pseudo', T4 + .5, T5 - .2)}${ring('code', T4 + .5, T5 - .2)}
+  ${title(5, 'Clair <span style="color:' + C + '">ou sombre</span>', 'Puis «&nbsp;Partager&nbsp;»&nbsp;: la feuille de partage<br>du téléphone s’ouvre, avec ton image.', T5, END - .4)}
+  ${ring('fond', T5 + .5, PRESS - .3)}
+  ${sheet}
+  <div class="abs lab" ${A(1.0, END - .4, 0, 'fade')} style="left:0;width:1080px;top:1734px;text-align:center;font-size:21px;letter-spacing:4px;color:rgba(245,242,251,.5)">${DESSIN}</div>
+  <div class="abs" ${A(1.0, END - .4, 0, 'fade')} style="left:70px;right:70px;top:1770px;text-align:center;font-family:Exo;font-size:22px;line-height:1.35;color:rgba(255,255,255,.42)">D’après le code de l’appli BoostZ. Cote de l’appli le 20/12/2026 (TCGplayer, toutes langues). Disney Lorcana&nbsp;: ©&nbsp;Disney, édité par Ravensburger.</div>
+
+  <div class="abs" ${A(END - .4, null, 0, 'fade')} style="left:0;top:0;width:1080px;height:1920px;background:#131020;z-index:20"></div>
+  <div class="abs h" ${A(END - .1, null, 0, 'rise')} style="left:0;top:430px;width:1080px;text-align:center;font-size:84px;z-index:21">Tu partages<br><span style="color:${C}">laquelle en premier&nbsp;?</span></div>
+  <div class="abs ui" ${A(END + .3, null, 0, 'rise')} style="left:0;top:700px;width:1080px;text-align:center;font-size:36px;color:rgba(245,242,251,.85);z-index:21">Ça marche aussi pour tes produits scellés.</div>
+  <div class="abs" ${A(END + .6, null, 0, 'rise')} style="left:0;top:0;width:1080px;height:1920px;z-index:21">${closing(900)}</div>`, END + 4.4);
+
+// Deterministic in t: the switches move, the image follows the settings, the button is pressed.
+const state = (t) => ({ cote: t >= ON_COTE, verso: t >= ON_VERSO, light: t >= ON_LIGHT });
+let last = '';
+const baseRender = window.render;
+window.render = (t) => {
+  baseRender(t);
+  const s = state(t), key = JSON.stringify(s);
+  if (key !== last) { document.getElementById('imgin').innerHTML = shareImage(s); last = key; }
+  const knob = (on) => clamp((t - on) / .25);
+  const k = { verso: knob(ON_VERSO), cote: knob(ON_COTE), pseudo: 1, code: 1 };
+  document.querySelectorAll('.row').forEach((row) => { const id = row.dataset.k;
+    if (id === 'fond') { const f = knob(ON_LIGHT); row.querySelector('.seg').style.left = `${4 + (1 - f) * 160}px`; return; }
+    const v = k[id]; row.querySelector('.kn').style.left = `${5 + v * 41}px`;
+    row.querySelector('.sw').style.background = v > .5 ? C : 'rgba(255,255,255,.18)'; });
+  const p = clamp((t - PRESS) / .5), press = Math.sin(Math.PI * p);
+  const cta = document.querySelector('.cta'); cta.style.transform = `scale(${1 - .05 * press})`; cta.style.background = press > .05 ? '#4E3C74' : '#3B2D57';
+};
+window.render(0);
+</script></body></html>

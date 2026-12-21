@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ choisis ta couleur One Piece</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Choisis ton combattant", One Piece Card Game (thu. 24/06/2027, 10:00): which colour do you play?
+// Copied from combattant-leaders-op-reel.html (18/01/2027), six fighters instead of five.
+// The angle: the six colours of the game, each through the leader of its FIRST starter deck (English
+// release dates, TCGplayer groups, donnees/pages/tcgcsv-68-*-products.json): ST-01 Straw Hat Crew (red,
+// Monkey.D.Luffy ST01-001), ST-02 Worst Generation (green, Eustass"Captain"Kid ST02-001), ST-03 The Seven
+// Warlords of the Sea (blue, Crocodile ST03-001), ST-04 Animal Kingdom Pirates (purple, Kaido ST04-001),
+// all four on 02/12/2022; ST-06 Absolute Justice (black, Sakazuki ST06-001) on 10/03/2023; ST-07 Big Mom
+// Pirates (yellow, Charlotte Linlin ST07-001) on 30/06/2023. ST-05 (Film Edition, 03/02/2023) is purple
+// again, so ST-06 and ST-07 are the first black and yellow starters.
+// Every leader: Life 5, Power 5000 (read on the cards and TCGplayer's data). Effects, as printed (Luffy,
+// Crocodile and Kaido were later reprinted with an errata in the Revision Pack, TCGplayer's note; the cards
+// shown are the original prints):
+// - Luffy: [Activate: Main] [Once Per Turn] gives this Leader or 1 Character up to 1 rested DON!! card.
+// - Kid: [Activate: Main] [Once Per Turn] (3), trash 1 card from your hand: set this Leader as active.
+// - Crocodile: [Activate: Main] [Once Per Turn] DON!! -4: return up to 1 Character with a cost of 5 or less
+//   to the owner's hand.
+// - Kaido: [Activate: Main] [Once Per Turn] DON!! -7: trash up to 1 of your opponent's Life cards.
+// - Sakazuki: [Activate: Main] [Once Per Turn] (3), trash 1 card: K.O. up to 1 of your opponent's
+//   Characters with a cost of 0.
+// - Charlotte Linlin: [DON!! x2] [When Attacking] add 1 Life card to your hand: if you have 2 or less Life
+//   cards, add up to 1 card from your hand to the top of your Life cards.
+// The style of each colour, in one word (attack, rest, hand, DON!!, K.O., Life), as the colour guides put
+// it (Dot Esports, « One Piece Card Game colors explained »; CoolStuffInc, « A guide to the colors of the
+// One Piece trading card game », 13/04/2026), and as each leader's own text shows.
+// Scans: TCGplayer product images of the English cards (Image workflow, 21/12/2026), 600 x 838 (Luffy
+// 715 x 1000, Kaido 500 x 700, already in cbt-st04-001-kaido-tcgp.jpg from 18/01). Crocodile, Sakazuki and
+// Charlotte Linlin exist only as Bandai's official visuals marked SAMPLE (TCGplayer, onepiece-cardgame.com
+// in English and Japanese, all looked at on 21/12/2026); no clean black or yellow leader was found among 60
+// product images of the leaders of OP-01 to OP-10: said on screen and in the note.
+// Kaido ST04-001 was in the leaders Reel of 18/01, five months earlier; no other of these cards is in a
+// post of the three weeks around 24/06 (the Luffy of the zoom of 04/07 is OP05-119, another card).
+window.PUB = '2027-06-24';
+// Control of 21/12/2026: the deck codes of the source line kept whole (« ST- » ended a line). Bandai's own
+// card list (en.onepiece-cardgame.com/images/cardlist/card/ST03-001.png, ST06-001, ST07-001) and Limitless
+// TCG carry the same SAMPLE mark: no clean scan exists for these three leaders.
+// Music: Mixkit n° 227, from 0 s (Reel and story).
+const C = GAMES.onepiece[1];
+// [image, short name, full name, code, colour, hex, style, what the leader does, deck]
+const FIGHTERS = [
+  ['cbt-st01-001-luffy-tcgp.jpg', 'Luffy', 'Monkey.D.Luffy', 'ST01-001', 'Rouge', '#E8485E', 'L’ATTAQUE', 'donne une DON!!<br>de plus pour frapper', 'ST-01 Straw Hat Crew · 2022'],
+  ['cbt-st02-001-kid-tcgp.jpg', 'Kid', 'Eustass Kid', 'ST02-001', 'Vert', '#3DBE6C', 'LE REPOS', 'se redresse<br>pour attaquer encore', 'ST-02 Worst Generation · 2022'],
+  ['cbt-st03-001-crocodile-tcgp.jpg', 'Crocodile', 'Crocodile', 'ST03-001', 'Bleu', '#3AA9FF', 'LA MAIN', 'renvoie un Personnage<br>dans la main', 'ST-03 Seven Warlords · 2022'],
+  ['cbt-st04-001-kaido-tcgp.jpg', 'Kaido', 'Kaido', 'ST04-001', 'Violet', '#A66FD1', 'LES DON!!', 'DON!! −7&nbsp;: défausse<br>une Vie adverse', 'ST-04 Animal Kingdom · 2022'],
+  ['cbt-st06-001-sakazuki-tcgp.jpg', 'Sakazuki', 'Sakazuki', 'ST06-001', 'Noir', '#A9A5B8', 'LE K.O.', 'met K.O.<br>un Personnage de coût 0', 'ST-06 Absolute Justice · 2023'],
+  ['cbt-st07-001-linlin-tcgp.jpg', 'Big Mom', 'Charlotte Linlin', 'ST07-001', 'Jaune', '#F5D33B', 'LES VIES', 'joue avec<br>ses cartes Vie', 'ST-07 Big Mom Pirates · 2023'],
+];
+const S0 = 1.4, D = 2.5, ASK = S0 + FIGHTERS.length * D + .1, OUT = ASK + 3.4;
+const RW = 150, RH = 209, RY = 1190, RX = (i) => 60 + i * 165;
+const img = (f) => `assets/${f}`;
+
+// The preview: the hovered leader's card in large, its colour, its style, what it does.
+const preview = ([f, , name, code, col, hex, style, eff, deck], k) => {
+  const s = S0 + k * D, o = s + D - .05;
+  return `${card(img(f), 80, 420, 440, -3, 3, { h: 614, attrs: A(s, o, -3) })}
+  <div class="abs" style="left:580px;top:425px;width:440px" ${A(s + .15, o, 0, 'rise')}>
+    <div class="lab" style="font-size:24px;letter-spacing:5px;color:rgba(245,242,251,.7)">LEADER ${code}</div>
+    <div class="h" style="font-size:110px;line-height:1;margin-top:14px;color:${hex}">${col}</div>
+    <div class="lab" style="font-size:30px;letter-spacing:5px;margin-top:18px;color:${hex}">${style}</div>
+    <div class="h" style="font-size:44px;margin-top:22px;white-space:nowrap">${name}</div>
+    <div class="ui" style="font-size:31px;line-height:1.3;margin-top:14px;color:rgba(245,242,251,.88)">${eff}</div>
+    <div class="mut" style="font-weight:600;font-size:24px;margin-top:20px">${deck}</div></div>`;
+};
+// The roster: the six leaders, always there; a bar in each colour.
+const roster = FIGHTERS.map(([f, short, , , , hex], i) => `${card(img(f), RX(i), RY, RW, 0, 2, { h: RH, attrs: A(.5 + i * .1, null, 0) })}
+  <div class="abs ui" style="left:${RX(i) - 10}px;top:${RY + RH + 24}px;width:${RW + 20}px;text-align:center;font-size:28px;white-space:nowrap" ${A(.6 + i * .1, null, 0, 'rise')}>${short}</div>
+  <div class="abs" style="left:${RX(i) + RW / 2 - 36}px;top:${RY + RH + 72}px;width:72px;height:12px;border-radius:6px;background:${hex}" ${A(.6 + i * .1, null, 0, 'fade')}></div>`).join('');
+const cursor = FIGHTERS.map((_, k) => `<div class="abs" style="left:${RX(k) - 14}px;top:${RY - 14}px;width:${RW + 28}px;height:${RH + 28}px;border:9px solid ${C};border-radius:24px;z-index:1" ${A(S0 + k * D, S0 + (k + 1) * D - .05, 0, 'fade')}>
+  <div class="ui" style="position:absolute;left:-16px;top:-32px;background:${VIOLET};color:#fff;border:5px solid ${INK};border-radius:16px;padding:2px 12px;font-size:26px;box-shadow:6px 6px 0 ${SHADOW}">P1</div></div>`).join('');
+
+// The drifting ghost fades out before the end text (control, 17/12).
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, OUT - .3, 0, 'fade')}>${ghosts([[960, 880, 70, 6]])}</div>
+  ${reelPath('M-20 1850 C160 1800 300 1895 520 1858 S860 1790 1100 1830')}
+  ${head('CHOISIS TA COULEUR', 'onepiece', 'One Piece Card Game')}
+  <div class="abs h" style="left:70px;top:190px;width:940px;font-size:84px" ${A(.2, OUT, 0, 'rise')}>Six couleurs&nbsp;?<br><span style="color:${C}">Choisis la tienne.</span></div>
+  ${FIGHTERS.map(preview).join('')}
+  ${roster}${cursor}
+  ${st(120, 560, 840, 200, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:86px;color:${DARK}">Tu joues laquelle&nbsp;?</div>`, { fill: C, r: -2, z: 6, attrs: A(ASK, OUT, -2) })}
+  <div class="abs mut" style="left:0;top:820px;width:1080px;text-align:center;font-weight:600;font-size:40px" ${A(ASK + .5, OUT, 0, 'rise')}>Une seule couleur, réponds en commentaire</div>
+  <div class="abs" style="left:70px;right:70px;top:1620px;text-align:center;font-family:Exo;font-size:22px;line-height:1.35;color:rgba(255,255,255,.45)" ${A(.6, OUT, 0, 'fade')}>Le leader du premier deck de démarrage de chaque couleur, cartes en version anglaise&nbsp;: <span style="white-space:nowrap">ST-01</span> à <span style="white-space:nowrap">ST-04</span> (02/12/2022), <span style="white-space:nowrap">ST-06</span> (10/03/2023), <span style="white-space:nowrap">ST-07</span> (30/06/2023). Effets lus sur les cartes. Images&nbsp;: TCGplayer, visuels officiels Bandai&nbsp;; Crocodile, Sakazuki et Charlotte Linlin marqués SAMPLE par Bandai.</div>
+  <div class="abs h" style="left:0;top:500px;width:1080px;text-align:center;font-size:88px" ${A(OUT + .2, null, 0, 'rise')}>Rouge, vert, bleu,<br><span style="color:${C}">violet, noir ou jaune&nbsp;?</span></div>
+  <div ${A(OUT + .7, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, OUT + 3.6);
+</script></body></html>
