@@ -23,6 +23,21 @@ sh outils/mixer.sh <vidéo> "$(sh outils/piste.sh 135)" <sortie.mp4>   # remixe 
 
 Le numéro est celui de l'adresse du morceau sur Mixkit. Le mixage reste le même que pour nos pistes : environ −18 LUFS, fondu d'entrée et de sortie.
 
+## Avis de TanPib
+
+Jusqu'au 21/12/2026, chaque morceau a été choisi d'après des mesures (tempo, volume, part de grave), sans être écouté par TanPib. Le 21/12, il a demandé à choisir lui-même. La page « Choix des musiques » (https://claude.ai/artifact/7RGQTZGoHr9UAVnr18q21b) propose un extrait de 20 s de chacun des 219 morceaux téléchargés. L'extrait part du début conseillé, et tous les extraits sont au même volume. Les morceaux des prochains posts sont en tête de liste. Il classe chaque morceau dans la collection `pistes` (doc = numéro Mixkit), avec la `note` `adore`, `ok` ou `non` et une `remarque`.
+
+Ce que chaque note entraîne :
+
+- `adore` : le morceau est préféré pour les nouveaux Reels.
+- `ok` : il reste utilisable, plutôt pour les stories et les diaporamas.
+- `non` : il est remplacé dans chaque post à venir qui l'utilise, en commençant par les plus proches. Cela vaut pour la vidéo, la story, le diaporama TikTok, les médias du calendrier et les posts Metricool déjà programmés. Il n'est plus jamais choisi.
+
+La tâche « avis, programmation et production » lit ces notes et les reporte ci-dessous.
+
+| N° | Avis | Remarque | Le |
+|---|---|---|---|
+
 ## Les morceaux
 
 Tempo et entrée de la batterie mesurés sur le fichier (analyse du 13/11/2026), ambiance d'après les étiquettes de Mixkit.
@@ -214,6 +229,10 @@ Tempo et entrée de la batterie mesurés sur le fichier (analyse du 13/11/2026),
 | 227 | titre non relevé | non relevé | environ 92 BPM (mesuré le 21/12) | 0 s (pas de silence au début, mesuré) | rythmé, doux (−15,2 dB RMS, 36 % de l'énergie sous 250 Hz ; mesuré, pas écouté) | Reel et story du 24/06/2027 (Choisis ta couleur, One Piece) |
 | 233 | titre non relevé | non relevé | environ 76 BPM (mesuré le 21/12) | 0 s (pas de silence au début, mesuré) | doux (−20,6 dB RMS, 32 % de l'énergie sous 250 Hz ; mesuré, pas écouté) | Reel et story du 22/06/2027 à 18 h (Fonction à la loupe : le partage d'une carte) |
 | 389 | titre non relevé | non relevé | environ 60 BPM (mesuré le 21/12) | 0 s (pas de silence au début, mesuré) | posé, grave (−16,2 dB RMS, 49 % de l'énergie sous 250 Hz ; mesuré, pas écouté) | story et diaporama TikTok du 23/06/2027 à 18 h (Mythe ou réalité : les scellés prennent-ils toujours de la valeur ?) |
+| 779 | titre non relevé | non relevé | non mesuré | 0 s (pas de silence au début, mesuré le 21/12) | présent (−12,0 LUFS sur les 40 premières secondes ; mesuré, pas écouté) | Reel et story du 18/07/2027 (Le classeur à thème, page Le ciel) |
+| 780 | titre non relevé | non relevé | non mesuré | 0 s (pas de silence au début, mesuré le 21/12) | doux (−14,7 LUFS sur les 40 premières secondes ; mesuré, pas écouté) | story et diaporama TikTok du 16/07/2027 (Les raretés, saison 2 : l’ère Méga-Évolution, Pokémon) |
+| 781 | titre non relevé | non relevé | non mesuré | 0 s (pas de silence au début, mesuré le 21/12) | doux (−15,8 LUFS sur les 40 premières secondes ; mesuré, pas écouté) | story et diaporama TikTok du 21/07/2027 (Zoom sur un artiste : Akira Toriyama) |
+| 782 | titre non relevé | non relevé | non mesuré | 0 s (pas de silence au début, mesuré le 21/12) | très doux (−18,4 LUFS sur les 40 premières secondes ; mesuré, pas écouté) | story et diaporama TikTok du 22/07/2027 (Le détail caché n° 10, Évolutions Prismatiques) |
 
 Pistes composées par `outils/musique.mjs` (pas de morceau Mixkit) : `enquetelor` (90 BPM, F Dm Bb C, boîte à musique en arpèges, balais, mélodie d'enquête écrite, plus douce) pour le Reel et la story du 05/01 à 18 h (Zoom mystère n° 4, Lorcana, Winnie l'Ourson) ; `enqueteobiwan` (88 BPM, Gm Eb Cm D, guitare pincée, balais, mélodie d'enquête écrite) pour le Reel et la story du 16/01 à 18 h (Zoom mystère n° 5, Star Wars Unlimited, Obi-Wan Kenobi) ; `enquetedb` (102 BPM, Dm Bb Gm A, pizzicato, kit « bounce », mélodie d'enquête écrite, plus vive) pour le Reel et la story du 20/12 à 18 h (Zoom mystère n° 2, Dragon Ball) ; `enqueteswu` (84 BPM, Em C Am B, piano feutré, accords tenus, kit « halftime », mélodie d'enquête écrite, plus lente) pour le Reel et la story du 30/12 à 18 h (Zoom mystère n° 3, Star Wars Unlimited) ; `analyselorcana` (78 BPM, F Am Dm Bb en arpèges, boîte à musique, balais) pour la story du 23/12 (Analyse de carte, Lorcana) ; `typesnoel` (94 BPM, C Am F G, mélodie de clochettes écrite, propre, sans effet lo-fi) pour le Reel et la story du 24/12 à 18 h (Les types de collectionneurs, Noël) ; `negishi` (88 BPM, Rhodes, kit « bounce ») pour la story du 26/12 (Zoom sur Shigenori Negishi) ; `alerte` (78 BPM, vibraphone, balais) pour le Reel et la story du 28/12 à 18 h (L'alerte de prix) ; `quinzaine` (96 BPM, Eb Bb Cm Ab en arpèges, vibraphone, kit « pop », propre, sans effet lo-fi, de la même famille que `moisrestant`, `compte` et `veille` du compte à rebours) pour le Reel et la story du 31/12 à 18 h (Lancement J-14).
 
