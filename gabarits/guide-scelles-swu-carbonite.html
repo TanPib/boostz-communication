@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ guide des scellés Star Wars Unlimited 2</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// "Le guide des produits scellés" (type 21), Star Wars Unlimited, part 2
+// (wed. 07/07/2027, 10:00). Copied from guide-scelles-pokemon-japon.html (the
+// design of 16/12/2026: products cut out with outils/detoure.py, no white box).
+// Part 1 (13/06, produits-scelles.html#starwarsunlimited) showed each format
+// once, with no price. Part 2 goes deeper into three of them, with their
+// prices set by set: the booster, the Carbonite booster, the two-player starter.
+// Facts, read on 21/12/2026:
+// - Booster: 16 cards, 9 commons, 3 uncommons, 1 rare or legendary, 1 leader,
+//   1 base or token, 1 foil (Asmodee Canada, French Secrets du Pouvoir display
+//   FFGSWH0602FR; Miniature Market, Homeworlds booster FFGSWH0902EN). The
+//   Homeworlds pack itself prints « 16-CARD BOOSTER PACK » (photo).
+// - Carbonite Edition, Homeworlds: 16 cards, about 1 Hyperspace or Showcase
+//   leader, 6 foils, 1 foil rare or legendary, 1 Prestige, 4 Hyperspace,
+//   1 Hyperspace rare or legendary, 2 Hyperspace foils (Miniature Market,
+//   FFGSWH0906EN, « approximately »). Every card is a variant of a card of the
+//   set, and Prestige cards are only in Carbonite packs (starwarsunlimited.com,
+//   « Packs of Prestige », written for Jump to Lightspeed, the first set with
+//   Carbonite packs: TCGplayer has none before it). 12 packs a display (the
+//   TCGplayer product, « Booster Display », Miniature Market « Box (12) »).
+// - Two-player starter, Spark of Rebellion: two 50-card decks, Luke Skywalker
+//   and Darth Vader, quickstart rules, two play mats, two deck boxes, damage
+//   counters (Asmodee UK, FFGSWH0103); full playsets of 10 cards found only in
+//   these decks (starwarsunlimited.com/fr, set 1). Shadows of the Galaxy: Moff
+//   Gideon and The Mandalorian; Twilight of the Republic: Ahsoka Tano and
+//   General Grievous (the boxes, photos; starwarsunlimited.com « Clash of
+//   Ideals », « Heated Rivals »). TCGplayer lists no two-player starter for sets 4 to 9; the
+//   Icons 2027 Edition Starter Box (20/11/2026, two 30-card decks, a mini-set) is named apart on
+//   slide 6 (control of 21/12/2026: « trois en tout » was no longer true).
+// - French set names: the French shops (play-in.com, philibertnet.com):
+//   Étincelle de Rébellion, Ombres de la Galaxie, Crépuscule de la République,
+//   Passage en vitesse lumière, Légendes de la Force, Secrets du Pouvoir,
+//   Sans foi ni loi, Cendres de l'Empire, Mondes Natals.
+// - Prices: TCGplayer market price, English editions, our record of 16/12/2026
+//   (donnees/scelles/2026-12-16.json, outils/scelles.py), converted with the
+//   ECB rate of that day (eurDu). To check again on 06/07/2027 (rafraichir).
+// Photos: TCGplayer, 1000 px (product ids 710963, 710969, 533899, 553332,
+// 581258), Image workflow, 21/12/2026.
+window.PUB = '2027-07-07';
+// #tiktok renders the cover without « Swipe → » for the TikTok slideshow (a video, nothing to swipe).
+const TIKTOK = location.hash === '#tiktok';
+const DAY = '2026-12-16';
+const SW = GAMES.starwarsunlimited[1];
+const SUB = 'Les produits scellés';
+const cut = (img) => img.replace(/\.\w+$/, '-detoure.png');
+const shot = (img, x, y, w, h, r, z = 1) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;z-index:${z};display:flex;align-items:center;justify-content:center">
+  <div style="position:relative;display:flex;transform:rotate(${r}deg)">
+    <div class="abs" style="left:-22%;top:-16%;right:-22%;bottom:-16%;background:radial-gradient(closest-side,${SW}66,${SW}22 60%,transparent);filter:blur(8px)"></div>
+    <img src="assets/${cut(img)}" style="position:relative;display:block;max-width:${w}px;max-height:${h}px;filter:drop-shadow(14px 16px 0 rgba(5,4,10,.85)) drop-shadow(0 26px 34px rgba(0,0,0,.55))"></div></div>`;
+const price = (usd) => eur(eurDu(usd, DAY));
+const [RATE_DAY] = tauxDu(DAY);
+const RATE_FR = RATE_DAY.split('-').reverse().join('/');
+const usdFr = (v) => v.toFixed(2).replace('.', ',') + '&nbsp;$';
+const SRC_PRICE_OF = (...usd) => `Prix&nbsp;: TCGplayer, prix de marché, édition anglaise, relevé BoostZ du 16/12/2026&nbsp;: ${usd.map(usdFr).join(', ')} convertis au taux BCE du ${RATE_FR}.`;
+const SRC_END = 'Photos&nbsp;: TCGplayer. Star Wars: Unlimited&nbsp;: ©&nbsp;&amp;&nbsp;™ Lucasfilm Ltd., édité par Fantasy Flight Games.';
+const sticker = (usd, label, x = 250, w = 580, r = 1.5, y = 1098) => st(x, y, w, 100, `<div style="height:100%;display:flex;align-items:center;justify-content:center;gap:16px;color:${DARK}"><span class="h" style="font-size:54px;white-space:nowrap">${price(usd)}</span><span class="ui" style="font-size:24px;line-height:1.15">${label},<br>édition anglaise</span></div>`, { fill: SW, r, z: 4 });
+const fact = (big, label, top) => `<div style="margin-top:${top}px"><span class="h" style="font-size:64px;color:${SW}">${big}</span><span class="ui" style="font-size:32px;margin-left:14px">${label}</span></div>`;
+const line = (n, label, top = 14, size = 31) => `<div style="margin-top:${top}px;font-size:${size}px;display:flex;line-height:1.2"><span class="h" style="color:${SW};flex:0 0 56px">${n}</span><span>${label}</span></div>`;
+// Set by set: [French name, set number, booster USD, Carbonite booster USD or null], record of 16/12/2026.
+const SETS = [
+  ['Étincelle de Rébellion', 1, 4.45, null], ['Ombres de la Galaxie', 2, 3.08, null], ['Crépuscule de la République', 3, 2.49, null],
+  ['Passage en vitesse lumière', 4, 4.10, 22.47], ['Légendes de la Force', 5, 3.34, 24.75], ['Secrets du Pouvoir', 6, 3.89, 15.16],
+  ['Sans foi ni loi', 7, 5.13, 23.30], ['Cendres de l’Empire', 8, 6.17, 22.28], ['Mondes Natals', 9, 7.77, 23.25],
+];
+const table = SETS.map(([n, k, b, c], i) => `<div style="display:flex;align-items:center;height:74px;border-top:${i ? '2px solid rgba(255,255,255,.1)' : 'none'}">
+  <span class="mut" style="width:56px;font-weight:700;font-size:26px">${k}</span><span class="ui" style="flex:1;font-size:30px">${n}</span>
+  <span class="h" style="width:180px;text-align:right;font-size:36px">${price(b)}</span><span class="h" style="width:200px;text-align:right;font-size:36px;color:${c ? SW : 'rgba(255,255,255,.3)'}">${c ? price(c) : '—'}</span></div>`).join('');
+carousel([
+  ['1-couverture', `${ghosts([[60, 1000, 80, -6], [940, 990, 70, 8]])}${track(0, 1180, .4)}${head('LE GUIDE · PARTIE 2', 'starwarsunlimited', SUB)}
+    ${shot('hsw-hmw-booster.jpg', 60, 190, 290, 470, -7, 3)}${shot('hsw-sor-2j.jpg', 300, 240, 480, 420, 1, 4)}${shot('hsw-hmw-carbonite.jpg', 730, 190, 290, 470, 7, 3)}
+    <div class="abs h" style="left:0;top:690px;width:1080px;text-align:center;font-size:92px">Booster, Carbonite<br><span style="color:${SW}">ou starter&nbsp;?</span></div>
+    <div class="abs mut" style="left:0;top:950px;width:1080px;text-align:center;font-weight:600;font-size:36px">Ce qu’il y a dedans,<br>et ce que ça vaut set par set.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    ${TIKTOK ? '' : '<div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>'}`],
+  ['2-booster', `${track(1, 335, .1)}${head('LE BOOSTER', 'starwarsunlimited', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:96px;white-space:nowrap">Le booster</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${SW}">Mondes Natals (set 9) · Homeworlds en VO</div>
+    ${shot('hsw-hmw-booster.jpg', 70, 340, 400, 720, -3)}
+    <div class="abs ui" style="left:520px;top:370px;width:500px">
+      ${fact('16', 'cartes par booster', 0)}
+      ${line(1, 'leader', 26)}${line(1, 'base ou jeton')}${line(9, 'communes')}${line(3, 'peu communes')}${line(1, 'rare ou légendaire')}${line(1, 'carte brillante')}</div>
+    ${sticker(7.77, 'le booster')}
+    ${src(`Contenu&nbsp;: Asmodee (display Secrets du Pouvoir en français), Miniature Market (Homeworlds)&nbsp;; «&nbsp;16-card booster pack&nbsp;» est imprimé sur le booster. ${SRC_PRICE_OF(7.77)} ${SRC_END}`)}`],
+  ['3-sets', `${track(2, 1188, .03)}${head('SET PAR SET', 'starwarsunlimited', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:88px;white-space:nowrap">D’un set à l’autre</div>
+    <div class="abs ui" style="left:72px;top:256px;font-size:32px;color:${SW}">Le prix d’un booster, édition anglaise</div>
+    <div class="abs" style="left:70px;top:330px;width:940px">
+      <div style="display:flex;height:50px;align-items:flex-end;padding-bottom:10px"><span style="width:56px"></span><span class="mut" style="flex:1;font-weight:600;font-size:24px">Set</span><span class="mut" style="width:180px;text-align:right;font-weight:600;font-size:24px">Booster</span><span class="mut" style="width:200px;text-align:right;font-weight:600;font-size:24px;color:${SW}">Carbonite</span></div>
+      ${table}</div>
+    <div class="abs ui" style="left:70px;right:70px;top:1058px;font-size:29px;line-height:1.3">Mondes Natals&nbsp;: <span style="color:${SW}">plus de 3 fois</span> le prix de Crépuscule.<br>Pas de booster Carbonite avant le set&nbsp;4.</div>
+    ${src(`Prix&nbsp;: TCGplayer, prix de marché, éditions anglaises, relevé BoostZ du 16/12/2026, convertis au taux BCE du ${RATE_FR}. Carbonite&nbsp;: le catalogue TCGplayer n’en a aucun avant Passage en vitesse lumière. ${SRC_END}`)}`],
+  ['4-carbonite', `${track(3, 335, .1)}${head('LE BOOSTER CARBONITE', 'starwarsunlimited', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:96px;white-space:nowrap">Le Carbonite</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${SW}">Mondes Natals · Carbonite Edition, en VO</div>
+    ${shot('hsw-hmw-carbonite.jpg', 70, 340, 400, 720, -3)}
+    <div class="abs ui" style="left:520px;top:360px;width:510px">
+      ${fact('16', 'cartes par booster', 0)}<div class="mut" style="font-weight:600;font-size:27px;margin-top:6px">toutes en version spéciale&nbsp;:</div>
+      ${line(1, 'leader Hyperspace ou Showcase', 20, 29)}${line(6, 'cartes brillantes', 10, 29)}${line(1, 'rare ou légendaire brillante', 10, 29)}${line(1, 'carte Prestige', 10, 29)}${line(4, 'cartes Hyperspace', 10, 29)}${line(1, 'rare ou légendaire Hyperspace', 10, 29)}${line(2, 'Hyperspace brillantes', 10, 29)}
+      <div class="mut" style="font-weight:600;font-size:25px;line-height:1.25;margin-top:16px">Les cartes Prestige n’existent<br>que dans ces boosters.</div></div>
+    ${sticker(23.25, 'le booster', 70, 450, -1.5, 1098)}${sticker(158.47, 'le display de 12', 560, 450, 1.5, 1098)}
+    ${src(`Contenu (environ)&nbsp;: Miniature Market, Homeworlds Carbonite&nbsp;; Prestige&nbsp;: starwarsunlimited.com, «&nbsp;Packs of Prestige&nbsp;». ${SRC_PRICE_OF(23.25, 158.47)} ${SRC_END}`)}`],
+  ['5-starter', `${track(4, 335, .1)}${head('LE STARTER', 'starwarsunlimited', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:92px;white-space:nowrap">Le starter 2 joueurs</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${SW}">Étincelle de Rébellion · le kit de démarrage</div>
+    ${shot('hsw-sor-2j.jpg', 50, 360, 500, 560, -3)}
+    <div class="abs ui" style="left:580px;top:390px;width:440px;font-size:32px;line-height:1.32">
+      <div>2 decks de <span style="color:${SW}">50 cartes</span>&nbsp;: Luke Skywalker et Dark Vador</div>
+      <div style="margin-top:18px">2 tapis de jeu</div>
+      <div style="margin-top:18px">2 boîtes de deck</div>
+      <div style="margin-top:18px">des marqueurs de dégâts et les règles</div></div>
+    <div class="abs ui" style="left:70px;right:70px;top:950px;font-size:34px;text-align:center;color:${SW}">10 cartes introuvables en booster,<br>chacune en plusieurs exemplaires.</div>
+    ${sticker(59.97, 'le starter', 250, 580, 1.5, 1098)}
+    ${src(`Contenu&nbsp;: Asmodee (Spark of Rebellion Two-Player Starter)&nbsp;; cartes exclusives&nbsp;: starwarsunlimited.com/fr, set 1. ${SRC_PRICE_OF(59.97)} ${SRC_END}`)}`],
+  ['6-starters', `${track(5, 1148, .04)}${head('LES STARTERS 2 JOUEURS', 'starwarsunlimited', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:88px;white-space:nowrap">Trois sets, trois duels</div>
+    <div class="abs ui" style="left:72px;top:256px;font-size:32px;color:${SW}">Les sets 1 à 3, éditions anglaises</div>
+    ${[['hsw-sor-2j.jpg', 'Étincelle de Rébellion', 'Luke Skywalker<br>et Dark Vador', 59.97], ['hsw-shd-2j.jpg', 'Ombres de la Galaxie', 'Moff Gideon et<br>le Mandalorien', 15.19], ['hsw-twi-2j.jpg', 'Crépuscule de la République', 'Ahsoka Tano et<br>le Général Grievous', 18.44]].map(([img, set, duel, usd], i) => `${shot(img, 40 + i * 340, 350, 320, 330, [-3, 2, -2][i], 2)}
+      <div class="abs" style="left:${45 + i * 340}px;top:720px;width:310px;text-align:center"><div class="ui" style="font-weight:700;font-size:28px;line-height:1.15;height:68px">${set}</div><div class="mut" style="font-weight:600;font-size:25px;line-height:1.25;margin-top:8px">${duel}</div><div class="h" style="font-size:52px;color:${SW};margin-top:16px">${price(usd)}</div></div>`).join('')}
+    <div class="abs ui" style="left:70px;right:70px;top:1040px;font-size:33px;line-height:1.3;text-align:center">Le premier, celui de Luke et Vador,<br>vaut aujourd’hui <span style="color:${SW}">plus de 3 fois</span> les deux autres.</div>
+    ${src(`Duels&nbsp;: les boîtes et starwarsunlimited.com. Sets 4 à 9&nbsp;: pas de starter à deux joueurs sur TCGplayer (la Starter Box d’Icons, decks de 30 cartes, est à part). ${SRC_PRICE_OF(59.97, 15.19, 18.44)} ${SRC_END}`)}`],
+  ['7-boostz', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [110, 1050, 70, 4], [920, 1040, 80, -6]])}${track(6, 1200, .6)}${head('SUR BOOSTZ', 'starwarsunlimited', 'Le guide des produits scellés')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:92px">Tes scellés Star Wars<br><span style="color:${SW}">ont une cote aussi.</span></div>
+    ${back('starwarsunlimited', 330, 470, 180, -8, 2)}${back('starwarsunlimited', 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>
