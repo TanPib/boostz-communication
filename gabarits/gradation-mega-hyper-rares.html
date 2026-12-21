@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ gradation des Méga Hyper Rares</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// Annonce (type 11, news catch-up), Pokémon, tue. 22/12/2026 13:00: the three big graders stopped
+// giving numeric grades to the gold Mega Hyper Rares, whose gilding can deteriorate even in a slab.
+// Facts searched on 21/12/2026 (psacard.com and cgccards.com answer 403 to WebFetch, so PSA's and
+// CGC's notices are read through the outlets that quote them):
+//  - PSA notice (psacard.com/articles/articleview/15794), 25/11/2026: English-language Mega Hyper
+//    Rares no longer accepted, current and future; « manufacturing issue » that « can cause the gold
+//    foil on the front of these cards to deteriorate over time, leaving visible patches or fading »;
+//    seen on raw cards, in binders and in PSA slabs; Japanese versions « were printed at a different
+//    facility using different techniques and haven't shown this issue »; « existing grades will not
+//    be changed »; submitted cards returned ungraded, no grading fee (Wargamer 26/11, Pikawiz
+//    26/11 updated 17/12). Update of 18/12/2026: until further notice only the Japanese, Korean,
+//    Traditional Chinese, Thai and Indonesian versions (« Mega Ultra Rare ») stay eligible, every
+//    other language out (Cardsrealm, 18/12). Some outlets (Dr.Gelido 03/12, Nerd in Incognito 17/12)
+//    already read the 25/11 notice as « all languages except Japanese »: either way French copies
+//    are out at PSA by 18/12 at the latest.
+//    Already graded copies sent for Review or Reholder: returned unprocessed at no charge, or reholdered
+//    Authentic with no number (PSA notice as updated, quoted by Cardsrealm 21/12; the « judged on its
+//    condition at that time » of Pikawiz is the older reading, corrected at the control of 21/12).
+//  - CGC notice (cgccards.com/news/article/15803), from 03/12/2026: Authentic (AU) only, no numeric
+//    grade, for English, French, Italian, German and Spanish; Asian languages monitored; cards
+//    already at CGC certified AU (or returned, grading fee refunded); numerically graded copies
+//    lose the grade part of the guarantee (Pikawiz, Pre-Grade Cards 18/12, Nerd in Incognito 17/12).
+//  - Beckett, announced 15/12/2026, reported by ICv2 16/12 (article 64118) and Sole Retriever 17/12:
+//    no more grading for English, German and Italian Mega Hyper Rares; existing grades stand,
+//    submitted cards returned ungraded, fees refunded. French is not in that list; one search
+//    summary mentioned a later Beckett post on X adding French, not found: the slide says
+//    « pas cité » and asks to check with Beckett.
+//  - The nine cards (PSA list, same for Beckett; CGC rules by rarity and language): Pikawiz,
+//    Dr.Gelido, Cardsrealm. French names, numbers and sets read on the French scans (TCGdex).
+window.PUB = '2026-12-22';
+// #tiktok renders the cover without « Swipe → » for the TikTok slideshow (a video, nothing to swipe).
+const TIKTOK = location.hash === '#tiktok';
+const PK = GAMES.pokemon[1];
+const NINE = [
+  ['rar-pk-megahyper.png', 'Méga-Gardevoir-ex', '187/132', 'Méga-Évolution'],
+  ['gmh-lucario-me01-188-fr.png', 'Méga-Lucario-ex', '188/132', 'Méga-Évolution'],
+  ['gmh-dracaufeu-x-me02-130-fr.png', 'Méga-Dracaufeu X-ex', '130/094', 'Flammes Fantasmagoriques'],
+  ['gmh-dracaufeu-y-me025-294-fr.png', 'Méga-Dracaufeu Y-ex', '294/217', 'Héros Transcendants'],
+  ['rpm-dracolosse-295.png', 'Méga-Dracolosse-ex', '295/217', 'Héros Transcendants'],
+  ['lxp-mega-zygarde-ex-me03-124.png', 'Méga-Zygarde-ex', '124/088', 'Équilibre Parfait'],
+  ['gmh-amphinobi-me04-122-fr.png', 'Méga-Amphinobi-ex', '122/086', 'Chaos Ascendant'],
+  ['gmh-darkrai-me05-120-fr.png', 'Méga-Darkrai-ex', '120/084', 'Nuit Noire'],
+  ['gmh-rayquaza-me06-141-fr.png', 'Méga-Rayquaza-ex', '141/103', 'Règne Delta'],
+];
+const scan = (f) => `assets/${f}`;
+// One grader per sticker: its name big on the left, what it decided on the right.
+const firm = (y, h, name, text, r) => st(70, y, 940, h,
+  `<div style="display:flex;align-items:center;gap:26px;height:100%;padding:0 40px"><div class="h" style="font-size:58px;color:${PK};width:215px;flex:none">${name}</div><div class="ui" style="font-size:29px;line-height:1.3;flex:1">${text}</div></div>`,
+  { r, z: 3 });
+// The French copy, grader by grader: a verdict word, then why.
+const verdict = (y, name, word, col, text, r) => st(70, y, 940, 150,
+  `<div style="display:flex;align-items:center;gap:24px;height:100%;padding:0 36px"><div class="lab" style="font-size:24px;letter-spacing:3px;color:${VSOFT};width:140px;flex:none">${name}</div><div class="h" style="font-size:44px;color:${col};width:270px;flex:none;white-space:nowrap">${word}</div><div class="ui" style="font-size:28px;line-height:1.28;flex:1">${text}</div></div>`,
+  { r, z: 3 });
+const CREDIT = 'Images des cartes : TCGdex (éditions françaises).';
+carousel([
+  ['1-couverture', `${track(0, 1170, .3)}${head('ACTU · GRADATION', 'pokemon', '')}
+    ${card(scan(NINE[2][0]), 120, 196, 270, -9, 2)}${card(scan(NINE[8][0]), 690, 196, 270, 9, 2)}${card(scan(NINE[0][0]), 380, 170, 320, 0, 3)}
+    <div class="abs h" style="left:0;top:680px;width:1080px;text-align:center;font-size:90px;line-height:1.08">Les <span style="color:${PK}">Méga Hyper Rares</span><br>ne sont plus notées.</div>
+    <div class="abs ui" style="left:80px;right:80px;top:910px;text-align:center;font-size:37px;line-height:1.4">PSA, CGC et Beckett arrêtent de noter<br>ces cartes dorées&nbsp;: leur dorure peut s’abîmer,<br>même dans le boîtier. <span style="color:${PK}">Et tes cartes françaises&nbsp;?</span></div>
+    <div class="abs" style="left:70px;top:1210px">${wordmark(46)}</div>
+    ${TIKTOK ? '' : '<div class="abs ui mut" style="right:70px;top:1218px;font-size:30px">Swipe →</div>'}
+    ${src(CREDIT)}`],
+  ['2-pourquoi', `${track(1, 1222, .06)}${head('POURQUOI', 'pokemon', '')}
+    <div class="abs h" style="left:70px;top:170px;font-size:96px;line-height:1.05">Une dorure<br><span style="color:${PK}">qui s’abîme.</span></div>
+    ${st(70, 420, 940, 230, `<div style="padding:30px 44px"><div class="lab" style="font-size:22px;color:${VSOFT}">PSA, LE 25/11</div><div class="ui" style="font-size:34px;line-height:1.32;margin-top:12px">Un «&nbsp;problème de fabrication&nbsp;»&nbsp;: la dorure du recto peut se dégrader avec le temps, par taches ou en pâlissant.</div></div>`, { r: -1, z: 3 })}
+    ${st(70, 680, 940, 200, `<div style="padding:28px 44px"><div class="lab" style="font-size:22px;color:${VSOFT}">EN VRAC, EN CLASSEUR, SOUS BOÎTIER</div><div class="ui" style="font-size:34px;line-height:1.32;margin-top:12px">Ça arrive partout, même dans un boîtier PSA, et rien ne dit à l’avance quelle carte va&nbsp;pâlir.</div></div>`, { r: 1, z: 3 })}
+    ${st(70, 910, 940, 250, `<div style="padding:30px 44px;color:${DARK}"><div class="lab" style="font-size:22px">LES JAPONAISES ÉPARGNÉES</div><div class="ui" style="font-size:33px;line-height:1.3;margin-top:10px">Selon PSA, elles sont imprimées «&nbsp;dans une autre usine, avec d’autres techniques&nbsp;», et n’ont pas montré le problème.</div></div>`, { fill: PK, r: -1, z: 3 })}
+    ${src('Source : avis de PSA du 25/11/2026 (psacard.com), cité et traduit d’après Wargamer, 26/11/2026. Relevé le 21/12/2026.')}`],
+  ['3-les-9-cartes', `${track(2, 1212, .05)}${head('LES CARTES', 'pokemon', '')}
+    <div class="abs h" style="left:70px;top:150px;font-size:72px">Les <span style="color:${PK}">9 cartes</span> visées</div>
+    ${NINE.map(([f, name, num, set], i) => {
+      const cx = 22 + (i % 3) * 340, cy = 268 + Math.floor(i / 3) * 302;
+      return `${card(scan(f), cx + 100, cy, 140, [-2, 1.5, -1, 2, -1.5, 1, -1, 2, -1.5][i], 2)}
+      <div class="abs" style="left:${cx}px;top:${cy + 214}px;width:340px;text-align:center"><div class="ui" style="font-size:25px;font-weight:700;white-space:nowrap">${name}</div><div class="mut" style="font-weight:600;font-size:18px;margin-top:2px;white-space:nowrap">${num} · ${set}</div></div>`;
+    }).join('')}
+    ${src('La liste de PSA, la même chez Beckett ; CGC vise toute la rareté (d’après Pikawiz, 17/12/2026). ' + CREDIT)}`],
+  ['4-qui-fait-quoi', `${track(3, 392, .1)}${head('QUI FAIT QUOI', 'pokemon', '')}
+    <div class="abs h" style="left:70px;top:170px;font-size:96px;line-height:1.05">Trois sociétés,<br><span style="color:${PK}">trois règles.</span></div>
+    ${firm(430, 250, 'PSA', `<div><b>25/11</b>&nbsp;: plus de note en anglais.</div><div style="margin-top:10px"><b>18/12</b>&nbsp;: plus de note dans toutes les langues, sauf japonais, coréen, chinois traditionnel, thaï et indonésien.</div>`, -1)}
+    ${firm(710, 220, 'CGC', `<b>03/12</b>&nbsp;: «&nbsp;Authentique&nbsp;» seulement, sans note chiffrée, en anglais, français, italien, allemand et espagnol.`, 1)}
+    ${firm(960, 180, 'Beckett', `<b>15/12</b>&nbsp;: plus de note en anglais, en allemand et en italien.`, -1)}
+    ${src('Sources : PSA (psacard.com, 25/11, mis à jour le 18/12, d’après Wargamer et Cardsrealm) ; CGC (cgccards.com, d’après Pikawiz et Pre-Grade Cards, 18/12) ; Beckett (d’après ICv2, 16/12, et Sole Retriever, 17/12). Relevé le 21/12/2026.')}`],
+  ['5-ta-carte-francaise', `${track(4, 392, .08)}${head('TES CARTES FRANÇAISES', 'pokemon', '')}
+    <div class="abs h" style="left:70px;top:170px;font-size:90px;line-height:1.05">Et ta Méga Hyper Rare<br><span style="color:${PK}">française&nbsp;?</span></div>
+    ${verdict(430, 'PSA', 'Plus de note', PINK, 'depuis sa mise à jour du&nbsp;18/12.', -1)}
+    ${verdict(605, 'CGC', 'Authentique', VSOFT, 'authentifiée, mais sans note chiffrée.', 1)}
+    ${verdict(780, 'BECKETT', 'Pas citée', INK, 'absente de sa liste du 15/12, à vérifier avant tout&nbsp;envoi.', -1)}
+    ${st(70, 960, 940, 262, `<div style="padding:26px 44px;color:${DARK}"><div class="lab" style="font-size:22px">DÉJÀ NOTÉE&nbsp;?</div><div class="ui" style="font-size:29px;line-height:1.28;margin-top:10px">La note reste chez les trois, mais CGC ne la garantit plus. Et une carte renvoyée à PSA en révision ou pour un nouveau boîtier revient telle quelle, ou en «&nbsp;Authentique&nbsp;» sans&nbsp;note.</div></div>`, { fill: PK, r: 1, z: 3 })}
+    ${src('D’après les avis de PSA (25/11 et 18/12), CGC (03/12) et Beckett (15/12), relayés par Wargamer, Cardsrealm, Pikawiz, Pre-Grade Cards, ICv2 et Sole Retriever. Relevé le 21/12/2026.')}`],
+  ['6-fin', `${track(5, 718, .04)}${head('LANGUE PAR LANGUE', 'pokemon', '')}
+    ${card(scan(NINE[8][0]), 190, 170, 290, -5, 2)}${card('assets/carte-mega-rayquaza-ex-mur.jpg', 600, 170, 290, 5, 2)}
+    <div class="abs" style="left:150px;top:600px;width:370px;text-align:center"><div class="ui" style="font-size:30px;font-weight:700">Française</div><div class="mut" style="font-weight:600;font-size:24px;margin-top:4px">plus de note chez PSA</div></div>
+    <div class="abs" style="left:560px;top:600px;width:370px;text-align:center"><div class="ui" style="font-size:30px;font-weight:700;color:${PK}">Japonaise</div><div class="mut" style="font-weight:600;font-size:24px;margin-top:4px">Méga Ultra Rare, toujours notée</div></div>
+    <div class="abs h" style="left:0;top:760px;width:1080px;text-align:center;font-size:58px;line-height:1.15">Tes Méga Hyper Rares,<br>en classeur ou sous boîtier&nbsp;?</div>
+    <div class="abs ui acc" style="left:0;top:912px;width:1080px;text-align:center;font-size:40px">Dis-le en commentaire.</div>
+    ${closing(1000, 56)}
+    ${src('Méga-Rayquaza-ex 141/103 (Règne Delta) : TCGdex, édition française. Version japonaise : samuraiswordtokyo.com, serebii.net.')}`],
+]);
+</script></body></html>

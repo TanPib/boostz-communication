@@ -427,6 +427,12 @@ const HOOKS = {
     <div class="abs" data-pop="1.06" style="left:720px;top:1050px;width:210px;height:289px;transform:rotate(5deg);overflow:hidden;border:7px solid ${INK};border-radius:22px;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box"><img src="assets/ced-dos-mtgwiki.jpg" style="width:100%;height:100%;display:block"></div>
     <div class="abs" style="left:600px;top:1395px;width:450px;text-align:center;font-family:Exo;font-size:24px;color:rgba(255,255,255,.6)">Son dos</div>
     <div class="abs" style="left:70px;right:70px;top:1470px;text-align:center"><div class="h" style="font-size:52px">La Collectors’ Edition de 1993,</div><div class="h" style="font-size:52px;color:${GAMES.magic[1]};margin-top:6px">et ce qu’elle vaut aujourd’hui.</div></div>`,
+  // Repère la contrefaçon, les faux boîtiers de gradation (28/07/2027, contrefacon-faux-slabs-reel.html): the
+  // Reel's opening, two genuine slabs (PSA 10 « Discard » Lorcana, Screen Rant photo; The Celestus, CGC Cards).
+  'contrefacon-faux-slabs': `${kick('REPÈRE LA CONTREFAÇON · LES BOÎTIERS', SUN)}${big(350, 'Un faux boîtier peut<br><span style="color:' + SUN + '">avoir un vrai numéro.</span>', 82)}
+    ${card('assets/erreur-discard-enchantee-psa10.jpg', 110, 640, 400, -4, 3, { h: 685, attrs: 'data-pop="1.06"' })}${card('assets/edp-cgc-celestus.jpg', 580, 650, 400, 4, 4, { h: 676, attrs: 'data-pop="1.06"' })}
+    ${price(240, 1290, 600, '5 choses à vérifier', SUN, -3, 68)}
+    <div class="abs" style="left:60px;right:60px;top:1500px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.5)">Deux vrais boîtiers, PSA et CGC.<br>Photos&nbsp;: Screen Rant (PSA), CGC Cards (CGC).</div>`,
   // Repère la contrefaçon, les faux scellés Pokémon (18/06/2027, 18:00, contrefacon-coffrets-pokemon-reel.html):
   // the Reel's opening, two real counterfeit Evolutions products photographed by Cardmarket.
   'contrefacon-coffrets': `${kick('REPÈRE LA CONTREFAÇON · POKÉMON', GAMES.pokemon[1])}${big(350, 'Scellées…<br><span style="color:' + GAMES.pokemon[1] + '">et fausses.</span>', 92)}
@@ -826,6 +832,19 @@ const HOOKS = {
   'zoom-faucon': `${kick('ZOOM MYSTÈRE · ÉPISODE 19', GAMES.starwarsunlimited[1])}${big(330, 'Tu la trouves<br><span style="color:' + GAMES.starwarsunlimited[1] + '">à quelle étape&nbsp;?</span>', 108)}
     <div class="abs pop" style="left:290px;top:630px;width:500px;height:690px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-2deg);background:#000"><img src="assets/zm-swu-faucon-sor-455-swudb.png" style="position:absolute;left:-1239px;top:-355px;width:1742px;height:2426px"></div>
     ${price(250, 1270, 580, 'Étape 1 · Légende', '#F5C93B', 3, 60)}`,
+  // Zoom mystère n° 22 (Pokémon, 24/07/2027, 18:00, zoom-mystere-noctali-vmax-reel.html): the Légende
+  // step of the Reel, same scan (pokemontcg.io, 734 x 1024), zoom (3.4) and point (.18, .48), on a 500 px
+  // frame (inner 484 x 675); the left tower, its lit windows and the sea only, no name, no HP, no text.
+  'zoom-noctali-vmax': `${kick('ZOOM MYSTÈRE · ÉPISODE 22', GAMES.pokemon[1])}${big(330, 'Tu la trouves<br><span style="color:' + GAMES.pokemon[1] + '">à quelle étape&nbsp;?</span>', 108)}
+    <div class="abs pop" style="left:290px;top:630px;width:500px;height:691px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-2deg);background:#000"><img src="assets/zm-pk-noctali-vmax-215-ptcgio.png" style="position:absolute;left:-54px;top:-764px;width:1646px;height:2295px"></div>
+    ${price(250, 1270, 580, 'Étape 1 · Légende', '#F5C93B', 3, 60)}`,
+  // Choisis ton combattant, Pokémon (27/07/2027, 18:00, combattant-illustrateurs-reel.html): one card of each
+  // artist, TCGdex's French scans: Léviator (Arita) and Tortank (Sugimori) behind, Carapuce (Nishida) and
+  // Pyroli (Himeno) in front; no artist's photo.
+  'combattant-illustrateurs': `${kick('CHOISIS TON ILLUSTRATEUR · POKÉMON', GAMES.pokemon[1])}${big(350, 'Ton illustrateur,<br><span style="color:' + GAMES.pokemon[1] + '">c’est lequel&nbsp;?</span>', 96)}
+    ${card('assets/cil-leviator-base1-6.png', 70, 730, 300, -10, 2, { h: 413, attrs: 'data-pop="1.06"' })}${card('assets/sug-tortank-fr.png', 710, 730, 300, 10, 2, { h: 413, attrs: 'data-pop="1.06"' })}
+    ${card('assets/carte-carapuce-base5-68.png', 250, 700, 320, -4, 3, { h: 440, attrs: 'data-pop="1.07"' })}${card('assets/cil-pyroli-base2-3.png', 510, 700, 320, 4, 4, { h: 440, attrs: 'data-pop="1.08"' })}
+    ${price(110, 1240, 860, 'Arita, Nishida, Sugimori ou Himeno&nbsp;?', GAMES.pokemon[1], -2, 46)}${mark}`,
   // Zoom mystère n° 20 (Magic, 04/07/2027, 18:00, zoom-mystere-magic-ete-reel.html, replaces the Luffy
   // manga below): the Légende step of the Reel, same scan (Scryfall, 745 x 1040), zoom (3.4) and point
   // (.77, .4), on a 500 px frame (inner 484 x 676); the bottom of a wing, light and a stone spire only,
