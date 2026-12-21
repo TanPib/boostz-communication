@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script>(function(){var t;try{t=localStorage.getItem('pokekalos-theme');}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-pk-theme',t);document.documentElement.style.colorScheme=t;})();</script>
+    <meta charset="UTF-8" />
+    <script>
+(function () {
+    var root = document.documentElement, paris, timer;
+    function light() {
+        clearTimeout(timer);
+        var now = new Date(), hour = now.getHours();
+        if (paris) {
+            var parts = paris.formatToParts(now);
+            for (var i = 0; i < parts.length; i++) {
+                if (parts[i].type === 'hour') hour = Number(parts[i].value) % 24;
+            }
+        }
+        var sky = hour < 6 || hour >= 19 ? 'night' : hour < 10 ? 'morning' : hour < 16 ? 'day' : 'evening';
+        if (root.dataset.pkLight !== sky) root.dataset.pkLight = sky;
+        // Réveil à l'heure suivante, y compris les jours de changement d'heure.
+        if (!document.hidden) timer = setTimeout(light, 3600000 - now.getTime() % 3600000);
+    }
+    try {
+        paris = new Intl.DateTimeFormat('fr-FR', { timeZone:'Europe/Paris', hour:'numeric', hourCycle:'h23' });
+        if (!paris.formatToParts) paris = null;
+    } catch (e) { paris = null; }
+    light();
+    document.addEventListener('visibilitychange', light);
+    window.addEventListener('pageshow', light);
+    document.addEventListener('error', function (e) {
+        var img = e.target;
+        if (img.tagName !== 'IMG' || !img.hasAttribute('data-pk-event-fallback')) return;
+        var fallback = img.getAttribute('data-pk-event-fallback');
+        img.removeAttribute('data-pk-event-fallback');
+        img.classList.add('pk-event-silhouette');
+        img.src = fallback;
+    }, true);
+})();
+    </script>
+    <link rel="stylesheet" href="/css/pk-bandeau.css?v=20261214-4">
+    <link rel="stylesheet" href="/css/pk-menu-plus.css?v=20261214-5">
+    <title>JCC Pokémon - 30e Anniversaire : Le plein d&#039;infos !</title>
+    <meta name="description" content="L&#039;extension 30ème Anniversaire du JCC Pokémon sortira le 16 septembre 2026 dans différents coffrets qui seront dévoilés plus tard dans l&#039;année.">
+    <meta name="classification" content="Pokemon" />
+    <meta name="author" content="Pokekalos" />
+    <meta name="robots" content="index, follow, all" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <meta property="article:author" content="https://www.facebook.com/pokekalosfr" />
+    <meta property="article:publisher" content="https://www.facebook.com/pokekalosfr" />
+    <meta name="distribution" content="global" />
+    <meta name="coverage" content="Worldwide" />
+    <meta name="google-site-verification" content="7F2qeX9B3prWaBohl_jko-lTYK0uR9uNfumUjzi0AqY" />
+    <meta name='impact-site-verification' value='f10f7b25-fe86-46d4-a787-7d14180bd5ee'>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pokekalos.fr" />
+    <meta property="og:url" content="https://www.pokekalos.fr/news/actualites-jcc-pokemon-30e-anniversaire-le-plein-d-infos-2742.html" />
+    <meta property="og:title" content="JCC Pokémon - 30e Anniversaire : Le plein d&#039;infos ! - pokekalos.fr" />
+    <meta property="og:image" content="https://www.media.pokekalos.fr/uploads/2026/08/30/a65b25e86a048b03bc4cedfdb4368c29.jpg" />
+    <meta property="og:description" content="L&#039;extension 30ème Anniversaire du JCC Pokémon sortira le 16 septembre 2026 dans différents coffrets qui seront dévoilés plus tard dans l&#039;année." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@Pokekalos" />
+    <meta name="twitter:creator" content="@Pokekalos" />
+    <meta name="twitter:title" content="JCC Pokémon - 30e Anniversaire : Le plein d&#039;infos ! - pokekalos.fr" />
+    <meta name="twitter:description" content="L&#039;extension 30ème Anniversaire du JCC Pokémon sortira le 16 septembre 2026 dans différents coffrets qui seront dévoilés plus tard dans l&#039;année." />
+    <meta name="twitter:image" content="https://www.media.pokekalos.fr/uploads/2026/08/30/a65b25e86a048b03bc4cedfdb4368c29.jpg" />
+    <meta name="robots" content="max-image-preview:large" />
+    <link rel="shortcut icon" href="https://www.media.pokekalos.fr/img/site/favicon.ico" type="image/x-icon" />
+    <link rel="canonical" href="https://www.pokekalos.fr/news/actualites-jcc-pokemon-30e-anniversaire-le-plein-d-infos-2742.html" />
+    <link rel="preconnect" href="https://www.media.pokekalos.fr">
+    <link rel="preload" href="/gfonts/font27.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/gfonts/font33.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/js/jquery-ui.min.js" as="script">
+    <link rel="preload" href="/semantic/semantic.js" as="script">
+                <link rel="stylesheet" href="/css/pk-article.css?v=20261214-messages1">
+    <link rel="stylesheet" href="/css/pk-colonne-news.css?v=20261214-rdv6">
+    <script defer src="/js/pk-colonne-news.js?v=20261214-peta1"></script>
+    <script defer src="/js/pk-article.js?v=20261213-fil3"></script>
+        <link href="/semantic/semantic.css" rel="stylesheet" type="text/css">
+    <link href="/css/style.css" rel="stylesheet" type="text/css">
+    <link href="/css/proposition-editoriale.css" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" href="/css/pokekalos-trainer.css?v=20261106">
+    <link rel="stylesheet" href="/css/pokekalos-noel.css?v=20261214-peta1">
+    <script src="/js/jquery-ui.min.js"></script>
+    <script src="/semantic/semantic.js"></script>
+   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.pokekalos.fr/#organization","name":"Pokekalos","url":"https://www.pokekalos.fr/","logo":{"@type":"ImageObject","url":"https://www.pokekalos.fr/img/site/pokekalos-logo-480-v109.webp"}},{"@type":"WebSite","@id":"https://www.pokekalos.fr/#website","url":"https://www.pokekalos.fr/","name":"Pokekalos","alternateName":"pokekalos.fr","inLanguage":"fr-FR","publisher":{"@id":"https://www.pokekalos.fr/#organization"}},{"@type":"WebPage","@id":"https://www.pokekalos.fr/news/actualites-jcc-pokemon-30e-anniversaire-le-plein-d-infos-2742.html#webpage","url":"https://www.pokekalos.fr/news/actualites-jcc-pokemon-30e-anniversaire-le-plein-d-infos-2742.html","name":"JCC Pokémon - 30e Anniversaire : Le plein d\u0027infos !","inLanguage":"fr-FR","isPartOf":{"@id":"https://www.pokekalos.fr/#website"},"description":"L\u0027extension 30ème Anniversaire du JCC Pokémon sortira le 16 septembre 2026 dans différents coffrets qui seront dévoilés plus tard dans l\u0027année.","primaryImageOfPage":{"@type":"ImageObject","url":"https://www.media.pokekalos.fr/uploads/2026/08/30/a65b25e86a048b03bc4cedfdb4368c29.jpg"}}]}</script>
+<script type="text/javascript" async="async" data-noptimize="1" data-cfasync="false" src="//scripts.mediavine.com/tags/e902edd4-8e80-488f-9067-2a6d587aacb7.js"></script>
+  <script src="/js/pokekalos-site-v14-109.min.js" defer></script>
+  <link rel="stylesheet" href="/css/pokekalos-pokopia-cartes.css?v=2">
+      <style id="pk-nav-theme-style">
+    /* Un seul bouton, déplacé dans la barre mobile par le script de navigation. */
+    #main .pk-nav-theme svg{display:block;width:21px;height:21px;pointer-events:none}
+    html:not([data-pk-theme="dark"]) .pk-nav-theme .pk-sun,
+    html[data-pk-theme="dark"] .pk-nav-theme .pk-moon{display:none}
+    html[data-pk-theme="dark"] .pk-nav-theme .pk-sun{color:#ffd172}
+    @media(min-width:1025px){
+      html:root body.pk-site.pk-editorial-proposal #main #menu1>ul{padding-right:53px!important;box-sizing:border-box!important}
+      html:root body.pk-site.pk-editorial-proposal #main #menu1>.pk-nav-theme{
+        position:absolute!important;inset:50% 12px auto auto!important;transform:translateY(-50%)!important;
+        display:grid!important;place-items:center!important;z-index:1;cursor:pointer;
+        width:36px!important;height:36px!important;min-width:0!important;min-height:0!important;
+        gap:0!important;margin:0!important;padding:0!important;border-radius:50%!important;
+        border:1px solid var(--pk-nav-tint-line,#c8def2)!important;box-shadow:none!important;
+        background:var(--ed-paper,#fff)!important;color:var(--hiver-link,#175998)!important;
+      }
+      html:root body.pk-site.pk-editorial-proposal #main #menu1>.pk-nav-theme:is(:hover,:focus-visible){
+        background:var(--pk-nav-tint-hover,#dceeff)!important;outline:2px solid currentColor!important;outline-offset:1px!important;
+      }
+    }
+    @media(min-width:1025px) and (max-width:1240px){
+      html:root body.pk-site.pk-editorial-proposal #main #menu1>ul>li>:is(a,button){padding-inline:4px!important;gap:5px!important}
+      html:root body.pk-site.pk-editorial-proposal #main #menu1>ul>li>:is(a,button),
+      html:root body.pk-site.pk-editorial-proposal #main #menu1>ul>li .pk-nav-name{font-size:clamp(13px,1.22vw,15px)!important}
+    }
+    </style>
+    <script defer src="/js/pk-menu-plus.js?v=20261214-5"></script>
+</head>
+
+<body class="pk-site pk-editorial-proposal pk-news-aside">
+<a class="pk-skip" href="#content">Aller au contenu</a>
+<div id="main">
+        <nav id="menu1" aria-label="Navigation principale">
+<div class="pk-nav-title"><span>Navigation</span><button type="button" class="pk-drawer-close" data-pk-close aria-label="Fermer le menu"><i class="close icon" aria-hidden="true"></i></button></div>
+<form class="pk-search" action="/search.html" method="get" role="search" aria-label="Recherche sur Pokekalos">
+<div class="ui action input"><input type="search" name="q" placeholder="Un Pokémon, un jeu, une actualité…" aria-label="Votre recherche" required><button class="ui icon button" type="submit" aria-label="Rechercher"><i class="search icon" aria-hidden="true"></i></button></div></form>
+      <ul>
+        <li><a class="accueil" href="/"><span class="pokefont-home accueil"></span> Accueil</a></li>
+          <li class="sub-menu">
+          <button type="button" class="actualites" aria-expanded="false"><span class="pokefont-new-releases actualites"></span> Actualités <i class="angle down icon"></i></button>
+          <ul class="children">
+              <li><a data-mn-id="0" href="/pkmnevents" title="Tous les événements en cours ou à venir sur Pokémon">Liste des événements Pokémon</a></li>
+              <li><a data-mn-id="1" href="/tcgevents" title="Toutes les sorties à venir sur le JCC Pokémon">Liste des sorties JCC</a></li>
+              <li><a data-mn-id="2" href="/news/pokemon-vents-vagues-1.html" title="Toute l'actualité de Pokémon Vents et Pokémon Vagues">Pokémon Vents et Vagues</a></li>
+              <li><a data-mn-id="3" href="/news/legendes-pokemon-z-a-1.html" title="Toute l'actualité de Légendes Pokémon : Z-A">Légendes Pokémon : Z-A</a></li>
+              <li><a data-mn-id="4" href="/news/pokemon-pokopia-1.html" title="Toute l'actualité de Pokémon Pokopia">Pokémon Pokopia</a></li>
+              <li><a data-mn-id="5" href="/news/pokemon-champions-1.html" title="Toute l'actualité de Pokémon Champions">Pokémon Champions</a></li>
+              <li><a data-mn-id="6" href="/news/pokemon-friends-1.html" title="Toute l'actualité de Pokémon Friends">Pokémon Friends</a></li>
+              <li><a data-mn-id="7" href="/news/pokemon-ecarlate-violet-1.html" title="Toute l'actualité de Pokémon Écarlate et Pokémon Violet">Pokémon Écarlate et Violet</a></li>
+              <li><a data-mn-id="8" href="/news/pokemon-sleep-1.html" title="Toute l'actualité de Pokémon Sleep">Pokémon Sleep</a></li>
+              <li><a data-mn-id="9" href="/news/pokemon-pocket-1.html" title="Toute l'actualité de Pokémon Pocket">Pokémon Pocket</a></li>
+              <!--<li><a href="/news/legendes-pokemon-arceus-1.html" title="Toute l'actualité de Légendes Pokémon : Arceus">Légendes Pokémon : Arceus</a></li>
+              <li><a href="/news/diamant-etincelant-perle-scintillante-1.html" title="Toute l'actualité de Pokémon Diamant Étincelant et Perle Scintillante">Diamant Étincelant et Perle Scintillante</a></li>-->
+              <li><a data-mn-id="10" href="/news/pokemongo-1.html" title="Toute l'actualité Pokémon Go">Pokémon GO</a></li>
+              <li><a data-mn-id="11" href="/news/pokemonmasters-1.html" title="Toute l'actualité de Pokémon Masters">Pokémon Masters</a></li>
+              <li><a data-mn-id="12" href="/news/pokemonunite-1.html" title="Toute l'actualité de Pokémon UNITE">Pokémon UNITE</a></li>
+              <li><a data-mn-id="13" href="/news/pokemonepeebouclier-1.html" title="Toute l'actualité de Pokémon Épée et Pokémon Bouclier">Pokémon Épée et Bouclier</a></li>
+              <li><a data-mn-id="14" href="/news/mangas-1.html" title="Toute l'actualité des mangas Pokémon">Mangas</a></li>
+              <li><a data-mn-id="15" href="/news/jcc-pokemon-1.html" title="Toute l'actualité du JCC Pokémon">JCC Pokémon</a></li>
+              <li><a data-mn-id="16" href="/news/videogames-1.html" title="Toute l'actualité des jeux vidéo Pokémon">Autres Jeux Pokémon</a></li>
+              <li><a data-mn-id="17" href="/news/anime-1.html" title="Toute l'actualité de l'animé Pokémon">Animé</a></li>
+              <li><a data-mn-id="18" href="/news/site-1.html" title="Toute l'actualité du site">Site</a></li>
+              <li><a data-mn-id="19" href="/news/index.html" title="Toutes les catégories">Toutes les catégories</a></li>
+
+          </ul>
+        </li>
+        <li class="sub-menu">
+          <button type="button" class="jeuxvideos" aria-expanded="false"><span class="pokefont-videogame jeuxvideos" style="font-size: 11px;"></span> Jeux<i class="angle down icon"></i></button>
+          <ul class="children">
+              <li><a data-mn-id="0" href="/jeux/switch2/vents-vagues/" data-published="" title="Pokémon Vents et Pokémon Vagues">Pokémon Vents et Vagues</a></li>
+              <li><a data-mn-id="1" href="/jeux/switch2/pokopia/" data-published="" title="Pokémon Pokopia">Pokémon Pokopia</a></li>
+              <li><a data-mn-id="2" href="/jeux/mobile/champions" data-published="" title="Pokémon Champions">Pokémon Champions</a></li>
+              <li><a data-mn-id="3" href="/jeux/switch/mega-dimension/" title="Légendes Pokémon : Z-A - Méga-Dimension">Légendes Pokémon : Z-A - Méga Dimension</a></li>
+              <li><a data-mn-id="4" href="/jeux/switch/lpza/" data-published="" title="Légendes Pokémon : Z-A">Légendes Pokémon : Z-A</a></li>
+              <li><a data-mn-id="5" href="/jeux/mobile/pokemonfriends" title="Pokémon Friends">Pokémon Friends</a></li>
+              <li><a data-mn-id="6" href="/jeux/switch/pev/dlc" title="Le trésor enfoui de la Zone Zéro - Pokémon Écarlate et Pokémon Violet">DLC Pokémon Écarlate et Violet</a></li>
+              <li><a data-mn-id="7" href="/jeux/switch/pev/" title="Pokémon Écarlate et Pokémon Violet">Pokémon Écarlate et Violet</a></li>
+              <li><a data-mn-id="8" href="/jeux/mobile/pocket/" data-published="" title="Pokémon Pocket">Pokémon Pocket</a></li>
+              <li><a data-mn-id="9" href="/jeux/mobile/pokemonmasters/" title="Pokémon Masters EX">Pokémon Masters EX</a></li>
+              <li><a data-mn-id="10" href="/jeux/autres/sleep/" title="Pokémon Sleep">Pokémon Sleep</a></li>
+              <li><a data-mn-id="11" href="/jeux/switch/pokemonunite/" title="Pokémon UNITE">Pokémon UNITE</a></li>
+              <li><a data-mn-id="12" href="/jeux/switch/detectivepika2/" title="Le Retour de Détective Pikachu">Retour de Détective Pikachu</a></li>
+              <li><a data-mn-id="13" href="/jeux/switch/loa/" title="Légendes Pokémon : Arceus">Légendes Pokémon : Arceus</a></li>
+              <li><a data-mn-id="14" href="/jeux/switch/dp/" title="Pokémon Diamant Étincelant et Perle Scintillante">Diamant Étincelant et Perle Scintillante</a></li>
+              <li><a data-mn-id="15" href="/jeux/" title="Tous les jeux Pokémon">Tous les jeux Pokémon</a></li>
+          </ul>
+        </li>
+        <li class="sub-menu"><button type="button" class="pokedex" title="Tous les Pokémon du Pokédex" aria-expanded="false"><span class="pokefont-trading-cards pokedex"></span> Pokédex<i class="angle down icon"></i></button>
+        <ul class="children">
+        <li><a data-mn-id="0" href="/pokedex/pokemon.html" title="Liste de tous les Pokémon - Pokédex">Liste des Pokémon</a></li>
+        <li><a data-mn-id="1" href="/pokedex/attaques.html" title="Liste de toutes les Attaques - Pokédex">Liste des Attaques</a></li>
+        <li><a data-mn-id="2" href="/pokedex/talents.html" title="Liste de tous les Talents - Pokédex">Liste des Talents</a></li>
+        <li><a data-mn-id="3" href="/pokedex/baies.html" title="Liste de toutes les Baies - Pokédex">Liste des Baies</a></li>
+        <li><a data-mn-id="4" href="/pokedex/objets.html" title="Liste de tous les Objets - Pokédex">Liste des Objets</a></li>
+        <li><a data-mn-id="5" href="/pokedex/statistiques.html" title="Statistiques de base des Pokémon - Pokédex">Liste des Statistiques de base</a></li>
+        <li><a data-mn-id="6" href="/pokedex/oeufs.html" title="Groupes d'oeuf des Pokémon - Pokédex">Liste des Groupes d'Oeuf</a></li>
+        <li><a data-mn-id="7" href="/pokeatlas/" title="Toutes les localisations de tous les jeux — Pokéatlas">Pokéatlas</a></li>
+        <li><a data-mn-id="8" href="/pokedex/tableau-des-types.html" title="Tableau des types dans Pokémon - Pokédex">Tableau des types</a></li>
+        <li><a data-mn-id="9" href="/pokedex/pokemon-shiny-lock.html" title="Tous les Pokémon shiny-lock dans Pokémon - Pokédex">Pokémon shiny-lock</a></li>
+      </ul>
+        </li>
+        <li class="sub-menu"><button type="button" class="pokemongo" title="Pokédex Pokémon Go" aria-expanded="false"><span class="pokefont-trading-cards pokemongo"></span> Pokémon GO <i class="angle down icon"></i></button>
+        <ul class="children">
+        <li><a data-mn-id="0" href="/jeux/mobile/go/" title="Pokémon Go">Dossier du jeu</a></li>
+        <li><a data-mn-id="1" href="/pokedex/pokemongo/index.html" title="Liste de tous les Pokémon - Pokédex de Pokémon Go">Liste des Pokémon</a></li>
+        <li><a data-mn-id="2" href="/pogoevents" title="Liste de tous les Événements de Pokémon Go">Liste des événements</a></li>
+        <li><a data-mn-id="3" href="/pokedex/pokemongo/chromatiques.html" title="Liste de tous les Pokémon shinys - Pokédex de Pokémon Go">Liste des Pokémon shinys</a></li>
+         <li><a data-mn-id="4" href="/pokedex/pokemongo/non-chromatiques.html" title="Liste de tous les Pokémon indisponibles en shiny - Pokédex de Pokémon Go">Liste des Pokémon indisponibles en shiny</a></li>
+        <li><a data-mn-id="5" href="/pokedex/pokemongo/pokemon-indisponibles.html" title="Liste de tous les Pokémon indisponibles - Pokédex de Pokémon Go">Liste des Pokémon indisponibles</a></li>
+        <li><a data-mn-id="6" href="/pokedex/pokemongo/pokemon-obscurs.html" title="Liste de tous les Pokémon Obscurs - Pokédex de Pokémon Go">Liste des Pokémon Obscurs</a></li>
+        <li><a data-mn-id="7" href="/pokedex/pokemongo/pokemon-dynamax.html" title="Liste de tous les Pokémon Dynamax - Pokédex de Pokémon Go">Liste des Pokémon Dynamax</a></li>
+        <li><a data-mn-id="8" href="/pokedex/pokemongo/attackdex/attaques-immediates.html" title="Liste de toutes les Attaques Immédiates - Pokédex de Pokémon Go">Liste des Attaques Immédiates</a></li>
+        <li><a data-mn-id="9" href="/pokedex/pokemongo/attackdex/attaques-chargees.html" title="Liste de toutes les Attaques Chargées - Pokédex de Pokémon Go">Liste des Attaques Chargées</a></li>
+        <li><a data-mn-id="10" href="/pokedex/pokemongo/oeufs.html" title="Liste de tous les Oeufs - Pokédex de Pokémon Go">Liste des Oeufs</a></li>
+        <li><a data-mn-id="11" href="/pokedex/pokemongo/raids.html" title="Liste de tous les Combats de Raid - Pokédex de Pokémon Go">Liste des Raids</a></li>
+        <li><a data-mn-id="12" href="/pokedex/pokemongo/quetes.html" title="Liste de toutes les Études de Terrain - Pokédex de Pokémon Go">Liste des Études de Terrain</a></li>
+        <li><a data-mn-id="13" href="/pokedex/pokemongo/strategie.html" title="Liste de toutes les fiches PvP - Pokédex de Pokémon Go">Liste des fiches PvP</a></li>
+        </ul></li>
+        <li class="sub-menu"><button type="button" class="divers" aria-expanded="false"><span class="pokefont-apparel divers"></span> Univers <i class="angle down icon"></i></button>
+          <ul class="children">
+              <li><a data-mn-id="0" href="/jeux/autres/pokemon-par-type/" title="Générateur des cartes de Pokémon par type">Pokémon par type</a></li>
+              <li><a data-mn-id="1" href="/jeux/autres/pokepeta/" title="Générateur de cartes Pokepeta">Pokepeta</a></li>
+              <li><a data-mn-id="2" href="/jeux/tools/download.html" title="Ressources Pokémon à télécharger">Ressources</a></li>
+              <li><a data-mn-id="3" href="/wiki/articles-pokemon-les-horizons-5288.html" title="Pokémon : les horizons">Pokémon : les horizons</a></li>
+              <li><a data-mn-id="4" href="/wiki/articles-guide-des-films-pokemon-497.html" title="Liste des films Pokémon">Liste des films Pokémon</a></li>
+              <li><a data-mn-id="5" href="/wiki/articles-liste-des-saisons-pokemon-499.html" title="Liste des saisons animés">Liste des saisons animés</a></li>
+              <li><a data-mn-id="6" href="/wiki/articles-court-metrages-pokemon-3870.html" title="Liste des courts métrages Pokémon">Liste des courts métrages</a></li>
+              <li><a data-mn-id="7" href="/wiki/articles-pokemon-les-vents-de-paldea-5520.html" title="Pokémon : les vents de Paldea">Pokémon : les vents de Paldea</a></li>
+              <li><a data-mn-id="8" href="/wiki/articles-pokemon-a-l-ascension-des-cimes-5519.html" title="Pokémon : À l'ascension des cimes">Pokémon : À l'ascension des cimes</a></li>
+              <li><a data-mn-id="9" href="/anime/generations/" title="Pokémon Générations">Pokémon Générations</a></li>
+              <li><a data-mn-id="10" href="/wiki/articles-pokemon-les-neiges-de-hisui-4230.html" title="Pokémon : les neiges de Hisui">Pokémon : les neiges de Hisui</a></li>
+              <li><a data-mn-id="11" href="/wiki/articles-pokemon-ailes-du-crepuscule-1753.html" title="Pokémon : Ailes du Crépuscule">Pokémon Ailes du Crépuscule</a></li>
+              <li><a data-mn-id="12" href="/wiki/articles-poketoon-2870.html" title="Pokétoon">Pokétoon</a></li>
+              <li><a data-mn-id="13" href="/wiki/articles-monpoke-5897.html" title="Monpoké la série">Monpoké la série</a></li>
+              <li><a data-mn-id="14" href="/wiki/articles-pokemon-evolutions-3294.html" title="Pokémon Évolutions">Pokémon Évolutions</a></li>
+              <li><a data-mn-id="15" href="/wiki/articles-ou-regarder-l-anime-pokemon-legalement-3655.html" title="Regarder l'animé Pokémon légalement">Regarder l'animé Pokémon</a></li>
+              <li><a data-mn-id="16" href="/wiki/articles-liste-des-mangas-pokemon-2147.html" title="Liste des mangas Pokémon">Liste des mangas Pokémon</a></li>
+              <li><a data-mn-id="17" href="/jeux/goodies" title="Liste des goodies Pokémon">Liste des goodies Pokémon</a></li>
+              <li><a data-mn-id="18" href="/wiki/presentations.html" title="Liste des présentations Pokémon">Liste des présentations Pokémon</a></li>
+              <li><a data-mn-id="19" href="/wiki/articles-ou-acheter-ses-cartes-pokemon-3097.html" title="Acheter des cartes Pokémon">Acheter des cartes Pokémon</a></li>
+          </ul>
+        </li>
+        <li><a class="boutique" href="/web/boutique.html"><span class="pokefont-cart boutique"></span> Boutique</a></li>
+        <li class="sub-menu"><button type="button" class="site" aria-expanded="false"><span class="pokefont-figures site"></span> Site <i class="angle down icon"></i></button>
+          <ul class="children">
+          <li><a data-mn-id="0" href="/communaute/" title="Espace communauté de Pokekalos">Communauté</a></li>
+          <li><a data-mn-id="1" href="/communaute/forum/" title="Forum de Pokekalos">Forum du site</a></li>
+          <li><a data-mn-id="2" href="/web/contact.html" title="Nous contacter">Nous contacter</a></li>
+          <li><a data-mn-id="3" href="/web/mention.html" title="Mentions légales">Mentions légales</a></li>
+          <li><a data-mn-id="4" href="/web/statistiques.html" title="Statistiques">Statistiques</a></li>
+          <li><a data-mn-id="5" href="/news/archives-1.html" title="Archives">Archives</a></li>
+          <li><a data-mn-id="6" href="/web/enrollment.html" title="Recrutement"> Recrutement</a></li>
+          <li><a data-mn-id="7" href="/web/staff.html" title="Équipe du site">Équipe du site</a></li>
+          <li><a data-mn-id="8" href="/web/concours.html" title="Concours de Pokekalos">Concours</a></li>
+          <li><a data-mn-id="9" href="/web/live.html" title="Pokekalos en live">Live</a></li>
+          </ul>
+          </li>
+                 <li class="sub-menu"><button type="button" class="compte" aria-expanded="false"><span class="pokefont-profile compte"></span> Compte <i class="angle down icon"></i></button>
+          <ul class="children">
+            <li><a href="/communaute/" title="Espace communauté">Communauté</a></li>
+            <li><a href="/communaute/#connexion" title="Connexion sur Pokekalos">Connexion</a></li>
+            <li><a href="/communaute/#inscription" title="Inscription sur Pokekalos">Inscription</a></li>
+            <li><a href="/communaute/#mot-de-passe-oublie" title="Récupérer mon compte">Mot de passe oublié</a></li>
+          </ul>
+        </li>
+               </ul>
+      <button type="button" class="mn-find" aria-label="Rechercher sur Pokékalos" title="Rechercher sur Pokékalos" data-search></button>
+      <button type="button" class="pk-theme-toggle pk-nav-theme" data-pk-theme-toggle aria-pressed="false" aria-label="Activer le thème sombre" title="Activer le thème sombre">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path class="pk-moon" d="M20.9 14.6A9.5 9.5 0 0 1 9.5 3.1a9.3 9.3 0 1 0 11.4 11.5ZM17 2v7m-3.5-3.5h7"/>
+          <g class="pk-sun"><circle cx="12" cy="12" r="4.25"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19"/></g>
+        </svg>
+      </button>
+    </nav>
+<header class="pk-banner-duo" aria-label="Pokékalos">
+  <span class="pk-banner-duo__art" aria-hidden="true"></span>
+  <a class="pk-banner-duo__brand" href="/" aria-label="Accueil de Pokekalos"><img src="/img/site/pokekalos-logo-480-v109.webp" loading="lazy" fetchpriority="high" alt="Pokekalos" width="480" height="167" decoding="async"></a>
+  <form class="pk-banner-duo__form" action="/search.html" method="get" role="search" aria-label="Recherche sur Pokekalos">
+    <input type="search" name="q" placeholder="Un Pokémon, un jeu, une actualité…" aria-label="Votre recherche" required>
+    <button type="submit" aria-label="Rechercher"><img src="/img/site/icon-search-zukan.svg" width="23" height="23" alt=""></button>
+  </form>
+</header>
+<div class="nav-bar" id="pk-mobile-navigation">
+<button type="button" class="icono pk-launcher pk-launcher--menu" data-pk-drawer="menu1" aria-label="Menu principal" aria-controls="menu1" aria-expanded="false"><span class="pk-launcher-symbol" aria-hidden="true"><span class="pk-menu-mark"><span></span><span></span><span></span></span></span><span class="pk-launcher-copy"><span class="pk-launcher-title">Menu</span><span class="pk-launcher-subtitle">Navigation</span></span></button>
+<div class="mobile-logo"><a href="/" aria-label="Accueil de Pokekalos"><img src="/img/site/pokekalos-logo-480.webp" loading="lazy" fetchpriority="high" srcset="/img/site/pokekalos-logo-320-v109.webp 320w, /img/site/pokekalos-logo-480-v109.webp 480w" sizes="(max-width:1024px) 140px, 220px" decoding="async" alt="Pokekalos" width="640" height="223" data-pk-logo-proposal></a></div>
+<button type="button" class="right-close pk-launcher pk-launcher--explore" data-pk-drawer="right-nav" aria-label="À découvrir" aria-controls="right-nav" aria-expanded="false"><span class="pk-launcher-symbol" aria-hidden="true"><i class="compass icon"></i><span class="pk-explore-close"></span></span><span class="pk-launcher-copy"><span class="pk-launcher-title">Découvrir</span><span class="pk-launcher-subtitle">Guides &amp; actus</span></span></button>
+</div>
+<button type="button" class="pk-overlay" hidden tabindex="-1" aria-hidden="true" aria-label="Fermer le panneau"></button>
+    <nav id="share-bar" aria-label="Fil d’Ariane">
+        <div id="share-content"><ol>
+            <li class="pk-breadcrumb-home"><a href="/" aria-label="Accueil de Pokekalos"><i class="home icon" aria-hidden="true"></i><span>Accueil</span></a></li>
+                        <li><i class="angle right icon" aria-hidden="true"></i><a href="/news/archives-1.html" title="L’actualité Pokémon">L’actualité Pokémon</a></li>
+                        <li class="pk-breadcrumb-end"><i class="angle right icon" aria-hidden="true"></i><span class="pk-breadcrumb-current" aria-current="page" title="JCC Pokémon - 30e Anniversaire : Le plein d&#039;infos !">JCC Pokémon - 30e Anniversaire : Le plein d&#039;infos !</span></li>
+        </ol></div>
+    </nav>
+    <div id="container">
+            <div class="pk-top-event" role="region" aria-label="À la une sur Pokékalos">
+        <a class="pk-event-link" href="/news/actualites-evenement-des-cadeaux-de-cadoizo-sur-pokemon-pokopia-2935.html" target="_blank" rel="noopener">
+          <span class="pk-event-art" aria-hidden="true">
+                        <img src="https://www.pokekalos.fr/img/site/hiver/cadoizo.webp" data-pk-event-fallback="/img/site/pijako-alaune-bleu.webp" width="83" height="86" alt="">
+                      </span>
+          <span class="pk-event-info">
+            <span class="pk-event-pin"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 3l6 6-3 1-4 4 1 4-2 2-9-9 2-2 4 1 4-4zM8.5 15.5 3 21"/></svg>À la une</span>
+            <span class="pk-event-title">L&#039;événement avec Cadoizo a débuté sur Pokémon Pokopia !</span>
+          </span>
+          <span class="pk-event-more"><span>Découvrir</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+        </a>
+      </div>
+            <div class="text-center" style="margin: 15px 0 15px 0;"><div id="desktop-takeover"></div></div><div class="clearfix"></div><div id="video-banner"></div><div class="clearfix"></div>
+      <div id="subContainer">
+      <div id="content">
+<article id="pk-news" class="ks-story" aria-labelledby="pkn-title">
+<style>#pk-news{--pkn-ink:#28475d;--pkn-muted:#6b7f8e;--pkn-blue:#0788c7;--pkn-line:#e0eaf1;color:var(--pkn-ink);min-width:0;font-size:14px;line-height:1.75;scroll-margin-top:85px}
+#pk-news *,#pk-news *:before,#pk-news *:after{box-sizing:border-box}
+#pk-news a{color:#087fb7;text-decoration:none}
+#pk-news a:hover{text-decoration:underline}
+#pk-news a:focus-visible,#pk-news button:focus-visible{outline:3px solid #e2b633;outline-offset:3px}
+#pk-news svg{flex-shrink:0;vertical-align:middle}
+#pk-news .pkn-header{padding:0 0 21px;margin:0 0 24px;border-bottom:1px solid var(--pkn-line)}
+#pk-news .pkn-topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 16px;flex-wrap:wrap}
+#pk-news .pkn-category{min-width:0;font-size:11px;line-height:1.5}
+#pk-news .pkn-category:empty{display:none}
+#pk-news .pkn-eyebrow{display:block;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#1480ad}
+#pk-news .pkn-top-actions{display:flex;align-items:center;gap:14px;font-size:11px}
+#pk-news .pkn-archives{color:#718696}
+#pk-news .pkn-edit{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border:1px solid #cee4f1;border-radius:6px;background:#edf7fd;font-weight:700}
+#pk-news .pkn-edit svg{width:13px;height:13px}
+#pk-news .pkn-heading{display:block!important;float:none!important;margin:0 0 19px!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;width:auto!important;color:#25455d!important;font-size:clamp(24px,2.5vw,32px)!important;line-height:1.25!important;font-weight:700;letter-spacing:-.5px;text-transform:none;overflow-wrap:anywhere}
+#pk-news .pkn-heading:before,#pk-news .pkn-heading:after{content:none!important;display:none!important}
+#pk-news .pkn-meta{display:flex;align-items:center;flex-wrap:wrap;gap:11px 22px;color:var(--pkn-muted);font-size:11px;line-height:1.5}
+#pk-news .pkn-byline{display:inline-flex;align-items:center;gap:8px;min-width:0}
+#pk-news .pkn-byline img{display:block;width:30px;height:30px;border:1px solid #e1eaf0;border-radius:50%;object-fit:cover;background:#f7fbfd}
+#pk-news .pkn-byline span{overflow-wrap:anywhere}
+#pk-news .pkn-byline a,#pk-news .pkn-byline strong{color:#2f586f;font-weight:700}
+#pk-news .pkn-published,#pk-news .pkn-comments-link{display:inline-flex;align-items:center;gap:7px}
+#pk-news .pkn-published svg,#pk-news .pkn-comments-link svg{width:14px;height:14px}
+#pk-news .pkn-comments-link{margin-left:auto;font-weight:700;white-space:nowrap}
+#pk-news .pkn-update{display:flex;align-items:center;gap:6px;margin-top:13px;color:#7a7048;font-size:10px}
+#pk-news .pkn-update svg{width:12px;height:12px}
+#pk-news .pkn-body{min-width:0;overflow-wrap:anywhere;color:#344e61;line-height:1.85}
+#pk-news .pkn-body p{font-size:14px;line-height:1.85;margin:0 0 18px}
+#pk-news .pkn-body img{max-width:100%;height:auto}
+#pk-news .pkn-body iframe,#pk-news .pkn-body video{max-width:100%}
+#pk-news .pkn-body table{display:table;width:100%!important;max-width:100%}
+#pk-news .pkn-body table th{white-space:normal}
+#pk-news .pkn-body pre{max-width:100%;white-space:pre-wrap;overflow:auto}
+#pk-news .pkn-body blockquote{margin:20px 0;padding:13px 17px;border-left:3px solid #a8cee4;background:#f4f9fc;color:#547287}
+#pk-news .pkn-source{display:flex;align-items:baseline;gap:12px;padding:12px 15px;margin-top:23px;border:1px solid #e4edf3;border-radius:7px;background:#f9fbfd;font-size:11px;color:#687f90;overflow-wrap:anywhere}
+#pk-news .pkn-source>strong{color:#476b81;flex-shrink:0}
+#pk-news .pkn-source>div{min-width:0}
+#pk-news .pkn-share{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:19px 0;margin:0 0 5px;border-bottom:1px solid var(--pkn-line)}
+#pk-news .pkn-share-label{color:#526f83;font-size:12px;font-weight:700}
+#pk-news .pkn-share-actions{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+#pk-news .pkn-share-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:37px;padding:8px 11px;border:1px solid #dce7ef;border-radius:6px!important;background:#fff;color:#426b85;font:inherit;font-size:11px;line-height:1.4;cursor:pointer;box-shadow:none}
+#pk-news .pkn-share-button:hover{background:#f0f8fd;border-color:#b8d6e8;text-decoration:none}
+#pk-news .pkn-share-button svg{width:14px;height:14px}
+#pk-news .pkn-social-mark{font-size:14px;line-height:1;font-weight:700;min-width:12px;text-align:center}
+#pk-news .pkn-copy-status{width:100%;font-size:11px;color:#4d7c67}
+#pk-news .pkn-copy-status:empty{display:none}
+#pk-news .pkn-author-card{display:flex;align-items:center;justify-content:space-between;gap:22px;margin:24px 0 30px;padding:21px;border:1px solid #dae8f1;border-radius:12px;background:linear-gradient(115deg,#f1f8fd,#fbfdff);overflow-wrap:anywhere}
+#pk-news .pkn-author-main{display:flex;gap:17px;min-width:0;flex:1}
+#pk-news .pkn-author-avatar{display:block;width:70px;height:70px;flex:0 0 70px;border:3px solid #fff;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px #dbe7ef;background:#fff}
+#pk-news .pkn-author-copy{min-width:0}
+#pk-news .pkn-author-copy .pkn-eyebrow{font-size:9px;color:#61869f;margin-bottom:4px}
+#pk-news #pkn-author-title{display:block;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 7px!important;border-radius:0!important;width:auto!important;font-size:19px!important;color:#2d536e;line-height:1.3}
+#pk-news #pkn-author-title:before,#pk-news #pkn-author-title:after{content:none!important;display:none!important}
+#pk-news .pkn-author-description{font-size:12px;line-height:1.7;color:#5c788c;margin:0!important}
+#pk-news .pkn-author-description p{font-size:12px!important;margin:0 0 6px!important;line-height:1.7}
+#pk-news .pkn-author-description img{max-width:100%;height:auto}
+#pk-news .pkn-author-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px 15px;font-size:10px;margin-top:12px}
+#pk-news .pkn-author-links a{display:inline-flex;align-items:center;gap:5px}
+#pk-news .pkn-author-links svg{width:13px;height:13px}
+#pk-news .pkn-author-stats{display:flex;gap:18px;padding-left:21px;border-left:1px solid #d6e5ef;flex-shrink:0;text-align:center}
+#pk-news .pkn-author-stats strong{display:block;font-size:21px;color:#267fad;line-height:1.2}
+#pk-news .pkn-author-stats span{display:block;font-size:10px;color:#6a8394;margin-top:4px}
+#pk-news #commentaires{scroll-margin-top:85px}
+#pk-news .pkn-draft{display:flex;gap:11px;padding:14px 17px;border:1px solid #eddda9;border-radius:9px;background:#fffaeb;color:#8b6b21;margin-bottom:20px;font-size:12px}
+#pk-news .pkn-draft>svg{margin-top:3px}
+#pk-news .pkn-draft strong,#pk-news .pkn-draft span{display:block}
+#pk-news .pkn-state{padding:32px 20px;text-align:center;border:1px solid var(--pkn-line);border-radius:12px;background:#f7fbfd}
+#pk-news .pkn-state .pkn-eyebrow{margin-bottom:14px}
+#pk-news .pkn-state .pkn-heading{font-size:27px!important;margin-bottom:13px!important}
+#pk-news .pkn-state p{max-width:530px;margin:0 auto 22px;font-size:13px;color:var(--pkn-muted)}
+#pk-news .pkn-button{display:inline-flex;align-items:center;gap:8px;border:1px solid #0c85bd;border-radius:7px;background:#0788c7;color:#fff;padding:10px 15px;font-size:12px;font-weight:700}
+#pk-news .pkn-button:hover{background:#0879af;color:#fff;text-decoration:none}
+#pk-news [hidden]{display:none!important}
+@media(max-width:760px){#pk-news .pkn-author-card{flex-direction:column;align-items:stretch;gap:18px;padding:18px}#pk-news .pkn-author-stats{border-left:0;border-top:1px solid #d6e5ef;padding:14px 0 0;justify-content:flex-start;gap:30px;text-align:left}#pk-news .pkn-author-stats>div{display:flex;align-items:baseline;gap:6px}#pk-news .pkn-author-stats strong{font-size:19px}#pk-news .pkn-meta{gap:11px 16px}#pk-news .pkn-comments-link{margin-left:0}}
+@media(max-width:480px){#pk-news .pkn-topline{align-items:flex-start;gap:10px}#pk-news .pkn-top-actions{font-size:10px;gap:10px}#pk-news .pkn-heading{font-size:25px!important;line-height:1.3!important;letter-spacing:-.3px}#pk-news .pkn-meta{font-size:10px;gap:10px 14px}#pk-news .pkn-byline{flex-basis:100%}#pk-news .pkn-header{margin-bottom:20px;padding-bottom:19px}#pk-news .pkn-share{align-items:flex-start;gap:10px}#pk-news .pkn-share-label{width:100%;font-size:12px}#pk-news .pkn-share-button{min-height:42px;padding:9px 10px;font-size:10px}#pk-news .pkn-author-main{display:block}#pk-news .pkn-author-avatar{width:56px;height:56px;margin-bottom:14px}#pk-news #pkn-author-title{font-size:18px!important}#pk-news .pkn-source{padding:11px 13px;gap:9px}#pk-news .pkn-state{padding:26px 16px}#pk-news .pkn-state .pkn-heading{font-size:24px!important}}
+</style>
+                <div class="pkn-header">
+        <div class="ks-hero"><div class="ks-titlebox">
+        <div class="pkn-topline"><div class="pkn-category"><svg class="ks-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 0 0-20 0Zm7 0a3 3 0 1 0 6 0 3 3 0 0 0-6 0ZM2 12h7m6 0h7"></path></svg><span class="pkn-eyebrow">JCC Pokémon</span></div>
+        <span class="ks-time"><svg class="ks-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20ZM12 6v6l4 2"></path></svg>6 min de lecture</span></div>
+        <h1 class="pkn-heading title-page" id="pkn-title">JCC Pokémon - 30e Anniversaire : Le plein d&#039;infos ! </h1>
+        </div></div>
+        <div class="pkn-meta"><div class="pkn-byline"><img src="https://www.media.pokekalos.fr/uploads/2026/10/28/a1668371037b1b7cc62b99264a9b7daf.jpg" alt="" width="30" height="30"><span>Par <a href="/users/profil-2439.html">JiPe</a></span></div><span class="pkn-published"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h2m4 0h2"/></svg><time datetime="2026-09-11T10:30:00+02:00">Publié le 11/09/2026 à 10h30</time></span><div class="ks-actions"><button class="ks-summary" type="button" aria-controls="ks-index" aria-expanded="false"><svg class="ks-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M3 6h1m-1 6h1m-1 6h1"></path></svg>Sommaire<svg class="ks-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><a class="pkn-comments-link" href="#commentaires"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a9 9 0 0 1-9 9H4l-3 3V11a10 10 0 0 1 20 0Z" transform="translate(1 -1) scale(.9)"/><path d="M7 8h10M7 12h7"/></svg>Commenter</a>        <button class="ks-copy" type="button" aria-label="Copier le lien de l’article" title="Copier le lien de l’article"><svg class="ks-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14l4-4M7.5 11 5 13.5A3.9 3.9 0 0 0 10.5 19l3-3m-3-8 3-3A3.9 3.9 0 0 1 19 10.5L16.5 13"></path></svg></button><span class="ks-status" role="status"></span></div></div>
+        <div class="ks-index" id="ks-index" role="navigation" aria-label="Sommaire de l’article" hidden><div class="ks-index-row"><a href="#section-1"><span class="ks-no">01</span>Trailer</a></div><div class="ks-index-row"><a href="#section-2"><span class="ks-no">02</span>Y&#039;a quoi dedans ?</a></div><div class="ks-index-row"><a href="#section-3"><span class="ks-no">03</span>Les différents coffrets</a></div><div class="ks-index-row"><a href="#section-4"><span class="ks-no">04</span>3ème trimestre 2026</a></div><div class="ks-index-row"><a href="#section-5"><span class="ks-no">05</span>4ème trimestre 2026</a></div><div class="ks-index-row"><a href="#section-6"><span class="ks-no">06</span>Les cartes promo</a></div></div>        <div class="pkn-update"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 5 5-12 12-6 1 1-6L16 3Zm-3 3 5 5"/></svg><span>Mis à jour le <time datetime="2026-09-12T20:23:13+02:00">12/09/2026 à 20h23</time></span></div>    </div>
+    <div id="mobile-banner"></div>
+    <div class="pkn-body"><p class="ui grey message"><strong><strong>- Mise à jour du 11/09 :</strong> L'intégralité de la série occidentale à été révélée.<br><strong>- Mise à jour du 09/09 :</strong> L'intégralité de la série japonais vient d'être révélée, commençans à donner une vue globale de de ce que va donner la série occidentale.<br><strong>- Mise à jour du 07/09 :</strong> Tour du monde du TCG aujourd'hui, ou plusieurs Illustration Rare ou Illustration Spéciale Rare ont été révélées dans chaque langue aujourd'hui disponibles dans le TCG Pokémon. Nous avons un Bagguiguane espagnol, un Lugulabre allemand, un Noadkoko d'Alola thailandais, un Sulfura indonésien, un Artikodin français, un Gromago portugais, un Electhor Italien, un Famignol et un Nymphali-ex chinois, un Morpeko japonais, un Chochodile-ex coréen, un Jirachi-ex d'amérique latine pour finir avec Salarsen, Amphinobi-ex et Drattak-ex, en anglais. <br><strong>- Mise à jour du 01/09 :</strong> Petite actualités chinoises concernant des decks de Mentali-ex et Noctali-ex. On y trouve alors quatre nouvelles cartes : Mew, Mewtwo, Azumarill et Trioxhydre<br><strong>- Mise à jour du 30/08 :</strong> On regroupe cette fois plusieurs cartes révélées à l'occasion des Worlds. 3 cartes anniversaires, Métamorph, la première de Mordudor forme Marche, et la troisième carte Illustration Rare du gang des Miaouss avec la forme de Galar.<br><strong>- Mise à jour du 25/08 :</strong> Aujourd'hui ce sont 3 cartes qui ont été révélées par le Twitter International avec Crocofeu-Ex, Marill et Kangourex !<br><strong>- Mise à jour du 24/08 :</strong> Cette fois, c'est Yuka Morii qui révèle trois cartes Objets sur lesquelles elle a travaillé, suivi des révélations japonaises de Bagguiguane et Noadkoko d'Alola ainsi que de Ramoloss sur le compte Twitter International.<br><strong>- Mise à jour du 20/08 :</strong> Et ça continue ! Cette fois, ajout du duo d'Épée et Bouclier révélé au Japon, ainsi que celui de Rubis et Saphir, sur l'Instagram Coréen.<br><strong>- Mise à jour du 19/08 :</strong> Ajout des cartes de Ho-Oh et de Lugia, qui fait référence à la carte de Neo Genesis !<br><strong>- Mise à jour du 18/08</strong> : Ajout des cartes des Oiseaux de Kanto révélées en anglais, des Zekrom et Reshiram révélées en Chine et des cartes de Baudrive et Zarbi révélées au Japon. ajout des visuels en français des Pikachu et des Énergies</p><br><div style="margin:0;text-align:center;"><p><strong>Et vous, vous avez fait quoi pour vos 30 ans ?</p></strong></div><p>Alors déja, bonjour</p><p>Ca ne vous aura pas échappé, cette année, <strong>Pokémon a 30 ans</strong>. Et parmis toutes les festivités, l'une d'elles se faisait attendre, le set du JCC, à l'image de ce qu'on avait eu pour les 20 ans et les 25 ans.</p><h2 id="section-1" class="ks-section" tabindex="-1">Trailer</h2><div class="ui 16:9 embed pk-bb-embed" data-source="youtube" data-id="7OsFq-D9qMM" data-placeholder="https://i.ytimg.com/vi/7OsFq-D9qMM/maxresdefault.jpg" style="background-color:var(--ed-soft,var(--pk-canvas,#f4f7fb))!important"></div><h2 id="section-2" class="ks-section" tabindex="-1">Y'a quoi dedans ?</h2><p>Sobrement appelée "<strong>30e anniversaire</strong>" l'extension proposera environ <strong>190 cartes</strong>, avec un set principal de 158 cartes et un set secondaire anniversaire de 30 rééditions (à l'image de ce qu'il y avait eu pour les 25 ans (spoiler, y'a encore le Dracaufeu du Set de Base dedans). Elle est attendue pour le <strong>16 septembre 2026</strong> sur tout les comptes Vinted de vos scalpeurs préférés. En réalité, la série sortira au fil des mois sous de multiples coffrets, ne vous abaissez pas à les nourrir SVP.</p><p>En y regardant de plus près, la série se divise plutôt en 3 sets. Si on en croit le site officiel, le set principal des 30 ans aurait été imaginé pour représenter les Pokémon préférés des fans. Peu de chance donc d'y croiser Vortente ou Blindalys.</p><div style="margin:0;text-align:center;"><img loading="lazy" src="https://www.media.pokekalos.fr/uploads/2026/09/12/ef33a7a77c285ca08154d4ed3a2f2e58.jpg" alt="30 ans du JCC Pokémon"></div><br><p>Une seconde partie du set principal sera consacré à Pikachu. 30 ans, donc 30 cartes de l'horrible souris jaune, pour lequel il y aura même une double numérotation sur les cartes à son effigie : </p><br><div style="margin:0;text-align:center;"><div class="paragraph-row"><div class="column12">   <img loading="lazy" src="https://www.media.pokekalos.fr/uploads/2026/09/09/4447b418ad2839a9ffae42c2ba361f0e.jpg" alt="30 ans du JCC Pokémon"></div></div></div><br><p>Et comme dit plus au dessus de l'article, 30 cartes "retraçant l'histoire du jeu" seront rééditées avec le logo des 30 ans et de nouveaux effets holographiques. Comme pour les 25 ans, elles ne seront pas utilisables en tournoi Standard. Voici donc ce que ça donne :</p><br><div style="margin:0;text-align:center;"><div class="paragraph-row"><div class="column12">   <img loading="lazy" src="https://www.media.pokekalos.fr/uploads/2026/09/09/61c5a02adff12fb001bdfcf9251397b8.jpg" alt="30 ans du JCC Pokémon"></div></div></div><br><div style="margin:0;text-align:center;"><p>On remarque très vite qu'il s'agit d'une sélection de cartes qui représente à chaque fois une nouvelle mécanique de jeu du JCC, ou bien des cartes l'ayant marqué d'une certaine manière (je vous laisse chercher celle de Farfuret, elle est très drôle)</p></div><br><div style="margin:0;text-align:center;"><div class="paragraph-row"><div class="column12">   <img loading="lazy" src="https://www.media.pokekalos.fr/uploads/2026/08/16/c4e42ebc4f7e4078aef11f827e34588f.png" alt="30 ans du JCC Pokémon" style="height: 500px; width: auto;"></div></div></div><br><p>Comme dit en introduction, la série ne sera vendue qu'en coffret de différents types qui sortiront au fil de l'année. Les boosters, moches, ne contiendront que <strong>5 cartes</strong>, dont <strong>une de Pikachu + une énergie holographique</strong> avec le tampon des 30 ans. Ca va être drôle de compléter cette série encore. Concernant les cartes Énergies, elles seront elles aussi illustrées par YOSHIROTTEN,  auteur des raretés Futuriste Rare.</p><br><div style="margin:0;text-align:center;"><div class="paragraph-row"><div class="column12">   <img loading="lazy" src="https://www.media.pokekalos.fr/uploads/2026/08/18/f6d1595e182940bcb13f851058390de3.png" alt="30 ans du JCC Pokémon" style="height: 200px; width: auto;"><img loading="lazy" src="https://www.media.pokekalos.fr/uploads/2026/08/18/5a6f4f78da4d56e0cf558bf67d8b27ff.png" alt="30 ans du JCC Pokémon" style="height: 200px; width: auto;"><img loading="lazy" src="https://www.media.pokekalos.fr/uploads/2026/08/18/fa181a69be0207330265486e7941c287.png" alt="30 ans du JCC Pokémon" style="height: 200px; width: auto;"><img loading="lazy" src="https://www.media.pokekalos.fr/uploads/2026/08/18/390f34978abec5688dd34dc8691933ea.png" alt="30 ans du JCC Pokémon" style="height: 200px; width: auto;"><img loading="lazy" src="https://www.media.pokekalos.fr/uploads/2026/08/18/a1251ea26acf1c33dd6524339a52b93c.png" alt="30 ans du JCC Pokémon" style="height: 200px; width: auto;"><img loading="lazy" src="https://www.media.pokekalos.fr/uploads/2026/08/18/0b4a5bfebd77faa328923875ecb45898.png" alt="30 ans du JCC Pokémon" style="height: 200px; width: auto;"><img loading="lazy" src="https://www.media.pokekalos.fr/uploads/2026/08/18/67d257c7edaae964701c1857ed5aeea9.png" alt="30 ans du JCC Pokémon" style="height: 200px; width: auto;"><img loading="lazy" src="https://www.media.pokekalos.fr/uploads/2026/08/18/589d21a465a6561c7e4987ca1f345e9c.png" alt="30 ans du JCC Pokémon" style="height: 200px; width: auto;"></div></div></div><br><h2 id="section-3" class="ks-section" tabindex="-1">Les différents coffrets</h2><h3 id="section-4" class="ks-section" tabindex="-1">3ème trimestre 2026</h3><p>Les coffrets ci-dessous seront les premiers à être disponible dès le <strong>16 septembre 2026</strong>. Vous retrouverez le visuel de toutes les cartes promos regroupées en bas de page.</p><br><ul><li> - Le <strong>Coffret Dresseur d’élite 30ᵉ Anniversaire</strong> contient neuf boosters 30ᵉ Anniversaire, une carte promo au style « illustration rare » de <strong>Nidorina</strong> et de nombreux accessoires de jeu.</li><div style="margin:0;text-align:center;"><img loading="lazy" src="https://www.media.pokekalos.fr/uploads/2026/06/30/9851d627864bfa67bb1b4e0cfd09a6e1.png" alt="30 ans du JCC Pokémon" style="height: 250px; width: auto;"></div><br> <li> - La <strong>Collection poster 30ᵉ Anniversaire</strong> contient trois boosters 30ᵉ Anniversaire, trois cartes promo d’<strong>Artikodin</strong>, d’<strong>Électhor</strong> et de <strong>Sulfura</strong>, et un grand poster recto verso de cartes trouvées dans l’extension 30ᵉ Anniversaire.</li><div style="margin:0;text-align:center;"><img loading="lazy" src="https://www.media.pokekalos.fr/uploads/2026/06/30/773dda9f4e8eb6c19405c502c79a322a.png" alt="30 ans du JCC Pokémon" style="height: 250px; width: auto;"></div><br> <li> - La <strong>Collection autocollant réajustable 30ᵉ Anniversaire</strong> contient trois boosters 30ᵉ Anniversaire, une carte promo brillante de <strong>Noadkoko d’Alola</strong> ou de <strong>Lucario</strong>, et une page d’autocollants.</li><div style="margin:0;text-align:center;"><img loading="lazy" src="https://www.media.pokekalos.fr/uploads/2026/06/30/e15e5a0f37a1a031e33d1bb30ffb1888.png" alt="30 ans du JCC Pokémon" style="height: 250px; width: auto;"> <img loading="lazy" src="https://www.media.pokekalos.fr/uploads/2026/06/30/8f1929b9f46650bb114296fa421f328a.png" alt="30 ans du JCC Pokémon" style="height: 250px; width: auto;"></div><br> <li> - Le <strong>Coffret 30ᵉ Anniversaire Pokémon-ex</strong> contient quatre boosters 30ᵉ Anniversaire, une carte promo de <strong>Nymphali-ex</strong> ou <strong>Amphinobi-ex</strong> et une carte grand format correspondant.</li><div style="margin:0;text-align:center;"><img loading="lazy" src="https://www.media.pokekalos.fr/uploads/2026/06/30/305c5c8d73bef74c0e369722986d3e8c.png" alt="30 ans du JCC Pokémon" style="height: 250px; width: auto;"> <img loading="lazy" src="https://www.media.pokekalos.fr/uploads/2026/06/30/7ac3f696978bb4132a6328242e3e2c03.png" alt="30 ans du JCC Pokémon" style="height: 250px; width: auto;"></div><br> <li> La <strong>Boîte 30ᵉ Anniversaire Pokémon-ex</strong> contient quatre boosters 30ᵉ Anniversaire et une carte promo de <strong>Nymphali-ex</strong> ou <strong>Amphinobi-ex</strong>.</li><div style="margin:0;text-align:center;"><img loading="lazy" src="https://www.media.pokekalos.fr/uploads/2026/06/30/9ddf86c9f7b1e9f8cbc0d539ca1ff653.png" alt="30 ans du JCC Pokémon" style="height: 250px; width: auto;"> <img loading="lazy" src="https://www.media.pokekalos.fr/uploads/2026/06/30/19099f452849039216097991f8710e4d.png" alt="30 ans du JCC Pokémon" style="height: 250px; width: auto;"></div><br><li> - Le <strong>blister de 2 boosters 30ᵉ Anniversaire</strong> une carte brillante du JCC Pokémon d’<strong>Évoli</strong>, une pièce en plastique et deux boosters 30ᵉ Anniversaire.</li><div style="margin:0;text-align:center;"><img loading="lazy" src="https://www.media.pokekalos.fr/uploads/2026/06/30/7c6caff71b666911777804365efeab67.png" alt="30 ans du JCC Pokémon" style="height: 250px; width: auto;"></div><br><li> - La <strong>Collection K.O. 30ᵉ Anniversaire</strong> une carte brillante du JCC Pokémon d’<strong>Évoli</strong>, une pièce en plastique et deux boosters 30ᵉ Anniversaire.</li><div style="margin:0;text-align:center;"><img loading="lazy" src="https://www.media.pokekalos.fr/uploads/2026/06/30/999ffa6f6ccea4c738734983bdb547ba.png" alt="30 ans du JCC Pokémon" style="height: 250px; width: auto;"></div><br></ul><h3 id="section-5" class="ks-section" tabindex="-1">4ème trimestre 2026</h3><p>Les coffrets ci-dessous sont annoncés pour la fin de l'année, sans plus de détails sur la date précise. Vous retrouverez le visuel de toutes les cartes promos regroupées en bas de page.</p><br><ul><li> - Le <strong>Collection classeur 30ᵉ Anniversaire du JCC Pokémon</strong> contient cinq boosters 30ᵉ Anniversaire, et un classeur à neuf pochettes.</li><div style="margin:0;text-align:center;"><img loading="lazy" src="https://www.media.pokekalos.fr/uploads/2026/06/30/408acd1811edada03de374e0982ebdf7.png" alt="30 ans du JCC Pokémon" style="height: 250px; width: auto;"></div><br><li> - Le <strong>Lot de boosters 30ᵉ Anniversaire du JCC Pokémon</strong> contient six boosters 30ᵉ Anniversaire.</li><div style="margin:0;text-align:center;"><img loading="lazy" src="https://www.media.pokekalos.fr/uploads/2026/06/30/15efab61016df059c4376c48ee5b6de7.png" alt="30 ans du JCC Pokémon" style="height: 250px; width: auto;"></div><br><li> - Le <strong>Deck Combat 30ᵉ Anniversaire Pokémon-ex</strong> contient une carte promo au style « illustration rare » de <strong>Victini</strong> ou <strong>Zeraora</strong>, un étui pour deck, une pièce et un tapis de jeu. </li><div style="margin:0;text-align:center;"><img loading="lazy" src="https://www.media.pokekalos.fr/uploads/2026/06/30/70d752b3e6a06c1ef90f0b1b70d049ff.png" alt="30 ans du JCC Pokémon" style="height: 250px; width: auto;"> <img loading="lazy" src="https://www.media.pokekalos.fr/uploads/2026/06/30/723f7ebd28e055a55196c3bec70369b2.png" alt="30 ans du JCC Pokémon" style="height: 250px; width: auto;"></div><br><li> - Le <strong>Collection Premium Métamorph 30ᵉ Anniversaire</strong> contient 8 boosters 30ᵉ Anniversaire, une carte promo au style « illustration rare » de <strong>Métamorph</strong> et un porte-carte coloré en acrylique.</li><div style="margin:0;text-align:center;"><img loading="lazy" src="https://www.media.pokekalos.fr/uploads/2026/06/30/6560a318291eb7a7d4dd2c849f8056fb.png" alt="30 ans du JCC Pokémon" style="height: 250px; width: auto;"></div><br><li> - La <strong>Collection Ultra-Premium 30ᵉ Anniversaire – Journée et Soirée</strong> contient 29 boosters 30ᵉ Anniversaire et un booster de la Collection Classique 30ᵉ Anniversaire contenant trois cartes de la Collection Classique de cette extension une carte promo au style « illustration rare » de <strong>Mentali-ex ou </strong> ou <strong>Noctali ex</strong>, une carte promo au style « futuriste rare » de <strong>Pikachu-ex</strong> , un tapis de jeu, des protège-cartes, un étui pour deck et autres accessoires. </li><div style="margin:0;text-align:center;"><img loading="lazy" src="https://www.media.pokekalos.fr/uploads/2026/06/30/186c5b0a34da38bd4c85044469994504.png" alt="30 ans du JCC Pokémon" style="height: 250px; width: auto;"> <img loading="lazy" src="https://www.media.pokekalos.fr/uploads/2026/06/30/c7c9ce9ac465dde905b7f39c8404523c.png" alt="30 ans du JCC Pokémon" style="height: 250px; width: auto;"></div><br><li> - La <strong>Collection avec figurine 30ᵉ Anniversaire – Mew et Mewtwo</strong> contient 5 boosters 30ᵉ Anniversaire, une carte promo brillante et une carte grand format de <strong>Mew</strong> ou de <strong>Mewtwo</strong> et une figurine colorée représentant l’un de ces Pokémon</li><div style="margin:0;text-align:center;"><img loading="lazy" src="https://www.media.pokekalos.fr/uploads/2026/06/30/11665de8bb550476ec5bfac8a9f48797.png" alt="30 ans du JCC Pokémon" style="height: 250px; width: auto;"> <img loading="lazy" src="https://www.media.pokekalos.fr/uploads/2026/06/30/5180fd57826026143e8610256deea515.png" alt="30 ans du JCC Pokémon" style="height: 250px; width: auto;"></div><br><div style="margin:0;text-align:center;"><img loading="lazy" src="https://www.media.pokekalos.fr/uploads/2026/06/30/99f6587108edd62dd8c92de7075e1034.png" alt="30 ans du JCC Pokémon" style="height: 250px; width: auto;"> <img loading="lazy" src="https://www.media.pokekalos.fr/uploads/2026/06/30/ea3d87555a929fe9723b5790f5dc17c1.png" alt="30 ans du JCC Pokémon" style="height: 250px; width: auto;"></div><br><li> - Les <strong>Mini-boîtes 30ᵉ Anniversaire</strong> contiennent 2 boosters 30ᵉ Anniversaire, une page d’autocollants et une carte artistique Pokémon représentant l’illustration de la mini-boîte. Collectionnez les dix illustrations pour créer deux images différentes mettant en scène la lumière du jour et le panache de la nuit.</li><div style="margin:0;text-align:center;"><img loading="lazy" src="https://www.media.pokekalos.fr/uploads/2026/08/20/c80cfcf22c461320bfb389a8d19c0cb5.png" alt="30 ans du JCC Pokémon"></div><br></ul><h3 id="section-6" class="ks-section" tabindex="-1">Les cartes promo</h3><br><div style="margin:0;text-align:center;"><div class="paragraph-row"><div class="column12">   <img loading="lazy" src="https://www.media.pokekalos.fr/uploads/2026/08/20/543d15ccf254bb5d468a95b21dfa293a.png" alt="30 ans du JCC Pokémon"></div></div></div><br><script>(function(){function init(){if(!window.jQuery||!jQuery.fn.embed)return;jQuery(".pk-bb-embed").each(function(){if(this.hasAttribute("data-pk-bb-ready"))return;jQuery(this).embed();this.setAttribute("data-pk-bb-ready","1")})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();window.addEventListener("load",init,{once:true})})();</script></div>
+    <div class="clear"></div>
+    <div class="pkn-source"><strong>Source</strong><div>pokemon.com</div></div>    <div class="pkn-share"><span class="pkn-share-label">Partager cette actualité</span><div class="pkn-share-actions"><a class="pkn-share-button" href="https://www.facebook.com/share.php?u=https%3A%2F%2Fwww.pokekalos.fr%2Fnews%2Factualites-jcc-pokemon-30e-anniversaire-le-plein-d-infos-2742.html" target="_blank" rel="noopener noreferrer"><span class="pkn-social-mark" aria-hidden="true">f</span>Facebook</a><a class="pkn-share-button" href="https://twitter.com/share?url=https%3A%2F%2Fwww.pokekalos.fr%2Fnews%2Factualites-jcc-pokemon-30e-anniversaire-le-plein-d-infos-2742.html&amp;text=JCC%20Pok%C3%A9mon%20-%2030e%20Anniversaire%20%3A%20Le%20plein%20d%27infos%20%21%20%20via%20%40Pokekalos" target="_blank" rel="noopener noreferrer"><span class="pkn-social-mark" aria-hidden="true">X</span>Partager sur X</a><button class="pkn-share-button pkn-copy" type="button" data-pkn-copy="https://www.pokekalos.fr/news/actualites-jcc-pokemon-30e-anniversaire-le-plein-d-infos-2742.html" hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 13 4-4m-6 7-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m2 2 1-1a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0" transform="translate(2 -1)"/></svg><span>Copier le lien</span></button></div><span class="pkn-copy-status" role="status" aria-live="polite"></span></div>
+    <aside class="pkn-author-card" aria-labelledby="pkn-author-title"><div class="pkn-author-main"><img class="pkn-author-avatar" src="https://www.media.pokekalos.fr/uploads/2026/10/28/a1668371037b1b7cc62b99264a9b7daf.jpg" alt="" width="70" height="70" loading="lazy"><div class="pkn-author-copy"><span class="pkn-eyebrow">Informations sur l'auteur</span><h2 id="pkn-author-title">À propos de JiPe</h2><p class="pkn-author-description">Retrouvez ses publications et partagez vos découvertes avec la communauté Pokekalos.</p><div class="pkn-author-links"><a href="/users/profil-2439.html"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3"/></svg>Voir le profil</a><a href="https://twitter.com/jjiippee" target="_blank" rel="nofollow noopener noreferrer">X (Twitter)</a><a href="mailto:jeanphilippe.martin93@gmail.com"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7L22 6"/></svg>E-mail</a></div></div></div><div class="pkn-author-stats"><div><strong>17</strong><span>actualités</span></div><div><strong>53</strong><span>articles</span></div></div></aside>
+    <div id="commentaires"></div>
+    
+<section id="pk-comments" aria-labelledby="pkc-heading">
+<style id="pk-comments-style">#pk-comments{--pkc-blue:#0788c7;--pkc-ink:#284357;--pkc-body:#3f5b6e;--pkc-muted:#687e8f;--pkc-label:#3b5b71;--pkc-line:#e0eaf1;--pkc-soft:#f5f9fc;--pkc-surface:#fff;--pkc-panel:#f7fbfd;--pkc-link:#087fb7;--pkc-focus:#167daf;--pkc-accent-line:#d5e8f3;--pkc-accent-soft:#eff8fe;--pkc-note-ink:#466b83;--pkc-field-line:#cfdee8;--pkc-field-bg:#fff;--pkc-field-ink:#2f4f65;--pkc-placeholder:#687e8f;--pkc-button:#087bb4;--pkc-button-hover:#086b9c;--pkc-button-ink:#fff;--pkc-error-line:#edd4d8;--pkc-error-bg:#fff6f7;--pkc-error-ink:#9c434f;--pkc-success-line:#cce5d7;--pkc-success-bg:#f0faf4;--pkc-success-ink:#387b55;--pkc-pinned-accent:#e5bf54;--pkc-pinned-bg:#fffef9;--pkc-pin-line:#ecdba4;--pkc-pin-bg:#fff9e6;--pkc-pin-ink:#907221;color-scheme:light;color:var(--pkc-ink);font-size:14px;line-height:1.65;margin:28px 0 8px;min-width:0}
+html[data-pk-theme="dark"] #pk-comments{--pkc-blue:#65b8e4;--pkc-ink:#e1edf6;--pkc-body:#cbddea;--pkc-muted:#a7bed0;--pkc-label:#d2e3f0;--pkc-line:#354d63;--pkc-soft:#203347;--pkc-surface:#182a3d;--pkc-panel:#1c3045;--pkc-link:#7bd0f7;--pkc-focus:#7dd3fc;--pkc-accent-line:#3b617b;--pkc-accent-soft:#203e56;--pkc-note-ink:#bddff2;--pkc-field-line:#4d6c87;--pkc-field-bg:#122338;--pkc-field-ink:#e1edf6;--pkc-placeholder:#a1b9cd;--pkc-button:#0b6c9c;--pkc-button-hover:#0d7faf;--pkc-button-ink:#fff;--pkc-error-line:#794852;--pkc-error-bg:#3a2531;--pkc-error-ink:#ffbac4;--pkc-success-line:#3e6755;--pkc-success-bg:#19382f;--pkc-success-ink:#a8dfc0;--pkc-pinned-accent:#d4b25a;--pkc-pinned-bg:#303228;--pkc-pin-line:#74663e;--pkc-pin-bg:#383222;--pkc-pin-ink:#f0d997;color-scheme:dark}
+
+#pk-comments *,#pk-comments *:before,#pk-comments *:after{box-sizing:border-box}
+#pk-comments h2,#pk-comments h3{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important}
+#pk-comments h2:before,#pk-comments h2:after,#pk-comments h3:before,#pk-comments h3:after{content:none!important;display:none!important}
+#pk-comments a{color:var(--pkc-link);text-decoration:none}
+#pk-comments a:hover{text-decoration:underline}
+#pk-comments a:focus-visible,#pk-comments button:focus-visible,#pk-comments input:focus-visible,#pk-comments textarea:focus-visible{outline:3px solid var(--pkc-focus);outline-offset:3px}
+#pk-comments svg{display:block;flex-shrink:0;width:18px;height:18px}
+#pk-comments #respond,#pk-comments .pkc-comment{scroll-margin-top:85px}
+#pk-comments .pkc-title{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:0 0 18px}
+#pk-comments .pkc-title-copy{display:flex;align-items:center;gap:11px;min-width:0}
+#pk-comments .pkc-title-icon{display:grid;place-items:center;width:39px;height:39px;border:1px solid var(--pkc-accent-line);border-radius:11px;background:var(--pkc-accent-soft);color:var(--pkc-link);flex:0 0 39px}
+#pk-comments .pkc-title h2{font-size:21px!important;line-height:1.3;color:var(--pkc-ink);margin:0!important;width:auto!important}
+#pk-comments .pkc-title p{font-size:12px!important;color:var(--pkc-muted);margin:3px 0 0!important}
+#pk-comments .pkc-total{display:inline-flex;align-items:center;justify-content:center;min-width:35px;min-height:32px;border:1px solid var(--pkc-accent-line);border-radius:8px;padding:3px 10px;background:var(--pkc-accent-soft);font-size:13px;color:var(--pkc-link);font-weight:700}
+#pk-comments .pkc-form{padding:20px 22px!important;border:1px solid var(--pkc-line)!important;border-radius:12px!important;background:var(--pkc-panel)!important;margin:0 0 25px!important;box-shadow:none!important}
+#pk-comments .pkc-form-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 17px;flex-wrap:wrap}
+#pk-comments .pkc-form-top h3{font-size:16px!important;line-height:1.4;color:var(--pkc-ink);margin:0!important;width:auto!important}
+#pk-comments .pkc-account{font-size:11px;color:var(--pkc-muted);overflow-wrap:anywhere}
+#pk-comments .pkc-account strong{color:var(--pkc-link)}
+#pk-comments .pkc-guest-fields{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 17px}
+#pk-comments .pkc-field{min-width:0}
+#pk-comments .pkc-form label{display:block;font-size:12px!important;font-weight:700;color:var(--pkc-label);margin:0 0 7px}
+#pk-comments .pkc-form input[type=text],#pk-comments .pkc-form textarea{display:block;width:100%;max-width:100%;margin:0;padding:11px 12px;border:1px solid var(--pkc-field-line);border-radius:7px!important;background:var(--pkc-field-bg);color:var(--pkc-field-ink);font:inherit;line-height:1.5;box-shadow:none}
+#pk-comments .pkc-form input::placeholder,#pk-comments .pkc-form textarea::placeholder{color:var(--pkc-placeholder);opacity:1}
+#pk-comments .pkc-form input[type=text]:focus,#pk-comments .pkc-form textarea:focus{border-color:var(--pkc-link)}
+#pk-comments .pkc-form input[type=text]{min-height:43px}
+#pk-comments .pkc-form textarea{min-height:140px;resize:vertical}
+#pk-comments .pkc-field-hint{color:var(--pkc-muted);font-size:10px!important;margin:6px 0 0!important}
+#pk-comments .pkc-form-bottom{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-top:13px}
+#pk-comments .pkc-rules{font-size:11px!important;color:var(--pkc-muted);margin:0!important;max-width:420px;line-height:1.5}
+#pk-comments .pkc-submit{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex-shrink:0;min-height:43px;border:1px solid var(--pkc-button);border-radius:7px!important;background:var(--pkc-button);color:var(--pkc-button-ink);padding:10px 17px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;box-shadow:none}
+#pk-comments .pkc-submit:hover{background:var(--pkc-button-hover)}
+#pk-comments .pkc-submit:disabled{opacity:.65;cursor:wait}
+#pk-comments .pkc-draft-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px;color:var(--pkc-muted);font-size:10px}
+#pk-comments .pkc-draft-meta output{white-space:nowrap}
+#pk-comments .pkc-note{padding:15px 18px;border:1px solid var(--pkc-accent-line);border-radius:9px;background:var(--pkc-accent-soft);margin:0 0 17px;font-size:13px;color:var(--pkc-note-ink);overflow-wrap:anywhere}
+#pk-comments .pkc-note.pkc-error{border-color:var(--pkc-error-line);background:var(--pkc-error-bg);color:var(--pkc-error-ink)}
+#pk-comments .pkc-note.pkc-success{border-color:var(--pkc-success-line);background:var(--pkc-success-bg);color:var(--pkc-success-ink)}
+#pk-comments .pkc-note .ui.message{padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;color:inherit!important;font-size:13px!important}
+#pk-comments .pkc-note p{margin:0!important;font-size:13px!important}
+#pk-comments .pkc-note ul{padding-left:18px;margin:7px 0 0}
+#pk-comments .pkc-list{display:block;float:none;list-style:none!important;margin:0!important;padding:0!important;background:none!important;border:0!important;width:100%;max-width:100%}
+#pk-comments .pkc-list>.pkc-comment{display:grid;grid-template-columns:43px minmax(0,1fr);gap:13px;float:none;list-style:none;padding:18px!important;margin:0 0 13px!important;background:var(--pkc-surface);border:1px solid var(--pkc-line)!important;border-radius:11px;min-width:0;width:auto}
+#pk-comments .pkc-list>.pkc-comment.pkc-pinned{border-left:3px solid var(--pkc-pinned-accent)!important;background:var(--pkc-pinned-bg)}
+#pk-comments .pkc-avatar{display:block;width:43px;height:43px;border:1px solid var(--pkc-line);border-radius:50%;object-fit:cover;background:var(--pkc-soft)}
+#pk-comments .pkc-comment-main{min-width:0}
+#pk-comments .pkc-comment-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:11px}
+#pk-comments .pkc-author-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px;min-width:0}
+#pk-comments .pkc-author{font-size:13px;font-weight:700;overflow-wrap:anywhere;color:var(--pkc-ink)}
+#pk-comments .pkc-role{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--pkc-line);border-radius:5px;background:var(--pkc-soft);color:var(--pkc-muted);padding:1px 6px;font-size:9px;font-weight:700;line-height:1.7}
+#pk-comments .pkc-role img{width:17px;height:17px;object-fit:contain}
+#pk-comments .pkc-role-author{background:var(--pkc-accent-soft);color:var(--pkc-link);border-color:var(--pkc-accent-line)}
+#pk-comments .pkc-role-staff{background:var(--pkc-success-bg);color:var(--pkc-success-ink);border-color:var(--pkc-success-line)}
+#pk-comments .pkc-pin{display:inline-block;padding:1px 6px;font-size:9px;border:1px solid var(--pkc-pin-line);border-radius:4px;background:var(--pkc-pin-bg);color:var(--pkc-pin-ink);line-height:1.7}
+#pk-comments .pkc-date{font-size:10px;color:var(--pkc-muted);white-space:nowrap;padding-top:2px}
+#pk-comments .pkc-body{font-size:13px;line-height:1.8;color:var(--pkc-body);overflow-wrap:anywhere}
+#pk-comments .pkc-body p{color:inherit;font-size:13px!important;margin:0 0 10px!important}
+#pk-comments .pkc-body p:last-child{margin-bottom:0!important}
+#pk-comments .pkc-body img{max-width:100%;height:auto}
+#pk-comments .pkc-body .emoji{vertical-align:middle}
+#pk-comments .pkc-body iframe,#pk-comments .pkc-body video{max-width:100%}
+#pk-comments .pkc-body blockquote{margin:10px 0;padding:9px 13px;border-left:3px solid var(--pkc-accent-line);background:var(--pkc-soft);color:var(--pkc-muted)}
+#pk-comments .pkc-body pre{white-space:pre-wrap;max-width:100%;overflow:auto}
+#pk-comments .pkc-body table{display:block;max-width:100%;overflow:auto}
+#pk-comments .pkc-comment-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:13px;font-size:10px}
+#pk-comments .pkc-reply{display:inline-flex;align-items:center;gap:6px;color:var(--pkc-link)}
+#pk-comments .pkc-reply svg{width:13px;height:13px}
+#pk-comments .pkc-mod-tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#pk-comments .pkc-mod-tools a{display:inline-flex;align-items:center;gap:4px;color:var(--pkc-error-ink);font-size:10px}
+#pk-comments .pkc-mod-tools svg{width:12px;height:12px}
+#pk-comments .pkc-permalink{font-size:10px;color:var(--pkc-muted)}
+#pk-comments .pkc-empty{padding:28px 22px;border:1px dashed var(--pkc-line);background:var(--pkc-panel);border-radius:11px;text-align:center;color:var(--pkc-muted)}
+#pk-comments .pkc-empty strong{display:block;font-size:15px;color:var(--pkc-ink);margin-bottom:5px}
+#pk-comments .pkc-empty p{font-size:12px!important;margin:0!important}
+/* Article typography also declares paragraph colours with !important. Keep each comment role themed. */
+#pk-comments p{color:var(--pkc-body)!important}
+#pk-comments .pkc-title p,#pk-comments .pkc-field-hint,#pk-comments .pkc-rules,#pk-comments .pkc-empty p{color:var(--pkc-muted)!important}
+#pk-comments .pkc-body p{color:inherit!important}
+#pk-comments .pkc-body blockquote,#pk-comments .pkc-body blockquote p{color:var(--pkc-muted)!important}
+#pk-comments .pkc-note p,#pk-comments .pkc-note .ui.message,#pk-comments .pkc-note .ui.message p{color:inherit!important}
+#pk-comments [hidden]{display:none!important}
+@media(max-width:600px){#pk-comments .pkc-title h2{font-size:19px!important}#pk-comments .pkc-title p{font-size:11px!important}#pk-comments .pkc-form{padding:17px 15px!important}#pk-comments .pkc-guest-fields{grid-template-columns:1fr;gap:14px}#pk-comments .pkc-form-bottom{flex-direction:column;align-items:stretch;gap:12px}#pk-comments .pkc-submit{width:100%}#pk-comments .pkc-form input[type=text],#pk-comments .pkc-form textarea{font-size:16px}#pk-comments .pkc-list>.pkc-comment{grid-template-columns:34px minmax(0,1fr);gap:10px;padding:15px 12px!important}#pk-comments .pkc-avatar{width:34px;height:34px}#pk-comments .pkc-comment-head{display:block;margin-bottom:10px}#pk-comments .pkc-date{display:block;margin-top:5px;font-size:9px}#pk-comments .pkc-author{font-size:12px}#pk-comments .pkc-body{font-size:13px}#pk-comments .pkc-role{font-size:9px}#pk-comments .pkc-comment-foot{gap:9px}#pk-comments .pkc-rules{max-width:none}#pk-comments .pkc-draft-meta{align-items:flex-start}}
+@media(prefers-reduced-motion:no-preference){#pk-comments .pkc-submit{transition:background-color .15s}}
+</style>
+<div id="respond"></div>
+<div class="pkc-title"><div class="pkc-title-copy"><span class="pkc-title-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a9 9 0 0 1-9 9H4l-3 3V11a10 10 0 0 1 20 0Z" transform="translate(1 -1) scale(.9)"/><path d="M7 8h10M7 12h7"/></svg></span><div><h2 id="pkc-heading">Les commentaires</h2><p>Donnez votre avis, posez une question ou partager vos découvertes ?</p></div></div><span class="pkc-total" aria-label="0 commentaires">0</span></div>
+<form method="post" class="form-comment pkc-form" action="#respond" enctype="application/x-www-form-urlencoded">
+    <div class="pkc-form-top"><h3>Participer à la discussion</h3><div class="pkc-account">En tant que visiteur · <a href="/users/connexion.html">Se connecter</a></div></div>
+    <div class="pkc-guest-fields">
+        <div class="pkc-field"><label for="pseudo">Votre pseudo</label><input type="text" name="pseudo" id="pseudo" value="" placeholder="Votre pseudo" autocomplete="nickname" required></div>
+        <div class="pkc-field"><label for="pikachu">Quelle est l’évolution de Pikachu ?</label><input type="text" name="pikachu" id="pikachu" value="" placeholder="Votre réponse" autocomplete="off" required><p class="pkc-field-hint">Une petite question pour limiter les messages automatiques.</p></div>
+    </div>    <input type="hidden" name="is_registered" id="is_registered" value="no">
+    <input type="hidden" name="token" value="160e7d4b15b1fc54a3a570dae26b41b24ae67992882b4025966766e48360482b">
+    <input type="hidden" name="comment_request" value="8c355a53899f83d3e2f9c4071c13c11e"><input type="hidden" name="pkc_comment" value="1">
+    <input type="hidden" name="ip" id="ip" value="20.102.103.116"><input type="hidden" name="url" id="url" value="/news/actualites-jcc-pokemon-30e-anniversaire-le-plein-d-infos-2742.html">
+    <div class="pkc-field"><label for="contenu">Votre commentaire</label><textarea rows="5" name="contenu" id="contenu" placeholder="Partagez votre avis avec la communauté…" aria-describedby="pkc-rules" required></textarea></div>
+    <div class="pkc-draft-meta"><span>Les commentaires sont visibles par tous.</span><output data-pkc-count for="contenu">0 caractère</output></div>
+    <div class="pkc-form-bottom"><p class="pkc-rules" id="pkc-rules">Échangeons dans le respect de chacun, sans spam ni publicité.</p><button type="submit" class="pkc-submit">Publier mon commentaire</button></div>
+</form>
+<div class="pkc-empty"><strong>Sauvez une queue de Ramoloss</strong><p>Aucun commentaire pour le moment. Soyez le premier à partager votre avis !</p></div></section>
+<script>(function(){
+    var root=document.getElementById('pk-comments');
+    if(!root)return;
+    var form=root.querySelector('.pkc-form'),field=form&&form.querySelector('[name="contenu"]');
+    if(!field)return;
+    var count=root.querySelector('[data-pkc-count]'),submit=form.querySelector('[type="submit"]');
+    function updateCount(){var n=Array.from(field.value).length;if(count)count.textContent=n+' caractère'+(n===1?'':'s');}
+    field.addEventListener('input',updateCount);updateCount();
+    root.querySelectorAll('[data-pkc-reply]').forEach(function(link){
+        link.addEventListener('click',function(event){
+            event.preventDefault();
+            var mention='@'+link.getAttribute('data-pkc-reply')+' ';
+            field.value=field.value?(field.value.replace(/\s*$/,'')+'\n'+mention):mention;
+            field.focus({preventScroll:true});field.setSelectionRange(field.value.length,field.value.length);updateCount();
+            root.querySelector('#respond').scrollIntoView({block:'start'});
+        });
+    });
+    form.addEventListener('submit',function(){if(submit){submit.disabled=true;submit.textContent='Publication…';form.setAttribute('aria-busy','true');}});
+    window.addEventListener('pageshow',function(){if(submit){submit.disabled=false;submit.textContent='Publier mon commentaire';form.removeAttribute('aria-busy');}});
+})();
+</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.pokekalos.fr/news/actualites-jcc-pokemon-30e-anniversaire-le-plein-d-infos-2742.html"},"headline":"JCC Pokémon - 30e Anniversaire : Le plein d\u0027infos ! ","description":"L\u0027extension 30ème Anniversaire du JCC Pokémon sortira le 16 septembre 2026 dans différents coffrets qui seront dévoilés plus tard dans l\u0027année.","author":{"@type":"Person","name":"JiPe"},"publisher":{"@type":"Organization","name":"Pokekalos","logo":{"@type":"ImageObject","url":"https://www.media.pokekalos.fr/img/site/logo-small.png"}},"image":["https://www.media.pokekalos.fr/uploads/2026/08/30/a65b25e86a048b03bc4cedfdb4368c29.jpg"],"datePublished":"2026-09-11T10:30:00+02:00","dateModified":"2026-09-12T20:23:13+02:00"}</script></article>
+</div>
+<script>(function(){
+    var root=document.getElementById('pk-news');
+    if(!root)return;
+    var button=root.querySelector('[data-pkn-copy]');
+    if(!button||!navigator.clipboard||!navigator.clipboard.writeText)return;
+    button.hidden=false;
+    var status=root.querySelector('.pkn-copy-status');
+    button.addEventListener('click',function(){
+        navigator.clipboard.writeText(button.getAttribute('data-pkn-copy')).then(function(){
+            status.textContent='Le lien de cette actualité a été copié.';
+        }).catch(function(){
+            status.textContent='La copie est indisponible. Vous pouvez copier l’adresse depuis votre navigateur.';
+        });
+    });
+})();
+</script>
+<aside id="right-nav" aria-label="À découvrir sur Pokekalos">
+<div class="pk-sidebar-head">À découvrir<button class="pk-drawer-close" type="button" data-pk-close aria-label="Fermer le panneau"><i class="close icon" aria-hidden="true"></i></button></div>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none"><defs><symbol id="pkv-icon-book" viewBox="0 0 24 24"><path d="M12 6C8 3 6 3 2 4v15c4-1 6-1 10 2 4-3 6-3 10-2V4c-4-1-6-1-10 2v15"></path></symbol><symbol id="pkv-icon-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></symbol><symbol id="pkv-icon-down" viewBox="0 0 24 24"><path d="M12 3v17m-6-6 6 6 6-6"></path></symbol><symbol id="pkv-icon-spark" viewBox="0 0 24 24"><path d="m9 4 2.2 6.8L18 13l-6.8 2.2L9 22l-2.2-6.8L0 13l6.8-2.2L9 4Z M18 2v6m-3-3h6 M20 17v4m-2-2h4"></path></symbol><symbol id="pkv-icon-kit" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5v10l-9 4-9-4Zm0 0 9 5 9-5m-9 5v9M7 6l10 5"></path></symbol><symbol id="pkv-icon-food" viewBox="0 0 24 24"><path d="M5 4v5c0 3 6 3 6 0V4M8 4v17M19 21V3c-3 0-4 5-4 9v2h4"></path></symbol><symbol id="pkv-icon-pic" viewBox="0 0 24 24"><path d="M3 4H21V20H3ZM3 16l5-5 4 4 3-3 6 6m-3-10a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0Z"></path></symbol><symbol id="pkv-icon-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Zm13 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"></path></symbol></defs></svg><div id="pv-aside"><div class="pv pv-agenda" id="agenda" role="region" aria-label="Agenda Pokémon">
+<div class="pv-ag-head"><span class="pv-date"><b>21</b>DÉC.</span><div><span class="pv-week">Lundi</span><strong role="heading" aria-level="2">L’agenda Pokémon</strong></div><button class="pv-expand" type="button" aria-expanded="false" aria-label="Afficher l’agenda Pokémon" aria-controls="pv-panel"><svg aria-hidden="true" class="pv-icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></button></div><div id="pv-panel">
+<div class="pv-tabs" role="group" aria-label="Période">
+ <button type="button" aria-pressed="true" aria-controls="pv-today">Aujourd’hui</button>
+ <button type="button" aria-pressed="false" aria-controls="pv-soon">À venir</button>
+ </div>
+<div id="pv-today"><a href="/news/actualites-yveltal-shiny-distribue-sur-legendes-pokemon-z-a-2904.html" class="pv-row pv-purple"><span class="pv-sign"><svg aria-hidden="true" class="pv-icon i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 4 2.2 6.8L18 13l-6.8 2.2L9 22l-2.2-6.8L0 13l6.8-2.2L9 4Z M18 2v6m-3-3h6 M20 17v4m-2-2h4"></path></svg></span>
+ <span class="pv-detail"><span class="pv-game">Légendes Pokémon : Z-A</span><span class="pv-event">Yveltal shiny</span><span class="pv-when">Jusqu’au 4 février</span></span><svg aria-hidden="true" class="pv-icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></a><a href="/news/actualites-evenement-des-cadeaux-de-cadoizo-sur-pokemon-pokopia-2935.html" class="pv-row pv-mint"><span class="pv-sign"><svg aria-hidden="true" class="pv-icon i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v4H3z M5 13v8h14v-8 M12 9v12 M12 9C-1 9 7-5 12 9c5-14 13 0 0 0Z"></path></svg></span>
+ <span class="pv-detail"><span class="pv-game">Pokémon Pokopia</span><span class="pv-event">Cadeaux de Cadoizo</span><span class="pv-when">Partie 1 · jusqu’au 26 déc.</span></span><svg aria-hidden="true" class="pv-icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></a><a href="/news/actualites-evenement-fetes-2026-sur-pokemon-sleep-2942.html" class="pv-row pv-blue"><span class="pv-sign"><svg aria-hidden="true" class="pv-icon i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 1 1 11 3a7.3 7.3 0 0 0 10 10ZM18 3v5m-2.5-2.5h5"></path></svg></span>
+ <span class="pv-detail"><span class="pv-game">Pokémon Sleep</span><span class="pv-event">Fêtes 2026</span><span class="pv-when">Du 21 au 28 décembre</span></span><svg aria-hidden="true" class="pv-icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></a></div>
+<div id="pv-soon" hidden><p>Aucune autre date annoncée.</p></div>
+<a class="pv-more" href="/pkmnevents">Voir le calendrier<svg aria-hidden="true" class="pv-icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a></div></div></div>
+<div class="ui segment pk-sidebar-search">
+            <h4 class="pk-side-title">Rechercher</h4><form class="pk-search" action="/search.html" method="get" role="search" aria-label="Recherche sur Pokekalos">
+<div class="ui action input"><input type="search" name="q" placeholder="Pokémon, jeu, article…" aria-label="Votre recherche" required><button class="ui icon button" type="submit" aria-label="Rechercher"><i class="search icon" aria-hidden="true"></i></button></div></form>
+            </div>
+            <div id="pkv-slot"><div id="guides" class="pkv" role="region" aria-labelledby="pv-guide-title"><div class="pkv-gtitle" id="pv-guide-title" role="heading" aria-level="2"><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-book"/></svg>Les dossiers</div><div class="pkv-opts" role="group" aria-label="Choisir les dossiers"><button type="button" aria-controls="pkv-newest" aria-pressed="true">Nouveautés</button><button type="button" aria-controls="pkv-changes" aria-pressed="false">Mis à jour</button></div><div id="pkv-newest"><a class="pkv-row" href="/jeux/mobile/pokemonmasters/articles-prologue-une-invitation-au-wpm-8778.html"><span class="pkv-art pkv-c1"><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-food"></use></svg></span><span class="pkv-text"><span class="pkv-up"><span>Pokémon Masters</span></span><b>Prologue : Une invitation au WPM</b></span><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-next"></use></svg></a><a class="pkv-row" href="/jeux/mobile/pokemonmasters/articles-unys-team-plasma-deux-heros-8779.html"><span class="pkv-art pkv-c2"><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-eye"></use></svg></span><span class="pkv-text"><span class="pkv-up"><span>Pokémon Masters</span></span><b>Unys : Team Plasma &amp; deux héros</b></span><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-next"></use></svg></a><a class="pkv-row" href="/jeux/mobile/pokemonmasters/articles-kalos-la-team-flare-s-enflamme-8780.html"><span class="pkv-art pkv-c1"><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-food"></use></svg></span><span class="pkv-text"><span class="pkv-up"><span>Pokémon Masters</span></span><b>Kalos : La Team Flare s&#039;enflamme</b></span><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-next"></use></svg></a><a class="pkv-row" href="/jeux/mobile/pokemonmasters/articles-alola-a-la-protection-de-l-ile-8781.html"><span class="pkv-art pkv-c3"><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-pic"></use></svg></span><span class="pkv-text"><span class="pkv-up"><span>Pokémon Masters</span></span><b>Alola : À la protection de l&#039;île</b></span><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-next"></use></svg></a><a class="pkv-row" href="/jeux/mobile/pokemonmasters/articles-galar-le-prochain-millenaire-a-venir-8782.html"><span class="pkv-art pkv-c3"><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-pic"></use></svg></span><span class="pkv-text"><span class="pkv-up"><span>Pokémon Masters</span></span><b>Galar : Le prochain millénaire à venir</b></span><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-next"></use></svg></a><a class="pkv-row" href="/jeux/mobile/pokemonmasters/articles-chapitre-final-a-la-croisee-des-ideaux-8783.html"><span class="pkv-art pkv-c0"><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-spark"></use></svg></span><span class="pkv-text"><span class="pkv-up"><span>Pokémon Masters</span></span><b>Chapitre final : À la croisée des idéaux</b></span><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-next"></use></svg></a><a class="pkv-row" href="/jeux/mobile/pokemonmasters/articles-aventure-legendaire-l-ombre-menacante-8784.html"><span class="pkv-art pkv-c2"><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-eye"></use></svg></span><span class="pkv-text"><span class="pkv-up"><span>Pokémon Masters</span></span><b>Aventure Légendaire : L&#039;ombre menaçante</b></span><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-next"></use></svg></a><a class="pkv-row" href="/jeux/mobile/pokemonmasters/articles-aventure-legendaire-les-ailes-arc-en-ciel-et-le-coeur-pur-8785.html"><span class="pkv-art pkv-c2"><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-eye"></use></svg></span><span class="pkv-text"><span class="pkv-up"><span>Pokémon Masters</span></span><b>Aventure Légendaire : Les ailes arc-en-ciel et le cœur pur</b></span><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-next"></use></svg></a><a class="pkv-row" href="/jeux/mobile/pokemonmasters/articles-aventure-legendaire-le-dragon-du-ciel-8786.html"><span class="pkv-art pkv-c0"><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-spark"></use></svg></span><span class="pkv-text"><span class="pkv-up"><span>Pokémon Masters</span></span><b>Aventure Légendaire : Le dragon du ciel</b></span><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-next"></use></svg></a><a class="pkv-row" href="/jeux/mobile/pokemonmasters/articles-aventure-legendaire-emotions-du-nouveau-monde-8787.html"><span class="pkv-art pkv-c0"><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-spark"></use></svg></span><span class="pkv-text"><span class="pkv-up"><span>Pokémon Masters</span></span><b>Aventure Légendaire : Émotions du nouveau monde</b></span><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-next"></use></svg></a></div><div id="pkv-changes" hidden><a class="pkv-row" href="/wiki/articles-missions-de-retour-legende-des-oceans-d-argent-8745.html"><span class="pkv-art pkv-c3"><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-pic"></use></svg></span><span class="pkv-text"><span class="pkv-up"><span>JCC Pokémon Pocket</span><time class="pkv-time">17 déc.</time></span><b>Missions de retour · Légende des Océans d’Argent</b></span><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-next"></use></svg></a><a class="pkv-row" href="/wiki/articles-ou-acheter-ses-cartes-pokemon-3097.html"><span class="pkv-art pkv-c3"><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-pic"></use></svg></span><span class="pkv-text"><span class="pkv-up"><span>Autres</span><time class="pkv-time">16 déc.</time></span><b>Où acheter ses cartes Pokémon</b></span><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-next"></use></svg></a><a class="pkv-row" href="/wiki/articles-missions-d-evenements-5870.html"><span class="pkv-art pkv-c2"><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-eye"></use></svg></span><span class="pkv-text"><span class="pkv-up"><span>JCC Pokémon Pocket</span><time class="pkv-time">16 déc.</time></span><b>Missions d&#039;évènements</b></span><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-next"></use></svg></a><a class="pkv-row" href="/wiki/articles-missions-de-la-semaine-communaute-janvier-2027-8767.html"><span class="pkv-art pkv-c2"><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-eye"></use></svg></span><span class="pkv-text"><span class="pkv-up"><span>JCC Pokémon Pocket</span><time class="pkv-time">16 déc.</time></span><b>Missions de la semaine communauté (janvier 2027)</b></span><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-next"></use></svg></a><a class="pkv-row" href="/wiki/articles-liste-des-emblemes-5830.html"><span class="pkv-art pkv-c3"><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-pic"></use></svg></span><span class="pkv-text"><span class="pkv-up"><span>JCC Pokémon Pocket</span><time class="pkv-time">16 déc.</time></span><b>Liste des Emblèmes</b></span><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-next"></use></svg></a><a class="pkv-row" href="/wiki/articles-liste-des-proteges-cartes-5826.html"><span class="pkv-art pkv-c0"><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-spark"></use></svg></span><span class="pkv-text"><span class="pkv-up"><span>JCC Pokémon Pocket</span><time class="pkv-time">16 déc.</time></span><b>Liste des Protèges-Cartes</b></span><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-next"></use></svg></a><a class="pkv-row" href="/wiki/articles-liste-des-couvertures-5829.html"><span class="pkv-art pkv-c3"><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-pic"></use></svg></span><span class="pkv-text"><span class="pkv-up"><span>JCC Pokémon Pocket</span><time class="pkv-time">16 déc.</time></span><b>Liste des Couvertures</b></span><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-next"></use></svg></a><a class="pkv-row" href="/wiki/articles-retour-du-booster-de-luxe-mega-8766.html"><span class="pkv-art pkv-c2"><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-eye"></use></svg></span><span class="pkv-text"><span class="pkv-up"><span>JCC Pokémon Pocket</span><time class="pkv-time">16 déc.</time></span><b>Retour du Booster de Luxe Méga</b></span><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-next"></use></svg></a><a class="pkv-row" href="/wiki/articles-saison-de-matchs-classes-c2-8765.html"><span class="pkv-art pkv-c3"><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-pic"></use></svg></span><span class="pkv-text"><span class="pkv-up"><span>JCC Pokémon Pocket</span><time class="pkv-time">16 déc.</time></span><b>Saison de matchs classés C2</b></span><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-next"></use></svg></a><a class="pkv-row" href="/wiki/articles-cartes-promo-a-theme-relais-des-lumieres-8764.html"><span class="pkv-art pkv-c0"><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-spark"></use></svg></span><span class="pkv-text"><span class="pkv-up"><span>JCC Pokémon Pocket</span><time class="pkv-time">16 déc.</time></span><b>Cartes promo à thème · Relais des lumières</b></span><svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-next"></use></svg></a></div><button hidden id="pkv-more" type="button" aria-expanded="false">Voir plus de dossiers<svg class="pkv-i" aria-hidden="true"><use href="#pkv-icon-down"/></svg></button></div></div><div id="pf-desktop"><div class="pf" id="pf-popular" role="region" aria-labelledby="pf-pop-title"><div class="pf-cap" role="heading" aria-level="2" id="pf-pop-title"><svg class="pf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l7-7 4 4 7-8m-6 0h6v6"/></svg>Les plus lus<span>7 jours</span></div><a class="pf-story" href="/news/actualites-pokecologie-l-environnement-des-pokemon-2795.html"><span><img src="https://www.media.pokekalos.fr/uploads/2026/08/25/faa57b130fc2e9f38cbf323851df3a7c.th.jpg" width="68" height="48" alt="" loading="lazy" decoding="async"><b>1</b></span><strong>Pokécologie, l&#039;environnement des Pokémon </strong></a><a class="pf-story" href="/news/actualites-le-programme-du-mois-de-janvier-2027-detaille-sur-pokemon-go-2945.html"><span><img src="https://www.media.pokekalos.fr/uploads/2026/12/15/607895eb7256d952d80b3b59c2100042.th.webp" width="68" height="48" alt="" loading="lazy" decoding="async"><b>2</b></span><strong>Le programme du mois de janvier 2027 détaillé sur Pokémon GO !</strong></a><a class="pf-story" href="/news/actualites-pokemon-go-community-day-classique-de-arcko-le-2-janvier-2027-2900.html"><span><img src="https://www.media.pokekalos.fr/uploads/2026/11/25/0a4dad3e1d487d8d80c14f83a63e1418.th.webp" width="68" height="48" alt="" loading="lazy" decoding="async"><b>3</b></span><strong>Pokémon GO : Community Day classique de Arcko le 2 janvier 2027 !</strong></a></div></div><div class="ui segment pk-sidebar-promo">
+            <a class="pk-preorder" href="/jeux/switch2/vents-vagues/precommander-pokemonventsvagues.html" title="Précommander Pokémon Vents et Pokémon Vagues" aria-label="Précommander Pokémon Vents et Pokémon Vagues">
+<span class="pk-preorder-art" aria-hidden="true"><img class="pk-preorder-logos" src="/img/site/winds-waves-logos-fr.webp" width="600" height="185" alt="" loading="lazy" decoding="async"><span class="pk-preorder-starters"><img src="/img/site/winds-waves-browt.webp" width="896" height="896" alt="" loading="lazy" decoding="async"><img src="/img/site/winds-waves-pombon.webp" width="896" height="896" alt="" loading="lazy" decoding="async"><img src="/img/site/winds-waves-gecqua.webp" width="896" height="896" alt="" loading="lazy" decoding="async"></span></span>
+<span class="pk-preorder-cta">Précommander <i class="arrow right icon" aria-hidden="true"></i></span></a>
+            </div>
+            <div class="ui segment pk-side-calendars">
+            <h4 class="pk-side-title">Nos calendriers</h4><div class="quick-links">
+            <a class="quick-link" alt="Calendrier des sorties JCC Pokémon" href="/tcgevents"><span class="pk-calendar-symbol" aria-hidden="true"><i class="clone outline icon" aria-hidden="true"></i></span><span class="pk-calendar-copy"><span class="pk-calendar-title">Calendrier JCC 2026</span><span class="pk-calendar-subtitle">Sorties des cartes et coffrets</span></span><i class="angle right icon pk-calendar-arrow" aria-hidden="true"></i></a>
+            <a class="quick-link" alt="Calendrier des événements Pokémon GO" href="/pogoevents"><span class="pk-calendar-symbol" aria-hidden="true"><i class="map marker icon" aria-hidden="true"></i></span><span class="pk-calendar-copy"><span class="pk-calendar-title">Calendrier Pokémon GO</span><span class="pk-calendar-subtitle">Événements et rendez-vous</span></span><i class="angle right icon pk-calendar-arrow" aria-hidden="true"></i></a>
+            <a class="quick-link" alt="Calendrier des jeux Pokémon" href="/pkmnevents"><span class="pk-calendar-symbol" aria-hidden="true"><i class="gamepad icon" aria-hidden="true"></i></span><span class="pk-calendar-copy"><span class="pk-calendar-title">Calendrier des jeux</span><span class="pk-calendar-subtitle">Les prochaines sorties et événements Pokémon</span></span><i class="angle right icon pk-calendar-arrow" aria-hidden="true"></i></a>
+            </div>
+            </div>
+            
+            <div class="ui segment pk-random"><h4 class="pk-side-title">Pokémon du jour</h4>
+                        <div class="pokedex-bg-random"><img alt="Modèle de Khélocrok - Pokédex" src="https://www.media.pokekalos.fr/img/pokemon/home/small/khelocrok.png"></div><div class="pokedex-bg-random-infos"><div class="header"><span class="number">#833</span> <span class="pk-random-name">Khélocrok</span></div><div class="pk-random-types"><span class="pk-random-type"><img src="https://www.pokekalos.fr/pokedex/pokemongo/icones/small/type-eau-min.png" alt="Type eau" style="width: 24px" class="ui spaced image"><span class="pk-random-type-label" aria-hidden="true">eau</span></span></div><div class="pk-random-measures"><div><span>Taille</span><strong>0.3 m</strong></div><div><span>Poids</span><strong>8.5 kg</strong></div></div><a class="pk-random-link" href="/pokedex/pokemon-khelocrok-chewtle-833.html">Fiche Pokédex<i class="arrow right icon" aria-hidden="true"></i></a></div><div class="clear"></div>
+                        </div>
+            <div class="ui segment pk-side-community"><h4 class="pk-side-title">Nos réseaux</h4><div class="social-counter">
+            <a class="count twitter-counter" target="_blank" href="https://www.x.com/Pokekalos" title="S'abonner au X de Pokekalos">
+            <div class="icon-counter"><svg class="pk-social-icon" viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true" focusable="false" data-pk-social="x"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z" /></svg></div>
+            <p><span class="pk-social-name">X</span><span>102.6k</span> abonnés</p>
+            <p class="action-btn-counter">S'abonner</p>
+            </a>
+            <!--<a class="count facebook-counter" target="_blank" href="https://www.facebook.com/pokekalosfr/" title="S'abonner à la page Facebook de Pokekalos">
+            <div class="icon-counter"><i class="facebook icon"></i></div>
+            <p><span class="pk-social-name">Facebook</span><span>18.5k</span> abonnés</p>
+            <p class="action-btn-counter">Liker</p>
+            </a>
+            -->
+            <a class="count youtube-counter" target="_blank" href="https://www.youtube.com/c/PokekalosTV?sub_confirmation=1" title="S'abonner à la chaîne Youtube de Pokekalos">
+            <div class="icon-counter"><svg class="pk-social-icon" viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true" focusable="false" data-pk-social="youtube"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" /></svg></div>
+            <p><span class="pk-social-name">YouTube</span><span>5.11k</span> abonnés</p>
+            <p class="action-btn-counter">S'abonner</p>
+            </a>
+            <a class="count discord-counter" target="_blank" href="https://www.pokekalos.fr/discord" title="Rejoindre le serveur Discord de Pokekalos">
+            <div class="icon-counter"><svg class="pk-social-icon" viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true" focusable="false" data-pk-social="discord"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z" /></svg></div>
+            <p><span class="pk-social-name">Discord</span><span>1.6k</span> membres</p>
+            <p class="action-btn-counter">Rejoindre</p>
+            </a>
+            <a class="count instagram-counter" target="_blank" href="https://www.instagram.com/pokekalosfr/" title="S'abonner à l'Instagram de Pokekalos">
+            <div class="icon-counter"><svg class="pk-social-icon" viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true" focusable="false" data-pk-social="instagram"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077" /></svg></div>
+            <p><span class="pk-social-name">Instagram</span><span>1.6k</span> abonnés</p>
+            <p class="action-btn-counter">S'abonner</p>
+            </a>
+            <a class="count twitch-counter" target="_blank" href="https://www.twitch.tv/Pokekalos" title="S'abonner à la chaîne Twitch de Pokekalos">
+            <div class="icon-counter"><svg class="pk-social-icon" viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true" focusable="false" data-pk-social="twitch"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z" /></svg></div>
+            <p><span class="pk-social-name">Twitch</span><span>11.1k</span> abonnés</p>
+            <p class="action-btn-counter">S'abonner</p>
+            </a>
+            <a class="count threads-counter" target="_blank" href="https://www.threads.net/@pokekalosfr" title="S'abonner à la chaîne Threads de Pokekalos">
+            <div class="icon-counter"><svg class="pk-social-icon" viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true" focusable="false" data-pk-social="threads"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z" /></svg></div>
+            <p><span class="pk-social-name">Threads</span><span>2.5k</span> abonnés</p>
+            <p class="action-btn-counter">S'abonner</p>
+            </a>
+            <!--<a class="count threads-counter" target="_blank" href="https://www.tiktok.com/@pokekalos" title="S'abonner à la chaîne Tiktok de Pokekalos">
+            <div class="icon-counter"><i class="video icon"></i></div>
+            <p><span>0.1k</span> abonnés</p>
+            <p class="action-btn-counter">S'abonner</p>
+            </a>
+            -->
+            <a class="count threads-counter" target="_blank" href="https://bsky.app/profile/pokekalos.fr" title="S'abonner à la chaîne Bluesky de Pokekalos">
+            <div class="icon-counter"><svg class="pk-social-icon" viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true" focusable="false" data-pk-social="bluesky"><path d="M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037-.856 3.061-3.978 3.842-6.755 3.37 4.854.826 6.089 3.562 3.422 6.299-5.065 5.196-7.28-1.304-7.847-2.97-.104-.305-.152-.448-.153-.327 0-.121-.05.022-.153.327-.568 1.666-2.782 8.166-7.847 2.97-2.667-2.737-1.432-5.473 3.422-6.3-2.777.473-5.899-.308-6.755-3.369C.42 10.04 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026" /></svg></div>
+            <p><span class="pk-social-name">Bluesky</span><span>1.5k</span> abonnés</p>
+            <p class="action-btn-counter">S'abonner</p>
+            </a>
+
+            </div>
+            </div>
+            <!--<div class="ui segment"><h4>Boîte Pokémon GO</h4>
+            <table><tr><td><img class="lazyload" src="/load.png" data-src="https://www.media.pokekalos.fr/img/jeux/pokemongo/shop/super-boite.png" alt="Boîte gratuite de la semaine sur Pokémon GO"></td></tr><tr><td>Module Leurre Magnétique ×1</td></tr></table>
+            </div>-->
+
+                                    <div style="clear: both"></div>
+</aside>
+</div>
+</div>
+<div id="horizontal-sticky"></div>
+<footer class="ui vertical segment pk-footer">
+<div class="pk-footer-inner" data-nosnippet><div class="pk-footer-grid">
+<div class="pk-footer-brand"><p>Un site fait par des fans, pour des fans.<br>Pokékalos — 2016–2026</p></div>
+<div><h3>À la une</h3><ul><li><a href="/news/index.html">Toute l'actualité</a></li><li><a href="/jeux/switch2/vents-vagues/">Pokémon Vents et Vagues</a></li><li><a href="/jeux/switch2/pokopia/">Pokémon Pokopia</a></li><li><a href="/pogoevents">Calendrier Pokémon GO</a></li></ul></div>
+<div><h3>Pokekalos et vous</h3><ul><li><a href="/forum/index.html">Le forum</a></li><li><a href="/web/staff.html">Notre équipe</a></li><li><a href="/web/enrollment.html">Nous rejoindre</a></li><li><a href="/web/contact.html">Nous contacter</a></li></ul></div>
+<div><h3>Suivez l'aventure</h3><ul><li><a href="https://www.x.com/Pokekalos" target="_blank" rel="noopener">X / Twitter</a></li><li><a href="https://www.threads.net/@pokekalosfr" target="_blank" rel="noopener">Threads</a></li><li><a href="https://www.instagram.com/pokekalosfr/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://bsky.app/profile/pokekalos.fr" target="_blank" rel="noopener">Bluesky</a></li></ul></div>
+</div><div class="pk-footer-bottom" data-nosnippet><p><a href="/web/mention.html" rel="nofollow">Mentions légales</a> · Pokekalos 2016–2026.<br>© Pokémon est une marque déposée de The Pokémon Company International, Game Freak et Nintendo. Les images appartiennent à leur auteur respectif. Site fait par un fan pour des fans. Contact : contact[at]pokekalos[dot]fr. Nos liens sont parfois affiliés.</p><a class="pk-to-top" href="#main" aria-label="Retour en haut"><i class="arrow up icon" aria-hidden="true"></i></a></div></div>
+</footer>
+</div><!-- #main -->
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SVCHH7T95R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-SVCHH7T95R');
+</script>
+
+    <script src="/semantic/plugin.js" defer></script>
+    <script src="/js/horaires-infobulles.js" defer></script>
+        <script>!function(t){t.tablesort=function(e,s){var i=this;this.$table=e,this.$thead=this.$table.find("thead"),this.settings=t.extend({},t.tablesort.defaults,s),this.$sortCells=this.$thead.length>0?this.$thead.find("th:not(.no-sort)"):this.$table.find("th:not(.no-sort)"),this.$sortCells.on("click.tablesort",function(){i.sort(t(this))}),this.index=null,this.$th=null,this.direction=null},t.tablesort.prototype={sort:function(e,s){var i=new Date,n=this,o=this.$table,l=o.find("tbody").length>0?o.find("tbody"):o,a=l.find("tr").has("td, th"),r=a.find(":nth-child("+(e.index()+1)+")").filter("td, th"),d=e.data().sortBy,h=[],c=r.map(function(s,i){return d?"function"==typeof d?d(t(e),t(i),n):d:null!=t(this).data().sortValue?t(this).data().sortValue:t(this).text()});0!==c.length&&(this.index!==e.index()?(this.direction="asc",this.index=e.index()):this.direction="asc"!==s&&"desc"!==s?"asc"===this.direction?"desc":"asc":s,s="asc"==this.direction?1:-1,n.$table.trigger("tablesort:start",[n]),n.log("Sorting by "+this.index+" "+this.direction),n.$table.css("display"),setTimeout(function(){n.$sortCells.removeClass(n.settings.asc+" "+n.settings.desc);for(var o=0,d=c.length;o<d;o++)h.push({index:o,cell:r[o],row:a[o],value:c[o]});h.sort(function(t,e){return n.settings.compare(t.value,e.value)*s}),t.each(h,function(t,e){l.append(e.row)}),e.addClass(n.settings[n.direction]),n.log("Sort finished in "+((new Date).getTime()-i.getTime())+"ms"),n.$table.trigger("tablesort:complete",[n]),n.$table.css("display")},c.length>2e3?200:10))},log:function(e){(t.tablesort.DEBUG||this.settings.debug)&&console&&console.log&&console.log("[tablesort] "+e)},destroy:function(){return this.$sortCells.off("click.tablesort"),this.$table.data("tablesort",null),null}},t.tablesort.DEBUG=!1,t.tablesort.defaults={debug:t.tablesort.DEBUG,asc:"sorted ascending",desc:"sorted descending",compare:function(t,e){return t>e?1:t<e?-1:0}},t.fn.tablesort=function(e){var s,i;return this.each(function(){s=t(this),(i=s.data("tablesort"))&&i.destroy(),s.data("tablesort",new t.tablesort(s,e))})}}(window.Zepto||window.jQuery),$(".sortable").tablesort();</script>
+    <script>function twInitTableau() { [].forEach.call( document.getElementsByClassName("tabtri"), function(oTableau) { var oEntete = oTableau.getElementsByTagName("tr")[0]; var nI = 1; [].forEach.call( oEntete.querySelectorAll("th"), function(oTh) { oTh.addEventListener("click", twTriTableau, false); oTh.setAttribute("data-pos", nI); if(oTh.getAttribute("data-tri")=="1") { oTh.innerHTML += "<span class=\"flecheDesc\"></span>"; } else { oTh.setAttribute("data-tri", "0"); oTh.innerHTML += "<span class=\"flecheAsc\"></span>"; } if (oTh.className=="selection") { oTh.click(); } nI++; }); });}function twInit() { twInitTableau();} twInit(); function twTriTableau() { var nBoolDir = this.getAttribute("data-tri"); this.setAttribute("data-tri", (nBoolDir=="0") ? "1" : "0"); [].forEach.call( this.parentNode.querySelectorAll("th"), function(oTh) {oTh.classList.remove("selection");}); this.className = "selection"; this.querySelector("span").className = (nBoolDir=="0") ? "flecheAsc" : "flecheDesc"; var oTbody = this.parentNode.parentNode.parentNode.getElementsByTagName("tbody")[0];  var oLigne = oTbody.rows; var nNbrLigne = oLigne.length; var aColonne = new Array(), i, j, oCel; for(i = 0; i < nNbrLigne; i++) { oCel = oLigne[i].cells; aColonne[i] = new Array(); for(j = 0; j < oCel.length; j++){ aColonne[i][j] = oCel[j].innerHTML; } } var nIndex = this.getAttribute("data-pos"); var sFonctionTri = (this.getAttribute("data-type")=="num") ? "compareNombres" : "compareLocale"; aColonne.sort(eval(sFonctionTri)); function compareNombres(a, b) {return parseFloat(a[nIndex-1]) - parseFloat(b[nIndex-1]);} function compareLocale(a, b) {return a[nIndex-1].localeCompare(b[nIndex-1]);} if (nBoolDir==0) aColonne.reverse();  for(i = 0; i < nNbrLigne; i++){ aColonne[i] = "<td>"+aColonne[i].join("</td><td>")+"</td>"; } oTbody.innerHTML = "<tr>"+aColonne.join("</tr><tr>")+"</tr>";}</script>
+    <script>$('.ui.accordion').accordion();</script>
+</body>
+</html>
