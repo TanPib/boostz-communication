@@ -17,7 +17,7 @@ ALL = 'PLMOYDSW'
 # Add an entry for every new post.
 POSTS = {  # date: (IPs, photo credit or '')
  '2027-07-29': ('W', "Images des cartes : warcraft.wiki.gg (éditions anglaises)."),
- '2027-07-28': ('PLM', "Photos : étiquette PSA de Malangone77g, CC BY-SA 4.0 (Wikimedia Commons) ; boîtiers CGC : CGC Cards ; boîtier PSA : Screen Rant. PSA et CGC sont des marques de leurs propriétaires."),
+ '2027-07-28': ('PLM', "Photos : étiquettes et boîtiers CGC : CGC Cards ; boîtier PSA : Screen Rant. PSA et CGC sont des marques de leurs propriétaires."),
  '2026-12-22-3': ('P', 'Images des cartes : TCGdex (éditions françaises) ; version japonaise de Méga-Rayquaza-ex : samuraiswordtokyo.com, serebii.net.'),
  '2027-07-06': ('L', 'Images des cartes : Ravensburger (éditions françaises). Peter Pan, Winnie l’Ourson : © Disney.'),
  '2027-07-06-2': ('D', 'Images des cartes : scans TCGplayer (éditions anglaises).'),

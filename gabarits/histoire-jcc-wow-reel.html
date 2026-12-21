@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ histoire du JCC World of Warcraft</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// L'histoire d'une carte (type 22), Reel (thu. 29/07/2027, 10:00, slug histoire-jcc-wow): the World of Warcraft
+// Trading Card Game, 2006-2013, from Upper Deck to Cryptozoic, told through seven of its cards. Copied from
+// histoire-vador-sor-reel.html (02/07/2027: one beat per date, a card, a headline, a line).
+// Facts (warcraft.wiki.gg, pages saved in donnees/pages/: jwow-wiki-tcg.json and wq-tcg.json « World of
+// Warcraft Trading Card Game », wq-cryptozoic.json « Cryptozoic Entertainment », jwow-wiki-ude.json « Upper Deck
+// Entertainment », myb-hoa.json « Heroes of Azeroth »; the same facts as the Mythe ou réalité of 02/06/2027):
+//  - announced 18/08/2005 by Upper Deck Entertainment; Heroes of Azeroth, the first set, 25/10/2006, 361 numbered
+//    cards, 16 heroes (Elendril, hero 003, Night Elf Hunter, art Todd McFarlane: the wiki's card list, and printed
+//    on the card « Art by: Todd McFarlane »); three loot cards, Saltwater Snapjaw's code gave the Riding Turtle.
+//  - raid decks: « 1 Raid Master and 3 to 5 other players », the Raid Master controls the foes; Onyxia's Lair,
+//    November 2006 (Upper Deck's list).
+//  - Upper Deck lost the licence in March 2010; Cryptozoic announced it had acquired it on 24/03/2010; its first
+//    set, Wrathgate, May 2010; Timewalkers block: War of the Ancients (October 2012), Betrayal of the Guardian
+//    (February 2013), Reign of Fire (July 2013); « Set 21, Timewalkers: Reign of Fire » announced as the last set
+//    on 23/08/2013 (Blizzard and Cryptozoic), a week after the closed beta of Hearthstone started.
+//  - 10 core sets by Upper Deck (Heroes of Azeroth to Scourgewar) + 11 by Cryptozoic (Wrathgate to Reign of
+//    Fire) = 21; « nearly seven years ».
+// The end of the game is a single line (the Timewalkers beat): the « Mythe ou réalité » of 13/07/2027
+// (« plus personne ne joue depuis 2013 ») tells it, 16 days earlier; the « 23/08/2013 · la fin » beat was removed
+// at the control of 21/12/2026.
+// Price: the app's own CardPrice (language '', TCGplayer market price through tcgcsv, English card) of Lady
+// Jaina Proudmoore, Heroes of Azeroth 195/361: 33.17 EUR, updated on 21/12/2026. To check again before 29/07/2027.
+// Images: warcraft.wiki.gg scans (745 x 1040; the Onyxia raid hero is oversized, 1299 x 1831), English cards.
+// Music: Mixkit n° 737, from 5 s (see MUSIQUES.md).
+window.PUB = '2027-07-29';
+const C = GAMES.wow[1];
+const JAINA = 33.17;
+const STEP = 4.2, T0 = 3.4;
+const IMG = { elendril: 'assets/jw-elendril-hoa.png', onyxia: 'assets/jw-onyxia-raid.png', snapjaw: 'assets/tortue-snapjaw-loot.png',
+  wrathgate: 'assets/jw-angrathar-wrathgate.png', malorne: 'assets/jw-malorne-wota.png', aegwynn: 'assets/jw-aegwynn-botg.png',
+  muradin: 'assets/jw-muradin-rof.png', jaina: 'assets/jw-jaina.png' };
+// A portrait card (745 x 1040).
+const pc = (img, x, y, w, r, z, attrs) => card(img, x, y, w, r, z, { h: Math.round(w * 1.396), attrs });
+const lab = (x, y, w, text, a, o) => `<div class="abs lab" ${A(a, o, 0, 'rise')} style="left:${x}px;top:${y}px;width:${w}px;text-align:center;font-size:24px;line-height:1.35;letter-spacing:4px;color:${VSOFT};z-index:9">${text}</div>`;
+const one = (img, r) => (a, o) => pc(img, 330, 300, 420, r, 3, A(a, o, r));
+const BEATS = [
+  { k: '25/10/2006 · HEROES OF AZEROTH', t: 'Le premier set.', b: 'Upper Deck le lance avec 361 cartes.<br>Elendril, l’un des 16 héros,<br>est dessiné par Todd McFarlane.', v: one(IMG.elendril, -3) },
+  { k: 'NOVEMBRE 2006 · LES DECKS DE RAID', t: 'À plusieurs<br>contre un boss.', b: 'Onyxia’s Lair&nbsp;: un joueur, le Raid Master,<br>joue le dragon face à<br>trois à cinq joueurs.',
+    v: (a, o) => card(IMG.onyxia, 330, 300, 420, 3, 3, { h: Math.round(420 * 1831 / 1299), attrs: A(a, o, 3) }) },
+  { k: 'LES CARTES LOOT', t: 'Un code<br>à gratter.', b: 'Dès le premier set, le code<br>de cette Saltwater Snapjaw donne une<br>monture dans le jeu vidéo&nbsp;: une tortue.', v: one(IMG.snapjaw, -3) },
+  { k: '24/03/2010 · CRYPTOZOIC', t: 'Upper Deck<br>passe la main.', b: 'Cryptozoic reprend la licence.<br>Son premier set, Wrathgate,<br>sort en mai 2010.', v: one(IMG.wrathgate, 3) },
+  { k: '2012-2013 · LE BLOC TIMEWALKERS', t: 'Les trois<br>derniers sets.', b: '',
+    v: (a, o) => `${pc(IMG.malorne, 40, 270, 320, -6, 3, A(a, o, -6))}${pc(IMG.aegwynn, 380, 250, 320, 0, 4, A(a + .3, o, 0))}${pc(IMG.muradin, 720, 270, 320, 6, 5, A(a + .6, o, 6))}
+      ${lab(30, 776, 340, 'WAR OF THE<br>ANCIENTS<br>OCTOBRE 2012', a + .8, o)}${lab(370, 776, 340, 'BETRAYAL OF<br>THE GUARDIAN<br>FÉVRIER 2013', a + 1, o)}${lab(710, 776, 340, 'REIGN<br>OF FIRE<br>JUILLET 2013', a + 1.2, o)}
+      <div class="abs mut" ${A(a + 1.4, o, 0, 'rise')} style="left:60px;right:60px;top:1210px;text-align:center;font-weight:600;font-size:40px;line-height:1.35">Reign of Fire, le 21<sup>e</sup> et dernier set&nbsp;:<br>10 chez Upper Deck, 11 chez Cryptozoic.</div>` },
+  { k: 'SA COTE · 21/12/2026', t: `Lady Jaina,<br>${eur(JAINA).replace(' €', '&nbsp;€')}.`, b: 'Une alliée épique du premier set (2006),<br>prix du marché TCGplayer, carte anglaise,<br>dans l’appli BoostZ.', v: one(IMG.jaina, -3) },
+];
+const beat = (e, i) => {
+  const at = T0 + i * STEP, out = i === BEATS.length - 1 ? END - .3 : at + STEP - .3;
+  return `${e.v(at, out)}
+  <div class="abs lab" ${A(at, out, 0, 'rise')} style="left:0;top:930px;width:1080px;text-align:center;font-size:28px;letter-spacing:7px;color:${C}">${e.k}</div>
+  <div class="abs h" ${A(at + .2, out, 0, 'rise')} style="left:0;top:985px;width:1080px;text-align:center;font-size:84px;line-height:1.08">${e.t}</div>
+  ${e.b ? `<div class="abs mut" ${A(at + .8, out, 0, 'rise')} style="left:60px;right:60px;top:1210px;text-align:center;font-weight:600;font-size:40px;line-height:1.35">${e.b}</div>` : ''}`;
+};
+const END = T0 + BEATS.length * STEP + 1.6;
+// The ghost outlines sit in the empty band under the beats and fade out before the end text.
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[930, 1450, 80, 6], [70, 1470, 80, -8]])}</div>
+  ${reelPath('M-20 1840 C160 1800 300 1890 520 1850 S860 1790 1100 1830')}
+  <div class="abs" ${A(.2, END - .3, 0, 'rise')} style="left:70px;top:130px;display:flex;align-items:center;gap:22px">${emblemDisc('wow', 84)}<div><div class="lab" style="font-size:26px;letter-spacing:6px;color:${C}">WARCRAFT</div><div class="lab" style="font-size:24px;letter-spacing:5px;color:${VSOFT};margin-top:6px">L’HISTOIRE D’UNE CARTE</div></div></div>
+  ${pc(IMG.elendril, 60, 360, 320, -7, 3, A(.4, T0 - .3, -7))}${pc(IMG.wrathgate, 380, 320, 320, 0, 4, A(.5, T0 - .3, 0))}${pc(IMG.muradin, 700, 360, 320, 7, 5, A(.6, T0 - .3, 7))}
+  <div class="abs h" ${A(.9, T0 - .3, 0, 'rise')} style="left:0;top:950px;width:1080px;text-align:center;font-size:96px;line-height:1.08">Le JCC<br><span style="color:${C}">World of Warcraft.</span></div>
+  <div class="abs mut" ${A(1.5, T0 - .3, 0, 'rise')} style="left:0;top:1200px;width:1080px;text-align:center;font-weight:600;font-size:40px">2006-2013&nbsp;: sept ans, 21 sets.</div>
+  ${BEATS.map(beat).join('')}
+  <div class="abs" ${A(.3, END - .3, 0, 'fade')} style="left:70px;right:70px;top:1590px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.45)">Sources&nbsp;: warcraft.wiki.gg (le JCC, Upper Deck, Cryptozoic, Heroes of Azeroth&nbsp;; annonces de Blizzard et de Cryptozoic d’août 2013), cote de l’appli BoostZ (TCGplayer) le 21/12/2026. Images&nbsp;: warcraft.wiki.gg, cartes anglaises. World of Warcraft&nbsp;: ©&nbsp;Blizzard Entertainment.</div>
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:470px;width:1080px;text-align:center;font-size:88px">Et toi, tu as commencé<br><span style="color:${C}">à quel set&nbsp;?</span></div>
+  <div ${A(END + .5, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, END + 3.6);
+</script></body></html>

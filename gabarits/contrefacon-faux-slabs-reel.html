@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ repère les faux boîtiers de gradation</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// Repère la contrefaçon (type 19), les 8 (wed. 28/07/2027, 10:00, slug contrefacon-faux-slabs): fake grading
+// holders, and how to check a PSA or CGC certification number. Copied from contrefacon-coffrets-pokemon-reel.html
+// (18/06/2027: one sign per scene, a note sticker, a zoom, a source line).
+// No photo of an actual fake slab could be used: every one found on 21/12/2026 is a seller's photo (the
+// AliExpress label listings reported by Dexerto on 10/11/2026, eBay listings). So this is the honest variant
+// of the type: the GENUINE features, on real photos of genuine holders, and the checks the graders give.
+// Facts:
+//  - CGC Cards, « CGC Cards Holder and Label » (cgccards.com/card-grading/holder-label, saved in
+//    donnees/pages/fsl-cgc-holder.html on 21/12/2026): « To prevent against counterfeiting, the CGC Cards label
+//    features microprinting, UV ink, holographic foil and a unique certification number and barcode »; « On the
+//    back of the label, a QR code enables you to quickly look up a card and its images on the CGC Cards
+//    website »; « the sturdy, ultrasonically-welded case resists impacts and tampering ».
+//  - PSA: its cert verification page warns that « criminals do attempt to counterfeit PSA grading inserts using
+//    actual certification numbers derived from public sources »; its buyer's guide « PSA Security » says the
+//    holder is tamper-evident through the sonic weld and that the clear edges become frosted when a holder is
+//    cracked (both quoted by Tilt, « Fake PSA Slabs and Super Clones », 06/11/2026, donnees/pages/fsl-tilt.html;
+//    psacard.com answers 403 to the Page workflow). Tilt: since 2019 PSA shows scans of the front and back of
+//    cards graded at Economy level and above on the cert page.
+//  - US Attorney's Office SDNY, 28/01/2026: Anthony Curcio convicted of wire fraud for cleaning the grades and
+//    serial numbers off real PSA labels and printing fake 9s and 10s (more than 2 million dollars) - in the
+//    caption only.
+// Images: CGC Cards' own pictures of its holder (holder-label page): the front of a label with its number and
+// barcode (fsl-cgc-etiquette.jpg, cropped from display.png, 1060 x 540; it replaced, at the control of 21/12/2026,
+// a PSA label photo credited by Tilt to Malangone77g, CC BY-SA 4.0, whose Commons page could not be found to
+// confirm the author and licence), the back of a label
+// (fsl-cgc-dos.jpg, cropped from unique-identification.png, 1050 x 1812) and a stack of holders with a
+// Pikachu Illustrator (fsl-cgc-pile.jpg, from stackable.png, 1100 x 608); the opening's two slabs: a PSA 10
+// « Discard » Lorcana card (Screen Rant photo, erreurs-impression-reel.html) and The Celestus in a CGC holder
+// (CGC Cards' error guide, erreurs-double-impression-reel.html).
+// Music: Mixkit n° 443 (see MUSIQUES.md).
+window.PUB = '2027-07-28';
+const C = SUN, OKC = '#5FD3A3';
+const IMG = {
+  lab: ['assets/fsl-cgc-etiquette.jpg', 1060, 540], dos: ['assets/fsl-cgc-dos.jpg', 970, 480], pile: ['assets/fsl-cgc-pile.jpg', 1100, 608],
+};
+const T0 = 4.2, STEP = 5.2;
+// A region [x0, y0, x1, y1] of a photo (its pixels), w px wide, in a sticker frame of the given colour.
+const crop = ([img, iw, ih], [x0, y0, x1, y1], x, y, w, r, attrs, b = INK) => {
+  const k = w / (x1 - x0), h = Math.round((y1 - y0) * k);
+  return `<div ${attrs} class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);border:8px solid ${b};border-radius:24px;overflow:hidden;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box">
+    <img src="${img}" style="position:absolute;left:${-x0 * k}px;top:${-y0 * k}px;width:${iw * k}px;height:${ih * k}px;max-width:none"></div>`;
+};
+const whole = (p, x, y, w, r, attrs, b) => crop(p, [0, 0, p[1], p[2]], x, y, w, r, attrs, b);
+const ring = (cx, cy, rx, ry, attrs = '', c = C) => `<svg ${attrs} class="abs" width="${2 * rx + 60}" height="${2 * ry + 60}" style="left:${cx - rx - 30}px;top:${cy - ry - 30}px;overflow:visible;z-index:7;filter:drop-shadow(6px 6px 0 ${SHADOW})">${[[INK, 17], [c, 9]].map(([cc, w]) => `<ellipse cx="${rx + 30}" cy="${ry + 30}" rx="${rx}" ry="${ry}" fill="none" stroke="${cc}" stroke-width="${w}"/>`).join('')}</svg>`;
+const tag = (x, y, w, text, color, attrs, align = 'center') => `<div ${attrs} class="abs ui" style="left:${x}px;top:${y}px;width:${w}px;text-align:${align};font-size:30px;letter-spacing:3px;color:${color}">${text}</div>`;
+const note = (y, h, html, r, attrs, size = 40) => st(70, y, 940, h, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 48px;font-size:${size}px;line-height:1.28;color:${DARK}"><div>${html}</div></div>`, { fill: C, r, z: 6, attrs });
+const SRC = 'Sources&nbsp;: CGC Cards («&nbsp;Holder &amp; Label&nbsp;», relevé le 21/12/2026), PSA (page de vérification et guide «&nbsp;PSA Security&nbsp;», cités par Tilt le 06/11/2026). Photos des étapes&nbsp;: CGC Cards (étiquettes et boîtiers CGC).';
+// The photo of a scene: 860 px wide, centred, at y 360; a point of it in page px.
+const PW = 860, PX = 102, PY = 360;
+const ringAt = (p, x, y, rx, ry, attrs) => { const k = PW / p[1]; return ring(PX + 8 + x * k, PY + 8 + y * k, rx * k, ry * k, attrs); };
+
+// The five checks. z: the zoom [region, width] (at most about 2x), under the note.
+const SIGNS = [
+  { t: 'Le numéro', img: IMG.lab, rings: [[210, 383, 108, 32], [393, 377, 88, 32]],
+    z: [[90, 330, 500, 430], 800], zl: 'Le code-barres et le numéro d’une étiquette CGC',
+    n: 'Chaque boîtier a son <b>numéro unique</b>, avec son code-barres. Demande-le au vendeur <b>avant de payer</b>.', size: 38 },
+  { t: 'Le site officiel', img: IMG.dos, rings: [[490, 232, 82, 82]],
+    z: [[150, 120, 600, 360], 800], zl: 'Au dos d’une étiquette CGC&nbsp;: le QR code',
+    n: 'Tape-le <b>toi-même</b> sur psacard.com/cert ou cgccards.com/certlookup. Chez CGC, le <b>QR code</b> ouvre la fiche.', size: 36 },
+  { t: 'La fiche', img: IMG.lab, rings: [[370, 255, 245, 92], [705, 268, 112, 102]],
+    z: [[90, 100, 880, 420], 900], zl: 'Année, set, carte, numéro, grade&nbsp;: tout doit coller',
+    n: 'Un faux peut copier <b>un vrai numéro</b>, PSA le dit lui-même. Compare la fiche et ses <b>photos</b> à la carte.', size: 36 },
+  { t: 'L’hologramme', img: IMG.dos, rings: [[290, 275, 150, 140]],
+    z: [[160, 140, 420, 410], 460], zl: 'L’hologramme d’une étiquette CGC',
+    n: 'Penche le boîtier&nbsp;: l’<b>hologramme</b> change avec la lumière. CGC ajoute des <b style="white-space:nowrap">micro-impressions</b> et une <b>encre&nbsp;UV</b>.', size: 36 },
+  { t: 'Le boîtier', img: IMG.pile, rings: [[110, 300, 100, 120], [1010, 260, 80, 130]],
+    z: [[20, 150, 420, 420], 640], zl: 'Des boîtiers CGC, soudés par ultrasons',
+    n: 'Les deux coques sont <b>soudées</b>. Bords <b>givrés</b>, fissure, colle&nbsp;: il a été <b>ouvert</b>.', size: 38 },
+];
+const scene = (e, i) => {
+  const at = T0 + i * STEP, out = at + STEP - .3, a = (d, kind = 'rise', r = 0) => A(at + d, out, r, kind);
+  const ph = Math.round(e.img[2] * PW / e.img[1]);
+  const [zr, zw] = e.z, zk = zw / (zr[2] - zr[0]), zh = Math.round((zr[3] - zr[1]) * zk);
+  const ny = PY + ph + 40, nh = 200, zy = ny + nh + 60, zx = Math.round((1080 - zw) / 2) - 8;
+  const rot = [-1.5, 1, -1, 1.5, -1][i];
+  return `<div ${a(0)} class="abs h" style="left:70px;top:210px;font-size:96px"><span style="color:${C}">${i + 1}.</span> ${e.t}</div>
+  ${whole(e.img, PX, PY, PW, 0, a(.15), INK)}
+  ${e.rings.map((r, j) => ringAt(e.img, ...r, a(.9 + j * .3, 'fade'))).join('')}
+  ${note(ny, nh, e.n, rot, a(.8, 'rise', rot), e.size)}
+  ${crop(e.img, zr, zx, zy, zw, 0, a(1.5), C)}
+  ${tag(70, zy + zh + 26, 940, e.zl, VSOFT, a(1.7))}`;
+};
+const END = T0 + SIGNS.length * STEP;
+const OUT0 = T0 - .3;
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[950, 150, 70, 7]])}</div>
+  ${reelPath('M-20 1830 C160 1780 300 1890 520 1850 S860 1770 1100 1820')}
+  <div ${A(-1, OUT0, 0, 'fade')} class="abs lab" style="left:0;top:290px;width:1080px;text-align:center;font-size:28px;letter-spacing:8px;color:${C}">REPÈRE LA CONTREFAÇON · LES BOÎTIERS</div>
+  <div ${A(-1, OUT0, 0, 'fade')} class="abs h" style="left:70px;right:70px;top:350px;text-align:center;font-size:82px">Un faux boîtier peut<br><span style="color:${C}">avoir un vrai numéro.</span></div>
+  ${card('assets/erreur-discard-enchantee-psa10.jpg', 110, 640, 400, -4, 3, { h: 685, attrs: A(-1, OUT0, -4) })}
+  ${card('assets/edp-cgc-celestus.jpg', 580, 650, 400, 4, 4, { h: 676, attrs: A(-1, OUT0, 4) })}
+  ${st(240, 1290, 600, 170, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:68px;color:${DARK};white-space:nowrap">5 choses à vérifier</div>`, { fill: C, r: -3, z: 8, attrs: A(-1, OUT0, -3) })}
+  <div ${A(-1, OUT0, 0, 'fade')} class="abs ui" style="left:60px;right:60px;top:1495px;text-align:center;font-size:34px;color:${INK}">Ces deux boîtiers sont vrais.</div>
+  <div ${A(-1, OUT0, 0, 'fade')} class="abs" style="left:60px;right:60px;top:1555px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.5)">Photos&nbsp;: Screen Rant (PSA), CGC Cards (CGC).</div>
+  ${SIGNS.map(scene).join('')}
+  <div class="abs" ${A(T0, END - .3, 0, 'fade')} style="left:60px;right:60px;top:1680px;text-align:center;font-family:Exo;font-size:22px;line-height:1.4;color:rgba(255,255,255,.45)">${SRC}</div>
+  <div ${A(END, null, 0, 'rise')} class="abs h" style="left:0;top:400px;width:1080px;text-align:center;font-size:84px">Le numéro d’abord,<br><span style="color:${C}">le boîtier ensuite.</span></div>
+  <div ${A(END + .4, null, 0, 'rise')} class="abs ui" style="left:70px;top:640px;width:940px;text-align:center;font-size:44px;line-height:1.3;color:${INK}">Un prix trop beau, un vendeur<br>qui refuse le numéro&nbsp;? Passe ton chemin.</div>
+  <div ${A(END + .9, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(900, 110)}</div>`, END + 3.8);
+</script></body></html>
