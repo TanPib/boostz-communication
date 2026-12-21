@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ pub en bandes, 5 pistes</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// FIVE MOCKUPS (21/12/2026) of the « diagonal bands » format for a Pub BoostZ, after TanPib found
+// version 2 (pub-bandes.html) unconvincing: neon, vertical columns, one card across three bands,
+// light theme, ribbons of card backs. Real French scans only; the one price is the app's real
+// CardPrice row for Elsa, Esprit de l'hiver (Premier Chapitre 207): 828,41 €, TCGplayer, English
+// card, read on 21/12/2026.
+window.PUB = '2026-12-22';
+const G = GAMES, M = G.magic[1], L = G.lorcana[1], Y = G.yugioh[1], P = G.pokemon[1];
+const ELSA = 'zm-lor-elsa-tfc-207-fr.jpg', LILI = 'qz-mg-liliana-lrw-fr.png', BEWD = 'ed-bewd-ldd-f001.jpg', PIKA = 'pd-pikachu-base-fr.png';
+const poly = (p) => `clip-path:polygon(${p.map(([x, y]) => `${x}px ${y}px`).join(',')})`;
+const kard = (f, x, y, w, r, extra = '') => `<img src="assets/${f}" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg);border-radius:${w * .05}px;border:7px solid #fff;box-shadow:14px 18px 0 rgba(11,8,18,.8);z-index:4;${extra}">`;
+const H = (x, y, w, txt, size, col, align = 'left', extra = '') => `<div class="h" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;text-align:${align};font-size:${size}px;color:${col};z-index:5;${extra}">${txt}</div>`;
+const U = (x, y, w, txt, size, col, align = 'left', extra = '') => `<div class="ui" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;text-align:${align};font-size:${size}px;color:${col};font-weight:600;z-index:5;line-height:1.35;${extra}">${txt}</div>`;
+const GRAD = 'background:linear-gradient(90deg,#FF4FA0,#8B3DFF,#3AA9FF);-webkit-background-clip:text;background-clip:text;color:transparent';
+const foot = (col, sub) => `<div style="position:absolute;left:70px;bottom:56px;z-index:6">${wordmark(64)}</div>
+  ${U(560, 1262, 450, `${sub}<br><b style="color:#C4B5FD">MAQUETTE</b>`, 17, col, 'right')}`;
+
+// 1. NEON: near-black bands, only a glowing game-colour edge; the cards carry the colour.
+const neonBand = (p, col) => `<div style="position:absolute;inset:0;${poly(p)};background:linear-gradient(112deg,#17112a,#0B0812)"></div>
+  <svg width="1080" height="1350" style="position:absolute;inset:0;z-index:2"><polyline points="${p[0].join(',')} ${p[1].join(',')}" stroke="${col}" stroke-width="6" fill="none" style="filter:drop-shadow(0 0 14px ${col}) drop-shadow(0 0 30px ${col})"/></svg>`;
+const v1 = `<div style="position:absolute;inset:0;background:#0B0812"></div>
+  ${neonBand([[0, 330], [1080, 262], [1080, 640], [0, 740]], M)}${neonBand([[0, 740], [1080, 640], [1080, 1040], [0, 1140]], L)}${neonBand([[0, 1140], [1080, 1040], [1080, 1350], [0, 1350]], Y)}
+  ${H(70, 70, 940, 'Toutes tes cartes.<br><span style="' + GRAD + '">Une seule appli.</span>', 74, '#fff')}
+  ${kard(LILI, 90, 372, 230, -6)}${kard(ELSA, 770, 690, 230, 5)}${kard(BEWD, 360, 1000, 210, -4)}
+  ${U(380, 480, 640, 'Ta collection', 48, M)}${U(60, 860, 660, 'Ta cote', 48, L, 'right')}${U(660, 1150, 380, 'Ton état', 48, Y)}
+  ${foot('#ABA3C2', 'Éditions françaises · Scryfall, Ravensburger, Konami')}`;
+
+// 2. COLUMNS: three tall slanted columns side by side, one game each, the word at the foot.
+const col = (x0, x1, c, deep) => `<div style="position:absolute;inset:0;${poly([[x0 + 120, 0], [x1 + 120, 0], [x1 - 120, 1350], [x0 - 120, 1350]])};background:linear-gradient(180deg,${c},${deep})"></div>`;
+const v2 = `<div style="position:absolute;inset:0;background:#0B0812"></div>
+  ${col(0, 372, M, '#4a3320')}${col(384, 708, L, '#0d4744')}${col(720, 1200, Y, '#2e1b52')}
+  ${kard(LILI, 40, 150, 290, -8)}${kard(ELSA, 400, 230, 290, 3)}${kard(BEWD, 760, 150, 290, 8)}
+  ${H(0, 760, 1080, 'Collectionne.<br>Estime.<br>Échange.', 108, '#fff', 'center', 'text-shadow:7px 7px 0 #0B0812')}
+  ${U(140, 1140, 800, 'Les 8 TCG dans une seule appli', 34, '#fff', 'center', 'text-shadow:3px 3px 0 #0B0812')}
+  ${foot('#fff', 'Éditions françaises · Scryfall, Ravensburger, Konami')}`;
+
+// 3. ONE CARD: a single big card crossing the three bands, each band annotates it.
+const solid = (p, c, deep) => `<div style="position:absolute;inset:0;${poly(p)};background:linear-gradient(112deg,${c},${deep})"></div>`;
+const v3 = `<div style="position:absolute;inset:0;background:#0B0812"></div>
+  ${solid([[0, 200], [1080, 80], [1080, 470], [0, 590]], '#8B3DFF', '#3b1a78')}${solid([[0, 606], [1080, 486], [1080, 876], [0, 996]], L, '#0d4744')}${solid([[0, 1012], [1080, 892], [1080, 1350], [0, 1350]], '#FF4FA0', '#7a1d4f')}
+  ${kard(ELSA, 100, 230, 470, -6, 'box-shadow:20px 26px 0 rgba(11,8,18,.85)')}
+  ${H(610, 250, 430, 'Dans ton<br>classeur', 64, '#fff', 'left', 'text-shadow:5px 5px 0 #0B0812')}
+  ${U(610, 410, 420, 'Premier Chapitre · 207/204 · enchantée', 24, '#fff')}
+  ${H(610, 600, 430, '<span style="background:#fff;color:#0B0812;padding:0 14px;box-shadow:7px 7px 0 #0B0812">828,41 €</span>', 70, '#0B0812')}
+  ${U(610, 712, 420, 'Sa cote dans BoostZ<br>TCGplayer, carte anglaise, 21/12/2026', 24, '#fff')}
+  ${H(610, 1000, 430, 'Son état,<br>en photo', 64, '#fff', 'left', 'text-shadow:5px 5px 0 #0B0812')}
+  ${U(610, 1150, 420, 'Une pré-estimation, avant de l’échanger', 24, '#fff')}
+  ${H(70, 70, 940, 'Une carte. Tout ce qu’il faut savoir.', 46, '#fff')}
+  ${foot('#fff', 'Édition française · Ravensburger')}`;
+
+// 4. LIGHT: white page, pastel bands, dark type, violet accent.
+const pastel = (p, c) => `<div style="position:absolute;inset:0;${poly(p)};background:color-mix(in srgb,${c} 30%,#fff)"></div>
+  <svg width="1080" height="1350" style="position:absolute;inset:0;z-index:1"><polyline points="${p[0].join(',')} ${p[1].join(',')}" stroke="#14101f" stroke-width="5" fill="none"/></svg>`;
+const v4 = `<div style="position:absolute;inset:0;background:#F6F4FA"></div>
+  ${pastel([[0, 330], [1080, 240], [1080, 600], [0, 690]], M)}${pastel([[0, 690], [1080, 600], [1080, 960], [0, 1050]], L)}${pastel([[0, 1050], [1080, 960], [1080, 1350], [0, 1350]], Y)}
+  ${H(70, 80, 940, 'Ton compagnon TCG.', 76, '#14101f')}${U(72, 180, 900, 'Bientôt sur ton téléphone', 34, '#7C3AED')}
+  ${kard(LILI, 760, 290, 240, 6, 'box-shadow:12px 14px 0 #14101f')}${kard(ELSA, 80, 650, 240, -6, 'box-shadow:12px 14px 0 #14101f')}${kard(BEWD, 760, 1010, 240, 5, 'box-shadow:12px 14px 0 #14101f')}
+  ${H(70, 430, 640, 'Ta collection', 84, '#14101f')}${U(74, 530, 640, '8 jeux, un seul classeur', 30, '#5a4b7a')}
+  ${H(370, 790, 640, 'Ta cote', 84, '#14101f', 'right')}${U(370, 890, 640, 'en euros, langue par langue', 30, '#5a4b7a', 'right')}
+  ${H(70, 1110, 640, 'Ton état', 84, '#14101f')}${U(74, 1210, 640, 'une pré-estimation en photo', 30, '#5a4b7a')}
+  <div style="position:absolute;right:70px;top:84px;z-index:6;filter:invert(1) hue-rotate(180deg)">${wordmark(56)}</div>
+  ${U(74, 1292, 640, 'Éditions françaises · MAQUETTE', 17, '#5a4b7a')}`;
+
+// 5. RIBBONS: each band is a ribbon of the app's card backs, one real card breaks out of each.
+const ribbon = (p, c, dos, ang) => `<div style="position:absolute;inset:0;${poly(p)};background:${c}">
+    <div style="position:absolute;left:-400px;top:-400px;width:1900px;height:2200px;transform:rotate(${ang}deg);background:url(assets/${dos}) 0 0/96px 134px repeat;opacity:.45"></div></div>`;
+const v5 = `<div style="position:absolute;inset:0;background:radial-gradient(800px 600px at 50% 40%,#2a1450,#0B0812 75%)"></div>
+  ${ribbon([[0, 230], [1080, 330], [1080, 470], [0, 370]], M, 'dos-magic.svg', 5)}
+  ${ribbon([[0, 640], [1080, 540], [1080, 680], [0, 780]], L, 'dos-lorcana.svg', -5)}
+  ${ribbon([[0, 940], [1080, 1040], [1080, 1180], [0, 1080]], Y, 'dos-yugioh.svg', 5)}
+  ${kard(LILI, 120, 120, 205, -10)}${kard(ELSA, 720, 470, 230, 9)}${kard(BEWD, 130, 860, 230, -8)}
+  ${H(400, 120, 620, 'Toutes tes cartes', 72, '#fff', 'right', 'text-shadow:6px 6px 0 #0B0812')}
+  ${H(70, 470, 640, 'au même endroit', 72, '#fff', 'left', 'text-shadow:6px 6px 0 #0B0812')}
+  ${H(400, 806, 620, '<span style="' + GRAD + '">8 jeux</span>', 92, '#fff', 'right')}
+  ${foot('#ABA3C2', 'Éditions françaises · Scryfall, Ravensburger, Konami')}`;
+
+carousel([['v1', v1], ['v2', v2], ['v3', v3], ['v4', v4], ['v5', v5]]);
+</script></body></html>
