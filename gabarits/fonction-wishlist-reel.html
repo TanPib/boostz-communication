@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ fonction wishlist</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-06-29';
+// Fonction à la loupe (tue. 29/06/2027, 18:00): la wishlist. Copied from fonction-alerte-reel.html
+// (28/12/2026), the closest Reel of the type (steps in stickers, one real capture). About the app, never
+// one game (TanPib, 18/12/2026): the kicker « FONCTION À LA LOUPE », the brand violet and the
+// wishlist's own pink (#FF8FB4, the app's dark-mode wishlist colour, constants/notificationKinds.js),
+// cards of three games (Pokémon, Lorcana, Yu-Gi-Oh!).
+// Only what the app does (TanPib/boostz-mobile at b7765cc7, read on 21/12/2026):
+// - the action row of a catalogue card's sheet has « Vitrine », « Recherche » (a pink heart, « En
+//   recherche » once on the list) and « Alerte » (components/collection/CatalogDetailSheet.js);
+// - the form: « Prix maximum (optionnel) », « Non gradée » with « État minimum accepté » or « Gradée »,
+//   then « Activer la recherche » (CardEntryModal.js). The wiki says these criteria are for the member
+//   only and filter nothing (constants/wiki/progression.js « criteres-de-recherche »): the Reel calls them
+//   optional and claims no filtering;
+// - when a member puts a card of the list up for exchange, a notification lands in the « Wishlist » tab:
+//   title « Dans ta wishlist : <nom> », text « <pseudo> vient de proposer cette carte à l'échange. », a
+//   tap opens that member's profile (server/src/services/wishlistAlerts.js, constants/wiki/actualites.js
+//   « onglet-wishlist »). The pseudo shown is fictitious and said so;
+// - 10 entries without the Pass, 30 with it; Magic and Lorcana cards do not count (constants/passCopy.js
+//   WISHLIST_FREE_MAX / WISHLIST_PASS_MAX, wiki « liste-de-recherche »); real capture of the Pass sheet's
+//   table (shots/app-pass.jpg), cropped above the analysis-pack row.
+// - Exchanges are for members of 18 and over (the caption says so).
+// Cards (not named on screen except Mew-ex in the example notification): Mew-ex (151, 205/165, hyper
+// rare, TCGdex French scan), Kida, Protectrice de l'Atlantide (Les Terres d'Encres 206, enchantée,
+// Ravensburger French scan), Exodia the Forbidden One (LOB-EN124, TCGplayer English scan, already in
+// assets for the Yu-Gi-Oh! myths of 21/12/2026; last in a post on 11/04/2027). Quality control of
+// 21/12/2026: Shirahoshi EB05-014 was dropped, its only image (Bandai's) carries a large « SAMPLE ».
+const PK = '#FF8FB4';
+const S1 = 4.8, S2 = 13.6, S3 = 19.4, END = 23.4;
+const heart = (s, c = PK) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M12 21 C6 16.5 2.5 13 2.5 8.8 C2.5 5.9 4.8 3.8 7.4 3.8 C9.4 3.8 11 5 12 6.6 C13 5 14.6 3.8 16.6 3.8 C19.2 3.8 21.5 5.9 21.5 8.8 C21.5 13 18 16.5 12 21 Z" fill="${c}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+const step = (n, y, text, at, out) => `${disc(90, y + 25, 120, PK, `<span class="h" style="font-size:70px;color:${DARK}">${n}</span>`, -4, A(at, out, -4))}
+  ${st(240, y, 760, 170, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 40px;font-size:35px;line-height:1.3">${text}</div>`, { r: n % 2 ? -1 : 1, z: 3, attrs: A(at + .15, out, n % 2 ? -1 : 1) })}`;
+const ring = (x, y, w, h, attrs, c = PK) => `<div class="abs" ${attrs} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border:9px solid ${c};border-radius:24px;box-shadow:8px 8px 0 ${SHADOW};z-index:4"></div>`;
+// The Pass sheet's table, from its header to the Wishlist row (y 918 to 1156 of the 585 px capture), 900 px wide.
+const K = 900 / 585, CROP = [918, 1156];
+reel(`${ghosts([[930, 300, 80, 6], [70, 1760, 90, 10], [900, 1780, 100, -6]])}
+  ${reelPath('M-20 1800 C160 1750 300 1870 520 1820 S860 1740 1100 1790')}
+  <div class="abs lab" ${A(.2, S1 - .2, 0, 'rise')} style="left:70px;top:160px;font-size:26px;letter-spacing:6px;color:${VSOFT}">BOOSTZ · FONCTION À LA LOUPE · LA WISHLIST</div>
+  <div class="abs h" ${A(.4, S1 - .2, 0, 'rise')} style="left:70px;top:230px;font-size:92px;line-height:1.06">La carte qui<br>te manque&nbsp;?<br><span style="color:${PK}">Garde-la en vue.</span></div>
+  ${card('assets/pcl-pk-sv035-205.png', 90, 720, 330, -8, 2, { h: 454, attrs: A(1.0, S1 - .2, -8) })}
+  ${card('assets/fwl-lo-kida-set3-206.jpg', 375, 680, 330, 0, 3, { h: 460, attrs: A(1.3, S1 - .2, 0) })}
+  ${card('assets/carte-ygo-exodia-lob25.jpg', 660, 720, 330, 8, 2, { h: 480, attrs: A(1.6, S1 - .2, 8) })}
+  ${disc(800, 1150, 170, '#2A1730', heart(104), 6, A(2.2, S1 - .2, 6))}
+  <div class="abs ui" ${A(2.6, S1 - .2, 0, 'rise')} style="left:70px;right:70px;top:1400px;text-align:center;font-size:40px;line-height:1.4">Mets-la dans ta wishlist BoostZ&nbsp;:<br><b style="color:${PK}">tu sauras quand un membre<br>la propose à l’échange.</b></div>
+
+  <div class="abs h" ${A(S1 + .1, S2 - .2, 0, 'rise')} style="left:70px;top:160px;font-size:84px">Comment<br><span style="color:${PK}">ça marche&nbsp;?</span></div>
+  ${step(1, 420, 'Sur la fiche d’une carte, touche «&nbsp;Recherche&nbsp;», le cœur rose.', S1 + .5, S2 - .2)}
+  ${step(2, 640, 'Si tu veux, un prix maximum et l’état que tu acceptes. Puis «&nbsp;Activer la recherche&nbsp;».', S1 + 1.9, S2 - .2)}
+  ${step(3, 860, 'Un membre la met à l’échange&nbsp;? Tu es prévenu dans l’onglet Wishlist.', S1 + 3.3, S2 - .2)}
+  ${st(90, 1110, 900, 290, `<div style="padding:30px 44px;color:${DARK}"><div class="lab" style="font-size:22px;letter-spacing:3px;display:flex;align-items:center;gap:14px">${heart(34, DARK)} NOTIFICATION · EXEMPLE, PSEUDO FICTIF</div><div class="h" style="font-size:44px;margin-top:16px">Dans ta wishlist&nbsp;: Mew-ex</div><div class="ui" style="font-size:34px;line-height:1.35;margin-top:8px">Lou_TCG vient de proposer cette carte à&nbsp;l’échange.</div></div>`, { fill: PK, r: -1.5, z: 5, attrs: A(S1 + 4.8, S2 - .2, -1.5) })}
+  <div class="abs ui" ${A(S1 + 5.6, S2 - .2, 0, 'rise')} style="left:70px;right:70px;top:1450px;text-align:center;font-size:36px;line-height:1.4">Un appui ouvre son profil&nbsp;: <span class="mut">c’est à lui que tu écris.</span></div>
+
+  <div class="abs h" ${A(S2 + .1, S3 - .2, 0, 'rise')} style="left:70px;top:160px;font-size:84px">Combien<br><span style="color:${PK}">de cartes&nbsp;?</span></div>
+  <div class="abs" ${A(S2 + .5, S3 - .2, 1)} style="left:90px;top:420px;width:900px;height:${Math.round((CROP[1] - CROP[0]) * K)}px;border:8px solid ${INK};border-radius:28px;overflow:hidden;box-shadow:14px 14px 0 ${SHADOW};background:#1E1532;z-index:3"><img src="shots/app-pass.jpg" style="position:absolute;left:0;top:${-Math.round(CROP[0] * K)}px;width:900px;display:block"></div>
+  ${ring(80, 420 + Math.round((1104 - CROP[0]) * K), 920, Math.round((CROP[1] - 1104) * K) + 8, A(S2 + 1.1, S3 - .2, 1))}
+  ${st(90, 870, 430, 290, `<div style="padding:30px 36px"><div class="lab" style="font-size:22px;color:${VSOFT}">SANS LE PASS</div><div class="h" style="font-size:120px;line-height:1;margin-top:10px">10</div><div class="ui" style="font-size:32px;margin-top:6px">cartes recherchées</div></div>`, { r: -2, z: 5, attrs: A(S2 + 1.6, S3 - .2, -2) })}
+  ${st(560, 870, 430, 290, `<div style="padding:30px 36px;color:${DARK}"><div class="lab" style="font-size:22px">AVEC LE BOOSTZ PASS</div><div class="h" style="font-size:120px;line-height:1;margin-top:10px">30</div><div class="ui" style="font-size:32px;margin-top:6px">cartes recherchées</div></div>`, { fill: PK, r: 2, z: 5, attrs: A(S2 + 2.2, S3 - .2, 2) })}
+  <div class="abs ui" ${A(S2 + 2.9, S3 - .2, 0, 'rise')} style="left:90px;right:90px;top:1240px;font-size:36px;line-height:1.4;text-align:center">Les cartes Magic et Lorcana<br>ne comptent pas dans la limite.<br><span class="mut">L’offre de lancement de BoostZ.</span></div>
+  <div class="abs" ${A(.2, S3 - .2, 0, 'fade')} style="left:70px;right:70px;top:1640px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.45)">Capture réelle de l’appli BoostZ (le tableau du Pass). Notification&nbsp;: exemple, pseudo fictif. Images&nbsp;: TCGdex, Ravensburger, TCGplayer.</div>
+
+  <div class="abs" ${A(S3 - .2, null, 0, 'fade')} style="left:0;top:0;width:1080px;height:1920px;background:#131020;z-index:20"></div>
+  <div class="abs h" ${A(S3 + .1, null, 0, 'rise')} style="left:0;top:480px;width:1080px;text-align:center;font-size:96px;z-index:21">Ta prochaine carte<br><span style="color:${PK}">est peut-être déjà là.</span></div>
+  <div class="abs" ${A(S3 + .6, null, 0, 'rise')} style="left:0;top:0;width:1080px;height:1920px;z-index:21">${closing(820)}</div>`, END);
+</script></body></html>

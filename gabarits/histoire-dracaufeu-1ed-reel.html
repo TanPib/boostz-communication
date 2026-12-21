@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ histoire du Dracaufeu 1re édition</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// L'histoire d'une carte (type 22), Reel (sat. 26/06/2027, 10:00): the 1st Edition Charizard of the
+// Base Set (4/102), from the schoolyard of 1999 to the PSA 10 sales of 2025-2026. Copied from
+// histoire-carddass-reel.html (17/06/2027), the latest Reel of the type. Facts checked on 21/12/2026:
+//  - Poképédia, « Set de Base » (saved in donnees/pages/hdc-pokepedia-base.html): published by Wizards
+//    of the Coast, 102 cards, released in North America on 09/01/1999 and in France on 18/11/1999,
+//    three boosters showing Florizarre, Dracaufeu and Tortank; Dracaufeu is 4/102.
+//  - The card itself (TCGdex scan, English): « Illus. Mitsuhiro Arita », 120 HP, the « Edition 1 »
+//    stamp at the left under the artwork. pokemonpricing.com (donnees/pages/pp-charizard-1st.html):
+//    the stamp marks the first print run, printed « for only the first few weeks ».
+//  - The Christian Science Monitor, « Pokémon: new scourge of the schoolyard », 04/10/1999
+//    (donnees/pages/hdc-csmonitor-1999.html): trades at the far end of the playground, « many schools
+//    have gone so far as to ban Pokémon trading from their campuses ».
+//  - Heritage Auctions, lot 7431-36081, 12/12/2025: a PSA 10 1st Edition Charizard, 550 000 $ with the
+//    buyer's premium (lot page and Cllct, read through search results on 21/12/2026: the Image and
+//    Page workflows get a 403 there). ECB rate of 12/12/2025: 0.85244 (donnees/pages/hdc-fx-2025-12.json).
+//  - Sports Illustrated, 21/02/2026 (donnees/pages/hdc-si-logan.html): the PSA 10 pulled by Logan Paul
+//    in a booster box break sold on Goldin for 954 800 $, « the most expensive Charizard card of all
+//    time ». Sale on 16/02/2026 (pokemonpricing.com's sales list); ECB rate of 16/02/2026: 0.84353.
+//  - Removed by the quality control of 21/12/2026: the 1 385 274 $ sale of 08/10/2026 (Alt), known
+//    only from Jeremy Padawer's post on X relayed by Vice (09/10/2026) and listed « pending payment »
+//    elsewhere; no auction house or reliable source confirms it was paid. Same for the 1 380 000 $
+//    Fanatics Collect sale of 23/10/2026, reported unpaid. Only completed public sales are shown.
+//  - Sports Illustrated, 22/11/2026, after Card Ladder (donnees/pages/hdc-si-990k.html): a 1999 First
+//    Edition Shadowless Charizard sold for 990 000 $, at Fanatics Collect on 20/11/2026 (lot page via
+//    search results). ECB rate of 20/11/2026: 0.90992.
+// The app has no cote for this card (no base1-4 row in CardPrice on 21/12/2026): no BoostZ cote is
+// claimed. Images: TCGdex scans (English 1st Edition and French), the app's own Pokémon card back.
+// Music: Mixkit n° 240 (see MUSIQUES.md).
+window.PUB = '2027-06-26';
+const C = GAMES.pokemon[1];
+const STEP = 4.2, T0 = 3.4;
+const EN = ['assets/hdc-dracaufeu-1ed-en.png', 600, 825], FR = ['assets/hdc-dracaufeu-fr.png', 600, 825];
+// A region [x0, y0, x1, y1] of a scan, w px wide, in a sticker frame.
+const crop = ([img, iw, ih], [x0, y0, x1, y1], x, y, w, r, attrs, b = INK) => {
+  const k = w / (x1 - x0), h = Math.round((y1 - y0) * k);
+  return `<div ${attrs} class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);border:8px solid ${b};border-radius:24px;overflow:hidden;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box">
+    <img src="${img}" style="position:absolute;left:${-x0 * k}px;top:${-y0 * k}px;width:${iw * k}px;height:${ih * k}px;max-width:none"></div>`;
+};
+const FULL = [0, 0, 600, 825], STAMP = [12, 418, 232, 512];
+const tag = (x, y, w, text, r, at, out, size = 60) => st(x, y, w, 118, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:${size}px;color:${DARK};white-space:nowrap">${text}</div>`, { fill: C, r, z: 7, attrs: A(at, out, r) });
+// A sale: the scan, its euro price on a yellow sticker.
+const sale = (eurTxt, r) => (a, o) => `${crop(EN, FULL, 330, 300, 420, r, A(a, o, r))}${tag(250, 800, 580, eurTxt, -r, a + .6, o, 64)}`;
+const BEATS = [
+  { k: '9 JANVIER 1999 · ÉTATS-UNIS', t: 'Le set de base<br>arrive.', b: 'Wizards of the Coast sort les 102 cartes<br>en anglais. La France suit<br>le 18 novembre 1999.',
+    v: (a, o) => `${crop(EN, FULL, 140, 300, 400, -5, A(a, o, -5))}${crop(FR, FULL, 540, 330, 400, 5, A(a + .4, o, 5))}` },
+  { k: 'LE PREMIER TIRAGE', t: 'Un petit tampon<br>«&nbsp;Edition 1&nbsp;».', b: 'À gauche, sous l’illustration&nbsp;:<br>il ne marque que le tout premier<br>tirage anglais.',
+    v: (a, o) => `${crop(EN, FULL, 110, 290, 420, -4, A(a, o, -4))}${crop(EN, STAMP, 470, 520, 500, 3, A(a + .5, o, 3), C)}` },
+  { k: '1999 · LA COUR DE RÉCRÉ', t: 'Des échanges<br>en cachette.', b: 'Aux États-Unis, beaucoup d’écoles<br>interdisent les échanges de cartes Pokémon<br>(Christian Science Monitor, 04/10/1999).',
+    v: (a, o) => `${back('pokemon', 170, 360, 380, -8, 3, A(a, o, -8))}${crop(EN, FULL, 520, 310, 400, 6, A(a + .4, o, 6))}` },
+  { k: '12/12/2025 · HERITAGE AUCTIONS', t: 'En PSA 10,<br>la note parfaite.', b: 'Une vente aux enchères à<br>550&nbsp;000&nbsp;$, convertis au taux BCE du jour.',
+    v: sale('468 842,00 €', -3) },
+  { k: '16/02/2026 · GOLDIN', t: 'Le Dracaufeu<br>de Logan Paul.', b: 'Sorti d’une boîte de boosters ouverte par lui&nbsp;:<br>954&nbsp;800&nbsp;$ convertis au taux BCE du jour.',
+    v: sale('805 402,44 €', 3) },
+  { k: '20/11/2026 · FANATICS COLLECT', t: 'Et encore<br>près du million.', b: 'Un autre exemplaire en PSA 10&nbsp;:<br>990&nbsp;000&nbsp;$ convertis au taux BCE du jour.',
+    v: sale('900 820,80 €', 3) },
+];
+const beat = (e, i) => {
+  const at = T0 + i * STEP, out = i === BEATS.length - 1 ? END - .3 : at + STEP - .3;
+  return `${e.v(at, out)}
+  <div class="abs lab" ${A(at, out, 0, 'rise')} style="left:0;top:960px;width:1080px;text-align:center;font-size:28px;letter-spacing:7px;color:${C}">${e.k}</div>
+  <div class="abs h" ${A(at + .2, out, 0, 'rise')} style="left:0;top:1015px;width:1080px;text-align:center;font-size:84px;line-height:1.08">${e.t}</div>
+  <div class="abs mut" ${A(at + .8, out, 0, 'rise')} style="left:60px;right:60px;top:1235px;text-align:center;font-weight:600;font-size:40px;line-height:1.35">${e.b}</div>`;
+};
+const END = T0 + BEATS.length * STEP + 1.6;
+// The ghost outlines sit in the empty band under the beats (1440-1540, clear of the source line at 1590)
+// and fade out before the end text.
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[930, 1430, 60, 6], [80, 1440, 60, -8]])}</div>
+  ${reelPath('M-20 1860 C160 1820 300 1905 520 1868 S860 1810 1100 1850')}
+  <div class="abs" ${A(.2, END - .3, 0, 'rise')} style="left:70px;top:130px;display:flex;align-items:center;gap:22px">${emblemDisc('pokemon', 84)}<div><div class="lab" style="font-size:26px;letter-spacing:6px;color:${C}">POKÉMON</div><div class="lab" style="font-size:24px;letter-spacing:5px;color:${VSOFT};margin-top:6px">L’HISTOIRE D’UNE CARTE</div></div></div>
+  ${crop(EN, FULL, 290, 290, 500, -3, A(.4, T0 - .3, -3))}
+  <div class="abs h" ${A(.9, T0 - .3, 0, 'rise')} style="left:0;top:1035px;width:1080px;text-align:center;font-size:100px;line-height:1.08">Le Dracaufeu<br><span style="color:${C}">1re édition.</span></div>
+  <div class="abs mut" ${A(1.5, T0 - .3, 0, 'rise')} style="left:0;top:1285px;width:1080px;text-align:center;font-weight:600;font-size:40px">Set de base, 4/102, illustré par Mitsuhiro Arita.</div>
+  ${BEATS.map(beat).join('')}
+  <div class="abs" ${A(.3, END - .3, 0, 'fade')} style="left:70px;right:70px;top:1590px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.45)">Sources&nbsp;: Poképédia (Set de Base)&nbsp;; Christian Science Monitor, 04/10/1999&nbsp;; Heritage Auctions, lot 7431-36081&nbsp;; Sports Illustrated, 21/02/2026 et 22/11/2026 (Card Ladder). Ventes publiques, PSA&nbsp;10, carte anglaise. Images&nbsp;: TCGdex. Pokémon&nbsp;: ©&nbsp;Nintendo, Creatures, GAME&nbsp;FREAK.</div>
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:470px;width:1080px;text-align:center;font-size:88px">Et toi, ton premier<br><span style="color:${C}">Dracaufeu&nbsp;?</span></div>
+  <div ${A(END + .5, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, END + 3.6);
+</script></body></html>

@@ -28,7 +28,7 @@ POSTS = {  # date: (IPs, photo credit or '')
  '2027-06-03-2': ('PML', "Écrans dessinés d'après l'appli BoostZ. Images des cartes : TCGdex (Pokémon), Scryfall (Magic) et Ravensburger (Lorcana), éditions françaises."),
  '2027-06-26': ('P', 'Images des cartes : TCGdex (éditions anglaise et française).'),
  '2027-06-28-2': ('PLMSOY', "Images des cartes : TCGdex (Pokémon), Ravensburger (Lorcana), Scryfall (Magic) et starwarsunlimited.com (Star Wars Unlimited), éditions françaises. Captures de l'appli BoostZ."),
- '2027-06-29-2': ('PLO', "Images des cartes : TCGdex (Pokémon) et Ravensburger (Lorcana), éditions françaises ; visuels officiels Bandai (One Piece). Capture de l'appli BoostZ."),
+ '2027-06-29-2': ('PLY', "Images des cartes : TCGdex (Pokémon) et Ravensburger (Lorcana), éditions françaises ; TCGplayer (Yu-Gi-Oh!, édition anglaise). Capture de l'appli BoostZ."),
  '2027-06-27-2': ('PLMO', "Images des cartes : TCGdex (Pokémon), Ravensburger (Lorcana) et Scryfall (Magic), éditions françaises ; scan de Card Cavern Trading Cards (One Piece, édition anglaise). Le Hobbit : ™ Middle-earth Enterprises."),
  '2027-06-08-2': ('PMLY', "Images des cartes : TCGdex (Pokémon), Ravensburger (Lorcana), Scryfall (Magic) et Yugipedia (Yu-Gi-Oh!), éditions françaises. Yue, l'esprit de la Lune (Avatar, le dernier maître de l'air) : ™ & © Viacom."),
  '2027-06-09-2': (ALL, ''),

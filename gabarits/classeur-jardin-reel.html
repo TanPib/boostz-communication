@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ classeur le jardin</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-06-27';
+// "Le classeur à thème", page Le jardin (sun. 27/06/2027, 18:00), copied from the starry night page
+// (classeur-nuit-reel.html, 08/06/2027), the latest of the series: same binder, nine real cards in
+// flower from four games, slid in one by one; the night blue becomes a garden green, the stars and
+// crescents under the page small flowers, the drifting stars falling petals and a little pollen.
+// No seasonal icon. None of these nine cards is elsewhere in PLANNING.md or donnees/calendrier/legendes
+// (checked on 21/12/2026; Fleur, Mouffette timide of the Saint-Valentin page is left out on purpose).
+// Pokémon (French scans, TCGdex, 600 x 825): Fragilady (Foudre Noire 092/086), Shaymin
+// (Rivalités Destinées 185/182) and Vivaldaim (Forces Temporelles 165/162, Susumu Maeya), all three
+// illustration rares.
+// Lorcana (French scans, Ravensburger, 1468 x 2048): Isabela Madrigal, Jardinière attentionnée
+// (Contrées Inconnues 224/204, enchantée), Pascal, Caméléon de jardin (L'île d'Archazia 19/204),
+// La Rose Blanche, Joyau du jardin (La Mer Azurite 40/204).
+// Magic (French scans, Scryfall, 744 x 1040): Marraine des floraisons (Lorwyn Eclipsed 166, Nils Hamm),
+// Floraison de l'Arbre blanc (The Hobbit, HOC 14, Omar Rayyan).
+// One Piece: Kouzuki Hiyori (OP04-103, Kingdoms of Intrigue), a scan of the real English card from the
+// shop Card Cavern Trading Cards (Image workflow, 21/12/2026, 1492 x 2090, resized to 900 px), credited
+// on screen. Quality control of 21/12/2026: Bandai's official images (the app's catalogue, TCGplayer,
+// Smoke and Mirrors) carry a large « SAMPLE » across the art; no clean image of the Nico Robin EB05-016
+// alternate art was found, so Vivaldaim takes its pocket.
+// No prices. Music: see the captions JSON.
+const PETAL = '#F7A8C8', SUNNY = '#FFE58A', LEAF = '#7ED68F';
+const CARDS = ['ja-pk-fragilady-sv105b-092.png', 'ja-lo-isabela-set12-224.jpg', 'ja-mg-marraine-floraisons-ecl-166.png',
+  'ja-op-hiyori-op04-103-ccv.jpg', 'ja-pk-shaymin-sv10-185.png', 'ja-lo-pascal-set7-19.jpg',
+  'ja-pk-vivaldaim-sv05-165.png', 'ja-mg-floraison-arbre-blanc-hbt-14.png', 'ja-lo-rose-blanche-set6-40.jpg'];
+const T0 = 1.6, STEP = .55, HOLD = T0 + 9 * STEP + .4, END = HOLD + 3.4;
+const W = 236, H = 330, GX = 24, GY = 28, PAD = 36, PW = 3 * W + 2 * GX + 2 * PAD, PH = 3 * H + 2 * GY + 2 * PAD, PX = (1080 - PW) / 2, PY = 506;
+const pos = (i) => [PAD + (i % 3) * (W + GX), PAD + Math.floor(i / 3) * (H + GY)];
+// Sleeves: an empty pocket, the card, a soft green-and-pink glow that creeps in at its corners, then the sleeve's gloss.
+const pockets = CARDS.map((img, i) => { const [x, y] = pos(i); return `
+  <div class="abs" style="left:${x}px;top:${y}px;width:${W}px;height:${H}px;border-radius:14px;background:rgba(255,255,255,.07);border:3px solid rgba(255,255,255,.25)"></div>
+  <div id="c${i}" class="abs" style="left:${x}px;top:${y}px;width:${W}px;height:${H}px;border-radius:12px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.45);opacity:0"><img src="assets/${img}" style="width:100%;height:100%;object-fit:cover;display:block">
+    <div id="fr${i}" style="position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 0 0,rgba(247,168,200,.38),rgba(247,168,200,0) 30%),radial-gradient(circle at 100% 100%,rgba(126,214,143,.38),rgba(126,214,143,0) 26%)"></div></div>
+  <div class="abs" style="left:${x}px;top:${y}px;width:${W}px;height:${H}px;border-radius:14px;overflow:hidden;pointer-events:none"><div id="sh${i}" style="position:absolute;top:-20%;left:-60%;width:40%;height:140%;background:linear-gradient(90deg,transparent,rgba(255,250,230,.6),transparent);transform:rotate(18deg);opacity:0"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.18),transparent 40%,transparent 70%,rgba(255,255,255,.1))"></div></div>`; }).join('');
+// The page's bottom edge: a leaf-green strip with a dotted line, and under it nine small flowers, one per card, that bloom as the cards land.
+const ICL = Array.from({ length: 9 }, (_, i) => [PAD + (i % 3) * (W + GX) + W * (.2 + .3 * Math.floor(i / 3)), 14 + 7 * ((i * 5) % 3), 22 + 6 * (i % 2)]);
+// A five-petal flower, flat fill edged in INK, with a yellow heart.
+const ball = (x, y, r, i) => { const c = [PETAL, '#FFFFFF', '#C4B5FD'][i % 3];
+  const pet = Array.from({ length: 5 }, (_, k) => { const a = (k * 72 - 90) * Math.PI / 180; return `<circle cx="${(x + Math.cos(a) * r * .55).toFixed(1)}" cy="${(y + Math.sin(a) * r * .55).toFixed(1)}" r="${(r * .5).toFixed(1)}" fill="${c}" stroke="${INK}" stroke-width="4"/>`; }).join('');
+  return `<g id="ic${i}" style="transform-origin:${x}px ${y + r}px;transform:scale(0)">${pet}<circle cx="${x}" cy="${y}" r="${(r * .34).toFixed(1)}" fill="${SUNNY}" stroke="${INK}" stroke-width="4"/></g>`; };
+const icicles = `<svg class="abs" width="${PW}" height="140" viewBox="0 0 ${PW} 140" style="left:0;top:${PH - 14}px;z-index:4;overflow:visible;filter:drop-shadow(6px 6px 0 ${SHADOW})">
+  <rect x="8" y="10" width="${PW - 16}" height="18" rx="9" fill="#2F6B3F" stroke="${INK}" stroke-width="4"/><path d="M30 19 H${PW - 30}" fill="none" stroke="${SUNNY}" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round"/>
+  ${ICL.map(([x, dy, r], i) => ball(x, 66 + dy * .3, r * .95, i)).join('')}</svg>`;
+// Petals falling slowly and swaying, and a few specks of pollen. Both stay in the margins and behind the page.
+const rnd = (i, k) => ((Math.sin(i * 127.1 + k * 311.7) * 43758.5453) % 1 + 1) % 1;
+const FLAKES = Array.from({ length: 30 }, (_, i) => [rnd(i, 1) * 1180, 120 + rnd(i, 2) * 1760, 14 + rnd(i, 3) * 12, 30 + rnd(i, 4) * 40, .35 + rnd(i, 5) * .35, rnd(i, 6) * 6]);
+const GLINT = Array.from({ length: 14 }, (_, i) => [i % 2 ? 985 + rnd(i, 7) * 45 : 25 + rnd(i, 7) * 45, 560 + rnd(i, 8) * 1000, 6 + rnd(i, 9) * 6, rnd(i, 10) * 6]);
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px;background:linear-gradient(180deg,#0E2418 0%,#131020 55%,#102A1C 100%)"></div>
+  <div class="abs" style="left:-200px;top:380px;width:1480px;height:1400px;background:radial-gradient(ellipse at 50% 50%,rgba(126,214,143,.15),rgba(126,214,143,0) 60%)"></div>
+  ${FLAKES.map((_, i) => `<svg id="f${i}" class="abs" viewBox="-50 -50 100 100"><path d="M0 -46 C30 -30 30 30 0 46 C-30 30 -30 -30 0 -46 Z" fill="${[PETAL, '#FFFFFF', '#FBD3E3'][i % 3]}"/></svg>`).join('')}
+  ${GLINT.map(([x, y, s], i) => `<svg id="gl${i}" class="abs" width="${s * 2}" height="${s * 2}" viewBox="-10 -10 20 20" style="left:${x}px;top:${y}px"><circle r="7" fill="${SUNNY}"/></svg>`).join('')}
+  <div class="abs lab" style="left:0;top:170px;width:1080px;text-align:center;font-size:26px;letter-spacing:6px;color:${LEAF}" ${A(0, END, 0, 'fade')}>LE CLASSEUR À THÈME</div>
+  <div class="abs h" style="left:0;top:250px;width:1080px;text-align:center;font-size:84px;white-space:nowrap" ${A(0, END, 0, 'rise')}>Page <span style="color:${PETAL}">Le jardin</span></div>
+  <div class="abs mut" style="left:0;top:398px;width:1080px;text-align:center;font-weight:600;font-size:34px" ${A(.3, END, 0, 'rise')}>9 cartes en fleurs, 4 jeux.</div>
+  <div id="page" class="abs" style="left:${PX}px;top:${PY}px;width:${PW}px;height:${PH}px;border-radius:30px;background:linear-gradient(160deg,rgba(126,214,143,.24),rgba(29,23,48,.92) 55%,rgba(247,168,200,.14));border:6px solid ${INK};box-shadow:16px 16px 0 ${SHADOW};z-index:2;transform-origin:50% 0" ${A(.4, END, 0, 'fade')}>${pockets}${icicles}</div>
+  <div class="abs src" style="left:60px;right:60px;bottom:84px;text-align:center;font-size:23px;color:rgba(255,255,255,.5)" ${A(.4, END, 0, 'fade')}>Pokémon&nbsp;: TCGdex. Lorcana&nbsp;: Ravensburger. Magic&nbsp;: Scryfall.<br>Éditions françaises. One Piece&nbsp;: scan Card Cavern Trading Cards.</div>
+  <div class="abs" style="left:0;top:0;width:1080px;height:1920px;background:rgba(11,8,18,.88);z-index:8" ${A(END, null, 0, 'fade')}></div>
+  <div class="abs h" style="left:0;top:330px;width:1080px;text-align:center;font-size:96px;z-index:9" ${A(END + .2, null, 0, 'rise')}>Laquelle tu glisses<br><span style="color:${PETAL}">dans ton classeur&nbsp;?</span></div>
+  <div class="abs ui" style="left:0;top:610px;width:1080px;text-align:center;font-size:40px;color:${VSOFT};z-index:9" ${A(END + .6, null, 0, 'rise')}>Propose le prochain thème en commentaire</div>
+  <div class="abs mut" style="left:0;top:700px;width:1080px;text-align:center;font-weight:600;font-size:32px;z-index:9" ${A(END + .9, null, 0, 'rise')}>Et toi, plutôt Shaymin ou Isabela&nbsp;?</div>
+  <div class="abs" style="left:0;top:0;width:1080px;height:1920px;z-index:9" ${A(END + 1.2, null, 0, 'fade')}>${closing(1050)}</div>`, END + 5);
+const base = window.render;
+window.render = (t) => {
+  base(t);
+  FLAKES.forEach(([x, y, s, v, o, ph], i) => { const e = document.getElementById('f' + i), xx = x - 50 + Math.sin(t * .7 + ph) * 26, yy = 120 + (((y - 120 + t * v) % 1760) + 1760) % 1760;
+    // The petals fall slowly, swaying and turning; they fade out over the title band and the source line:
+    // no decoration crosses text.
+    const keep = Math.min(yy > 150 && yy < 470 ? 0 : 1, yy > 1700 && yy < 1840 ? 0 : 1);
+    e.style.cssText = `position:absolute;width:${s}px;height:${s * 1.5}px;opacity:${o * keep};z-index:0;left:${xx}px;top:${yy}px;transform:rotate(${(t * 40 + ph * 60) % 360}deg)`; });
+  GLINT.forEach(([, , , ph], i) => { const e = document.getElementById('gl' + i), k = .5 + .5 * Math.sin(t * 1.4 + ph * 3);
+    e.style.opacity = .1 + .45 * k; e.style.transform = `translateY(${-t * 8}px) scale(${.6 + .4 * k})`; });
+  CARDS.forEach((_, i) => { const at = T0 + i * STEP, p = clamp((t - at) / .4), e = document.getElementById('c' + i);
+    // The card slides down into its sleeve, the sleeve catches the light, a soft glow creeps in and its flower blooms.
+    e.style.opacity = clamp(p / .15); e.style.transform = `translateY(${-90 * (1 - out3(p))}px) rotate(${4 * (1 - out3(p)) * (i % 2 ? 1 : -1)}deg)`;
+    const g = clamp((t - at - .35) / .6), sh = document.getElementById('sh' + i);
+    sh.style.opacity = g > 0 && g < 1 ? 1 : 0; sh.style.left = `${-60 + 190 * g}%`;
+    document.getElementById('fr' + i).style.opacity = (out3((t - at - .3) / .9) * (.85 + .15 * Math.sin(t * 2 + i))).toFixed(3);
+    document.getElementById('ic' + i).style.transform = `scale(${out3((t - at - .2) / .7).toFixed(3)})`; });
+  // A slow push in once the page is full, grown downwards so the title stays clear.
+  const z = out3((t - HOLD) / 3);
+  const pg = document.getElementById('page'); pg.style.transform = `${pg.style.transform} scale(${1 + .03 * z})`;
+};
+window.render(0);
+</script></body></html>
