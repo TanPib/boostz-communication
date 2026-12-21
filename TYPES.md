@@ -206,7 +206,7 @@ Validé le 08/10/2026 : tout ce qui sort dans les 8 jeux le mois suivant, une sl
 
 ### 30 · Zoom mystère
 Validé le 08/10/2026 : une seule carte par Reel, montrée en 5 étapes tenues 2,8 s chacune, de la plus dure à la plus facile (Légende, Expert, Intermédiaire, Débutant, Noob), puis son nom ; fin « Tu l'as trouvée à quelle étape ? », comme la trend des notes de piano. **On part d'un coin anodin de l'illustration** (un bout de fond, une griffe, un pli), jamais du centre ni du visage, et le cadre se rapproche du sujet à chaque étape sans sortir de l'illustration avant l'étape Débutant (demandé le 08/10/2026). Musique : le style `enquete` (pizzicato, mineur, façon Sherlock Holmes). **Pas de Dragon Ball** (16/12/2026) : aucun scan Dragon Ball plus grand que 600 × 838 px n'est accessible (Bandai et TCGplayer servent le même fichier), trop petit pour l'étape Légende.
-- **Il me faut :** un scan en haute définition (pour que l'étape Légende reste nette) d'une carte connue, d'un jeu différent à chaque épisode.
+- **Il me faut :** un scan en haute définition (pour que l'étape Légende reste nette) d'une carte connue, d'un jeu différent à chaque épisode. **Ni One Piece ni Dragon Ball** (21/12/2026) : Bandai ne sert que des images de 600 px marquées « SAMPLE », trop molles pour l'étape Légende ; leurs épisodes prévus sont passés à d'autres jeux.
 - **Données :** aucune ; l'image est créditée.
 
 ### 31 · Le détail caché
