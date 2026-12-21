@@ -33,7 +33,23 @@ Ce que chaque note entraîne :
 - `ok` : il reste utilisable, plutôt pour les stories et les diaporamas.
 - `non` : il est remplacé dans chaque post à venir qui l'utilise, en commençant par les plus proches. Cela vaut pour la vidéo, la story, le diaporama TikTok, les médias du calendrier et les posts Metricool déjà programmés. Il n'est plus jamais choisi.
 
-La tâche « avis, programmation et production » lit ces notes et les reporte ci-dessous.
+**Un style par famille de posts** (TanPib, 21/12/2026 : « des propals plutôt orientées fonction du type de post… qu'on puisse associer un style musical à un type de post »). L'onglet « Par type de post » de la page regroupe les 40 types de `TYPES.md` en 9 familles. Chaque famille a un style décrit et 6 morceaux proposés :
+
+| Famille | Types | Style proposé |
+|---|---|---|
+| Les chiffres | 2, 4, 32, 33, 34, 35, 36, 39 | lo-fi hip-hop régulier, sérieux sans être froid |
+| Les jeux | 3, 6, 8, 14, 27, 30, 37 | groove joueur, un peu de tension, plus rythmé |
+| Les récits | 13, 19, 20, 22, 23, 31, 38 | jazz lo-fi nocturne et chaud, contemplatif |
+| Les explications | 1, 5, 17, 18, 21, 25 | chill posé et clair, très régulier |
+| Le classeur | 7, 24, 26, 40 | doux, rêveur, mélodique |
+| La marque BoostZ | 9, 10, 11, 12 | propre, lumineux, optimiste, presque sans grain |
+| L'humour | 28 | léger, malicieux, sautillant |
+| L'actu | 15, 29 | tonique, ça avance |
+| Les fêtes | 16 | le morceau de la fête (Noël : clochettes et jazz doux) |
+
+Ses choix vont dans la collection `styles` (doc = famille) : `etat` vaut `oui` ou `non`, `retenues` liste les numéros Mixkit retenus pour ce style, et `remarque` donne ce qu'il voudrait entendre à la place. Quand un style a des morceaux retenus, chaque post de ses types prend l'un d'eux, en alternant pour ne pas répéter le même morceau deux posts de suite. Un style `non` reçoit 6 nouvelles propositions d'après sa remarque.
+
+La tâche « avis, programmation et production » lit ces notes et ces styles, et les reporte ci-dessous.
 
 | N° | Avis | Remarque | Le |
 |---|---|---|---|
@@ -215,6 +231,10 @@ Tempo et entrée de la batterie mesurés sur le fichier (analyse du 13/11/2026),
 | 240 | In The Past | Arulo | non mesuré | 0 s (pas de silence au début, mesuré le 21/12) | chillout (genre Mixkit), nostalgique d'après le titre (mesuré, pas écouté) | Reel et story du 26/06/2027 (L'histoire d'une carte, le Dracaufeu 1re édition) |
 | 430 | Take it Easy | Arulo | environ 99 BPM (mesuré le 21/12) | 0 s (pas de silence au début, mesuré) | chillout (genre Mixkit), doux (mesuré, pas écouté) | Reel et story du 28/06/2027 à 18 h (Pub BoostZ, ton classeur dans BoostZ) |
 | 965 | Lovey Dovey | Michael Ramir C. | environ 81 BPM (mesuré le 21/12) | 0 s (pas de silence au début, mesuré) | chillout (genre Mixkit), très doux (−20,8 dB de moyenne, mesuré, pas écouté) | Reel et story du 29/06/2027 à 18 h (Fonction à la loupe, la wishlist) |
+| 193 | titre non relevé | non relevé | non mesuré | 0 s (pas de silence au début, mesuré le 21/12) | chillout (liste Mixkit, −17,5 dB de moyenne sur 40 s ; mesuré, pas écouté) | Reel et story du 08/07/2027 (Le classeur à thème, page La plage) |
+| 198 | titre non relevé | non relevé | non mesuré | 0 s (pas de silence au début, mesuré le 21/12) | chillout, plein (−13,9 dB de moyenne sur 40 s ; mesuré, pas écouté) | Reel et story du 06/07/2027 à 18 h (Le quiz Dragon Ball n° 2, Son Goku) |
+| 223 | titre non relevé | non relevé | non mesuré | 0 s (pas de silence au début, mesuré le 21/12) | chillout (−16,6 dB de moyenne sur 40 s ; mesuré, pas écouté) | diaporama TikTok et story du 06/07/2027 (Le détail caché n° 9, les pavillons pirates, Lorcana) |
+| 177 | titre non relevé | non relevé | non mesuré | 0,6 s (0,55 s de silence au début, mesuré le 21/12) | chillout (−18,4 dB de moyenne sur 40 s ; mesuré, pas écouté) | diaporama TikTok et story du 07/07/2027 (Guide des produits scellés, Star Wars Unlimited partie 2), à partir de 0,6 s |
 | 203 | titre non relevé | non relevé | lent, environ 59 BPM (mesuré le 20/12) | 0 s | posé, doux (mesuré, pas écouté) | Reel et story du 18/06/2027 à 18 h (Repère la contrefaçon : les faux coffrets Pokémon) |
 | 204 | titre non relevé | non relevé | environ 81 BPM (mesuré le 20/12) | 0 s | léger, régulier (mesuré, pas écouté) | Reel et story du 20/06/2027 à 18 h (Les types de collectionneurs : vendre ou pas) |
 | 126 | titre non relevé | non relevé | environ 92 BPM (mesuré le 20/12) | 0 s | doux, plus clair que la moyenne (−9,9 LUFS sur 40 s, 64 % de l'énergie sous 250 Hz ; mesuré, pas écouté) | Reel et story du 03/06/2027 à 18 h (Fonction à la loupe : la pré-estimation recto verso) |
@@ -233,6 +253,10 @@ Tempo et entrée de la batterie mesurés sur le fichier (analyse du 13/11/2026),
 | 780 | titre non relevé | non relevé | non mesuré | 0 s (pas de silence au début, mesuré le 21/12) | doux (−14,7 LUFS sur les 40 premières secondes ; mesuré, pas écouté) | story et diaporama TikTok du 16/07/2027 (Les raretés, saison 2 : l’ère Méga-Évolution, Pokémon) |
 | 781 | titre non relevé | non relevé | non mesuré | 0 s (pas de silence au début, mesuré le 21/12) | doux (−15,8 LUFS sur les 40 premières secondes ; mesuré, pas écouté) | story et diaporama TikTok du 21/07/2027 (Zoom sur un artiste : Akira Toriyama) |
 | 782 | titre non relevé | non relevé | non mesuré | 0 s (pas de silence au début, mesuré le 21/12) | très doux (−18,4 LUFS sur les 40 premières secondes ; mesuré, pas écouté) | story et diaporama TikTok du 22/07/2027 (Le détail caché n° 10, Évolutions Prismatiques) |
+| 108 | titre non relevé | non relevé | non mesuré | 0 s (pas de silence au début, mesuré le 21/12) | présent (−8,9 dB de moyenne sur les 40 premières secondes ; mesuré, pas écouté) | Reel et story du 10/07/2027 (Choisis ton combattant : ton TCG de l'été) |
+| 123 | titre non relevé | non relevé | non mesuré | 0 s (pas de silence au début, mesuré le 21/12) | présent (−7,8 dB de moyenne sur les 40 premières secondes ; mesuré, pas écouté) | Reel et story du 12/07/2027 (Les types de collectionneurs : en vacances) |
+| 155 | titre non relevé | non relevé | non mesuré | 0 s (pas de silence au début, mesuré le 21/12) | doux (−12,2 dB de moyenne sur les 40 premières secondes ; mesuré, pas écouté) | story et diaporama TikTok du 09/07/2027 (Zoom sur un artiste, Magic) |
+| 162 | titre non relevé | non relevé | non mesuré | 0 s (pas de silence au début, mesuré le 21/12) | présent (−7,4 dB de moyenne sur les 40 premières secondes ; mesuré, pas écouté) | story et diaporama TikTok du 14/07/2027 (Fonction à la loupe : les news) |
 
 Pistes composées par `outils/musique.mjs` (pas de morceau Mixkit) : `enquetelor` (90 BPM, F Dm Bb C, boîte à musique en arpèges, balais, mélodie d'enquête écrite, plus douce) pour le Reel et la story du 05/01 à 18 h (Zoom mystère n° 4, Lorcana, Winnie l'Ourson) ; `enqueteobiwan` (88 BPM, Gm Eb Cm D, guitare pincée, balais, mélodie d'enquête écrite) pour le Reel et la story du 16/01 à 18 h (Zoom mystère n° 5, Star Wars Unlimited, Obi-Wan Kenobi) ; `enquetedb` (102 BPM, Dm Bb Gm A, pizzicato, kit « bounce », mélodie d'enquête écrite, plus vive) pour le Reel et la story du 20/12 à 18 h (Zoom mystère n° 2, Dragon Ball) ; `enqueteswu` (84 BPM, Em C Am B, piano feutré, accords tenus, kit « halftime », mélodie d'enquête écrite, plus lente) pour le Reel et la story du 30/12 à 18 h (Zoom mystère n° 3, Star Wars Unlimited) ; `analyselorcana` (78 BPM, F Am Dm Bb en arpèges, boîte à musique, balais) pour la story du 23/12 (Analyse de carte, Lorcana) ; `typesnoel` (94 BPM, C Am F G, mélodie de clochettes écrite, propre, sans effet lo-fi) pour le Reel et la story du 24/12 à 18 h (Les types de collectionneurs, Noël) ; `negishi` (88 BPM, Rhodes, kit « bounce ») pour la story du 26/12 (Zoom sur Shigenori Negishi) ; `alerte` (78 BPM, vibraphone, balais) pour le Reel et la story du 28/12 à 18 h (L'alerte de prix) ; `quinzaine` (96 BPM, Eb Bb Cm Ab en arpèges, vibraphone, kit « pop », propre, sans effet lo-fi, de la même famille que `moisrestant`, `compte` et `veille` du compte à rebours) pour le Reel et la story du 31/12 à 18 h (Lancement J-14).
 
