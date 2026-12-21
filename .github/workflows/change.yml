@@ -14,11 +14,11 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: python3 outils/change.py
+      - run: python3 outils/change.py && python3 outils/change.py js
       - name: Enregistrer
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add donnees/change
+          git add donnees/change gabarits/change-donnees.js
           git diff --cached --quiet || git commit -q -m "Taux de change BCE du $(date -u +%d/%m/%Y)"
           git pull -q --rebase && git push -q
