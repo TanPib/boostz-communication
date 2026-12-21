@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Boostz raretés</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Les raretés, expliquées" (asked on 07/10/2026), season 2, Magic: the treatments (wed. 30/06/2027,
+// 18:00). Copied from raretes-yugioh.html (29/12/2026: one card in every version). Season 1 of Magic
+// (raretes.html#magic, 25/02/2027) showed the five rarities, one borderless and one showcase; this one
+// shows ONE card of Reality Fracture (« Réalité fracturée » in French; fra, out on 02/10/2026, Scryfall), Emrakul, the Exigent Doom, in
+// its five versions, plus the only serialized card of the set. Data: Scryfall API, saved on 21/12/2026
+// with the Page workflow (donnees/pages/prodf-mtg-emrakul.json, -fr.json, prodf-mtg-fra-treat.json,
+// prodf-mtg-bloodline.json, prodf-mtg-serialized.json):
+//  - 0001 regular frame (art Cristi Balanescu), the only print that exists in French with 0423;
+//  - 0423 frame_effects « extendedart » (same art, Cristi Balanescu);
+//  - 0438 border « borderless », another art (Princess Hidir), foil only;
+//  - 0403 « showcase », promo type « japanshowcase », art Ikumi Nakamura (her name printed in Japanese
+//    and Latin letters), foil only;
+//  - 0413 the same Japan showcase in « fracturefoil », white border, foil only;
+//  - Bloodline Recollector 0402: promo types « serialized », « headliner », « doublerainbow »; the scan
+//    prints « XXX/500 » (Wizards' render of the stamp: each copy carries its own number out of 500).
+//  Scryfall lists 92 serialized paper cards since 2024 and only this one in Reality Fracture.
+// Prices: Cardmarket trend in euros, as Scryfall gives it (« eur », « eur_foil »), read on 21/12/2026;
+// the app's own CardPrice (Cardmarket via Scryfall) says the same for 0001 (10,34 EUR) and 0423
+// (11,86 EUR) on 20/12/2026; the four other prints are English-only and not in the app's catalogue.
+// No pull rate: Wizards gives none per treatment for this set in our sources.
+const game = 'magic';
+const MG = { size: [744, 1040] };
+const RARETES = {
+  magic: {
+    pub: '2027-06-30',
+    title: 'Les traitements,',
+    size: [744, 1040],
+    markLabel: 'LES REPÈRES',
+    zk: 2,
+    // The collector number and the set, bottom left: a treatment always has a number out of the main list.
+    zooms: [[16, 966, 196, 56]],
+    items: [
+      ['rar2-mg-normale.png', 'Normale', 'Regular frame', 'Numéro 0001, dans la liste du set.', 'Le cadre classique, une bordure noire autour.', null, 'Emrakul, la Fatalité exigente 0001<br>(Emrakul, the Exigent Doom en VO)', '', { zooms: [[16, 966, 196, 56], [0, 180, 150, 170]] }],
+      ['rar2-mg-extended.png', 'Extended art', 'Illustration étendue', 'Numéro hors liste : 0423.', 'La même illustration, élargie jusqu’aux bords gauche et droit.', null, 'Emrakul, la Fatalité exigente 0423<br>(scan en VO)', '', { zooms: [[16, 966, 196, 56], [0, 180, 150, 170]] }],
+      ['rar2-mg-sansbordure.png', 'Sans bordure', 'Borderless', 'Numéro hors liste : 0438.', 'Une autre illustration, jusqu’au bord. Ici, en brillante seulement.', null, 'Emrakul, la Fatalité exigente 0438<br>(scan en VO)', '', { zooms: [[16, 966, 196, 56], [0, 120, 150, 130]] }],
+      ['rar2-mg-showcase.png', 'Showcase', 'Cadre spécial', 'Numéro hors liste : 0403.', 'Un cadre propre au set. Ici, le showcase japonais, signé Ikumi Nakamura.', null, 'Emrakul, la Fatalité exigente 0403<br>(scan en VO)', '', { zooms: [[16, 966, 196, 56], [140, 975, 200, 40]] }],
+      ['rar2-mg-fracture.png', 'Showcase brillant', 'Fracture foil', 'Numéro hors liste : 0413, bord blanc.', 'Le même showcase, dans un brillant spécial qui scintille partout.', null, 'Emrakul, la Fatalité exigente 0413<br>(scan en VO)', '', { zooms: [[16, 966, 196, 56], [0, 0, 150, 150]] }],
+      ['rar2-mg-serialisee.png', 'Sérialisée', 'Serialized', 'Chaque exemplaire a son numéro, sur&nbsp;500.', 'Brillant double <span style="white-space:nowrap">arc-en-ciel</span>. La seule sérialisée du set&nbsp;: Bloodline Recollector.', null, 'Bloodline Recollector 0402<br>(scan en VO)', '', { zooms: [[40, 880, 200, 60]] }],
+    ],
+    rates: '',
+    sources: 'Sources : Scryfall (cadres, finitions, numéros de Réalité fracturée), lu le 21/12/2026. Cartes : scans Scryfall en VO.',
+    credit: '© Wizards of the Coast.',
+  },
+};
+// The prices of the same card in every version, all foil (Cardmarket trend, euros, via Scryfall,
+// 21/12/2026; the app's CardPrice finishPrices give the same 12,98 and 21,17 EUR for 0001 and 0423).
+const PRIX = [['Normale', 'rar2-mg-normale.png', 12.98], ['Extended art', 'rar2-mg-extended.png', 21.17], ['Sans bordure', 'rar2-mg-sansbordure.png', 26.17], ['Showcase', 'rar2-mg-showcase.png', 25.68], ['Showcase brillant', 'rar2-mg-fracture.png', 140.54]];
+const SERIE = 1727.27;
+const g = RARETES[game];
+window.PUB = g.pub;
+const C = GAMES[game][1], N = g.items.length;
+const [SW, SH] = g.size;
+const cardImg = (img, x, y, w, r, rev, iw = SW, ih = SH) => {
+  const h = w * ih / iw;
+  // Reverse: a sheen everywhere but the artwork window (x 7.8-92.2 %, y 9.7-47.3 % on this layout).
+  const sheen = rev ? `<svg class="abs" width="${w}" height="${h}" viewBox="0 0 100 137.5" preserveAspectRatio="none" style="left:0;top:0;mix-blend-mode:screen"><defs><linearGradient id="sh" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#9FE8FF" stop-opacity=".85"/><stop offset=".5" stop-color="#FFB8F0" stop-opacity=".9"/><stop offset=".65" stop-color="#FFF3A0" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+    <path fill-rule="evenodd" fill="url(#sh)" d="M0 0H100V137.5H0Z M7.8 13.3H92.2V65H7.8Z"/></svg>` : '';
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);border:8px solid ${INK};border-radius:${w * .05}px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};z-index:3;background:#000"><img src="assets/${img}" style="width:100%;height:100%;display:block">${sheen}</div>`;
+};
+// The zoom: a marker area of the scan, magnified to 420 px wide at most, as a sticker.
+const zoom = (img, [zx, zy, zw, zh], x, y, iw = SW, ih = SH) => {
+  const k = Math.min(g.zk || 2.8, 420 / zw), w = zw * k, h = zh * k;
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border:7px solid ${INK};border-radius:24px;box-shadow:12px 12px 0 ${SHADOW};overflow:hidden;z-index:5;transform:rotate(2deg);background:url(assets/${img}) ${-zx * k}px ${-zy * k}px / ${iw * k}px ${ih * k}px no-repeat"></div>`;
+};
+// One or two zooms stacked under "LE SYMBOLE"; returns the html and the y where the text can start.
+const zooms = (img, list, iw, ih) => {
+  let y = 410, html = '';
+  for (const z of list) { html += zoom(img, z, 600, y, iw, ih); y += z[3] * Math.min(g.zk || 2.8, 420 / z[2]) + 30; }
+  return [html, y + 4];
+};
+carousel([
+  ['1-couverture', `${ghosts([[70, 1080, 80, -6], [930, 1060, 70, 8]])}${track(0, 1180, .4)}${head('LE GUIDE · SAISON 2', game, 'Les traitements')}
+    ${[[0, 120, 250, -8], [Math.floor(N / 2), 410, 220, 0], [N - 1, 700, 250, 8]].map(([k, x, y, r]) => { const it = g.items[k], sz = (it[8] && it[8].size) || [SW, SH]; return cardImg(it[0], x, y, 260, r, false, sz[0], sz[1]); }).join('')}
+    <div class="abs h" style="left:0;top:690px;width:1080px;text-align:center;font-size:${g.title.length > 24 ? 80 : 92}px">${g.title}<br><span style="color:${C}">tu t’y retrouves&nbsp;?</span></div>
+    <div class="abs mut" style="left:0;top:930px;width:1080px;text-align:center;font-weight:600;font-size:36px">Une carte, cinq versions. Et une numérotée.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ...g.items.map(([img, name, alias, mark, look, rate, card, kind, own], i) => {
+    const o = Array.isArray(own) ? { zooms: own } : (own || {});
+    const [iw, ih] = o.size || [SW, SH];
+    const [zh, ty] = zooms(img, o.zooms || g.zooms, iw, ih);
+    return [`${i + 2}-${img.replace(/^rar2?-[a-z0-9]+-|\.\w+$/g, '')}`, `${track(i + 1, 335, .1)}${head(`VERSION ${i + 1} / ${N}`, game, 'Les raretés, saison 2')}
+    <div class="abs h" style="left:70px;top:${name.length > 16 ? 168 : 150}px;font-size:${name.length > 16 ? 70 : 100}px;white-space:nowrap">${name}</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${C}">${alias}</div>
+    ${iw > ih ? cardImg(img, 40, 400, 520, -2, false, iw, ih) : cardImg(img, 60, 360, 480, -2, kind === 'reverse')}
+    <div class="abs lab" style="left:600px;top:372px;font-size:22px;letter-spacing:5px;color:${VSOFT}">${g.markLabel || 'LE SYMBOLE'}</div>
+    ${zh}
+    <div class="abs ui" style="left:600px;top:${ty}px;width:420px;font-size:34px;line-height:1.25">${mark}</div>
+    <div class="abs lab" style="left:600px;top:${ty + 140}px;font-size:22px;letter-spacing:5px;color:${VSOFT}">LA CARTE</div>
+    <div class="abs" style="left:600px;top:${ty + 178}px;width:420px;font-family:Poppins;font-weight:600;font-size:32px;line-height:1.3">${look}</div>
+    ${rate ? `<div class="abs h" style="left:600px;top:${Math.max(960, ty + 400)}px;width:420px;font-size:50px;color:${C}">${rate}</div><div class="abs mut" style="left:600px;top:${Math.max(1025, ty + 465)}px;width:420px;font-size:24px;font-weight:600">environ, estimation</div>` : ''}
+    <div class="abs mut" style="left:60px;top:${iw > ih ? 400 + 520 * ih / iw + 30 : 360 + 480 * SH / SW + 24}px;width:480px;text-align:center;font-family:Exo;font-weight:600;font-size:24px">${card}${kind === 'reverse' ? '<br>(effet reverse illustré)' : ''}</div>
+    ${src(`${rate ? g.rates + ' ' : ''}${g.sources} ${g.credit}`)}`];
+  }),
+  [`${N + 2}-les-prix`, `${track(N + 1, 1236, .03)}${head('LA MÊME CARTE', game, 'Les raretés, saison 2')}
+    <div class="abs h" style="left:70px;top:150px;font-size:88px">Même carte,<br><span style="color:${C}">près de 11 fois le prix.</span></div>
+    ${PRIX.map(([k, img, v], i) => { const y = 430 + i * 148; return `${cardImg(img, 80, y - 8, 96, [-4, 3, -3, 4, -2][i])}
+      ${st(220, y, 790, 120, `<div style="display:flex;align-items:center;justify-content:space-between;height:100%;padding:0 40px"><div class="ui" style="font-size:38px">${k}</div><div class="h" style="font-size:54px;color:${i === 4 ? C : INK}">${eur(v)}</div></div>`, { r: [-1, 1, -1, 1, -1][i], z: 3, fill: i === 4 ? '#2A2238' : null })}`; }).join('')}
+    <div class="abs ui mut" style="left:70px;top:1168px;width:940px;text-align:center;font-size:30px">Et la sérialisée sur 500, Bloodline Recollector&nbsp;: ${eur(SERIE)}.</div>
+    ${src('Prix&nbsp;: tendance Cardmarket en euros via Scryfall, le 21/12/2026, toutes en version brillante, toutes langues confondues. ' + g.credit)}`],
+  [`${N + 3}-boostz`, `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [110, 1120, 70, 4], [920, 1100, 80, -6]])}${head('SUR BOOSTZ', game, 'Les raretés, saison 2')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:96px">Et la tienne,<br><span style="color:${C}">elle vaut combien&nbsp;?</span></div>
+    ${back(game, 330, 470, 180, -8, 2)}${back(game, 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>

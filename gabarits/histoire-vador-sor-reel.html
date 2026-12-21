@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ histoire du premier Dark Vador</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// L'histoire d'une carte (type 22), Reel (fri. 02/07/2027, 18:00): the first Darth Vader leader of Star
+// Wars: Unlimited, « Darth Vader, Dark Lord of the Sith » (Dark Vador, Seigneur Noir des Sith), SOR 010,
+// copied from histoire-shanks-op01-reel.html (28/05/2027; leaders are landscape cards here). Facts
+// checked on 21/12/2026:
+//  - Fantasy Flight Games, « Star Wars: Unlimited at Gen Con 2023 » (starwarsunlimited.com, read through
+//    a web search, the site answers 403 to the Page workflow): playing a demo at Gen Con 2023
+//    (Indianapolis, 3-6/08/2023) earned « an event-exclusive variant of both the Luke Skywalker and
+//    Darth Vader leader cards »; FFG's events calendar: other events handed out the Hyperspace Luke and
+//    Vader leader cards. TCGplayer lists it as « Darth Vader - Dark Lord of the Sith (Hyperspace) », 2/2,
+//    group Event Exclusive Promos; the card prints « EVENT EXCLUSIVE » (its TCGplayer image).
+//  - Spark of Rebellion (Étincelle de Rébellion): TCGplayer group SOR published on 08/03/2024; Vader 010/252,
+//    rarity Special, art Borja Pindado (printed); the Two-Player Starter has two 50-card decks led by Luke
+//    Skywalker and Darth Vader (WDWNT, 09/2023, from FFG's announcement).
+//  - No Showcase of Vader in the set: TCGplayer's SOR list (donnees/pages/prodf-tcgcsv-79-23405-products.json)
+//    has Showcase leaders 253 to 268 and Hyperspace leaders 269 to 284, 16 each, without Vader or Luke
+//    (the app's catalogue says the same in the zoom mystère of 12/02).
+//  - Promos (TCGplayer groups): Prerelease Promos 001/002 and Judge Promos 001/002 (stamped « JUDGE »),
+//    both art David Buisan (printed).
+//  - 2025: Organized Play Promos n° 73, « P25 · EN », a Showcase-style full art by Johnny Morrow (printed);
+//    FFG's « Galactic Prizes » (03/2025) shows the Showcase Luke and Vader as prize-wall items of the first
+//    Galactic Championship, bought with prize tickets (The Venetian, Las Vegas, 25-27/07/2025).
+//  - Prices: TCGplayer market prices through tcgcsv, read on 21/12/2026 06:25 UTC (prices of 20/12),
+//    English cards: 010 4.67 $ (the app's own CardPrice: 4,36 EUR), Event Exclusive Hyperspace 7.84 $,
+//    prerelease 1.89 $, judge 1.93 $, Showcase P25 n° 73 184.15 $ (foil). Converted at the ECB rate of
+//    18/12/2026 (0.93423), the last one before 20/12. To check again on 01/07/2027.
+// Images: swu-db.com (010, 1560 x 1120; Boba Fett Showcase SOR 265), TCGplayer (the four promos, 1000 x 718).
+// Music: Mixkit n° 784 (see MUSIQUES.md).
+window.PUB = '2027-07-02';
+const C = GAMES.starwarsunlimited[1];
+// change-donnees.js stops at 17/12; the ECB rate of 18/12 is in donnees/change/usd-eur.json.
+window.CHANGE.taux['2026-12-18'] = window.CHANGE.taux['2026-12-18'] || 0.93423;
+const R = '2026-12-20';
+const P = { sor: [4.67, eurDu(4.67, R)], ev: [7.84, eurDu(7.84, R)], pre: [1.89, eurDu(1.89, R)], sho: [184.15, eurDu(184.15, R)] };
+const STEP = 4, T0 = 3.4;
+const IMG = { sor: 'assets/zm-swu-vador-sor-010-swudb.png', ev: 'assets/hv-vador-gencon-hyp-tcgp.jpg', pre: 'assets/hv-vador-prerelease-tcgp.jpg', judge: 'assets/hv-vador-judge-tcgp.jpg', sho: 'assets/hv-vador-op73-tcgp.jpg', boba: 'assets/hv-boba-sor-265-swudb.png' };
+// A leader is a landscape card (1000 x 718).
+const lcard = (img, x, y, w, r, z, attrs) => card(img, x, y, w, r, z, { h: Math.round(w * .718), attrs });
+const tag = (x, y, w, text, fill, r, at, out, size = 52) => st(x, y, w, 110, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:${size}px;color:${DARK};white-space:nowrap">${text}</div>`, { fill, r, z: 6, attrs: A(at, out, r) });
+const lab = (x, y, w, text, a, o) => `<div class="abs lab" ${A(a, o, 0, 'rise')} style="left:${x}px;top:${y}px;width:${w}px;text-align:center;font-size:24px;letter-spacing:4px;color:${VSOFT}">${text}</div>`;
+const BEATS = [
+  { k: 'AOÛT 2023 · AVANT LA SORTIE', t: 'Le jeu n’est pas<br>encore sorti.', b: 'Aux démos de 2023, dès la Gen Con,<br>on gagne une version exclusive<br>de Vador et de Luke.',
+    v: (a, o) => lcard(IMG.ev, 140, 330, 800, -2, 3, A(a, o, -2)) },
+  { k: '08/03/2024 · ÉTINCELLE DE RÉBELLION', t: 'Le leader<br>du starter.', b: 'Vador mène l’un des deux decks<br>du starter deux joueurs,<br>face à Luke Skywalker.',
+    v: (a, o) => lcard(IMG.sor, 140, 330, 800, 2, 3, A(a, o, 2)) },
+  { k: 'DANS LES BOOSTERS', t: 'Pas de Showcase<br>pour lui.', b: 'Les 16 autres leaders du set<br>ont leur version Showcase,<br>comme Boba Fett. Pas Vador.',
+    v: (a, o) => `${lcard(IMG.boba, 60, 380, 470, -4, 3, A(a, o, -4))}${lcard(IMG.sor, 560, 380, 470, 4, 4, A(a + .3, o, 4))}${lab(50, 760, 490, 'BOBA FETT · SHOWCASE', a + .5, o)}${lab(550, 760, 490, 'VADOR · NORMALE', a + .7, o)}` },
+  { k: '2024 · LES PROMOS', t: 'Une avant-première,<br>une pour les arbitres.', b: 'Même illustration de David Buisan,<br>tamponnée «&nbsp;JUDGE&nbsp;» pour<br>les arbitres.',
+    v: (a, o) => `${lcard(IMG.pre, 60, 380, 470, -4, 3, A(a, o, -4))}${lcard(IMG.judge, 560, 380, 470, 4, 4, A(a + .3, o, 4))}${lab(50, 760, 490, 'AVANT-PREMIÈRE', a + .5, o)}${lab(550, 760, 490, 'ARBITRES', a + .7, o)}` },
+  { k: 'JUILLET 2025 · LAS VEGAS', t: 'Enfin<br>sa Showcase.', b: 'Elle est au mur des lots du premier<br>Galactic Championship, à gagner<br>avec des tickets.',
+    v: (a, o) => lcard(IMG.sho, 140, 330, 800, -2, 3, A(a, o, -2)) },
+  { k: 'SA COTE · 20/12/2026', t: `De ${eur(P.pre[1]).replace(' €', '&nbsp;€')}<br>à ${eur(P.sho[1]).replace(' €', '&nbsp;€')}.`, b: '',
+    v: (a, o) => `${lcard(IMG.pre, 50, 300, 320, -5, 3, A(a, o, -5))}${lcard(IMG.sor, 380, 330, 320, 0, 3, A(a + .2, o, 0))}${lcard(IMG.sho, 710, 300, 320, 5, 3, A(a + .4, o, 5))}
+      ${tag(60, 600, 300, eur(P.pre[1]), INK, -3, a + .9, o)}${tag(390, 620, 300, eur(P.sor[1]), INK, 2, a + 1.1, o)}${tag(710, 600, 320, eur(P.sho[1]), C, -2, a + 1.4, o)}
+      ${lab(40, 750, 340, 'AVANT-PREMIÈRE', a + 1, o)}${lab(370, 770, 340, 'NORMALE', a + 1.2, o)}${lab(700, 750, 340, 'SHOWCASE', a + 1.5, o)}
+      <div class="abs mut" ${A(a + 1.6, o, 0, 'rise')} style="left:60px;right:60px;top:1210px;text-align:center;font-weight:600;font-size:32px;line-height:1.4">Prix du marché TCGplayer, cartes anglaises&nbsp;:<br>${usd(P.pre[0])}, ${usd(P.sor[0])} et ${usd(P.sho[0])} (Showcase brillante),<br>convertis au taux BCE du 18/12/2026. La version<br>«&nbsp;Event Exclusive&nbsp;» de 2023&nbsp;: ${usd(P.ev[0])}, soit ${eur(P.ev[1])}.</div>` },
+];
+const beat = (e, i) => {
+  const at = T0 + i * STEP, out = i === BEATS.length - 1 ? END - .3 : at + STEP - .3;
+  return `${e.v(at, out)}
+  <div class="abs lab" ${A(at, out, 0, 'rise')} style="left:0;top:930px;width:1080px;text-align:center;font-size:28px;letter-spacing:7px;color:${C}">${e.k}</div>
+  <div class="abs h" ${A(at + .2, out, 0, 'rise')} style="left:0;top:985px;width:1080px;text-align:center;font-size:84px;line-height:1.08">${e.t}</div>
+  ${e.b ? `<div class="abs mut" ${A(at + .8, out, 0, 'rise')} style="left:60px;right:60px;top:1210px;text-align:center;font-weight:600;font-size:40px;line-height:1.35">${e.b}</div>` : ''}`;
+};
+const END = T0 + BEATS.length * STEP + 1.6;
+// The ghost outlines sit in the empty band under the beats and fade out before the end text.
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[930, 1450, 80, 6], [70, 1470, 80, -8]])}</div>
+  ${reelPath('M-20 1840 C160 1800 300 1890 520 1850 S860 1790 1100 1830')}
+  <div class="abs" ${A(.2, END - .3, 0, 'rise')} style="left:70px;top:130px;display:flex;align-items:center;gap:22px">${emblemDisc('starwarsunlimited', 84)}<div><div class="lab" style="font-size:26px;letter-spacing:6px;color:${C}">STAR WARS UNLIMITED</div><div class="lab" style="font-size:24px;letter-spacing:5px;color:${VSOFT};margin-top:6px">L’HISTOIRE D’UNE CARTE</div></div></div>
+  ${lcard(IMG.sor, 140, 340, 800, -3, 3, A(.4, T0 - .3, -3))}
+  <div class="abs h" ${A(.9, T0 - .3, 0, 'rise')} style="left:0;top:950px;width:1080px;text-align:center;font-size:100px;line-height:1.08">Le tout premier<br><span style="color:${C}">Dark Vador.</span></div>
+  <div class="abs mut" ${A(1.5, T0 - .3, 0, 'rise')} style="left:0;top:1200px;width:1080px;text-align:center;font-weight:600;font-size:40px">Seigneur Noir des Sith, SOR 010.</div>
+  ${BEATS.map(beat).join('')}
+  <div class="abs" ${A(.3, END - .3, 0, 'fade')} style="left:70px;right:70px;top:1590px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.45)">Sources&nbsp;: Fantasy Flight Games (démos de la Gen Con 2023, lots du Galactic Championship 2025), TCGplayer (versions, promos, liste d’Étincelle de Rébellion sortie le 08/03/2024), relevé BoostZ des prix TCGplayer du 20/12/2026. Images&nbsp;: swu-db.com, TCGplayer. Star&nbsp;Wars: Unlimited&nbsp;©&nbsp;&amp;&nbsp;™&nbsp;Lucasfilm&nbsp;Ltd., édité par Fantasy Flight Games.</div>
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:470px;width:1080px;text-align:center;font-size:88px">Et toi, tu joues<br><span style="color:${C}">quelle version&nbsp;?</span></div>
+  <div ${A(END + .5, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, END + 3.6);
+</script></body></html>

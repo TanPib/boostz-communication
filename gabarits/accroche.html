@@ -79,6 +79,12 @@ const HOOKS = {
     ${kick('LE CLASSEUR À THÈME', '#BFD3E6')}${big(380, 'Page <span style="color:#BFD3E6">Les chevaliers</span>', 104)}<div class="abs mut pop" style="left:0;top:640px;width:1080px;text-align:center;font-weight:600;font-size:40px">9 cartes en armure, 4 jeux.</div>
     ${card('assets/ch-mg-chevaliere-grace-dom-23.png', 120, 840, 330, -9, 2, { h: 461, attrs: 'data-pop="1.06"' })}${card('assets/ch-lo-arthur-jouteur-set14-193.jpg', 630, 840, 330, 9, 2, { h: 460, attrs: 'data-pop="1.06"' })}
     ${card('assets/ch-yg-kingsknight-dpyg-fr.png', 360, 780, 360, -1, 3, { h: 528, attrs: 'data-pop="1.08"' })}${mark}`,
+  // Le classeur à thème, page Le jardin (27/06/2027, 18:00, classeur-jardin-reel.html): the Reel's
+  // own garden-green ground, no icon; Isabela Madrigal enchantée in front of Fragilady and Shaymin.
+  'classeur-jardin': `<svg class="abs" width="1080" height="1920" style="left:0;top:0"><defs><linearGradient id="cljabg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E2418"/><stop offset=".55" stop-color="#131020"/><stop offset="1" stop-color="#102A1C"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#cljabg)"/></svg>
+    ${kick('LE CLASSEUR À THÈME', '#7ED68F')}${big(380, 'Page <span style="color:#F7A8C8">Le jardin</span>', 96)}<div class="abs mut pop" style="left:0;top:640px;width:1080px;text-align:center;font-weight:600;font-size:40px">9 cartes en fleurs, 4 jeux.</div>
+    ${card('assets/ja-pk-fragilady-sv105b-092.png', 120, 840, 330, -9, 2, { h: 454, attrs: 'data-pop="1.06"' })}${card('assets/ja-pk-shaymin-sv10-185.png', 630, 840, 330, 9, 2, { h: 454, attrs: 'data-pop="1.06"' })}
+    ${card('assets/ja-lo-isabela-set12-224.jpg', 360, 780, 360, -1, 3, { h: 502, attrs: 'data-pop="1.08"' })}${mark}`,
   // Le classeur à thème, page La nuit étoilée (08/06/2027, 18:00, classeur-nuit-reel.html): the Reel's
   // own night-blue ground, no icon; La Deuxième Étoile sur la Droite in front of Cresselia and Mickey.
   'classeur-nuit': `<svg class="abs" width="1080" height="1920" style="left:0;top:0"><defs><linearGradient id="clnubg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1036"/><stop offset=".55" stop-color="#131020"/><stop offset="1" stop-color="#0D1233"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#clnubg)"/></svg>
@@ -569,6 +575,21 @@ const HOOKS = {
     <img class="abs pop" src="assets/types-bonhommes-sortie.png" style="left:0;top:820px;width:1080px">${mark}`,
   'typesboites': `${kick('LES TYPES DE COLLECTIONNEURS · À LA MAISON')}${big(360, 'À la maison,<br><span style="color:' + SUN + '">tu es lequel ?</span>', 128)}
     <img class="abs pop" src="assets/types-bonhommes-boites.png" style="left:0;top:820px;width:1080px">${mark}`,
+  // Pub BoostZ, ton classeur (28/06/2027, 18:00, pub-classeur-reel.html): app-wide, brand colours; the
+  // Reel's Peter Pan enchantée in front of Bulbizarre and Yoda, its cote (TCGplayer, 19/12/2026, ECB 18/12).
+  'pub-classeur': `${kick('BOOSTZ · TON CLASSEUR')}${big(330, 'Tu ajoutes une carte,<br><span style="color:' + SUN + '">sa cote apparaît.</span>', 92)}
+    ${card('assets/pcl-pk-me01-133.png', 60, 680, 320, -7, 3, { h: 440, attrs: 'data-pop="1.06"' })}${card('assets/pcl-sw-yoda-ic27-224.png', 700, 680, 320, 7, 3, { h: 447, attrs: 'data-pop="1.06"' })}
+    ${card('assets/pcl-lo-peter-pan-set3-215.jpg', 370, 620, 340, 0, 4, { h: 474, attrs: 'data-pop="1.08"' })}
+    ${price(330, 1150, 420, '47,87 €', SUN, 3, 84)}
+    <div class="abs mut" style="left:0;top:1370px;width:1080px;text-align:center;font-weight:600;font-size:34px">Peter Pan, Fléau des pirates · enchantée</div>
+    <div class="abs" style="left:60px;right:60px;top:1428px;text-align:center;font-family:Exo;font-size:25px;color:rgba(255,255,255,.5)">Cote BoostZ du 19/12/2026, carte anglaise&nbsp;: 51,24&nbsp;$ TCGplayer convertis au taux BCE du&nbsp;18/12</div>${mark}`,
+  // Fonction à la loupe, la wishlist (29/06/2027, 18:00, fonction-wishlist-reel.html): app-wide, the
+  // wishlist's pink; Kida enchantée in front of Mew-ex and Shirahoshi, the pink heart of « Recherche ».
+  'fonction-wishlist': `${kick('BOOSTZ · FONCTION À LA LOUPE · LA WISHLIST')}${big(345, '<span style="white-space:nowrap">La carte qui te manque&nbsp;?</span><br><span style="color:#FF8FB4">Garde-la en vue.</span>', 76)}
+    ${card('assets/pcl-pk-sv035-205.png', 60, 720, 320, -7, 3, { h: 440, attrs: 'data-pop="1.06"' })}${card('assets/ja-op-shirahoshi-eb05-014.jpg', 700, 720, 320, 7, 3, { h: 447, attrs: 'data-pop="1.06"' })}
+    ${card('assets/fwl-lo-kida-set3-206.jpg', 370, 660, 340, 0, 4, { h: 474, attrs: 'data-pop="1.08"' })}
+    ${price(200, 1200, 680, '10 cartes, 30 avec le Pass', '#FF8FB4', 3, 54)}
+    <div class="abs mut" style="left:0;top:1420px;width:1080px;text-align:center;font-weight:600;font-size:34px">dans ta wishlist BoostZ</div>${mark}`,
   // Pub BoostZ, les jeux arrêtés (18/05/2027, 18:00, pub-jeux-arretes-reel.html): the three
   // Warcraft cards of the Reel and their cotes (TCGplayer, 17/12/2026, ECB rate of 16/12).
   'pubjeuxarretes': `${kick('LE JCC WORLD OF WARCRAFT', GAMES.wow[1])}${big(330, 'Arrêté en 2013.<br><span style="color:' + GAMES.wow[1] + '">Toujours dans BoostZ.</span>', 88)}
@@ -674,6 +695,14 @@ const HOOKS = {
   // and the manga version (Bandai's official English image for the SEC, TCGplayer's for the manga, without
   // « SAMPLE »: control 18/12/2026), prices of the Reel (TCGplayer, 17/12/2026:
   // SEC market 4.12 $, manga lowest listing 2 175 $, ECB rate of 17/12).
+  // L'histoire d'une carte, le Dracaufeu 1re édition (26/06/2027, 10:00, histoire-dracaufeu-1ed-reel.html):
+  // the TCGdex scan of the English 1st Edition card and its highest completed PSA 10 sale shown in the Reel
+  // (Fanatics Collect, 20/11/2026, 990 000 $, ECB 20/11), in euros first (control 21/12/2026: the
+  // announced 1 385 274 $ sale, never confirmed as paid, is gone).
+  'histoire-dracaufeu-1ed': `${kick('POKÉMON · L’HISTOIRE D’UNE CARTE', GAMES.pokemon[1])}${big(340, 'Le Dracaufeu<br><span style="color:' + GAMES.pokemon[1] + '">1re édition</span>', 104)}
+    ${card('assets/hdc-dracaufeu-1ed-en.png', 290, 640, 500, -3, 3, { h: 688, attrs: 'data-pop="1.06"' })}
+    ${price(215, 1250, 650, '900 820,80 €', GAMES.pokemon[1], 3, 80)}
+    <div class="abs" style="left:50px;right:50px;top:1470px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.5)">En PSA 10, carte anglaise&nbsp;: 990&nbsp;000&nbsp;$ chez Fanatics Collect le 20/11/2026 (Sports&nbsp;Illustrated, d’après Card&nbsp;Ladder), convertis au taux BCE du&nbsp;jour. Image&nbsp;: TCGdex.</div>`,
   // L'histoire d'une carte, les Carddass Dragon Ball (17/06/2027, 18:00, histoire-carddass-reel.html):
   // Bandai's photos of a Goku prism and of the 1988 vending machine, and its price, 20 yens a card.
   'histoire-carddass': `${kick('DRAGON BALL · L’HISTOIRE D’UNE CARTE', GAMES.dragonball[1])}${big(340, 'Avant les TCG,<br><span style="color:' + GAMES.dragonball[1] + '">les Carddass.</span>', 100)}
@@ -681,6 +710,13 @@ const HOOKS = {
     <div class="abs" data-pop="1.06" style="left:710px;top:640px;width:310px;height:449px;transform:rotate(4deg);overflow:hidden;border:8px solid ${INK};border-radius:24px;box-shadow:14px 14px 0 ${SHADOW};z-index:5;background:#000;box-sizing:content-box"><img src="assets/hcd-dbo-3.jpg" style="position:absolute;left:-121.3px;top:0;width:552.6px;height:449.3px;max-width:none"></div>
     ${price(300, 1260, 480, '1988 · 20 yens', GAMES.dragonball[1], -3, 72)}
     <div class="abs" style="left:90px;right:90px;top:1490px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.5)">Photos&nbsp;: Bandai (Dragon Ball Official Site, 11/11/2021).</div>`,
+  // L'histoire d'une carte, le premier Dark Vador (02/07/2027, 18:00, histoire-vador-sor-reel.html): the leader
+  // SOR 010 (swu-db.com) and its 2025 Showcase P25 n° 73 (TCGplayer), prices of the Reel (TCGplayer market,
+  // English cards, 20/12/2026: 4.67 $ and 184.15 $, ECB rate of 18/12, 0.93423).
+  'histoire-vador-sor': `${kick('STAR WARS UNLIMITED · L’HISTOIRE D’UNE CARTE', GAMES.starwarsunlimited[1])}${big(340, 'Le même Vador.<br><span style="color:' + GAMES.starwarsunlimited[1] + '">Pas le même prix.</span>', 100)}
+    ${card('assets/zm-swu-vador-sor-010-swudb.png', 60, 640, 600, -4, 3, { h: 431, attrs: 'data-pop="1.06"' })}${card('assets/hv-vador-op73-tcgp.jpg', 420, 900, 600, 4, 4, { h: 430, attrs: 'data-pop="1.06"' })}
+    ${price(80, 1130, 300, '4,36 €', INK, -3, 70)}${price(560, 1360, 420, '172,04 €', GAMES.starwarsunlimited[1], 3, 76)}
+    <div class="abs" style="left:90px;right:90px;top:1595px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.5)">Cartes anglaises, prix du marché TCGplayer le 20/12/2026&nbsp;: 4,67&nbsp;$ et 184,15&nbsp;$, convertis au taux BCE du 18/12.</div>`,
   'histoire-shanks-op01': `${kick('ONE PIECE · L’HISTOIRE D’UNE CARTE', GAMES.onepiece[1])}${big(340, 'Même carte, même set.<br><span style="color:' + GAMES.onepiece[1] + '">Pas le même prix.</span>', 84)}
     ${card('assets/hso-shanks-op01-120-off.png', 120, 660, 390, -6, 3, { h: 545, attrs: 'data-pop="1.06"' })}${card('assets/hso-shanks-op01-manga-tcgp.jpg', 570, 680, 390, 6, 4, { h: 545, attrs: 'data-pop="1.06"' })}
     ${price(110, 1300, 380, '3,85 €', INK, -3, 76)}${price(510, 1300, 490, 'dès 2 030,62 €', GAMES.onepiece[1], 3, 62)}
@@ -740,6 +776,30 @@ const HOOKS = {
   'zoom-jinzo': `${kick('ZOOM MYSTÈRE · ÉPISODE 16', GAMES.yugioh[1])}${big(330, 'Tu la trouves<br><span style="color:' + GAMES.yugioh[1] + '">à quelle étape&nbsp;?</span>', 108)}
     <div class="abs pop" style="left:290px;top:630px;width:500px;height:721px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-2deg);background:#000"><img src="assets/zm-ygo-jinzo-sbc1-fr.png" style="position:absolute;left:-176px;top:-896px;width:1549px;height:2257px"></div>
     ${price(250, 1300, 580, 'Étape 1 · Légende', '#F5C93B', 3, 60)}`,
+  // Choisis ton combattant, One Piece (24/06/2027, combattant-couleurs-op-reel.html): the six leaders of the
+  // first starter deck of each colour (ST-01 to ST-04, ST-06, ST-07, TCGplayer English scans), the question.
+  'couleurs-op': `${kick('CHOISIS TA COULEUR · ONE PIECE', GAMES.onepiece[1])}${big(330, 'Six couleurs,<br><span style="color:' + GAMES.onepiece[1] + '">une seule pour toi</span>', 100)}
+    ${['st01-001-luffy', 'st02-001-kid', 'st03-001-crocodile', 'st04-001-kaido', 'st06-001-sakazuki', 'st07-001-linlin'].map((n, i) => card(`assets/cbt-${n}-tcgp.jpg`, 75 + (i % 3) * 320, 640 + Math.floor(i / 3) * 400, 290, [-5, 0, 5][i % 3], 3, { h: 405, attrs: 'data-pop="1.05"' })).join('')}
+    ${price(240, 1430, 600, 'Tu joues laquelle ?', GAMES.onepiece[1], -3, 64)}`,
+  // Fonction à la loupe, le partage (22/06/2027, 18:00, fonction-partage-reel.html): the card and its verso, as
+  // the share image shows them (Génie, Fait le show, Premier Chapitre 209, Ravensburger French scan, and the
+  // app's Lorcana card back), and the line that says what the post is about. No price: the cote is the
+  // member's choice, and the Reel shows it with its source.
+  'partage': `${kick('BOOSTZ · FONCTION À LA LOUPE')}${big(330, 'Ta carte,<br><span style="color:' + VSOFT + '">prête à poster</span>', 108)}
+    ${card('assets/qz-lor-genie-209.jpg', 150, 640, 380, -6, 3, { h: 530, attrs: 'data-pop="1.06"' })}${card('assets/dos-lorcana.svg', 550, 650, 380, 6, 3, { h: 530, attrs: 'data-pop="1.06"' })}
+    ${price(240, 1250, 600, 'Recto et verso', SUN, -3, 76)}${mark}`,
+  // Zoom mystère n° 19 (Star Wars Unlimited, 25/06/2027, 18:00, zoom-mystere-faucon-reel.html): the Légende
+  // step of the Reel, same scan, zoom (3.6) and point (.85, .285), on a 500 px frame (inner 484 x 674); the
+  // red laser bolts and the stars only, no name, no cost, no text of the card.
+  'zoom-faucon': `${kick('ZOOM MYSTÈRE · ÉPISODE 19', GAMES.starwarsunlimited[1])}${big(330, 'Tu la trouves<br><span style="color:' + GAMES.starwarsunlimited[1] + '">à quelle étape&nbsp;?</span>', 108)}
+    <div class="abs pop" style="left:290px;top:630px;width:500px;height:690px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-2deg);background:#000"><img src="assets/zm-swu-faucon-sor-455-swudb.png" style="position:absolute;left:-1239px;top:-355px;width:1742px;height:2426px"></div>
+    ${price(250, 1270, 580, 'Étape 1 · Légende', '#F5C93B', 3, 60)}`,
+  // Zoom mystère n° 20 (One Piece, 04/07/2027, 18:00, zoom-mystere-luffy-manga-reel.html): the Légende step of
+  // the Reel, same scan (TCGplayer, 600 x 838), zoom (2.6) and point (.88, .42), on a 500 px frame (inner
+  // 484 x 676); the fur cuff and the fist only, no name, no cost, no power, no text of the card.
+  'zoom-luffy-manga': `${kick('ZOOM MYSTÈRE · ÉPISODE 20', GAMES.onepiece[1])}${big(330, 'Tu la trouves<br><span style="color:' + GAMES.onepiece[1] + '">à quelle étape&nbsp;?</span>', 108)}
+    <div class="abs pop" style="left:290px;top:630px;width:500px;height:692px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-2deg);background:#000"><img src="assets/luffy-manga-tcgp.jpg" style="position:absolute;left:-774px;top:-400px;width:1258px;height:1758px"></div>
+    ${price(250, 1270, 580, 'Étape 1 · Légende', '#F5C93B', 3, 60)}`,
   // Zoom mystère n° 18 (Lorcana, 11/06/2027, 18:00, zoom-mystere-iconique-reel.html): the Légende step of
   // the Reel, same scan, zoom (4.0) and point (.82, .1), on a 500 px frame (inner 484 x 675); the swirls
   // of the night sky and the edge of the bouquet only, no name, no cost, no text of the card.

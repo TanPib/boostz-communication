@@ -16,8 +16,20 @@ ALL = 'PLMOYDSW'
 # Games and photo credits of the posts already scheduled, by publication date.
 # Add an entry for every new post.
 POSTS = {  # date: (IPs, photo credit or '')
+ '2027-06-24': ('O', 'Images des cartes : visuels officiels Bandai via TCGplayer (éditions anglaises), dont trois marqués SAMPLE par Bandai.'),
+ '2027-06-30-2': ('M', 'Images des cartes : Scryfall (éditions anglaises).'),
+ '2027-07-01': (ALL, ''),
+ '2027-07-02-2': ('S', 'Images des cartes : swu-db.com et TCGplayer (éditions anglaises).'),
+ '2027-07-04-2': ('O', 'Image de la carte : TCGplayer (édition anglaise, visuel officiel Bandai).'),
+ '2027-06-22-2': ('PLM', "Écrans dessinés d'après l'appli BoostZ. Images des cartes : Ravensburger (Lorcana), TCGdex (Pokémon) et Scryfall (Magic), éditions françaises."),
+ '2027-06-23-2': (ALL, 'Photos des produits : TCGplayer (éditions anglaises).'),
+ '2027-06-25-2': ('S', 'Image de la carte : swu-db.com (édition anglaise).'),
  '2027-06-03': ('L', 'Images des cartes : Ravensburger (éditions françaises).'),
  '2027-06-03-2': ('PML', "Écrans dessinés d'après l'appli BoostZ. Images des cartes : TCGdex (Pokémon), Scryfall (Magic) et Ravensburger (Lorcana), éditions françaises."),
+ '2027-06-26': ('P', 'Images des cartes : TCGdex (éditions anglaise et française).'),
+ '2027-06-28-2': ('PLMSOY', "Images des cartes : TCGdex (Pokémon), Ravensburger (Lorcana), Scryfall (Magic) et starwarsunlimited.com (Star Wars Unlimited), éditions françaises. Captures de l'appli BoostZ."),
+ '2027-06-29-2': ('PLO', "Images des cartes : TCGdex (Pokémon) et Ravensburger (Lorcana), éditions françaises ; visuels officiels Bandai (One Piece). Capture de l'appli BoostZ."),
+ '2027-06-27-2': ('PLMO', "Images des cartes : TCGdex (Pokémon), Ravensburger (Lorcana) et Scryfall (Magic), éditions françaises ; scan de Card Cavern Trading Cards (One Piece, édition anglaise). Le Hobbit : ™ Middle-earth Enterprises."),
  '2027-06-08-2': ('PMLY', "Images des cartes : TCGdex (Pokémon), Ravensburger (Lorcana), Scryfall (Magic) et Yugipedia (Yu-Gi-Oh!), éditions françaises. Yue, l'esprit de la Lune (Avatar, le dernier maître de l'air) : ™ & © Viacom."),
  '2027-06-09-2': (ALL, ''),
  '2027-06-16-2': ('P', 'Photos des cartes : PriceCharting (éditions anglaises).'),

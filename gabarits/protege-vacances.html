@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ tes cartes en vacances</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-07-01';
+// Protège ta collection, summer holidays (thu. 01/07/2027, 10:00): heat, sand, humidity, the car in
+// the sun. Copied from protege-scelles.html (28/05/2027, the redesigned type 18: drawings in our
+// style, no product photo, no brand recommended). Sources, saved on 21/12/2026 with the Page workflow:
+// - TCS (Touring Club Suisse), « Dangers d'un habitacle surchauffé », test made at the EMPA
+//   (Dübendorf) under UV projectors, document of 25/06/2015 (donnees/pages/prodf-tcs-piege-chaleur.pdf):
+//   25 °C outside, after 60 minutes in the sun: 77 °C on the dashboard and up to 43 °C in the cabin;
+//   with a windscreen sunshade: 39 °C on the dashboard and 32 °C in the cabin; all windows open 3 cm:
+//   only 2 °C less over 30 minutes; the roof peaks after 20 minutes (60 °C after 10 min, 80 °C after
+//   60 min on the black car).
+// - Geeky Domain, « The Ultimate Guide to TCG Storage & Card Protection (2026) », 02/05/2026
+//   (donnees/pages/prodf-geeky-ultimate.html): humidity swings make the card stock move while the foil
+//   doesn't, so the card curls (the « Pringle » effect); stable humidity, roughly 40-50 %, silica gel
+//   desiccant packets in storage boxes; « never leave a deck in a hot car », « a summer trunk gets hot
+//   enough to warp sleeves and Pringle foils permanently »; a double sleeve (inner one upside down)
+//   is « effectively dust- and splash-proof ».
+// - Geeky Domain, « The Best Card Storage Conditions: Heat, Humidity & UV », 03/09/2026
+//   (donnees/pages/prodf-geeky-conditions.html): after the NEDCC, the rate of chemical deterioration
+//   of paper « roughly doubles with every 10 °F » (5.6 °C) increase; mold risk above about 60-65 %
+//   humidity (AMNH; the EPA says under 60 %); a car dashboard or a sunny windowsill adds UV fading on
+//   top of the heat; a silica gel pack inside a closed box buffers day-to-day swings.
+// The beach advice (the closed box in the bag) is ours and the slide says so; the double sleeve is
+// Geeky Domain's (dust and splashes, not « sand-proof »).
+const C = SUN;
+const tip = (y, h, text, fill, r = 1, size = 34) => st(70, y, 940, h, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 46px;font-size:${size}px;line-height:1.3;color:${DARK}">${text}</div>`, { fill, r, z: 3 });
+const shield = (x, y, s, fill, r = 0) => `<svg class="abs" width="${s}" height="${s * 1.12}" viewBox="0 0 100 112" style="left:${x}px;top:${y}px;overflow:visible;transform:rotate(${r}deg);filter:drop-shadow(12px 12px 0 ${SHADOW});z-index:8">
+  <path d="M50 5 L90 19 L90 52 Q90 86 50 106 Q10 86 10 52 L10 19 Z" fill="${fill}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M50 16 L80 26.5 L80 52 Q80 78 50 94 Z" fill="#fff" opacity=".22"/>
+  <path d="M31 55 L45 69 L71 41" fill="none" stroke="${DARK}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const cross = (x, y, s) => `<svg class="abs" width="${s}" height="${s}" style="left:${x}px;top:${y}px;z-index:9;overflow:visible;filter:drop-shadow(6px 6px 0 ${SHADOW})"><path d="M10 10 L${s - 10} ${s - 10} M${s - 10} 10 L10 ${s - 10}" stroke="${INK}" stroke-width="22" stroke-linecap="round"/><path d="M10 10 L${s - 10} ${s - 10} M${s - 10} 10 L10 ${s - 10}" stroke="#F2545B" stroke-width="12" stroke-linecap="round"/></svg>`;
+const check = (x, y, s) => `<svg class="abs" width="${s}" height="${s}" style="left:${x}px;top:${y}px;z-index:9;overflow:visible;filter:drop-shadow(6px 6px 0 ${SHADOW})"><path d="M12 ${s * .55} L${s * .4} ${s - 14} L${s - 10} 14" fill="none" stroke="${INK}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 ${s * .55} L${s * .4} ${s - 14} L${s - 10} 14" fill="none" stroke="${DONE}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const sun = (x, y, s, z = 5) => `<svg class="abs" width="${s}" height="${s}" viewBox="0 0 100 100" style="left:${x}px;top:${y}px;z-index:${z};overflow:visible;filter:drop-shadow(8px 8px 0 ${SHADOW})">${Array.from({ length: 8 }, (_, i) => `<rect x="45" y="2" width="10" height="20" rx="5" fill="${SUN}" stroke="${INK}" stroke-width="3" transform="rotate(${i * 45} 50 50)"/>`).join('')}<circle cx="50" cy="50" r="24" fill="${SUN}" stroke="${INK}" stroke-width="5"/></svg>`;
+// A car seen from the side, drawn flat (no brand, no model).
+const car = (x, y, w, fill = '#3B2F5C', z = 4) => `<svg class="abs" width="${w}" height="${w * .5}" viewBox="0 0 200 100" style="left:${x}px;top:${y}px;z-index:${z};overflow:visible;filter:drop-shadow(12px 12px 0 ${SHADOW})">
+  <path d="M14 70 L14 56 Q14 48 24 46 L52 42 L74 20 Q80 14 90 14 L134 14 Q144 14 150 22 L168 44 L184 48 Q192 50 192 58 L192 70 Z" fill="${fill}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M60 44 L80 24 Q84 21 90 21 L108 21 L108 44 Z M116 21 L132 21 Q138 21 142 26 L158 44 L116 44 Z" fill="#9FD8F5" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="52" cy="72" r="16" fill="#2A2238" stroke="${INK}" stroke-width="5"/><circle cx="52" cy="72" r="6" fill="${INK}"/>
+  <circle cx="156" cy="72" r="16" fill="#2A2238" stroke="${INK}" stroke-width="5"/><circle cx="156" cy="72" r="6" fill="${INK}"/></svg>`;
+// A thermometer with its reading.
+const thermo = (x, y, h, level, fill, z = 6) => `<svg class="abs" width="${h * .36}" height="${h}" viewBox="0 0 36 100" style="left:${x}px;top:${y}px;z-index:${z};overflow:visible;filter:drop-shadow(8px 8px 0 ${SHADOW})">
+  <rect x="11" y="4" width="14" height="74" rx="7" fill="#1D1730" stroke="${INK}" stroke-width="3.5"/><circle cx="18" cy="84" r="13" fill="${fill}" stroke="${INK}" stroke-width="3.5"/>
+  <rect x="14.5" y="${78 - 70 * level}" width="7" height="${70 * level + 6}" rx="3.5" fill="${fill}"/></svg>`;
+// A deck box, closed, with a game emblem.
+const deckbox = (x, y, w, fill, game, r = 0, z = 5) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${w * 1.25}px;transform:rotate(${r}deg);z-index:${z}">
+  <div class="abs" style="left:0;top:0;width:100%;height:100%;border:6px solid ${INK};border-radius:${w * .1}px;background:${fill};box-shadow:12px 12px 0 ${SHADOW}"></div>
+  <div class="abs" style="left:0;top:${w * .28}px;width:100%;height:6px;background:${INK};opacity:.8"></div>
+  <div class="abs" style="left:0;top:${w * .5}px;width:100%;display:flex;justify-content:center">${emblemDisc(game, w * .44)}</div></div>`;
+// A silica gel sachet.
+const sachet = (x, y, w, r = 0, z = 6) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${w * .72}px;transform:rotate(${r}deg);z-index:${z};border:6px dashed ${INK};border-radius:14px;background:#EDEBF5;box-shadow:10px 10px 0 ${SHADOW};display:flex;flex-direction:column;align-items:center;justify-content:center">
+  <div class="lab" style="font-size:${w * .13}px;letter-spacing:3px;color:${DARK}">SILICE</div><div style="display:flex;gap:6px;margin-top:6px">${[0, 1, 2, 3].map(() => `<div style="width:${w * .07}px;height:${w * .07}px;border-radius:50%;background:#9FD8F5;border:2px solid ${DARK}"></div>`).join('')}</div></div>`;
+// A card back that curls (the « Pringle » effect): the app's card back, bent with a perspective.
+const curled = (game, x, y, w, r = 0, z = 4) => { const h = w * 1.4, b = w * .16;
+  const d = `M4 ${b} Q${w / 2} -${b * .4} ${w - 4} ${b} L${w - 4} ${h - 4} Q${w / 2} ${h - b * 1.4} 4 ${h - 4} Z`;
+  return `<svg class="abs" width="${w}" height="${h}" style="left:${x}px;top:${y}px;z-index:${z};overflow:visible;transform:rotate(${r}deg);filter:drop-shadow(12px 12px 0 ${SHADOW})">
+  <defs><clipPath id="cu-${game}"><path d="${d}"/></clipPath><linearGradient id="cs-${game}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient></defs>
+  <g clip-path="url(#cu-${game})"><image href="assets/dos-${game}.svg" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none"/><rect width="${w}" height="${h}" fill="url(#cs-${game})"/></g>
+  <path d="${d}" fill="none" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/></svg>`; };
+const big = (x, y, v, unit, label, color, size = 120) => `<div class="abs" style="left:${x}px;top:${y}px;z-index:5"><div class="h" style="font-size:${size}px;line-height:1;color:${color};white-space:nowrap">${v}<span style="font-size:${size / 2}px;margin-left:8px">${unit}</span></div><div class="ui mut" style="font-size:30px;margin-top:8px;line-height:1.25">${label}</div></div>`;
+const TCS = 'Source&nbsp;: TCS (Touring Club Suisse), test «&nbsp;Dangers d’un habitacle surchauffé&nbsp;» fait à l’EMPA, document du 25/06/2015&nbsp;: 25&nbsp;°C dehors, 60&nbsp;minutes au soleil, lu le 21/12/2026. Dessins&nbsp;: BoostZ.';
+const GEEKY = 'Sources&nbsp;: Geeky Domain, guide du rangement des cartes du 02/05/2026 (40 à 50&nbsp;%, le repère courant des collectionneurs) et guide chaleur et humidité du 03/09/2026 (la moisissure, d’après l’AMNH et l’EPA), lus le 21/12/2026. Dessins&nbsp;: BoostZ.';
+carousel([
+  ['1-couverture', `${track(0, 1150, .3)}${head('PROTÈGE TA COLLECTION', 'all')}
+    ${sun(770, 170, 200, 3)}
+    ${deckbox(170, 330, 200, '#3B2F5C', 'pokemon', -8)}${deckbox(420, 300, 200, '#2C4C5C', 'onepiece', 3)}${deckbox(670, 360, 200, '#4A3A6E', 'lorcana', 9)}
+    ${shield(450, 520, 170, SUN, -4)}
+    <div class="abs h" style="left:0;top:770px;width:1080px;text-align:center;font-size:100px">Tes cartes<br>partent en vacances&nbsp;?</div>
+    <div class="abs h" style="left:0;top:1010px;width:1080px;text-align:center;font-size:56px;color:${SUN}">Chaleur, sable, humidité</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ['2-la-voiture', `${track(1, 1198, .03)}${head('1 · LA VOITURE AU SOLEIL', 'all')}
+    <div class="abs h" style="left:70px;top:170px;font-size:96px">Garée au soleil,<br><span style="color:${SUN}">c’est un four.</span></div>
+    ${sun(850, 330, 150)}${car(80, 420, 560)}${thermo(730, 470, 250, .92, '#F2545B')}
+    ${big(80, 780, '77', '°C', 'sur la planche de bord', '#F2545B')}
+    ${big(560, 780, '43', '°C', 'dans l’habitacle', SUN)}
+    ${tip(1010, 120, 'Mesuré à 25&nbsp;°C dehors, après 1&nbsp;h de soleil.', SUN, -1, 36)}
+    ${src(TCS)}`],
+  ['3-pare-soleil', `${track(2, 1198, .03)}${head('2 · NI LE TABLEAU DE BORD, NI LE COFFRE', 'all')}
+    <div class="abs h" style="left:70px;top:170px;font-size:96px">Même à l’ombre<br><span style="color:${PINK}">du pare-soleil.</span></div>
+    ${big(80, 450, '32', '°C', 'dans l’habitacle avec un<br>pare-soleil, après une heure', BLUE)}
+    ${big(580, 450, '−2', '°C', 'en 30&nbsp;min, les vitres<br>entrouvertes de 3&nbsp;cm', PINK)}
+    ${tip(790, 340, 'Dans un coffre l’été, il fait assez chaud pour déformer les pochettes et faire gondoler les cartes brillantes pour de bon. Ne laisse jamais un deck dans la voiture&nbsp;: il part avec toi.', PINK, 1, 35)}
+    ${src('Source&nbsp;: TCS, test «&nbsp;Dangers d’un habitacle surchauffé&nbsp;» (EMPA, 25/06/2015&nbsp;: 25&nbsp;°C dehors, 1&nbsp;h au soleil). Le coffre&nbsp;: Geeky Domain, guide du 02/05/2026. Lus le 21/12/2026.')}`],
+  ['4-la-chaleur', `${track(3, 1198, .03)}${head('3 · LE SOLEIL ET LA CHALEUR', 'all')}
+    <div class="abs h" style="left:70px;top:170px;font-size:96px">À l’ombre,<br><span style="color:${SUN}">dans le sac.</span></div>
+    ${sun(110, 440, 230)}${back('magic', 470, 440, 200, -6, 4)}${cross(620, 410, 110)}${back('yugioh', 760, 470, 200, 7, 4)}
+    ${tip(810, 160, 'Plus il fait chaud, plus le papier vieillit vite.', SUN, -1, 36)}
+    ${tip(1000, 160, 'Au soleil direct, les UV font en plus<br>passer les couleurs.', VSOFT, 1, 34)}
+    ${src('Source&nbsp;: Geeky Domain, guide chaleur et humidité du 03/09/2026&nbsp;: d’après le NEDCC, la dégradation chimique du papier double à peu près tous les 5,6&nbsp;°C (10&nbsp;°F) de plus. Lu le 21/12/2026.')}`],
+  ['5-l-humidite', `${track(4, 1198, .03)}${head('4 · L’HUMIDITÉ', 'all')}
+    <div class="abs h" style="left:70px;top:170px;font-size:96px">L’air humide<br><span style="color:${BLUE}">fait gondoler.</span></div>
+    ${curled('pokemon', 120, 430, 230, -4)}${deckbox(480, 470, 190, '#2C4C5C', 'dragonball', 4)}${sachet(720, 560, 230, -6)}
+    <div class="abs ui" style="left:70px;top:790px;width:380px;text-align:center;font-size:30px;line-height:1.2;color:${PINK}">Le carton boit l’eau,<br>pas la couche brillante</div>
+    <div class="abs ui" style="left:480px;top:790px;width:530px;text-align:center;font-size:30px;line-height:1.2;color:${DONE}">Un sachet de silice<br>dans la boîte fermée</div>
+    ${tip(930, 230, 'Vise une humidité stable, autour de 40 à 50&nbsp;%. Au-dessus de 60&nbsp;% environ, la moisissure peut&nbsp;s’installer.', BLUE, -1, 34)}
+    ${src(GEEKY)}`],
+  ['6-la-plage', `${track(5, 1198, .03)}${head('5 · LA PLAGE', 'all')}
+    <div class="abs h" style="left:70px;top:170px;font-size:96px">Le sable<br><span style="color:${SUN}">reste dehors.</span></div>
+    ${deckbox(150, 450, 210, '#4A3A6E', 'starwarsunlimited', -5)}${check(330, 420, 100)}
+    <div class="abs" style="left:560px;top:430px;width:200px;height:280px;z-index:4">${back('wow', 0, 0, 200, 0, 4)}</div>
+    <div class="abs" style="left:590px;top:400px;width:224px;height:316px;border:6px dashed ${VSOFT};border-radius:20px;background:rgba(196,181,253,.12);z-index:5;transform:rotate(180deg)"></div>
+    <div class="abs" style="left:540px;top:380px;width:260px;height:356px;border:6px solid ${DONE};border-radius:22px;background:rgba(95,211,163,.08);z-index:6"></div>
+    <div class="abs ui" style="left:70px;top:790px;width:460px;text-align:center;font-size:30px;line-height:1.2;color:${DONE}">Dans leur boîte fermée,<br>au fond du sac</div>
+    <div class="abs ui" style="left:500px;top:790px;width:520px;text-align:center;font-size:30px;line-height:1.2;color:${VSOFT}">Pour jouer dehors&nbsp;: deux<br>pochettes, l’une à l’envers</div>
+    ${tip(950, 220, 'La double pochette, la première ouverte en bas, arrête la poussière et les éclaboussures. Et les mains propres avant de toucher une carte.', SUN, 1, 33)}
+    ${src('Source&nbsp;: Geeky Domain, guide du rangement des cartes du 02/05/2026 (la double pochette), lu le 21/12/2026. La boîte au fond du sac et les mains propres&nbsp;: nos conseils. Dessins&nbsp;: BoostZ.')}`],
+  ['7-la-check-list', `${track(6, 1180, .03)}${head('6 · TA CHECK-LIST', 'all')}
+    <div class="abs h" style="left:70px;top:170px;font-size:96px">Avant<br><span style="color:${DONE}">de partir.</span></div>
+    ${[['Les cartes en pochette, en boîte fermée', DONE], ['Un sachet de silice dans la boîte', DONE], ['Jamais dans la voiture garée au soleil', PINK], ['Toujours à l’ombre, jamais au soleil direct', SUN], ['Les mains propres, loin du sable et de l’eau', BLUE]].map(([t, c], i) => st(70, 420 + i * 150, 940, 120, `<div style="display:flex;align-items:center;gap:26px;height:100%;padding:0 34px"><div style="width:46px;height:46px;border-radius:12px;border:5px solid ${INK};background:${c};flex:none"></div><div class="ui" style="font-size:35px;line-height:1.2">${t}</div></div>`, { r: [-1, 1, -1, 1, -1][i], z: 3 })).join('')}
+    ${src('Sources&nbsp;: Geeky Domain (guides du 02/05 et du 03/09/2026), TCS (test du 25/06/2015), lus le 21/12/2026.')}`],
+  ['8-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [120, 1090, 70, 4], [910, 1070, 80, -6]])}${track(7, 1290, .25)}${head('PROTÈGE TA COLLECTION', 'all')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:96px">Et ta collection BoostZ<br><span style="color:${SUN}">part avec toi.</span></div>
+    ${deckbox(440, 450, 200, '#3B2F5C', 'magic', -3)}
+    ${closing(800)}`],
+]);
+</script></body></html>
