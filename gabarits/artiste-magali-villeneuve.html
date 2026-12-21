@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ zoom Magali Villeneuve</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Zoom sur un artiste" (type 23), Magic, fri. 09/07/2027 (10:00): Magali Villeneuve, the French
+// illustrator of Magic (copied from artiste-ken-sugimori.html, the latest episode produced).
+// Replaces the planned Seb McKinnon (21/12/2026): in 2022 he publicly supported the Canadian « Freedom
+// Convoy » rally against the vaccine mandates, which drew criticism (MTG Wiki « Seb McKinnon », its
+// « Controversy » section and its sources), and Wizards has printed no new art of his since Dominaria
+// United (2022). A brand post celebrating him is a risk TanPib should choose himself: said in the note.
+// Facts checked on 21/12/2026 (WebSearch; Wikipedia and Commons answer 429 to the Page workflow):
+//  - English Wikipedia, « Magali Villeneuve »: French illustrator and fantasy artist, born in Bordeaux,
+//    self-taught; author of « La Dernière Terre », a dark fantasy series. Her birth year differs between
+//    sources (1980 on Wikipedia, 18/03/1981 on Bédéthèque): left out.
+//  - Japan Expo Paris 2025, guest page: professional illustrator and concept artist since 2006.
+//  - Bédéthèque (author page 61306): born in Bordeaux, self-taught, first book covers for small publishers,
+//    illustration as a profession from 2006.
+//  - Penguin Random House / MGG interview: book covers first, then card games for Fantasy Flight Games
+//    (The Lord of the Rings: The Card Game), then Magic; MGG: known for her Chandra, Narset, Liliana, Serra.
+//  - Scryfall, search a:"Magali Villeneuve" unique=art (donnees/pages/villeneuve-scryfall-art*.json, read
+//    on 21/12/2026): 258 illustrations, 212 of them on playable cards (33 art-series cards, 7 emblems and
+//    6 tokens set apart), the first on Vigiles de Mélétis / Guardians of Meletis (Theros, 27/09/2013).
+//  - Secret Lair « Artist Series: Magali Villeneuve »: SLD 473 to 476 (Mother of Runes, Death's Shadow,
+//    Elvish Mystic, Forest), April 2022 Superdrop (Wizards, 06/04/2022; MTG Wiki: 11/04/2022).
+// Prices: the BoostZ database (CardPrice, language '' = Cardmarket all languages, via Scryfall), read on
+// 21/12/2026 (records of 20/12): Ragavan MUL 21 37.69 € (TCGplayer 37.50 €), Narset transcendante DTK 225
+// 5.91 €, Chandra KLD 110 2.12 €. Her highest cote in the app is Aragorn et Arwen, époux (LTR 394, 50.81 €
+// on Cardmarket but 18.41 € on TCGplayer, an outlier, and a Lord of the Rings card): left out, so the slide
+// never says « la plus chère » (QC 21/12: the title « La plus célèbre n’est pas la plus chère » became
+// « Trois cartes, trois cotes. »: « la plus célèbre » had no source; French set names Horizons du Modern
+// and Légendes du Multivers, as on Wizards' French pages). Serra (MH1 26), Liliana (M21 282) and the Secret Lair cards are not in the
+// app's catalogue: no cote for them.
+// Scans: Scryfall, English cards (745 x 1040 PNG; the French scans are low-resolution). No free-licence
+// photo of her found on Wikimedia Commons: no portrait.
+window.PUB = '2027-07-09';
+const G = 'magic', GC = GAMES[G][1], SUB = 'Zoom sur un artiste';
+const IMG = {
+  chandra: 'assets/mv-chandra-kld110.png', narset: 'assets/mv-narset-dtk225.png', liliana: 'assets/mv-liliana-m21-282.png',
+  serra: 'assets/mv-serra-mh1-26.png', ragavan: 'assets/mv-ragavan-mul21.png', meletis: 'assets/mv-guardians-ths217.png',
+  mother: 'assets/mv-mother-sld473.png', shadow: 'assets/mv-shadow-sld474.png', mystic: 'assets/mv-mystic-sld475.png', forest: 'assets/mv-forest-sld476.png',
+};
+const CRED = 'Scans&nbsp;: Scryfall (cartes anglaises). Magic: The Gathering ©&nbsp;Wizards of the Coast.';
+const ccard = (img, x, y, w, r, z) => card(img, x, y, w, r, z, { h: Math.round(w * 1040 / 745) });
+const cap = (x, w, y, html, fs = 23) => `<div class="abs mut" style="left:${x}px;width:${w}px;top:${y}px;font-weight:600;font-size:${fs}px;line-height:1.25;text-align:center">${html}</div>`;
+// One row of the price slide: the card, its French name, its set, its cote.
+const row = (y, img, name, set, v) => `${ccard(img, 90, y, 150, -3, 3)}
+  <div class="abs" style="left:290px;top:${y + 18}px;width:720px">
+    <div class="ui" style="font-size:36px;white-space:nowrap">${name}</div><div class="mut" style="font-weight:600;font-size:24px;margin-top:2px;white-space:nowrap">${set}</div>
+    <div class="h" style="font-size:54px;color:${GC};margin-top:12px;white-space:nowrap">${eur(v)}</div></div>`;
+carousel([
+  ['1-couverture', `${ghosts([[80, 1010, 70, -6], [930, 1010, 70, 8]])}${track(0, 1180, .4)}${head('ZOOM SUR UN ARTISTE', G, 'Magali Villeneuve')}
+    ${ccard(IMG.chandra, 90, 240, 290, -9, 2)}${ccard(IMG.serra, 700, 240, 290, 9, 2)}${ccard(IMG.liliana, 380, 196, 320, 0, 3)}
+    <div class="abs h" style="left:0;top:680px;width:1080px;text-align:center;font-size:70px">Magali Villeneuve,<br><span style="color:${GC}">l’illustratrice française<br>de Magic.</span></div>
+    <div class="abs mut" style="left:0;top:935px;width:1080px;text-align:center;font-weight:600;font-size:34px">Plus de 200 illustrations de cartes depuis 2013.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ['2-qui', `${ghosts([[960, 1030, 60, 8]])}${track(1, 1180, .12)}${head('QUI EST-CE ?', G, SUB)}
+    <div class="abs h" style="left:70px;top:186px;font-size:76px">De Bordeaux<br><span style="color:${GC}">à Magic.</span></div>
+    <div class="abs ui" style="left:70px;top:400px;width:560px;font-size:34px;line-height:1.4">Née à Bordeaux, autodidacte, elle est illustratrice professionnelle depuis 2006&nbsp;: couvertures de livres, jeux de cartes, puis Magic.</div>
+    ${ccard(IMG.meletis, 690, 380, 300, 5, 3)}
+    ${cap(660, 360, 835, 'Sa première carte Magic&nbsp;:<br>Vigiles de Mélétis, Theros, 2013')}
+    ${st(70, 920, 940, 220, `<div style="padding:34px 46px;color:${DARK}"><div class="lab" style="font-size:22px;letter-spacing:3px">LE SAVAIS-TU&nbsp;?</div><div class="ui" style="font-size:33px;line-height:1.35;margin-top:14px">Elle écrit aussi des romans&nbsp;:<br><i>La Dernière Terre</i>, une saga de dark fantasy.</div></div>`, { fill: GC, r: -1.5, z: 4 })}
+    ${src('Sources&nbsp;: Bédéthèque, Wikipédia en anglais et Japan Expo Paris (2025), relevés le 21/12/2026&nbsp;; première carte d’après Scryfall. Aucune photo d’elle sous licence libre sur Wikimedia Commons, donc pas de portrait. ' + CRED)}`],
+  ['3-heroines', `${track(2, 1215, .1)}${head('SES HÉROÏNES', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:80px">Chandra, Narset,<br><span style="color:${GC}">Liliana, Serra.</span></div>
+    <div class="abs ui" style="left:70px;top:375px;width:940px;font-size:33px;line-height:1.35">Parmi ses cartes les plus connues&nbsp;: ses planeswalkers.</div>
+    ${ccard(IMG.chandra, 62, 560, 228, -4, 3)}${ccard(IMG.narset, 302, 540, 228, -1, 4)}${ccard(IMG.liliana, 542, 540, 228, 1, 4)}${ccard(IMG.serra, 782, 560, 228, 4, 3)}
+    ${cap(58, 236, 900, 'Chandra,<br>torche de la défiance<br>Kaladesh, 2016', 20)}${cap(298, 236, 900, 'Narset<br>transcendante<br>Dragons de Tarkir, 2015', 20)}${cap(538, 236, 900, 'Liliana,<br>éveilleuse des morts<br>Édition de base 2021', 20)}${cap(762, 268, 900, 'Serra<br>la bienveillante<br>Horizons du Modern, 2019', 20)}
+    ${src('Noms des cartes françaises, d’après Scryfall. Ses Chandra, Narset, Liliana et Serra&nbsp;: interview de MGG (Millenium). ' + CRED)}`],
+  ['4-secret-lair', `${track(3, 1060, .1)}${head('UN SECRET LAIR À SON NOM', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:80px">En 2022,<br><span style="color:${GC}">sa propre série.</span></div>
+    <div class="abs ui" style="left:70px;top:375px;width:940px;font-size:33px;line-height:1.35">Wizards lui consacre un Secret Lair «&nbsp;Artist Series&nbsp;»&nbsp;: quatre cartes, quatre illustrations inédites.</div>
+    ${ccard(IMG.mother, 62, 520, 228, -4, 3)}${ccard(IMG.shadow, 302, 500, 228, -1, 4)}${ccard(IMG.mystic, 542, 500, 228, 1, 4)}${ccard(IMG.forest, 782, 520, 228, 4, 3)}
+    ${cap(46, 260, 860, 'Mère des runes')}${cap(286, 260, 860, 'Ombre de la mort')}${cap(526, 260, 860, 'Mystique elfe')}${cap(766, 260, 860, 'Forêt')}
+    ${src('Secret Lair «&nbsp;Artist Series: Magali Villeneuve&nbsp;», cartes 473 à 476, Superdrop d’avril 2022 (Wizards of the Coast, annonce du 06/04/2022). Cartes en anglais seulement, noms français d’après Scryfall. ' + CRED)}`],
+  ['5-cote', `${track(4, 1215, .1)}${head('LEUR COTE', G, SUB)}
+    <div class="abs h" style="left:70px;top:160px;font-size:76px">Trois cartes,<br><span style="color:${GC}">trois cotes.</span></div>
+    ${row(380, IMG.ragavan, 'Ragavan, habile chapardeur', 'Légendes du Multivers, 2023, n°&nbsp;21', 37.69)}
+    ${row(630, IMG.narset, 'Narset transcendante', 'Dragons de Tarkir, 2015, n°&nbsp;225', 5.91)}
+    ${row(880, IMG.chandra, 'Chandra, torche de la défiance', 'Kaladesh, 2016, n°&nbsp;110', 2.12)}
+    ${src('Cotes de l’appli BoostZ, Cardmarket toutes langues, relevé du 20/12/2026, non gradées. Scans&nbsp;: Scryfall, cartes anglaises, pas les exemplaires cotés. Magic: The Gathering ©&nbsp;Wizards of the Coast.')}`],
+  ['6-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(5, 1200, .6)}${head('SUR BOOSTZ', G, SUB)}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:90px">Tu as une carte<br><span style="color:${GC}">de Magali Villeneuve&nbsp;?</span></div>
+    ${back(G, 330, 470, 180, -8, 2)}${back(G, 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>

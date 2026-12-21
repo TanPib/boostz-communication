@@ -79,12 +79,24 @@ const HOOKS = {
     ${kick('LE CLASSEUR À THÈME', '#BFD3E6')}${big(380, 'Page <span style="color:#BFD3E6">Les chevaliers</span>', 104)}<div class="abs mut pop" style="left:0;top:640px;width:1080px;text-align:center;font-weight:600;font-size:40px">9 cartes en armure, 4 jeux.</div>
     ${card('assets/ch-mg-chevaliere-grace-dom-23.png', 120, 840, 330, -9, 2, { h: 461, attrs: 'data-pop="1.06"' })}${card('assets/ch-lo-arthur-jouteur-set14-193.jpg', 630, 840, 330, 9, 2, { h: 460, attrs: 'data-pop="1.06"' })}
     ${card('assets/ch-yg-kingsknight-dpyg-fr.png', 360, 780, 360, -1, 3, { h: 528, attrs: 'data-pop="1.08"' })}${mark}`,
+  // Le classeur à thème, page La plage (08/07/2027, 10:00, classeur-plage-reel.html): the Reel's
+  // own sea-and-sand ground, no icon; Nani on her board in front of the Plage de Surf and Lilo.
+  'classeur-plage': `<svg class="abs" width="1080" height="1920" style="left:0;top:0"><defs><linearGradient id="clplbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0C2230"/><stop offset=".55" stop-color="#131020"/><stop offset="1" stop-color="#2A1F10"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#clplbg)"/></svg>
+    ${kick('LE CLASSEUR À THÈME', '#5FD0E8')}${big(380, 'Page <span style="color:#FFD36B">La plage</span>', 96)}<div class="abs mut pop" style="left:0;top:640px;width:1080px;text-align:center;font-weight:600;font-size:40px">9 cartes de sable et de vagues, 3 jeux.</div>
+    ${card('assets/hpl-pk-plage-surf-me01-129.png', 120, 840, 330, -9, 2, { h: 454, attrs: 'data-pop="1.06"' })}${card('assets/hpl-lo-lilo-evasion-set6-2.jpg', 630, 840, 330, 9, 2, { h: 460, attrs: 'data-pop="1.06"' })}
+    ${card('assets/hpl-lo-nani-set6-19.jpg', 360, 780, 360, -1, 3, { h: 502, attrs: 'data-pop="1.08"' })}${mark}`,
   // Le classeur à thème, page Le jardin (27/06/2027, 18:00, classeur-jardin-reel.html): the Reel's
   // own garden-green ground, no icon; Isabela Madrigal enchantée in front of Fragilady and Shaymin.
   'classeur-jardin': `<svg class="abs" width="1080" height="1920" style="left:0;top:0"><defs><linearGradient id="cljabg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E2418"/><stop offset=".55" stop-color="#131020"/><stop offset="1" stop-color="#102A1C"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#cljabg)"/></svg>
     ${kick('LE CLASSEUR À THÈME', '#7ED68F')}${big(380, 'Page <span style="color:#F7A8C8">Le jardin</span>', 96)}<div class="abs mut pop" style="left:0;top:640px;width:1080px;text-align:center;font-weight:600;font-size:40px">9 cartes en fleurs, 4 jeux.</div>
     ${card('assets/ja-pk-fragilady-sv105b-092.png', 120, 840, 330, -9, 2, { h: 454, attrs: 'data-pop="1.06"' })}${card('assets/ja-pk-shaymin-sv10-185.png', 630, 840, 330, 9, 2, { h: 454, attrs: 'data-pop="1.06"' })}
     ${card('assets/ja-lo-isabela-set12-224.jpg', 360, 780, 360, -1, 3, { h: 502, attrs: 'data-pop="1.08"' })}${mark}`,
+  // Le classeur à thème, page Le ciel (18/07/2027, 10:00, classeur-ciel-reel.html): the Reel's own
+  // sky-blue ground, no icon; the borderless Oiseaux de paradis in front of Altaria and Archimède.
+  'classeur-ciel': `<svg class="abs" width="1080" height="1920" style="left:0;top:0"><defs><linearGradient id="clcibg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10284A"/><stop offset=".55" stop-color="#131020"/><stop offset="1" stop-color="#132A4C"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#clcibg)"/></svg>
+    ${kick('LE CLASSEUR À THÈME', '#8FD3FF')}${big(380, 'Page <span style="color:#8FD3FF">Le ciel</span>', 110)}<div class="abs mut pop" style="left:0;top:640px;width:1080px;text-align:center;font-weight:600;font-size:40px">9 cartes d’oiseaux et de nuages, 4 jeux.</div>
+    ${card('assets/cie-pk-altaria-me06-116.png', 120, 840, 330, -9, 2, { h: 454, attrs: 'data-pop="1.06"' })}${card('assets/cie-lo-archimede-set14-210.jpg', 630, 840, 330, 9, 2, { h: 460, attrs: 'data-pop="1.06"' })}
+    ${card('assets/cie-mg-oiseaux-paradis-rvr-432.png', 360, 780, 360, -1, 3, { h: 502, attrs: 'data-pop="1.08"' })}${mark}`,
   // Le classeur à thème, page La nuit étoilée (08/06/2027, 18:00, classeur-nuit-reel.html): the Reel's
   // own night-blue ground, no icon; La Deuxième Étoile sur la Droite in front of Cresselia and Mickey.
   'classeur-nuit': `<svg class="abs" width="1080" height="1920" style="left:0;top:0"><defs><linearGradient id="clnubg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1036"/><stop offset=".55" stop-color="#131020"/><stop offset="1" stop-color="#0D1233"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#clnubg)"/></svg>
@@ -167,6 +179,13 @@ const HOOKS = {
     ${card('assets/qyg-jugement-mrd-fr.png', 70, 720, 340, -9, 3, { h: 460, pos: 'top' })}${card('assets/qyg-utopie-bp01-fr.png', 670, 720, 340, 9, 3, { h: 460, pos: 'top' })}${card('assets/qyg-pot-dpkb-fr.png', 360, 680, 360, 0, 4, { h: 488, pos: 'top' })}
     <div class="abs pop" style="left:445px;top:1120px;width:190px;height:190px;border-radius:50%;background:${GAMES.yugioh[1]};border:7px solid ${INK};box-shadow:12px 12px 0 ${SHADOW};display:flex;align-items:center;justify-content:center;z-index:6"><span class="h" style="font-size:130px;color:${DARK}">?</span></div>
     ${price(240, 1350, 600, '5 questions', GAMES.yugioh[1], -3, 76)}${mark}`,
+  // Le quiz Dragon Ball n° 2 (06/07/2027, 18:00, quiz-dragonball-2-reel.html): three of its five cards
+  // (real TCGplayer scans, no SAMPLE), no answer shown.
+  'quiz-dragonball-2': `${kick('LE QUIZ TCG · DRAGON BALL', GAMES.dragonball[1])}${big(330, 'Tu connais vraiment<br><span style="color:' + GAMES.dragonball[1] + '">Son Goku ?</span>', 100)}
+    ${card('assets/hqd-bardock-bt27-095spr.jpg', 70, 720, 340, -9, 3, { h: 475 })}${card('assets/hqd-bt25-148.jpg', 670, 720, 340, 9, 3, { h: 473 })}${card('assets/hqd-bt27-139.jpg', 360, 680, 360, 0, 4, { h: 504 })}
+    <div class="abs pop" style="left:445px;top:1120px;width:190px;height:190px;border-radius:50%;background:${GAMES.dragonball[1]};border:7px solid ${INK};box-shadow:12px 12px 0 ${SHADOW};display:flex;align-items:center;justify-content:center;z-index:6"><span class="h" style="font-size:130px;color:${DARK}">?</span></div>
+    ${price(240, 1350, 600, '5 questions', GAMES.dragonball[1], -3, 76)}
+    <div class="abs mut" style="left:0;top:1560px;width:1080px;text-align:center;font-weight:600;font-size:34px">Dragon Ball Masters</div>`,
   // Le quiz Dragon Ball (01/05/2027, 18:00, quiz-dragonball-reel.html): three of its five cards (TCGplayer
   // images), never the Vegeta leader back (its AWAKEN logo is question 5's answer).
   'quiz-dragonball': `${kick('LE QUIZ TCG · DRAGON BALL', GAMES.dragonball[1])}${big(330, 'Tu connais vraiment<br><span style="color:' + GAMES.dragonball[1] + '">Dragon Ball ?</span>', 100)}
@@ -565,6 +584,12 @@ const HOOKS = {
     <img class="abs pop" src="assets/types-bonhommes-tournoi.png" style="left:0;top:820px;width:1080px">${mark}`,
   // Les types de collectionneurs, à la maison (29/05/2027, 18:00, collectionneurs-boites-reel.html):
   // the three characters drawn by the Reel's page (#bonhommes), the Reel's opening title.
+  // Les types de collectionneurs, en vacances (12/07/2027, 10:00, collectionneurs-vacances-reel.html):
+  // the three characters drawn by the Reel's page (#bonhommes), the Reel's opening title, its sun icon
+  // (at 785/140, not the Reel's 920/24: there it sat on the hook's ghost outline, QC 21/12/2026).
+  'typesvacances': `${(ICONS.soleil = ICONS.soleil || `<circle cx="50" cy="50" r="22" fill="${SUN}"/><g fill="${SUN}">${[0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<path d="M46 6 L54 6 L50 20 Z" transform="rotate(${a} 50 50)"/>`).join('')}</g>`, '')}${deco([['soleil', 785, 140, 110, 8]])}
+    ${kick('LES TYPES DE COLLECTIONNEURS · EN VACANCES')}${big(360, 'En vacances,<br><span style="color:' + SUN + '">tu es lequel ?</span>', 124)}
+    <img class="abs pop" src="assets/types-bonhommes-vacances.png" style="left:0;top:820px;width:1080px">${mark}`,
   // Les types de collectionneurs, vendre ou pas (20/06/2027, 18:00, collectionneurs-revendeur-reel.html):
   // the three characters drawn by the Reel's page (#bonhommes), the Reel's opening title.
   'typesrevendeur': `${kick('LES TYPES DE COLLECTIONNEURS · À VENDRE&nbsp;?')}${big(360, 'Vendre, garder<br><span style="color:' + SUN + '">ou échanger&nbsp;?</span>', 120)}
@@ -777,6 +802,12 @@ const HOOKS = {
   'zoom-jinzo': `${kick('ZOOM MYSTÈRE · ÉPISODE 16', GAMES.yugioh[1])}${big(330, 'Tu la trouves<br><span style="color:' + GAMES.yugioh[1] + '">à quelle étape&nbsp;?</span>', 108)}
     <div class="abs pop" style="left:290px;top:630px;width:500px;height:721px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-2deg);background:#000"><img src="assets/zm-ygo-jinzo-sbc1-fr.png" style="position:absolute;left:-176px;top:-896px;width:1549px;height:2257px"></div>
     ${price(250, 1300, 580, 'Étape 1 · Légende', '#F5C93B', 3, 60)}`,
+  // Choisis ton combattant, spécial vacances (10/07/2027, combattant-tcg-ete-reel.html): the eight games
+  // through the app's own card backs, the Reel's title and question, its sun icon where the Reel has it.
+  'tcg-ete': `${(ICONS.soleil = ICONS.soleil || `<circle cx="50" cy="50" r="22" fill="${SUN}"/><g fill="${SUN}">${[0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<path d="M46 6 L54 6 L50 20 Z" transform="rotate(${a} 50 50)"/>`).join('')}</g>`, '')}${deco([['soleil', 785, 145, 130, 8]])}
+    ${kick('CHOISIS TON COMBATTANT · SPÉCIAL VACANCES', SUN)}${big(340, 'Un seul TCG<br><span style="color:' + SUN + '">dans ta valise.</span>', 108)}
+    ${['pokemon', 'onepiece', 'lorcana', 'yugioh', 'magic', 'starwarsunlimited', 'dragonball', 'wow'].map((g, i) => back(g, 95 + (i % 4) * 230, 640 + Math.floor(i / 4) * 330, 200, [-6, -2, 2, 6][i % 4], 3, 'data-pop="1.05"')).join('')}
+    ${price(220, 1340, 640, 'Tu emportes lequel ?', SUN, -3, 66)}`,
   // Choisis ton combattant, One Piece (24/06/2027, combattant-couleurs-op-reel.html): the six leaders of the
   // first starter deck of each colour (ST-01 to ST-04, ST-06, ST-07, TCGplayer English scans), the question.
   'couleurs-op': `${kick('CHOISIS TA COULEUR · ONE PIECE', GAMES.onepiece[1])}${big(330, 'Six couleurs,<br><span style="color:' + GAMES.onepiece[1] + '">une seule pour toi</span>', 100)}

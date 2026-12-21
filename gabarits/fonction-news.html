@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ fonction les news TCG</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-07-14';
+// Fonction à la loupe (wed. 14/07/2027, 10:00): the TCG news in French. Copied from fonction-missions.html
+// (24/02, the latest carousel of the type): header « BOOSTZ · FONCTION À LA LOUPE · … » with no game
+// emblem, the brand's violet for highlights, the Boosties gold (SUN) for the filled blocks.
+// The planned subject said « pour les 8 jeux »: wrong. Only what the app does (TanPib/boostz-mobile at
+// origin/main, read on 21/12/2026, and the app's database, NewsSource and NewsArticle, read-only):
+// - five sources, one per game (NewsSource, all active, polled at 08:11 UTC on 21/12): PokéBeach (Pokémon),
+//   YGOrganization (Yu-Gi-Oh!), MTGGoldfish (Magic), OnePiece.gg (One Piece), DragonBall.gg (Dragon Ball);
+//   none for Lorcana, Star Wars: Unlimited or Warcraft, for which the tab says (components/NoNews.js):
+//   « Aucun site ne publie encore d’actualités suivies pour ce jeu. Dès qu’une source fiable existera, elle
+//   apparaîtra ici — et tu pourras t’y abonner. »
+// - services/newsSync.js: the sources are read every 3 hours (setInterval 3 h); each new article gets a
+//   French title and, when the feed gives an excerpt, a French summary written by Claude from the title and
+//   the excerpt only (services/newsSummarize.js; the article's text is never used); the card says
+//   « résumé IA » or « trad. auto » (NewsView.js), the detail « Lire l’article sur <source> ».
+// - From 21/11 to 21/12/2026 (30 days): 189 articles, every one of the 31 calendar days had at least one
+//   (Europe/Paris days), 189 with a French title, 144 with a French summary. Some titles keep their English
+//   name (MTGGoldfish's « Single Scoop »…): the slides say « en français » for the titles and summaries the
+//   app writes, never « tout ».
+// - NewsView.js: Communauté › News; the game rail (the account's active games by default) and the type row
+//   Toutes, Sorties, Contenu, Événements, Jeu (constants/newsTypes.js, their dark-theme colours); the first
+//   tap unfolds an article, the second opens it; « Notifications <jeu> », « Une notification à chaque
+//   nouvelle actualité », « S’abonner » / « Abonné »; four new articles or more at once make one summary
+//   notification (newsSync.js RAFALE_MAX); the footer « Actualités agrégées de sources tierces. Aucune
+//   affiliation aux éditeurs. »; home: « À LA UNE · MES TCG », « Toutes les actualités › » (NewsBanner.js).
+// - NewsDetailScreen.js: « Commenter · réservé aux 18 ans et + ».
+// QC 21/12/2026: the 30-day count re-run on a closed window (firstSeenAt 21/11 to 20/12, Paris: 187
+// articles, 143 summarised, every day at least one; the 189/144 of the first count could not be reproduced),
+// the full stored summary clamped to 3 lines as in NewsView.js, a Pokémon notification on slide 7, and the
+// burst notification « regroupe » (it counts the articles, it does not summarise them).
+// The example articles are real ones of the app's feed (NewsArticle, titles and summaries as stored), drawn
+// as mockups and labelled as such; to be replaced by real ones of the week before publication (rafraichir).
+const G = VSOFT;
+const KICK = (name) => `BOOSTZ · FONCTION À LA LOUPE · ${name}`;
+const N = 8;
+const K = (i) => KICK(`LES NEWS · ${i}/${N - 2}`);
+const title = (html, size = 92, top = 170) => `<div class="abs h" style="left:70px;top:${top}px;width:940px;font-size:${size}px">${html}</div>`;
+const lab = (y, text, color = G) => `<div class="abs lab" style="left:70px;top:${y}px;font-size:24px;color:${color}">${text}</div>`;
+const SRC_APP = 'Fonctionnement d’après le code de l’appli BoostZ, lu le 21/12/2026.';
+// The app's dark-theme type colours and game labels.
+const TYPE = { sorties: ['Sorties', '#A98BFF'], contenu: ['Contenu', '#FFB454'], evenement: ['Événements', '#FF9BB8'], jeu: ['Jeu', '#6BC6FF'] };
+const GL = { pokemon: 'Pokémon', yugioh: 'Yu-Gi-Oh!', magic: 'Magic', onepiece: 'One Piece', dragonball: 'Dragon Ball' };
+const MOCK = `<div class="lab" style="position:absolute;right:28px;top:22px;font-size:17px;letter-spacing:3px;line-height:1.3;text-align:right;color:${VSOFT}">MAQUETTE<br>ARTICLE RÉEL</div>`;
+// The unfolded card of the news tab: a game-colour bar, the game, the type in its colour (plain text),
+// the French title, the summary, the source line and its marker.
+const newsCard = (x, y, w, h, a, r = 0, z = 4) => st(x, y, w, h, `<div style="position:absolute;left:0;top:0;bottom:0;width:16px;background:${GAMES[a.game][1]};border-radius:30px 0 0 30px"></div>${MOCK}
+  <div style="padding:30px 40px 0 52px">
+    <div class="ui" style="font-size:26px;color:${GAMES[a.game][1]}">${GL[a.game]} <span style="color:${TYPE[a.type][1]};margin-left:14px">${TYPE[a.type][0]}</span></div>
+    <div class="h" style="font-size:${a.ts || 44}px;line-height:1.1;margin-top:14px;width:${w - 130}px">${a.title}</div>
+    ${a.sum ? `<div style="font-family:Exo;font-weight:500;font-size:26px;line-height:1.35;margin-top:16px;color:#A8A2B8;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${a.sum}</div>` : ''}
+    <div style="font-family:Exo;font-weight:600;font-size:24px;margin-top:18px;color:#A8A2B8">${a.src} · ${a.date} <span style="margin-left:12px;color:${VSOFT}">${a.mark}</span></div></div>`, { r, z });
+// A compact row of the list: the game bar, the title, the date.
+const newsRow = (x, y, w, a, r = 0) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;display:flex;align-items:center;gap:22px;padding:20px 26px;background:#1D1730;border:5px solid ${INK};border-radius:24px;box-shadow:10px 10px 0 ${SHADOW};transform:rotate(${r}deg);z-index:4">
+  <div style="flex:none;width:10px;height:64px;border-radius:5px;background:${GAMES[a.game][1]}"></div>
+  <div class="ui" style="flex:1;font-size:27px;line-height:1.22">${a.title}</div><div style="flex:none;font-family:Exo;font-weight:600;font-size:22px;color:#A8A2B8">${a.date}</div></div>`;
+const yes = (y, html) => `<div class="abs" style="left:70px;top:${y}px;width:940px;display:flex;gap:26px;align-items:flex-start;z-index:5">
+  <div style="flex:none;width:66px;height:66px;border-radius:50%;background:${DONE};border:5px solid ${INK};box-shadow:6px 6px 0 ${SHADOW};display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 16 16"><polyline points="2.5,8.5 6,12 13.5,4" fill="none" stroke="${DARK}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="ui" style="font-size:33px;line-height:1.3;padding-top:6px">${html}</div></div>`;
+// Real examples of the app's feed (NewsArticle, 11 to 21/12/2026).
+const EX = {
+  ygoBan: { game: 'yugioh', type: 'jeu', title: 'Nouvelle liste des cartes interdites et limitées du 1er&nbsp;janvier 2027 (OCG)', sum: 'La liste des cartes interdites et limitées de Yu-Gi-Oh! OCG pour janvier 2027 apporte plusieurs changements. Droll &amp; Lock Bird et Elfnote Tinia passent de limitées à interdites, tandis que Cross-Sheep et Protectcode Talker deviennent interdites.', src: 'YGOrganization', date: '20/12/2026', mark: 'résumé IA', ts: 42 },
+  ygoBooster: { game: 'yugioh', title: 'HEROIC SPECTACLE, premier booster OCG de 2027', date: '21/12' },
+  opDeck: { game: 'onepiece', title: 'Annonce du deck de démarrage Baroque Works [ST&#8209;38]', date: '11/12' },
+  mtgPauper: { game: 'magic', title: 'Les 5 meilleures cartes de Pauper en 2026', date: '18/12' },
+  pkmTins: { game: 'pokemon', title: 'Les Stacking Tins Mega Evolution annoncés pour mars', date: '17/12' },
+};
+// A crop of the real Communauté capture (1170 x 2532), with a gold ring around a part of it.
+const shotC = ([x0, y0, x1, y1], x, y, w, r = 0, rings = []) => {
+  const k = w / (x1 - x0), h = Math.round((y1 - y0) * k);
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};z-index:3;background:#0B0812;box-sizing:content-box">
+    <img src="shots/app-communaute.jpg" style="position:absolute;left:${-x0 * k}px;top:${-y0 * k}px;width:${1170 * k}px;height:${2532 * k}px;max-width:none">
+    ${rings.map(([rx0, ry0, rx1, ry1]) => `<div style="position:absolute;left:${(rx0 - x0) * k}px;top:${(ry0 - y0) * k}px;width:${(rx1 - rx0) * k}px;height:${(ry1 - ry0) * k}px;border:7px solid ${SUN};border-radius:22px;box-shadow:0 0 0 4px ${SHADOW}"></div>`).join('')}</div>`;
+};
+const SOURCES = [['pokemon', 'PokéBeach'], ['yugioh', 'YGOrganization'], ['magic', 'MTGGoldfish'], ['onepiece', 'OnePiece.gg'], ['dragonball', 'DragonBall.gg']];
+carousel([
+  ['1-couverture', `${ghosts([[960, 1080, 56, 8]])}${head(KICK('LES NEWS'))}
+    ${title(`Les news TCG,<br><span style="color:${VSOFT}">en français.</span>`, 118, 160)}
+    ${newsRow(70, 470, 940, EX.ygoBooster, -1)}${newsRow(90, 610, 920, EX.opDeck, .8)}${newsRow(70, 750, 940, EX.mtgPauper, -.6)}
+    <div class="abs lab" style="left:70px;top:905px;font-size:18px;letter-spacing:3px;color:${VSOFT}">MAQUETTE · TITRES RÉELS DU FIL DE L’APPLI, DÉCEMBRE 2026</div>
+    ${st(560, 960, 450, 190, `<div class="h" style="display:flex;flex-direction:column;justify-content:center;height:100%;padding:0 36px;font-size:56px;line-height:1.05;color:${DARK}">5 jeux,<br>5 sources</div>`, { fill: SUN, r: 3, z: 6 })}
+    <div class="abs" style="left:70px;top:1222px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1230px;font-size:30px">Swipe →</div>`],
+  ['2-ou', `${track(1, 150, .03)}${head(K(1))}
+    ${title(`Où sont<br><span style="color:${G}">les news&nbsp;?</span>`, 96)}
+    <div class="abs ui" style="left:70px;top:420px;width:940px;font-size:38px;line-height:1.35">Dans <b style="color:${G}">Communauté</b>, l’onglet <b style="color:${G}">«&nbsp;News&nbsp;»</b>.</div>
+    ${shotC([0, 2228, 1170, 2532], 70, 540, 940, -1, [[612, 2246, 766, 2332]])}
+    ${st(70, 900, 940, 210, `<div class="ui" style="display:flex;flex-direction:column;justify-content:center;height:100%;padding:0 46px;font-size:33px;line-height:1.35;color:${DARK}"><div class="lab" style="font-size:20px;letter-spacing:3px;margin-bottom:10px">ET SUR L’ACCUEIL</div>«&nbsp;À la une · Mes TCG&nbsp;», puis «&nbsp;Toutes les actualités&nbsp;›&nbsp;».</div>`, { fill: SUN, r: 1, z: 5 })}
+    ${src('Capture réelle de l’appli (Communauté, version bêta, 2026). ' + SRC_APP)}`],
+  ['3-sources', `${track(2, 150, .03)}${head(K(2))}
+    ${title(`5 jeux,<br><span style="color:${G}">5 sites suivis.</span>`, 96)}
+    ${SOURCES.map(([g, s], i) => `<div class="abs" style="left:70px;top:${420 + i * 112}px;width:940px;display:flex;align-items:center;gap:30px;z-index:4">${emblemDisc(g, 80)}
+      <div class="ui" style="font-size:36px;width:300px;color:${GAMES[g][1]}">${GL[g]}</div><div class="h" style="font-size:42px">${s}</div></div>`).join('')}
+    ${st(70, 1000, 940, 190, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 44px;font-size:30px;line-height:1.35;color:${DARK}">Lorcana, Star Wars: Unlimited, Warcraft&nbsp;: pas encore de source fiable. L’appli le dit, et tu pourras t’abonner dès qu’il y en aura une.</div>`, { fill: SUN, r: -1, z: 5 })}
+    ${src('Sources de l’appli BoostZ le 21/12/2026. Les articles restent ceux de ces sites&nbsp;: «&nbsp;Actualités agrégées de sources tierces. Aucune affiliation aux éditeurs.&nbsp;» ' + SRC_APP)}`],
+  ['4-francais', `${track(3, 150, .03)}${head(K(3))}
+    ${title(`Titre et résumé<br><span style="color:${G}">en français.</span>`, 96)}
+    ${newsCard(70, 420, 940, 420, EX.ygoBan, -1)}
+    ${yes(900, `Un résumé de quelques lignes, marqué <b style="color:${VSOFT}">«&nbsp;résumé&nbsp;IA&nbsp;»</b>, ou un titre marqué «&nbsp;trad. auto&nbsp;».`)}
+    ${yes(1050, 'L’article complet reste chez sa source&nbsp;: <b>«&nbsp;Lire&nbsp;l’article&nbsp;sur…&nbsp;»</b>.')}
+    ${src('Maquette d’un vrai article du fil de l’appli (YGOrganization, 20/12/2026), titre et résumé tels que l’appli les a écrits, coupé à trois lignes comme dans l’appli. Le résumé est rédigé par IA à partir du titre et de l’extrait publié par la source. ' + SRC_APP)}`],
+  ['5-chaque-jour', `${track(4, 150, .03)}${head(K(4))}
+    ${title(`Du neuf<br><span style="color:${G}">chaque jour.</span>`, 96)}
+    ${st(70, 410, 940, 300, `<div style="display:flex;align-items:center;height:100%;padding:0 50px;gap:40px;color:${DARK}"><div class="h" style="font-size:150px;line-height:1">187</div><div class="ui" style="font-size:36px;line-height:1.3">actualités<br>en 30 jours</div></div>`, { fill: SUN, r: -1.5, z: 5 })}
+    ${yes(780, 'Au moins une <b>chaque jour</b>, du 21/11 au 20/12/2026.')}
+    ${yes(910, 'L’appli relit les sites <b>toutes les 3&nbsp;heures</b>.')}
+    ${yes(1040, 'La plus récente est déjà dépliée&nbsp;; un appui déplie une autre news, un second l’ouvre.')}
+    ${src('Articles reçus par l’appli BoostZ du 21/11 au 20/12/2026 (30 jours, heure de Paris), tous jeux confondus (187, dont 143 avec un résumé en français). ' + SRC_APP)}`],
+  ['6-trier', `${track(5, 150, .03)}${head(K(5))}
+    ${title(`Tes jeux,<br><span style="color:${G}">ton type de news.</span>`, 96)}
+    <div class="abs ui" style="left:70px;top:410px;width:940px;font-size:33px;line-height:1.35">D’abord les jeux de ton compte. Puis un type&nbsp;:</div>
+    ${[['sorties', 'extensions, decks, coffrets, précommandes'], ['contenu', 'guides, podcasts, listes de decks'], ['evenement', 'tournois, salons, anniversaires'], ['jeu', 'règles, errata, cartes interdites']].map(([t, d], i) => `<div class="abs" style="left:70px;top:${520 + i * 150}px;width:940px;z-index:4"><div class="h" style="font-size:56px;color:${TYPE[t][1]}">${TYPE[t][0]}</div><div class="ui" style="font-size:30px;margin-top:6px;color:rgba(245,242,251,.85)">${d}</div></div>`).join('')}
+    ${src('Les quatre familles et leurs couleurs dans l’appli (thème sombre)&nbsp;; «&nbsp;Toutes&nbsp;» les montre ensemble. Le type est choisi d’après les catégories, le titre et l’extrait publiés par la source. ' + SRC_APP)}`],
+  ['7-cloche', `${track(6, 150, .03)}${head(K(6))}
+    ${title(`La cloche<br><span style="color:${G}">te prévient.</span>`, 96)}
+    ${st(70, 410, 940, 190, `<div style="display:flex;align-items:center;height:100%;padding:0 44px;gap:30px"><div style="flex:1"><div class="h" style="font-size:42px">Notifications Pokémon</div><div style="font-family:Exo;font-weight:600;font-size:27px;margin-top:8px;color:#A8A2B8">Une notification à chaque nouvelle actualité</div></div><div class="ui" style="font-size:32px;color:${VSOFT}">S’abonner</div></div>`, { r: -1, z: 4 })}
+    ${st(110, 650, 900, 190, `<div style="padding:30px 40px"><div class="ui" style="font-size:31px;line-height:1.25">Les Stacking Tins Mega Evolution<br>annoncés pour mars</div><div style="font-family:Exo;font-weight:600;font-size:25px;margin-top:10px;color:#A8A2B8">Pokémon · Sorties</div></div>`, { r: 1.5, z: 5 })}
+    <div class="abs lab" style="left:110px;top:870px;font-size:18px;letter-spacing:3px;color:${VSOFT}">MAQUETTE · NOTIFICATION D’UN ARTICLE RÉEL</div>
+    ${yes(940, 'Un abonnement <b>par jeu</b>&nbsp;; un appui ouvre la news.')}
+    ${yes(1070, 'Quatre news ou plus d’un coup&nbsp;? <b>Une seule notification</b>, qui les regroupe.')}
+    ${src('Maquette d’après l’appli, avec un article réel du 17/12/2026 (PokéBeach). ' + SRC_APP)}`],
+  ['8-fin', `${ghosts([[60, 600, 70, -6], [950, 600, 70, 8]])}${track(7, 1230, .35)}${head(KICK('LES NEWS'))}
+    <div class="abs h" style="left:0;top:210px;width:1080px;text-align:center;font-size:88px">Tu suis l’actu<br><span style="color:${SUN}">de quels jeux&nbsp;?</span></div>
+    ${['pokemon', 'yugioh', 'magic', 'onepiece', 'dragonball'].map((g, i) => `<div class="abs" style="left:${155 + i * 160}px;top:${560 + (i % 2) * 30}px">${emblemDisc(g, 120)}</div>`).join('')}
+    ${closing(870)}`],
+]);
+</script></body></html>

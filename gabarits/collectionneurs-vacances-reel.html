@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ types de collectionneurs en vacances</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="collectionneurs.js"></script>
+</head><body><script>
+window.PUB = '2027-07-12';
+// "Les types de collectionneurs" (type 28), mon. 12/07/2027 10:00: on holiday.
+// Copied from collectionneurs-revendeur-reel.html (20/06), on the base rebuilt on
+// 16/12/2026 (the stage, the rig and the timing are in collectionneurs.js).
+// Three types: the one who takes his binder to the beach (he admires it open under
+// his parasol, a beach ball flies in, he slams the binder shut and hugs it, the
+// ball bounces off his head: « Pas le classeur ! »), the one who does every shop
+// in town (a town map behind him, a pin pops up on each shop as he points at it,
+// he wipes his forehead... and one more pops up: « Encore une boutique ! ») and the
+// one who comes home with a suitcase of boosters (he throws boosters in, the lid
+// will not stay shut, he presses it down with all his weight, a T-shirt sleeve
+// sticks out: « Ça rentre ! »).
+// Our own characters, generic binder, map, boosters and suitcase, no real product,
+// no shop name, no figure. Several games: yellow (SUN) bubbles. One seasonal icon
+// (a sun, drawn here as in combattant-tcg-ete-reel.html), in the top band.
+ICONS.soleil = ICONS.soleil || `<circle cx="50" cy="50" r="22" fill="${SUN}"/><g fill="${SUN}">${[0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<path d="M46 6 L54 6 L50 20 Z" transform="rotate(${a} 50 50)"/>`).join('')}</g>`;
+const toChar = (cx, X, Y) => [(X - (cx - 200 * SC)) / SC, (Y - CTOP) / SC];
+// Sunglasses pushed up on the hair (char units).
+const SHADES_UP = `<g transform="translate(0 -62)"><rect x="128" y="112" width="60" height="34" rx="14" fill="#2B2238" stroke="${SUN}" stroke-width="6"/><rect x="212" y="112" width="60" height="34" rx="14" fill="#2B2238" stroke="${SUN}" stroke-width="6"/><path d="M188 126 H212" stroke="${SUN}" stroke-width="6"/><path d="M138 120 L150 120" stroke="rgba(255,255,255,.5)" stroke-width="4" stroke-linecap="round"/></g>`;
+// A smaller type name, on one line (the stage's own size rule would wrap these).
+const nm = (s) => `<span style="font-size:76px">${s}</span>`;
+
+// 1 · The one who takes his binder to the beach.
+const PL_X = 330;
+// One binder page: 2 x 3 pockets with pastel cards, x from 0 to 150 (mirrored for the left page).
+const bPage = (cols) => `<rect x="0" y="-100" width="150" height="200" rx="10" fill="#6B4BA3" ${ln('#3E2A66', 6)}/>
+  ${[0, 1, 2].map((r) => [0, 1].map((c) => `<rect x="${14 + c * 64}" y="${-86 + r * 62}" width="56" height="54" rx="6" fill="${PASTEL[cols[r * 2 + c]]}" ${ln(PASTEL_D[cols[r * 2 + c]], 3)}/>`).join('')).join('')}`;
+const beachBall = `<circle r="46" fill="${WHITE}" ${ln(INK, 6)}/><path d="M0 -46 Q-30 0 0 46 Q-12 0 0 -46 Z" fill="#F59A8C"/><path d="M-46 0 Q0 -26 46 0 Q0 -10 -46 0 Z" fill="#7FB8EE"/>
+  <path d="M0 -46 Q30 0 0 46 Q12 0 0 -46 Z" fill="${SUN}"/><circle r="46" fill="none" ${ln(INK, 6)}/><circle r="9" fill="${WHITE}" ${ln(INK, 4)}/>`;
+const parasol = `<g transform="translate(150 650)"><path d="M0 -4 V${TT - 650}" ${ln('#C2905F', 14)}/>
+  <path d="M-200 30 Q0 -170 200 30 Q150 4 100 30 Q50 4 0 30 Q-50 4 -100 30 Q-150 4 -200 30 Z" fill="#F59A8C" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M-100 30 Q-60 -90 0 -122 Q-20 -40 0 30 M100 30 Q60 -90 0 -122 Q20 -40 0 30" fill="${WHITE}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></g>`;
+const plage = {
+  look: { shirt: C3, hair: 'bob', extra: SHADES_UP }, c: C3, cx: PL_X,
+  name: nm('Celui qui *trie à la plage*'), line: ['Le sable, les vagues…', 'et *son classeur ouvert*.'],
+  bub: ['Pas le classeur&nbsp;!', 690, 630, 2.65], bubTo: [210, 70],
+  back: () => parasol,
+  under: (p) => `<g id="${p}bd"><g transform="scale(-1 1)">${bPage([0, 3, 6, 1, 4, 7])}</g><g id="${p}rp">${bPage([2, 5, 8, 4, 0, 3])}</g><path d="M0 -102 V102" ${ln('#3E2A66', 9)}/></g>`,
+  over: (p) => `<g id="${p}ball" opacity="0">${beachBall}</g>${fxBang(p + 'bg', 8, 40, 84)}${fxMark(p + 'mk', '!')}${fxHearts(p, 3)}`,
+  act: (p, lt, P) => {
+    // The binder open at his chest; it shuts (the right page folds over) and he hugs it.
+    const shut = kf(lt, [[1.75, 0], [2.05, 1, 'in']]), hug = kf(lt, [[1.95, 0], [2.2, 1, 'back'], [3.6, 1], [4.1, .4, 'io']]);
+    const sx = 1 - 2 * shut, by = mixv(390, 352, hug);
+    tf(p + 'bd', `translate(200 ${by}) scale(${mixv(1, 1.08, hug)})`);
+    tf(p + 'rp', `scale(${sx} 1)`);
+    P.L = [mixv(56, 120, hug), mixv(by + 10, by + 30, hug)]; P.R = [shut < 1 ? 200 + 150 * sx : mixv(200, 280, hug), mixv(by + 10, by - 10, hug)];
+    P.bL = 20; P.bR = 20;
+    // He admires it (0.4 to 1.4 s): eyes on the pockets, a soft smile, hearts.
+    if (lt < 1.45) { P.look = [0, 14]; P.happy = lt > .5 ? 1 : 0; P.mouth = [1, .2, 15]; P.blush = 1; }
+    fxHeartsAt(p, lt, lt > .55 && lt < 1.4 ? 1 : 0, 200, 40, 2, 120);
+    // A beach ball flies in from the right (1.5 to 2.2 s) and bounces off his head.
+    const fly = prog(lt, 1.5, 2.2), off = prog(lt, 2.2, 2.65);
+    const bx = fly < 1 ? mixv(780, 250, EASE.lin(fly)) : mixv(250, 820, EASE.out(off));
+    const byy = fly < 1 ? mixv(-60, 70, fly) - Math.sin(Math.PI * fly) * 110 : mixv(70, 40, off) - Math.sin(Math.PI * off) * 70;
+    opa(p + 'ball', lt > 1.5 && off < 1 ? 1 : 0);
+    tf(p + 'ball', `translate(${bx} ${byy}) rotate(${lt * 420})`);
+    bangAt(p + 'bg', lt, 2.2, 250, 60, .4);
+    // He sees it coming (« ! »), eyes wide, then shuts the binder and hugs it, eyes closed.
+    if (lt > 1.45 && lt < 1.8) { P.look = [16, -8]; P.eye = 1.25; P.brow = [12, 0]; P.mouth = [-.2, .5, 12]; }
+    markAt(p + 'mk', lt, 1.5, 1.95, 110, 10, -10);
+    if (lt > 1.8 && lt < 3.4) { P.closed = 1; P.brow = [8, 12]; P.mouth = [-.5, .1, 12]; }
+    // The bump: the head jolts and wobbles.
+    if (lt > 2.2) { P.tilt += -10 * hump(lt, 2.2, 2.6) + wob(lt, 2.6, 4, 3, 5); P.hy += 10 * hump(lt, 2.2, 2.45); }
+    // Relief: the binder is safe.
+    if (lt > 3.4) { P.happy = 1; P.mouth = [1, .3, 17]; P.blush = 1; P.look = [0, 10]; P.tilt -= 4; }
+    fxHeartsAt(p, lt, lt > 3.7 && lt < 5.1 ? 1 : 0, 200, 40, 3, 110);
+  },
+};
+
+// 2 · The one who does every shop in town: a town map behind him, a pin pops up
+// on each shop as he points at it; he wipes his forehead; one more pops up.
+const SH_X = 300;
+const MAP = { x: 610, y: 690, w: 420, h: 380 };
+const PINS = [[690, 790, .9], [880, 760, 1.35], [770, 930, 1.8], [960, 900, 2.25], [690, 1010, 2.7], [930, 1030, 3.45]];
+const pin = (id) => `<g id="${id}" opacity="0"><path d="M0 0 C-30 -34 -30 -70 0 -70 C30 -70 30 -34 0 0 Z" fill="${SUN}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="-11" y="-58" width="22" height="30" rx="4" fill="${WHITE}" stroke="${INK}" stroke-width="3"/><rect x="-6" y="-53" width="12" height="10" rx="2" fill="#7FB8EE"/></g>`;
+const townMap = (p) => `<g transform="translate(${MAP.x} ${MAP.y})"><rect width="${MAP.w}" height="${MAP.h}" rx="18" fill="#F6F1E3" stroke="${INK}" stroke-width="6"/>
+    <path d="M0 250 Q120 210 210 260 T${MAP.w} 230" fill="none" stroke="#9FD3F5" stroke-width="26"/>
+    <path d="M40 0 V${MAP.h} M170 0 V${MAP.h} M300 0 V${MAP.h} M0 80 H${MAP.w} M0 170 H${MAP.w} M0 330 H${MAP.w}" stroke="#DCD3BE" stroke-width="12"/>
+    ${[[60, 20, 90, 44], [190, 96, 90, 56], [320, 20, 80, 44], [60, 190, 90, 40], [320, 280, 80, 34], [190, 290, 90, 30]].map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#E7DDC4"/>`).join('')}
+    <path d="M${MAP.w - 70} 26 L${MAP.w - 40} 26 L${MAP.w - 55} 0 Z" fill="${INK}" transform="translate(0 6)"/><text x="${MAP.w - 55}" y="60" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="24" fill="#3A2A2E">N</text></g>
+  ${PINS.map((_, i) => pin(p + 'pin' + i)).join('')}${PINS.map((_, i) => fxBang(p + 'pb' + i, 6, 16, 36)).join('')}`;
+const boutiques = {
+  look: { shirt: C5, hair: 'cap' }, c: C5, cx: SH_X,
+  name: nm('Celui qui *fait les boutiques*'), line: ['En vacances, il visite', '*chaque boutique* de la ville.'],
+  bub: ['Encore une boutique&nbsp;!', 380, 600, 3.6], bubTo: [150, 70],
+  back: (p) => townMap(p),
+  over: (p) => `${fxDrop(p + 'dp')}${fxMark(p + 'mk', '!')}`,
+  act: (p, lt, P) => {
+    // Each pin pops on the map; his right hand points at it, a little overshoot each time.
+    let aim = null;
+    PINS.forEach(([X, Y, t0], i) => {
+      const u = prog(lt, t0, t0 + .32);
+      opa(p + 'pin' + i, u > 0 ? 1 : 0);
+      tf(p + 'pin' + i, `translate(${X} ${Y}) scale(${EASE.back(u)})`);
+      bangAt(p + 'pb' + i, lt, t0 + .05, X, Y - 40, .35);
+      if (lt > t0 - .25) aim = [X, Y - 36, t0];
+    });
+    if (aim && lt < 3.0 || lt > 3.3) {
+      const [X, Y, t0] = aim || PINS[0];
+      const [hx, hy] = toChar(SH_X, X - 40, Y);
+      const reach = kf(lt - t0, [[-.25, .8], [0, 1.04, 'out'], [.2, 1, 'io']]);
+      P.R = [mixv(272, hx, reach), mixv(410, hy, reach)]; P.bR = 14;
+      P.look = [16, 4]; P.mouth = [1, .35, 17]; P.blush = 1; P.tilt += 4;
+    }
+    if (lt < .7) { P.look = [10, 0]; P.mouth = [.8, .2, 15]; }
+    // A pause: he wipes his forehead (3.0 to 3.4 s), a drop of sweat.
+    const wipe = hump(lt, 2.95, 3.45);
+    if (wipe > 0) { P.L = [mixv(128, 130, wipe), mixv(410, 150, wipe)]; P.bL = 20; P.closed = 1; P.mouth = [.3, .5, 14]; }
+    opa(p + 'dp', hump(lt, 3.0, 3.6)); tf(p + 'dp', `translate(300 ${90 + 60 * prog(lt, 3.0, 3.6)})`);
+    // One more shop: « ! », star eyes.
+    markAt(p + 'mk', lt, 3.4, 3.9, 120, 20, 10);
+    if (lt > 3.5) { P.stars = lt < 5 ? 1 : 0; P.mouth = [1, .55, 19]; P.y -= Math.max(0, Math.sin(Math.PI * prog(lt, 3.55, 3.95))) * 34; }
+  },
+};
+
+// 3 · The one who comes home with a suitcase of boosters.
+const VA_X = 300, SUIT = { x: 560, w: 330, h: 190 };
+const sTop = TT - SUIT.h;
+const suitcaseFront = `<g><rect x="${SUIT.x}" y="${sTop}" width="${SUIT.w}" height="${SUIT.h + 8}" rx="26" fill="#7FB8EE" stroke="${INK}" stroke-width="6"/>
+  <rect x="${SUIT.x + 70}" y="${sTop}" width="34" height="${SUIT.h + 8}" fill="${SUN}" stroke="${INK}" stroke-width="5"/><rect x="${SUIT.x + SUIT.w - 104}" y="${sTop}" width="34" height="${SUIT.h + 8}" fill="${SUN}" stroke="${INK}" stroke-width="5"/>
+  <rect x="${SUIT.x + SUIT.w / 2 - 30}" y="${sTop + 20}" width="60" height="30" rx="8" fill="${INK}"/></g>`;
+const valise = {
+  look: { shirt: C2, hair: 'brown' }, c: C2, cx: VA_X,
+  name: nm('Celui qui *remplit sa valise*'), line: ['Au retour, sa valise', 'est *pleine de boosters*.'],
+  bub: ['Ça rentre&nbsp;!', 330, 600, 3.55], bubTo: [150, 70],
+  table: (p) => `<g id="${p}lid" transform="translate(0 ${sTop})"><rect x="${SUIT.x}" y="-200" width="${SUIT.w}" height="200" rx="26" fill="#5FA7DA" stroke="${INK}" stroke-width="6"/><rect x="${SUIT.x + 22}" y="-178" width="${SUIT.w - 44}" height="156" rx="16" fill="#4F8FCF"/></g>
+    ${[0, 1, 2].map((i) => `<g id="${p}k${i}" opacity="0">${pPack(['#F7A1A8', '#8FD9A8', '#F7C873'][i], ['#E07A86', '#5DB07C', '#D29A3A'][i], 86)}</g>`).join('')}
+    ${suitcaseFront}
+    <g id="${p}tee" opacity="0" transform="translate(${SUIT.x + SUIT.w - 6} ${sTop + 6})"><path d="M0 0 L56 -6 L70 26 L46 34 L44 22 L0 24 Z" fill="${WHITE}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></g>
+    ${fxBang(p + 'lb', 8, 40, 90)}`,
+  under: (p) => [0, 1, 2].map((i) => `<g id="${p}h${i}k" opacity="0">${pPack(['#F7A1A8', '#8FD9A8', '#F7C873'][i], ['#E07A86', '#5DB07C', '#D29A3A'][i], 80)}</g>`).join(''),
+  over: (p) => `${fxMark(p + 'mk', '!')}`,
+  act: (p, lt, P) => {
+    // Three boosters, one after the other: in his right hand, then thrown into the suitcase.
+    const [ox, oy] = toChar(VA_X, SUIT.x + SUIT.w / 2, sTop - 40);
+    const THROWS = [.75, 1.3, 1.85];
+    THROWS.forEach((t0, i) => {
+      const hold = prog(lt, t0 - .45, t0 - .2), f = prog(lt, t0, t0 + .4);
+      const x = f > 0 ? mixv(300, ox, EASE.io(f)) : 300, y = f > 0 ? mixv(300, oy, EASE.io(f)) - Math.sin(Math.PI * f) * 170 : mixv(420, 300, EASE.out(hold));
+      opa(p + 'h' + i + 'k', hold > 0 && f < 1 ? 1 : 0);
+      tf(p + 'h' + i + 'k', `translate(${x} ${y}) rotate(${-8 + f * 300}) scale(${1 - .2 * f})`);
+    });
+    const thr = THROWS.reduce((a, t0) => Math.max(a, hump(lt, t0 - .1, t0 + .25)), 0);
+    if (lt > .25 && lt < 2.3) { P.R = [mixv(300, 360, thr), mixv(300, 240, thr)]; P.bR = 14; P.look = [14, 6]; P.mouth = [1, .3, 16]; }
+    // The packs pile up, peeking over the edge; the lid shuts (2.4 s), bursts open (2.85 s), shuts again under his weight (3.35 s).
+    const lid = kf(lt, [[2.35, 1], [2.7, .14, 'in'], [2.85, .14], [2.98, .85, 'out'], [3.15, .8], [3.4, .14, 'in']]);
+    tf(p + 'lid', `translate(0 ${sTop}) scale(1 ${lid}) `);
+    const pop = hump(lt, 2.85, 3.2);
+    THROWS.forEach((t0, i) => {
+      const inn = prog(lt, t0 + .38, t0 + .5);
+      opa(p + 'k' + i, inn > 0 && (lt < 2.6 || (lt > 2.9 && lt < 3.32)) ? 1 : 0);
+      tf(p + 'k' + i, `translate(${SUIT.x + 90 + i * 75} ${sTop - 10 - 34 * inn - 40 * pop}) rotate(${[-10, 4, 12][i]})`);
+    });
+    bangAt(p + 'lb', lt, 2.86, SUIT.x + SUIT.w / 2, sTop - 60, .4);
+    markAt(p + 'mk', lt, 2.9, 3.35, 110, 20, -10);
+    // He closes it, then leans on it with both hands, all his weight: a squash.
+    const [lx, ly] = toChar(VA_X, SUIT.x + 110, sTop - 20), [rx, ry] = toChar(VA_X, SUIT.x + 230, sTop - 20);
+    if (lt > 2.3 && lt < 2.85) { P.L = [lx, ly]; P.R = [rx, ry]; P.bL = 10; P.bR = 10; P.look = [12, 14]; P.mouth = [.2, .2, 12]; }
+    if (lt > 2.85 && lt < 3.0) { P.look = [10, 0]; P.eye = 1.25; P.brow = [12, 0]; P.mouth = [-.2, .5, 12]; P.L = [128, 410]; P.R = [272, 410]; }
+    if (lt > 3.0 && lt < 3.5) { P.L = [lx, ly + 10]; P.R = [rx, ry + 10]; P.bL = 8; P.bR = 8; P.closed = 1; P.brow = [6, 10]; P.mouth = [-.4, .1, 14];
+      P.y += 26 * hump(lt, 3.0, 3.55); P.sq += .05 * hump(lt, 3.05, 3.45); }
+    opa(p + 'tee', lt > 3.38 ? 1 : 0);
+    if (lt > 3.5) { P.happy = 1; P.mouth = [1, .45, 18]; P.blush = 1; P.L = [128, 410]; P.R = [272, 410]; P.tilt -= 5; }
+  },
+};
+
+const info = collectorReel([plage, boutiques, valise], {
+  kicker: 'LES TYPES DE COLLECTIONNEURS · EN VACANCES',
+  title: `En vacances,<br><span style="color:${SUN}">tu es lequel&nbsp;?</span>`, titleSize: 124,
+  deco: [['soleil', 920, 24, 110, 8]],
+  ghosts: [[300, 1650, 64, -8], [720, 1660, 64, 7], [64, 1770, 70, 8], [930, 1770, 80, -6]],
+});
+// The drifting ghost outlines leave before the closing lines come in, and stay under the counter.
+const ghostEls = [...document.querySelectorAll('.ghost')], baseRender = window.render;
+window.render = (t) => { baseRender(t); const g = 1 - prog(t, info.E0 - .9, info.E0 - .2); ghostEls.forEach((el) => { el.style.opacity = g; }); };
+window.render(0);
+</script></body></html>

@@ -16,8 +16,20 @@ ALL = 'PLMOYDSW'
 # Games and photo credits of the posts already scheduled, by publication date.
 # Add an entry for every new post.
 POSTS = {  # date: (IPs, photo credit or '')
+ '2027-07-06': ('L', 'Images des cartes : Ravensburger (éditions françaises). Peter Pan, Winnie l’Ourson : © Disney.'),
+ '2027-07-06-2': ('D', 'Images des cartes : scans TCGplayer (éditions anglaises).'),
+ '2027-07-07': ('S', 'Photos des produits : TCGplayer (éditions anglaises).'),
+ '2027-07-08': ('PLM', "Images des cartes : TCGdex (Pokémon), Ravensburger (Lorcana) et Scryfall (Magic), éditions françaises. Le Seigneur des Anneaux : ™ Middle-earth Enterprises."),
+ '2027-07-09': ('M', 'Images des cartes : Scryfall (éditions anglaises).'),
+ '2027-07-10': (ALL, ''),
+ '2027-07-12': (ALL, ''),
+ '2027-07-14': (ALL, "Capture de l'appli BoostZ. Titres d'actualités : YGOrganization, OnePiece.gg et MTGGoldfish, traduits par l'appli BoostZ."),
  '2027-06-24': ('O', 'Images des cartes : visuels officiels Bandai via TCGplayer (éditions anglaises), dont trois marqués SAMPLE par Bandai.'),
  '2027-06-30-2': ('M', 'Images des cartes : Scryfall (éditions anglaises).'),
+ '2027-07-16': ('P', 'Images des cartes : TCGdex (éditions françaises) et TCGplayer (les trois Mew RGB, éditions anglaises).'),
+ '2027-07-18': ('PLMD', 'Images des cartes : TCGdex (Pokémon), Ravensburger (Lorcana) et Scryfall (Magic), éditions françaises ; TCGplayer (Dragon Ball, édition anglaise).'),
+ '2027-07-21': ('D', 'Images des cartes : visuels officiels Bandai via TCGplayer (éditions anglaises), marqués SAMPLE par Bandai. Illustrations d’Akira Toriyama : © Bird Studio / Shueisha.'),
+ '2027-07-22': ('P', 'Images des cartes : TCGdex (éditions françaises).'),
  '2027-07-01': (ALL, ''),
  '2027-07-02-2': ('S', 'Images des cartes : swu-db.com et TCGplayer (éditions anglaises).'),
  '2027-07-04-2': ('M', 'Image de la carte : Scryfall (édition anglaise).'),

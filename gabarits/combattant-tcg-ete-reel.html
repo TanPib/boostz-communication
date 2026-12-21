@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ choisis ton TCG de l'été</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Choisis ton combattant" (type 8), sat. 10/07/2027, 10:00: which TCG goes in your suitcase this summer?
+// Copied from combattant-couleurs-op-reel.html (24/06/2027): the same character select (the preview of the
+// hovered fighter, the roster, the P1 cursor, the question), with the eight games as fighters, through the
+// app's own card backs (assets/dos-<game>.svg), like the first « Tu joues lequel ? » Reel of 02/04.
+// The summer angle: what you pack for each game, i.e. the size of a constructed deck, as each publisher's
+// rules give it (read on 21/12/2026):
+// - Pokémon TCG: exactly 60 cards, at most 4 copies of a card with the same name (basic Energy excepted).
+// - One Piece Card Game: 1 Leader, exactly 50 cards of the Leader's colours, and a DON!! deck of 10 cards.
+// - Disney Lorcana: at least 60 cards, one or two inks, at most 4 copies of a card.
+// - Yu-Gi-Oh!: a Main Deck of 40 to 60 cards, and an Extra Deck of up to 15 cards.
+// - Magic: at least 60 cards in Standard; exactly 100 in Commander.
+// - Star Wars: Unlimited: 1 leader, 1 base and at least 50 cards (Premier).
+// - Dragon Ball Super Card Game (Masters, the edition the app catalogues): 1 Leader and 50 cards in sanctioned
+//   tournaments (tournament regulations), 50 to 60 cards in the rule manual.
+// - World of Warcraft TCG: at least 60 cards, the hero apart (Comprehensive Rules v7.4, 23/07/2013, the last
+//   version; the game ended in 2013).
+// Sources: the publishers' rules and, for the summaries, onepiece.gg (One Piece), Beckett (Lorcana),
+// starwarsunlimited.com « Under Construction » (SWU), dbs-cardgame.com tournament rules (Dragon Ball),
+// warcraft.wiki.gg (WoW TCG CR v7.4). No card image, no price: the backs are the app's.
+// One seasonal icon (a sun, drawn here like the Easter egg of theme-paques-reel.html) and the suitcase prop.
+window.PUB = '2027-07-10';
+ICONS.soleil = ICONS.soleil || `<circle cx="50" cy="50" r="22" fill="${SUN}"/><g fill="${SUN}">${[0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<path d="M46 6 L54 6 L50 20 Z" transform="rotate(${a} 50 50)"/>`).join('')}</g>`;
+// [game, short name, big figure, line under it, small note]
+const FIGHTERS = [
+  ['pokemon', 'Pokémon', '60 cartes', 'tout pile, pas une de plus', '4 exemplaires max. d’une carte,<br>hors Énergies de base'],
+  ['onepiece', 'One Piece', '50 cartes', '+ 1 Leader et 10 cartes DON!!', 'aux couleurs de ton Leader'],
+  ['lorcana', 'Lorcana', '60 cartes', 'au minimum', 'une ou deux encres, 4 exemplaires max.'],
+  ['yugioh', 'Yu-Gi-Oh!', '40 à 60', 'cartes dans le Main Deck', '+ jusqu’à 15 dans l’Extra Deck'],
+  ['magic', 'Magic', '60 cartes', 'au minimum, en Standard', '100 tout pile en Commander'],
+  ['starwarsunlimited', 'Star Wars', '50 cartes', 'au minimum,<br>+ 1 leader et 1 base', 'Star Wars: Unlimited'],
+  ['dragonball', 'Dragon Ball', '50 cartes', '+ 1 Leader, en tournoi', 'jusqu’à 60 hors tournoi'],
+  ['wow', 'Warcraft', '60 cartes', 'au minimum, + 1 héros', 'le JCC World of Warcraft,<br>arrêté en 2013'],
+];
+const S0 = 1.4, D = 2.2, ASK = S0 + FIGHTERS.length * D + .1, OUT = ASK + 3.4;
+const RW = 100, RH = 140, RY = 1200, RX = (i) => 77 + i * 118;
+
+// The suitcase the hovered back drops into: a sticker with straps and a handle (our own drawing).
+const suitcase = `<svg class="abs" width="460" height="330" viewBox="0 0 460 330" style="left:50px;top:740px;overflow:visible;z-index:4;filter:drop-shadow(14px 14px 0 ${SHADOW})" ${A(.5, OUT, 0)}>
+  <rect x="10" y="30" width="440" height="290" rx="40" fill="${VIOLET}" stroke="${INK}" stroke-width="7"/>
+  <rect x="10" y="30" width="440" height="70" rx="34" fill="#9A64FF" stroke="${INK}" stroke-width="7"/>
+  <rect x="110" y="24" width="48" height="300" rx="8" fill="${SUN}" stroke="${INK}" stroke-width="6"/>
+  <rect x="302" y="24" width="48" height="300" rx="8" fill="${SUN}" stroke="${INK}" stroke-width="6"/>
+  <rect x="196" y="84" width="68" height="40" rx="10" fill="${INK}" stroke="${INK}" stroke-width="4"/><rect x="214" y="96" width="32" height="16" rx="5" fill="${VIOLET}"/>
+  <path d="M60 200 Q230 186 400 200" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="80" cy="326" r="20" fill="${DARK}" stroke="${INK}" stroke-width="6"/><circle cx="380" cy="326" r="20" fill="${DARK}" stroke="${INK}" stroke-width="6"/></svg>`;
+// The preview: the hovered game's back going into the suitcase, its name and what you pack.
+const preview = ([g, name, big, line, note], k) => {
+  const s = S0 + k * D, o = s + D - .05, c = GAMES[g][1];
+  return `${back(g, 140, 440, 290, -4, 3, A(s, o, -4))}
+  <div class="abs" style="left:560px;top:450px;width:470px" ${A(s + .15, o, 0, 'rise')}>
+    <div class="lab" style="font-size:24px;letter-spacing:5px;color:rgba(245,242,251,.7)">DANS TA VALISE</div>
+    <div class="h" style="font-size:84px;line-height:1;margin-top:14px;color:${c};white-space:nowrap">${name}</div>
+    <div class="h" style="font-size:100px;line-height:1;margin-top:26px;white-space:nowrap">${big}</div>
+    <div class="ui" style="font-size:33px;line-height:1.25;margin-top:16px;color:${c}">${line}</div>
+    <div class="mut" style="font-weight:600;font-size:27px;line-height:1.3;margin-top:18px">${note}</div></div>`;
+};
+// The roster: the eight backs, always there, a bar in each game's colour.
+const roster = FIGHTERS.map(([g], i) => `${back(g, RX(i), RY, RW, 0, 2, A(.5 + i * .08, OUT, 0))}
+  <div class="abs" style="left:${RX(i) + RW / 2 - 32}px;top:${RY + RH + 30}px;width:64px;height:12px;border-radius:6px;background:${GAMES[g][1]}" ${A(.6 + i * .08, OUT, 0, 'fade')}></div>`).join('');
+const cursor = FIGHTERS.map((_, k) => `<div class="abs" style="left:${RX(k) - 13}px;top:${RY - 13}px;width:${RW + 26}px;height:${RH + 26}px;border:8px solid ${SUN};border-radius:20px;z-index:1" ${A(S0 + k * D, S0 + (k + 1) * D - .05, 0, 'fade')}>
+  <div class="ui" style="position:absolute;left:-16px;top:-34px;background:${VIOLET};color:#fff;border:5px solid ${INK};border-radius:16px;padding:2px 12px;font-size:24px;box-shadow:6px 6px 0 ${SHADOW}">P1</div></div>`).join('');
+
+// The drifting ghost fades out before the end text (control, 17/12). The question and its line sit
+// above the suitcase (QC 21/12/2026: at 820 px the line ran across the suitcase and could not be read).
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, OUT - .3, 0, 'fade')}>${ghosts([[960, 1630, 66, 6]])}</div>
+  ${reelPath('M-20 1850 C160 1800 300 1895 520 1858 S860 1790 1100 1830')}
+  ${deco([['soleil', 785, 145, 130, 8]])}
+  ${head('CHOISIS TON COMBATTANT', 'all', 'Spécial vacances')}
+  <div class="abs h" style="left:70px;top:190px;width:780px;font-size:90px" ${A(-1, OUT, 0, 'rise')}>Un seul TCG<br><span style="color:${SUN}">dans ta valise.</span></div>
+  ${suitcase}
+  ${FIGHTERS.map(preview).join('')}
+  ${roster}${cursor}
+  ${st(120, 430, 840, 200, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:84px;color:${DARK}">Tu emportes lequel&nbsp;?</div>`, { fill: SUN, r: -2, z: 6, attrs: A(ASK, OUT, -2) })}
+  <div class="abs mut" style="left:0;top:672px;width:1080px;text-align:center;font-weight:600;font-size:40px;z-index:6" ${A(ASK + .5, OUT, 0, 'rise')}>Un seul jeu pour l’été, réponds en commentaire</div>
+  <div class="abs" style="left:70px;right:70px;top:1440px;text-align:center;font-family:Exo;font-size:23px;line-height:1.35;color:rgba(255,255,255,.45)" ${A(.6, OUT, 0, 'fade')}>Taille d’un deck dans les formats construits, d’après les règles des éditeurs, relues le 21/12/2026. Dragon Ball&nbsp;: Super Card Game Masters (50 cartes en tournoi officiel, 50 à 60 dans le manuel de règles). Warcraft&nbsp;: règles complètes v7.4 (2013). Dos de cartes&nbsp;: l’appli BoostZ.</div>
+  <div class="abs h" style="left:0;top:470px;width:1080px;text-align:center;font-size:92px" ${A(OUT + .2, null, 0, 'rise')}>Ton deck est prêt.<br><span style="color:${SUN}">Bonnes vacances&nbsp;!</span></div>
+  <div ${A(OUT + .7, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, OUT + 3.6);
+</script></body></html>
