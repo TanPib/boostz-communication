@@ -28,7 +28,7 @@ POSTS = {  # date: (IPs, photo credit or '')
  '2027-06-30-2': ('M', 'Images des cartes : Scryfall (éditions anglaises).'),
  '2027-07-16': ('P', 'Images des cartes : TCGdex (éditions françaises) et TCGplayer (les trois Mew RGB, éditions anglaises).'),
  '2027-07-18': ('PLMD', 'Images des cartes : TCGdex (Pokémon), Ravensburger (Lorcana) et Scryfall (Magic), éditions françaises ; TCGplayer (Dragon Ball, édition anglaise).'),
- '2027-07-21': ('D', 'Images des cartes : visuels officiels Bandai via TCGplayer (éditions anglaises), marqués SAMPLE par Bandai. Illustrations d’Akira Toriyama : © Bird Studio / Shueisha.'),
+ '2027-07-21': ('D', 'Images des cartes : TCGplayer, photos des cartes anglaises.'),
  '2027-07-22': ('P', 'Images des cartes : TCGdex (éditions françaises).'),
  '2027-07-01': (ALL, ''),
  '2027-07-02-2': ('S', 'Images des cartes : swu-db.com et TCGplayer (éditions anglaises).'),

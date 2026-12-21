@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ détail caché Évolutions Prismatiques</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Le détail caché" episode 10 (type 31), Pokémon, thu. 22/07/2027 10:00, copied from
+// details-caches.html (episode 1): one card per slide, a ring on a detail of the real scan and a
+// magnifier showing it, then the four Ogerpon side by side. Évolutions Prismatiques (Prismatic
+// Evolutions, sv08.5) has no « illustration rare », only illustrations spéciales rares (131 to 180,
+// TCGdex data): the planned « Pokémon au second plan » could not be backed by any source, so this
+// episode keeps what the scans show and what the artist said:
+// - Superdofin-ex 151/131 (Tetsuo Hara, « Illus. Tetsuo Hara » on the scan). Anime News Network,
+//   04/12/2024, quoting Hara: « This time I drew a lot of fists [...] finished with the image of the
+//   fists leaving afterimages, like the Hokuto Hyakuretsu Ken »; Siliconera, 03/12/2024: « the
+//   signature attack of the Fist of the North Star protagonist Kenshiro » (donnees/pages/dpr-ann-hara.html,
+//   dpr-siliconera-hara.html). Its French title: Ken le Survivant.
+// - The four Ogerpon (Masque Turquoise 145, du Fourneau 148, du Puits 152, de la Pierre 160, all by
+//   Yukihiro Tada, read on the scans and in TCGdex): each draws the mask huge, and the small Ogerpon
+//   itself, wearing it, sits under the attack text (read on the scans on 21/12/2026; on the Turquoise
+//   mask it is barely visible). No source mentions it (searched 21/12/2026): the slides say it is our
+//   own observation. The magnifier was cut from 3.6x to 3x by the control (the 600 px scan was soft).
+// Scans: TCGdex, French cards (600 x 825). No prices.
+window.PUB = '2027-07-22';
+const C = GAMES.pokemon[1];
+const F = (n) => `assets/dpr-fr-${n}.png`, RATIO = 600 / 825;
+const SRC = 'Images&nbsp;: TCGdex, cartes françaises d’Évolutions Prismatiques (2025). Les cercles et les loupes sont les nôtres. ©&nbsp;Pokémon / Nintendo / Creatures / GAME FREAK.';
+const DETAILS = [
+  ['superdofin', F(151), .23, .3, 2.1, 'Superdofin-ex 151/131', 'Illustration spéciale rare, Tetsuo Hara',
+    'Ces poings en rafale, c’est l’attaque de <b>Ken le Survivant</b>. Son dessinateur, Tetsuo Hara, dit l’avoir fini avec «&nbsp;des poings qui laissent des images rémanentes, comme le Hokuto Hyakuretsu Ken&nbsp;».',
+    'Source&nbsp;: Anime News Network, 04/12/2024 (les mots de Tetsuo Hara), Siliconera, 03/12/2024. '],
+  ['ogerpon-fourneau', F(148), .487, .648, 3, 'Ogerpon Masque du Fourneau-ex 148/131', 'Illustration spéciale rare, Yukihiro Tada',
+    'Le grand visage rouge, c’est son <b>masque</b>, en géant. Ogerpon lui-même, tout petit, se cache sous le texte des attaques.',
+    'Le petit Ogerpon&nbsp;: vu par nous sur les scans, aucune source ne le signale. '],
+];
+const CW = 470, D = 440, N = DETAILS.length + 1;
+const slide = ([id, img, fx, fy, z, name, set, txt, source], i) => {
+  const CH = CW / RATIO, cx = 80, cy = 250, rx = cx + fx * CW, ry = cy + fy * CH, rr = D / (2 * z);
+  const ix = 580, iy = 270;
+  return [`${i + 2}-${id}`, `${head(`LE DÉTAIL CACHÉ · ${i + 1}/${N}`, 'pokemon')}
+    ${card(img, cx, cy, CW, 0, 2, { h: CH })}
+    <svg class="abs" width="1080" height="1350" style="left:0;top:0;z-index:4;overflow:visible"><line x1="${rx + rr * .7}" y1="${ry - rr * .7}" x2="${ix + D * .15}" y2="${iy + D * .85}" stroke="${C}" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="${rx}" cy="${ry}" r="${rr}" fill="none" stroke="${C}" stroke-width="9"/></svg>
+    <div class="abs" style="left:${ix}px;top:${iy}px;width:${D}px;height:${D}px;border-radius:50%;overflow:hidden;border:9px solid ${C};box-shadow:14px 14px 0 ${SHADOW};z-index:5;background:#000">
+      <img src="${img}" style="position:absolute;max-width:none;width:${CW * z}px;height:${CH * z}px;left:${D / 2 - fx * CW * z}px;top:${D / 2 - fy * CH * z}px"></div>
+    <div class="abs" style="left:600px;top:760px;width:420px">
+      <div class="h" style="font-size:40px;line-height:1.08">${name}</div><div class="ui mut" style="font-size:26px;margin-top:10px">${set}</div></div>
+    ${st(70, 960, 940, 230, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 44px;font-size:31px;line-height:1.3;font-weight:600;color:${DARK}"><span>${txt}</span></div>`, { fill: C, r: -1, z: 6 })}
+    ${src(source + SRC)}`];
+};
+// The four Ogerpon: a ring on the small Ogerpon of each card. [number, mask, x, y of the ring in fractions]
+const OGER = [[145, 'Turquoise', .508, .679], [148, 'du Fourneau', .487, .648], [152, 'du Puits', .46, .657], [160, 'de la Pierre', .47, .645]];
+const OW = 225, OH = Math.round(OW / RATIO), OX = [70, 315, 560, 805], OY = 330;
+carousel([
+  ['1-couverture', `${ghosts([[90, 300, 80, -6], [930, 280, 80, 8]])}${track(0, 1215, .15)}${head('LE DÉTAIL CACHÉ', 'pokemon')}
+    <div class="abs h" style="left:0;top:170px;width:1080px;text-align:center;font-size:104px">Tu l’avais<br><span style="color:${C}">déjà vu&nbsp;?</span></div>
+    <div class="abs ui mut" style="left:0;top:415px;width:1080px;text-align:center;font-size:34px;font-weight:600">Ce que cachent les illustrations spéciales<br>d’Évolutions Prismatiques</div>
+    ${card(F(151), 95, 560, 300, -8, 2, { h: Math.round(300 / RATIO) })}
+    ${card(F(160), 685, 560, 300, 8, 2, { h: Math.round(300 / RATIO) })}
+    ${card(F(148), 380, 520, 320, 0, 3, { h: Math.round(320 / RATIO) })}
+    <div class="abs" style="left:70px;top:1250px">${wordmark(46)}</div><div class="abs ui mut" style="right:70px;top:1258px;font-size:30px">Swipe →</div>`],
+  ...DETAILS.map(slide),
+  [`${N + 1}-quatre-ogerpon`, `${track(N, 1150, .15)}${head(`LE DÉTAIL CACHÉ · ${N}/${N}`, 'pokemon')}
+    <div class="abs h" style="left:70px;top:140px;font-size:62px;line-height:1.05">Et c’est pareil<br><span style="color:${C}">sur les quatre masques</span></div>
+    ${OGER.map(([n], k) => card(F(n), OX[k], OY, OW, 0, 2, { h: OH })).join('')}
+    <svg class="abs" width="1080" height="1350" style="left:0;top:0;z-index:5;overflow:visible">${OGER.map(([, , fx, fy], k) => `<circle cx="${OX[k] + 8 + fx * (OW - 16)}" cy="${OY + 8 + fy * (OH - 16)}" r="30" fill="none" stroke="${C}" stroke-width="6"/>`).join('')}</svg>
+    ${OGER.map(([n, m], k) => `<div class="abs ui" style="left:${OX[k] - 12}px;top:${OY + OH + 22}px;width:${OW + 24}px;text-align:center;font-size:25px;line-height:1.2">Masque<br>${m}<br><span class="mut" style="font-size:22px">${n}/131</span></div>`).join('')}
+    ${st(70, 820, 940, 230, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 44px;font-size:31px;line-height:1.3;font-weight:600;color:${DARK}"><span>Les quatre sont signées <b>Yukihiro Tada</b>. Le masque prend toute la carte, et un petit Ogerpon se glisse sous le texte. Sur le Turquoise, il est presque invisible.</span></div>`, { fill: C, r: 1, z: 6 })}
+    ${src('Le petit Ogerpon&nbsp;: vu par nous sur les scans, aucune source ne le signale. ' + SRC)}`],
+  [`${N + 2}-fin`, `${ghosts([[110, 600, 80, -6], [900, 610, 90, 8]])}${track(N + 1, 1200, .6)}${head('LE DÉTAIL CACHÉ', 'pokemon')}
+    <div class="abs h" style="left:0;top:220px;width:1080px;text-align:center;font-size:92px">Tu connais un autre<br><span style="color:${C}">détail caché&nbsp;?</span></div>
+    <div class="abs ui mut" style="left:0;top:470px;width:1080px;text-align:center;font-size:38px;line-height:1.3">Dis-le en commentaire,<br>on le met dans le prochain&nbsp;👇</div>
+    ${closing(800)}`],
+]);
+</script></body></html>

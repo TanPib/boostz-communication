@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ zoom Akira Toriyama</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Zoom sur un artiste", Dragon Ball, wed. 21/07/2027 (10:00): Akira Toriyama (1955-2024), in
+// tribute. Reworked by the quality control of 21/12/2026: the first version was built on Fusion World
+// Manga Booster cards, and BoostZ catalogues Dragon Ball Super Card Game MASTERS only (TanPib had a
+// Dragon Ball post withdrawn on 20/12/2026 because it showed Fusion World). No Masters card is known
+// to reproduce Toriyama's own drawings (searches of 21/12/2026 on Bandai's sites and the press: his
+// manga art is on Fusion World's Manga Boosters, a 40th-anniversary playmat and sleeves, not on a
+// Masters card), so this homage tells his career and shows Masters cards of characters he created,
+// and every card slide says the card is not drawn by him.
+// Facts:
+//  - Wikipedia (fr and en, « Akira Toriyama », donnees/pages/tor-wp-*.html, read 21/12/2026): born
+//    05/04/1955 in Aichi prefecture (Kiyosu), Dr Slump (1980-1984), Dragon Ball (1984-1995, 250 to
+//    300 million copies in the French article, 260 million in the English one), character designer
+//    of Dragon Quest and Chrono Trigger, chevalier des Arts et des Lettres (2019), died 01/03/2024 of
+//    a subdural haematoma, aged 68; story and character designs of Dragon Ball Super (2015).
+//  - Bulma: Goku meets her in the first chapter (1984), she is looking for the dragon balls
+//    (Wikipedia « Dragon Ball »).
+//  - Majin Buu: first appears in chapter 460, Weekly Shōnen Jump of 01/03/1994, the last great
+//    enemy of the manga (Wikipedia « Majin Buu »).
+//  - Bardock: Goku's father, first seen in the 1990 TV special; Toriyama made him the hero of
+//    « Dragon Ball Minus » (2014) (Wikipedia « Bardock », « Dragon Ball Minus »).
+// Prices: the app's own cotes (CardPrice, language '' = TCGplayer market price of the English card,
+// updated 20/12/2026, converted by the app at the ECB rate of 18/12/2026, 1 $ = 0,93423 €):
+// BT18-148_GDR 850 $ -> 794,10 €; BT25-146 700 $ -> 653,96 €; BT27-054_SPR 169 $ -> 157,88 €.
+// Images: TCGplayer's photos of the real English cards (712-716 x 1000), clean: Bandai's official
+// images of these cards (and TCGplayer's copies of them) carry « SAMPLE ». No portrait (no freely
+// licensed photo of him other than an event photo).
+// Six weeks: BT25-146 was in the 05/03 Reel, BT18-148_GDR in the 19/04 post, BT27-054_SPR nowhere;
+// none within six weeks of 21/07.
+window.PUB = '2027-07-21';
+const G = 'dragonball', GC = GAMES[G][1], SUB = 'Zoom sur un artiste';
+const R = 1000 / 715;
+const ccard = (img, x, y, w, r, z) => card(`assets/${img}`, x, y, w, r, z, { h: Math.round(w * R) });
+const BULMA = 'tor-m-bt27-054-spr-tcgp.jpg', BUU = 'fcd-bt25-146-tcgp.jpg', BARDOCK = 'tor-m-bt18-148-gdr-tcgp.jpg';
+const NOTE = 'La carte n’est pas dessinée par Akira Toriyama&nbsp;: elle reprend un personnage qu’il a créé.';
+const CRED = 'Images&nbsp;: TCGplayer, photos des cartes anglaises. ©&nbsp;Bird Studio / Shueisha, Toei Animation, Bandai.';
+const row = (y, img, name, sub, eurv, usdv) => `${ccard(img, 90, y, 150, -3, 3)}
+  <div class="abs" style="left:290px;top:${y + 14}px;width:730px">
+    <div class="ui" style="font-size:34px;line-height:1.15">${name}</div><div class="mut" style="font-weight:600;font-size:24px;margin-top:4px;white-space:nowrap">${sub}</div>
+    <div style="display:flex;align-items:center;gap:22px;margin-top:12px"><span class="h" style="font-size:50px;color:${GC};white-space:nowrap">${eur(eurv)}</span><div class="mut" style="font-size:22px;font-weight:600;line-height:1.25;white-space:nowrap">${usd(usdv)} convertis<br>au taux BCE</div></div></div>`;
+// One card big on the left, the text on the right, the note that the art is not his under it.
+const feature = (img, kicker, title, cardName, setName, txt, i, source) => [`${i}-${kicker.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`, `${track(i - 1, 1180, .15)}${head(kicker, G, SUB)}
+    ${ccard(img, 70, 190, 440, -3, 3)}
+    <div class="abs h" style="left:560px;top:190px;width:470px;font-size:62px;line-height:1.06">${title}</div>
+    <div class="abs ui" style="left:560px;top:360px;width:460px;font-size:30px;line-height:1.4">${txt}</div>
+    <div class="abs mut" style="left:60px;width:460px;top:${190 + Math.round(440 * R) + 30}px;text-align:center;font-weight:600;font-size:24px;line-height:1.3">${cardName}<br>${setName}</div>
+    <div class="abs mut" style="left:560px;top:${190 + Math.round(440 * R) + 30}px;width:460px;font-size:23px;font-weight:600;line-height:1.35;color:${VSOFT}">${NOTE}</div>
+    ${src(`${source} ${CRED}`)}`];
+carousel([
+  ['1-couverture', `${ghosts([[80, 1000, 70, -6], [930, 1000, 70, 8]])}${track(0, 1180, .4)}${head('ZOOM SUR UN ARTISTE', G, 'Akira Toriyama')}
+    ${ccard(BULMA, 100, 230, 290, -9, 2)}${ccard(BUU, 690, 230, 290, 9, 2)}${ccard(BARDOCK, 380, 190, 320, 0, 3)}
+    <div class="abs h" style="left:0;top:700px;width:1080px;text-align:center;font-size:76px;white-space:nowrap">Akira Toriyama,<br><span style="color:${GC}">le père de Dragon&nbsp;Ball.</span></div>
+    <div class="abs mut" style="left:0;top:920px;width:1080px;text-align:center;font-weight:600;font-size:34px">Ses personnages, sur nos cartes. En hommage (1955-2024).</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ['2-qui', `${ghosts([[110, 1040, 64, -6], [910, 1040, 64, 8]])}${track(1, 1185, .3)}${head('QUI EST-CE ?', G, SUB)}
+    <div class="abs h" style="left:70px;top:186px;font-size:76px">Le créateur<br><span style="color:${GC}">de Goku.</span></div>
+    <div class="abs ui" style="left:70px;right:70px;top:400px;font-size:34px;line-height:1.42">Né en 1955 dans la préfecture d’Aichi, au Japon, il signe <span style="white-space:nowrap"><i>Dr&nbsp;Slump</i> (1980-1984)</span>, puis <span style="white-space:nowrap"><i>Dragon&nbsp;Ball</i> (1984-1995)</span>, vendu à plus de 250&nbsp;millions d’exemplaires. Il dessine aussi les personnages de <i>Dragon Quest</i> et de <i>Chrono Trigger</i>. Il meurt le 1<sup>er</sup>&nbsp;mars&nbsp;2024, à 68&nbsp;ans.</div>
+    ${st(70, 820, 940, 190, `<div style="padding:34px 46px;color:${DARK}"><div class="lab" style="font-size:22px;letter-spacing:3px">LE SAVAIS-TU&nbsp;?</div><div class="ui" style="font-size:31px;line-height:1.35;margin-top:14px">En 2019, la France l’a fait<br>chevalier des Arts et des Lettres.</div></div>`, { fill: GC, r: -1.5, z: 3 })}
+    ${src('Source&nbsp;: Wikipédia, «&nbsp;Akira Toriyama&nbsp;», en français et en anglais, relevé le 21/12/2026. Pas de portrait&nbsp;: la seule photo de lui sous licence libre est une photo d’événement.')}`],
+  feature(BULMA, '1984', `Tout commence<br><span style="color:${GC}">avec Bulma.</span>`, 'Bulma, Compagnonne d’Aventure', 'BT27-054, rare spéciale (SPR)',
+    'Dans le tout premier chapitre, un petit garçon à queue de singe, Goku, croise la route de Bulma. Elle cherche les sept boules de cristal.', 3,
+    'Source&nbsp;: Wikipédia, «&nbsp;Dragon Ball&nbsp;».'),
+  feature(BUU, '1994', `Le dernier<br><span style="color:${GC}">grand méchant.</span>`, 'Buu, Majin sans Limite', 'BT25-146, rare secrète (SCR)',
+    'Majin Buu arrive dans le <i>Weekly Shōnen Jump</i> du 1<sup>er</sup>&nbsp;mars&nbsp;1994. C’est le dernier grand ennemi du manga, qui s’achève l’année suivante.', 4,
+    'Source&nbsp;: Wikipédia, «&nbsp;Majin Buu&nbsp;».'),
+  feature(BARDOCK, '2014', `Le père<br><span style="color:${GC}">de Goku.</span>`, 'Bardock, Commencement de la Légende', 'BT18-148, God Rare (GDR)',
+    'Bardock apparaît en 1990 dans un téléfilm. En 2014, Toriyama en fait le héros d’un chapitre inédit, <i>Dragon Ball Minus</i>.', 5,
+    'Source&nbsp;: Wikipédia, «&nbsp;Bardock&nbsp;».'),
+  ['6-cote', `${track(5, 1170, .1)}${head('LEUR COTE', G, SUB)}
+    <div class="abs h" style="left:70px;top:160px;font-size:76px">Ses personnages,<br><span style="color:${GC}">à quel prix&nbsp;?</span></div>
+    ${row(380, BARDOCK, 'Bardock, Commencement de la Légende', 'BT18-148, God Rare, carte anglaise', 794.10, 850)}
+    ${row(640, BUU, 'Buu, Majin sans Limite', 'BT25-146, rare secrète, carte anglaise', 653.96, 700)}
+    ${row(900, BULMA, 'Bulma, Compagnonne d’Aventure', 'BT27-054, rare spéciale, carte anglaise', 157.88, 169)}
+    ${src('Cotes de l’appli BoostZ au 20/12/2026&nbsp;: prix de marché TCGplayer des cartes anglaises, convertis au taux BCE du 18/12/2026 (1&nbsp;$ = 0,93423&nbsp;€). ' + CRED)}`],
+  ['7-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(6, 1200, .6)}${head('EN HOMMAGE', G, SUB)}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:88px">Ton personnage préféré<br><span style="color:${GC}">d’Akira Toriyama&nbsp;?</span></div>
+    ${back(G, 330, 470, 180, -8, 2)}${back(G, 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>

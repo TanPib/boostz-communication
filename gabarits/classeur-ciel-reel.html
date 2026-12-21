@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ classeur le ciel</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-07-18';
+// "Le classeur à thème", page Le ciel (sun. 18/07/2027, 10:00), copied from the garden page
+// (classeur-jardin-reel.html, 27/06/2027), the latest of the series: same binder, nine real cards of
+// birds and clouds from four games, slid in one by one; the garden green becomes a sky blue, the
+// flowers under the page small clouds that puff up as the cards land, the falling petals clouds
+// drifting slowly in the margins, the pollen a few sun glints. No seasonal icon.
+// None of these nine cards is elsewhere in PLANNING.md or donnees/calendrier/legendes (grep of
+// 21/12/2026; the Togekiss of the 22/02 lexicon is another card, Étincelles Déferlantes 072/191).
+// Pokémon (French scans, TCGdex, 600 x 825): Altaria (Règne Delta 116/103, kodama), Togekiss
+// (Héros Transcendants 235/217, satoma), Lakmécygne (Flamme Blanche 110/086, Gemi), all three
+// illustration rares.
+// Lorcana (French scans, Ravensburger, 1468 x 2048): Archimède, Hibou messager (set 14, 210/204,
+// épique, Greg Shrader), Château de Wyvern, Au-dessus des nuages (set 10, 204/204, Etienne Savoie),
+// Iago, Hors de portée (set 8, 195/204, Carlos Luzzi).
+// Magic (French scans, Scryfall, 745 x 1040): Oiseaux de paradis (Ravnica Remastered 432, sans
+// bordure, Kemonomichi), Rokh compagnon (Khans of Tarkir 31, Mark Zug).
+// Dragon Ball Super Card Game Masters: Kinto-un (Flying Nimbus, BT3-104, Cross Worlds), TCGplayer's scan
+// of the English card (260 x 363, shown at 236 px, never zoomed), clean, where Bandai's French image
+// carries « SAMPLE » across the art. Son Gohan et Hire-Dragon (BT11-095) was left out: every image of it
+// (Bandai's French one, TCGplayer's English one) carries « SAMPLE ».
+// No prices. Music: Mixkit n° 779 (see the captions JSON).
+const SKY = '#8FD3FF', SUNNY = '#FFE58A', CLOUD = '#F4F8FF';
+const CARDS = ['cie-pk-altaria-me06-116.png', 'cie-lo-archimede-set14-210.jpg', 'cie-mg-oiseaux-paradis-rvr-432.png',
+  'cie-db-kintoun-bt3-104-tcgp.jpg', 'cie-pk-togekiss-me025-235.png', 'cie-lo-wyvern-set10-204.jpg',
+  'cie-mg-rokh-compagnon-ktk-31.png', 'cie-pk-lakmecygne-sv105w-110.png', 'cie-lo-iago-set8-195.jpg'];
+const T0 = 1.6, STEP = .55, HOLD = T0 + 9 * STEP + .4, END = HOLD + 3.4;
+const W = 236, H = 330, GX = 24, GY = 28, PAD = 36, PW = 3 * W + 2 * GX + 2 * PAD, PH = 3 * H + 2 * GY + 2 * PAD, PX = (1080 - PW) / 2, PY = 506;
+const pos = (i) => [PAD + (i % 3) * (W + GX), PAD + Math.floor(i / 3) * (H + GY)];
+// Sleeves: an empty pocket, the card, a soft sky-blue and sun glow that creeps in at its corners, then the sleeve's gloss.
+const pockets = CARDS.map((img, i) => { const [x, y] = pos(i); return `
+  <div class="abs" style="left:${x}px;top:${y}px;width:${W}px;height:${H}px;border-radius:14px;background:rgba(255,255,255,.07);border:3px solid rgba(255,255,255,.25)"></div>
+  <div id="c${i}" class="abs" style="left:${x}px;top:${y}px;width:${W}px;height:${H}px;border-radius:12px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.45);opacity:0"><img src="assets/${img}" style="width:100%;height:100%;object-fit:cover;display:block">
+    <div id="fr${i}" style="position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 0 0,rgba(255,229,138,.36),rgba(255,229,138,0) 30%),radial-gradient(circle at 100% 100%,rgba(143,211,255,.4),rgba(143,211,255,0) 26%)"></div></div>
+  <div class="abs" style="left:${x}px;top:${y}px;width:${W}px;height:${H}px;border-radius:14px;overflow:hidden;pointer-events:none"><div id="sh${i}" style="position:absolute;top:-20%;left:-60%;width:40%;height:140%;background:linear-gradient(90deg,transparent,rgba(255,250,230,.6),transparent);transform:rotate(18deg);opacity:0"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.18),transparent 40%,transparent 70%,rgba(255,255,255,.1))"></div></div>`; }).join('');
+// The page's bottom edge: a sky-blue strip with a dotted line, and under it nine small clouds, one per card, that puff up as the cards land.
+const ICL = Array.from({ length: 9 }, (_, i) => [PAD + (i % 3) * (W + GX) + W * (.2 + .3 * Math.floor(i / 3)), 14 + 7 * ((i * 5) % 3), 22 + 6 * (i % 2)]);
+// A small cloud, three puffs on a flat base, flat fill edged in INK.
+const ball = (x, y, r, i) => { const c = [CLOUD, '#DDEFFF', '#FFFFFF'][i % 3], s = r * .55;
+  return `<g id="ic${i}" style="transform-origin:${x}px ${y + r}px;transform:scale(0)"><path d="M${x - s * 1.5} ${y + s * .6} a${s * .6} ${s * .6} 0 0 1 ${s * .35} ${-s * 1.05} a${s * .75} ${s * .75} 0 0 1 ${s * 1.3} ${-s * .35} a${s * .6} ${s * .6} 0 0 1 ${s * 1.1} ${s * .55} a${s * .5} ${s * .5} 0 0 1 ${s * .25} ${s * .85} Z" fill="${c}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/></g>`; };
+const icicles = `<svg class="abs" width="${PW}" height="140" viewBox="0 0 ${PW} 140" style="left:0;top:${PH - 14}px;z-index:4;overflow:visible;filter:drop-shadow(6px 6px 0 ${SHADOW})">
+  <rect x="8" y="10" width="${PW - 16}" height="18" rx="9" fill="#2C5A8C" stroke="${INK}" stroke-width="4"/><path d="M30 19 H${PW - 30}" fill="none" stroke="${SUNNY}" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round"/>
+  ${ICL.map(([x, dy, r], i) => ball(x, 66 + dy * .3, r * .95, i)).join('')}</svg>`;
+// Clouds drifting slowly across, and a few sun glints. Both stay in the margins and behind the page.
+const rnd = (i, k) => ((Math.sin(i * 127.1 + k * 311.7) * 43758.5453) % 1 + 1) % 1;
+const FLAKES = Array.from({ length: 14 }, (_, i) => [rnd(i, 1) * 1300 - 150, 140 + rnd(i, 2) * 1720, 60 + rnd(i, 3) * 50, 14 + rnd(i, 4) * 16, .16 + rnd(i, 5) * .16, rnd(i, 6) * 6]);
+const GLINT = Array.from({ length: 14 }, (_, i) => [i % 2 ? 985 + rnd(i, 7) * 45 : 25 + rnd(i, 7) * 45, 560 + rnd(i, 8) * 1000, 6 + rnd(i, 9) * 6, rnd(i, 10) * 6]);
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px;background:linear-gradient(180deg,#10284A 0%,#131020 55%,#132A4C 100%)"></div>
+  <div class="abs" style="left:-200px;top:380px;width:1480px;height:1400px;background:radial-gradient(ellipse at 50% 50%,rgba(143,211,255,.15),rgba(143,211,255,0) 60%)"></div>
+  ${FLAKES.map((_, i) => `<svg id="f${i}" class="abs" viewBox="-60 -40 120 80"><path d="M-54 22 a20 20 0 0 1 12 -34 a26 26 0 0 1 46 -12 a22 22 0 0 1 38 18 a17 17 0 0 1 10 28 Z" fill="${[CLOUD, '#DDEFFF', '#FFFFFF'][i % 3]}"/></svg>`).join('')}
+  ${GLINT.map(([x, y, s], i) => `<svg id="gl${i}" class="abs" width="${s * 2}" height="${s * 2}" viewBox="-10 -10 20 20" style="left:${x}px;top:${y}px"><circle r="7" fill="${SUNNY}"/></svg>`).join('')}
+  <div class="abs lab" style="left:0;top:170px;width:1080px;text-align:center;font-size:26px;letter-spacing:6px;color:${SKY}" ${A(0, END, 0, 'fade')}>LE CLASSEUR À THÈME</div>
+  <div class="abs h" style="left:0;top:250px;width:1080px;text-align:center;font-size:84px;white-space:nowrap" ${A(0, END, 0, 'rise')}>Page <span style="color:${SKY}">Le ciel</span></div>
+  <div class="abs mut" style="left:0;top:398px;width:1080px;text-align:center;font-weight:600;font-size:34px" ${A(.3, END, 0, 'rise')}>9 cartes d’oiseaux et de nuages, 4 jeux.</div>
+  <div id="page" class="abs" style="left:${PX}px;top:${PY}px;width:${PW}px;height:${PH}px;border-radius:30px;background:linear-gradient(160deg,rgba(143,211,255,.24),rgba(29,23,48,.92) 55%,rgba(255,229,138,.12));border:6px solid ${INK};box-shadow:16px 16px 0 ${SHADOW};z-index:2;transform-origin:50% 0" ${A(.4, END, 0, 'fade')}>${pockets}${icicles}</div>
+  <div class="abs src" style="left:60px;right:60px;bottom:84px;text-align:center;font-size:23px;color:rgba(255,255,255,.5)" ${A(.4, END, 0, 'fade')}>Pokémon&nbsp;: TCGdex. Lorcana&nbsp;: Ravensburger. Magic&nbsp;: Scryfall.<br>Éditions françaises. Dragon&nbsp;Ball&nbsp;: TCGplayer, cartes anglaises.</div>
+  <div class="abs" style="left:0;top:0;width:1080px;height:1920px;background:rgba(11,8,18,.88);z-index:8" ${A(END, null, 0, 'fade')}></div>
+  <div class="abs h" style="left:0;top:330px;width:1080px;text-align:center;font-size:96px;z-index:9" ${A(END + .2, null, 0, 'rise')}>Laquelle tu glisses<br><span style="color:${SKY}">dans ton classeur&nbsp;?</span></div>
+  <div class="abs ui" style="left:0;top:610px;width:1080px;text-align:center;font-size:40px;color:${VSOFT};z-index:9" ${A(END + .6, null, 0, 'rise')}>Propose le prochain thème en commentaire</div>
+  <div class="abs mut" style="left:0;top:700px;width:1080px;text-align:center;font-weight:600;font-size:32px;z-index:9" ${A(END + .9, null, 0, 'rise')}>Et toi, plutôt Altaria ou Archimède&nbsp;?</div>
+  <div class="abs" style="left:0;top:0;width:1080px;height:1920px;z-index:9" ${A(END + 1.2, null, 0, 'fade')}>${closing(1050)}</div>`, END + 5);
+const base = window.render;
+window.render = (t) => {
+  base(t);
+  FLAKES.forEach(([x, y, s, v, o, ph], i) => { const e = document.getElementById('f' + i), xx = -160 + (((x + 160 + t * v) % 1400) + 1400) % 1400, yy = y + Math.sin(t * .4 + ph) * 8;
+    // The clouds drift slowly to the right; they fade out over the title band and the source line, so no
+    // decoration crosses text.
+    const keep = Math.min(clamp(Math.abs(yy - 310) / 60 - 2.2), clamp(Math.abs(yy - 1770) / 40 - 1.6));
+    e.style.cssText = `position:absolute;width:${s}px;height:${s * .66}px;opacity:${(o * keep).toFixed(3)};z-index:0;left:${xx}px;top:${yy}px`; });
+  GLINT.forEach(([, , , ph], i) => { const e = document.getElementById('gl' + i), k = .5 + .5 * Math.sin(t * 1.4 + ph * 3);
+    e.style.opacity = .1 + .45 * k; e.style.transform = `translateY(${-t * 8}px) scale(${.6 + .4 * k})`; });
+  CARDS.forEach((_, i) => { const at = T0 + i * STEP, p = clamp((t - at) / .4), e = document.getElementById('c' + i);
+    // The card slides down into its sleeve, the sleeve catches the light, a soft glow creeps in and its flower blooms.
+    e.style.opacity = clamp(p / .15); e.style.transform = `translateY(${-90 * (1 - out3(p))}px) rotate(${4 * (1 - out3(p)) * (i % 2 ? 1 : -1)}deg)`;
+    const g = clamp((t - at - .35) / .6), sh = document.getElementById('sh' + i);
+    sh.style.opacity = g > 0 && g < 1 ? 1 : 0; sh.style.left = `${-60 + 190 * g}%`;
+    document.getElementById('fr' + i).style.opacity = (out3((t - at - .3) / .9) * (.85 + .15 * Math.sin(t * 2 + i))).toFixed(3);
+    document.getElementById('ic' + i).style.transform = `scale(${out3((t - at - .2) / .7).toFixed(3)})`; });
+  // A slow push in once the page is full, grown downwards so the title stays clear.
+  const z = out3((t - HOLD) / 3);
+  const pg = document.getElementById('page'); pg.style.transform = `${pg.style.transform} scale(${1 + .03 * z})`;
+};
+window.render(0);
+</script></body></html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ raretés Pokémon, ère Méga</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Les raretés expliquées", saison 2, Pokémon (type 25), fri. 16/07/2027 10:00, copied from
+// raretes.html (season 1, whose Pokémon episode of 17/11/2026 already went from the Commune to the
+// Méga Hyper Rare of the first set, Méga-Évolution). This episode shows what the Méga-Évolution era
+// added since: the same Pokémon in its four top rarities of Héros Transcendants (one of them, the
+// Méga Attaque Rare, new to this set), then the three rarities of 30ᵉ Anniversaire.
+// Facts read on 21/12/2026:
+//  - TCGdex cards database (github tcgdex/cards-database, data/Mega Evolution): Héros Transcendants
+//    (me02.5, released 30/01/2026, 217 + 78 cards) prints Méga-Dracolosse-ex as 152 (Double rare,
+//    aky CG Works), 290 (Special illustration rare, DOM), 271 (Mega Attack Rare, DOM) and 295
+//    (Mega Hyper Rare, aky CG Works); its Mega Attack Rares are the seven cards 265 to 271, its Mega
+//    Hyper Rares 294 and 295. 30ᵉ Anniversaire (30th, 16/09/2026, 128 cards): 30 « Pikachu Rare »
+//    (023 to 052), two « Futuristic Rare » (Mewtwo-ex 157, Mew-ex 158, YOSHIROTTEN), three « RGB
+//    Rare » Mew (R, G, B, YOSHIROTTEN; TCGdex: « son existence est remise en cause par les experts »).
+//  - The markers are read on the French scans (TCGdex): ★★ black, ★★ gold, a pink and a green star,
+//    a four-point star, the Pikachu badge with « 25/30 », a purple star.
+//  - Pull rates: Wargamer, 17/09/2026 (Tommy13's count of 4 063 English packs): Futuristic Rare
+//    about 1 in 100, one RGB Rare seen in 4 063 packs (true rate anywhere from 1 in 718 to 1 in
+//    23 016); slot 5 is always a Pikachu (Wargamer; Pokékalos: 5 cards a pack, one of them a Pikachu).
+//    Pokékalos also names the rarity « Futuriste Rare » in French. No rate for Héros Transcendants.
+//  - Prices: Cardmarket trend (all languages) through the TCGdex API, read on 21/12/2026
+//    (donnees/pages/rpm-tcgdex-*.json, updated 20-21/12).
+window.PUB = '2027-07-16';
+const G = 'pokemon', C = GAMES[G][1];
+const SW = 600, SH = 825, DAY = '21/12/2026';
+const ASC = 'Héros Transcendants', TH = '30ᵉ Anniversaire';
+// [img, name, alias, marker, look, rate, rate note, card line, zoom [x, y, w, h] on the scan]
+const ITEMS = [
+  ['rpm-dracolosse-152.png', 'Double rare', 'Double Rare · ex', 'Deux étoiles noires.', 'Un Pokémon-ex holo, au cadre normal du set.', null, null, `Méga-Dracolosse-ex 152/217<br>${ASC}`, [92, 772, 120, 32]],
+  ['rpm-dracolosse-290.png', 'Illustration spéciale rare', 'Special Illustration Rare · SIR', 'Deux étoiles dorées.', 'Une scène inédite sur toute la carte, ici signée DOM.', null, null, `Méga-Dracolosse-ex 290/217<br>${ASC}`, [92, 772, 120, 32]],
+  ['rpm-dracolosse-271.png', 'Méga Attaque Rare', 'Mega Attack Rare · nouvelle', 'Deux étoiles, une rose et une verte.', 'De grandes lettres en katakana japonais traversent l’illustration. Elle est née dans ce set, qui en compte 7.', null, null, `Méga-Dracolosse-ex 271/217<br>${ASC}`, [92, 772, 120, 32]],
+  ['rpm-dracolosse-295.png', 'Méga Hyper Rare', 'Mega Hyper Rare', 'Une étoile à 4 branches.', 'Toute dorée. Une ou deux par set de l’ère Méga&nbsp;: deux dans celui-ci.', null, null, `Méga-Dracolosse-ex 295/217<br>${ASC}`, [92, 772, 120, 32]],
+  ['rpm-pikachu-047.png', 'Rare Pikachu', `Pikachu Rare · ${TH}`, 'Un badge Pikachu et un 2<sup>e</sup> numéro&nbsp;: 25/30.', '30 Pikachu, dessinés par 30 artistes. Celui-ci est d’Atsuko Nishida.', '1 par booster', 'le 5<sup>e</sup> emplacement', `Pikachu 047/128<br>${TH}`, [95, 772, 160, 32]],
+  ['rpm-mewtwo-157.png', 'Futuriste Rare', `Futuristic Rare · ${TH}`, 'Une étoile violette.', 'Deux cartes seulement, Mewtwo-ex et Mew-ex, signées YOSHIROTTEN.', '1 booster sur 100', 'environ, estimation', `Mewtwo-ex 157/128<br>${TH}`, [92, 772, 120, 32]],
+];
+const N = ITEMS.length + 1; // + the RGB slide
+const cardImg = (img, x, y, w, r, z = 3) => { const h = w * SH / SW;
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);border:8px solid ${INK};border-radius:${w * .05}px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};z-index:${z};background:#000"><img src="assets/${img}" style="width:100%;height:100%;display:block;object-fit:cover"></div>`; };
+// The marker, cut from the same scan and magnified, as a sticker.
+const zoom = (img, [zx, zy, zw, zh], x, y) => { const k = Math.min(2.8, 420 / zw), w = zw * k, h = zh * k;
+  return [`<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border:7px solid ${INK};border-radius:24px;box-shadow:12px 12px 0 ${SHADOW};overflow:hidden;z-index:5;transform:rotate(2deg);background:url(assets/${img}) ${-zx * k}px ${-zy * k}px / ${SW * k}px ${SH * k}px no-repeat"></div>`, y + h]; };
+const RATES = 'Taux&nbsp;: estimations d’un collectionneur sur 4&nbsp;063 boosters anglais (Wargamer, 17/09/2026), pas des chiffres officiels.';
+const SOURCES = `Sources&nbsp;: TCGdex, Pokékalos, Wargamer, relevé le ${DAY}. Cartes&nbsp;: TCGdex, cartes françaises. ©&nbsp;Pokémon / Nintendo / Creatures / GAME FREAK.`;
+const raritySlide = ([img, name, alias, mark, look, rate, rnote, cardLine, z], i) => {
+  const [zh, zb] = zoom(img, z, 600, 410), ty = zb + 34;
+  return [`${i + 2}-${img.replace(/^rpm-|\.\w+$/g, '')}`, `${track(i + 1, 335, .1)}${head(`RARETÉ ${i + 1} / ${N}`, G, 'Les raretés expliquées')}
+    <div class="abs h" style="left:70px;top:${name.length > 16 ? 168 : 150}px;font-size:${name.length > 16 ? 68 : 96}px;white-space:nowrap">${name}</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${C}">${alias}</div>
+    ${cardImg(img, 60, 360, 480, -2)}
+    <div class="abs lab" style="left:600px;top:372px;font-size:22px;letter-spacing:5px;color:${VSOFT}">LE SYMBOLE</div>
+    ${zh}
+    <div class="abs ui" style="left:600px;top:${ty}px;width:420px;font-size:34px;line-height:1.25">${mark}</div>
+    <div class="abs lab" style="left:600px;top:${ty + 140}px;font-size:22px;letter-spacing:5px;color:${VSOFT}">LA CARTE</div>
+    <div class="abs" style="left:600px;top:${ty + 178}px;width:420px;font-family:Poppins;font-weight:600;font-size:31px;line-height:1.3">${look}</div>
+    ${rate ? `<div class="abs h" style="left:600px;top:980px;width:440px;font-size:48px;color:${C};white-space:nowrap">${rate}</div><div class="abs mut" style="left:600px;top:1044px;width:420px;font-size:24px;font-weight:600">${rnote}</div>` : ''}
+    <div class="abs mut" style="left:60px;top:${360 + 480 * SH / SW + 26}px;width:480px;text-align:center;font-family:Exo;font-weight:600;font-size:24px;line-height:1.3">${cardLine}</div>
+    ${src(`${rate && rnote.startsWith('environ') ? RATES + ' ' : ''}${SOURCES}`)}`];
+};
+// The RGB slide: the three Mew side by side (TCGplayer's scans of the English cards: TCGdex serves no image of them).
+const MEW = ['r', 'g', 'b'].map((l) => `rpm-mew-rvb-${l}-en.jpg`);
+const rgbSlide = [`${N + 1}-rgb`, `${track(N, 335, .1)}${head(`RARETÉ ${N} / ${N}`, G, 'Les raretés expliquées')}
+    <div class="abs h" style="left:70px;top:150px;font-size:96px;white-space:nowrap">RGB Rare</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${C}">RGB Rare · ${TH}</div>
+    ${cardImg(MEW[0], 70, 360, 300, -5, 3)}${cardImg(MEW[1], 390, 350, 300, 0, 4)}${cardImg(MEW[2], 710, 360, 300, 5, 3)}
+    <div class="abs mut" style="left:0;top:790px;width:1080px;text-align:center;font-family:Exo;font-weight:600;font-size:24px">Mew R, Mew G et Mew B, ${TH} (cartes anglaises)</div>
+    <div class="abs ui" style="left:70px;right:70px;top:850px;font-size:34px;line-height:1.35;text-align:center">Trois Mew, marqués R, G et B, signés YOSHIROTTEN.<br>La plus rare du set, et son taux reste inconnu.</div>
+    ${st(70, 1010, 940, 150, `<div class="ui" style="display:flex;align-items:center;justify-content:center;height:100%;padding:0 40px;font-size:31px;line-height:1.3;color:${DARK};text-align:center">Une seule trouvée sur 4&nbsp;063 boosters.<br>Chaque Mew cote plus de 2&nbsp;000&nbsp;€.</div>`, { fill: C, r: -1, z: 4 })}
+    ${src(`Source&nbsp;: Wargamer, 17/09/2026 (comptage de Tommy13 sur 4&nbsp;063 boosters anglais&nbsp;: le vrai taux serait entre 1 sur 718 et 1 sur 23&nbsp;016). Cotes&nbsp;: tendance Cardmarket, toutes langues, via TCGdex, le ${DAY}&nbsp;: R 2&nbsp;451,33&nbsp;€, G 2&nbsp;015,97&nbsp;€, B 2&nbsp;119,28&nbsp;€. Images&nbsp;: TCGplayer, cartes anglaises. ©&nbsp;Pokémon / Nintendo / Creatures / GAME FREAK.`)}`];
+// Prices: Cardmarket trend through TCGdex, all languages, 21/12/2026.
+const PRICES = [
+  ['rpm-dracolosse-152.png', 'Double rare', '152/217', 3.36],
+  ['rpm-dracolosse-271.png', 'Méga Attaque Rare', '271/217', 20.09],
+  ['rpm-dracolosse-295.png', 'Méga Hyper Rare', '295/217', 208.01],
+  ['rpm-dracolosse-290.png', 'Illustration spéciale rare', '290/217', 288.37],
+];
+const prow = (y, [img, name, num, v]) => `${cardImg(img, 90, y, 128, -3, 3)}
+  <div class="abs" style="left:262px;top:${y + 26}px;width:500px"><div class="ui" style="font-size:36px;white-space:nowrap">${name}</div><div class="mut" style="font-weight:600;font-size:25px;margin-top:4px">Méga-Dracolosse-ex ${num}</div></div>
+  <div class="abs h" style="left:760px;top:${y + 40}px;width:250px;text-align:right;font-size:52px;color:${C};white-space:nowrap">${eur(v)}</div>`;
+carousel([
+  ['1-couverture', `${ghosts([[70, 1080, 80, -6], [930, 1060, 70, 8]])}${track(0, 1180, .4)}${head('LE GUIDE', G, 'Les raretés, saison 2')}
+    ${cardImg('rpm-dracolosse-271.png', 120, 250, 260, -8)}${cardImg('rpm-dracolosse-295.png', 410, 220, 260, 0, 4)}${cardImg('rpm-mewtwo-157.png', 700, 250, 260, 8)}
+    <div class="abs h" style="left:0;top:690px;width:1080px;text-align:center;font-size:84px">Méga Attaque, Futuriste…<br><span style="color:${C}">tu t’y retrouves&nbsp;?</span></div>
+    <div class="abs mut" style="left:0;top:930px;width:1080px;text-align:center;font-weight:600;font-size:34px">Les raretés de l’ère Méga-Évolution,<br>et comment les reconnaître.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ...ITEMS.map(raritySlide),
+  rgbSlide,
+  [`${N + 2}-les-prix`, `${track(N + 1, 1215, .1)}${head('LE PRIX', G, 'Les raretés expliquées')}
+    <div class="abs h" style="left:70px;top:150px;font-size:76px;line-height:1.08">Le même Pokémon,<br><span style="color:${C}">pas le même prix.</span></div>
+    ${PRICES.map((p, i) => prow(350 + i * 180, p)).join('')}
+    <div class="abs ui" style="left:70px;right:70px;top:1085px;font-size:30px;line-height:1.3;text-align:center">La plus rare n’est pas toujours la plus chère&nbsp;: l’illustration spéciale passe devant la dorée.</div>
+    ${src(`Tendance Cardmarket, toutes langues confondues, via TCGdex, le ${DAY}. Scans&nbsp;: TCGdex, cartes françaises de ${ASC}. ©&nbsp;Pokémon / Nintendo / Creatures / GAME FREAK.`)}`],
+  [`${N + 3}-boostz`, `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [110, 1120, 70, 4], [920, 1100, 80, -6]])}${track(N + 2, 1200, .6)}${head('SUR BOOSTZ', G, 'Les raretés expliquées')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:96px">Et la tienne,<br><span style="color:${C}">elle vaut combien&nbsp;?</span></div>
+    ${back(G, 330, 470, 180, -8, 2)}${back(G, 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>
