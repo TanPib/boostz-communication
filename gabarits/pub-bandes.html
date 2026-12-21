@@ -3,37 +3,58 @@
 <link rel="stylesheet" href="fonts/local.css">
 <script src="posts-emblems.js"></script><script src="stickers.js"></script>
 </head><body><script>
-// MOCKUP (21/12/2026): the « diagonal bands » FORMAT only, in BoostZ's own identity. TanPib asked to
-// take inspiration from a shop ad's format without copying it, so nothing of that ad is kept: no
-// elemental scenery, no Kanto starters, no promo line. Here: a Pub BoostZ (type 9, about the app,
-// three games), bands rising to the right, each band a flat game-colour field patterned with the
-// app's own card back, the dashed path, real card scans, and the app's three promises.
+// MOCKUP v2 (21/12/2026): the « diagonal bands » FORMAT only, in BoostZ's own identity. TanPib asked
+// to take inspiration from a shop ad's format without copying it (first mockup removed the same
+// day), then « améliore ». A Pub BoostZ (type 9, about the app, three games): bands rising to the
+// right with a white sticker edge and a hard shadow, each a game-colour field patterned with the
+// app's card back, a glow behind each real French scan, and one piece of the app per band:
+//  - Ta collection: the 8 game emblems;
+//  - Ta cote: a real cote from the app (CardPrice, read 21/12/2026): Elsa, Esprit de l'hiver,
+//    Premier Chapitre 207, 828,41 €, source tcgcsv = TCGplayer market price of the English card;
+//  - Ton état: the scan's corner brackets around the card and the word « pré-estimation » (no
+//    figure: it is the feature, not a result).
 window.PUB = '2026-12-22';
-const L = GAMES.lorcana[1], M = GAMES.magic[1], Y = GAMES.yugioh[1];
-// Bands (1080 × 1350) rising to the right, under a dark header with the wordmark.
+const M = GAMES.magic[1], L = GAMES.lorcana[1], Y = GAMES.yugioh[1];
+// Bands (1080 × 1350) rising to the right, under a dark header.
 const B = [
-  [[0, 300], [1080, 245], [1080, 560], [0, 690]],
-  [[0, 712], [1080, 582], [1080, 950], [0, 1080]],
-  [[0, 1102], [1080, 972], [1080, 1350], [0, 1350]],
+  [[0, 330], [1080, 250], [1080, 570], [0, 690]],
+  [[0, 712], [1080, 592], [1080, 952], [0, 1072]],
+  [[0, 1094], [1080, 974], [1080, 1350], [0, 1350]],
 ];
-const clip = (p) => `clip-path:polygon(${p.map(([x, y]) => `${x}px ${y}px`).join(',')})`;
-// A band: a flat two-stop field in the game's colour, the app's card back tiled faintly at an angle.
-const band = (i, col, dos) => `<div style="position:absolute;inset:0;${clip(B[i])};background:linear-gradient(115deg,${col} 0%,color-mix(in srgb,${col} 55%,#0B0812) 100%)">
-  <div style="position:absolute;left:-200px;top:-200px;width:1500px;height:1800px;transform:rotate(-12deg);opacity:.16;background:url(assets/${dos}) 0 0/120px 168px repeat"></div></div>`;
-const carte = (f, x, y, w, r) => `<img src="assets/${f}" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg);border-radius:14px;border:6px solid #fff;box-shadow:14px 18px 0 #0B0812;z-index:4">`;
-const line = (x, y, w, big, small, align) => `<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;text-align:${align};z-index:5">
-  <div class="h" style="font-size:96px;color:#fff;text-shadow:6px 6px 0 #0B0812">${big}</div>
-  <div class="ui" style="margin-top:10px;font-size:32px;font-weight:600;color:#0B0812;background:#fff;display:inline-block;padding:8px 18px;box-shadow:6px 6px 0 #0B0812">${small}</div></div>`;
+const pts = (p, dx = 0, dy = 0, grow = 0) => p.map(([x, y], i) => `${x + dx}px ${y + dy + (i < 2 ? -grow : grow)}px`).join(',');
+// A band: hard shadow, white edge, then the field (two-stop gradient + light from the card side +
+// the app's card back tiled faintly).
+const band = (i, col, deep, dos, lightX) => `
+  <div style="position:absolute;inset:0;clip-path:polygon(${pts(B[i], 0, 12, 7)});background:#000;opacity:.55"></div>
+  <div style="position:absolute;inset:0;clip-path:polygon(${pts(B[i], 0, 0, 7)});background:#fff"></div>
+  <div style="position:absolute;inset:0;clip-path:polygon(${pts(B[i])});background:linear-gradient(112deg,${col} 0%,${deep} 100%)">
+    <div style="position:absolute;inset:0;background:radial-gradient(520px 360px at ${lightX}px ${(B[i][0][1] + B[i][2][1]) / 2}px,rgba(255,255,255,.32),rgba(255,255,255,0) 70%)"></div>
+    <div style="position:absolute;left:-300px;top:-300px;width:1700px;height:2000px;transform:rotate(-12deg);opacity:.13;background:url(assets/${dos}) 0 0/110px 154px repeat"></div>
+  </div>`;
+const carte = (f, x, y, w, r) => `<img src="assets/${f}" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg);border-radius:14px;border:7px solid #fff;box-shadow:14px 18px 0 rgba(11,8,18,.85);z-index:4">`;
+const title = (x, y, w, big, align) => `<div class="h" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;text-align:${align};font-size:100px;color:#fff;text-shadow:7px 7px 0 #0B0812;z-index:5">${big}</div>`;
+const tag = (x, y, txt, r) => `<div class="ui" style="position:absolute;left:${x}px;top:${y}px;transform:rotate(${r}deg);font-size:32px;font-weight:700;color:#0B0812;background:#fff;padding:10px 20px;box-shadow:7px 7px 0 #0B0812;z-index:5;white-space:nowrap">${txt}</div>`;
+// Scan corner brackets, as in the app's camera view.
+const brackets = (x, y, w, h) => [[0, 0, 'border-left', 'border-top'], [w - 60, 0, 'border-right', 'border-top'], [0, h - 60, 'border-left', 'border-bottom'], [w - 60, h - 60, 'border-right', 'border-bottom']]
+  .map(([dx, dy, a, b]) => `<div style="position:absolute;left:${x + dx}px;top:${y + dy}px;width:60px;height:60px;${a}:9px solid #fff;${b}:9px solid #fff;filter:drop-shadow(5px 5px 0 #0B0812);z-index:6"></div>`).join('');
 carousel([['couverture', `
-  <div style="position:absolute;inset:0;background:#0B0812"></div>
-  <div style="position:absolute;left:70px;top:70px">${wordmark(84)}</div>
-  <div class="ui" style="position:absolute;left:70px;top:172px;font-size:30px;color:#C4B5FD;font-weight:600">Ton compagnon TCG, bientôt sur ton téléphone</div>
-  ${band(0, L, 'dos-lorcana.svg')}${band(1, M, 'dos-magic.svg')}${band(2, Y, 'dos-boostz.svg')}
-  ${carte('zm-lor-elsa-tfc-207-fr.jpg', 740, 236, 270, 8)}
-  ${carte('qz-mg-liliana-lrw-fr.png', 70, 640, 270, -8)}
-  ${carte('ed-bewd-ldd-f001.jpg', 740, 1018, 270, 7)}
-  ${line(70, 420, 640, 'Ta collection', '8 jeux, un seul classeur', 'left')}
-  ${line(380, 790, 630, 'Ta cote', 'en euros, langue par langue', 'right')}
-  ${line(70, 1150, 640, 'Ton état', 'une pré-estimation en photo', 'left')}
-  <div class="ui" style="position:absolute;right:70px;top:96px;font-size:18px;color:#ABA3C2;text-align:right;line-height:1.5">Éditions françaises<br>Ravensburger · Scryfall · Konami<br><b style="color:#C4B5FD">MAQUETTE</b></div>`]]);
+  <div style="position:absolute;inset:0;background:radial-gradient(900px 500px at 20% 0%,#2a1450,#0B0812 70%)"></div>
+  <div style="position:absolute;left:70px;top:66px">${wordmark(88)}</div>
+  <div class="ui" style="position:absolute;left:70px;top:176px;font-size:31px;color:#C4B5FD;font-weight:600">Ton compagnon TCG, bientôt sur ton téléphone</div>
+  <div class="ui" style="position:absolute;right:70px;top:84px;font-size:18px;color:#ABA3C2;text-align:right;line-height:1.55">Éditions françaises<br>Scryfall · Ravensburger · Konami<br><b style="color:#C4B5FD">MAQUETTE</b></div>
+  ${band(0, M, '#5b3f27', 'dos-magic.svg', 860)}${band(1, L, '#0f5552', 'dos-lorcana.svg', 200)}${band(2, Y, '#3b2366', 'dos-boostz.svg', 860)}
+  ${carte('qz-mg-liliana-lrw-fr.png', 756, 268, 262, 7)}
+  ${carte('zm-lor-elsa-tfc-207-fr.jpg', 66, 730, 256, -7)}
+  ${brackets(722, 1012, 330, 440)}
+  ${carte('ed-bewd-ldd-f001.jpg', 752, 1036, 270, 5)}
+  ${title(70, 392, 700, 'Ta collection', 'left')}
+  <div style="position:absolute;left:70px;top:512px;display:flex;gap:12px;z-index:5;transform:rotate(-4deg);transform-origin:left">${ALL8.map((g) => emblemDisc(g, 64)).join('')}</div>
+  ${tag(76, 596, '8 jeux, un seul classeur', -4)}
+  ${title(360, 664, 650, 'Ta cote', 'right')}
+  <div style="position:absolute;right:70px;top:780px;transform:rotate(-4deg);z-index:5;text-align:right">
+    <div class="h" style="display:inline-block;font-size:76px;color:#0B0812;background:${L};padding:6px 22px 10px;box-shadow:7px 7px 0 #0B0812;border:5px solid #fff">828,41 €</div>
+    <div class="ui" style="margin-top:14px;font-size:22px;font-weight:600;color:#fff;text-shadow:3px 3px 0 #0B0812">Elsa, Esprit de l'hiver (Premier Chapitre, 207)<br>cote TCGplayer de la carte anglaise, 21/12/2026</div>
+  </div>
+  ${title(70, 1128, 640, 'Ton état', 'left')}
+  ${tag(76, 1262, 'Une pré-estimation en photo', -4)}`]]);
 </script></body></html>
