@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><title>BoostZ collectionneurs Noël</title>
 <link rel="stylesheet" href="fonts/local.css">
-<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="collectionneurs.js"></script>
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="collectionneurs-v2.js"></script>
 </head><body><script>
 window.PUB = '2026-12-24';
 // "Les types de collectionneurs" (asked on 08/10/2026: animated, with little
@@ -17,19 +17,40 @@ window.PUB = '2026-12-24';
 
 // A wrapped present in the characters' look (local units, centred on 0,0).
 const RED = '#F07F7F', RED_D = '#C95656', GOLD = '#FFD66B', GOLD_D = '#C98A2E';
-const present = (w, h, c = RED, cd = RED_D) => `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="8" fill="${c}" ${ln(cd)}/><rect x="-9" y="${-h / 2}" width="18" height="${h}" fill="${GOLD}"/>`;
-const lid = (w, c = RED, cd = RED_D) => `<rect x="${-w / 2 - 8}" y="-13" width="${w + 16}" height="26" rx="7" fill="${c}" ${ln(cd)}/><rect x="-9" y="-13" width="18" height="26" fill="${GOLD}"/>
-  <path d="M0 -13 Q-34 -49 -40 -23 Q-34 -9 0 -13 Z M0 -13 Q34 -49 40 -23 Q34 -9 0 -13 Z" fill="${GOLD}" ${ln(GOLD_D)}/>`;
+const present = (w, h, c = RED, cd = RED_D) => `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="8" fill="${c}"/><rect x="${w / 2 - w * .22}" y="${-h / 2}" width="${w * .22}" height="${h}" fill="${cd}" opacity=".55"/><rect x="-9" y="${-h / 2}" width="18" height="${h}" fill="${GOLD}" ${ln(LINE, 4)}/><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="8" fill="none" ${ln(LINE)}/>`;
+const lid = (w, c = RED, cd = RED_D) => `<rect x="${-w / 2 - 8}" y="-13" width="${w + 16}" height="26" rx="7" fill="${c}" ${ln(LINE)}/><rect x="-9" y="-13" width="18" height="26" fill="${GOLD}" ${ln(LINE, 4)}/>
+  <path d="M0 -13 Q-34 -49 -40 -23 Q-34 -9 0 -13 Z M0 -13 Q34 -49 40 -23 Q34 -9 0 -13 Z" fill="${GOLD}" ${ln(LINE)}/>`;
+
+// The five characters (collectionneurs-v2.js, redrawn on 22/12/2026 after TanPib's
+// « Look affreux des personnages »): each one recognisable by an accessory before
+// it does anything: the mint maniac's round glasses and white cotton gloves, the
+// rushed opener's backwards cap and hoodie, the sealed keeper's key on a lanyard (« la gardienne », she),
+// the chase hunter's head torch and pocket vest, the multi-TCG collector's eight
+// pins in the games' colours.
+const LOOK_MINT = { shirt: '#8B6CF0', skin: 'light', hair: 'part', hairC: '#5A3624', iris: '#4E7FC4', glasses: GLASSES_ROUND, gloves: true,
+  wear: () => `<path d="M156 318 L200 360 L244 318" fill="none" ${ln(LINE, 5)}/><path d="M164 322 L200 356 L182 374 Z M236 322 L200 356 L218 374 Z" fill="#FFFFFF" ${ln(LINE, 5)}/>` };
+const LOOK_OUVREUR = { shirt: '#FF5FA2', skin: 'tan', hair: 'cap', hairC: '#3A2620', cap: '#3AA9FF', iris: '#6B4A3A',
+  wear: (k) => `<path d="M134 330 Q200 296 266 330 Q256 362 200 364 Q144 362 134 330 Z" fill="${shade(k.shirt)}" ${ln(LINE, 5)}/>
+    <path d="M182 362 L178 410 M218 362 L222 410" fill="none" ${ln('#FFFFFF', 6)}/><circle cx="178" cy="414" r="6" fill="#FFFFFF" ${ln(LINE, 4)}/><circle cx="222" cy="414" r="6" fill="#FFFFFF" ${ln(LINE, 4)}/>` };
+const LOOK_GARDIEN = { shirt: '#3AA9FF', skin: 'deep', hair: 'puffs', hairC: '#2A1C1A', iris: '#5B3A24',
+  wear: () => `<path d="M156 318 Q200 350 244 318" fill="none" ${ln(shade('#3AA9FF'), 10)}/><path d="M166 326 L196 386 M234 326 L204 386" fill="none" ${ln(LINE, 11)}/><path d="M166 326 L196 386 M234 326 L204 386" fill="none" ${ln('#FCD34D', 6)}/>
+    <circle cx="200" cy="396" r="14" fill="#FCD34D" ${ln(LINE, 5)}/><circle cx="200" cy="396" r="5" fill="${LINE}"/><path d="M200 410 V444 M200 428 H214 M200 440 H210" fill="none" ${ln(LINE, 11)}/><path d="M200 410 V444 M200 428 H214 M200 440 H210" fill="none" ${ln('#FCD34D', 5)}/>` };
+const LOOK_CHASSEUR = { shirt: '#3FBF8A', skin: 'light', hair: 'spiky', hairC: '#E0773C', iris: '#3E8A5C', freckles: true, extra: HEADTORCH,
+  wear: (k) => `<path d="M200 330 V480" fill="none" ${ln(LINE, 5)}/><path d="M156 318 Q178 336 200 330 Q222 336 244 318" fill="none" ${ln(LINE, 5)}/>
+    <rect x="152" y="376" width="38" height="34" rx="6" fill="${shade(k.shirt)}" ${ln(LINE, 5)}/><rect x="210" y="376" width="38" height="34" rx="6" fill="${shade(k.shirt)}" ${ln(LINE, 5)}/>` };
+const LOOK_MULTI = { shirt: '#F5B83D', skin: 'brown', hair: 'beanie', hairC: '#2B2036', cap: '#E2475A', iris: '#4A2E22',
+  wear: (k) => `<path d="M156 318 Q200 354 244 318" fill="none" ${ln(shade(k.shirt), 10)}/>
+    ${['pokemon', 'onepiece', 'lorcana', 'yugioh', 'magic', 'starwarsunlimited', 'dragonball', 'wow'].map((g, i) => `<circle cx="${164 + (i % 4) * 24}" cy="${370 + Math.floor(i / 4) * 28 + (i % 2) * 6}" r="10" fill="${GAMES[g][1]}" ${ln(LINE, 4)}/>`).join('')}` };
 
 // 1 · The mint maniac: his dream card was under the tree (the open present sits on the
 // counter); before saying thank you, the magnifier; he stops on a corner.
 const mint = {
-  look: { shirt: C1, hair: 'brown', glasses: GLASSES_ROUND }, c: C1,
+  look: LOOK_MINT, c: C1,
   name: 'Le *Mint-maniaque*', line: ['Il reçoit *sa carte de rêve*.', 'Merci&nbsp;? D’abord, la loupe.'], cx: 470,
   bub: ['Et ce coin, là&nbsp;?!', 330, 580, 2.75], bubTo: [110, 70],
   table: (p) => `<g transform="translate(860 1196)">${present(170, 110)}<rect x="-75" y="-62" width="150" height="14" rx="4" fill="#F5F2FB" opacity=".9"/></g><g transform="translate(948 1132) rotate(24)">${lid(170)}</g>`,
-  under: (p) => `<g id="${p}cd">${pCard(PASTEL[0], PASTEL_D[0])}<circle id="${p}ring" cx="30" cy="-46" r="20" fill="none" ${ln(SUN, 7)} opacity="0"/></g><g id="${p}lp">${pLoupe}</g>`,
-  over: (p) => `${fxDrop(p + 'dr')}${fxMark(p + 'mk', '!')}`,
+  under: (p) => `<g id="${p}cd">${pCard(PASTEL[0], PASTEL_D[0])}<circle id="${p}ring" cx="30" cy="-46" r="20" fill="none" ${ln(SUN, 7)} opacity="0"/></g>`,
+  over: (p) => `<g id="${p}lp">${pLoupe}</g>${fxDrop(p + 'dr')}${fxMark(p + 'mk', '!')}`,
   act: (p, lt, P) => {
     const up = kf(lt, [[.65, 0], [1.1, 1, 'back']]);
     const sh = prog(lt, 2.55, 2.72), tr = lt > 2.6 ? Math.sin(lt * 52) * 4 * Math.exp(-(lt - 2.6) * 1.1) : 0;
@@ -38,7 +59,9 @@ const mint = {
     // The magnifier sweeps the card (top-left, bottom, top-right) and stops on the top-right corner.
     const lens = kf(lt, [[.8, [300, 400]], [1.25, [80, 300], 'out'], [1.7, [104, 360]], [2.1, [72, 330]], [2.45, [118, 286], 'io']]);
     const back = kf(lt, [[2.6, 0], [2.85, 1, 'out']]);
-    const lx = lens[0] + back * 90, ly = lens[1] + back * 10;
+    // On the recoil the magnifier drops away to the chest, off his face, so the shock reads
+    // and the ringed corner stays in view (control of 22/12/2026: it used to end on his mouth).
+    const lx = lens[0] + back * 110, ly = lens[1] + back * 96;
     tf(p + 'lp', `translate(${lx} ${ly}) rotate(${-8 * back})`);
     P.R = [lx + 46, ly + 48]; P.bR = 10;
     // Leans in to look, then recoils.
@@ -58,11 +81,12 @@ const mint = {
 // 2 · The rushed opener: shakes his present, squeezes, rips the lid off, boosters and
 // cards fly, he jumps; the others are not even up.
 // Each card: [sideways reach, peak height (local y), spin].
-const FLY = [[-250, 60, -260], [-150, 20, 200], [150, 10, -160], [250, 50, 300], [-40, 30, 120]];
+const FLY = [[-250, 150, -260], [-150, 110, 200], [150, 100, -160], [250, 140, 300], [-40, 120, 120]];
 const ouvreur = {
-  look: { shirt: C2, hair: 'cap' }, c: C2,
+  look: LOOK_OUVREUR, c: C2,
   name: 'L’ouvreur *pressé*', line: ['Il ouvre cadeaux *et boosters*', 'avant que les autres soient levés.'],
-  bub: ['Déjà fini&nbsp;!', 290, 575, 2.2], bubTo: [110, 70],
+  // The bubble comes once he has landed: during the two hops his cap rose into it.
+  bub: ['Déjà fini&nbsp;!', 290, 560, 3.05], bubTo: [110, 70],
   under: (p) => `<g id="${p}pk">${present(124, 112, '#7ED8CF', '#4FA89F')}</g>`,
   over: (p) => `<g id="${p}top">${lid(124, '#7ED8CF', '#4FA89F')}</g>
     ${FLY.map((_, i) => `<g id="${p}f${i}" opacity="0">${i % 2 ? pPack(['#FFD66B', '#B9A6F2', '#F59A8C', '#7FB8EE', '#C9A8F0'][i], PASTEL_D[[8, 0, 1, 2, 7][i]], 70) : pCard(PASTEL[[0, 8, 3, 6, 7][i]], PASTEL_D[[0, 8, 3, 6, 7][i]], '', 74)}</g>`).join('')}${fxBang(p + 'bg', 10, 60, 120)}`,
@@ -104,18 +128,19 @@ const ouvreur = {
 // 3 · The sealed keeper: got a display, still in its red ribbon, padlocked; a hand comes
 // from the right; he sees it, winds up and swings the box away, glaring. Even at Christmas.
 const gardien = {
-  look: { shirt: C3, hair: 'bob' }, c: C3,
-  name: 'Le gardien *du scellé*', line: ['Il a reçu un display.', 'Il ne l’ouvrira *jamais*. Même à Noël.'],
-  bub: ['Pas touche&nbsp;!', 300, 600, 2.6], bubTo: [120, 70],
+  look: LOOK_GARDIEN, c: C3,
+  name: 'La gardienne *du scellé*', line: ['Elle a reçu un display.', 'Elle ne l’ouvrira *jamais*. Même à Noël.'],
+  bub: ['Pas touche&nbsp;!', 300, 545, 2.6], bubTo: [130, 36],
   under: (p) => `<g id="${p}bx"><rect x="96" y="318" width="208" height="160" rx="16" fill="#A68BE6" ${ln('#7A5FC4')}/><path d="M96 360 H304" ${ln('#7A5FC4')}/>
     <rect x="106" y="326" width="188" height="26" rx="8" fill="rgba(255,255,255,.25)"/><rect x="96" y="446" width="208" height="16" fill="${RED}"/><rect x="258" y="318" width="16" height="160" fill="${RED}"/>
     <path d="M266 318 Q236 284 228 306 Q234 322 266 318 Z M266 318 Q296 284 304 306 Q298 322 266 318 Z" fill="${RED}" ${ln(RED_D)}/>
     <rect x="170" y="384" width="60" height="50" rx="10" fill="#FFD66B" ${ln('#C98A2E')}/><path d="M182 384 V370 A18 18 0 0 1 218 370 V384" fill="none" ${ln('#C98A2E', 8)}/><circle cx="200" cy="406" r="6" fill="#C98A2E"/></g>`,
   over: (p) => `${fxHearts(p, 3)}${fxMark(p + 'mk', '!')}`,
-  top: (p) => `<g id="${p}oh" opacity="0"><path d="M60 10 Q-120 -10 -300 0" fill="none" ${ln('#4F8FCF', 66)}/><path d="M60 10 Q-120 -10 -300 0" fill="none" ${ln('#9FC6F0', 54)}/>
-    <path d="M-250 -30 V30" ${ln('#4F8FCF', 8)}/>
-    <ellipse cx="-318" cy="2" rx="38" ry="31" fill="${SKIN}" ${ln(SKIN_D, 6)}/><ellipse cx="-330" cy="-26" rx="13" ry="18" fill="${SKIN}" ${ln(SKIN_D, 6)} transform="rotate(-30 -330 -26)"/>
-    <path d="M-346 -2 H-322 M-344 14 H-322" ${ln(SKIN_D, 5)}/></g>`,
+  // Someone else's hand sneaking in from the right (a pink sleeve, same line art).
+  top: (p) => `<g id="${p}oh" opacity="0"><path d="M60 10 Q-120 -10 -300 0" fill="none" ${ln(LINE, 64)}/><path d="M60 10 Q-120 -10 -300 0" fill="none" ${ln('#FF7EB6', 52)}/>
+    <rect x="-292" y="-24" width="18" height="48" rx="7" fill="${shade('#FF7EB6')}" ${ln(LINE, 5)}/>
+    <path d="M-276 -20 Q-282 -26 -300 -24 Q-332 -22 -334 2 Q-334 24 -300 26 Q-282 26 -276 20 Z" fill="${SKINS.light}" ${ln(LINE, 5)}/>
+    <path d="M-296 -22 Q-318 -50 -332 -40 Q-338 -30 -318 -16" fill="${SKINS.light}" ${ln(LINE, 5)}/></g>`,
   act: (p, lt, P) => {
     const reach = kf(lt, [[1.7, 0], [2.3, 1, 'io'], [2.75, 1], [3.05, 0, 'in']]);
     const seen = prog(lt, 2.15, 2.3), wind = hump(lt, 2.35, 2.55), away = kf(lt, [[2.45, 0], [2.7, 1, 'back'], [3.6, 1], [4.3, .25, 'io']]);
@@ -133,7 +158,7 @@ const gardien = {
     P.blink = away > .3 && lt < 3.7 ? .48 : P.blink;
     P.brow = away > .3 && lt < 3.7 ? [-2, -14] : [8 * seen, 0];
     P.mouth = away > .3 && lt < 3.7 ? [-.5, .25, 14] : seen > .5 ? [0, .2, 10] : [.8, 0, 15];
-    fxHeartsAt(p, lt, (lt > .9 && lt < 2.1) || lt > 3.9 ? 1 : 0, 200, 250, 3, 90);
+    fxHeartsAt(p, lt, (lt > .9 && lt < 2.1) || lt > 3.9 ? 1 : 0, 200, 240, 2, 310);
   },
 };
 
@@ -142,7 +167,7 @@ const gardien = {
 const PILE = [[790, 1250, -8], [900, 1254, 6], [1005, 1250, -4], [845, 1192, 10], [955, 1190, -8], [900, 1132, 4]];
 const CYC = .45, N_PK = PILE.length, CH_X = 420;
 const chasseur = {
-  look: { shirt: C4, hair: 'spiky' }, c: C4, cx: CH_X,
+  look: LOOK_CHASSEUR, c: C4, cx: CH_X,
   name: 'Le chasseur *de chase*', line: ['Il ouvre *tous les cadeaux*.', 'Toujours pas sa carte.'],
   bub: ['Toujours pas…', 650, 590, 3.55], bubTo: [290, 60],
   table: (p) => PILE.map(([x, y, r], i) => `<g id="${p}p${i}" opacity="0">${present(84, 62, ['#F07F7F', '#B9A6F2', '#7ED8CF', '#FFD66B', '#7FB8EE', '#C9A8F0'][i], ['#C95656', '#8C76D6', '#4FA89F', '#C98A2E', '#4F8FCF', '#9B76CF'][i])}<path d="M-38 -27 H38" ${ln('rgba(0,0,0,.25)', 8)}/></g>`).join(''),
@@ -175,7 +200,8 @@ const chasseur = {
     // Slump after the last one, a tear; then he grabs another, determined.
     const slump = kf(lt, [[end, 0], [end + .3, 1, 'out']]);
     P.hy += 22 * slump; P.tilt -= 10 * slump; P.sq += .05 * slump; P.blink = Math.max(P.blink, .35 * slump);
-    opa(p + 'tr', slump > .5 ? 1 : 0); tf(p + 'tr', `translate(150 ${236 + ((lt - end) * 50) % 46})`);
+    // The tear runs down the cheek, under the lowered head's left eye (it used to sit on the eye).
+    opa(p + 'tr', slump > .5 ? 1 : 0); tf(p + 'tr', `translate(142 ${286 + ((lt - end) * 40) % 30})`);
   },
 };
 
@@ -184,9 +210,9 @@ const chasseur = {
 // emblem; he lifts a finger, one more: Warcraft.
 const LETTER = ['pokemon', 'onepiece', 'lorcana', 'yugioh', 'magic', 'starwarsunlimited', 'dragonball', 'wow'];
 const multi = {
-  look: { shirt: C5, hair: 'bun' }, c: C5,
-  name: 'Le *multi-TCG*', line: ['Il demande au Père Noël un peu', 'des *8&nbsp;jeux*. Et un classeur par jeu.'],
-  bub: ['Et Warcraft&nbsp;!', 790, 585, 3.25], bubTo: [300, 60], bubFill: GAMES.wow[1],
+  look: LOOK_MULTI, c: C5,
+  name: 'Le *multi-TCG*', line: ['Sa lettre au Père Noël&nbsp;:', 'les *8&nbsp;jeux*. Et un classeur par jeu.'],
+  bub: ['Et Warcraft&nbsp;!', 845, 550, 3.25], bubTo: [300, 60], bubFill: GAMES.wow[1],
   under: (p) => `<path d="M117 316 H283 V440 H117 Z" fill="#F5F2FB" ${ln('#C9C2DA', 4)}/><path d="M146 346 H250 M146 370 H226 M146 394 H238" ${ln('#C9C2DA', 7)}/>`,
   top: (p) => `<g id="${p}ls"><rect id="${p}sheet" x="420" y="${TT + 6}" width="240" height="10" fill="#F5F2FB" stroke="#C9C2DA" stroke-width="5"/>
     ${LETTER.map((g, i) => `<g id="${p}l${i}" opacity="0" transform="translate(458 ${TT + 52 + i * 50})"><g transform="translate(-22 -22)">${emblemSvg(g, GAMES[g][1], 44)}</g><path d="M34 0 H${140 + (i % 3) * 18}" ${ln(GAMES[g][1], 14)}/></g>`).join('')}
@@ -215,5 +241,8 @@ collectorReel([mint, ouvreur, gardien, chasseur, multi], {
   kicker: 'LES TYPES DE COLLECTIONNEURS · NOËL', title: `Sous le sapin,<br><span style="color:${SUN}">tu es lequel ?</span>`, titleSize: 124,
   endTitle: `Et toi, sous le sapin,<br><span style="color:${SUN}">tu es lequel ?</span>`, endSize: 96,
   deco: [['sapin', 150, 40, 120, -6], ['cadeau', 810, 50, 110, 8]],
+  // The two upper ghost cards go to the corners of the top band: at y 560 they sat under
+  // the speech bubbles of four of the five types (control of 22/12/2026).
+  ghosts: [[34, 52, 66, -8], [968, 60, 66, 7], [64, 1770, 70, 8], [930, 1770, 80, -6]],
 });
 </script></body></html>
