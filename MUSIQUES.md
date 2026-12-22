@@ -301,6 +301,8 @@ Pistes composées par `outils/musique.mjs` (pas de morceau Mixkit) : `enquetelor
 
 Pistes composées ajoutées le 16/12/2026 : `typestri` (98 BPM, F Dm Bb C en accords brisés, pizzicato sur une mélodie écrite qui sautille, balais, propre, sans effet lo-fi) pour le Reel et la story du 12/01 à 18 h (Les types de collectionneurs : le trieur par numéro, le multi-TCG, le revendeur, le garde-tout) ; `collection8` (84 BPM, Cmaj9 Am9 Fmaj9 G13 en arpèges, Rhodes, kit boom-bap, lo-fi doux) pour la story du 14/01 à 18 h (Fonction à la loupe : la collection des 8 jeux) ; `disponible` (102 BPM, C Em F G gratté au ukulélé, mélodie de glockenspiel écrite, kit « pop », propre, de la famille de `lancement` et du compte à rebours) pour le Reel et la story du 15/01 à 18 h (Pub BoostZ « disponible »).
 
+Piste composée ajoutée le 22/12/2026 : `bonneannee` (98 BPM, F Am Bb C gratté, mélodie de vibraphone écrite qui monte dans la réponse, balais, propre, sans effet lo-fi, de la famille de `lancement`) pour le Reel et la story du 01/01/2027 (Bonne année, refait en compte à rebours de cartes). Aucun morceau Mixkit noté « J'adore » ou « Ça passe » n'était libre à trois semaines de cette date (tous servent entre le 21/12 et le 24/01), d'où une piste composée. Sur Instagram, la piste de la bibliothèque reste « Midnight In Tokyo » (Giulio Cercato).
+
 Écartés : Lo-Fi 03 (jazz à cuivres, ambiance « sensuelle »), Lo-Fi 04 pour un Reel (43 s d'introduction ; une story de 7 s le prend à partir de 45 s).
 
 Pixabay, l'autre grande bibliothèque gratuite, refuse les téléchargements depuis le conteneur (403). Incompetech et Free Music Archive sont accessibles, mais leurs morceaux demandent un crédit affiché (CC BY) ou ont une licence à vérifier un par un.

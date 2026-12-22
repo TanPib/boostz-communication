@@ -1,23 +1,171 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><title>Boostz bonne annee</title>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ bonne année</title>
 <link rel="stylesheet" href="fonts/local.css">
 <script src="posts-emblems.js"></script><script src="stickers.js"></script>
 </head><body><script>
-// Bonne année 2027: the year lands, the eight games pop in around it, then the
-// promise and the wordmark. No figures.
-const ring = ALL8.map((g, i) => {
-  const a = -Math.PI / 2 + i * Math.PI / 4, x = 540 + Math.cos(a) * 410 - 70, y = 790 + Math.sin(a) * 400 - 70, r = [-8, 6, -4, 9, -6, 5, -9, 7][i];
-  return `<div class="abs" ${A(1.4 + i * .22, 5.6, r)} style="left:${x}px;top:${y}px;z-index:4">${emblemDisc(g, 140)}</div>`;
-}).join('');
-reel(`${ghosts([[60, 200, 80, -8], [930, 260, 80, 6], [70, 1760, 90, 10], [900, 1780, 100, -6]])}
-  ${deco([['etincelle', 800, 100, 130, 0]])}
-  ${reelPath('M-20 1800 C160 1750 300 1870 520 1820 S860 1740 1100 1790')}
-  <div class="abs h" ${A(.3, 5.6, 0, 'rise')} style="left:0;top:650px;width:1080px;text-align:center;font-size:76px;z-index:5">Bonne année</div>
-  <div class="abs h" ${A(.7, 5.6, -3)} style="left:0;top:740px;width:1080px;text-align:center;font-size:170px;line-height:1;z-index:5"><span class="grad">2027</span></div>
-  ${ring}
-  <div class="abs h" ${A(3.6, 5.6, 0, 'rise')} style="left:0;top:1330px;width:1080px;text-align:center;font-size:62px">Les 8 TCG,<br><span class="acc">au même endroit.</span></div>
-  <div class="abs h" ${A(5.8, null, 0, 'rise')} style="left:0;top:500px;width:1080px;text-align:center;font-size:96px">Merci d’être là<br><span class="acc">depuis le début.</span></div>
-  <div class="abs" ${A(6.3, null, 0, 'rise')} style="left:0;top:840px;width:1080px;display:flex;flex-direction:column;align-items:center;gap:26px">${wordmark(120)}
-    <div class="mut" style="font-weight:600;font-size:38px">Ton compagnon TCG, bientôt sur ton téléphone</div>
-    <div class="ui" style="font-size:36px;color:${VSOFT}">Abonne-toi pour ne rien manquer</div></div>`, 9.5);
+// "Bonne année 2027" (01/01/2027, 10:00, type 16 « Thème »), third version (22/12/2026).
+// TanPib rejected the dark « 2027 » with the eight emblems orbiting (« visuellement cela ne va pas »),
+// chose direction 1 « Le compte à rebours » of directions-bonne-annee.html, in the look of variant 1
+// « Fidèle, en plus grand » of variantes-compte-a-rebours.html, with two changes: « avant 2027 » in plain
+// lilac (no brand gradient) and no glow behind the digits or behind 2027 (« je n'aime pas le chiffre avec
+// le glow derrière »): the plain night sky and its stars only.
+// Timeline (video without the hook, which accroche.html#bonneannee puts in front):
+//   0.5-2.0   « 31 DÉCEMBRE · 23:59:57 », « Plus que 3 secondes », « avant 2027 »; the 11 cards of the 3
+//             drop in one by one, like stickers
+//   3.2       tick: 23:59:58, « Plus que 2 secondes »; one card slides across, the 3 becomes a 2
+//   5.0       tick: 23:59:59, « Plus qu'une seconde »; the 2 re-forms into a 1 (three cards leave), the
+//             eight left are one per game
+//   6.8       midnight: « 1ER JANVIER · 00:00:00 », « Bonne année »; the eight cards fly into 2027 and 33
+//             more burst out from the centre into the other digits; one sparkle; then « Une vraie carte de
+//             chacun des 8 jeux »
+//   10.0      2027 breaks up: one card per game flies into a fan at the top, the others fade
+//   10.7-15.0 « Merci d'être là depuis le début. », « Que 2027 remplisse tes classeurs. », closing()
+// Every digit is the 3 x 5 pixel font of direction 1, every pixel a real card. Each card keeps its game
+// and its tilt from one number to the next. window.render(t) depends on t alone.
+// The same eight real scans as the directions, credited on every frame that shows them:
+//   Pokémon      Celebi, promo XY187, French scan (atk-celebi-xy187.png, 600 x 825)
+//   Yu-Gi-Oh!    Slifer, le Dragon Céleste, SBCB-FR201, French (cde-slifer-sbcb-fr.png, Yugipedia)
+//   One Piece    Kouzuki Hiyori OP04-103, English, scan of the shop Card Cavern (ja-op-hiyori-op04-103-ccv.jpg)
+//   Lorcana      La Deuxième Étoile sur la Droite, enchantée 210/204, French (nu-lo-deuxieme-etoile-set4-210.jpg)
+//   Magic        Timetwister, Unlimited 1993 (p9-u-timetwister.png)
+//   Star Wars U. Faucon Millenium, Tas de ferraille, hyperespace SOR 455, English (zm-swu-faucon-sor-455-swudb.png, swu-db.com)
+//   Dragon Ball  Kinto-un BT3-104, Masters (cie-db-kintoun-bt3-104-tcgp.jpg, TCGplayer, 260 x 363: shown 168 px wide at most)
+//   Warcraft     Highlord Tirion Fordring, Wrathgate 21/220 (jw-tirion.png, warcraft.wiki.gg)
+// Music: the composed clean track `bonneannee` (outils/musique.mjs), Reel and story.
+window.PUB = '2027-01-01';
+const IMG = { pokemon: 'atk-celebi-xy187.png', yugioh: 'cde-slifer-sbcb-fr.png', onepiece: 'ja-op-hiyori-op04-103-ccv.jpg',
+  lorcana: 'nu-lo-deuxieme-etoile-set4-210.jpg', magic: 'p9-u-timetwister.png', starwarsunlimited: 'zm-swu-faucon-sor-455-swudb.png',
+  dragonball: 'cie-db-kintoun-bt3-104-tcgp.jpg', wow: 'jw-tirion.png' };
+const OWNER = { pokemon: 'Pokémon (FR)', yugioh: 'Konami (FR)', onepiece: 'Bandai (scan Card Cavern)', lorcana: 'Ravensburger · Disney (FR)',
+  magic: 'Wizards of the Coast', starwarsunlimited: 'Fantasy Flight Games · Lucasfilm', dragonball: 'Bandai (scan TCGplayer)', wow: 'Blizzard' };
+const ORDER = ['pokemon', 'lorcana', 'yugioh', 'magic', 'onepiece', 'dragonball', 'starwarsunlimited', 'wow'];
+// Every frame that shows cards shows all eight games (checked for each number below), so one credit line.
+const CREDIT = 'Cartes&nbsp;: ' + ALL8.map((g) => OWNER[g]).join(', ');
+const rnd = (i, k) => ((Math.sin(i * 127.1 + k * 311.7) * 43758.5453) % 1 + 1) % 1;
+const lerp = (a, b, k) => a + (b - a) * k;
+const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+const io3 = (x) => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const bump = (x) => (x > 0 && x < 1 ? Math.sin(Math.PI * x) : 0);
+
+// The night sky: the same background as the hook (accroche.html#bonneannee), so the dissolve is seamless.
+const NIGHT = `<div class="abs" style="inset:0;background:radial-gradient(1100px 1200px at 50% 40%,#1B1330 0%,#131020 50%,#0B0812 100%)"></div>`;
+const starField = (n, test) => Array.from({ length: n }, (_, i) => { const x = rnd(i, 1) * 1080, y = rnd(i, 2) * 1920;
+  if (!test(y)) return ''; const s = 2 + rnd(i, 3) * 4;
+  return `<div style="position:absolute;left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:${s.toFixed(1)}px;height:${s.toFixed(1)}px;border-radius:50%;background:#fff;opacity:${(.2 + rnd(i, 4) * .5).toFixed(2)}"></div>`; }).join('');
+// Stars only where no text ever stands: above and below the content (always), and among the digits
+// (faded out before the closing lines come in).
+const STARS_OUT = (y) => y < 240 || y > 1700;
+const STARS_MID = (y) => y > 570 && y < 1560 && !(y > 1210 && y < 1320);
+
+// ---------- The digits: a 3 x 5 pixel font, every pixel a card ----------
+const FONT = { 0: '111101101101111', 1: '010110010010111', 2: '111001111100111', 3: '111001111001111', 7: '111001001001001' };
+// Card centres of str, centred on x = 540 with its top at y; w the card width.
+const slots = (str, y, w) => { const sx = w * 1.1, sy = w * 1.4 * 1.07, cols = str.length * 4 - 1, x0 = 540 - (cols - 1) * sx / 2, out = [];
+  [...str].forEach((ch, d) => [...FONT[ch]].forEach((on, i) => { if (on === '1') out.push([x0 + (d * 4 + (i % 3)) * sx, y + w * .7 + Math.floor(i / 3) * sy, w]); }));
+  return out; };
+const W_BIG = 130, W_YEAR = 62;
+const S3 = slots('3', 590, W_BIG), S2 = slots('2', 590, W_BIG), S1 = slots('1', 590, W_BIG), SY = slots('2027', 690, W_YEAR);
+const FAN = ORDER.map((g, i) => { const k = i - 3.5; return [540 + k * 106, 440 + k * k * 7, 168, k * 5]; });
+const d2 = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2;
+
+// The eleven countdown cards: game ORDER[i % 8] (all eight games in the 3 and the 2).
+const CD = S3.map((_, i) => ({ g: ORDER[i % 8], r: (rnd(i, 7) - .5) * 8 }));
+// 2 -> 1: keep eight cards, one per game (so the 1 still shows the eight games), the set and the
+// placement that move the cards least; the three others leave.
+const ONE = (() => { let best = null;
+  const perms = (a) => a.length <= 1 ? [a] : a.flatMap((x, i) => perms([...a.slice(0, i), ...a.slice(i + 1)]).map((p) => [x, ...p]));
+  for (let m = 0; m < 8; m++) { const keep = [3, 4, 5, 6, 7, m & 1 ? 8 : 0, m & 2 ? 9 : 1, m & 4 ? 10 : 2];
+    for (const p of perms([0, 1, 2, 3, 4, 5, 6, 7])) { const cost = p.reduce((s, sl, k) => s + d2(S2[keep[k]], S1[sl]), 0);
+      if (!best || cost < best.cost) best = { cost, keep, p }; } }
+  const map = {}; best.keep.forEach((c, k) => { map[c] = best.p[k]; }); return map; })();
+// 1 -> 2027: the year's slot s holds game ORDER[s % 8]; each card of the 1 takes the nearest slot of its
+// own game, and 33 new cards fill the rest.
+const YG = SY.map((_, s) => ORDER[s % 8]);
+const CD_Y = {}; Object.keys(ONE).forEach((c) => { const g = CD[c].g, s1 = S1[ONE[c]];
+  let bs = -1; SY.forEach((sl, s) => { if (YG[s] === g && (bs < 0 || d2(sl, s1) < d2(SY[bs], s1))) bs = s; }); CD_Y[c] = bs; });
+const TAKEN = new Set(Object.values(CD_Y));
+const BURST_C = [540, 920];
+const NEW = SY.map((sl, s) => s).filter((s) => !TAKEN.has(s))
+  .sort((a, b) => d2(SY[a], BURST_C) - d2(SY[b], BURST_C))
+  .map((s, k, all) => ({ s, g: YG[s], r: (rnd(s + 50, 7) - .5) * 8, delay: .08 + .55 * k / (all.length - 1), spin: rnd(s, 9) > .5 ? 1 : -1 }));
+// 2027 -> fan: for each game, the card of the year nearest to its place in the fan.
+const YEAR_CARDS = [...Object.keys(ONE).map((c) => ({ kind: 'cd', id: +c, s: CD_Y[c] })), ...NEW.map((n, k) => ({ kind: 'nw', id: k, s: n.s }))];
+const TO_FAN = {}; ORDER.forEach((g, i) => { let best = null;
+  YEAR_CARDS.filter((y) => YG[y.s] === g).forEach((y) => { if (!best || d2(SY[y.s], FAN[i]) < d2(SY[best.s], FAN[i])) best = y; });
+  TO_FAN[best.kind + best.id] = i; });
+
+// Card elements: drawn at the fan size (the largest), scaled down by transform for the other sizes.
+const BW = 168, BH = BW * 1.4, BB = 7;
+const cardEl = (id, g) => `<div id="${id}" class="abs" style="left:0;top:0;width:${BW}px;height:${BH}px;border:${BB}px solid ${INK};border-radius:${BW * .06}px;overflow:hidden;box-shadow:${BB * 2}px ${BB * 2}px 0 ${SHADOW};background:#000;opacity:0;will-change:transform"><img src="assets/${IMG[g]}" style="width:100%;height:100%;object-fit:cover;display:block"></div>`;
+
+// ---------- Text ----------
+const LINE = (id, top, html, extra = '') => `<div id="${id}" class="abs" style="left:0;top:${top}px;width:1080px;text-align:center;z-index:30;opacity:0;${extra}">${html}</div>`;
+const LAB = (id, top, txt) => LINE(id, top, `<span class="lab" style="font-size:26px;letter-spacing:6px;color:${SUN};font-variant-numeric:tabular-nums">${txt}</span>`);
+const TITLE = (id, txt) => LINE(id, 330, `<span class="h" style="font-size:104px;color:#fff">${txt}</span>`);
+const texts = [
+  LAB('l57', 280, '31 DÉCEMBRE · 23:59:57'), LAB('l58', 280, '31 DÉCEMBRE · 23:59:58'), LAB('l59', 280, '31 DÉCEMBRE · 23:59:59'),
+  TITLE('t3', 'Plus que 3 secondes'), TITLE('t2', 'Plus que 2 secondes'), TITLE('t1', 'Plus qu’une seconde'),
+  LINE('sub', 460, `<span class="h" style="font-size:76px;color:${VSOFT}">avant 2027</span>`),
+].join('');
+
+const T1 = 3.2, T2 = 5.0, T3 = 6.8, T4 = 10.0, DUR = 15.0;
+reel(`${NIGHT}
+  <div id="starsOut" class="abs" style="inset:0">${starField(80, STARS_OUT)}</div>
+  <div id="starsMid" class="abs" style="inset:0">${starField(80, STARS_MID)}</div>
+  ${CD.map((c, i) => cardEl('c' + i, c.g)).join('')}${NEW.map((n, k) => cardEl('n' + k, n.g)).join('')}
+  ${texts}
+  <div class="abs" ${A(T3 + .35, T4, 0, 'fade')} style="left:0;top:340px;width:1080px;text-align:center;z-index:30"><span class="lab" style="font-size:26px;letter-spacing:6px;color:${SUN}">1ER JANVIER · 00:00:00</span></div>
+  <div class="abs h" ${A(T3 + .5, T4, 0, 'rise')} style="left:0;top:390px;width:1080px;text-align:center;font-size:140px;color:#fff;z-index:30">Bonne année</div>
+  <div class="abs" ${A(T3 + .9, null, 0, 'fade')} style="left:0;top:0;width:1080px;height:1920px;z-index:2">${deco([['etincelle', 870, 160, 120, 8]])}</div>
+  <div class="abs ui" ${A(T3 + 2.0, T4, 0, 'rise')} style="left:60px;top:1240px;width:960px;text-align:center;font-size:44px;color:${VSOFT};z-index:30">Une vraie carte de chacun des 8 jeux</div>
+  <div class="abs h" ${A(T4 + .7, null, 0, 'rise')} style="left:60px;top:760px;width:960px;text-align:center;font-size:84px;color:#fff;z-index:30">Merci d’être là<br>depuis le début.</div>
+  <div class="abs ui" ${A(T4 + 1.3, null, 0, 'rise')} style="left:60px;top:990px;width:960px;text-align:center;font-size:44px;line-height:1.3;color:${VSOFT};z-index:30">Que 2027 remplisse tes classeurs.</div>
+  <div class="abs" ${A(T4 + 2.0, null, 0, 'rise')} style="left:0;top:0;width:1080px;height:1920px;z-index:30">${closing(1170, 96)}</div>
+  <div class="abs" ${A(.8, null, 0, 'fade')} style="left:70px;right:70px;top:1600px;font-family:Exo;font-size:22px;line-height:1.35;color:rgba(255,255,255,.5);text-align:center;z-index:30">${CREDIT}</div>`, DUR);
+
+const $ = (id) => document.getElementById(id);
+const place = (el, x, y, w, rot, op, z) => {
+  el.style.transform = `translate(${(x - BW / 2).toFixed(2)}px,${(y - BH / 2).toFixed(2)}px) rotate(${rot.toFixed(2)}deg) scale(${(w / BW).toFixed(4)})`;
+  el.style.opacity = op; el.style.zIndex = z; };
+// A text line that fades in (rising 24 px the first time) and out, without moving on its way out, so
+// two lines that differ by one figure cross-fade in place.
+const show = (id, at, out, rise = false) => { const a = smooth((t0 - at) / .4), b = smooth((t0 - out) / .35), el = $(id);
+  el.style.opacity = a * (1 - b); el.style.transform = rise ? `translateY(${24 * (1 - io3((t0 - at) / .6))}px)` : ''; };
+let t0 = 0;
+// The end of the year card's life: one card per game flies into the fan, the others fade away.
+const yearEnd = (key, el, sl, r, t, k) => {
+  if (key in TO_FAN) { const [fx, fy, fw, fr] = FAN[TO_FAN[key]], p = io3((t - T4) / .9);
+    place(el, lerp(sl[0], fx, p), lerp(sl[1], fy, p), lerp(sl[2], fw, p) * (1 + .1 * bump(p)), lerp(r, fr, p), 1, 20 + TO_FAN[key]); }
+  else { const p = clamp((t - T4 - .012 * k) / .45);
+    place(el, sl[0], sl[1] - 30 * p, sl[2] * (1 - .3 * p), r, 1 - smooth(p), 3); } };
+const baseRender = window.render;
+window.render = (t) => {
+  baseRender(t); t0 = t;
+  $('starsMid').style.opacity = 1 - smooth((t - T4) / .6);
+  show('l57', .5, T1); show('l58', T1, T2); show('l59', T2, T3);
+  show('t3', .7, T1, true); show('t2', T1 + .1, T2); show('t1', T2 + .1, T3);
+  show('sub', 1.0, T3, true);
+  const sway = (i) => .7 * Math.sin(t * 1.2 + i * 1.7);
+  const tick = 1 + .05 * bump((t - T1) / .45) + .05 * bump((t - T2) / .45);
+  CD.forEach((c, i) => { const el = $('c' + i), r = c.r + sway(i);
+    if (t < T1) { const p = (t - .8 - i * .07) / .45, e = out3(p), s = S3[i];
+      place(el, s[0], s[1] - 40 * (1 - e), s[2] * (1.25 - .25 * backEase(p)), r + 8 * (1 - e), smooth(p / .3), 3 + (i % 5)); }
+    else if (t < T2) { const a = S3[i], b = S2[i], p = io3((t - T1) / .75), moving = d2(a, b) > 1;
+      place(el, lerp(a[0], b[0], p), lerp(a[1], b[1], p), a[2] * tick * (1 + (moving ? .14 * bump(p) : 0)), r, 1, moving ? 20 : 3 + (i % 5)); }
+    else if (t < T3) { const a = S2[i];
+      if (i in ONE) { const b = S1[ONE[i]], p = io3((t - T2 - .04 * (i % 4)) / .8), moving = d2(a, b) > 1;
+        place(el, lerp(a[0], b[0], p), lerp(a[1], b[1], p), a[2] * tick * (1 + (moving ? .12 * bump(p) : 0)), r, 1, moving ? 20 : 3 + (i % 5)); }
+      else { const p = clamp((t - T2) / .55); place(el, a[0], a[1] - 70 * p, a[2] * (1 - .35 * p), r + 12 * p, 1 - smooth(p), 2); } }
+    else if (!(i in ONE)) el.style.opacity = 0;
+    else { const a = S1[ONE[i]], b = SY[CD_Y[i]];
+      if (t < T4) { const p = io3((t - T3 - .05) / .95);
+        place(el, lerp(a[0], b[0], p), lerp(a[1], b[1], p), lerp(a[2], b[2], p), r, 1, 15); }
+      else yearEnd('cd' + i, el, b, r, t, i); } });
+  NEW.forEach((n, k) => { const el = $('n' + k), sl = SY[n.s], r = n.r + sway(k + 20);
+    if (t < T3 + n.delay) { el.style.opacity = 0; return; }
+    if (t < T4) { const p = (t - T3 - n.delay) / .85, e = out3(p);
+      place(el, lerp(BURST_C[0], sl[0], e), lerp(BURST_C[1], sl[1], e) - 90 * bump(e), lerp(22, sl[2], e), r + n.spin * 220 * (1 - e), smooth(p / .25), 3 + (k % 5)); }
+    else yearEnd('nw' + k, el, sl, r, t, k + 8); });
+};
+window.render(0);
 </script></body></html>

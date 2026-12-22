@@ -111,6 +111,9 @@ const STYLES = {
   collection8: { bpm: 84, prog: ['Cmaj9', 'Am9', 'Fmaj9', 'G13'], lead: 'rhodes', kit: 'boombap', swing: .2, cut: 5600, dust: .45, comp: 'arp' },
   // Pub BoostZ « disponible » (15/01/2027): cheerful and clean like the launch, strummed, a written glockenspiel tune.
   disponible:  { bpm: 102, prog: ['C', 'Em', 'F', 'G'], lead: 'glock', kit: 'pop', swing: .06, cut: 12500, dust: 0, comp: 'strum', clean: true, melody: 'disponible' },
+  // Bonne année (01/01/2027, compte à rebours en cartes): cheerful but soft and clean (lo-fi makes happy music eerie),
+  // vibraphone on a written tune over F Am Bb C, strummed chords, brushes.
+  bonneannee:  { bpm: 98, prog: ['F', 'Am', 'Bb', 'C'], lead: 'vibes', kit: 'brushes', swing: .06, cut: 12000, dust: 0, comp: 'strum', clean: true, melody: 'bonneannee' },
 };
 const S = STYLES[style];
 if (!S) throw new Error(`unknown style ${style}: ${Object.keys(STYLES).join(', ')}`);
@@ -214,6 +217,17 @@ const MELODIES = {
     [[0, 77, 1], [2, 74, 1], [4, 77, 1], [6, 81, 1], [8, 79, 2], [12, 77, 2]],
     [[0, 74, 1], [2, 77, 1], [4, 82, 2], [8, 81, 1], [10, 79, 1], [12, 77, 2]],
     [[0, 79, 1], [2, 76, 1], [4, 72, 1], [6, 76, 1], [8, 77, 4]],
+  ],
+  // Bonne année: a warm tune over F Am Bb C that climbs in the answer, like the last seconds before midnight.
+  bonneannee: [
+    [[0, 65, 2], [2, 69, 2], [4, 72, 3], [8, 69, 2], [10, 67, 2], [12, 65, 4]],
+    [[0, 64, 2], [2, 69, 2], [4, 72, 4], [8, 69, 2], [10, 67, 2], [12, 64, 4]],
+    [[0, 65, 2], [2, 70, 2], [4, 74, 3], [8, 72, 2], [10, 70, 2], [12, 69, 4]],
+    [[0, 67, 2], [2, 72, 2], [4, 76, 2], [6, 74, 2], [8, 72, 6], [14, 67, 2]],
+    [[0, 69, 2], [2, 72, 2], [4, 77, 3], [8, 76, 2], [10, 74, 2], [12, 72, 4]],
+    [[0, 72, 2], [2, 69, 2], [4, 64, 2], [6, 69, 2], [8, 72, 4], [12, 76, 4]],
+    [[0, 74, 2], [2, 70, 2], [4, 65, 2], [6, 70, 2], [8, 74, 4], [12, 72, 2], [14, 70, 2]],
+    [[0, 72, 2], [2, 67, 2], [4, 64, 2], [6, 67, 2], [8, 67, 6], [14, 72, 2]],
   ],
   // Pub BoostZ « disponible »: a bright tune over C Em F G, climbing in the answer.
   disponible: [

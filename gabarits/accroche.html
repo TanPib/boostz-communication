@@ -521,9 +521,37 @@ const HOOKS = {
     <div class="abs pop" data-pop="1.07" style="left:290px;top:680px;width:500px;height:654px;border:8px solid ${INK};border-radius:24px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-3deg)"><img src="assets/faux-arcanin-pv.webp" style="width:100%;height:100%;display:block">
       <div class="abs" style="left:63%;top:1%;width:34%;height:8%;border:7px solid ${SUN};border-radius:999px;box-shadow:0 0 0 4px ${INK}"></div></div>
     ${price(190, 1290, 700, '13 000 PV ?!', SUN, 3, 104)}`,
-  'bonneannee': `${deco([['etincelle', 800, 100, 130, 0]])}${kick('BONNE ANNÉE')}<div class="abs h pop" style="left:0;top:380px;width:1080px;text-align:center;font-size:330px;line-height:1"><span class="grad">2027</span></div>
-    ${big(760, 'Les 8 TCG,<br><span class="acc">au même endroit.</span>', 104)}
-    ${discs(ALL8, 1100, 96, 18)}${mark}`,
+  // Bonne année (01/01/2027, 10:00, bonne-annee-reel.html, rebuilt on 22/12/2026 after TanPib chose direction 1
+  // « Le compte à rebours », variant 1): the Reel's first number, the 3 made of 11 real cards (one of each of
+  // the 8 games, credited), « avant 2027 » in plain lilac, no glow behind the digit. Its background is the
+  // Reel's night sky and stars, drawn in an <svg> so it stays through the handover (svg children are not
+  // faded) and covers the default ghosts and dashed path: the dissolve lands on the same sky.
+  'bonneannee': (() => {
+    const rd = (i, k) => ((Math.sin(i * 127.1 + k * 311.7) * 43758.5453) % 1 + 1) % 1;
+    const sky = (n, test) => Array.from({ length: n }, (_, i) => { const x = rd(i, 1) * 1080, y = rd(i, 2) * 1920;
+      if (!test(y)) return ''; const sz = 2 + rd(i, 3) * 4;
+      return `<div style="position:absolute;left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:${sz.toFixed(1)}px;height:${sz.toFixed(1)}px;border-radius:50%;background:#fff;opacity:${(.2 + rd(i, 4) * .5).toFixed(2)}"></div>`; }).join('');
+    const bg = `<svg class="abs" width="1080" height="1920" style="left:0;top:0"><foreignObject x="0" y="0" width="1080" height="1920"><div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;width:1080px;height:1920px;background:radial-gradient(1100px 1200px at 50% 40%,#1B1330 0%,#131020 50%,#0B0812 100%)">${sky(80, (y) => y < 240 || y > 1700)}${sky(80, (y) => y > 570 && y < 1560 && !(y > 1210 && y < 1320))}</div></foreignObject></svg>`;
+    const IMG8 = { pokemon: 'atk-celebi-xy187.png', yugioh: 'cde-slifer-sbcb-fr.png', onepiece: 'ja-op-hiyori-op04-103-ccv.jpg',
+      lorcana: 'nu-lo-deuxieme-etoile-set4-210.jpg', magic: 'p9-u-timetwister.png', starwarsunlimited: 'zm-swu-faucon-sor-455-swudb.png',
+      dragonball: 'cie-db-kintoun-bt3-104-tcgp.jpg', wow: 'jw-tirion.png' };
+    const OWN = { pokemon: 'Pokémon (FR)', yugioh: 'Konami (FR)', onepiece: 'Bandai (scan Card Cavern)', lorcana: 'Ravensburger · Disney (FR)',
+      magic: 'Wizards of the Coast', starwarsunlimited: 'Fantasy Flight Games · Lucasfilm', dragonball: 'Bandai (scan TCGplayer)', wow: 'Blizzard' };
+    const ORD = ['pokemon', 'lorcana', 'yugioh', 'magic', 'onepiece', 'dragonball', 'starwarsunlimited', 'wow'];
+    // The 3 of the 3 x 5 pixel font, cards 130 px wide, exactly where the Reel puts them.
+    const w = 130, sx = w * 1.1, sy = w * 1.4 * 1.07, x0 = 540 - sx, b = Math.round(w * .04);
+    let n = 0;
+    const three = [...'111001111001111'].map((on, i) => { if (on !== '1') return ''; const k = n++, g = ORD[k % 8];
+      const cx = x0 + (i % 3) * sx, cy = 590 + w * .7 + Math.floor(i / 3) * sy, r = (rd(k, 7) - .5) * 8;
+      return `<div class="abs" style="left:${cx - w / 2}px;top:${cy - w * .7}px;width:${w}px;height:${w * 1.4}px;transform:rotate(${r}deg);border:${b}px solid ${INK};border-radius:${w * .06}px;overflow:hidden;box-shadow:${b * 2}px ${b * 2}px 0 ${SHADOW};z-index:${3 + (k % 5)};background:#000"><img src="assets/${IMG8[g]}" style="width:100%;height:100%;object-fit:cover;display:block"></div>`; }).join('');
+    const ctr = (top, html) => `<div class="abs" style="left:0;top:${top}px;width:1080px;text-align:center;z-index:30">${html}</div>`;
+    return `${bg}<div class="abs pop" style="left:0;top:0;width:1080px;height:1920px">
+      ${ctr(280, `<span class="lab" style="font-size:26px;letter-spacing:6px;color:${SUN}">31 DÉCEMBRE · 23:59:57</span>`)}
+      ${ctr(330, '<span class="h" style="font-size:104px;color:#fff">Plus que 3 secondes</span>')}
+      ${ctr(460, `<span class="h" style="font-size:76px;color:${VSOFT}">avant 2027</span>`)}
+      ${three}
+      <div class="abs" style="left:70px;right:70px;top:1600px;font-family:Exo;font-size:22px;line-height:1.35;color:rgba(255,255,255,.5);text-align:center;z-index:30">Cartes&nbsp;: ${ALL8.map((g) => OWN[g]).join(', ')}</div></div>`;
+  })(),
   'encres': `${kick('LORCANA · LES 6 ENCRES', GAMES.lorcana[1])}${big(360, 'Choisis tes<br><span style="color:' + GAMES.lorcana[1] + '">encres.</span>', 124)}
     <div class="abs pop" style="left:0;top:780px;width:1080px;display:flex;justify-content:center;gap:34px">${['#F4B223', '#A66FD1', '#3DBE6C', '#E8485E', '#3AA9FF', '#A9B2C4'].map((c) => `<svg width="128" height="128" viewBox="0 0 100 100" style="overflow:visible;filter:drop-shadow(7px 7px 0 ${SHADOW})"><polygon points="50,6 90,30 90,70 50,94 10,70 10,30" fill="${c}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><polygon points="50,6 90,30 50,44 10,30" fill="#fff" opacity=".28"/><polygon points="50,44 50,94 10,70 10,30" fill="#000" opacity=".12"/></svg>`).join('')}</div>
     ${price(150, 1080, 780, 'Tu joues lesquelles ?', GAMES.lorcana[1], -2, 72)}${mark}`,

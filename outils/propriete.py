@@ -268,7 +268,7 @@ POSTS = {  # date: (IPs, photo credit or '')
  '2026-12-31-2': (ALL, ''),
  '2026-12-27': ('P', "Photos des contrefaçons : justinbasil.com."),
  '2026-12-30': ('PMO', "Images : slabfol.io (Pikachu Illustrator), Dexerto (Pikachu « imperméable »), Goldin via ICv2 (Black Lotus, carte trophée de Luffy), Sports Illustrated (Dracaufeu), polkastarter.com (boîte 1re édition)."),
- '2027-01-01': (ALL, ''),
+ '2027-01-01': (ALL, "Images des cartes : TCGdex (Pokémon, édition française), Yugipedia (Yu-Gi-Oh!, édition française), scan de la boutique Card Cavern (One Piece), Ravensburger (Lorcana, édition française), Scryfall (Magic), swu-db.com (Star Wars Unlimited), scan TCGplayer (Dragon Ball), warcraft.wiki.gg (Warcraft)."),
  '2026-12-14': (ALL, ''),
  '2027-01-10': (ALL, ''),
  '2027-01-13': (ALL, ''),
