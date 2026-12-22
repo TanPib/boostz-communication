@@ -96,6 +96,8 @@ Ce dépôt est public exprès : Metricool, qui programme les publications, récu
 | `videos/2026-12-22-story-histoire-black-lotus.mp4` | mar. 22/12/2026, 10 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
 | `images/2026-12-22-gradation-mega-hyper-rares/` | mar. 22/12/2026, 13 h 30 — Instagram, TikTok, Facebook | carrousel 4:5, 6 JPEG, diaporama TikTok |
 | `videos/2026-12-22-story-gradation-mega-hyper-rares.mp4` | mar. 22/12/2026, 13 h 30 — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
+| `videos/2026-12-22-chance-one-piece.mp4` | mar. 22/12/2026, 18 h — Instagram, TikTok, Facebook | Reel 9:16, Mixkit n° 104 intégrée, Instagram : Lofi Street |
+| `videos/2026-12-22-story-chance-one-piece.mp4` | mar. 22/12/2026, 18 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
 | `images/2026-12-23-analyse-lorcana/` | mer. 23/12/2026, 10 h — Instagram, TikTok, Facebook | carrousel 4:5, 6 JPEG, diaporama TikTok |
 | `videos/2026-12-23-story-analyse-lorcana.mp4` | mer. 23/12/2026, 10 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
 | `videos/2026-12-23-classeur-noel.mp4` | mer. 23/12/2026, 18 h — Instagram, TikTok, Facebook | Reel 9:16, Instagram : Deck The Halls (Jazz) |
