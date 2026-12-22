@@ -16,6 +16,14 @@ ALL = 'PLMOYDSW'
 # Games and photo credits of the posts already scheduled, by publication date.
 # Add an entry for every new post.
 POSTS = {  # date: (IPs, photo credit or '')
+ '2027-07-31': ('P', "Photos des cartes en boîtier : CGC Cards (guide des erreurs) ; cartes normales : pokemontcg.io et TCGdex. CGC est une marque de son propriétaire."),
+ '2027-08-01-2': ('P', "Images des cartes : TCGdex (éditions françaises) ; Évoli et Ronflex GX : pokemontcg.io (édition anglaise)."),
+ '2027-08-02': ('Y', "Images des cartes : Yugipedia (éditions françaises)."),
+ '2027-08-04-2': ('Y', "Image de la carte : Yugipedia (édition française)."),
+ '2027-08-05': ('M', "Images des cartes : Scryfall (éditions anglaises)."),
+ '2027-08-06-2': ('P', "Images des cartes : photos TCGplayer (version anglaise et version japonaise)."),
+ '2027-08-07': (ALL, ''),
+ '2027-08-07-2': ('W', "Images des cartes : warcraft.wiki.gg (éditions anglaises)."),
  '2027-07-29': ('W', "Images des cartes : warcraft.wiki.gg (éditions anglaises)."),
  '2027-07-28': ('PLM', "Photos : étiquettes et boîtiers CGC : CGC Cards ; boîtier PSA : Screen Rant. PSA et CGC sont des marques de leurs propriétaires."),
  '2026-12-22-3': ('P', 'Images des cartes : TCGdex (éditions françaises) ; version japonaise de Méga-Rayquaza-ex : samuraiswordtokyo.com, serebii.net.'),
@@ -214,7 +222,7 @@ POSTS = {  # date: (IPs, photo credit or '')
  '2026-12-29-2': ('D', "Images des cartes : visuels officiels Bandai (dbs-cardgame.com)."),
  '2026-12-27-2': ('MT', "Photos des produits : TCGplayer."),
  '2026-12-31': (ALL, "Photos des produits : TCGplayer. Visuel du booster EB-06 : Bandai, via onepiece.gg."),
- '2026-12-22-2': ('O', "Image de la carte : visuel officiel Bandai, via TCGplayer."),
+ '2026-12-22-2': ('O', "Image de la carte : visuel officiel Bandai (marqué « SAMPLE »), via TCGplayer. Image du display : TCGplayer."),
  '2027-01-02-2': ('O', "Images des cartes : visuels officiels Bandai, via TCGplayer."),
  '2027-01-01-2': ('O', "Images des cartes : visuels officiels Bandai, via TCGplayer."),
  '2027-01-03': ('Y', "Images des cartes : TCGplayer."),
@@ -239,7 +247,7 @@ POSTS = {  # date: (IPs, photo credit or '')
  '2026-12-21-2': ('Y', "Images des cartes : TCGplayer."),
  '2026-12-22': ('M', "Image de la carte : Scryfall. Photo de la carte gradée : Goldin."),
  '2026-12-29': ('Y', "Images des cartes : TCGplayer."),
- '2026-12-24': (ALL, ''),
+ '2026-12-24': (ALL, "Photos des produits : Ultra PRO, Dragon Shield et Vault X (exemples, sans partenariat). Ultra PRO, Dragon Shield et Vault X sont des marques de leurs propriétaires."),
  '2026-12-24-2': (ALL, "Personnages et dessins : BoostZ."),
  '2027-01-15-2': (ALL, "Captures de l'appli BoostZ."),
  '2027-01-14-2': (ALL, "Captures de l'appli BoostZ."),

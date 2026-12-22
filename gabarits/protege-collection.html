@@ -1,77 +1,95 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><title>Boostz protege ta collection</title>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ protège ta collection</title>
 <link rel="stylesheet" href="fonts/local.css">
 <script src="posts-emblems.js"></script><script src="stickers.js"></script>
 </head><body><script>
-// Protège ta collection: concrete advice, drawn with the app's card backs.
-// Sources searched on 06/10/2026: ultrapro.com (toploaders, PVC-free binders),
-// beckett.com (storage), cardshellz.com, t206cards.com, mizoutcg.fr (double
-// sleeving), ninepocket.net (side-loading pages), storagecafe.com, help.cardnexus.com (shipping).
-const sleeve = (x, y, w, r, game, layers) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${w * 1.4}px;transform:rotate(${r}deg);z-index:2">
-  ${back(game, 0, 0, w, 0, 1)}
-  ${layers.map(([pad, color, label], i) => `<div class="abs" style="left:${-pad}px;top:${-pad}px;width:${w + 2 * pad}px;height:${w * 1.4 + 2 * pad}px;border:5px solid ${color};border-radius:${18 + pad / 2}px;background:${color}22;z-index:${3 + i}"></div>
-  <div class="abs lab" style="left:${w + 70}px;top:${40 + i * 80}px;white-space:nowrap;font-size:24px;color:${color};z-index:9">${label}</div>`).join('')}</div>`;
-const tip = (y, h, text, fill, r = 1) => st(70, y, 940, h, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 46px;font-size:36px;line-height:1.3;color:${DARK}">${text}</div>`, { fill, r, z: 3 });
-// The cover shows protection at first glance (TanPib, 16/12/2026: « on a pas
-// l'aspect "protection" sur la première slide »): a card (the app's own back) in
-// its soft sleeve, slid into a rigid toploader, a binder page behind, and a
-// shield sticker drawn in our style. Each object carries its name.
-const shield = (x, y, s, fill, r = 0) => `<svg class="abs" width="${s}" height="${s * 1.12}" viewBox="0 0 100 112" style="left:${x}px;top:${y}px;overflow:visible;transform:rotate(${r}deg);filter:drop-shadow(12px 12px 0 ${SHADOW});z-index:6">
-  <path d="M50 5 L90 19 L90 52 Q90 86 50 106 Q10 86 10 52 L10 19 Z" fill="${fill}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
-  <path d="M50 16 L80 26.5 L80 52 Q80 78 50 94 Z" fill="#fff" opacity=".22"/>
-  <path d="M31 55 L45 69 L71 41" fill="none" stroke="${DARK}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-// A toploader: thick clear rigid case with its thumb notch, a sleeved card inside.
-const toploader = (x, y, w, game, r) => { const h = w * 1.36, cw = w - 64, ch = cw * 1.4;
-  return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);z-index:4">
-  <div class="abs" style="inset:0;border:6px solid ${INK};border-radius:22px;background:rgba(196,181,253,.20);box-shadow:14px 14px 0 ${SHADOW}"></div>
-  <div class="abs" style="left:${w / 2 - 34}px;top:-2px;width:68px;height:24px;border-radius:0 0 34px 34px;background:#131020;border:6px solid ${INK};border-top:none"></div>
-  <div class="abs" style="left:24px;top:30px;width:${cw + 16}px;height:${ch + 26}px;border:4px solid ${VSOFT};border-radius:14px;background:rgba(196,181,253,.16)"></div>
-  ${back(game, 32, 50, cw, 0, 2)}
-  <div class="abs" style="left:-6px;top:${h * .18}px;width:${w + 12}px;height:46px;background:rgba(255,255,255,.22);transform:rotate(-28deg);z-index:3"></div>
-  <div class="abs" style="left:-6px;top:${h * .18 + 64}px;width:${w + 12}px;height:16px;background:rgba(255,255,255,.18);transform:rotate(-28deg);z-index:3"></div></div>`; };
-// A nine-pocket binder page holding card backs.
-const binderPage = (x, y, w, games, r) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;padding:20px 20px 20px 54px;border:6px solid ${INK};border-radius:26px;background:#1D1730;box-shadow:14px 14px 0 ${SHADOW};display:grid;grid-template-columns:repeat(3,1fr);gap:12px;transform:rotate(${r}deg);z-index:2">
-  ${[0, 1, 2].map((i) => `<div class="abs" style="left:18px;top:${70 + i * ((w * 1.25 - 140) / 2)}px;width:20px;height:20px;border-radius:50%;background:#131020;border:4px solid ${INK}"></div>`).join('')}
-  ${games.map((g) => `<div style="aspect-ratio:.714;border-radius:10px;overflow:hidden;border:3px solid rgba(255,255,255,.55)"><img src="assets/dos-${g}.svg" style="width:100%;height:100%;object-fit:cover;display:block"></div>`).join('')}</div>`;
+window.PUB = '2026-12-24';
+// Protège ta collection, the Christmas edition (thu. 24/12/2026, 10:00): five
+// gestures, each shown with a REAL product photo (TanPib's review of 22/12:
+// « Améliorable avec de vrais visuels »), the makers' own packshots fetched by
+// the Image workflow and credited on each slide. They are examples, not
+// recommendations: BoostZ has no partnership with any maker, and the slides say so.
+// Photos (official product pages, read on 22/12/2026):
+// - Ultra PRO: 3" x 4" Clear Regular Toploaders 35ct (ultrapro.com, SKU 83637,
+//   for standard cards 2-1/2" x 3-1/2" up to 35 pt), Penny Sleeves (SKU 81126,
+//   non-PVC, acid-free polypropylene), 2-piece 250-count storage box (81148).
+// - Dragon Shield: Perfect Fit Clear toploading inner sleeves (AT-13001, 100
+//   sleeves for standard cards 63 x 88 mm, go inside every standard Dragon
+//   Shield), Clear Matte sleeves (AT-11001, polypropylene, no PVC, no acid).
+// - Vault X: 9-Pocket Exo-Tec Zip Binder (vaultx.com: 20 double-sided pages of
+//   9 side-loading pockets, 360 standard cards, acid-free non-PVC material).
+// Advice sources: ultrapro.com (toploaders, PVC-free binders), beckett.com
+// (storage), agscard.com (68-72 °F, 40-55 % humidity, read 22/12/2026), storagecafe.com,
+// draftsim.com and ultimateguard.com (double sleeving: inner sleeve opening
+// down, outer opening up), ninepocket.net (side-loading pages), cardshellz.com
+// and help.cardnexus.com (shipping), tcgplayer.com (shipping guidelines).
+const C = SUN;
+// A maker's packshot on a white sticker, the whole product visible (contain).
+const prod = (file, x, y, w, h, r = 0, z = 3, pad = 28, fit = 'contain') => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);background:#FFFFFF;border:6px solid ${INK};border-radius:30px;box-shadow:14px 14px 0 ${SHADOW};z-index:${z};overflow:hidden">
+  <img src="assets/${file}" style="position:absolute;left:${pad}px;top:${pad}px;width:calc(100% - ${2 * pad}px);height:calc(100% - ${2 * pad}px);object-fit:${fit}"></div>`;
+// A numbered caption under a photo.
+const cap = (x, y, w, n, text, color) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;display:flex;gap:16px;align-items:baseline;z-index:9">
+  ${n ? `<span class="h" style="font-size:44px;color:${color}">${n}</span>` : ''}<span class="ui" style="font-size:30px;line-height:1.2">${text}</span></div>`;
+const tip = (y, h, text, fill, r = 1, size = 34) => st(70, y, 940, h, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 46px;font-size:${size}px;line-height:1.3;color:${DARK}">${text}</div>`, { fill, r, z: 3 });
+const title = (html, size = 92) => `<div class="abs h" style="left:70px;top:160px;width:940px;font-size:${size}px">${html}</div>`;
+// A real app capture, cropped to [x0, y0, x1, y1] of the screenshot.
+const shot = (file, sw, sh, [x0, y0, x1, y1], x, y, w, r = 0, z = 3) => {
+  const k = w / (x1 - x0), h = Math.round((y1 - y0) * k);
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};z-index:${z};background:#0B0812;box-sizing:content-box">
+    <img src="shots/${file}" style="position:absolute;left:${-x0 * k}px;top:${-y0 * k}px;width:${sw * k}px;height:${sh * k}px;max-width:none"></div>`;
+};
+const NOPART = 'exemples, sans partenariat';
 carousel([
-  ['1-couverture', `${deco([['sapin', 62, 560, 110, -6]])}${track(0, 1140, .35)}${head('PROTÈGE TA COLLECTION', 'all')}
-    ${binderPage(575, 205, 350, ['lorcana', 'onepiece', 'magic', 'yugioh', 'pokemon', 'dragonball', 'starwarsunlimited', 'wow', 'lorcana'], 7)}
-    ${toploader(225, 175, 330, 'pokemon', -6)}
-    ${shield(455, 420, 200, DONE, 6)}
-    <div class="abs h" style="left:0;top:720px;width:1080px;text-align:center;font-size:104px">Tes cartes de Noël,</div>
-    <div class="abs h acc" style="left:0;top:840px;width:1080px;text-align:center;font-size:88px">protège-les.</div>
-    <div class="abs mut" style="left:0;top:975px;width:1080px;text-align:center;font-weight:600;font-size:36px">Pochette, étui rigide, classeur&nbsp;: 5 gestes simples.</div>
-    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
-    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
-  ['2-pochette-et-etui', `${track(1, 805, .25)}${head('1 · LA BASE', 'all')}
-    <div class="abs h" style="left:70px;top:170px;font-size:96px">Pochette,<br><span class="acc">puis étui rigide.</span></div>
-    ${sleeve(200, 430, 200, -3, 'pokemon', [[14, VSOFT, 'POCHETTE SOUPLE'], [40, INK, 'ÉTUI RIGIDE (TOPLOADER)']])}
-    ${tip(860, 260, 'La pochette d’abord, toujours : sans elle, l’étui rigide raye la carte. Prends du polypropylène, sans PVC.', SUN)}
-    ${src('Sources : ultrapro.com (guide des toploaders), beckett.com, cardshellz.com, relevé le 06/10/2026.')}`],
-  ['3-double-pochette', `${track(2, 805, .25)}${head('2 · LES CARTES DE VALEUR', 'all')}
-    <div class="abs h" style="left:70px;top:170px;font-size:96px">Double<br><span class="acc">pochette.</span></div>
-    ${sleeve(200, 430, 200, 2, 'lorcana', [[8, DONE, 'POCHETTE AJUSTÉE (INTÉRIEURE)'], [26, VSOFT, 'POCHETTE CLASSIQUE']])}
-    ${tip(860, 260, 'Une pochette ajustée qui épouse la carte, puis une pochette classique par-dessus. Trop grande, elle laisse bouger la carte.', DONE, -1)}
-    ${src('Sources : mizoutcg.fr (guide de la double pochette), Dragon Shield, relevé le 06/10/2026.')}`],
-  ['4-classeur', `${track(3, 832, .18)}${head('3 · LE CLASSEUR', 'all')}
-    <div class="abs h" style="left:70px;top:170px;font-size:96px">Sans PVC,<br><span class="acc">à ouverture latérale.</span></div>
-    <div class="abs" style="left:150px;top:440px;width:780px;height:360px;border:6px solid ${INK};border-radius:30px;background:#1D1730;box-shadow:12px 12px 0 ${SHADOW};display:grid;grid-template-columns:repeat(6,1fr);gap:16px;padding:26px;transform:rotate(-1.5deg);z-index:2">
-      ${ALL8.concat(['pokemon', 'lorcana', 'onepiece', 'magic']).map((g) => `<div style="border-radius:12px;overflow:hidden;border:3px solid rgba(255,255,255,.6)"><img src="assets/dos-${g}.svg" style="width:100%;height:100%;object-fit:cover;display:block"></div>`).join('')}</div>
-    ${tip(860, 260, 'Le PVC libère des plastifiants qui voilent et jaunissent les cartes. L’ouverture sur le côté les empêche de glisser.', PINK)}
-    ${src('Sources : ultrapro.com (classeurs sans PVC ni acide), ninepocket.net, protecvault.com, relevé le 06/10/2026.')}`],
-  ['5-ou-les-ranger', `${track(4, 800, .25)}${head('4 · LE RANGEMENT', 'all')}
-    <div class="abs h" style="left:70px;top:170px;font-size:96px">Au frais, au sec,<br><span class="acc">à l’ombre.</span></div>
-    ${[['≈ 20 °C', 'et stable', SUN], ['45–50 %', 'd’humidité', DONE], ['0', 'soleil direct', PINK]].map(([n, k, c], i) => st(70 + i * 320, 440, 290, 300, `<div style="padding:34px 30px"><div class="h" style="font-size:${n.length > 6 ? 58 : 76}px;color:${c};white-space:nowrap">${n}</div><div class="ui" style="font-size:32px;margin-top:10px">${k}</div></div>`, { r: [-2, 1.5, -1][i], z: 3 })).join('')}
-    ${tip(860, 260, 'Évite le grenier, la cave et le garage : c’est le changement brutal qui gondole les cartes. Une boîte opaque, debout.', SUN, 1)}
-    ${src('Sources : t206cards.com, beckett.com (20–22 °C, 45–55 %), storagecafe.com, relevé le 06/10/2026.')}`],
-  ['6-pour-l-envoyer', `${track(5, 1195, .25)}${head('5 · L’ENVOI', 'all')}
-    <div class="abs h" style="left:70px;top:170px;font-size:96px">Pour l’envoyer<br><span class="acc">sans risque.</span></div>
-    ${['Pochette souple', 'Étui rigide', 'Ruban de masquage sur l’ouverture', 'Entre deux cartons', 'Enveloppe à bulles'].map((k, i) => `<div class="abs" style="left:70px;top:${430 + i * 125}px;display:flex;align-items:center;gap:30px">${disc(0, 0, 90, [VSOFT, SUN, DONE, PINK, BLUE][i], `<div class="h" style="font-size:46px;color:${DARK}">${i + 1}</div>`).replace('class="abs" style="left:0px;top:0px;', 'style="position:relative;')}<div class="ui" style="font-size:40px">${k}</div></div>`).join('')}
-    <div class="abs mut" style="left:70px;right:70px;top:1060px;font-weight:600;font-size:32px">Jamais de scotch sur la carte : il laisse des traces.</div>
-    ${src('Sources : help.cardnexus.com, cardshellz.com (envoi de cartes), relevé le 06/10/2026.')}`],
-  ['7-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [110, 1120, 70, 4], [920, 1100, 80, -6]])}${track(6, 1200, .6)}${head('PROTÈGE TA COLLECTION', 'all')}
-    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:96px">Et sur BoostZ,<br><span class="acc">suis leur valeur.</span></div>
-    ${back('pokemon', 330, 470, 180, -8, 2)}${back('lorcana', 560, 470, 180, 7, 2)}
-    ${closing(800)}`],
+  ['1-couverture', `${track(0, 1235, .3)}${head('PROTÈGE TA COLLECTION', 'all')}
+    ${prod('pc-vx-blue2-t.jpg', 60, 185, 340, 440, -7, 2, 30)}
+    ${prod('pc-up-toploader-35-t.png', 360, 150, 360, 470, 1, 4, 30)}
+    ${prod('pc-ds-pf-hd-t.png', 680, 185, 340, 440, 7, 3, 30)}
+    ${deco([['sapin', 850, 790, 110, 8]])}
+    <div class="abs h" style="left:0;top:690px;width:1080px;text-align:center;font-size:104px">Tes cartes de Noël,</div>
+    <div class="abs h" style="left:0;top:810px;width:1080px;text-align:center;font-size:88px;color:${C}">protège-les.</div>
+    <div class="abs mut" style="left:0;top:945px;width:1080px;text-align:center;font-weight:600;font-size:36px">Pochettes, étui rigide, classeur, rangement, envoi&nbsp;: 5&nbsp;gestes.</div>
+    <div class="abs" style="left:70px;top:1110px">${wordmark(46)}</div>
+    ${location.hash === '#tiktok' ? '' : '<div class="abs ui mut" style="right:70px;top:1118px;font-size:30px">Swipe →</div>'}
+    ${src('Photos&nbsp;: Vault X, Ultra PRO, Dragon Shield (' + NOPART + ').')}`],
+  ['2-pochette-et-etui', `${head('1 · LA BASE', 'all')}
+    ${title(`Pochette souple,<br><span style="color:${C}">puis étui rigide.</span>`)}
+    ${prod('pc-up-penny3-t.png', 70, 390, 440, 470, -2, 3, 30)}
+    ${prod('pc-up-toploader-35-t.png', 570, 390, 440, 470, 2, 3, 30)}
+    ${cap(80, 888, 430, '1', 'Pochette souple', C)}${cap(580, 888, 430, '2', 'Étui rigide (toploader)', C)}
+    ${tip(975, 200, 'La pochette d’abord, toujours&nbsp;: sans elle, l’étui rigide raye la carte. Prends du polypropylène, sans PVC.', C)}
+    ${src('Photos&nbsp;: Ultra PRO, Penny Sleeves et Toploaders 3" x 4" (' + NOPART + '). Sources&nbsp;: fiches ultrapro.com (polypropylène sans PVC ni acide), lues le 22/12/2026&nbsp;; beckett.com, cardshellz.com, lus le 06/10/2026.')}`],
+  ['3-double-pochette', `${head('2 · LES CARTES DE VALEUR', 'all')}
+    ${title(`Double pochette,<br><span style="color:${C}">pour les plus belles.</span>`)}
+    ${prod('pc-ds-pf-hd-t.png', 70, 390, 440, 470, -2, 3, 30)}
+    ${prod('pc-ds-matte-hd-t.png', 570, 390, 440, 470, 2, 3, 30)}
+    ${cap(80, 888, 430, '1', 'Pochette ajustée, ouverture en bas', C)}${cap(580, 888, 430, '2', 'Pochette classique, ouverture en haut', C)}
+    ${tip(1010, 190, 'La poussière qui entre par le haut n’atteint plus la carte. Yu-Gi-Oh!&nbsp;: prends la taille «&nbsp;japonaise&nbsp;», plus petite.', C, -1, 33)}
+    ${src('Photos&nbsp;: Dragon Shield, Perfect Fit et Matte Clear (' + NOPART + '). Sources&nbsp;: dragonshield.com, lu le 22/12/2026&nbsp;; ultimateguard.com et draftsim.com (guides de la double pochette), lus le 16/12/2026.')}`],
+  ['4-classeur', `${head('3 · LE CLASSEUR', 'all')}
+    ${title(`Sans PVC,<br><span style="color:${C}">à ouverture latérale.</span>`)}
+    ${prod('pc-vx-b7.jpg', 70, 390, 560, 470, -2, 3, 0, 'cover')}
+    <div class="abs" style="left:680px;top:410px;width:340px;z-index:9">
+      <div class="h" style="font-size:72px;color:${C}">9</div><div class="ui" style="font-size:30px;line-height:1.2">pochettes par page, ouvertes sur le côté</div>
+      <div class="h" style="font-size:72px;color:${C};margin-top:34px">0&nbsp;PVC</div><div class="ui" style="font-size:30px;line-height:1.2">et sans acide</div></div>
+    ${tip(915, 230, 'Le PVC libère des plastifiants qui voilent et jaunissent les cartes. L’ouverture sur le côté les empêche de glisser.', C)}
+    ${src('Photo&nbsp;: Vault X, classeur Exo-Tec Zip 9 pochettes (' + NOPART + '&nbsp;; fiche vaultx.com&nbsp;: 360 cartes, sans PVC ni acide). Sources&nbsp;: ultrapro.com, ninepocket.net, lus le 06/10/2026.')}`],
+  ['5-ou-les-ranger', `${head('4 · LE RANGEMENT', 'all')}
+    ${title(`Au frais, au sec,<br><span style="color:${C}">à l’ombre.</span>`)}
+    ${prod('pc-up-box-t.png', 70, 390, 420, 470, -2, 3, 34)}
+    ${[['20–22 °C', 'et stable', SUN], ['40–55 %', 'd’humidité', DONE], ['Ombre', 'jamais au soleil', PINK]].map(([n, k, c], i) => st(550, 390 + i * 165, 460, 140, `<div style="display:flex;flex-direction:column;justify-content:center;height:100%;padding:0 36px"><div class="h" style="font-size:58px;color:${c};white-space:nowrap">${n}</div><div class="ui" style="font-size:28px;margin-top:4px">${k}</div></div>`, { r: [-1.5, 1, -1][i], z: 3 })).join('')}
+    ${tip(915, 230, 'Évite le grenier, la cave et le garage&nbsp;: c’est le changement brutal qui gondole les cartes. Une&nbsp;boîte fermée, à&nbsp;l’abri.', C, 1)}
+    ${src('Photo&nbsp;: Ultra PRO, boîte de rangement 2 pièces (' + NOPART + '). Sources&nbsp;: agscard.com (68 à 72 °F, soit 20 à 22 °C, et 40 à 55 % d’humidité), storagecafe.com, lus le 22/12/2026.')}`],
+  ['6-pour-l-envoyer', `${head('5 · L’ENVOI', 'all')}
+    ${title(`Pour l’envoyer<br><span style="color:${C}">sans risque.</span>`)}
+    ${['Pochette souple', 'Étui rigide', 'Ruban de masquage sur l’ouverture', 'Entre deux cartons', 'Enveloppe à bulles'].map((k, i) => `<div class="abs" style="left:70px;top:${410 + i * 118}px;width:560px;display:flex;align-items:center;gap:26px;z-index:5">${disc(0, 0, 84, [VSOFT, SUN, DONE, PINK, BLUE][i], `<div class="h" style="font-size:44px;color:${DARK}">${i + 1}</div>`).replace('class="abs" style="left:0px;top:0px;', 'style="position:relative;flex:none;')}<div class="ui" style="font-size:36px;line-height:1.15">${k}</div></div>`).join('')}
+    ${prod('pc-up-tlsleeves-t.png', 670, 400, 340, 440, 3, 3, 28)}
+    ${cap(680, 875, 340, '', 'L’étui rigide, au cœur du colis', C)}
+    <div class="abs mut" style="left:70px;right:70px;top:1040px;font-weight:600;font-size:32px">Jamais de scotch sur la carte&nbsp;: il laisse des traces.</div>
+    ${src('Photo&nbsp;: Ultra PRO, Toploaders 3" x 4" Premium (' + NOPART + '). Sources&nbsp;: help.cardnexus.com, cardshellz.com, lus le 06/10/2026&nbsp;; consignes d’envoi de tcgplayer.com, lues le 22/12/2026.')}`],
+  ['7-fin', `${head('PROTÈGE TA COLLECTION', 'all')}
+    <div class="abs h" style="left:0;top:160px;width:1080px;text-align:center;font-size:92px">Et sur BoostZ,<br><span style="color:${C}">suis leur valeur.</span></div>
+    ${shot('app-accueil.jpg', 585, 1266, [0, 64, 585, 430], 250, 410, 580, -2)}
+    ${closing(850)}
+    ${src('Capture réelle de l’appli BoostZ, version bêta, compte de test.')}`],
 ]);
 </script></body></html>

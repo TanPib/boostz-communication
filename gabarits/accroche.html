@@ -434,6 +434,11 @@ const HOOKS = {
     ${price(240, 1290, 600, '5 choses à vérifier', SUN, -3, 68)}
     <div class="abs ui" style="left:60px;right:60px;top:1495px;text-align:center;font-size:34px;color:${INK}">Ces deux boîtiers sont vrais.</div>
     <div class="abs" style="left:60px;right:60px;top:1555px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.5)">Photos&nbsp;: Screen Rant (PSA), CGC Cards (CGC).</div>`,
+  // L'histoire d'une carte, le Mew antique (06/08/2027, 18:00, histoire-mew-antique-reel.html): the Japanese and
+  // English cards of the Reel's opening (TCGplayer photos) and the hook line, its text in an unknown script.
+  'histoire-mew-antique': `${kick('POKÉMON · L’HISTOIRE D’UNE CARTE', GAMES.pokemon[1])}${big(340, 'Une carte<br><span style="color:' + GAMES.pokemon[1] + '">indéchiffrable.</span>', 112)}
+    ${card('assets/hma-ancient-mew-jp.jpg', 110, 680, 400, -6, 3, { h: 559, attrs: 'data-pop="1.06"' })}${card('assets/hma-ancient-mew-en2.jpg', 570, 700, 400, 6, 4, { h: 559, attrs: 'data-pop="1.06"' })}
+    ${price(240, 1330, 600, 'Le Mew antique', GAMES.pokemon[1], -3, 70)}`,
   // L'histoire d'une carte, le JCC World of Warcraft (29/07/2027, histoire-jcc-wow-reel.html): three cards of the
   // Reel, from the first set (Elendril, 2006), the first Cryptozoic set (Angrathar, 2010) and the last (Muradin, 2013).
   'histoire-jcc-wow': `${kick('WARCRAFT · L’HISTOIRE D’UNE CARTE', GAMES.wow[1])}${big(340, '21 sets en sept ans.<br><span style="color:' + GAMES.wow[1] + '">Et des raids en carton.</span>', 88)}
@@ -457,6 +462,16 @@ const HOOKS = {
     <div class="abs" style="left:592px;top:1390px;width:430px;text-align:center;font-family:Exo;font-size:24px;color:rgba(255,255,255,.6)">Joues jaunes</div>
     <div class="abs" style="left:50px;right:50px;top:1645px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.5)">Pikachu, Set de Base 58/102, cartes anglaises, 1<sup>re</sup> édition. Photos PriceCharting.</div>
     <div class="abs" style="left:70px;right:70px;top:1470px;text-align:center"><div class="h" style="font-size:52px">Le Pikachu du Set de Base,</div><div class="h" style="font-size:52px;color:${GAMES.pokemon[1]};margin-top:6px">et ce que vaut la version rouge.</div></div>`,
+  // Erreurs d'impression (31/07/2027, erreurs-texte-manquant-reel.html): its opening, CGC's Zamazenta V with
+  // the texture layer only (no ink at all), ringed and stamped, next to the normal card (pokemontcg.io).
+  'erreurssansencre': `${kick('ERREUR D’IMPRESSION · POKÉMON', SUN)}${big(350, 'Il manque<br><span style="color:' + SUN + '">de l’encre&nbsp;!</span>', 88)}
+    <div class="abs" data-pop="1.06" style="left:90px;top:600px;width:440px;height:744px;overflow:hidden;border:7px solid ${INK};border-radius:22px;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box"><img src="assets/etm-cgc-zamazenta.jpg" style="width:100%;height:100%;display:block"></div>
+    ${errRing(317, 1068, 176, 223, 0)}${errStamp(570, 640, 400, 126, -6, 80)}
+    <div class="abs ui pop" style="left:592px;top:830px;width:430px;font-size:40px;line-height:1.25">Une vraie carte…</div>
+    <div class="abs ui pop" style="left:592px;top:910px;width:430px;font-size:44px;line-height:1.2;color:${SUN}">…sans une goutte d’encre&nbsp;!</div>
+    ${card('assets/etm-n-zamazenta-gg54-en.png', 700, 1080, 200, 5, 3, { h: 279 })}
+    <div class="abs" style="left:592px;top:1390px;width:430px;text-align:center;font-family:Exo;font-size:24px;color:rgba(255,255,255,.6)">La carte normale</div>
+    <div class="abs" style="left:70px;right:70px;top:1470px;text-align:center"><div class="h" style="font-size:52px">4 cartes sorties de l’usine</div><div class="h" style="font-size:52px;color:${SUN};margin-top:6px">avec de l’encre en moins.</div></div>`,
   'erreurssansfoil': `${kick('ERREUR D’IMPRESSION · POKÉMON · MAGIC', SUN)}${big(350, 'Le holo,<br><span style="color:' + SUN + '">oublié à l’usine.</span>', 88)}
     <div class="abs" data-pop="1.06" style="left:90px;top:600px;width:440px;height:744px;overflow:hidden;border:7px solid ${INK};border-radius:22px;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box"><img src="assets/esf-cgc-charizard-bs2.jpg" style="width:100%;height:100%;display:block"></div>
     ${errRing(317, 957, 158, 60, 0)}${errStamp(570, 640, 400, 126, -6, 80)}
@@ -515,22 +530,12 @@ const HOOKS = {
   'tyler': `${kick('YU-GI-OH! · L’HISTOIRE D’UNE CARTE', GAMES.yugioh[1])}${big(360, 'Une seule carte<br><span style="color:' + GAMES.yugioh[1] + '">au monde.</span>', 110)}
     ${card('assets/carte-tyler-great-warrior.jpg', 350, 640, 380, -3, 3, { h: 490, attrs: 'data-pop="1.06"' })}
     ${price(240, 1180, 600, usd(311211), GAMES.yugioh[1], 2, 92)}`,
-  // 1 chance sur N, One Piece OP18 (22/12/2026, chance-one-piece-reel.html).
-  'chanceop': `${kick('ONE PIECE · 1 CHANCE SUR N', GAMES.onepiece[1])}${big(340, '1 chance <span style="color:' + GAMES.onepiece[1] + '">sur 288.</span>', 112)}
-    ${(() => { // The casino wheel of chance-one-piece-reel.html (16/12/2026), to scale, at 82 %: 288 slots, one for the card, just left of the pointer.
-      const n = 288, w = 360 / n, R = 392, R0 = 245, RR = R + 26, RM = RR + 40, cy = 1010, k = .82, col = GAMES.onepiece[1], rd = (a) => a * Math.PI / 180;
-      const P = (a, r) => `${(r * Math.sin(rd(a))).toFixed(2)} ${(-r * Math.cos(rd(a))).toFixed(2)}`, wd = (a0, a1, r0, r1) => `M${P(a0, r1)} A${r1} ${r1} 0 0 1 ${P(a1, r1)} L${P(a1, r0)} A${r0} ${r0} 0 0 0 ${P(a0, r0)} Z`;
-      const fz = .8 * 2 * Math.PI * (R0 + 12) / n, th = -14 - w / 2;
-      const slots = Array.from({ length: n }, (_, i) => `<path d="${wd(i * w, i * w + w, R0, R)}" fill="${i === 0 ? col : i % 2 ? '#2A2140' : '#211A35'}" stroke="rgba(245,242,251,.16)" stroke-width="1"/>` + (i ? `<text transform="rotate(${(i * w + w / 2).toFixed(3)}) translate(0 ${-(R + R0) / 2}) rotate(-90)" text-anchor="middle" dominant-baseline="central" font-family="DM Sans" font-weight="700" font-size="${fz.toFixed(2)}" fill="rgba(245,242,251,.45)">RATÉ</text>` : '')).join('');
-      const pegs = Array.from({ length: 12 }, (_, j) => { const a = j * 30 + 15; return `<circle cx="${(R + 14) * Math.sin(rd(a))}" cy="${-(R + 14) * Math.cos(rd(a))}" r="7" fill="${INK}"/>`; }).join('');
-      const bulbs = Array.from({ length: 40 }, (_, j) => { const a = j * 9; return `<circle cx="${((RR + RM) / 2 * Math.sin(rd(a))).toFixed(2)}" cy="${(-(RR + RM) / 2 * Math.cos(rd(a))).toFixed(2)}" r="8.5" fill="${j % 3 ? '#4A3D63' : SUN}" stroke="${INK}" stroke-width="3"/>`; }).join('');
-      return `<div class="abs pop" style="left:0;top:0;width:1080px;height:1920px;transform-origin:540px ${cy}px"><svg class="abs" width="1080" height="1920" style="left:0;top:0;overflow:visible"><g transform="translate(540 ${cy}) scale(${k})">
-        <circle cx="14" cy="14" r="${RM}" fill="${SHADOW}"/><circle r="${RM}" fill="#2A1F48" stroke="${INK}" stroke-width="6"/>${bulbs}
-        <g transform="rotate(${th})"><circle r="${RR}" fill="#1D1730" stroke="${INK}" stroke-width="6"/><path d="${wd(0, w, R, RR - 3)}" fill="${col}"/>${slots}${pegs}<circle r="${R}" fill="none" stroke="${INK}" stroke-width="3"/></g>
-        <circle r="${R0}" fill="#131020" stroke="${INK}" stroke-width="6"/>
-        <g transform="translate(0 ${-(RM + 34)})" style="filter:drop-shadow(8px 8px 0 ${SHADOW})"><path d="M-34 0 L34 0 L0 ${RM + 34 - R + 22} Z" fill="${VIOLET}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><circle r="17" fill="${INK}"/><circle r="7" fill="${VIOLET}"/></g></g></svg>
-        ${card('assets/carte-op18-031-robin-manga-tcgp.jpg', 540 - 98, cy - 138, 197, -3, 3, { h: 276 })}</div>`; })()}
-    ${price(150, 1450, 780, '1 862 € de boosters', GAMES.onepiece[1], 3, 70)}`,
+  // 1 chance sur N, One Piece OP18 (22/12/2026, chance-one-piece-reel.html), rebuilt on 22/12 after
+  // TanPib's « Moche »: the card large (Bandai's 600 px visual, shown at 440 px, never zoomed) and its price.
+  'chanceop': `${kick('ONE PIECE · 1 CHANCE SUR N', GAMES.onepiece[1])}${big(350, '1 chance<br><span style="color:' + GAMES.onepiece[1] + '">sur 288.</span>', 120)}
+    ${card('assets/carte-op18-031-robin-manga-tcgp.jpg', 320, 660, 440, -3, 3, { h: 614, attrs: 'data-pop="1.06"' })}
+    ${price(250, 1305, 580, '1 071,98 €', GAMES.onepiece[1], 3, 96)}
+    <div class="abs mut" style="left:0;top:1505px;width:1080px;text-align:center;font-weight:600;font-size:36px">la Nico Robin manga seule, en anglais</div>`,
   'pikachu': `${kick('POKÉMON · 1 CHANCE SUR N', GAMES.pokemon[1])}${big(360, '1 chance<br><span style="color:' + GAMES.pokemon[1] + '">sur 1 533.</span>', 124)}
     ${card('assets/carte-pikachu-ex-me025-276.png', 350, 650, 380, -3, 3, { h: 522, attrs: 'data-pop="1.06"' })}
     ${price(260, 1230, 560, eur(830.74), DONE, 3, 92)}`,
@@ -566,11 +571,16 @@ const HOOKS = {
     ${deco([['sapin', 60, 110, 120, -6], ['etincelle', 905, 140, 100, 10]])}${kick('LE CLASSEUR À THÈME', SUN)}${big(360, 'Page<br><span style="color:#FF7B7B">Noël</span>', 150)}
     ${card('assets/noel-stocking-tiger.png', 120, 800, 330, -9, 2, { h: 460, attrs: 'data-pop="1.06"' })}${card('assets/noel-santa-claws.jpg', 630, 800, 330, 9, 2, { h: 460, attrs: 'data-pop="1.06"' })}
     ${card('assets/noel-picsou.jpg', 360, 740, 360, -1, 3, { h: 502, attrs: 'data-pop="1.08"' })}${mark}`,
-  // Joyeux Noël de la part de BoostZ (25/12/2026): the open gift and the eight backs.
+  // Joyeux Noël de la part de BoostZ (25/12/2026, joyeux-noel-reel.html, rebuilt 22/12): the Reel's
+  // main scene as it settles, the open gift, its glow and the eight backs fanned at the same places.
   'joyeuxnoel': `<svg class="abs" width="1080" height="1920" style="left:0;top:0"><defs><radialGradient id="jnbg" cx="540" cy="1150" r="900" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3A1530"/><stop offset=".45" stop-color="#1E1028"/><stop offset=".75" stop-color="#131020"/></radialGradient></defs><rect width="1080" height="1920" fill="url(#jnbg)"/></svg>
-    ${deco([['sapin', 110, 120, 120, -6]])}${kick('25 DÉCEMBRE', SUN)}${big(360, 'Joyeux<br><span style="color:#FF7B7B">Noël</span>', 160)}
-    <div class="abs pop" style="left:0;top:0;width:1080px;height:1920px">${ALL8.map((g, i) => { const a = -56 + i * 16, r = a * Math.PI / 180; return back(g, 540 + 450 * Math.sin(r) - 100, 1570 - 450 * Math.cos(r) - 140, 200, a, 3 + (i < 4 ? i : 7 - i)); }).join('')}
-      <svg class="abs" width="560" height="360" viewBox="0 0 560 360" style="left:260px;top:1290px;z-index:12;overflow:visible;filter:drop-shadow(14px 14px 0 ${SHADOW})"><rect x="30" y="10" width="500" height="330" rx="18" fill="${PINK}" stroke="${INK}" stroke-width="7"/><rect x="245" y="10" width="70" height="330" fill="${SUN}" stroke="${INK}" stroke-width="7"/><rect x="30" y="10" width="500" height="40" fill="#000" opacity=".12"/></svg></div>`,
+    ${ghosts([[60, 120, 90, -8], [930, 140, 80, 6], [60, 1700, 90, 10], [920, 1720, 100, -6]])}${reelPath('M-20 1800 C160 1750 300 1870 520 1820 S860 1740 1100 1790')}
+    ${deco([['sapin', 250, 110, 120, -6]])}${kick('25 DÉCEMBRE', SUN)}${big(350, 'Joyeux <span style="color:#FF7B7B">Noël</span>', 150)}
+    <div class="abs h pop" style="left:60px;right:60px;top:540px;text-align:center;font-size:48px"><span class="acc">de la part de toute l’équipe BoostZ</span></div>
+    <div class="abs pop" style="left:0;top:0;width:1080px;height:1920px"><div class="abs" style="left:90px;top:700px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(252,211,77,.42) 0%,rgba(240,137,154,.20) 38%,rgba(240,137,154,0) 70%);opacity:.85"></div>
+      ${ALL8.map((g, i) => { const a = -42 + i * 12, r = a * Math.PI / 180; return back(g, 540 + 520 * Math.sin(r) - 100, 1480 - 520 * Math.cos(r) - 138, 200, a, 3 + (i < 4 ? i : 7 - i)); }).join('')}
+      <svg class="abs" width="500" height="300" viewBox="0 0 500 300" style="left:290px;top:1200px;z-index:12;overflow:visible;filter:drop-shadow(14px 14px 0 ${SHADOW})"><rect x="0" y="0" width="500" height="300" rx="18" fill="${PINK}" stroke="${INK}" stroke-width="7"/><g fill="#F7B3BF">${[[60, 70], [150, 150], [90, 230], [390, 60], [440, 170], [360, 240], [200, 60], [320, 150]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="13"/>`).join('')}</g><rect x="217" y="0" width="66" height="300" fill="${SUN}" stroke="${INK}" stroke-width="7"/><rect x="4" y="4" width="492" height="34" fill="#000" opacity=".13"/></svg></div>
+    <div class="abs h pop" style="left:60px;right:60px;top:1580px;text-align:center;font-size:42px">Les 8 TCG de l’appli, sous le même sapin.</div>`,
   // The launch countdown, J-14 (lancement-j-14-reel.html, 31/12/2026).
   'lancej14': `${kick('SORTIE DE BOOSTZ', PINK)}<div class="abs h pop" style="left:0;top:380px;width:1080px;text-align:center;font-size:330px;line-height:1"><span class="grad">J-14</span></div>
     ${big(760, 'Dans deux semaines,<br><span class="acc">BoostZ sort.</span>', 92)}
@@ -603,6 +613,10 @@ const HOOKS = {
   'typesvacances': `${(ICONS.soleil = ICONS.soleil || `<circle cx="50" cy="50" r="22" fill="${SUN}"/><g fill="${SUN}">${[0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<path d="M46 6 L54 6 L50 20 Z" transform="rotate(${a} 50 50)"/>`).join('')}</g>`, '')}${deco([['soleil', 785, 140, 110, 8]])}
     ${kick('LES TYPES DE COLLECTIONNEURS · EN VACANCES')}${big(360, 'En vacances,<br><span style="color:' + SUN + '">tu es lequel ?</span>', 124)}
     <img class="abs pop" src="assets/types-bonhommes-vacances.png" style="left:0;top:820px;width:1080px">${mark}`,
+  // Les types de collectionneurs, le rangement (07/08/2027, 10:00, collectionneurs-ordre-reel.html):
+  // the three characters drawn by the Reel's page (#bonhommes), the Reel's opening title.
+  'typesordre': `${kick('LES TYPES DE COLLECTIONNEURS · LE RANGEMENT')}${big(360, 'Bien rangé<br><span style="color:' + SUN + '">ou en vrac&nbsp;?</span>', 124)}
+    <img class="abs pop" src="assets/types-bonhommes-ordre.png" style="left:0;top:820px;width:1080px">${mark}`,
   // Les types de collectionneurs, vendre ou pas (20/06/2027, 18:00, collectionneurs-revendeur-reel.html):
   // the three characters drawn by the Reel's page (#bonhommes), the Reel's opening title.
   'typesrevendeur': `${kick('LES TYPES DE COLLECTIONNEURS · À VENDRE&nbsp;?')}${big(360, 'Vendre, garder<br><span style="color:' + SUN + '">ou échanger&nbsp;?</span>', 120)}
@@ -712,6 +726,12 @@ const HOOKS = {
   'collection-swu': `${kick('FONCTION À LA LOUPE · STAR WARS UNLIMITED', GAMES.starwarsunlimited[1])}${big(340, 'Le même Yoda,<br><span style="color:' + GAMES.starwarsunlimited[1] + '">trois cotes.</span>', 112)}
     <div class="abs pop" style="left:110px;top:680px;width:860px;height:616px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-2deg);background:#000"><img src="assets/fcs-yoda-sc-en.png" style="width:100%;height:100%;object-fit:cover;display:block"></div>
     ${price(70, 1350, 280, '0,18 €', GAMES.starwarsunlimited[1], -3, 70)}${price(385, 1350, 280, '0,75 €', GAMES.starwarsunlimited[1], 2, 70)}${price(700, 1350, 310, '185,70 €', INK, -2, 70)}${mark}`,
+  // Thème, Magic a 34 ans (05/08/2027, 10:00, theme-magic-34-ans-reel.html): three Alpha cards of the Reel's
+  // opening (Scryfall scans shown raw, their round Alpha corners visible) and the two years.
+  'magic-34-ans': `${kick('MAGIC: THE GATHERING · 05/08/1993', GAMES.magic[1])}${big(340, 'Magic<br><span style="color:' + GAMES.magic[1] + '">a 34 ans.</span>', 140)}
+    ${['mg34-llanowar-lea', 'mg34-serra-lea', 'mg34-lord-atlantis-lea'].map((f, i) => `<img class="abs pop" src="assets/${f}.png" style="left:${[90, 370, 650][i]}px;top:${[720, 680, 720][i]}px;width:340px;height:475px;transform:rotate(${[-8, 0, 8][i]}deg);z-index:${i === 1 ? 4 : 3};filter:drop-shadow(14px 14px 0 ${SHADOW})">`).join('')}
+    ${price(270, 1270, 540, '1993 – 2027', GAMES.magic[1], -3, 84)}
+    <div class="abs mut" style="left:0;top:1490px;width:1080px;text-align:center;font-weight:600;font-size:34px">Alpha, la toute première édition</div>`,
   // Thème, Yu-Gi-Oh! a 28 ans (04/02/2027, 18:00, theme-yugioh-28-ans-reel.html): the Vol.1
   // poster of 1999 announcing the 4 February release (Yugipedia), and the date.
   'yugioh-28-ans': `${kick('YU-GI-OH! · 04/02/1999', GAMES.yugioh[1])}${big(340, 'Yu-Gi-Oh!<br><span style="color:' + GAMES.yugioh[1] + '">a 28 ans.</span>', 140)}
@@ -815,6 +835,19 @@ const HOOKS = {
   'zoom-jinzo': `${kick('ZOOM MYSTÈRE · ÉPISODE 16', GAMES.yugioh[1])}${big(330, 'Tu la trouves<br><span style="color:' + GAMES.yugioh[1] + '">à quelle étape&nbsp;?</span>', 108)}
     <div class="abs pop" style="left:290px;top:630px;width:500px;height:721px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-2deg);background:#000"><img src="assets/zm-ygo-jinzo-sbc1-fr.png" style="position:absolute;left:-176px;top:-896px;width:1549px;height:2257px"></div>
     ${price(250, 1300, 580, 'Étape 1 · Légende', '#F5C93B', 3, 60)}`,
+  // Zoom mystère n° 23 (Yu-Gi-Oh!, 04/08/2027, 18:00, zoom-mystere-kuriboh-reel.html): the Légende step of
+  // the Reel, same scan (Yugipedia, 871 x 1245), zoom (4.4) and point (.25, .31), on a 500 px frame (inner
+  // 484 x 692); the edge of the fur on the blue background only, no eye, no name, no text of the card.
+  'zoom-kuriboh': `${kick('ZOOM MYSTÈRE · ÉPISODE 23', GAMES.yugioh[1])}${big(330, 'Tu la trouves<br><span style="color:' + GAMES.yugioh[1] + '">à quelle étape&nbsp;?</span>', 108)}
+    <div class="abs pop" style="left:290px;top:630px;width:500px;height:708px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-2deg);background:#000"><img src="assets/zmk-kuriboh-ysd-fr.png" style="position:absolute;left:-290px;top:-598px;width:2130px;height:3044px"></div>
+    ${price(250, 1290, 580, 'Étape 1 · Légende', '#F5C93B', 3, 60)}`,
+  // Choisis ton combattant, Yu-Gi-Oh! (02/08/2027, combattant-dieux-egyptiens-reel.html): the three
+  // Divine-Beasts of the Speed Duel « Boîte Bataille-Ville » (Yugipedia's French scans, 686 x 1000), Slifer
+  // and Ra behind, Obelisk in front, and the question.
+  'dieux-egyptiens': `${kick('CHOISIS TON DIEU ÉGYPTIEN · YU-GI-OH!', GAMES.yugioh[1])}${big(340, 'Trois dieux,<br><span style="color:' + GAMES.yugioh[1] + '">un seul pour toi</span>', 104)}
+    ${card('assets/cde-slifer-sbcb-fr.png', 70, 700, 330, -9, 2, { h: 481, attrs: 'data-pop="1.06"' })}${card('assets/zm-ygo-ra-sbcb-fr203.png', 680, 700, 330, 9, 2, { h: 481, attrs: 'data-pop="1.06"' })}
+    ${card('assets/cde-obelisk-sbcb-fr.png', 365, 660, 350, 0, 3, { h: 510, attrs: 'data-pop="1.08"' })}
+    ${price(170, 1280, 740, 'Slifer, Obelisk ou Râ&nbsp;?', GAMES.yugioh[1], -2, 60)}${mark}`,
   // Choisis ton combattant, spécial vacances (10/07/2027, combattant-tcg-ete-reel.html): the eight games
   // through the app's own card backs, the Reel's title and question, its sun icon where the Reel has it.
   'tcg-ete': `${(ICONS.soleil = ICONS.soleil || `<circle cx="50" cy="50" r="22" fill="${SUN}"/><g fill="${SUN}">${[0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<path d="M46 6 L54 6 L50 20 Z" transform="rotate(${a} 50 50)"/>`).join('')}</g>`, '')}${deco([['soleil', 785, 145, 130, 8]])}

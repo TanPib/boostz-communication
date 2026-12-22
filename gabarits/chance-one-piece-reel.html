@@ -5,171 +5,115 @@
 </head><body><script>
 // 1 chance sur N (mar. 22/12/2026, 18 h), One Piece: the Manga Rare of OP18
 // The Dominance of God, Nico Robin OP18-031 (the set's only Manga Rare, in the
-// TCGplayer card list of 16/12/2026). Rebuilt on 16/12/2026 on the new base
-// template chance-reel-stickers.html (the casino wheel, to scale: 288 slots,
-// one for the card), after TanPib's remark on the type; every figure unchanged.
+// TCGplayer card list of 16/12/2026).
+// Rebuilt on 22/12/2026 after TanPib's remark « Moche » on the casino-wheel
+// version (a thin wheel of 288 hair-line slots, a small card marked « SAMPLE »
+// that the zoom blew up, small grey text): now in the layout of the Reels he
+// liked (chance-pikachu-reel.html, plus-cher-*-reel.html), the real card large
+// and sharp, the 288 boosters drawn as the 12 real displays of a case, then the
+// 37 %, then the two prices side by side with their real images.
 // Pull rate searched on 16/12/2026: Bandai publishes none. The most common
 // community estimate is about one Manga Rare per case of 12 displays, i.e. 1 in
 // 288 boosters (Ripster's rarity guide, ripitgg.vercel.app, updated 26/11/2026);
 // others put it rarer (Foilkraken: about 1 in 40 boxes, Slab-z: 1 every 2 to 4
-// cases), and the slide says so. A display holds 24 boosters. Not pulling it in
+// cases), and the Reel says so. A display holds 24 boosters. Not pulling it in
 // 288 boosters: (1 - 1/288)^288 = 36.7 %.
 // Prices: TCGplayer market prices, English editions, in dollars, converted at
-// the ECB rate of their day (eurDu): the card from donnees/sets/
+// the ECB rate of their day (eurDu), to the cent: the card from donnees/sets/
 // onepiece-the-dominance-of-god-2026-12-16.json (tcgcsv build of 15/12 20:10
-// UTC), the case of 12 displays (product 712902) from donnees/scelles/.
-// Card image: Bandai's official visual via TCGplayer, which carries « SAMPLE »
-// (no clean scan of this variant on 16/12; the official card list has the same).
+// UTC), the case of 12 displays (product 712902) from donnees/scelles/2026-12-16.json.
+// Both are the latest records on 22/12/2026.
+// Render: node rendu.mjs chance-one-piece-reel.html video
 window.PUB = '2026-12-22';
+const OPC = GAMES.onepiece[1];
 const CARD_USD = 1147.45, CARD_DAY = '2026-12-16';
 const CASE_USD = 1993.52, CASE_DAY = '2026-12-16';
 const CARD_EUR = eurDu(CARD_USD, CARD_DAY), CASE_EUR = eurDu(CASE_USD, CASE_DAY);
-const eu0 = (v) => Math.round(v).toLocaleString('fr-FR').replace(/\u202f/g, ' ') + ' €';
 const dm = (d) => d.slice(8, 10) + '/' + d.slice(5, 7);
-const IMG = 'assets/carte-op18-031-robin-manga-tcgp.jpg';
 const rateFr = (d) => String(tauxDu(d)[1]).replace('.', ',');
-const C = {
-  game: 'onepiece',
-  set: 'OP18 · THE DOMINANCE OF GOD',
-  set2: 'MANGA RARE OP18-031 · LA SEULE DU SET',
-  n: 288,
-  prize: 'la Nico Robin manga',
-  prizeShort: 'la Nico Robin manga',
-  hubImg: IMG,
-  hubOver: '',
-  rateSrc: 'Taux : estimation de la communauté (Ripster, 2026), environ 1 Manga Rare<br>par carton de 12 displays de 24 boosters ; d’autres l’estiment plus rare.<br>Bandai ne publie pas ses taux.<br>Carte : visuel officiel Bandai (marqué « SAMPLE »), via TCGplayer.',
-  stakeIcons: 12,
-  stakePrice: eu0(CASE_EUR),
-  stakeLine: '288 tours = 288 boosters,<br>un carton de 12 displays',
-  lotImg: IMG,
-  lotPrice: eu0(CARD_EUR),
-  lotLine: 'la Nico Robin manga,<br>achetée seule',
-  punch: 'La carte seule coûte<br><span class="gc">moins cher que le carton.</span>',
-  priceSrc: `Prix de marché TCGplayer, éditions anglaises, relevés BoostZ :<br>carton OP18 de 12 displays, ${usd(CASE_USD)} le ${dm(CASE_DAY)} ;<br>Nico Robin manga, ${usd(CARD_USD)} le ${dm(CARD_DAY)}/2026.<br>Convertis au taux BCE : ${rateFr(CASE_DAY)} € pour 1 $ le ${dm(tauxDu(CASE_DAY)[0])}, ${rateFr(CARD_DAY)} € le ${dm(tauxDu(CARD_DAY)[0])}.`,
-};
-
-// ---- From here on, the same in every post of the type. ----
-const COL = GAMES[C.game][1], N = C.n;
-const nb = (v) => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-const MISS_PCT = Math.round(100 * Math.pow(1 - 1 / N, N));
-document.head.insertAdjacentHTML('beforeend', `<style>.gc { color: ${COL}; }</style>`);
+// Card image: Bandai's official visual via TCGplayer (600 x 838, marked « SAMPLE »):
+// on 22/12/2026 no clean scan of this variant could be fetched (tcg-corner, Limitless,
+// TCGplayer 1000 px, Bandai EN and JP, eBay, packmagik, pricecharting, thornberrymedia:
+// all the same watermarked visual, or blocked). It is shown at 480 px at most, never zoomed.
+const ROBIN = 'assets/carte-op18-031-robin-manga-tcgp.jpg';
+const ROBIN_CREDIT = 'Image : visuel officiel Bandai<br>(marqué «&nbsp;SAMPLE&nbsp;»), via TCGplayer.';
+const PACK = 'assets/sortie-op18-booster.jpg';
+const BOX_IMG = 'assets/cop-op18-box-tcgp.jpg';
+const N = 288, MISS = (100 * Math.pow(1 - 1 / N, N)).toFixed(1).replace('.', ',');
 
 // The timeline (seconds).
-const S1 = 3.2, S1E = 9.0, S2 = 11.0, S2E = 13.8, OUT_W = 15.4, S_P = 15.6, S_E = 18.8, S_F = 24.2;
-const TOTAL = S_F + 2.8;
+const S2 = 6.2, S3 = 13.2, S4 = 17.8, END = 24.6;
+const TOTAL = END + 3.4;
+const LIT = 7 * 24 + 2 * 6 + 3;   // the one booster that lights up (display 8, row 3, column 4)
 
-// The wheel: centre (540, CY), slots between R0 and R, a rim to RR, then a fixed ring of casino bulbs to RM.
-const CY = 1010, R = 392, R0 = 245, RR = R + 26, RM = RR + 40, W = 360 / N, WIN = 0, CW = (WIN + .5) * W;
-const BULBS = 40;
-const PEG = N % 12 === 0 ? N / 12 : Math.max(1, Math.round(N / 12)), PA = PEG * W;   // 12 pegs on the rim
-const rad = (a) => a * Math.PI / 180;
-const P = (a, r) => `${(r * Math.sin(rad(a))).toFixed(2)} ${(-r * Math.cos(rad(a))).toFixed(2)}`;
-const wedge = (a0, a1, r0, r1) => `M${P(a0, r1)} A${r1} ${r1} 0 0 1 ${P(a1, r1)} L${P(a1, r0)} A${r0} ${r0} 0 0 0 ${P(a0, r0)} Z`;
-const fz = Math.min(15, .8 * 2 * Math.PI * (R0 + 12) / N);   // « RATÉ » fits its slot
-const slots = Array.from({ length: N }, (_, i) => {
-  const a0 = i * W, a1 = a0 + W, ac = a0 + W / 2, win = i === WIN;
-  return `<path d="${wedge(a0, a1, R0, R)}" fill="${win ? COL : i % 2 ? '#2A2140' : '#211A35'}"${N <= 600 ? ' stroke="rgba(245,242,251,.16)" stroke-width="1"' : ''}/>`
-    + (win ? '' : `<text transform="rotate(${ac.toFixed(3)}) translate(0 ${-(R + R0) / 2}) rotate(-90)" text-anchor="middle" dominant-baseline="central" font-family="DM Sans" font-weight="700" font-size="${fz.toFixed(2)}" letter-spacing="${(fz * .12).toFixed(2)}" fill="rgba(245,242,251,.45)">RATÉ</text>`);
+const center = (top, size, html, at, out, kind = 'rise', extra = '') => `<div class="abs h" ${A(at, out, 0, kind)} style="left:50px;right:50px;top:${top}px;text-align:center;font-size:${size}px;${extra}">${html}</div>`;
+const mutl = (top, size, html, at, out, extra = '') => `<div class="abs mut" ${A(at, out, 0, 'rise')} style="left:60px;right:60px;top:${top}px;text-align:center;font-weight:600;font-size:${size}px;line-height:1.3;${extra}">${html}</div>`;
+const fine = (top, html, at, out, extra = '') => `<div class="abs" ${A(at, out, 0, 'fade')} style="left:70px;right:70px;top:${top}px;text-align:center;font-family:Exo;font-size:25px;line-height:1.45;color:rgba(255,255,255,.6);${extra}">${html}</div>`;
+
+// The case: 12 displays (4 x 3) of 24 boosters (6 x 4 each), drawn flat like
+// the boxes of chance-pikachu-reel.html (real thumbnails at 30 px read as noise).
+const PW = 30, PH = 50, PG = 3, DW = 6 * PW + 5 * PG + 16, DH = 4 * PH + 3 * PG + 16, DGX = 22, DGY = 22;
+const GX = (1080 - (4 * DW + 3 * DGX)) / 2, GY = 650;
+const packAt = (i) => { const d = Math.floor(i / 24), k = i % 24; return [GX + (d % 4) * (DW + DGX) + 8 + (k % 6) * (PW + PG), GY + Math.floor(d / 4) * (DH + DGY) + 8 + Math.floor(k / 6) * (PH + PG)]; };
+const displays = Array.from({ length: 12 }, (_, d) => {
+  const x = GX + (d % 4) * (DW + DGX), y = GY + Math.floor(d / 4) * (DH + DGY);
+  const packs = Array.from({ length: 24 }, (_, k) => { const i = d * 24 + k;
+    return `<div class="pk" data-i="${i}" style="position:absolute;left:${8 + (k % 6) * (PW + PG)}px;top:${8 + Math.floor(k / 6) * (PH + PG)}px;width:${PW - 4}px;height:${PH - 4}px;border-radius:5px;border:2px solid rgba(245,242,251,.55);background:#2A2140;overflow:hidden"><div style="height:11px;background:${OPC}"></div></div>`; }).join('');
+  return `<div class="abs" ${A(S2 + .7 + d * .16, S3 - .3, 0, 'stick')} style="left:${x}px;top:${y}px;width:${DW}px;height:${DH}px;background:#1D1730;border:4px solid ${INK};border-radius:12px;box-shadow:7px 7px 0 ${SHADOW};z-index:3">${packs}</div>`;
 }).join('');
-const pegs = Array.from({ length: Math.round(360 / PA) }, (_, k) => { const a = k * PA + PA / 2; return `<circle cx="${(R + 14) * Math.sin(rad(a))}" cy="${-(R + 14) * Math.cos(rad(a))}" r="7" fill="${INK}"/>`; }).join('');
-const wheel = `<svg class="abs" width="1080" height="1920" style="left:0;top:0;overflow:visible"><g transform="translate(540 ${CY})">
-  <circle cx="14" cy="14" r="${RM}" fill="${SHADOW}"/>
-  <circle r="${RM}" fill="#2A1F48" stroke="${INK}" stroke-width="6"/>
-  ${Array.from({ length: BULBS }, (_, k) => { const a = k * 360 / BULBS; return `<circle class="bulb" cx="${((RR + RM) / 2 * Math.sin(rad(a))).toFixed(2)}" cy="${(-(RR + RM) / 2 * Math.cos(rad(a))).toFixed(2)}" r="8.5" stroke="${INK}" stroke-width="3"/>`; }).join('')}
-  <g id="rot"><circle r="${RR}" fill="#1D1730" stroke="${INK}" stroke-width="6"/>
-    <path d="${wedge(WIN * W, WIN * W + W, R, RR - 3)}" fill="${COL}"/>
-    ${slots}${pegs}
-    <circle r="${R}" fill="none" stroke="${INK}" stroke-width="3"/>
-    <path id="hit" d="" fill="rgba(245,242,251,.22)" stroke="${INK}" stroke-width="2.5" opacity="0"/></g>
-  <circle r="${R0}" fill="#131020" stroke="${INK}" stroke-width="6"/>
-</g></svg>
-${card(C.hubImg, 540 - 120, CY - 168, 240, -3, 3, { h: 336, over: C.hubOver })}`;
-const pointer = `<svg id="ptr" class="abs" width="120" height="150" viewBox="-60 -30 120 150" style="left:480px;top:${CY - RM - 34 - 30}px;overflow:visible;z-index:7;transform-origin:60px 30px;filter:drop-shadow(8px 8px 0 ${SHADOW})">
-  <path d="M-34 0 L34 0 L0 ${RM + 34 - R + 22} Z" fill="${VIOLET}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><circle r="17" fill="${INK}"/><circle r="7" fill="${VIOLET}"/></svg>`;
-// A display box, for the stake.
-const displayMark = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 100 100"><path d="M22 36 L38 22 L80 22 L64 36 Z" fill="${INK}"/><path d="M64 36 L80 22 L80 66 L64 80 Z" fill="${VSOFT}"/><rect x="22" y="36" width="42" height="44" rx="5" fill="${COL}" stroke="${INK}" stroke-width="4"/></svg>`;
-const icons = C.stakeIcons;
-const iconSize = icons > 6 ? 58 : 76, iconCols = Math.min(6, icons);
+const [litX, litY] = packAt(LIT);
 
-const line = (top, html, size, attrs, extra = '') => `<div class="abs h" ${attrs} style="left:0;top:${top}px;width:1080px;text-align:center;font-size:${size}px;${extra}">${html}</div>`;
-const sub = (id, html, attrs) => `<div ${id ? `id="${id}"` : ''} class="abs mut" ${attrs} style="left:0;top:412px;width:1080px;text-align:center;font-weight:600;font-size:40px">${html}</div>`;
-
-reel(`${ghosts([[905, 140, 70, 8], [960, 1700, 70, -6]])}
+reel(`<div class="abs" ${A(0, END - .3, 0, 'fade')} style="left:0;top:0;width:1080px;height:1920px">${ghosts([[930, 330, 70, 6], [60, 1720, 70, -8]])}</div>
   ${reelPath('M-20 1850 C160 1810 300 1900 520 1860 S860 1800 1100 1840')}
-  <div class="abs" ${A(.2, OUT_W, 0, 'rise')} style="left:70px;top:140px;display:flex;align-items:center;gap:22px;z-index:6">${emblemDisc(C.game, 84)}<div><div class="lab" style="font-size:26px;letter-spacing:6px;color:${COL}">${GAMES[C.game][0]}</div><div class="lab" style="font-size:24px;letter-spacing:5px;color:${VSOFT};margin-top:6px">${C.set}</div>${C.set2 ? `<div class="lab" style="font-size:21px;letter-spacing:4px;color:rgba(245,242,251,.6);margin-top:6px">${C.set2}</div>` : ''}</div></div>
-  ${line(290, `1 chance <span class="gc">sur ${nb(N)}.</span>`, 100, A(.3, S1E - 2.4, 0, 'rise'))}
-  ${sub('', `d’avoir ${C.prize}.`, A(.6, S1 - .2, 0, 'rise'))}
-  ${sub('', `Tour <span class="gc">1</span> / ${nb(N)} · 1 tour = 1 booster`, A(S1, S1E - 2.5, 0, 'fade'))}
-  ${line(290, 'Presque…', 110, A(S1E - 2.2, S1E - .3, 0, 'rise'))}
-  ${st(350, 270, 380, 160, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:104px;color:${DARK}">Raté.</div>`, { fill: COL, r: -4, z: 9, attrs: A(S1E + .15, S2 - .3, -4) })}
-  ${line(290, `On relance <span class="gc">${nb(N - 1)} fois.</span>`, 96, A(S2 - .2, S2E, 0, 'rise'))}
-  ${sub('cnt', '', A(S2 - .1, OUT_W, 0, 'fade'))}
-  ${line(290, '… toujours rien.', 100, A(S2E + .2, OUT_W, 0, 'rise'))}
-  <div class="abs" ${A(.25, OUT_W, 0, 'fade')} style="left:0;top:0;width:1080px;height:1920px"><div id="zoom" class="abs" style="left:0;top:0;width:1080px;height:1920px;transform-origin:540px ${CY - R}px">${wheel}</div></div>
-  <div ${A(.25, OUT_W, 0, 'fade')} class="abs" style="left:0;top:0;width:1080px;height:1920px;z-index:7">${pointer}</div>
-  <div id="legend" class="abs" style="left:70px;right:70px;top:1502px;text-align:center;font-weight:600;font-size:32px;line-height:1.3;color:${INK}">Roue à l’échelle&nbsp;: <span class="gc">1 case</span> pour ${C.prizeShort},<br>${nb(N - 1)} cases ratées.</div>
-  <div id="rsrc" class="abs" style="left:70px;right:70px;top:1604px;text-align:center;font-family:Exo;font-size:22px;line-height:1.4;color:rgba(255,255,255,.5)">${C.rateSrc}</div>
-  ${line(500, `Plus d’1 fois sur 3,<br><span class="gc">ça finit comme ça.</span>`, 96, A(S_P, S_E - .35, 0, 'rise'))}
-  ${st(170, 840, 740, 200, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;font-family:Exo;font-weight:600;font-size:40px;line-height:1.35;color:${DARK};text-align:center">Même après ${nb(N)} tours,<br>${MISS_PCT} % de chances de repartir sans.</div>`, { fill: COL, r: -2, z: 4, attrs: A(S_P + .7, S_E - .35, -2) })}
-  ${line(300, `Et en <span class="gc">euros&nbsp;?</span>`, 96, A(S_E, S_F - .35, 0, 'rise'))}
-  ${st(70, 530, 450, 480, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:6px;text-align:center">
-    <div class="lab" style="font-size:26px;letter-spacing:6px;color:${VSOFT}">LA MISE</div>
-    <div style="display:grid;grid-template-columns:repeat(${iconCols},${iconSize}px);gap:0;margin:6px 0">${Array.from({ length: icons }, () => displayMark(iconSize)).join('')}</div>
-    <div class="h" style="font-size:76px;white-space:nowrap">${C.stakePrice}</div>
-    <div style="font-family:Exo;font-weight:600;font-size:27px;line-height:1.3;color:rgba(255,255,255,.75)">${C.stakeLine}</div></div>`, { r: -2, z: 4, attrs: A(S_E + .4, S_F - .35, -2) })}
-  ${st(560, 530, 450, 480, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:6px;text-align:center;color:${DARK}">
-    <div class="lab" style="font-size:26px;letter-spacing:6px">LE LOT</div>
-    <div style="width:118px;height:165px;border-radius:10px;overflow:hidden;border:5px solid ${INK};box-shadow:8px 8px 0 ${SHADOW};margin:8px 0 10px"><img src="${C.lotImg}" style="width:100%;height:100%;object-fit:cover;display:block"></div>
-    <div class="h" style="font-size:76px;white-space:nowrap">${C.lotPrice}</div>
-    <div class="ui" style="font-size:27px;line-height:1.3">${C.lotLine}</div></div>`, { fill: COL, r: 2, z: 4, attrs: A(S_E + 1.0, S_F - .35, 2) })}
-  ${line(1110, C.punch, 68, A(S_E + 1.8, S_F - .35, 0, 'rise'))}
-  <div class="abs" ${A(S_E + 1.8, S_F - .35, 0, 'fade')} style="left:70px;right:70px;top:1330px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.5)">${C.priceSrc}</div>
-  ${line(470, `Avant d’ouvrir,<br><span class="gc">regarde sa cote.</span>`, 88, A(S_F, null, 0, 'rise'))}
-  <div ${A(S_F + .5, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, TOTAL);
+  <div class="abs" ${A(.2, END - .3, 0, 'rise')} style="left:70px;top:150px;display:flex;align-items:center;gap:22px;z-index:6">${emblemDisc('onepiece', 84)}<div><div class="lab" style="font-size:26px;letter-spacing:6px;color:${OPC}">ONE PIECE</div><div class="lab" style="font-size:24px;letter-spacing:5px;color:${VSOFT};margin-top:6px">OP18 · THE DOMINANCE OF GOD</div></div></div>
 
-// The wheel's angle (degrees, clockwise) at time t. At rest the winning slot
-// sits up right; the first spin ends with it just short of the pointer;
-// the 287 others run in fast-forward and end far from it.
-const mod = (a, m) => ((a % m) + m) % m;
-const TH0 = 62 - CW;
-// Short by 1.2 slots, and never less than ~28 px on the zoomed screen, so that
-// even a hair-thin slot (1 in 1 533) visibly stops beside the pointer, not on it.
-const NEAR = Math.max(1.2 * W, 28 / (R * 3.2) * 180 / Math.PI);
-const TH1 = (() => { let a = -NEAR - CW; while (a < TH0 + 4.6 * 360) a += 360; return a; })();
-const TH2 = (() => { let a = 150 - CW; while (a < TH1 + 6 * 360) a += 360; return a; })();
-const quart = (x) => 1 - Math.pow(1 - clamp(x), 4);
-const inOut = (x) => .5 - .5 * Math.cos(Math.PI * clamp(x));
-const theta = (t) => t < S2 ? TH0 + (TH1 - TH0) * quart((t - S1) / (S1E - S1)) : TH1 + (TH2 - TH1) * inOut((t - S2) / (S2E - S2));
-// Zoom on the pointer for the near miss: a slot is at least ~22 px wide on screen.
-const ZMAX = Math.min(3.2, Math.max(1.6, 26 * N / (2 * Math.PI * (R0 + R) / 2)));
-const zoomAt = (t) => 1 + (ZMAX - 1) * (out3((t - (S1E - 2.4)) / 1.4) - inOut((t - (S2 - .8)) / .9));
+  ${center(300, 118, `1 chance<br><span style="color:${OPC}">sur 288.</span>`, .4, S2 - .3)}
+  ${mutl(580, 42, 'de tirer la Nico Robin manga.', .9, S2 - .3)}
+  ${card(ROBIN, 300, 680, 480, -3, 3, { h: 670, attrs: A(1.2, S2 - .3, -3) })}
+  <div class="abs" ${A(2.0, S2 - .3, 0, 'rise')} style="left:0;top:1388px;width:1080px;text-align:center"><div class="lab" style="font-size:30px;letter-spacing:6px;color:${OPC}">MANGA RARE · OP18-031</div><div class="mut" style="font-weight:600;font-size:38px;margin-top:14px">La seule Manga Rare du set.</div></div>
+  ${fine(1522, `Édition anglaise. ${ROBIN_CREDIT}`, 2.4, S2 - .3)}
 
-const $ = (id) => document.getElementById(id);
-const bulbs = [...document.querySelectorAll('.bulb')];
+  ${center(300, 100, '288 boosters,', S2, S3 - .3)}
+  ${center(420, 64, `<span style="color:${OPC}">c’est un carton entier&nbsp;:<br>12 displays de 24.</span>`, S2 + .35, S3 - .3)}
+  ${displays}
+  <div id="lit" class="abs" style="left:${litX + 4 - 9}px;top:${litY + 4 - 9}px;width:${PW + 18}px;height:${PH + 18}px;background:${OPC};border:5px solid ${INK};border-radius:9px;box-shadow:0 0 0 4px ${OPC},0 0 44px ${OPC};z-index:5;opacity:0"></div>
+  ${mutl(1395, 42, `En moyenne, <span style="color:${OPC}">un seul booster</span><br>sur les 288 la contient.`, S2 + 3.9, S3 - .3, 'color:#fff')}
+
+  ${center(500, 92, 'Et même après<br>288 boosters…', S3, S4 - .3)}
+  ${st(140, 810, 800, 310, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:${DARK}"><div class="h" style="font-size:156px;line-height:1">37 %</div><div class="ui" style="font-size:40px;margin-top:10px">de chances de repartir sans.</div></div>`, { fill: OPC, r: -2, z: 4, attrs: A(S3 + .8, S4 - .3, -2) })}
+  ${mutl(1210, 40, 'Plus d’une fois sur trois.', S3 + 1.5, S4 - .3)}
+  ${fine(1295, `(1 − 1/288)<sup style="font-size:17px">288</sup> = ${MISS} %`, S3 + 1.9, S4 - .3)}
+
+  ${fine(1630, 'Taux : estimation de la communauté (Ripster, 2026), environ 1 Manga Rare par carton<br>de 12 displays ; d’autres l’estiment plus rare. Bandai ne publie pas ses taux.', 1.0, S4 - .3, 'font-size:23px;color:rgba(255,255,255,.5)')}
+
+  ${center(300, 96, `Et en <span style="color:${OPC}">euros&nbsp;?</span>`, S4, END - .3)}
+  <div class="abs" ${A(S4 + .4, END - .3, -2)} style="left:90px;top:470px;width:410px;height:410px;background:#fff;border:8px solid ${INK};border-radius:28px;box-shadow:16px 16px 0 ${SHADOW};overflow:hidden;z-index:3;display:flex;align-items:center;justify-content:center"><img src="${BOX_IMG}" style="width:90%;height:90%;object-fit:contain;display:block"></div>
+  ${disc(400, 420, 150, OPC, `<div class="h" style="font-size:58px;color:${DARK}">×12</div>`, 8, A(S4 + .8, END - .3, 8))}
+  ${card(ROBIN, 640, 430, 330, 3, 3, { h: 461, attrs: A(S4 + 1.0, END - .3, 3) })}
+  <div class="abs" ${A(S4 + .7, END - .3, 0, 'rise')} style="left:40px;top:935px;width:510px;text-align:center">
+    <div class="lab" style="font-size:26px;letter-spacing:6px;color:${VSOFT}">LE CARTON</div>
+    <div class="h" style="font-size:80px;margin-top:8px;white-space:nowrap">${eur(CASE_EUR)}</div>
+    <div class="ui" style="font-size:30px;margin-top:4px;color:rgba(255,255,255,.8)">12 displays, 288 boosters</div></div>
+  <div class="abs" ${A(S4 + 1.3, END - .3, 0, 'rise')} style="left:530px;top:935px;width:510px;text-align:center">
+    <div class="lab" style="font-size:26px;letter-spacing:6px;color:${OPC}">LA CARTE SEULE</div>
+    <div class="h" style="font-size:80px;margin-top:8px;white-space:nowrap;color:${OPC}">${eur(CARD_EUR)}</div>
+    <div class="ui" style="font-size:30px;margin-top:4px;color:rgba(255,255,255,.8)">la Nico Robin manga</div></div>
+  ${st(130, 1180, 820, 170, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;text-align:center;font-size:56px;line-height:1.15;color:${DARK}">La carte seule coûte<br>moins cher que le carton.</div>`, { fill: OPC, r: -1.5, z: 4, attrs: A(S4 + 2.4, END - .3, -1.5) })}
+  ${fine(1420, `Prix de marché TCGplayer, éditions anglaises, relevés BoostZ du ${dm(CASE_DAY)}/2026&nbsp;:<br>carton ${usd(CASE_USD)}, carte ${usd(CARD_USD)}, convertis au taux BCE<br>du ${dm(tauxDu(CASE_DAY)[0])} (${rateFr(CASE_DAY)} € pour 1 $). Image du display : TCGplayer.`, S4 + 2.0, END - .3, 'font-size:24px;color:rgba(255,255,255,.55)')}
+
+  ${center(470, 88, `Avant d’ouvrir,<br><span style="color:${OPC}">regarde sa cote.</span>`, END, null)}
+  <div ${A(END + .5, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, TOTAL);
+
+// The case dims, and the one booster that holds the card lights up.
+const pks = [...document.querySelectorAll('.pk')];
 const base = window.render;
 window.render = (t) => {
   base(t);
-  const th = theta(t), z = zoomAt(t);
-  $('rot').setAttribute('transform', `rotate(${th.toFixed(4)})`);
-  // The bulbs chase round the ring, one in three lit.
-  const step = Math.floor(t * 7);
-  bulbs.forEach((b, k) => b.setAttribute('fill', (k + step) % 3 === 0 ? SUN : '#4A3D63'));
-  // Zoomed in, the wheel also slides down 150 px, so the rim clears the line at the top.
-  const dy = 150 * (z - 1) / (ZMAX - 1);
-  $('zoom').style.transform = `translateY(${dy.toFixed(2)}px) scale(${z.toFixed(4)})`;
-  // The pointer: each peg pushes it in the last 4° before passing it, then it snaps back.
-  const ahead = PA - mod(th - PA / 2, PA), push = ahead < 4 ? 1 - ahead / 4 : 0;
-  $('ptr').style.transform = `translateY(${dy.toFixed(2)}px) rotate(${(-20 * push).toFixed(2)}deg)`;
-  // The slot under the pointer, outlined once the wheel stops.
-  const j = Math.floor(mod(-th, 360) / W);
-  $('hit').setAttribute('d', wedge(j * W, j * W + W, R0, R));
-  $('hit').setAttribute('opacity', (clamp((t - S1E) / .3) * (1 - clamp((t - (S2 - .3)) / .3)) + clamp((t - S2E) / .3)).toFixed(3));
-  // Legend and source under the wheel: away while the wheel is zoomed in.
-  const away = clamp((t - (S1E - 2.4)) / .3) - clamp((t - (S2 + .15)) / .4), shown = clamp((t - 1) / .5) * (1 - clamp((t - OUT_W) / .35));
-  $('legend').style.opacity = $('rsrc').style.opacity = (shown * (1 - away)).toFixed(3);
-  // The fast-forward counter.
-  const turn = t < S2 ? 1 : Math.min(N, 1 + Math.ceil((N - 1) * clamp((t - S2) / (S2E - S2 - .25))));
-  $('cnt').innerHTML = `Tour <span class="gc">${nb(turn)}</span> / ${nb(N)}`;
+  const dim = clamp((t - (S2 + 3.3)) / .6), lit = clamp((t - (S2 + 3.5)) / .4) * (1 - clamp((t - (S3 - .3)) / .35));
+  pks.forEach((p, i) => { p.style.opacity = i === LIT ? 1 : (1 - .78 * dim).toFixed(3); });
+  const el = document.getElementById('lit');
+  el.style.opacity = lit.toFixed(3);
+  el.style.transform = `scale(${(1 + .08 * Math.sin(t * 5) * lit).toFixed(4)})`;
 };
 window.render(0);
 </script></body></html>
