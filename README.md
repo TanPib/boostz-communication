@@ -92,6 +92,22 @@ Ce dépôt est public exprès : Metricool, qui programme les publications, récu
 | `videos/2026-12-21-story-mythe-yugioh.mp4` | lun. 21/12/2026, 18 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, Mixkit n° 97 |
 | `videos/2026-12-21-noel.mp4` | lun. 21/12/2026, 10 h — Instagram, TikTok, Facebook | Reel 9:16, 1080 × 1920, 17,2 s, musique originale |
 | `videos/2026-12-21-story-noel.mp4` | lun. 21/12/2026, 10 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
+| `images/2026-12-22-histoire-black-lotus/` | mar. 22/12/2026, 10 h — Instagram, TikTok, Facebook | carrousel 4:5, 7 JPEG, diaporama TikTok |
+| `videos/2026-12-22-story-histoire-black-lotus.mp4` | mar. 22/12/2026, 10 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
+| `images/2026-12-22-gradation-mega-hyper-rares/` | mar. 22/12/2026, 13 h 30 — Instagram, TikTok, Facebook | carrousel 4:5, 6 JPEG, diaporama TikTok |
+| `videos/2026-12-22-story-gradation-mega-hyper-rares.mp4` | mar. 22/12/2026, 13 h 30 — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
+| `images/2026-12-23-analyse-lorcana/` | mer. 23/12/2026, 10 h — Instagram, TikTok, Facebook | carrousel 4:5, 6 JPEG, diaporama TikTok |
+| `videos/2026-12-23-story-analyse-lorcana.mp4` | mer. 23/12/2026, 10 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
+| `videos/2026-12-23-classeur-noel.mp4` | mer. 23/12/2026, 18 h — Instagram, TikTok, Facebook | Reel 9:16, Instagram : Deck The Halls (Jazz) |
+| `videos/2026-12-23-story-classeur-noel.mp4` | mer. 23/12/2026, 18 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
+| `images/2026-12-25-tu-preferes-lorcana-swu/` | ven. 25/12/2026, 18 h — Instagram, TikTok, Facebook | carrousel 4:5, 3 JPEG, diaporama TikTok |
+| `videos/2026-12-25-story-tu-preferes-lorcana-swu.mp4` | ven. 25/12/2026, 18 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
+| `images/2026-12-26-artiste-pokemon/` | sam. 26/12/2026, 10 h — Instagram, TikTok, Facebook | carrousel 4:5, 6 JPEG, diaporama TikTok |
+| `videos/2026-12-26-story-artiste-pokemon.mp4` | sam. 26/12/2026, 10 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
+| `videos/2026-12-26-plus-cher-warcraft.mp4` | sam. 26/12/2026, 18 h — Instagram, TikTok, Facebook | Reel 9:16, Instagram : Slow It Down |
+| `videos/2026-12-26-story-plus-cher-warcraft.mp4` | sam. 26/12/2026, 18 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
+| `images/2026-12-27-scelles-magic/` | dim. 27/12/2026, 18 h — Instagram, TikTok, Facebook | carrousel 4:5, 11 JPEG, diaporama TikTok |
+| `videos/2026-12-27-story-scelles-magic.mp4` | dim. 27/12/2026, 18 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
 | `images/2026-12-24-protege-ta-collection/` | jeu. 24/12/2026, 10 h — Instagram, TikTok, Facebook | carrousel 4:5, 7 JPEG, plus `story.jpg` et sa story vidéo |
 | `videos/2026-12-24-story-protege-ta-collection.mp4` | jeu. 24/12/2026, 10 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
 | `videos/2026-12-27-contrefacon.mp4` | dim. 27/12/2026, 10 h — Instagram, TikTok, Facebook | Reel 9:16, 1080 × 1920, 25,6 s, musique originale |
