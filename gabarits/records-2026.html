@@ -3,36 +3,76 @@
 <link rel="stylesheet" href="fonts/local.css">
 <script src="posts-emblems.js"></script><script src="stickers.js"></script>
 </head><body><script>
-// 2026, l'année des records: five public sales, each sourced and dated.
-// Searched on 06/10/2026 (to refresh in late December):
-// - Pikachu Illustrator PSA 10, 16,492,000 $, Goldin, 16/02/2026 (Guinness World Records, CNN).
-// - "Raincoat" Pikachu XY promo PSA 10, 8,400,000 $, Fanatics Collect, 27-28/09/2026 (Dexerto, Kovels).
-// - Alpha Black Lotus PSA 10, 2,208,000 $, Goldin, 19/09/2026 (ICv2, StarCityGames).
-// - Japanese Base Set Charizard "No Rarity" PSA 10, 1,700,000 $, 03/03/2026 (Sports Illustrated).
-// - Korean serialized top prize Monkey D. Luffy 001/077, 440,420 $, Goldin, 17/05/2026.
+window.PUB = '2026-12-30';
+// 2026, l'année des records: six historic sales, each sourced and dated, euros first. Control of
+// 22/12: « 6 ventes, 6 records » became « 6 ventes historiques » (the raincoat Pikachu is the 2nd
+// dearest Pokémon card, not a record; the Black Lotus a record for a PSA 10 Lotus only), the kicker
+// RECORD n/6 became VENTE n/6, every image is credited, and the Charizard sale is said private.
+// First searched on 06/10/2026, completed on 22/12/2026 with October-December:
+// - Pikachu Illustrator PSA 10, 16,492,000 $ with buyer's premium, Goldin, 16/02/2026
+//   (Guinness World Records: most expensive trading card sold at auction; CNN).
+// - "Raincoat" Pikachu XY promo PSA 10, 8,400,000 $ with Fanatics' 20 % premium, Fanatics Collect,
+//   sold 28/09/2026 (Dexerto, 29/09; Hypebeast: second most expensive Pokémon card).
+// - Alpha Black Lotus PSA 10, 2,208,200 $ with premium, Goldin (Summer Goldin 100), closed
+//   Saturday 19/09/2026 (StarCityGames 21/09: exact figure; ICv2 20/09: "a record auction price
+//   for this card type"; the 3 M$ CGC 10 of 2024 was a private sale). It said 2,208,000 $ before 22/12.
+// - Japanese Base Set Charizard "No Rarity" PSA 10, 1,700,000 $, 03/03/2026 (Sports Illustrated,
+//   03/04/2026: the most expensive Charizard of all time; nothing higher found on 22/12).
+// - 1st Edition Base Set sealed booster box, 1,375,000 $, Heritage, 11/12/2026 (Sports Illustrated
+//   15/12, Card Ladder data; Wargamer 17/12; Heritage's release « Heritage Trading Card Games
+//   Auction Draws All-Time High of $15.32 Million »): the sealed Pokémon record, after Goldin's
+//   1,171,200 $ box of 29/11 (Cardlines 02/12, ICv2). Added on 22/12. Alt's 1.3 M$ private sale
+//   (16/12) is lower and only seen on X: left out.
+// - One Piece: the 2024 Chinese World Championship 1st Place Monkey D. Luffy trophy card,
+//   713,700 $ with premium, Goldin Summer TCG Elite, closed 10/08/2026 (ICv2 11/08: "the record for
+//   the most expensive One Piece CG card ever sold"). It beat the Korean Luffy 001/077 (440,420 $,
+//   17/05), which this post showed until 22/12. No higher One Piece sale found on 22/12.
+// Left out on 22/12: the Snap contest Squirtle CGC 9 (2,440,000 $, Goldin 29/11; no source calls it a
+// record), the Pikachu Illustrator PSA 8 (1,687,500 $, Heritage 11/12; not a record), the Xime Art
+// Academy Pikachu PSA 10 (4,026,000 $, Goldin 06/12; no source calls it a record).
+// USD -> EUR: the dollar price divided by the ECB reference rate of the sale's day (USD per EUR,
+// as the ECB publishes it). Control of 22/12: the post multiplied by the 5-decimal inverse of
+// donnees/change/usd-eur.json, which is off by up to 67 EUR on 16.5 M$; dividing by the published
+// rate gives the exact cent. All six rates read on the Banca d'Italia's copy of the ECB fixing on
+// 22/12 (16/02: 1.1855, 03/03: 1.1606, 10/08: 1.1555, 18/09: 1.1460, 28/09: 1.1378, 11/12: 1.0820).
+// 19/09 was a Saturday: the last rate before it, 18/09.
+const RATES = { '2026-02-16': 1.1855, '2026-03-03': 1.1606, '2026-08-10': 1.1555, '2026-09-18': 1.1460, '2026-09-28': 1.1378, '2026-12-11': 1.0820 };
+const sp = (s) => s.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const euro2 = (usdV, day) => { const v = Math.round(usdV / RATES[day] * 100) / 100; const [a, b] = v.toFixed(2).split('.'); return `${sp(a)},${b} €`; };
+// French typography in the source lines: no colon or currency sign alone at a line start.
+const fr = (t) => t.replace(/ ([:;?!$])/g, '&nbsp;$1').replace(/(\d) (?=\d{3})/g, '$1&nbsp;').replace(/(\d) (M\$)/g, '$1&nbsp;$2');
+const frDay = (d) => d.split('-').reverse().join('/');
 const SALES = [
-  ['pokemon', 'Pikachu Illustrator', 'PSA 10. Le record mondial<br>pour une carte Pokémon', 16492000, 'Goldin, vente du 16/02/2026. Sources : Guinness World Records, CNN. Image de la carte : slabfol.io.', card('assets/record-pikachu-illustrator-carte.jpg', 130, 360, 330, -5, 2)],
-  ['pokemon', 'Pikachu « imperméable »', 'Promo japonaise XY de 2015<br>PSA 10', 8400000, 'Fanatics Collect, vente des 27 et 28/09/2026, frais inclus. Sources : Dexerto, Kovels.', card('assets/record-pikachu-impermeable.jpg', 130, 360, 330, -5, 2, { pos: '69% 45%' })],
-  ['magic', 'Black Lotus', 'Édition Alpha de 1993<br>PSA 10', 2208000, 'Goldin, vente du 19/09/2026. Sources : ICv2, StarCityGames.', card('assets/record-black-lotus.jpg', 130, 360, 330, -5, 2, { pos: 'center 30%' })],
-  ['pokemon', 'Dracaufeu « sans rareté »', 'Set de base japonais, 1996<br>PSA 10', 1700000, 'Vente du 03/03/2026. Source : Sports Illustrated.', card('assets/record-dracaufeu-sans-rarete.jpg', 130, 360, 330, -5, 2, { pos: '55% 30%' })],
-  ['onepiece', 'Monkey D. Luffy', 'Premier prix coréen numéroté 001/077', 440420, 'Goldin, vente du 17/05/2026. Le record pour une carte One Piece. Image : polkastarter.com.', card('assets/record-luffy-coreen-001.jpg', 130, 360, 330, -5, 2, { pos: 'center 40%' })],
+  ['pokemon', 'Pikachu Illustrator', 'PSA 10. La carte la plus chère jamais vendue aux enchères', 16492000, '2026-02-16', '', 'Goldin, vente du 16/02/2026, frais inclus. Sources : Guinness World Records, CNN. Image de la carte : slabfol.io.', card('assets/record-pikachu-illustrator-carte.jpg', 100, 360, 330, -5, 2)],
+  ['pokemon', 'Pikachu « imperméable »', 'Promo japonaise XY de 2015, PSA 10. La 2<sup>e</sup> carte Pokémon la plus chère jamais vendue', 8400000, '2026-09-28', '', 'Fanatics Collect, vente du 28/09/2026, frais inclus. Sources : Dexerto, Hypebeast. Image : Dexerto.', card('assets/record-pikachu-impermeable.jpg', 100, 360, 330, -5, 2, { pos: '69% 45%' })],
+  ['magic', 'Black Lotus', 'Édition Alpha de 1993, PSA 10. Le record aux enchères pour un Black Lotus PSA 10', 2208200, '2026-09-18', '', 'Goldin, vente du samedi 19/09/2026, frais inclus (taux BCE du vendredi 18/09, le dernier publié avant la vente). Sources : ICv2, StarCityGames. Un CGC 10 s’était vendu 3 M$ de gré à gré en 2024. Photo :&nbsp;Goldin (via ICv2).', card('assets/record-black-lotus.jpg', 100, 360, 330, -5, 2, { pos: 'center 30%' })],
+  ['pokemon', 'Dracaufeu « sans rareté »', 'Set de base japonais, 1996, PSA 10. Le Dracaufeu le plus cher de l’histoire', 1700000, '2026-03-03', '', 'Vente privée du 03/03/2026, maison non publiée. Source : Sports Illustrated du 03/04 (données Card Ladder) ; SI disait 1,73 M$ le 13/03. Image : Sports Illustrated.', card('assets/record-dracaufeu-sans-rarete.jpg', 100, 360, 330, -5, 2, { pos: '55% 30%' })],
+  ['pokemon', 'Boîte 1<sup>re</sup> édition', 'Set de base de 1999, scellée. Le record pour un produit Pokémon scellé', 1375000, '2026-12-11', '', 'Heritage Auctions, vente du 11/12/2026. Sources : Wargamer, Boing Boing. Record précédent : 1 171 200 $ chez Goldin le 29/11 (Cardlines). Illustration : une boîte 1<sup style="line-height:0">re</sup> édition scellée (polkastarter.com), pas forcément celle de Heritage.', card('assets/record-boite-1re-edition.jpg', 70, 400, 390, -4, 2, { h: 348 })],
+  ['onepiece', 'Monkey D. Luffy', 'Carte trophée du 1<sup>er</sup> du championnat du monde chinois 2024. Le record pour une carte One Piece', 713700, '2026-08-10', '', 'Goldin, vente du 10/08/2026, frais inclus. Source : ICv2. Photo : Goldin (via ICv2). Le précédent record, 440 420 $ (Luffy coréen 001/077), datait du 17/05/2026.', card('assets/record-luffy-trophee.jpg', 100, 360, 330, -5, 2, { h: 440 })],
 ];
+const N = SALES.length;
+const TIKTOK = location.hash === '#tiktok';
 carousel([
   ['1-couverture', `${ghosts([[90, 330, 80, -6], [930, 340, 80, 8]])}${track(0, 1130, .45)}${head('L’ANNÉE DES RECORDS', 'all')}
     <div class="abs h" style="left:0;top:300px;width:1080px;text-align:center;font-size:190px;line-height:1"><span class="grad">2026</span></div>
-    <div class="abs h" style="left:0;top:520px;width:1080px;text-align:center;font-size:100px">5 ventes,<br><span class="acc">5 records.</span></div>
-    <div class="abs mut" style="left:0;top:800px;width:1080px;text-align:center;font-weight:600;font-size:36px">La plus chère : plus de 16 millions de dollars.</div>
+    <div class="abs h" style="left:0;top:520px;width:1080px;text-align:center;font-size:100px">${N} ventes<br><span class="acc">historiques.</span></div>
+    <div class="abs mut" style="left:0;top:800px;width:1080px;text-align:center;font-weight:600;font-size:36px">La plus chère : plus de 13,9 millions d’euros.</div>
     <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
-    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
-  ...SALES.map(([g, name, detail, price, source, visual], i) => [`${i + 2}-record`, `${track(i + 1, 1080, .3)}${head(`RECORD ${i + 1}/5`, g)}
+    ${TIKTOK ? '' : '<div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>'}`],
+  ...SALES.map(([g, name, detail, price, day, dayNote, source, visual], i) => [`${i + 2}-record`, `${track(i + 1, 1110, .3)}${head(`VENTE ${i + 1}/${N}`, g)}
     <div class="abs h" style="left:70px;top:170px;width:940px;font-size:${name.length > 18 ? 70 : 84}px">${name}</div>
     ${visual}
-    ${st(510, 420, 500, 230, `<div style="padding:30px 36px;color:${DARK}"><div class="lab" style="font-size:22px">VENDUE</div><div class="h" style="font-size:${price > 9999999 ? 64 : price > 999999 ? 68 : 80}px;margin-top:8px;white-space:nowrap">${usd(price)}</div></div>`, { fill: [SUN, SUN, GAMES.magic[1], DONE, GAMES.onepiece[1]][i], r: 2, z: 3 })}
-    <div class="abs ui" style="left:510px;top:700px;width:500px;font-size:34px;line-height:1.3">${detail}</div>
-    ${src(source)}`]),
-  ['7-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [110, 1120, 70, 4], [920, 1100, 80, -6]])}${track(6, 1200, .6)}${head('L’ANNÉE DES RECORDS', 'all')}
+    ${st(490, 400, 520, 245, `<div style="padding:28px 32px;color:${DARK}"><div class="lab" style="font-size:22px">VENDUE</div><div class="h fit" style="font-size:66px;margin-top:6px;white-space:nowrap">${euro2(price, day)}</div><div style="font-weight:600;font-size:23px;line-height:1.3;margin-top:10px">${sp(String(price))} $ convertis au taux BCE du&nbsp;${frDay(day)}${dayNote}</div></div>`, { fill: GAMES[g][1], r: 2, z: 3 })}
+    <div class="abs ui" style="left:500px;top:695px;width:510px;font-size:34px;line-height:1.3">${detail}</div>
+    ${src(fr(source))}`]),
+  [`${N + 2}-fin`, `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [110, 1120, 70, 4], [920, 1100, 80, -6]])}${track(N + 1, 1285, .35)}${head('L’ANNÉE DES RECORDS', 'all')}
     <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:88px">Et toi, ta carte<br><span class="acc">la plus chère ?</span></div>
     ${back('pokemon', 330, 470, 180, -8, 2)}${back('magic', 560, 470, 180, 7, 2)}
     ${closing(800)}`],
 ]);
+// Shrink a price that would overflow its block.
+document.fonts.ready.then(() => document.querySelectorAll('.fit').forEach((el) => {
+  let s = parseFloat(el.style.fontSize);
+  while (el.scrollWidth > el.parentElement.clientWidth - 64 && s > 30) el.style.fontSize = (s -= 2) + 'px';
+}));
 </script></body></html>
