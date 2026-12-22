@@ -69,17 +69,23 @@ const title2 = LINE('t2', 0, 404, 1080, 'center', `<span class="ui" style="font-
 const scrim2 = `<div id="sc2" class="abs" style="left:-260px;top:760px;width:1100px;height:820px;border-radius:50%;background:radial-gradient(closest-side,rgba(11,8,18,.78),rgba(11,8,18,.55) 55%,rgba(11,8,18,0));z-index:26;opacity:0"></div>`;
 const THANKS = ['Merci d’avoir', 'suivi BoostZ', 'cette année.'];
 const thanksHtml = THANKS.map((w, i) => LINE('m' + i, 64, 1000 + 68 * i, 520, 'left', `<span class="h" style="font-size:62px;color:#FFF8EC;white-space:nowrap">${w}</span>`, GLOW)).join('')
-  + LINE('m3', 64, 1232, 520, 'left', `<span class="ui" style="font-size:40px;font-weight:600;line-height:1.25;white-space:nowrap;${WARM}">On se retrouve<br>le 14&nbsp;janvier.</span>`, 'filter:drop-shadow(0 2px 8px rgba(0,0,0,.85))');
+  + LINE('m3', 64, 1232, 520, 'left', `<span class="ui" style="font-size:40px;font-weight:600;line-height:1.25;white-space:nowrap;${WARM}">On se retrouve<br>très bientôt.</span>`, 'filter:drop-shadow(0 2px 8px rgba(0,0,0,.85))');
 // The phone, lying on the table: a plain dark body (no maker's design) around the screen. The screen
 // is ONE file, assets/noel-ecran-appli.jpg (a real capture of the app; for now a copy of
 // shots/app-scelles.jpg, to be replaced by a current production screenshot): its height is fixed and its
 // width follows the file's own proportions (any portrait phone screenshot, 1080x2340, 1170x2532,
 // 1284x2778 or this 540x951 one, drops in), clamped to phone-like shapes, the rest cropped by
 // object-fit: cover from the top. The phone is anchored by its right edge, so the text column keeps its room.
+// The phone plays TanPib's own screen recording of the app (22/12/2026): assets/noel-ecran-appli.mp4,
+// 5,6 s of the Vitrine scrolling, muted. render(t) must stay deterministic, so the clip is shown as a
+// stack of pre-loaded stills, one per frame at 30 fps, and render picks the one for t. Regenerate them with
+//   mkdir -p sortie/noel-ecran-appli && ffmpeg -i assets/noel-ecran-appli.mp4 -vf fps=30 -q:v 3 sortie/noel-ecran-appli/f%03d.jpg
+const APP_N = 168, APP_AT = 12.0;
+const APPFRAMES = Array.from({ length: APP_N }, (_, i) => `<img class="appf" id="phimg${i ? i : ''}" src="sortie/noel-ecran-appli/f${String(i + 1).padStart(3, '0')}.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;visibility:${i ? 'hidden' : 'visible'}">`).join('');
 const SCR_H = 780, PH_RIGHT = 1000, BZ = 12, BZ_TOP = 30;
 const phoneHtml = `<div id="ph" class="abs" style="top:930px;border-radius:56px;background:#0A0910;border:4px solid #3a3446;box-shadow:0 34px 60px rgba(0,0,0,.6),0 4px 8px rgba(0,0,0,.4);padding:${BZ_TOP}px ${BZ}px ${BZ}px;z-index:28;opacity:0;will-change:transform">
   <div class="abs" style="left:50%;top:11px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#26222f"></div>
-  <div id="phscr" style="position:relative;width:360px;height:${SCR_H}px;border-radius:40px;overflow:hidden;background:#000"><img id="phimg" src="assets/noel-ecran-appli.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center"></div></div>`;
+  <div id="phscr" style="position:relative;width:360px;height:${SCR_H}px;border-radius:40px;overflow:hidden;background:#000">${APPFRAMES}</div></div>`;
 // Sizes the phone to the screenshot once it has loaded (called from render, so every frame agrees).
 const fitPhone = () => { const im = $('phimg'); if (!im.naturalWidth) return;
   const w = Math.round(SCR_H * Math.min(.58, Math.max(.45, im.naturalWidth / im.naturalHeight)));
@@ -87,10 +93,10 @@ const fitPhone = () => { const im = $('phimg'); if (!im.naturalWidth) return;
 const SRCST = 'font-family:Exo;font-size:22px;line-height:1.4;color:rgba(255,255,255,.9);text-shadow:0 2px 8px #000,0 0 3px #000';
 const credit1 = `<div id="cr1" class="abs" style="left:0;top:1510px;width:1080px;height:156px;background:linear-gradient(180deg,rgba(11,8,18,0),rgba(11,8,18,.66) 32%,rgba(11,8,18,.66) 68%,rgba(11,8,18,0));z-index:25;opacity:0">
   <div style="position:absolute;left:60px;right:60px;top:46px;text-align:center;${SRCST}">Cartes&nbsp;: TCGdex (Pokémon, FR), YGOPRODeck, TCGplayer, Ravensburger (Lorcana, FR), Scryfall, swu-db.com, Total Cards, warcraft.wiki.gg · Table&nbsp;: illustration générée par IA</div></div>`;
-const credit2 = `<div id="cr2" class="abs" style="left:64px;top:1352px;width:520px;text-align:left;z-index:31;opacity:0;${SRCST}">Capture réelle de l’appli BoostZ (bêta)<br>Table&nbsp;: illustration générée par IA</div>`;
+const credit2 = `<div id="cr2" class="abs" style="left:64px;top:1352px;width:520px;text-align:left;z-index:31;opacity:0;${SRCST}">Vidéo réelle de l’appli BoostZ (bêta)<br>Table&nbsp;: illustration générée par IA</div>`;
 const veil = `<div id="veil" class="abs" style="left:0;top:820px;width:1080px;height:1100px;background:linear-gradient(180deg,rgba(11,8,18,0),rgba(11,8,18,.86) 20%,rgba(11,8,18,.93));z-index:40;opacity:0"></div>`;
 const GRADTXT = 'background:linear-gradient(90deg,#FF4FA0,#8B3DFF,#3AA9FF);-webkit-background-clip:text;background-clip:text;color:transparent';
-const endTitle = `<div id="e1" class="abs h" style="left:0;top:990px;width:1080px;text-align:center;font-size:68px;z-index:41;opacity:0"><span style="${GRADTXT}">BoostZ arrive le 14 janvier</span></div>`;
+const endTitle = `<div id="e1" class="abs h" style="left:0;top:990px;width:1080px;text-align:center;font-size:68px;z-index:41;opacity:0"><span style="${WARM}">BoostZ arrive bientôt&nbsp;!</span></div>`;
 const endClose = `<div id="e2" class="abs" style="left:0;top:0;width:1080px;height:1920px;z-index:41;opacity:0">${closing(1120, 100)}</div>`;
 reel(`<div id="bg" class="abs" style="left:0;top:0;width:1080px;height:1920px;transform-origin:540px 260px"><img src="assets/noel-veillee-fond-ia.jpg" style="width:100%;height:100%;display:block"></div>
   <div id="tree" class="abs" style="left:0;top:0;width:1080px;height:1920px;transform-origin:540px 480px;z-index:10">
@@ -101,6 +107,8 @@ const $ = (id) => document.getElementById(id);
 const SH = (k) => `0 ${8 + 46 * k}px ${16 + 50 * k}px rgba(0,0,0,${.55 - .25 * k}),0 2px 4px rgba(0,0,0,${.4 * (1 - k)})`;
 window.render = (t) => {
   fitPhone();
+  { const k = Math.max(0, Math.min(APP_N - 1, Math.floor((t - APP_AT) * 30)));
+    document.querySelectorAll('.appf').forEach((im, i) => { im.style.visibility = i === k ? 'visible' : 'hidden'; }); }
   // The camera pull-back: the table starts slightly zoomed in and eases out to its full frame.
   const pull = io3((t - 10.2) / 2.0);
   $('bg').style.transform = `scale(${1.1 - .1 * pull})`;
