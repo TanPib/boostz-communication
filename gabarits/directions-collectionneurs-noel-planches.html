@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ collectionneurs Noël, planches</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// The review boards of directions-collectionneurs-noel.html: one per direction (its three key
+// frames, title and pitch) and one with all five. Render that page first, then
+//   node rendu.mjs directions-collectionneurs-noel-planches.html images
+const F = (d, i) => `sortie/directions-collectionneurs-noel/d${d}-${i}.png`;
+const DIRS = [
+  ['Le starter pack', 'Le format mème, en propre : chaque collectionneur devient un tableau d’objets réels (cartes, produits, accessoires), légendés avec humour.', 'Objets et cartes réels · aucun personnage'],
+  ['Le groupe famille', 'Le 25 au matin, le groupe de la famille s’affole : chaque type répond à sa façon, photo de son cadeau à l’appui. Fin sur un sondage.', 'Interface de discussion dessinée par BoostZ · cartes réelles'],
+  ['Le test', 'Un test de personnalité en très grosse typo : une situation par type, trois réponses, le verdict. On joue en regardant.', 'Typographie et aplats · produit réel'],
+  ['Vu d’en haut', 'La table du 25 filmée du dessus : cinq paquets, et chaque table déballée raconte un collectionneur.', 'Nature morte : produits et cartes réels, papier cadeau dessiné'],
+  ['La carte collectionneur', 'On ouvre un booster BoostZ à l’écran : chaque type devient une carte à collectionner, avec son pouvoir et ses stats.', 'Cartes imaginées par BoostZ · produits réels en illustration'],
+];
+const STEPS = ['Ouverture (0 s)', 'Un type', 'Fin'];
+const STEPS_BY = { 3: ['Ouverture (0 s)', 'Une situation', 'Le verdict'], 4: ['Ouverture (0 s)', 'Type 2/5', 'Type 3/5'] };
+document.head.insertAdjacentHTML('beforeend', `<style>.p{background:#0B0812}</style>`);
+const frame = (d, i, x, y, w) => `<img src="${F(d, i)}" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${w * 16 / 9}px;border-radius:${w * .04}px;border:3px solid rgba(255,255,255,.18)">
+  <div class="lab" style="position:absolute;left:${x}px;top:${y + w * 16 / 9 + 18}px;width:${w}px;text-align:center;font-size:${w > 400 ? 24 : 18}px;letter-spacing:4px;color:#A8A2B8">${(STEPS_BY[d] || STEPS)[i - 1].toUpperCase()}</div>`;
+const board = (d) => { const [t, pitch, real] = DIRS[d - 1], w = 560;
+  return `<div style="position:absolute;inset:0;width:1900px;height:1470px"></div>
+  <div class="lab" style="position:absolute;left:70px;top:60px;font-size:24px;color:${VSOFT}">DIRECTION ${d}/5 · LES TYPES DE COLLECTIONNEURS · NOËL · MAQUETTE</div>
+  <div style="position:absolute;left:70px;top:104px;width:1760px">
+    <div class="h" style="font-size:84px;color:#fff">${t}</div>
+    <div class="ui" style="margin-top:14px;font-size:32px;font-weight:600;line-height:1.3;color:#CFC8E0">${pitch}</div>
+    <div class="ui" style="margin-top:10px;font-size:24px;font-weight:600;color:${SUN}">${real}</div></div>
+  ${[1, 2, 3].map((i) => frame(d, i, 70 + (i - 1) * (w + 50), 370, w)).join('')}`; };
+const all = () => { const w = 250, rowH = w * 16 / 9 + 90;
+  return `<div class="h" style="position:absolute;left:70px;top:60px;font-size:72px;color:#fff">Les types de collectionneurs · Noël</div>
+  <div class="ui" style="position:absolute;left:70px;top:150px;font-size:32px;font-weight:600;color:#CFC8E0">Cinq directions, sans personnage dessiné. Laquelle on construit ?</div>
+  ${DIRS.map(([t, pitch, real], k) => { const y = 240 + k * rowH;
+    return `<div class="h" style="position:absolute;left:70px;top:${y + 20}px;font-size:30px;color:${VSOFT}">${k + 1}</div>
+    <div style="position:absolute;left:120px;top:${y + 10}px;width:560px">
+      <div class="h" style="font-size:52px;color:#fff">${t}</div>
+      <div class="ui" style="margin-top:16px;font-size:28px;font-weight:600;line-height:1.3;color:#CFC8E0">${pitch}</div>
+      <div class="ui" style="margin-top:18px;font-size:22px;font-weight:600;line-height:1.3;color:${SUN}">${real}</div></div>
+    ${[1, 2, 3].map((i) => frame(k + 1, i, 740 + (i - 1) * (w + 30), y, w)).join('')}`; }).join('')}`; };
+carousel([1, 2, 3, 4, 5].map((d) => [`d${d}`, board(d)]).concat([['toutes', all()]]));
+// Each board takes its own size.
+document.querySelectorAll('.p').forEach((p) => { p.style.width = p.id === 'toutes' ? '1620px' : '1900px'; p.style.height = p.id === 'toutes' ? `${240 + 5 * (250 * 16 / 9 + 90) + 30}px` : '1470px'; });
+</script></body></html>

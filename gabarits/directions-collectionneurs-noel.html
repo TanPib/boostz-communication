@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ collectionneurs Noël, 5 directions</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// FIVE DIRECTIONS (22/12/2026) for « Les types de collectionneurs », Christmas episode
+// (thu. 24/12/2026, 18:00, Reel), after TanPib rejected the drawn kid characters twice
+// (« Look affreux des personnages », then « ça va pas du tout »). None of the five draws a
+// person: each type is told through real objects (the makers' and shops' packshots already
+// in assets/, the French card scans from TCGdex, the app's own card backs), a chat thread,
+// a typographic quiz, a top-down still life or a BoostZ collector card.
+// Three key frames per direction, 1080 x 1920; render with
+//   node rendu.mjs directions-collectionneurs-noel.html images
+// and assemble the boards with directions-collectionneurs-noel-planches.html.
+window.PUB = '2026-12-24';
+document.head.insertAdjacentHTML('beforeend', `<style>.p{height:1920px}</style>`);
+
+const P = GAMES.pokemon[1], OP = GAMES.onepiece[1], LO = GAMES.lorcana[1], YG = GAMES.yugioh[1];
+const GRAD = 'background:linear-gradient(90deg,#FF4FA0,#8B3DFF,#3AA9FF);-webkit-background-clip:text;background-clip:text;color:transparent';
+const CHASE = 'gmh-dracaufeu-y-me025-294-fr.png', DREAM = 'gmh-dracaufeu-x-me02-130-fr.png';
+const COMMONS = ['etm-n-feunard-25-fr.png', 'pd-pikachu-151-025-fr.png', 'fcl-amphinobi-me04-116-fr.png', 'pd-florizarre-ex-151-003-fr.png', 'gmh-lucario-me01-188-fr.png'];
+const BACKS = ['pokemon', 'onepiece', 'lorcana', 'yugioh', 'magic', 'starwarsunlimited', 'dragonball', 'wow'];
+const PK = '© Pokémon / Nintendo / Creatures / GAME FREAK.';
+
+// Plain positioned helpers.
+const T = (x, y, w, html, size, col = INK, o = {}) => `<div class="${o.cls || 'h'}" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;text-align:${o.al || 'left'};font-size:${size}px;color:${col};z-index:${o.z || 6};${o.css || ''}">${html}</div>`;
+const U = (x, y, w, html, size, col = INK, o = {}) => T(x, y, w, html, size, col, { ...o, cls: 'ui', css: `line-height:1.3;font-weight:${o.wt || 600};${o.css || ''}` });
+const L = (x, y, w, html, size, col = VSOFT, o = {}) => T(x, y, w, html, size, col, { ...o, cls: 'lab', css: `letter-spacing:${o.ls || 5}px;${o.css || ''}` });
+// A cut-out product photo with the hard sticker shadow.
+const cut = (f, x, y, w, r = 0, z = 3, o = {}) => `<img src="assets/${f}" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;${o.h ? `height:${o.h}px;object-fit:contain;` : ''}transform:rotate(${r}deg);filter:drop-shadow(${o.sh || '12px 14px 0 rgba(5,4,10,.85)'});z-index:${z}">`;
+// A plain card scan with a thin white border (photo-like, for the still lifes and the chat).
+const scan = (f, x, y, w, r = 0, z = 3, o = {}) => `<img src="assets/${f}" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${w * 1.375}px;border-radius:${w * .045}px;transform:rotate(${r}deg);box-shadow:${o.sh || '10px 14px 0 rgba(5,4,10,.8)'};z-index:${z};${o.css || ''}">`;
+const backImg = (g, x, y, w, r = 0, z = 3, sh = '8px 10px 0 rgba(5,4,10,.8)') => `<img src="assets/dos-${g}.svg" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${w * 1.4}px;border-radius:${w * .06}px;border:4px solid ${INK};transform:rotate(${r}deg);box-shadow:${sh};z-index:${z}">`;
+// A magnifier in the icons' style (an object, drawn).
+const loupe = (x, y, s, r = 0, z = 5) => `<svg width="${s}" height="${s}" viewBox="0 0 100 100" style="position:absolute;left:${x}px;top:${y}px;transform:rotate(${r}deg);overflow:visible;filter:drop-shadow(8px 9px 0 rgba(5,4,10,.85));z-index:${z}">
+  <rect x="58" y="60" width="16" height="40" rx="7" transform="rotate(-45 66 80)" fill="#2B2140" stroke="${INK}" stroke-width="4"/>
+  <circle cx="40" cy="40" r="30" fill="rgba(168,221,245,.35)" stroke="${INK}" stroke-width="4"/><circle cx="40" cy="40" r="25" fill="none" stroke="${VIOLET}" stroke-width="7"/>
+  <path d="M24 32 Q28 22 38 20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/></svg>`;
+// A clear toploader drawn over a card (the plastic, its thicker opening at the top).
+const toploader = (x, y, w, r = 0, z = 4) => `<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${w * 1.33}px;transform:rotate(${r}deg);z-index:${z};border-radius:${w * .05}px;border:${w * .04}px solid rgba(178,205,232,.75);border-top-width:${w * .09}px;background:linear-gradient(125deg,rgba(255,255,255,.35),rgba(255,255,255,0) 35%,rgba(255,255,255,0) 60%,rgba(255,255,255,.28) 72%,rgba(255,255,255,0) 82%);box-shadow:10px 12px 0 rgba(5,4,10,.35)"></div>`;
+// A seeded random, so every render is identical.
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const BG = (c1 = '#1B1330', c2 = '#0B0812') => `<div style="position:absolute;inset:0;background:radial-gradient(900px 900px at 50% 38%,${c1},${c2} 78%)"></div>`;
+const credit = (y, text, col = 'rgba(255,255,255,.45)', al = 'center') => U(70, y, 940, text, 20, col, { al, wt: 500 });
+
+// One object vignette per type, in a 300 x 300 box (starter packs, collector cards).
+const VIG = {
+  mint: () => `${scan(DREAM, 50, 40, 150, -6, 3, { sh: 'none' })}${toploader(38, 22, 174, -6)}${loupe(150, 118, 150, 8, 5)}`,
+  ouvreur: () => `${cut('item-pk-booster-detoure.png', 12, 64, 96, -16, 3)}${cut('item-op-booster-detoure.png', 100, 22, 104, 4, 4)}${cut('item-yg-booster-detoure.png', 192, 70, 98, 17, 3)}`,
+  gardien: () => cut('item-pk-display-detoure.png', 56, 10, 192, 0, 3),
+  chasseur: () => `${scan(COMMONS[0], 22, 70, 128, -14, 3)}${scan(COMMONS[1], 86, 46, 128, 0, 4)}${scan(COMMONS[2], 150, 70, 128, 14, 5)}`,
+  multi: () => BACKS.map((g, i) => { const a = i / 8 * Math.PI * 2 - Math.PI / 2; return `<div style="position:absolute;left:${(150 + Math.cos(a) * 104 - 38).toFixed(0)}px;top:${(150 + Math.sin(a) * 104 - 38).toFixed(0)}px;z-index:4">${emblemDisc(g, 76)}</div>`; }).join('')
+    + `<div class="h" style="position:absolute;left:100px;top:112px;width:100px;text-align:center;font-size:72px;color:#fff;text-shadow:5px 5px 0 #05040A;z-index:5">8</div>`,
+};
+const vig = (k, x, y, s = 1, z = 4) => `<div style="position:absolute;left:${x}px;top:${y}px;width:300px;height:300px;transform:scale(${s});transform-origin:0 0;z-index:${z}">${VIG[k]()}</div>`;
+const NAMES = { mint: 'Le Mint-maniaque', ouvreur: 'L’ouvreur pressé', gardien: 'Le gardien du scellé', chasseur: 'Le chasseur de chase', multi: 'Le multi-TCG' };
+const ORDER = ['mint', 'ouvreur', 'gardien', 'chasseur', 'multi'];
+const COL = { mint: '#C4B5FD', ouvreur: '#FF4FA0', gardien: '#3AA9FF', chasseur: SUN, multi: DONE };
+
+// ───────────── D1 · LE STARTER PACK ─────────────
+// The meme format, in our colours: each type is a white board of real objects with a plain caption.
+const tile = (k, x, y, r, n) => `<div style="position:absolute;left:${x}px;top:${y}px;width:300px;height:410px;background:#fff;border-radius:22px;transform:rotate(${r}deg);box-shadow:14px 16px 0 rgba(5,4,10,.85);z-index:3">
+  ${vig(k, 0, 18, 1)}<div class="ui" style="position:absolute;left:18px;right:18px;bottom:22px;text-align:center;font-size:27px;line-height:1.15;color:${DARK}">${n ? `<span class="h" style="color:${VIOLET}">${n}.</span> ` : ''}${NAMES[k]}</div></div>`;
+const d1a = `${BG()}${deco([['sapin', 70, 230, 120, -6], ['cadeau', 890, 236, 116, 8]])}
+  ${L(0, 300, 1080, 'LES TYPES DE COLLECTIONNEURS · NOËL', 24, VSOFT, { al: 'center' })}
+  ${T(60, 360, 960, 'Le starter pack<br><span style="' + GRAD + '">de Noël</span>', 120, INK, { al: 'center' })}
+  ${U(60, 640, 960, 'Cinq collectionneurs. Un seul sous ton sapin.', 38, '#CFC8E0', { al: 'center' })}
+  ${tile('mint', 70, 760, -5)}${tile('ouvreur', 390, 740, 2)}${tile('gardien', 710, 770, 6)}
+  ${tile('chasseur', 230, 1200, 4)}${tile('multi', 550, 1195, -4)}
+  ${credit(1650, 'Photos : boutiques et fabricants · Cartes : TCGdex, éd. françaises · ' + PK)}`;
+const lbl = (x, y, w, txt, al = 'left') => U(x, y, w, txt, 31, DARK, { al, wt: 700, css: 'line-height:1.18' });
+const d1b = `${BG()}
+  ${L(70, 250, 940, 'STARTER PACK · 1/5', 24, VSOFT)}
+  ${T(70, 300, 940, 'Le <span style="color:#C4B5FD">Mint-maniaque</span>', 104)}
+  ${U(70, 430, 940, 'Il a reçu sa carte de rêve. Avant le merci : la loupe.', 34, '#CFC8E0')}
+  <div style="position:absolute;left:60px;top:540px;width:960px;height:1090px;background:#fff;border-radius:30px;transform:rotate(-1deg);box-shadow:16px 18px 0 rgba(5,4,10,.85);z-index:2"></div>
+  ${scan(DREAM, 140, 620, 220, -5, 3, { sh: 'none' })}${toploader(122, 594, 256, -5)}
+  ${lbl(100, 975, 340, 'Sa carte de rêve, déjà en toploader')}
+  ${loupe(600, 600, 250, 10, 5)}${lbl(560, 875, 400, 'La loupe, avant de dire merci')}
+  ${T(560, 1010, 400, '55/45', 120, VIOLET, { z: 4 })}${lbl(565, 1140, 400, 'Le centrage, mesuré au millimètre')}
+  ${cut('pc-ds-perfect-fit-top.png', 120, 1110, 280, -4, 3, { sh: '8px 10px 0 rgba(5,4,10,.3)' })}${lbl(100, 1400, 360, 'Deux sleeves par carte. Minimum.')}
+  <img src="assets/pc-vx-binder.jpg" style="position:absolute;left:600px;top:1240px;width:300px;transform:rotate(4deg);z-index:3;mix-blend-mode:multiply">${lbl(560, 1530, 420, 'Le classeur 9 cases', 'left')}
+  ${credit(1680, 'Photos : Ultra PRO, Dragon Shield, Vault X · Carte : TCGdex, éd. française · ' + PK)}`;
+const d1c = `${BG()}${deco([['sapin', 90, 236, 110, -6]])}
+  ${T(60, 300, 960, 'Et toi, sous le sapin,<br><span style="' + GRAD + '">tu es lequel ?</span>', 92, INK, { al: 'center' })}
+  ${tile('mint', 70, 560, -3, 1)}${tile('ouvreur', 390, 548, 2, 2)}${tile('gardien', 710, 566, 4, 3)}
+  ${tile('chasseur', 230, 1000, 3, 4)}${tile('multi', 550, 992, -3, 5)}
+  ${U(60, 1450, 960, 'Tague celui qui se reconnaît', 44, SUN, { al: 'center', wt: 700 })}
+  <div style="position:absolute;left:0;top:1540px;width:1080px;display:flex;justify-content:center;z-index:6">${wordmark(70)}</div>
+  ${U(0, 1640, 1080, CALL(), 30, VSOFT, { al: 'center', wt: 700 })}`;
+
+// ───────────── D2 · LE GROUPE FAMILLE ─────────────
+// The 25th, 8:14, the family chat: each type answers in its own voice, with a photo of his present.
+const phoneTop = (title, sub) => `<div style="position:absolute;left:0;top:0;width:1080px;height:260px;background:#17112A;border-bottom:2px solid rgba(255,255,255,.08);z-index:5"></div>
+  <div style="position:absolute;left:70px;top:130px;width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,#FF4FA0,#8B3DFF);z-index:6;display:flex;align-items:center;justify-content:center" class="h"><span style="font-size:48px;color:#fff">N</span></div>
+  ${T(190, 132, 800, title, 42, INK, { z: 7 })}${U(190, 186, 800, sub, 26, '#A8A2B8', { z: 7, wt: 500 })}`;
+const who = (name, col) => `<div class="ui" style="font-size:24px;font-weight:700;color:${col};margin-bottom:6px">${name}</div>`;
+const bub = (x, y, w, inner, me, o = {}) => `<div style="position:absolute;${me ? `right:${x}px` : `left:${x}px`};top:${y}px;max-width:${w}px;background:${me ? '#6D3CE0' : '#251D3A'};border-radius:${me ? '34px 34px 8px 34px' : '34px 34px 34px 8px'};padding:${o.pad || '26px 34px'};z-index:4;box-shadow:0 6px 0 rgba(5,4,10,.5)">${inner}</div>`;
+const msg = (t, size = 36) => `<div class="ui" style="font-size:${size}px;font-weight:500;line-height:1.28;color:#fff">${t}</div>`;
+const time = (t) => `<div class="ui" style="text-align:right;font-size:20px;font-weight:500;color:rgba(255,255,255,.55);margin-top:8px">${t}</div>`;
+const notif = (y, name, col, text) => `<div style="position:absolute;left:60px;top:${y}px;width:960px;height:150px;background:rgba(37,29,58,.92);border-radius:36px;z-index:5;box-shadow:0 8px 0 rgba(5,4,10,.6)">
+  <div style="position:absolute;left:30px;top:32px;width:84px;height:84px;border-radius:22px;background:linear-gradient(135deg,#FF4FA0,#8B3DFF)"></div>
+  <div class="ui" style="position:absolute;left:138px;top:26px;font-size:24px;font-weight:600;color:#A8A2B8">Noël chez Mamie · <span style="color:${col}">${name}</span></div>
+  <div class="ui" style="position:absolute;left:138px;top:64px;width:790px;font-size:32px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${text}</div>
+  <div class="ui" style="position:absolute;right:34px;top:26px;font-size:22px;font-weight:500;color:#A8A2B8">maintenant</div></div>`;
+const d2a = `<div style="position:absolute;inset:0;background:linear-gradient(180deg,#2A1650,#0B0812 70%)"></div>${deco([['etincelle', 860, 250, 110, 8]])}
+  ${U(0, 270, 1080, 'Vendredi 25 décembre', 38, '#CFC8E0', { al: 'center', wt: 600 })}
+  ${T(0, 320, 1080, '8:14', 230, '#fff', { al: 'center', css: 'letter-spacing:-6px' })}
+  ${T(60, 600, 960, 'Le groupe famille,<br><span style="' + GRAD + '">le 25 au matin</span>', 76, INK, { al: 'center' })}
+  ${notif(840, NAMES.mint, COL.mint, 'Merci Mamie ! Par contre, le coin en haut à gauche…')}
+  ${notif(1010, NAMES.ouvreur, COL.ouvreur, 'C’est bon, j’ai tout ouvert. Il en reste ?')}
+  ${notif(1180, NAMES.gardien, COL.gardien, 'Personne ne touche au display. Personne.')}
+  ${notif(1350, NAMES.chasseur, COL.chasseur, '12 boosters. Toujours pas elle.')}
+  ${notif(1520, NAMES.multi, COL.multi, 'Vous avez pensé aux 8 jeux ? Les 8 ?')}`;
+const d2b = `<div style="position:absolute;inset:0;background:#0F0B1A"></div>${phoneTop('Noël chez Mamie', 'Mamie, Tonton Marc et 6 autres')}
+  ${bub(60, 330, 700, who('Mamie', '#F0899A') + msg('Alors, il te plaît ce cadeau ?') + time('8:31'), false)}
+  ${bub(60, 500, 760, `${who(NAMES.chasseur, COL.chasseur)}<div style="position:relative;width:680px;height:340px;border-radius:24px;overflow:hidden;background:#3a2a1e">
+      <div style="position:absolute;inset:0;background:repeating-linear-gradient(95deg,#4a3424 0 34px,#3f2c1f 34px 60px,#523a28 60px 92px)"></div>
+      ${scan(COMMONS[0], 70, 40, 180, -12, 3)}${scan(COMMONS[1], 250, 22, 180, 2, 4)}${scan(COMMONS[2], 430, 40, 180, 13, 5)}</div>` + msg('12 boosters ouverts.', 36) + time('8:33'), true, { pad: '22px 26px 24px' })}
+  ${bub(60, 1030, 760, msg('Et toujours pas <b>elle</b> :') + `<div style="position:relative;width:240px;height:330px;margin:18px auto 4px">${scan(CHASE, 0, 0, 240, 0, 3, { sh: 'none' })}</div>` + time('8:33'), true, { pad: '24px 30px 22px' })}
+  ${bub(60, 1250, 340, who('Tonton Marc', '#3AA9FF') + msg('Courage') + time('8:34'), false)}
+  <div style="position:absolute;left:60px;top:1530px;width:170px;height:84px;background:#251D3A;border-radius:34px 34px 34px 8px;z-index:4;display:flex;gap:16px;align-items:center;justify-content:center">${[0, 1, 2].map((i) => `<span style="width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,${.35 + i * .2})"></span>`).join('')}</div>
+  ${U(250, 1552, 600, 'Mamie écrit…', 26, '#A8A2B8', { wt: 500 })}
+  ${credit(1680, 'Cartes : TCGdex, éditions françaises · ' + PK)}`;
+const opt = (y, k, on) => `<div style="position:absolute;left:150px;top:${y}px;width:780px;height:96px;z-index:6">
+  <div style="position:absolute;left:0;top:22px;width:50px;height:50px;border-radius:50%;border:5px solid ${on ? COL[k] : 'rgba(255,255,255,.5)'};${on ? `background:${COL[k]}` : ''}"></div>
+  <div class="ui" style="position:absolute;left:78px;top:22px;font-size:36px;font-weight:600;color:#fff">${NAMES[k]}</div>
+  <div style="position:absolute;left:78px;top:82px;width:${on ? 520 : 0}px;height:8px;border-radius:4px;background:${COL[k]}"></div></div>`;
+const d2c = `<div style="position:absolute;inset:0;background:#0F0B1A"></div>${phoneTop('Noël chez Mamie', 'Mamie, Tonton Marc et 6 autres')}
+  <div style="position:absolute;left:100px;top:330px;width:880px;height:1000px;background:#251D3A;border-radius:40px;z-index:4;box-shadow:0 8px 0 rgba(5,4,10,.5)"></div>
+  ${L(150, 380, 780, 'SONDAGE', 24, VSOFT, { z: 6 })}
+  ${T(150, 430, 780, 'Sous le sapin,<br>tu es lequel ?', 76, '#fff', { z: 6 })}
+  ${ORDER.map((k, i) => opt(650 + i * 112, k, i === 3)).join('')}
+  ${U(150, 1250, 780, 'Choisis, puis tague celui qui se reconnaît', 26, '#A8A2B8', { z: 6, wt: 500 })}
+  <div style="position:absolute;left:0;top:1410px;width:1080px;display:flex;justify-content:center;z-index:6">${wordmark(80)}</div>
+  ${U(0, 1530, 1080, TAGLINE(), 32, '#A8A2B8', { al: 'center' })}${U(0, 1600, 1080, CALL(), 32, VSOFT, { al: 'center', wt: 700 })}`;
+
+// ───────────── D3 · LE TEST ─────────────
+// A bold typographic personality test: one situation per type, three answers, the reveal.
+const d3a = `<div style="position:absolute;inset:0;background:${SUN}"></div>
+  <div style="position:absolute;left:0;top:1180px;width:1080px;height:740px;background:#0B0812"></div>
+  ${L(70, 260, 940, 'TEST · LES TYPES DE COLLECTIONNEURS', 26, DARK, { ls: 6 })}
+  ${T(56, 320, 1000, 'Quel<br>collec&shy;tionneur<br>es-tu à Noël ?', 150, DARK, { css: 'letter-spacing:-5px;line-height:.92' })}
+  ${deco([['cadeau', 860, 1010, 130, 10]])}
+  ${T(70, 1260, 940, '5 situations.', 88, '#fff')}${T(70, 1360, 940, '<span style="' + GRAD + '">Réponds vite.</span>', 88, '#fff')}
+  ${U(70, 1500, 940, 'Garde tes réponses : le résultat est à la fin.', 34, '#A8A2B8')}`;
+const ans = (y, l, t, on) => `<div style="position:absolute;left:70px;top:${y}px;width:940px;height:132px;background:${on ? '#fff' : 'rgba(255,255,255,.12)'};z-index:5">
+  <div class="h" style="position:absolute;left:0;top:0;width:132px;height:132px;background:${on ? DARK : 'rgba(0,0,0,.25)'};color:${on ? SUN : '#fff'};font-size:70px;display:flex;align-items:center;justify-content:center">${l}</div>
+  <div class="ui" style="position:absolute;left:170px;top:0;height:132px;display:flex;align-items:center;font-size:40px;font-weight:700;color:${on ? DARK : '#fff'}">${t}</div></div>`;
+const d3b = `<div style="position:absolute;inset:0;background:#3AA9FF"></div>
+  ${L(70, 260, 940, 'SITUATION 3/5', 26, DARK, { ls: 6 })}
+  ${T(70, 310, 940, 'Tu reçois<br>un display.', 140, DARK, { css: 'letter-spacing:-4px;line-height:.95' })}
+  ${cut('item-pk-display-detoure.png', 600, 560, 380, 8, 3, { sh: '16px 18px 0 rgba(11,8,18,.9)' })}
+  ${T(70, 720, 520, 'Tu fais<br>quoi ?', 96, '#fff', { css: 'text-shadow:6px 6px 0 #0B0812' })}
+  ${ans(1130, 'A', 'Je l’ouvre avant le café', false)}${ans(1290, 'B', 'Je compte les boosters', false)}${ans(1450, 'C', 'Je le range. À vie.', true)}
+  ${credit(1640, 'Photo : blazingtail.fr, chocobonplan.com · ' + PK, 'rgba(11,8,18,.6)')}`;
+const d3c = `<div style="position:absolute;inset:0;background:#0B0812"></div>
+  <div style="position:absolute;left:0;top:0;width:1080px;height:760px;background:#3AA9FF"></div>
+  ${L(70, 260, 940, 'TU AS RÉPONDU C ?', 26, DARK, { ls: 6 })}
+  ${T(70, 310, 940, 'Tu es<br>le gardien<br>du scellé.', 130, DARK, { css: 'letter-spacing:-4px;line-height:.95' })}
+  ${cut('item-pk-display-detoure.png', 660, 540, 330, -4, 3, { sh: '16px 18px 0 rgba(11,8,18,.9)' })}
+  ${T(70, 900, 520, 'INTOUCHABLE', 70, '#3AA9FF', { css: 'transform:rotate(-6deg);letter-spacing:2px' })}
+  ${[['Patience', '10/10'], ['Film plastique', 'intact'], ['Ouvre ses cadeaux', 'oui'], ['Ouvre ses displays', 'jamais']].map(([a, b], i) => `
+    <div style="position:absolute;left:70px;top:${1080 + i * 104}px;width:940px;height:2px;background:rgba(255,255,255,.18)"></div>
+    ${U(70, 1100 + i * 104, 600, a, 40, '#CFC8E0', { wt: 600 })}${T(560, 1094 + i * 104, 450, b, 52, i === 3 ? '#3AA9FF' : '#fff', { al: 'right' })}`).join('')}
+  ${U(70, 1530, 940, 'Tague celui qui se reconnaît', 40, SUN, { wt: 700 })}
+  ${credit(1660, 'Photo : blazingtail.fr, chocobonplan.com · ' + PK, 'rgba(255,255,255,.45)', 'left')}`;
+
+// ───────────── D4 · VU D'EN HAUT ─────────────
+// The morning of the 25th, filmed from above: the table says who you are.
+const TABLE = `<div style="position:absolute;inset:0;background:#2A1C16"></div>
+  <div style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,220,180,.05) 0 3px,transparent 3px 41px,rgba(0,0,0,.12) 41px 44px,transparent 44px 97px),repeating-linear-gradient(90deg,#3a271d 0 216px,#33221a 216px 432px)"></div>
+  <div style="position:absolute;inset:0;background:radial-gradient(800px 900px at 50% 45%,transparent,rgba(0,0,0,.55))"></div>`;
+const PAPER = (c1, c2) => `background:${c1};background-image:radial-gradient(circle at 25% 25%,${c2} 0 9px,transparent 10px),radial-gradient(circle at 75% 75%,${c2} 0 9px,transparent 10px);background-size:64px 64px`;
+const gift = (x, y, w, h, r, c1, c2, rib, name, [tx, ty] = [w - 60, h - 70]) => `<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);z-index:3">
+  <div style="position:absolute;inset:0;${PAPER(c1, c2)};border-radius:8px;box-shadow:16px 20px 0 rgba(0,0,0,.45)"></div>
+  <div style="position:absolute;left:${w / 2 - 16}px;top:0;width:32px;height:${h}px;background:${rib}"></div><div style="position:absolute;left:0;top:${h / 2 - 16}px;width:${w}px;height:32px;background:${rib}"></div>
+  <svg width="140" height="90" viewBox="0 0 140 90" style="position:absolute;left:${w / 2 - 70}px;top:${h / 2 - 45}px"><path d="M70 45 Q20 0 14 40 Q20 70 70 45 Z M70 45 Q120 0 126 40 Q120 70 70 45 Z" fill="${rib}" stroke="rgba(0,0,0,.25)" stroke-width="3"/><circle cx="70" cy="45" r="14" fill="${rib}" stroke="rgba(0,0,0,.25)" stroke-width="3"/></svg>
+  <div style="position:absolute;left:${tx}px;top:${ty}px;width:250px;height:96px;transform:rotate(${-r * 2 + 8}deg);transform-origin:0 50%;z-index:2">
+    <svg width="250" height="96" style="position:absolute;left:0;top:0;filter:drop-shadow(6px 8px 0 rgba(0,0,0,.4))"><path d="M0 48 L36 4 H244 V92 H36 Z" fill="#F6F0E4"/><circle cx="34" cy="48" r="9" fill="#2A1C16"/></svg>
+    <div class="ui" style="position:absolute;left:54px;top:0;width:188px;height:96px;display:flex;align-items:center;font-size:23px;line-height:1.1;font-weight:700;color:${DARK}">${name}</div></div></div>`;
+const d4a = `${TABLE}
+  ${gift(90, 600, 360, 300, -8, '#C93A4A', '#F6C9CF', SUN, NAMES.mint, [190, 250])}
+  ${gift(560, 580, 330, 330, 6, '#1F6B52', '#9FE0C2', '#F6F0E4', NAMES.ouvreur, [110, 290])}
+  ${gift(120, 1030, 300, 380, 5, '#3B2A86', '#C4B5FD', '#F0899A', NAMES.gardien, [150, 330])}
+  ${gift(560, 1040, 380, 280, -5, '#C98A2E', '#FFE2A0', '#C93A4A', NAMES.chasseur, [40, 230])}
+  ${gift(600, 1420, 300, 220, 3, '#1E5C8A', '#A8DDF5', SUN, NAMES.multi, [-40, 170])}
+  <div style="position:absolute;left:0;top:0;width:1080px;height:560px;background:linear-gradient(180deg,rgba(11,8,18,.92) 60%,transparent);z-index:5"></div>
+  ${L(0, 270, 1080, 'LE 25 AU MATIN, VU D’EN HAUT', 24, VSOFT, { al: 'center' })}
+  ${T(60, 320, 960, 'Sous le sapin,<br><span style="' + GRAD + '">tu es lequel ?</span>', 100, INK, { al: 'center' })}`;
+seed = 11;
+const shred = (n, x0, y0, w, h, cols) => Array.from({ length: n }, () => { const x = x0 + rnd() * w, y = y0 + rnd() * h, s = 60 + rnd() * 110, c = cols[Math.floor(rnd() * cols.length)];
+  const pts = Array.from({ length: 5 }, (_, i) => { const a = i / 5 * Math.PI * 2 + rnd() * .8, d = s * (.45 + rnd() * .55); return `${(Math.cos(a) * d + s).toFixed(0)}px ${(Math.sin(a) * d * .7 + s).toFixed(0)}px`; }).join(',');
+  return `<div style="position:absolute;left:${x}px;top:${y}px;width:${s * 2}px;height:${s * 2}px;${PAPER(c[0], c[1])};background-size:44px 44px;clip-path:polygon(${pts});transform:rotate(${(rnd() * 360).toFixed(0)}deg);z-index:2;filter:drop-shadow(6px 8px 0 rgba(0,0,0,.4))"></div>`; }).join('');
+const d4b = `${TABLE}
+  ${shred(16, -40, 580, 900, 700, [['#1F6B52', '#9FE0C2'], ['#C93A4A', '#F6C9CF'], ['#C98A2E', '#FFE2A0']])}
+  ${cut('item-pk-etb-detoure.png', 520, 640, 470, 12, 3, { sh: '16px 20px 0 rgba(0,0,0,.5)' })}
+  ${cut('item-pk-booster-detoure.png', 90, 640, 150, -28, 4, { sh: '10px 14px 0 rgba(0,0,0,.5)' })}${cut('item-op-booster-detoure.png', 260, 600, 160, 14, 4, { sh: '10px 14px 0 rgba(0,0,0,.5)' })}
+  ${cut('item-yg-booster-detoure.png', 80, 1050, 160, 32, 4, { sh: '10px 14px 0 rgba(0,0,0,.5)' })}${cut('item-lo-booster-detoure.png', 820, 1180, 140, -18, 4, { sh: '10px 14px 0 rgba(0,0,0,.5)' })}
+  ${cut('ag-mg-nauctis-booster-detoure.png', 650, 1300, 150, 40, 4, { sh: '10px 14px 0 rgba(0,0,0,.5)' })}
+  ${scan(COMMONS[0], 300, 1030, 190, -20, 5, { sh: '8px 10px 0 rgba(0,0,0,.5)' })}${scan(COMMONS[3], 420, 1140, 190, 8, 6, { sh: '8px 10px 0 rgba(0,0,0,.5)' })}${scan(COMMONS[4], 250, 1290, 190, 26, 6, { sh: '8px 10px 0 rgba(0,0,0,.5)' })}
+  <div style="position:absolute;left:0;top:0;width:1080px;height:600px;background:linear-gradient(180deg,rgba(11,8,18,.94) 62%,transparent);z-index:7"></div>
+  ${L(70, 260, 940, '2/5', 26, COL.ouvreur, { z: 8 })}
+  ${T(70, 300, 940, 'L’ouvreur pressé', 104, INK, { z: 8 })}
+  ${U(70, 430, 940, 'Tout est ouvert. Il est 6 h 02.', 40, '#CFC8E0', { z: 8 })}
+  ${credit(1680, 'Photos : boutiques citées · Cartes : TCGdex, éd. françaises · © Pokémon, Bandai, Konami, Disney/Ravensburger, Wizards of the Coast', 'rgba(255,255,255,.6)')}`;
+const d4c = `${TABLE}
+  <div style="position:absolute;left:640px;top:1150px;width:360px;height:300px;${PAPER('#3B2A86', '#C4B5FD')};transform:rotate(-4deg);box-shadow:10px 12px 0 rgba(0,0,0,.4);z-index:2"></div>
+  <div style="position:absolute;left:660px;top:1170px;width:320px;height:260px;border:3px dashed rgba(255,255,255,.35);transform:rotate(-4deg);z-index:2"></div>
+  ${cut('item-pk-display-detoure.png', 170, 650, 470, -3, 4, { sh: '20px 24px 0 rgba(0,0,0,.5)' })}
+  <svg width="1080" height="1920" style="position:absolute;inset:0;z-index:3"><ellipse cx="400" cy="980" rx="330" ry="420" fill="none" stroke="rgba(252,211,77,.55)" stroke-width="6" stroke-dasharray="4 22" stroke-linecap="round"/></svg>
+  ${U(740, 860, 290, 'Le papier ? Plié, pour l’an prochain.', 34, '#F6F0E4', { wt: 700, z: 6, css: 'text-shadow:3px 3px 0 rgba(0,0,0,.6)' })}
+  <div style="position:absolute;left:0;top:0;width:1080px;height:600px;background:linear-gradient(180deg,rgba(11,8,18,.94) 62%,transparent);z-index:7"></div>
+  ${L(70, 260, 940, '3/5', 26, COL.gardien, { z: 8 })}
+  ${T(70, 300, 940, 'Le gardien du scellé', 100, INK, { z: 8 })}
+  ${U(70, 430, 940, 'Il a ouvert le cadeau. Pas le display.', 40, '#CFC8E0', { z: 8 })}
+  ${credit(1680, 'Photo : blazingtail.fr, chocobonplan.com · ' + PK, 'rgba(255,255,255,.6)')}`;
+
+// ───────────── D5 · LA CARTE COLLECTIONNEUR ─────────────
+// A BoostZ booster of five collector cards: you open it on screen, each card is a type.
+const BOOSTER = (x, y, w, h, r) => `<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);z-index:3;filter:drop-shadow(20px 24px 0 rgba(5,4,10,.85))">
+  <div style="position:absolute;inset:0;clip-path:polygon(${Array.from({ length: 21 }, (_, i) => `${i * w / 20}px ${i % 2 ? 0 : 22}px`).join(',')},${Array.from({ length: 21 }, (_, i) => `${w - i * w / 20}px ${h - (i % 2 ? 0 : 22)}px`).join(',')});background:linear-gradient(150deg,#3A1A6E,#120C22 50%,#1E3A6A)">
+    <div style="position:absolute;inset:0;background:linear-gradient(150deg,rgba(255,79,160,.55),rgba(139,61,255,0) 35%,rgba(58,169,255,0) 65%,rgba(58,169,255,.55))"></div>
+    <div style="position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 60px,rgba(255,255,255,.18) 60px 90px,rgba(255,255,255,0) 90px 160px)"></div>
+    <div style="position:absolute;left:0;top:70px;width:${w}px;height:4px;border-top:4px dashed rgba(255,255,255,.7)"></div>
+    <div style="position:absolute;left:0;top:150px;width:${w}px;display:flex;justify-content:center">${wordmark(110)}</div>
+    <div class="lab" style="position:absolute;left:0;top:300px;width:${w}px;text-align:center;font-size:26px;letter-spacing:7px;color:#fff">ÉDITION NOËL</div>
+    <div style="position:absolute;left:${w / 2 - 230}px;top:380px;width:460px;height:${h - 640}px;background:#0B0812;border-radius:30px;border:6px solid #fff;overflow:hidden">${vig('multi', 80, 120, 1)}</div>
+    <div class="h" style="position:absolute;left:0;top:${h - 230}px;width:${w}px;text-align:center;font-size:56px;color:#fff">Les types de<br>collectionneurs</div>
+    <div class="lab" style="position:absolute;left:0;top:${h - 92}px;width:${w}px;text-align:center;font-size:22px;letter-spacing:6px;color:#fff">5 CARTES</div></div></div>`;
+const STATS = {
+  mint: [['Patience', 9], ['Centrage', 10]], ouvreur: [['Patience', 1], ['Vitesse', 10]], gardien: [['Patience', 10], ['Ouverture', 0]],
+  chasseur: [['Boosters', 10], ['Chance', 1]], multi: [['Jeux', 8, 8], ['Place', 0]],
+};
+const POWER = {
+  multi: ['Liste interminable', 'Demande les 8 jeux au Père Noël. Les 8.'],
+  mint: ['Loupe d’abord', 'Dit merci après avoir vérifié les quatre coins.'],
+  ouvreur: ['6 h 02', 'Ouvre tout avant que la maison se réveille.'],
+  gardien: ['Film intact', 'Le display restera fermé. Même à Noël.'],
+  chasseur: ['Encore un', 'Ouvre tout. N’a toujours pas sa chase.'],
+};
+const ccard = (k, x, y, w, r = 0, z = 4) => { const s = w / 760, c = COL[k];
+  return `<div style="position:absolute;left:${x}px;top:${y}px;width:760px;height:1064px;transform:rotate(${r}deg) scale(${s});transform-origin:0 0;z-index:${z}">
+  <div style="position:absolute;inset:0;border-radius:44px;background:linear-gradient(140deg,${c},#fff 40%,${c} 70%,#8B3DFF);box-shadow:${22 / s}px ${26 / s}px 0 rgba(5,4,10,.85)"></div>
+  <div style="position:absolute;left:24px;top:24px;right:24px;bottom:24px;border-radius:28px;background:linear-gradient(180deg,#1D1730,#0F0B1A)"></div>
+  <div class="h" style="position:absolute;left:60px;top:58px;font-size:60px;color:#fff">${NAMES[k]}</div>
+  <div class="lab" style="position:absolute;left:62px;top:136px;font-size:22px;letter-spacing:5px;color:${c}">COLLECTIONNEUR · NOËL</div>
+  <div style="position:absolute;left:60px;top:190px;width:640px;height:470px;border-radius:20px;overflow:hidden;background:radial-gradient(400px 300px at 50% 55%,${c}55,#0B0812 80%);border:5px solid ${c}">${vig(k, 98, 6, 1.5)}
+    <div style="position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.22) 45%,transparent 60%)"></div></div>
+  <div class="h" style="position:absolute;left:60px;top:694px;font-size:44px;color:${c}">${POWER[k][0]}</div>
+  <div class="ui" style="position:absolute;left:60px;top:752px;width:640px;font-size:32px;font-weight:600;line-height:1.25;color:#fff">${POWER[k][1]}</div>
+  ${STATS[k].map(([a, v, mx = 10], i) => `<div class="ui" style="position:absolute;left:60px;top:${876 + i * 58}px;font-size:28px;font-weight:600;color:#CFC8E0">${a}</div>
+    <div style="position:absolute;left:290px;top:${888 + i * 58}px;width:330px;height:20px;border-radius:10px;background:rgba(255,255,255,.12)"><div style="width:${v / mx * 330}px;height:20px;border-radius:10px;background:${c}"></div></div>
+    <div class="h" style="position:absolute;left:640px;top:${872 + i * 58}px;width:60px;text-align:right;font-size:34px;color:#fff">${v}</div>`).join('')}
+  <div class="lab" style="position:absolute;right:60px;bottom:40px;font-size:18px;letter-spacing:3px;color:rgba(255,255,255,.5)">BOOSTZ · ${ORDER.indexOf(k) + 1}/5</div></div>`; };
+const d5a = `${BG('#2A1650')}${deco([['etincelle', 860, 240, 110, 6]])}
+  ${T(60, 290, 960, 'Ouvre le booster :<br><span style="' + GRAD + '">tu es quelle carte ?</span>', 84, INK, { al: 'center' })}
+  ${BOOSTER(230, 560, 620, 1060, -3)}
+  ${credit(1680, 'Booster imaginé par BoostZ · Pictogrammes BoostZ des 8 jeux')}`;
+const d5b = `${BG('#123A2E')}
+  ${L(0, 250, 1080, 'CARTE 5/5', 26, DONE, { al: 'center' })}
+  ${ccard('multi', 160, 320, 760, 0)}
+  <svg width="1080" height="1920" style="position:absolute;inset:0;z-index:2">${[-.5, -.17, .17, .5, Math.PI - .5, Math.PI - .17, Math.PI + .17, Math.PI + .5].map((a) => { return `<line x1="${540 + Math.cos(a) * 470}" y1="${850 + Math.sin(a) * 600}" x2="${540 + Math.cos(a) * 560}" y2="${850 + Math.sin(a) * 700}" stroke="${DONE}" stroke-width="8" stroke-linecap="round" opacity=".55"/>`; }).join('')}</svg>
+  ${U(60, 1460, 960, 'Le multi-TCG veut les 8 jeux. Tu en connais un ?', 36, '#CFC8E0', { al: 'center' })}
+  ${credit(1680, 'Carte imaginée par BoostZ · Pictogrammes BoostZ des 8 jeux')}`;
+const d5c = `${BG()}${deco([['sapin', 80, 240, 110, -6]])}
+  ${T(60, 290, 960, 'Et toi, tu as tiré<br><span style="' + GRAD + '">laquelle ?</span>', 86, INK, { al: 'center' })}
+  ${ccard('mint', 40, 700, 330, -14, 3)}${ccard('ouvreur', 220, 610, 330, -6, 4)}${ccard('gardien', 380, 580, 330, 0, 5)}${ccard('chasseur', 540, 600, 330, 7, 6)}${ccard('multi', 710, 660, 330, 14, 7)}
+  ${U(60, 1230, 960, 'Tague celui qui se reconnaît', 46, SUN, { al: 'center', wt: 700 })}
+  <div style="position:absolute;left:0;top:1340px;width:1080px;display:flex;justify-content:center;z-index:6">${wordmark(76)}</div>
+  ${U(0, 1450, 1080, TAGLINE(), 30, '#A8A2B8', { al: 'center' })}${U(0, 1510, 1080, CALL(), 30, VSOFT, { al: 'center', wt: 700 })}
+  ${credit(1660, 'Photos : boutiques et fabricants · Cartes : TCGdex, éd. françaises · ' + PK)}`;
+
+carousel([['d1-1', d1a], ['d1-2', d1b], ['d1-3', d1c], ['d2-1', d2a], ['d2-2', d2b], ['d2-3', d2c], ['d3-1', d3a], ['d3-2', d3b], ['d3-3', d3c],
+  ['d4-1', d4a], ['d4-2', d4b], ['d4-3', d4c], ['d5-1', d5a], ['d5-2', d5b], ['d5-3', d5c]]);
+</script></body></html>

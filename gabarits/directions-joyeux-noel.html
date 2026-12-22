@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ Joyeux Noël, 5 directions</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// FIVE DIRECTIONS (22/12/2026) for the Christmas greeting Reel of 25/12/2026 (type 16 « Thème »),
+// after TanPib rejected the flat gift box and the fan of card backs twice (« Animations horribles »,
+// then « ça va pas du tout »). Three key frames of the future 9:16 Reel per direction (d<N>-<k>),
+// plus a title band per direction (t<N>); outils-free assembly with ffmpeg into
+// sortie/directions/joyeux-noel-d<N>.jpg. Real scans only; direction 4's table is an AI image
+// (Higgsfield, nano_banana_3, assets/noel-veillee-fond-ia.jpg), the cards on it are real.
+window.PUB = '2026-12-25';
+const G = GAMES;
+// One real card per game, none of them on the 23/12 Christmas binder page.
+const C8 = [
+  ['pokemon', 'noel-fr-polagriffe-blk-110.png'], ['yugioh', 'noel-present-card.jpg'],
+  ['onepiece', 'cbt-st01-001-luffy-tcgp.jpg'], ['lorcana', 'noel-minnie.jpg'],
+  ['magic', 'noel-gifts-given.png'], ['starwarsunlimited', 'carte-luke-skywalker-sor-005.png'],
+  ['dragonball', 'carte-son-goku-fb01-139.webp'], ['wow', 'jw-jaina.png'],
+];
+const IMG = Object.fromEntries(C8);
+const CREDIT = 'Cartes : Pokémon (FR), Konami, Bandai, Ravensburger · Disney (FR), Wizards of the Coast, Fantasy Flight Games · Lucasfilm, Bandai, Blizzard';
+const T = (x, y, w, txt, size, col, align = 'left', extra = '') => `<div class="h" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;text-align:${align};font-size:${size}px;color:${col};z-index:6;${extra}">${txt}</div>`;
+const U = (x, y, w, txt, size, col, align = 'left', extra = '') => `<div class="ui" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;text-align:${align};font-size:${size}px;color:${col};z-index:6;line-height:1.3;${extra}">${txt}</div>`;
+const SRC = (txt, y = 1640, col = 'rgba(255,255,255,.45)') => `<div style="position:absolute;left:70px;right:70px;top:${y}px;font-family:Exo;font-size:22px;line-height:1.35;color:${col};text-align:center;z-index:6">${txt}</div>`;
+const GRAD = 'background:linear-gradient(90deg,#FF4FA0,#8B3DFF,#3AA9FF);-webkit-background-clip:text;background-clip:text;color:transparent';
+const rnd = (i, k) => ((Math.sin(i * 127.1 + k * 311.7) * 43758.5453) % 1 + 1) % 1;
+const snow = (n, op = 1, keep = []) => Array.from({ length: n }, (_, i) => keep.some(([a, b]) => rnd(i, 2) * 1920 > a - 12 && rnd(i, 2) * 1920 < b + 12) ? '' : `<div style="position:absolute;left:${(rnd(i, 1) * 1080).toFixed(0)}px;top:${(rnd(i, 2) * 1920).toFixed(0)}px;width:${(3 + rnd(i, 3) * 7).toFixed(1)}px;height:${(3 + rnd(i, 3) * 7).toFixed(1)}px;border-radius:50%;background:#fff;opacity:${((.15 + rnd(i, 4) * .45) * op).toFixed(2)}"></div>`).join('');
+const NIGHT = `<div style="position:absolute;inset:0;background:radial-gradient(1000px 1100px at 50% 42%,#2a1650 0%,#160f28 55%,#0B0812 100%)"></div>`;
+const close = (top) => `<div style="position:absolute;inset:0;z-index:9">${closing(top, 96)}</div>`;
+
+// ---------- 1. LE SAPIN DE CARTES ----------
+// The 8 real cards are stacked into a tree, rows 1-3-4, a drawn star on top (the one seasonal icon).
+const ROWS = [[[540, 0]], [[350, -8], [540, 0], [730, 8]], [[255, -9], [445, -3], [635, 3], [825, 9]]];
+const treeCards = (ox, oy, s, upto = 8, falling = -1) => {
+  const w = 220 * s; let i = 0, out = '';
+  ROWS.forEach((row, r) => row.forEach(([cx, rot]) => {
+    const k = [7, 4, 5, 6, 0, 1, 2, 3][i++]; const [game, img] = C8[[3, 0, 1, 2, 4, 5, 6, 7][i - 1]];
+    const x = ox + (cx - 110) * s, y = oy + r * 215 * s;
+    if (k < upto) out += card(`assets/${img}`, x, y, w, rot, 3 + r);
+    else if (k === falling) out += card(`assets/${img}`, x + 30, y - 160, w, rot + 12, 9);
+    else out += `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${w * 1.4}px;border:5px dashed rgba(196,181,253,.35);border-radius:${w * .06}px;transform:rotate(${rot}deg);z-index:2"></div>`;
+  }));
+  return out;
+};
+const star = (cx, cy, size) => `<svg class="abs" width="${size}" height="${size}" viewBox="0 0 100 100" style="left:${cx - size / 2}px;top:${cy - size / 2}px;overflow:visible;filter:drop-shadow(8px 8px 0 ${SHADOW}) drop-shadow(0 0 40px rgba(252,211,77,.55));z-index:8"><polygon points="${starPts(50, 52, 46, 20, 5)}" fill="${SUN}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></svg>`;
+const trunk = (cx, y, s) => `<div class="abs" style="left:${cx - 60 * s}px;top:${y}px;width:${120 * s}px;height:${80 * s}px;background:#8A6A4E;border:6px solid ${INK};border-radius:10px;box-shadow:10px 10px 0 ${SHADOW};z-index:2"></div>`;
+const treeGlow = (cy) => `<div class="abs" style="left:90px;top:${cy - 520}px;width:900px;height:1040px;border-radius:50%;background:radial-gradient(closest-side,rgba(252,211,77,.22),rgba(139,61,255,.12) 60%,transparent);z-index:1"></div>`;
+const d1a = `${NIGHT}${snow(70, 1, [[250, 530], [1500, 1560]])}${treeGlow(1040)}
+  ${U(0, 250, 1080, '<span class="lab" style="letter-spacing:6px;color:' + SUN + '">25 DÉCEMBRE</span>', 26, SUN, 'center')}
+  ${T(0, 300, 1080, 'Joyeux Noël', 150, '#fff', 'center')}
+  ${U(0, 470, 1080, 'de la part de toute l’équipe BoostZ', 44, VSOFT, 'center')}
+  ${star(540, 640, 140)}${treeCards(0, 700, 1)}${trunk(540, 1410, 1)}
+  ${SRC(CREDIT, 1500)}`;
+const d1b = `${NIGHT}${snow(70, 1, [[250, 590], [1500, 1540]])}${treeGlow(1040)}
+  ${T(0, 250, 1080, '8 jeux,<br>un seul sapin', 112, '#fff', 'center')}
+  ${U(90, 500, 900, C8.map(([g]) => `<span style="color:${G[g][1]}">${G[g][0].replace('STAR WARS UNLIMITED', 'STAR WARS UNLIMITED').toLowerCase().replace(/(^|\s|-)\S/g, (m) => m.toUpperCase())}</span>`).join(' · ').replace(' · <span style="color:#C0A183', '<br><span style="color:#C0A183').replace(/ (?=[A-Z][a-z])/g, (m, o, str) => m), 32, '#fff', 'center', 'white-space:nowrap')}
+  ${treeCards(0, 700, 1, 5, 5)}${trunk(540, 1410, 1)}
+  ${SRC('Les cartes tombent une à une, de bas en haut', 1500, 'rgba(196,181,253,.7)')}`;
+const d1c = `${NIGHT}${snow(70, 1, [[1040, 1800]])}${treeGlow(640)}
+  ${star(540, 250, 100)}${treeCards(180, 290, .667)}${trunk(540, 290 + 656 * .667, .667)}
+  ${T(60, 1040, 960, 'Merci d’avoir suivi BoostZ cette année.', 72, '#fff', 'center')}
+  ${T(60, 1220, 960, '<span style="' + GRAD + '">BoostZ arrive le 14 janvier</span>', 64, '#fff', 'center')}
+  ${close(1350)}`;
+
+// ---------- 2. LA NOTIF DE NOËL ----------
+// A phone (drawn, no maker's design) receives a Christmas notification at midnight, then shows the
+// real app (capture of the Vitrine), then a calendar counts down to 14/01.
+const phone = (x, y, w, h, screen, r = 0, z = 4) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${w * .13}px;background:#05040A;border:6px solid ${INK};box-shadow:18px 18px 0 ${SHADOW},0 0 120px rgba(139,61,255,.35);transform:rotate(${r}deg);z-index:${z};padding:${w * .03}px">
+  <div style="position:relative;width:100%;height:100%;border-radius:${w * .105}px;overflow:hidden">${screen}
+  <div style="position:absolute;left:50%;top:${w * .03}px;width:${w * .26}px;height:${w * .07}px;margin-left:-${w * .13}px;border-radius:99px;background:#05040A"></div></div></div>`;
+const icon = (s) => `<img src="assets/icone-app.png" style="width:${s}px;height:${s}px;border-radius:${s * .24}px;display:block;flex:none">`;
+const lock = `<div style="position:absolute;inset:0;background:linear-gradient(170deg,#3b1a78 0%,#1B1330 45%,#0B0812 100%)"></div>${snow(30, .8, [[170, 470], [640, 1000], [1250, 1400]])}
+  <div class="h" style="position:absolute;left:0;right:0;top:250px;text-align:center;font-size:190px;color:#fff;letter-spacing:-4px">00:00</div>
+  <div class="ui" style="position:absolute;left:0;right:0;top:180px;text-align:center;font-size:32px;color:rgba(255,255,255,.8);font-weight:600">vendredi 25 décembre</div>
+  <div style="position:absolute;left:28px;right:28px;top:640px;padding:30px 30px 34px;border-radius:40px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);border:2px solid rgba(255,255,255,.22)">
+    <div style="display:flex;align-items:center;gap:18px">${icon(64)}<div class="ui" style="font-size:27px;color:rgba(255,255,255,.75);font-weight:600">BoostZ · maintenant</div></div>
+    <div class="ui" style="font-size:40px;color:#fff;margin-top:20px">Joyeux Noël</div>
+    <div class="ui" style="font-size:30px;color:rgba(255,255,255,.88);font-weight:500;margin-top:8px;line-height:1.35">De la part de toute l’équipe BoostZ.</div></div>
+  <div class="ui" style="position:absolute;left:0;right:0;bottom:70px;text-align:center;font-size:26px;color:rgba(255,255,255,.6);font-weight:600">Glisse vers le haut pour ouvrir</div>
+  <div style="position:absolute;left:50%;bottom:36px;width:200px;margin-left:-100px;height:8px;border-radius:9px;background:rgba(255,255,255,.7)"></div>`;
+const capture = (f) => `<img src="shots/${f}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top">`;
+const d2a = `${NIGHT}${snow(40, 1, [[140, 200], [1720, 1760]])}
+  ${U(0, 150, 1080, 'Le 25 décembre, minuit pile…', 40, VSOFT, 'center')}
+  ${phone(170, 250, 740, 1430, lock)}
+  ${deco([['etincelle', 900, 200, 120, 10]])}
+  ${SRC('Écran dessiné · MAQUETTE', 1730)}`;
+const d2b = `${NIGHT}${snow(40, 1, [[170, 360], [1630, 1800]])}
+  ${T(60, 180, 960, 'Merci d’avoir suivi BoostZ cette année.', 76, '#fff', 'center')}
+  ${phone(240, 420, 600, 1150, capture('app-vitrine.jpg'), -3)}
+  <div class="abs" style="left:0;top:1640px;width:1080px;display:flex;justify-content:center;gap:16px;z-index:6">${ALL8.map((g) => emblemDisc(g, 92)).join('')}</div>
+  ${SRC('Capture réelle de l’appli BoostZ (bêta) · les 8 TCG', 1770)}`;
+const DAYS = [25, 26, 27, 28, 29, 30, 31, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
+const cal = DAYS.map((d, i) => { const first = i === 0, last = i === DAYS.length - 1;
+  return `<div style="width:112px;height:112px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-family:Outfit;font-weight:800;font-size:46px;${first ? `background:${PINK};color:${DARK};border:5px solid ${INK};box-shadow:7px 7px 0 ${SHADOW}` : last ? `background:${SUN};color:${DARK};border:5px solid ${INK};box-shadow:7px 7px 0 ${SHADOW}` : `background:#1D1730;color:rgba(245,242,251,.55);border:3px solid rgba(255,255,255,.14)`}">${d}</div>`; }).join('');
+const d2c = `${NIGHT}${snow(40, 1, [[220, 1800]])}
+  ${U(0, 230, 1080, 'Et maintenant ?', 40, VSOFT, 'center')}
+  ${T(0, 290, 1080, '<span style="' + GRAD + '">J-20</span>', 300, '#fff', 'center', 'letter-spacing:-8px')}
+  ${T(0, 620, 1080, 'BoostZ arrive le 14 janvier', 66, '#fff', 'center')}
+  <div class="abs" style="left:${(1080 - 7 * 112 - 6 * 14) / 2}px;top:760px;display:grid;grid-template-columns:repeat(7,112px);gap:14px;z-index:5">
+    ${['ven', 'sam', 'dim', 'lun', 'mar', 'mer', 'jeu'].map((d) => `<div class="lab" style="text-align:center;font-size:22px;color:rgba(196,181,253,.7);letter-spacing:2px">${d.toUpperCase()}</div>`).join('')}${cal}</div>
+  ${U(0, 1210, 1080, `<span style="color:${PINK}">25 déc.</span> aujourd’hui  ·  <span style="color:${SUN}">14 janv.</span> BoostZ sur ton téléphone`, 30, '#fff', 'center')}
+  ${close(1330)}`;
+
+// ---------- 3. TYPO GÉANTE ----------
+// The words do the work: giant letters cut out of real card art, one word a beat, no decoration.
+const cut = (img, pos = 'center') => `background:url(assets/${img}) ${pos}/cover;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(12px 12px 0 ${SHADOW})`;
+const d3a = `<div style="position:absolute;inset:0;background:#0B0812"></div>
+  <div class="h fit" data-w="960" style="position:absolute;left:60px;top:300px;font-size:250px;letter-spacing:-6px;line-height:.9;${cut('noel-fr-polagriffe-blk-110.png', '50% 30%')}">JOYEUX</div>
+  <div class="h fit" data-w="960" style="position:absolute;left:60px;top:585px;font-size:400px;letter-spacing:-10px;line-height:1.18;${cut('noel-minnie.jpg', '50% 25%')}">NOËL</div>
+  ${U(60, 1080, 960, 'de la part de toute l’équipe BoostZ', 50, '#fff', 'left')}
+  ${card('assets/noel-fr-polagriffe-blk-110.png', 600, 1200, 170, -6)}${card('assets/noel-minnie.jpg', 800, 1210, 170, 7)}
+  ${U(60, 1250, 500, 'Dans les lettres :<br><span style="color:' + G.pokemon[1] + '">Polagriffe</span> (Pokémon)<br><span style="color:' + G.lorcana[1] + '">Minnie, Mme Cratchit</span> (Lorcana)', 30, 'rgba(245,242,251,.75)', 'left', 'font-weight:600')}
+  ${SRC('Scans : Pokémon (FR, TCGdex), Ravensburger · Disney (FR)', 1560)}`;
+const d3b = `<div style="position:absolute;inset:0;background:#0B0812"></div>
+  ${U(60, 170, 960, 'Joyeux Noël à toutes les communautés', 42, VSOFT, 'left')}
+  ${U(60, 1490, 960, 'Merci d’avoir suivi BoostZ cette année.', 48, '#fff', 'left')}
+  <div style="position:absolute;left:60px;top:250px;width:960px;z-index:5">${C8.map(([g]) => `<div class="h fit" data-w="960" data-max="168" style="font-size:120px;line-height:.98;letter-spacing:-2px;color:${G[g][1]};white-space:nowrap">${G[g][0]}</div>`).join('')}</div>
+  ${SRC('Chaque nom arrive sur un temps de la musique, dans la couleur de son jeu', 1600, 'rgba(196,181,253,.7)')}`;
+const d3c = `<div style="position:absolute;inset:0;background:#0B0812"></div>
+  ${U(60, 300, 960, 'BoostZ arrive le', 56, '#fff', 'left')}
+  <div class="h fit" data-w="960" data-max="520" style="position:absolute;left:60px;top:380px;font-size:420px;letter-spacing:-14px;line-height:.9;${GRAD}">14</div>
+  <div class="h fit" data-w="960" style="position:absolute;left:60px;top:860px;font-size:260px;letter-spacing:-8px;line-height:.9;color:#fff">JANVIER</div>
+  ${deco([['sapin', 860, 230, 130, 6]])}
+  ${close(1250)}`;
+
+// ---------- 4. LA VEILLÉE ----------
+// A cosy table seen from above (AI image), the 8 real cards laid on it, a paper note, then the real app
+// on a phone. Soft, photographic shadows instead of the sticker style.
+const lay = (img, x, y, w, r, z = 3) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${w * 1.396}px;transform:rotate(${r}deg);border-radius:${w * .045}px;overflow:hidden;box-shadow:0 ${w * .05}px ${w * .12}px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.4);z-index:${z}"><img src="assets/${img}" style="width:100%;height:100%;object-fit:cover;display:block"></div>`;
+const paper = (x, y, w, h, r, inner, z = 7) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);background:#F6EFE3;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.5);z-index:${z};padding:44px 50px;color:#2B1A12">${inner}</div>`;
+const TABLE = `<img src="assets/noel-veillee-fond-ia.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`;
+const SPREAD = [[3, 150, 520, 230, -14], [0, 390, 470, 230, 4], [1, 640, 540, 230, 15], [2, 110, 840, 230, -5], [4, 360, 800, 230, -10], [5, 610, 850, 230, 8], [6, 230, 1130, 230, 12], [7, 520, 1150, 230, -7]];
+const d4a = `${TABLE}${SPREAD.map(([k, x, y, w, r], i) => lay(C8[k][1], x, y, w, r, 3 + i)).join('')}
+  ${paper(170, 260, 740, 300, -3, `<div class="h" style="font-size:104px;color:#8E1E2E">Joyeux Noël</div><div class="ui" style="font-size:34px;font-weight:600;margin-top:18px">de la part de toute l’équipe BoostZ</div>`)}
+  <div class="abs" style="left:0;right:0;top:1538px;height:110px;background:rgba(11,8,18,.62);z-index:5"></div>${SRC('Table : illustration générée par IA · ' + CREDIT, 1560, 'rgba(255,255,255,.85);text-shadow:0 2px 8px #000,0 0 3px #000')}`;
+const d4b = `${TABLE}${lay(C8[3][1], 60, 260, 250, -18, 3)}${lay(C8[6][1], 760, 300, 250, 16, 3)}${lay(C8[0][1], 700, 1180, 250, -12, 3)}
+  ${phone(250, 380, 560, 1080, capture('app-accueil.jpg'), 6, 5).replace('box-shadow:18px 18px 0 #05040A,0 0 120px rgba(139,61,255,.35)', 'box-shadow:0 30px 60px rgba(0,0,0,.6)').replace(`border:6px solid ${INK}`, 'border:4px solid #3a3446')}
+  ${paper(110, 1360, 640, 230, -4, `<div class="ui" style="font-size:40px;line-height:1.25">Merci d’avoir suivi BoostZ cette année.</div><div class="ui" style="font-size:30px;font-weight:600;margin-top:12px;color:#8E1E2E">On se retrouve le 14 janvier.</div>`)}
+  <div class="abs" style="left:0;right:0;top:1628px;height:80px;background:rgba(11,8,18,.62);z-index:5"></div>${SRC('Capture réelle de l’appli BoostZ (bêta) · table générée par IA', 1650, 'rgba(255,255,255,.85);text-shadow:0 2px 8px #000,0 0 3px #000')}`;
+const STACK = C8.map(([, img], i) => lay(img, 380 + i * 6, 470 - i * 9 + 0, 300, -4 + i * 1.3, 3 + i)).join('');
+const d4c = `${TABLE}${STACK}
+  <div class="abs" style="left:0;top:1060px;width:1080px;height:860px;background:linear-gradient(180deg,transparent,rgba(11,8,18,.85) 28%,rgba(11,8,18,.92));z-index:6"></div>
+  ${paper(150, 330, 300, 150, -10, `<div class="ui" style="font-size:30px;line-height:1.2;text-align:center">Les 8 TCG,<br>une seule appli</div>`, 12).replace('padding:44px 50px', 'padding:30px 20px')}
+  ${T(0, 1110, 1080, 'BoostZ arrive le 14 janvier', 64, '#fff', 'center')}
+  ${close(1250)}`;
+
+// ---------- 5. NOTRE 2026 EN CARTES ----------
+// Our own year: the real covers of the posts published since the launch, then the thanks.
+const COV = [
+  ['couvertures/2026-10-16-lancement-stickers.jpg', '16/10', 'Le lancement'],
+  ['2026-10-26-analyse-mega-dracaufeu-x-stickers/1-couverture.jpg', '26/10', 'Méga-Dracaufeu'],
+  ['couvertures/2026-10-31-halloween.jpg', '31/10', 'Halloween'],
+  ['2026-11-06-sortie-regne-delta/1-couverture.jpg', '06/11', 'Règne Delta'],
+  ['couvertures/2026-11-14-beta-ouverte.jpg', '14/11', 'La bêta ouvre'],
+  ['couvertures/2026-11-27-black-friday.jpg', '27/11', 'Black Friday'],
+  ['couvertures/2026-12-09-plus-cher-dragon-ball.jpg', '09/12', 'Plus cher ?'],
+  ['couvertures/2026-12-15-opening-collect-aura.jpg', '15/12', 'Notre opening'],
+  ['2026-12-17-annonce-magic-star-wars/1-couverture.jpg', '17/12', 'Star Wars × Magic'],
+];
+// Every distinct cover published from 16/10 to 21/12/2026, Reels and carousels mixed.
+const WALL = ['couvertures/2026-10-16-lancement-stickers', '2026-10-17-sortie-mondes-natals/1-couverture', '2026-10-20-cotes-qui-bougent-1/1-couverture', 'couvertures/2026-10-23-discord',
+  '2026-10-26-analyse-mega-dracaufeu-x-stickers/1-couverture', '2026-10-28-top-hyperia-city/1-couverture', 'couvertures/2026-10-31-halloween', '2026-11-03-histoire-tyler-grand-guerrier/1-couverture',
+  '2026-11-06-sortie-regne-delta/1-couverture', 'couvertures/2026-11-09-zoom-mystere', 'couvertures/2026-11-11-beta-j-3', '2026-11-12-sorties-maestros-star-trek/1-couverture',
+  'couvertures/2026-11-14-beta-ouverte', '2026-11-17-raretes-pokemon/1-couverture', 'couvertures/2026-11-21-sortie-op18-icons', 'couvertures/2026-11-22-beta-rejoindre',
+  '2026-11-25-radar-scelles-pokemon/1-couverture', 'couvertures/2026-11-27-black-friday', '2026-12-01-cotes-qui-bougent-2/1-couverture', 'couvertures/2026-12-03-glorious-victors',
+  '2026-12-06-un-mois-apres-regne-delta/1-couverture', 'couvertures/2026-12-09-plus-cher-dragon-ball', '2026-12-12-raretes-lorcana/1-couverture', 'couvertures/2026-12-15-opening-collect-aura',
+  '2026-12-17-annonce-magic-star-wars/1-couverture', '2026-12-18-record-smogo-snap/1-couverture', '2026-12-18-sortie-fb12/1-couverture', 'couvertures/2026-12-19-meme-carte-langues',
+  '2026-12-20-mur-des-prix-swu/1-couverture', 'couvertures/2026-12-21-noel'].map((f) => [f + '.jpg']);
+const cover = (f, x, y, w, h, r = 0, z = 2, extra = '') => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);border:6px solid ${INK};border-radius:22px;overflow:hidden;box-shadow:12px 12px 0 ${SHADOW};z-index:${z};${extra}"><img src="../images/${f}" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div>`;
+const wall = (op) => `<div class="abs" style="left:-260px;top:-200px;width:1600px;display:grid;grid-template-columns:repeat(5,290px);gap:26px;transform:rotate(-9deg);opacity:${op};z-index:1">${WALL.map(([f]) => `<div style="height:362px;border-radius:20px;overflow:hidden;border:4px solid rgba(255,255,255,.5)"><img src="../images/${f}" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div>`).join('')}</div>`;
+const d5a = `<div style="position:absolute;inset:0;background:#0B0812"></div>${wall(.55)}
+  <div class="abs" style="inset:0;background:radial-gradient(700px 520px at 50% 50%,rgba(11,8,18,.92),rgba(11,8,18,.35));z-index:2"></div>
+  ${st(110, 600, 860, 560, '', { fill: '#1D1730', z: 4 })}
+  ${U(110, 660, 860, '<span class="lab" style="letter-spacing:6px;color:' + SUN + '">25 DÉCEMBRE</span>', 26, SUN, 'center')}
+  ${T(110, 720, 860, 'Joyeux Noël', 140, '#fff', 'center')}
+  ${U(150, 890, 780, 'de la part de toute l’équipe BoostZ', 42, VSOFT, 'center')}
+  ${T(110, 990, 860, '<span style="' + GRAD + '">Notre 2026, en cartes</span>', 66, '#fff', 'center')}
+  <div class="abs" style="left:200px;top:1480px;width:680px;height:60px;border-radius:14px;background:rgba(11,8,18,.85);z-index:5"></div>${SRC('Les couvertures de nos posts, du 16/10 au 21/12/2026', 1494, 'rgba(255,255,255,.7)')}`;
+const d5b = `<div style="position:absolute;inset:0;background:radial-gradient(900px 1000px at 50% 40%,#1B1330,#0B0812)"></div>
+  ${T(60, 220, 960, 'Depuis le 16 octobre', 84, '#fff', 'center')}
+  ${COV.map(([f, d, l], i) => { const x = 80 + (i % 3) * 320, y = 380 + Math.floor(i / 3) * 420;
+    return cover(f, x, y, 280, 330, [-3, 2, -2, 3, -1, 2, -3, 1, 3][i], 3) + U(x - 10, y + 342, 300, `<span style="color:${SUN}">${d}</span> ${l}`, 25, '#fff', 'center'); }).join('')}
+  ${SRC('Chaque couverture passe en plein écran une demi-seconde, au rythme de la musique', 1660, 'rgba(196,181,253,.7)')}`;
+const d5c = `<div style="position:absolute;inset:0;background:#0B0812"></div>${wall(.18)}
+  <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(11,8,18,.2),rgba(11,8,18,.9) 45%);z-index:2"></div>
+  ${T(60, 560, 960, 'Merci d’avoir suivi BoostZ cette année.', 88, '#fff', 'center')}
+  ${T(60, 840, 960, 'Et en 2027 ?<br><span style="' + GRAD + '">BoostZ arrive le 14 janvier.</span>', 64, '#fff', 'center')}
+  ${close(1180)}`;
+
+// ---------- Title bands for the overviews ----------
+const DIRS = [
+  ['Le sapin de cartes', 'Une vraie carte de chaque jeu tombe à sa place, de bas en haut, et les 8 forment un sapin.', 'Réel : les 8 scans · Dessiné : l’étoile, le tronc, la neige'],
+  ['La notif de Noël', 'Minuit pile, le téléphone s’allume : BoostZ souhaite Joyeux Noël, puis compte les jours jusqu’au 14 janvier.', 'Réel : la capture de l’appli, l’icône · Dessiné : le téléphone, l’écran verrouillé, le calendrier'],
+  ['Typo géante', 'Rien que des mots énormes, taillés dans de vraies cartes, un mot par temps de musique.', 'Réel : les scans dans les lettres · Dessiné : rien d’autre que la typo'],
+  ['La veillée', 'Une table de Noël vue du dessus, les 8 cartes posées dessus, un mot écrit à la main… et l’appli.', 'Illustration générée par IA : la table · Réel : les 8 scans, la capture de l’appli'],
+  ['Notre 2026 en cartes', 'Le récap de notre année : les vraies couvertures de nos posts défilent, puis on dit merci.', 'Réel : nos couvertures publiées du 16/10 au 21/12 · Dessiné : rien'],
+];
+const band = ([t, p, m], i) => `<div style="position:absolute;inset:0;background:#0B0812"></div>
+  <div class="h" style="position:absolute;left:40px;top:40px;font-size:96px;color:#fff"><span style="color:${VSOFT}">${i + 1}.</span> ${t}</div>
+  <div class="ui" style="position:absolute;left:44px;top:160px;width:2200px;font-size:40px;color:#fff;font-weight:600">${p}</div>
+  <div class="ui" style="position:absolute;left:44px;top:224px;width:2200px;font-size:30px;color:rgba(196,181,253,.8);font-weight:600">${m}</div>`;
+
+const FR = [[d1a, d1b, d1c], [d2a, d2b, d2c], [d3a, d3b, d3c], [d4a, d4b, d4c], [d5a, d5b, d5c]];
+document.head.insertAdjacentHTML('beforeend', `<style>.p.f{height:1920px}.p.t{width:2280px;height:300px}</style>`);
+carousel([...FR.flatMap((fs, i) => fs.map((h, k) => [`d${i + 1}-${k + 1}`, h])), ...DIRS.map((d, i) => [`t${i + 1}`, band(d, i)])]);
+document.querySelectorAll('.p').forEach((p) => p.classList.add(p.id.startsWith('t') ? 't' : 'f'));
+// Fit each giant word to its width once the fonts are in.
+document.fonts.ready.then(() => document.querySelectorAll('.fit').forEach((el) => {
+  el.style.display = 'inline-block'; el.style.whiteSpace = 'nowrap';
+  const w = +el.dataset.w, fs = parseFloat(getComputedStyle(el).fontSize);
+  el.style.fontSize = Math.min(+el.dataset.max || 9999, fs * w / el.getBoundingClientRect().width) + 'px';
+  if (el.parentElement && el.parentElement.style.width) el.style.display = 'block';
+}));
+</script></body></html>
