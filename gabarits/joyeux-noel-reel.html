@@ -1,151 +1,148 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><title>Boostz joyeux Noël</title>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ joyeux Noël</title>
 <link rel="stylesheet" href="fonts/local.css">
 <script src="posts-emblems.js"></script><script src="stickers.js"></script>
 </head><body><script>
 window.PUB = '2026-12-25';
-// "Joyeux Noël de la part de BoostZ" (25/12/2026, 10:00): the brand's own
-// greeting. Rebuilt on 22/12/2026 after TanPib's review (« Animations
-// horribles »): the first version dropped the gift with an overshoot, shook it
-// at 6 Hz, shot the lid off spinning with a confetti burst and snapped the
-// eight backs out with a bouncy ease. Now every move is a slow eased curve
-// (cubic in-out, or a soft out with no bounce), one thing happens at a time,
-// with a pause between beats:
-//   0.3-1.6  the gift glides down and settles;   1.9-2.8 two slow wobbles
-//   2.8-4.4  the lid lifts and glides off to the right, a warm glow rises (no flash)
-//   3.8-6.3  the app's eight card backs rise out of the box one by one, centre
-//            first, and open into a fan (rising first, then swinging out, with a
-//            slight tilt in depth that straightens)
-//   5.0-9.2  « Joyeux Noël », de la part de l'équipe, the 8 TCG line: read time
-//   9.4-11.3 the gift sinks away, the fan glides down into a smaller hand,
-//            the end card comes in line by line; held to the end.
-// Control of 22/12: the glide into the end hand now moves the fan as one along its
-// arc (it crossed into a V), the lid drifts off at half speed, the ghosts sway in
-// place, snow fades near words, and the label and gift meet the hook's dissolve.
-// window.render(t) only depends on t (seeded sparkles, sine snow).
-const RED = '#FF7B7B', GOLD = SUN, DUR = 15;
-// Easing helpers, all with zero speed at the ends (no jerk, no overshoot).
+// "Joyeux Noël de la part de BoostZ" (25/12/2026, 10:00), third version (22/12/2026).
+// TanPib rejected the gift box twice (« Animations horribles », then « ça va pas du tout »),
+// saw five directions (directions-joyeux-noel.html) and chose « 1 et 4 »: this Reel merges
+// direction 1 « Le sapin de cartes » (one real card per game falls into place, bottom row first,
+// the eight make a tree, a star lights up last) and direction 4 « La veillée » (a cosy table seen
+// from above, AI-generated and credited on screen, the real app on a phone).
+//   0.7-5.6   the 8 cards drop onto the table one by one (bottom row, middle row, top card): each
+//             comes down from slightly above the camera, shrinks onto the wood and settles with
+//             zero speed at the end (no bounce), its shadow tightening as it lands
+//   5.8-7.0   the star is placed on top, then lights up (a warm glow that rises slowly, no flash)
+//   6.6-9.6   « Joyeux Noël » then its line rise in over a soft top scrim (no paper note since TanPib's
+//             « les blocs d'écriture je les trouve nuls », 22/12): read time
+//   9.6-12.2  the title fades away, the camera pulls back (the table zooms out) and the tree
+//             glides up into a smaller tree at the top
+//   12.0-14.9 the phone slides in (ease-out, from wholly below the frame) with a real capture of the
+//             app (assets/noel-ecran-appli.jpg), then the thank-you lines rise in one at a time on the
+//             left, over a feathered vignette
+//   16.6-20.5 a dark veil rises from the bottom, the phone and the text fade, the closing lines come in
+// One drawn icon only (the star). window.render(t) depends on t alone.
+// Cards (the eight of the directions page, one per game, none on the 23/12 binder page), with the
+// URL the Image workflow fetched each from: Polagriffe BLK 110 FR (assets.tcgdex.net), Present Card
+// (images.ygoprodeck.com), Monkey.D.Luffy ST01-001 (tcgplayer-cdn, product 288228), Minnie Mme Cratchit
+// FR (api.lorcana.ravensburger.com), Gifts Given HHO (Scryfall), Luke Skywalker SOR 005 unit side
+// (swu-db.com, cdn.swu-db.com/images/cards/SOR/005-b.png, checked byte for byte on 22/12),
+// Shenron, Eternal Spirit P-311 (a Dragon Ball Super Card Game Masters promo, in the app's catalogue as
+// « Shenron, Esprit éternel »: a real scan from the shop totalcards.net, cropped to the card; it replaced
+// Son Goku FB01-139 on 22/12, a Fusion World card the app does not catalogue, whose Bandai visual was
+// marked SAMPLE like every TCGplayer and dbs-cardgame.com image of Masters cards), Lady Jaina Proudmoore
+// (warcraft.wiki.gg).
+// Music: Mixkit n° 985 « Christmas Lullaby », from 5 s (Reel and story).
+const DUR = 20.5;
 const io3 = (x) => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
 const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
-const o4 = (x) => 1 - Math.pow(1 - clamp(x), 4);
+const o3 = (x) => 1 - Math.pow(1 - clamp(x), 3);
 const lerp = (a, b, k) => a + (b - a) * k;
-// The fan of the main scene (pivot hidden in the box) and the smaller hand of the end card.
-const BW = 200, BH = Math.round(BW * 332 / 240);
-const fan = (px, py, rad, span) => ALL8.map((g, i) => { const a = -span + i * 2 * span / 7, r = a * Math.PI / 180; return [px + rad * Math.sin(r), py - rad * Math.cos(r), a]; });
-const ARC1 = [540, 1480, 520, 42], ARC2 = [540, 1700, 370, 40];
-const FAN1 = fan(...ARC1), S2 = .74;
-const ORDER = [3, 4, 2, 5, 1, 6, 0, 7]; // centre first, then outwards
-const RANK = ORDER.reduce((m, g, k) => (m[g] = k, m), {});
-const START = [540, 1352]; // every back starts tucked inside the box, hidden by its front
-const backsHtml = ALL8.map((g, i) => `<div id="bk${i}" class="abs" style="left:${-BW / 2}px;top:${-BH / 2}px;width:${BW}px;height:${BH}px;border:6px solid ${INK};border-radius:${BW * .07}px;overflow:hidden;box-shadow:12px 12px 0 ${SHADOW};z-index:${3 + (i < 4 ? i : 7 - i)};will-change:transform"><img src="assets/dos-${g}.svg" style="width:100%;height:100%;display:block;object-fit:cover"></div>`).join('');
-// The gift, in the sticker style: flat fills, white outline, hard shadow.
-const DOTS = [[60, 70], [150, 150], [90, 230], [390, 60], [440, 170], [360, 240], [200, 60], [320, 150]];
-const giftHtml = `<div id="gift" class="abs" style="left:0;top:0;width:1080px;height:1920px;transform-origin:540px 1500px;z-index:12">
-  <svg class="abs" width="500" height="300" viewBox="0 0 500 300" style="left:290px;top:1200px;overflow:visible;filter:drop-shadow(14px 14px 0 ${SHADOW})">
-    <rect x="0" y="0" width="500" height="300" rx="18" fill="${PINK}" stroke="${INK}" stroke-width="7"/>
-    <g fill="#F7B3BF">${DOTS.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="13"/>`).join('')}</g>
-    <rect x="217" y="0" width="66" height="300" fill="${GOLD}" stroke="${INK}" stroke-width="7"/>
-    <rect x="4" y="4" width="492" height="34" fill="#000" opacity=".13"/></svg>
-  <svg id="lid" class="abs" width="560" height="200" viewBox="0 0 560 200" style="left:260px;top:1014px;overflow:visible;transform-origin:280px 153px;filter:drop-shadow(14px 14px 0 ${SHADOW})">
-    <path d="M272 108 L232 168 L256 172 L270 150 Z M288 108 L328 168 L304 172 L290 150 Z" fill="${GOLD}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
-    <path d="M280 110 C230 40 158 46 170 92 C178 122 240 118 280 110 Z M280 110 C330 40 402 46 390 92 C382 122 320 118 280 110 Z" fill="${GOLD}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
-    <rect x="10" y="110" width="540" height="86" rx="16" fill="${PINK}" stroke="${INK}" stroke-width="7"/>
-    <rect x="247" y="110" width="66" height="86" fill="${GOLD}" stroke="${INK}" stroke-width="7"/>
-    <ellipse cx="280" cy="108" rx="26" ry="20" fill="${GOLD}" stroke="${INK}" stroke-width="7"/></svg></div>`;
-// Slow sparkles rising out of the open box, seeded so every render is the same.
-let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-const SPARK = Array.from({ length: 14 }, (_, i) => ({ x: 340 + rnd() * 400, at: 3.6 + i * .17 + rnd() * .2, rise: 260 + rnd() * 200, drift: (rnd() - .5) * 120, s: 14 + rnd() * 14, c: [GOLD, INK, PINK, BLUE][i % 4], ph: rnd() * 6 }));
-const sparkHtml = SPARK.map((b, i) => `<svg id="sp${i}" class="abs" width="${b.s * 2}" height="${b.s * 2}" viewBox="-10 -10 20 20" style="left:0;top:0;z-index:2;opacity:0"><polygon points="${starPts(0, 0, 10, 3, 4)}" fill="${b.c}"/></svg>`).join('');
-// Soft snow behind everything.
-const sr = (i, k) => ((Math.sin(i * 91.7 + k * 417.3) * 43758.5453) % 1 + 1) % 1;
-const SNOW = Array.from({ length: 34 }, (_, i) => [sr(i, 1) * 1080, sr(i, 2) * 2000, 3 + sr(i, 3) * 6, 22 + sr(i, 4) * 30, .14 + sr(i, 5) * .3, sr(i, 6) * 6]);
-// Text lines: each fades and rises in over 0.8 s, leaves over 0.5 s.
-const TXT = [];
-const line = (id, top, size, html, at, out, z = 14) => { TXT.push([id, at, out]); return `<div id="${id}" class="abs h" style="left:60px;right:60px;top:${top}px;text-align:center;font-size:${size}px;z-index:${z};opacity:0">${html}</div>`; };
-const BG = `<svg class="abs" width="1080" height="1920" style="left:0;top:0"><defs><radialGradient id="jnbg" cx="540" cy="1150" r="900" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3A1530"/><stop offset=".45" stop-color="#1E1028"/><stop offset=".75" stop-color="#131020"/></radialGradient></defs><rect width="1080" height="1920" fill="url(#jnbg)"/></svg>`;
-TXT.push(['lab', -1, 9.2]); // already shown by the hook at the same place: it stays through the dissolve
-reel(`${BG}
-  ${SNOW.map((_, i) => `<div id="sn${i}" class="abs" style="border-radius:50%;background:#fff;z-index:1"></div>`).join('')}
-  ${ghosts([[60, 120, 90, -8], [930, 140, 80, 6], [60, 1700, 90, 10], [920, 1720, 100, -6]])}
-  ${deco([['sapin', 250, 110, 120, -6]])}
-  <div id="lab" class="abs lab" style="left:0;top:290px;width:1080px;text-align:center;font-size:28px;letter-spacing:8px;color:${GOLD};z-index:14;opacity:0">25 DÉCEMBRE</div>
-  ${line('t1', 380, 104, 'Un cadeau<br><span style="color:' + RED + '">pour toi…</span>', .55, 2.9)}
-  ${line('t2', 350, 150, 'Joyeux <span style="color:' + RED + '">Noël</span>', 5.0, 9.2)}
-  ${line('t3', 540, 48, '<span class="acc">de la part de toute l’équipe BoostZ</span>', 5.6, 9.2)}
-  ${line('t4', 1580, 42, 'Les 8 TCG de l’appli, sous le même sapin.', 6.3, 9.2)}
-  <div id="cam" class="abs" style="left:0;top:0;width:1080px;height:1920px;transform-origin:540px 1350px;z-index:4">
-    <div id="glow" class="abs" style="left:90px;top:700px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(252,211,77,.42) 0%,rgba(240,137,154,.20) 38%,rgba(240,137,154,0) 70%);z-index:1;opacity:0"></div>
-    ${sparkHtml}
-    <div id="backs" class="abs" style="left:0;top:0;width:1080px;height:1920px;z-index:3">${backsHtml}</div>
-    ${giftHtml}
-  </div>
-  ${line('e1', 330, 84, 'Merci d’avoir suivi<br><span class="acc">BoostZ cette année.</span>', 10.1, null)}
-  <div id="e2" class="abs" style="left:0;top:0;width:1080px;height:1920px;z-index:14;opacity:0">${st(150, 590, 780, 170, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:58px;color:${DARK};white-space:nowrap">BoostZ arrive le 14 janvier</div>`, { fill: GOLD, r: -3 })}</div>
-  <div id="e3" class="abs" style="left:0;top:0;width:1080px;height:1920px;z-index:14;opacity:0">${closing(860, 110)}</div>
-  ${reelPath('M-20 1800 C160 1750 300 1870 520 1820 S860 1740 1100 1790')}`, DUR);
-TXT.push(['e3', 11.3, null]);
-const base = window.render;
+// The tree, in act-1 screen coordinates: [image, centre x, top y, rotation, fall time].
+const CW = 200, CH = 280;
+const TREE = [
+  ['noel-gifts-given.png', 252, 1124, -7, .7], ['carte-luke-skywalker-sor-005.png', 444, 1124, -2, 1.2],
+  ['carte-dbs-shenron-p-311-tc.jpg', 636, 1124, 3, 1.7], ['jw-jaina.png', 828, 1124, 8, 2.2],
+  ['noel-fr-polagriffe-blk-110.png', 348, 862, -5, 2.9], ['noel-present-card.jpg', 540, 862, 1, 3.4],
+  ['cbt-st01-001-luffy-tcgp.jpg', 732, 862, 6, 3.9],
+  ['noel-minnie.jpg', 540, 600, -1, 4.6],
+];
+const FALL = 1.0;
+const STAR_AT = 5.8;
+const cardsHtml = TREE.map(([img, cx, y, r], i) => `<div id="c${i}" class="abs" style="left:${cx - CW / 2}px;top:${y}px;width:${CW}px;height:${CH}px;border-radius:${CW * .045}px;overflow:hidden;z-index:${10 + i};opacity:0;will-change:transform"><img src="assets/${img}" style="width:100%;height:100%;object-fit:cover;display:block"></div>`).join('');
+// A trunk, part of the table from the first frame (the hook keeps it through the dissolve).
+const trunkHtml = `<svg class="abs" width="140" height="100" viewBox="0 0 140 100" style="left:470px;top:1384px;overflow:visible;z-index:5;filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))"><defs><linearGradient id="jntr" x1="0" x2="1"><stop offset="0" stop-color="#8A6248"/><stop offset=".5" stop-color="#A97E5C"/><stop offset="1" stop-color="#7A543A"/></linearGradient></defs><rect x="10" y="0" width="120" height="88" rx="10" fill="url(#jntr)" stroke="rgba(255,240,220,.35)" stroke-width="3"/><path d="M30 20 V70 M62 14 V76 M96 22 V68" stroke="rgba(0,0,0,.22)" stroke-width="4" stroke-linecap="round"/></svg>`;
+const starHtml = `<div id="star" class="abs" style="left:475px;top:480px;width:130px;height:130px;z-index:20;opacity:0">
+  <div id="starglow" class="abs" style="left:-185px;top:-185px;width:500px;height:500px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,110,.75),rgba(255,180,70,.28) 45%,rgba(255,180,70,0));opacity:0"></div>
+  <svg class="abs" width="130" height="130" viewBox="0 0 100 100" style="left:0;top:0;overflow:visible;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))"><polygon id="starfill" points="${starPts(50, 52, 46, 20, 5)}" fill="${SUN}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></svg></div>`;
+// Text straight on the scene, in the brand's type (TanPib, 22/12: the cream paper notes were « nuls »):
+// no box, no chip; a soft dark scrim (a gradient with no edge) keeps each line readable over the wood.
+const WARM = 'background:linear-gradient(180deg,#FFE7A3,#FCD34D 55%,#F5A93B);-webkit-background-clip:text;background-clip:text;color:transparent';
+const GLOW = 'filter:drop-shadow(0 4px 14px rgba(0,0,0,.65)) drop-shadow(0 0 26px rgba(255,190,90,.28))';
+const LINE = (id, x, y, w, align, html, extra) => `<div id="${id}" class="abs" style="left:${x}px;top:${y}px;width:${w}px;text-align:${align};z-index:31;opacity:0;${extra}">${html}</div>`;
+// Act 1, over the top of the frame, above the star (inside the 3:4 band the grid keeps).
+const scrim1 = `<div id="sc1" class="abs" style="left:0;top:0;width:1080px;height:640px;background:linear-gradient(180deg,rgba(11,8,18,.80),rgba(11,8,18,.58) 42%,rgba(11,8,18,.18) 78%,rgba(11,8,18,0));z-index:29;opacity:0"></div>`;
+const title1 = LINE('t1', 0, 236, 1080, 'center', `<span class="h" style="font-size:150px;letter-spacing:-3px;color:#FFF8EC;white-space:nowrap">Joyeux <span style="${WARM}">Noël</span></span>`, GLOW);
+const title2 = LINE('t2', 0, 404, 1080, 'center', `<span class="ui" style="font-size:38px;font-weight:600;color:rgba(255,248,236,.92)">de la part de toute l’équipe BoostZ</span>`, 'filter:drop-shadow(0 2px 8px rgba(0,0,0,.8))');
+// Act 2, on the left, beside the phone and under the smaller tree: a feathered vignette, one line at a time.
+const scrim2 = `<div id="sc2" class="abs" style="left:-260px;top:760px;width:1100px;height:820px;border-radius:50%;background:radial-gradient(closest-side,rgba(11,8,18,.78),rgba(11,8,18,.55) 55%,rgba(11,8,18,0));z-index:26;opacity:0"></div>`;
+const THANKS = ['Merci d’avoir', 'suivi BoostZ', 'cette année.'];
+const thanksHtml = THANKS.map((w, i) => LINE('m' + i, 64, 1000 + 68 * i, 520, 'left', `<span class="h" style="font-size:62px;color:#FFF8EC;white-space:nowrap">${w}</span>`, GLOW)).join('')
+  + LINE('m3', 64, 1232, 520, 'left', `<span class="ui" style="font-size:40px;font-weight:600;line-height:1.25;white-space:nowrap;${WARM}">On se retrouve<br>le 14&nbsp;janvier.</span>`, 'filter:drop-shadow(0 2px 8px rgba(0,0,0,.85))');
+// The phone, lying on the table: a plain dark body (no maker's design) around the screen. The screen
+// is ONE file, assets/noel-ecran-appli.jpg (a real capture of the app; for now a copy of
+// shots/app-scelles.jpg, to be replaced by a current production screenshot): its height is fixed and its
+// width follows the file's own proportions (any portrait phone screenshot, 1080x2340, 1170x2532,
+// 1284x2778 or this 540x951 one, drops in), clamped to phone-like shapes, the rest cropped by
+// object-fit: cover from the top. The phone is anchored by its right edge, so the text column keeps its room.
+const SCR_H = 780, PH_RIGHT = 1000, BZ = 12, BZ_TOP = 30;
+const phoneHtml = `<div id="ph" class="abs" style="top:930px;border-radius:56px;background:#0A0910;border:4px solid #3a3446;box-shadow:0 34px 60px rgba(0,0,0,.6),0 4px 8px rgba(0,0,0,.4);padding:${BZ_TOP}px ${BZ}px ${BZ}px;z-index:28;opacity:0;will-change:transform">
+  <div class="abs" style="left:50%;top:11px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#26222f"></div>
+  <div id="phscr" style="position:relative;width:360px;height:${SCR_H}px;border-radius:40px;overflow:hidden;background:#000"><img id="phimg" src="assets/noel-ecran-appli.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center"></div></div>`;
+// Sizes the phone to the screenshot once it has loaded (called from render, so every frame agrees).
+const fitPhone = () => { const im = $('phimg'); if (!im.naturalWidth) return;
+  const w = Math.round(SCR_H * Math.min(.58, Math.max(.45, im.naturalWidth / im.naturalHeight)));
+  $('phscr').style.width = w + 'px'; $('ph').style.left = (PH_RIGHT - w - 2 * BZ - 8) + 'px'; };
+const SRCST = 'font-family:Exo;font-size:22px;line-height:1.4;color:rgba(255,255,255,.9);text-shadow:0 2px 8px #000,0 0 3px #000';
+const credit1 = `<div id="cr1" class="abs" style="left:0;top:1510px;width:1080px;height:156px;background:linear-gradient(180deg,rgba(11,8,18,0),rgba(11,8,18,.66) 32%,rgba(11,8,18,.66) 68%,rgba(11,8,18,0));z-index:25;opacity:0">
+  <div style="position:absolute;left:60px;right:60px;top:46px;text-align:center;${SRCST}">Cartes&nbsp;: TCGdex (Pokémon, FR), YGOPRODeck, TCGplayer, Ravensburger (Lorcana, FR), Scryfall, swu-db.com, Total Cards, warcraft.wiki.gg · Table&nbsp;: illustration générée par IA</div></div>`;
+const credit2 = `<div id="cr2" class="abs" style="left:64px;top:1352px;width:520px;text-align:left;z-index:31;opacity:0;${SRCST}">Capture réelle de l’appli BoostZ (bêta)<br>Table&nbsp;: illustration générée par IA</div>`;
+const veil = `<div id="veil" class="abs" style="left:0;top:820px;width:1080px;height:1100px;background:linear-gradient(180deg,rgba(11,8,18,0),rgba(11,8,18,.86) 20%,rgba(11,8,18,.93));z-index:40;opacity:0"></div>`;
+const GRADTXT = 'background:linear-gradient(90deg,#FF4FA0,#8B3DFF,#3AA9FF);-webkit-background-clip:text;background-clip:text;color:transparent';
+const endTitle = `<div id="e1" class="abs h" style="left:0;top:990px;width:1080px;text-align:center;font-size:68px;z-index:41;opacity:0"><span style="${GRADTXT}">BoostZ arrive le 14 janvier</span></div>`;
+const endClose = `<div id="e2" class="abs" style="left:0;top:0;width:1080px;height:1920px;z-index:41;opacity:0">${closing(1120, 100)}</div>`;
+reel(`<div id="bg" class="abs" style="left:0;top:0;width:1080px;height:1920px;transform-origin:540px 260px"><img src="assets/noel-veillee-fond-ia.jpg" style="width:100%;height:100%;display:block"></div>
+  <div id="tree" class="abs" style="left:0;top:0;width:1080px;height:1920px;transform-origin:540px 480px;z-index:10">
+    <div id="warm" class="abs" style="left:90px;top:520px;width:900px;height:1000px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,196,110,.20),rgba(255,170,80,.08) 60%,rgba(255,170,80,0));z-index:1;opacity:0"></div>
+    ${trunkHtml}${cardsHtml}${starHtml}</div>
+  ${scrim1}${title1}${title2}${credit1}${scrim2}${phoneHtml}${thanksHtml}${credit2}${veil}${endTitle}${endClose}`, DUR);
 const $ = (id) => document.getElementById(id);
+const SH = (k) => `0 ${8 + 46 * k}px ${16 + 50 * k}px rgba(0,0,0,${.55 - .25 * k}),0 2px 4px rgba(0,0,0,${.4 * (1 - k)})`;
 window.render = (t) => {
-  base(t);
-  // The dashed path is already drawn in the hook, so it stays drawn here.
-  const dr = $('drawRect'); if (dr) dr.setAttribute('width', 1100);
-  // Ghost outlines sway gently in place: the shared drift pushed two of them half out of the frame by the end.
-  document.querySelectorAll('.ghost').forEach((g, i) => { g.style.transform = `translate(${Math.sin(t * .35 + i * 1.7) * 10}px,${Math.cos(t * .3 + i) * 6}px) rotate(${+g.dataset.r + Math.sin(t / 2 + i) * 3}deg)`; });
-  for (const [id, at, out] of TXT) {
-    const p = o4((t - at) / .8), q = out == null ? 0 : io3((t - out) / .5);
-    const el = $(id); el.style.opacity = smooth((t - at) / .7) * (1 - q);
-    el.style.transform = `translateY(${30 * (1 - p) - 24 * q}px)`;
-  }
-  { const p = o4((t - 10.7) / .9); $('e2').style.opacity = smooth((t - 10.7) / .6); }
-  // Snow never sits on a word: a flake fades as it nears the glyphs of any visible line
-  // (a flake parked after « téléphone » read as a stray dot).
-  const st0 = $('stage').getBoundingClientRect(), zones = [];
-  for (const id of ['lab', 't1', 't2', 't3', 't4', 'e1', 'e2', 'e3']) { const el = $(id), op = +el.style.opacity;
-    if (op < .01) continue; const rg = document.createRange(); rg.selectNodeContents(el); const b = rg.getBoundingClientRect();
-    zones.push([b.left - st0.left, b.top - st0.top, b.right - st0.left, b.bottom - st0.top, op]); }
-  SNOW.forEach(([x, y, s, v, o, ph], i) => { const yy = ((y + t * v) % 2000) - 40, xx = x + Math.sin(t * .5 + ph) * 14;
-    let f = 1; for (const [l, tp, r, b, op] of zones) { const dx = Math.max(l - xx, 0, xx - r), dy = Math.max(tp - yy, 0, yy - b);
-      f = Math.min(f, 1 - op * smooth(1 - Math.hypot(dx, dy) / 40)); }
-    $('sn' + i).style.cssText = `position:absolute;border-radius:50%;background:#fff;z-index:1;width:${s}px;height:${s}px;opacity:${o * f};left:${xx - s / 2}px;top:${yy - s / 2}px`; });
-  // The gold date sticker settles from a slightly larger, more tilted pose: no bounce.
-  { const p = o4((t - 10.7) / .9); $('e2').style.opacity = smooth((t - 10.7) / .6);
-    $('e2').style.transform = `translateY(${24 * (1 - p)}px) rotate(${-2 * (1 - p)}deg) scale(${1.04 - .04 * p})`; $('e2').style.transformOrigin = '540px 675px'; }
-  // A slow pull-back while the box opens, so the fan gets the room.
-  const c = io3((t - 2.3) / 1.8);
-  $('cam').style.transform = `translateY(${-110 * (1 - c)}px) scale(${1.16 - .16 * c})`;
-  // The gift glides down and settles, wobbles twice, then sinks away at the end card.
-  const land = o4((t - .1) / 1.4), wob = clamp((t - 1.9) / .9), sink = io3((t - 9.4) / 1.1);
-  const tilt = Math.sin(wob * Math.PI * 2) * 2.4 * Math.sin(wob * Math.PI);
-  const gift = $('gift');
-  gift.style.opacity = smooth((t - .1) / .5) * (1 - smooth((t - 9.55) / .6));
-  gift.style.transform = `translateY(${-300 * (1 - land) + 340 * sink}px) rotate(${tilt}deg)`;
-  // The lid lifts (2.8-3.7), then floats up and to the right while fading (3.5-4.4).
-  const lift = io3((t - 2.8) / .8), away = io3((t - 3.4) / 1.3);
-  const lid = $('lid');
-  lid.style.transform = `translate(${20 * lift + 420 * away}px,${-170 * lift - 120 * away}px) rotate(${7 * lift + 12 * away}deg)`;
-  lid.style.opacity = 1 - smooth((t - 3.9) / .7);
-  // The glow rises with the opening and breathes slowly; no flash.
-  $('glow').style.opacity = smooth((t - 2.9) / 1.2) * (.85 + .1 * Math.sin(t * 1.4)) * (1 - sink);
-  // The eight backs: out of the box (y eases fast, x eases slow: they rise, then swing out),
-  // a slight depth tilt that straightens; then a gentle sway; then the glide into the end hand.
-  ALL8.forEach((g, i) => {
-    const k = RANK[i], u = clamp((t - 3.8 - k * .17) / 1.3), uy = o4(u), ux = io3(u), ur = io3(u);
-    const [fx, fy, fa] = FAN1[i];
-    const v = io3((t - 9.5) / 1.5);
-    const [ex, ey, ea] = fan(...ARC1.map((a, j) => lerp(a, ARC2[j], v)))[i];
-    const settled = smooth((t - 4.9 - k * .17) / 1.2);
-    const sway = Math.sin(t * .9 + i * .8) * (1.1 * settled * (1 - v) + .8 * smooth((t - 10.9) / 1.0)), bob = Math.sin(t * 1.1 + i * 1.3) * 5 * settled * (1 - v);
-    const x = v > 0 ? ex : lerp(START[0], fx, ux), y = (v > 0 ? ey : lerp(START[1], fy, uy)) + bob;
-    const a = (v > 0 ? ea : fa * ur) + sway, s = lerp(lerp(.86, 1, uy), S2, v), rx = 24 * (1 - o4(u));
-    $('bk' + i).style.opacity = t >= 3 ? 1 : 0; // hidden behind the box front from then on
-    $('bk' + i).style.transform = `translate(${x}px,${y}px) perspective(1400px) rotateX(${rx}deg) rotate(${a}deg) scale(${s})`;
+  fitPhone();
+  // The camera pull-back: the table starts slightly zoomed in and eases out to its full frame.
+  const pull = io3((t - 10.2) / 2.0);
+  $('bg').style.transform = `scale(${1.1 - .1 * pull})`;
+  // The tree glides up into a smaller tree at the top, as one block.
+  $('tree').style.transform = `translateY(${-240 * pull}px) scale(${1 - .38 * pull})`;
+  // Each card drops: from a little above the camera (larger, softer far shadow) onto the wood.
+  TREE.forEach(([, , , r, at], i) => {
+    const u = (t - at) / FALL, p = o3(u), k = 1 - p, el = $('c' + i);
+    el.style.opacity = smooth(u / .35);
+    el.style.transform = `translateY(${-26 * k}px) rotate(${r + 5 * k}deg) scale(${1 + .2 * k})`;
+    el.style.boxShadow = SH(k);
   });
-  // Sparkles: each rises slowly, fades in and out on a sine, never faster than the cards.
-  SPARK.forEach((b, i) => { const u = clamp((t - b.at) / 2.6), e = $('sp' + i);
-    const env = u > 0 && u < 1 ? Math.sin(u * Math.PI) : 0;
-    e.style.opacity = env * .9 * (1 - sink);
-    e.style.transform = `translate(${b.x + b.drift * o4(u) - b.s}px,${1210 - b.rise * o4(u) - b.s}px) rotate(${u * 90}deg) scale(${.7 + .3 * Math.sin(t * 2 + b.ph)})`; });
+  // The star is set down, then lights up slowly.
+  { const u = (t - STAR_AT) / .9, p = o3(u), light = smooth((t - STAR_AT - .6) / 1.2);
+    $('star').style.opacity = smooth(u / .4);
+    $('star').style.transform = `scale(${1 + .18 * (1 - p)}) rotate(${-8 * (1 - p)}deg)`;
+    $('starglow').style.opacity = light * (.9 + .1 * Math.sin(t * 1.3));
+    // The fill warms from a soft gold to the bright SUN as the glow rises (blended, never switched).
+    $('starfill').setAttribute('fill', `rgb(${Math.round(lerp(232, 252, light))},${Math.round(lerp(199, 211, light))},${Math.round(lerp(106, 77, light))})`);
+    $('warm').style.opacity = light; }
+  // Text lines: each rises 24 px and fades in on its own (0.9 s, eased out), then all fade out together.
+  const line = (id, at, out) => { const p = o3((t - at) / .9), q = smooth((t - out) / .7), el = $(id);
+    el.style.opacity = smooth((t - at) / .7) * (1 - q);
+    el.style.transform = `translateY(${24 * (1 - p) - 16 * q}px)`; };
+  $('sc1').style.opacity = smooth((t - 6.6) / .8) * (1 - smooth((t - 9.6) / .8));
+  line('t1', 6.9, 9.6); line('t2', 7.5, 9.6);
+  $('sc2').style.opacity = smooth((t - 13.1) / .8) * (1 - smooth((t - 16.6) / .8));
+  line('m0', 13.3, 16.6); line('m1', 13.65, 16.6); line('m2', 14.0, 16.6); line('m3', 14.5, 16.6);
+  // The phone slides in from below the frame (bottom right) and comes to rest, slightly turned: an
+  // ease-out, so it moves fastest while still mostly off screen and only slows down in view.
+  { const p = o3((t - 12.0) / 1.8), q = io3((t - 16.6) / .9);
+    // It starts wholly below the frame (rotated, its top corner stays under y 1920), so it is opaque
+    // from its first visible pixel: no see-through phone over the table.
+    $('ph').style.opacity = (t >= 12.0 ? 1 : 0) * (1 - q);
+    $('ph').style.transform = `translate(${240 * (1 - p)}px,${1100 * (1 - p) + 60 * q}px) rotate(${6 + 10 * (1 - p)}deg)`; }
+  // Source lines: the cards and the table while the tree is in front, then the capture.
+  $('cr1').style.opacity = smooth((t - 6.3) / .6) * (1 - smooth((t - 9.6) / .6));
+  $('cr2').style.opacity = smooth((t - 14.9) / .6) * (1 - smooth((t - 16.6) / .6));
+  // The ending: a dark veil rises, then the lines come in one by one.
+  $('veil').style.opacity = smooth((t - 16.6) / 1.0);
+  const rise = (id, at) => { const p = o3((t - at) / .8); $(id).style.opacity = smooth((t - at) / .6); $(id).style.transform = `translateY(${28 * (1 - p)}px)`; };
+  rise('e1', 17.4); rise('e2', 18.1);
 };
 window.render(0);
 </script></body></html>
