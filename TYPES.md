@@ -306,7 +306,7 @@ Pas un format fixe : une grosse actu d'un des 8 jeux (annonce, réédition, reco
 | sam. 26/12/2026, 10 h | Instagram (carrousel), TikTok (diaporama vidéo), Facebook, story vidéo Instagram et Facebook | 23 | Shigenori Negishi et ses cartes | Pokémon | `images/2026-12-26-artiste-pokemon/` |
 | sam. 26/12/2026, 18 h | Instagram (Reel), TikTok, Facebook (Reel), story Instagram et Facebook | 27 | N° 2 Warcraft : 5 manches | Warcraft | `videos/2026-12-26-plus-cher-warcraft.mp4` |
 | dim. 27/12/2026, 18 h | Instagram (carrousel), TikTok (diaporama vidéo), Facebook, story vidéo Instagram et Facebook | 21 | Épisode Magic : les 8 produits scellés de Magic × Star Trek | Magic | `images/2026-12-27-scelles-magic/` |
-| jeu. 24/12/2026, 10 h | Instagram (carrousel), TikTok (photos), Facebook, story vidéo Instagram et Facebook | 18 | Tes cartes de Noël : pochettes, étuis, classeurs, rangement, envoi | les 8 | `images/2026-12-24-protege-ta-collection/` |
+| jeu. 24/12/2026, 10 h | Instagram (carrousel), TikTok (diaporama vidéo), Facebook, story vidéo Instagram et Facebook | 18 | Tes cartes de Noël : pochettes, étuis, classeurs, rangement, envoi | les 8 | `images/2026-12-24-protege-ta-collection/` |
 | dim. 27/12/2026, 10 h | Instagram (Reel), TikTok, Facebook (Reel), story Instagram et Facebook | 19 | Tes cartes de Noël sont-elles vraies ? | Pokémon | `videos/2026-12-27-contrefacon.mp4` |
 | mer. 30/12/2026, 10 h | Instagram (carrousel), TikTok (photos), Facebook, story vidéo Instagram et Facebook | 16 | 2026, l'année des records | Pokémon, Magic, One Piece | `images/2026-12-30-records-2026/` |
 | ven. 01/01/2027, 10 h | Instagram (Reel), TikTok, Facebook (Reel), story Instagram et Facebook | 16 | Bonne année 2027 | les 8 | `videos/2027-01-01-bonne-annee.mp4` |

@@ -114,7 +114,8 @@ Ce dépôt est public exprès : Metricool, qui programme les publications, récu
 | `videos/2026-12-27-story-scelles-magic.mp4` | dim. 27/12/2026, 18 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
 | `images/2026-12-24-protege-ta-collection/` | jeu. 24/12/2026, 10 h — Instagram, TikTok, Facebook | carrousel 4:5, 7 JPEG, plus `story.jpg` et sa story vidéo |
 | `videos/2026-12-24-story-protege-ta-collection.mp4` | jeu. 24/12/2026, 10 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
-| `videos/2026-12-27-contrefacon.mp4` | dim. 27/12/2026, 10 h — Instagram, TikTok, Facebook | Reel 9:16, 1080 × 1920, 25,6 s, musique originale |
+| `videos/2026-12-24-tiktok-protege-ta-collection.mp4` | jeu. 24/12/2026, 10 h — TikTok | diaporama vidéo des 7 slides, 6 s par slide, musique intégrée |
+| `videos/2026-12-27-contrefacon.mp4` | dim. 27/12/2026, 10 h — Instagram, TikTok, Facebook | Reel 9:16, 1080 × 1920, 25,6 s, musique Mixkit n° 427 (depuis le 22/12) |
 | `videos/2026-12-27-story-contrefacon.mp4` | dim. 27/12/2026, 10 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
 | `images/2026-12-30-records-2026/` | mer. 30/12/2026, 10 h — Instagram, TikTok, Facebook | carrousel 4:5, 7 JPEG, plus `story.jpg` et sa story vidéo |
 | `videos/2026-12-30-story-records-2026.mp4` | mer. 30/12/2026, 10 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
