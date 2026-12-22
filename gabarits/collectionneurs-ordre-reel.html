@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ types de collectionneurs, le rangement</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="collectionneurs.js"></script>
+</head><body><script>
+window.PUB = '2027-08-07';
+// "Les types de collectionneurs" (type 28), sat. 07/08/2027 10:00: tidy, messy or the price expert.
+// Copied from collectionneurs-vacances-reel.html (12/07), on the base rebuilt on 16/12/2026 (the
+// stage, the rig and the timing are in collectionneurs.js).
+// Three types: the one whose sleeves all match (four cards stand on the counter in blue sleeves, one
+// is in a coral sleeve: « ! », he grabs it, slides it into a blue one, puts it back, relieved:
+// « Ça jurait ! »), the one who keeps everything loose in a shoebox (he looks for one card, digs,
+// cards fly over his shoulders, « Elle est quelque part ! », then pulls it out, star eyes) and the
+// price expert (three cards slide in front of him, he taps his temple, points at each and a price tag
+// pops over it, with a « € » and no figure: « Je connais leurs cotes ! »).
+// Our own characters, generic cards, sleeves and box, no real product, no figure. Several games:
+// yellow (SUN) bubbles. Not seasonal: no icon.
+const toChar = (cx, X, Y) => [(X - (cx - 200 * SC)) / SC, (Y - CTOP) / SC];
+const nm = (s) => `<span style="font-size:76px">${s}</span>`;
+// A card in a sleeve (page units, centred on 0,0): the sleeve is a rounded rectangle a little larger.
+const sleeved = (col, dark, w = 92) => { const h = w * 1.4;
+  return `<rect x="${-w / 2 - 9}" y="${-h / 2 - 11}" width="${w + 18}" height="${h + 20}" rx="12" fill="${col}" ${ln(INK, 5)}/>${pCard(PASTEL[0], PASTEL_D[0], '', w)}
+  <path d="M${-w / 2 - 2} ${-h / 2 - 4} L${-w / 2 + 22} ${-h / 2 - 4}" ${ln('rgba(255,255,255,.7)', 5)}/>
+  <rect x="${-w / 2 - 9}" y="${-h / 2 - 11}" width="${w + 18}" height="${h + 20}" rx="12" fill="${col}" opacity=".28"/>`; };
+
+// 1 · The one whose sleeves all match.
+const PO_X = 300, SL_Y = TT - 92, SLX = [560, 680, 800, 920], ODD = 2;
+const SLV = C3, SLV_D = SHADE[C3], ODDC = C2, ODD_D = SHADE[C2];
+const pochettes = {
+  look: { shirt: C1, hair: 'bun', glasses: GLASSES_ROUND }, c: C1, cx: PO_X,
+  name: nm('Celui qui *assortit tout*'), line: ['Ses pochettes&nbsp;? Toutes', 'de *la même couleur*.'],
+  bub: ['Ça jurait&nbsp;!', 640, 600, 3.6], bubTo: [210, 70],
+  table: (p) => `${SLX.map((x, i) => `<g id="${p}t${i}" transform="translate(${x} ${SL_Y}) rotate(${[-4, 3, -2, 4][i]})">${sleeved(i === ODD ? ODDC : SLV, i === ODD ? ODD_D : SLV_D)}</g>`).join('')}
+    <g id="${p}t${ODD}b" opacity="0" transform="translate(${SLX[ODD]} ${SL_Y}) rotate(-2)">${sleeved(SLV, SLV_D)}</g>`,
+  over: (p) => `<g id="${p}hc"><g id="${p}hcR">${sleeved(ODDC, ODD_D, 64)}</g><g id="${p}hcB" opacity="0">${sleeved(SLV, SLV_D, 64)}</g></g>
+    ${fxBang(p + 'bg', 8, 46, 92)}${fxMark(p + 'mk', '!')}${fxHearts(p, 3)}`,
+  act: (p, lt, P) => {
+    // He admires the row (0.4 to 1.5 s): eyes along the cards, a soft smile.
+    if (lt < 1.5) { P.look = [mixv(6, 16, prog(lt, .4, 1.4)), 12]; P.happy = lt > .7 && lt < 1.2 ? 1 : 0; P.mouth = [1, .2, 15]; P.blush = 1; }
+    fxHeartsAt(p, lt, lt > .7 && lt < 1.4 ? 1 : 0, 200, 40, 2, 120);
+    // The coral one: « ! », eyes wide.
+    markAt(p + 'mk', lt, 1.5, 2.0, 120, 10, -10);
+    if (lt > 1.5 && lt < 1.85) { P.look = [16, 10]; P.eye = 1.3; P.brow = [12, 0]; P.mouth = [-.3, .55, 12]; }
+    // He grabs it (1.85 s), holds it up before his face (2.2 to 2.75 s), frowning.
+    const [ox, oy] = toChar(PO_X, SLX[ODD], SL_Y);
+    const up = kf(lt, [[1.85, 0], [2.2, 1, 'out'], [2.9, 1], [3.25, 0, 'io']]);
+    const back = lt > 2.9;
+    const hx = mixv(ox, 300, up), hy = mixv(oy, 250, up);
+    const held = lt > 1.85 && lt < 3.25;
+    opa(p + 'hc', held ? 1 : 0);
+    tf(p + 'hc', `translate(${hx} ${hy - 40}) rotate(${mixv(-2, 8, up) + wob(lt, 2.2, 6, 2.6, 5)})`);
+    opa(p + 't' + ODD, lt < 1.88 ? 1 : 0);
+    opa(p + 't' + ODD + 'b', lt > 3.22 ? 1 : 0);
+    if (lt > 1.6 && lt < 3.4) { P.R = [hx, hy]; P.bR = 16; }
+    if (lt > 2.2 && lt < 2.6) { P.look = [10, 2]; P.brow = [2, -12]; P.mouth = [-.7, .15, 13]; P.tilt -= 6 * hump(lt, 2.2, 2.6); }
+    // The swap (2.6 s): a pop, the coral sleeve becomes a blue one.
+    bangAt(p + 'bg', lt, 2.6, hx, hy - 40, .4);
+    opa(p + 'hcR', lt < 2.62 ? 1 : 0); opa(p + 'hcB', lt >= 2.62 ? 1 : 0);
+    if (lt > 2.62 && lt < 2.9) { P.look = [10, 2]; P.happy = 1; P.mouth = [1, .3, 16]; }
+    if (back && lt < 3.4) { P.look = [16, 12]; P.mouth = [.6, .1, 14]; }
+    // Relief: everything matches.
+    if (lt > 3.4) { P.closed = 1; P.mouth = [1, .3, 17]; P.blush = 1; P.tilt -= 4; P.L = [mixv(128, 170, prog(lt, 3.4, 3.7)), mixv(410, 330, prog(lt, 3.4, 3.7))]; P.bL = 20; }
+    fxHeartsAt(p, lt, lt > 3.6 && lt < 5.1 ? 1 : 0, 200, 40, 3, 110);
+  },
+};
+
+// 2 · The one who keeps everything loose in a shoebox, on the left of the counter.
+const VR_X = 760, BOX = { x: 110, w: 380, h: 170 };
+const bTop = TT - BOX.h;
+const box = (p) => `<g transform="translate(${BOX.x + 30} ${bTop - 8}) rotate(-14)"><rect x="0" y="-60" width="${BOX.w - 40}" height="64" rx="10" fill="#D9A877" ${ln(INK, 6)}/><path d="M24 -36 H${BOX.w - 80}" ${ln('#B9875A', 7)}/></g>
+    ${[[-16, 210, 0], [12, 290, 1], [-6, 370, 2], [20, 440, 3], [4, 250, 4]].map(([r, x, k]) => `<g transform="translate(${x} ${bTop + 4}) rotate(${r})">${pCard(PASTEL[k + 1], PASTEL_D[k + 1], '', 78)}</g>`).join('')}
+    <rect x="${BOX.x}" y="${bTop}" width="${BOX.w}" height="${BOX.h + 8}" rx="12" fill="#E2B486" ${ln(INK, 6)}/>
+    <path d="M${BOX.x + 30} ${bTop + 40} H${BOX.x + BOX.w - 30}" ${ln('#C59464', 8)}/>
+    <path d="M${BOX.x + 120} ${bTop + 100} q30 -26 60 0 t60 0" fill="none" ${ln('#C59464', 8)}/>`;
+const FLY = [[1.35, -160, -130, -300], [1.7, -40, -250, 260], [2.05, -240, -60, -200], [2.4, 70, -200, 320], [2.75, -200, -230, -280]];
+const vrac = {
+  look: { shirt: C4, hair: 'curly' }, c: C4, cx: VR_X,
+  name: nm('Celui qui *range en vrac*'), line: ['Ses cartes&nbsp;? Toutes', 'dans *une boîte à chaussures*.'],
+  bub: ['Elle est quelque part&nbsp;!', 600, 610, 2.75, 3.4], bubTo: [150, 70],
+  table: (p) => `${box(p)}${FLY.map((_, i) => `<g id="${p}f${i}" opacity="0">${pCard(PASTEL[(i + 3) % 9], PASTEL_D[(i + 3) % 9], '', 74)}</g>`).join('')}`,
+  over: (p) => `<g id="${p}fd" opacity="0">${pCard(SUN, '#C98A2E', `<g transform="translate(0 -10)">${star4(0, -12, 16, WHITE)}</g>`, 70)}</g>${fxBang(p + 'bg', 8, 46, 96)}${fxMark(p + 'mk', '?')}`,
+  act: (p, lt, P) => {
+    // Hands in the box, digging: they alternate, the head goes down a little.
+    const [lx, ly] = toChar(VR_X, BOX.x + BOX.w * .42, bTop + 10), [rx, ry] = toChar(VR_X, BOX.x + BOX.w * .72, bTop + 10);
+    const dig = prog(lt, .7, 1.0) * (1 - prog(lt, 3.35, 3.55));
+    if (dig > 0) {
+      const a = Math.sin(lt * 11), b = Math.sin(lt * 11 + Math.PI);
+      P.L = [mixv(128, lx, dig), mixv(410, ly + 18 * a, dig)]; P.R = [mixv(272, rx, dig), mixv(410, ry + 18 * b, dig)]; P.bL = 14; P.bR = 14;
+      P.look = [-16, 16]; P.brow = [4, 10]; P.mouth = [-.2, .2, 12]; P.hy += 8 * dig; P.tilt += -5 * dig + Math.sin(lt * 5.5) * 2;
+    }
+    // Cards fly out of the box over his shoulders and land on the counter.
+    FLY.forEach(([t0, dx, top, rot], i) => {
+      const u = prog(lt, t0, t0 + .75), x0 = BOX.x + BOX.w * .6, y0 = bTop - 10;
+      opa(p + 'f' + i, u > 0 ? 1 : 0);
+      const x = x0 + dx * u, y = y0 + (TT - 50 - y0) * u + top * Math.sin(Math.PI * u);
+      const land = [12, 78, -10, 96, 4][i];
+      tf(p + 'f' + i, `translate(${x} ${y}) rotate(${u < 1 ? rot * u : land})`);
+    });
+    // « ? »: where is it?
+    markAt(p + 'mk', lt, 2.2, 2.8, 120, 10, -10);
+    // Found it (3.55 s): right hand up high with the card, star eyes, a little jump.
+    const up = kf(lt, [[3.5, 0], [3.85, 1, 'back']]);
+    opa(p + 'fd', lt > 3.5 ? 1 : 0);
+    if (lt > 3.5) {
+      P.R = [mixv(rx, 290, up), mixv(ry, 120, up)]; P.bR = 14; P.L = [128, 410];
+      P.stars = lt < 5 ? 1 : 0; P.mouth = [1, .55, 19]; P.blush = 1; P.y -= Math.max(0, Math.sin(Math.PI * prog(lt, 3.6, 4.0))) * 34;
+      tf(p + 'fd', `translate(${P.R[0]} ${P.R[1] - 62}) rotate(${-6 + wob(lt, 3.85, 8, 2.6, 4)})`);
+    }
+    bangAt(p + 'bg', lt, 3.8, 290, 40, .45);
+  },
+};
+
+// 3 · The price expert: three cards slide in front of him; a tag pops over each as he points.
+const EX_X = 300, EXC = [[600, 3, .4], [760, -3, .6], [920, 4, .8]], TAGS = [1.9, 2.4, 2.9];
+const tag = (id) => `<g id="${id}" opacity="0"><path d="M-62 -34 H40 L72 0 L40 34 H-62 Q-74 34 -74 22 V-22 Q-74 -34 -62 -34 Z" fill="${SUN}" ${ln(INK, 6)}/><circle cx="44" cy="0" r="8" fill="${DARK}"/>
+  <text x="-16" y="2" text-anchor="middle" dominant-baseline="central" font-family="Outfit" font-weight="800" font-size="52" fill="${DARK}">€</text></g>`;
+const expert = {
+  look: { shirt: C5, hair: 'spiky', glasses: GLASSES_SQUARE }, c: C5, cx: EX_X,
+  name: nm('*L’expert* des prix'), line: ['Montre-lui une carte&nbsp;:', 'il connaît *sa cote*.'],
+  bub: ['Je connais leurs cotes&nbsp;!', 600, 640, 3.5], bubTo: [210, 70],
+  table: (p) => `${EXC.map(([x, r], i) => `<g id="${p}c${i}" transform="translate(${x} ${TT - 80}) rotate(${r})">${pCard(PASTEL[i * 3 + 1], PASTEL_D[i * 3 + 1], '', 96)}</g>`).join('')}
+    ${EXC.map((_, i) => tag(p + 'tg' + i)).join('')}${EXC.map((_, i) => fxBang(p + 'tb' + i, 7, 40, 80)).join('')}`,
+  over: (p) => `${fxMark(p + 'mk', '!')}`,
+  act: (p, lt, P) => {
+    // The cards slide in one by one from the right.
+    EXC.forEach(([x, r, t0], i) => { const u = kf(lt, [[t0, 0], [t0 + .45, 1, 'back']]); tf(p + 'c' + i, `translate(${x + 500 * (1 - u)} ${TT - 80}) rotate(${r})`); });
+    if (lt < 1.2) { P.look = [16, 10]; P.mouth = [.8, .2, 15]; }
+    // He taps his temple, eyes closed, thinking (1.15 to 1.75 s), then « ! ».
+    const think = hump(lt, 1.1, 1.85);
+    if (think > 0) { P.L = [mixv(128, 96, think), mixv(410, 200, think)]; P.bL = 18; P.closed = 1; P.mouth = [.3, .05, 11]; P.tilt -= 6 * think; }
+    markAt(p + 'mk', lt, 1.6, 2.05, 110, 10, -10);
+    // He points at each card in turn: its tag pops over it.
+    let aim = null;
+    TAGS.forEach((t0, i) => {
+      const u = prog(lt, t0, t0 + .32), [X] = EXC[i];
+      opa(p + 'tg' + i, u > 0 ? 1 : 0);
+      tf(p + 'tg' + i, `translate(${X + 10} ${TT - 250 - 10 * i}) rotate(${[-6, 5, -4][i] + wob(lt, t0 + .3, 6, 2.4, 4)}) scale(${1.3 * EASE.back(u)})`);
+      bangAt(p + 'tb' + i, lt, t0 + .05, X + 10, TT - 250, .35);
+      if (lt > t0 - .25) aim = [X, t0];
+    });
+    if (aim && lt < 3.4) {
+      const [X, t0] = aim, [hx, hy] = toChar(EX_X, X - 30, TT - 170);
+      const reach = kf(lt - t0, [[-.25, .8], [0, 1.04, 'out'], [.2, 1, 'io']]);
+      P.R = [mixv(272, hx, reach), mixv(410, hy, reach)]; P.bR = 14;
+      P.look = [16, 4]; P.mouth = [1, .35, 17]; P.blush = 1; P.tilt += 4; P.brow = [6, 0];
+    }
+    // Proud: arms crossed-ish, chin up, eyes closed.
+    if (lt > 3.4) { P.closed = 1; P.mouth = [1, .25, 17]; P.tilt -= 6; P.hy -= 6; P.L = [190, 380]; P.R = [214, 372]; P.bL = 30; P.bR = 30; }
+  },
+};
+
+const info = collectorReel([pochettes, vrac, expert], {
+  kicker: 'LES TYPES DE COLLECTIONNEURS · LE RANGEMENT',
+  title: `Bien rangé<br><span style="color:${SUN}">ou en vrac&nbsp;?</span>`, titleSize: 130,
+  ghosts: [[300, 1650, 64, -8], [720, 1660, 64, 7], [64, 1770, 70, 8], [930, 1770, 80, -6]],
+});
+// The drifting ghost outlines leave before the closing lines come in, and stay under the counter.
+const ghostEls = [...document.querySelectorAll('.ghost')], baseRender = window.render;
+window.render = (t) => { baseRender(t); const g = 1 - prog(t, info.E0 - .9, info.E0 - .2); ghostEls.forEach((el) => { el.style.opacity = g; }); };
+window.render(0);
+</script></body></html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ choisis ton dieu égyptien</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Choisis ton combattant", Yu-Gi-Oh! edition (mon. 02/08/2027, 10:00): which Egyptian god? Copied from
+// combattant-illustrateurs-reel.html (27/07/2027): the preview, the roster with the P1 cursor, a beat on
+// the three together, the question, the end; three fighters, 3.6 s each.
+// The fighters are the three Divine-Beasts, in their French Speed Duel printing of the « Boîte
+// Bataille-Ville » (Speed Duel: Battle City Box, out in French on 26/11/2020): Slifer, le Dragon Céleste
+// SBCB-FR201, Obelisk, le Tourmenteur SBCB-FR202, Le Dragon Ailé de Râ SBCB-FR203, Rares Secrètes,
+// 1re Édition (Yugipedia, French set list donnees/pages/cde-yugipedia-sbcb-fr.json and card pages
+// cde-yugipedia-slifer/-obelisk/-ra.json, read on 22/12/2026; French names as printed). Scans: Yugipedia,
+// 686 x 1000 each, the same printing for the three (Ra's is the one of the zoom mystère of 09/03).
+// Facts, from the card pages and the printed texts: all three are DIVIN, Bête Divine/Effet, niveau 10,
+// three Tributes to Normal Summon; Obelisk has ATK 4000 and DEF 4000, Slifer and Ra have « ? »: Slifer
+// gains 1000 ATK and DEF per card in its controller's hand, Ra takes the ATK and DEF of the Life Points
+// paid for it (paraphrased, never quoted).
+// Ra was last shown on 07/06 (« Même carte, trois langues »), eight weeks earlier; Slifer and Obelisk in
+// no post between 05/07 and 30/08 (grep of PLANNING.md and the captions, 22/12/2026). Kuriboh's zoom
+// mystère, Yu-Gi-Oh! too, is on 04/08.
+// No price: the type shows no cote.
+// Music: see MUSIQUES.md and the captions JSON.
+window.PUB = '2027-08-02';
+const C = GAMES.yugioh[1];
+// [image, name, the card, line 1, line 2]
+const FIGHTERS = [
+  ['cde-slifer-sbcb-fr.png', 'Slifer, le Dragon Céleste', 'Bête Divine · SBCB-FR201', 'Le rouge.<br>ATK et DEF&nbsp;: «&nbsp;?&nbsp;»', 'Plus ta main est pleine, plus il frappe fort&nbsp;: 1&nbsp;000 ATK et DEF par carte.'],
+  ['cde-obelisk-sbcb-fr.png', 'Obelisk, le Tourmenteur', 'Bête Divine · SBCB-FR202', 'Le bleu.<br>4&nbsp;000 ATK, 4&nbsp;000 DEF.', 'Le seul des trois à avoir des points fixes, et ils sont énormes.'],
+  ['zm-ygo-ra-sbcb-fr203.png', 'Le Dragon Ailé de Râ', 'Bête Divine · SBCB-FR203', 'Le jaune.<br>ATK et DEF&nbsp;: «&nbsp;?&nbsp;»', 'Il prend autant d’ATK et de DEF que les LP que tu lui donnes.'],
+];
+const S0 = 1.4, D = 3.6, ALL = S0 + FIGHTERS.length * D + .1, ASK = ALL + 4.2, OUT = ASK + 3.4;
+const RATIO = 1000 / 686;
+// The roster: one row of three under the preview; it leaves with the beat on the three, before the end text.
+const RW = 240, RH = Math.round(RW * RATIO), RG = (940 - 3 * RW) / 2, RY = 1030;
+const RX = (i) => 70 + i * (RW + RG);
+const pcard = (img, x, y, w, r, z, attrs) => card(`assets/${img}`, x, y, w, r, z, { h: Math.round(w * RATIO), attrs });
+
+// The preview: the hovered artist's card in large, the name, the card, two facts.
+const preview = ([img, name, cardl, l1, l2], k) => {
+  // Each preview leaves .4 s before the next one comes in (its leave takes .35 s).
+  const s = S0 + k * D, o = s + D - .4;
+  return `${pcard(img, 70, 400, 380, -3, 3, A(s, o, -3))}
+  <div class="abs" style="left:500px;top:400px;width:540px" ${A(s + .12, o, 0, 'rise')}>
+    <div class="h" style="font-size:58px;line-height:1.04">${name.replace(', ', ',<br>').replace('Le Dragon Ailé', 'Le Dragon<br>Ailé')}</div>
+    <div class="ui" style="font-size:26px;margin-top:16px;color:${C}">${cardl}</div></div>
+  <div class="abs ui" style="left:500px;top:660px;width:540px;font-size:34px;line-height:1.25" ${A(s + .35, o, 0, 'rise')}>${l1}</div>
+  <div class="abs ui" style="left:500px;top:790px;width:530px;font-size:28px;line-height:1.3;color:rgba(245,242,251,.8)" ${A(s + .55, o, 0, 'rise')}>${l2}</div>`;
+};
+const roster = FIGHTERS.map(([img, name], i) => `${pcard(img, RX(i), RY, RW, 0, 2, A(.5 + i * .08, ALL - .1, 0))}
+  <div class="abs ui" style="left:${RX(i) - 30}px;top:${RY + RH + 24}px;width:${RW + 60}px;text-align:center;font-size:26px;line-height:1.15" ${A(.6 + i * .08, ALL - .1, 0, 'rise')}>${name.split(',')[0].replace('Le Dragon Ailé de Râ', 'Râ')}</div>`).join('');
+const cursor = FIGHTERS.map((_, k) => `<div class="abs" style="left:${RX(k) - 16}px;top:${RY - 16}px;width:${RW + 32}px;height:${RH + 32}px;border:9px solid ${C};border-radius:24px;z-index:1" ${A(S0 + k * D, S0 + (k + 1) * D - .05, 0, 'fade')}>
+  <div class="ui" style="position:absolute;left:-18px;top:-34px;background:${VIOLET};color:#fff;border:5px solid ${INK};border-radius:16px;padding:2px 14px;font-size:28px;box-shadow:6px 6px 0 ${SHADOW}">P1</div></div>`).join('');
+// The three together: the same set, the same rarity, the same level.
+const TW = 290, TX = (i) => 70 + i * (TW + 25);
+const trois = `${FIGHTERS.map(([img], i) => pcard(img, TX(i), 440, TW, [-4, 0, 4][i], 3 + i, A(ALL + i * .15, OUT, [-4, 0, 4][i]))).join('')}
+  <div class="abs lab" style="left:0;top:910px;width:1080px;text-align:center;font-size:28px;letter-spacing:7px;color:${C}" ${A(ALL + .6, ASK - .1, 0, 'rise')}>TROIS BÊTES DIVINES</div>
+  <div class="abs h" style="left:60px;right:60px;top:960px;text-align:center;font-size:58px;line-height:1.14" ${A(ALL + .8, ASK - .1, 0, 'rise')}>Niveau 10, attribut DIVIN,<br><span style="color:${C}">trois Sacrifices chacun.</span></div>`;
+
+// The ghost outlines sit in the empty band under the roster, and are gone before the end text.
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, OUT - .3, 0, 'fade')}>${ghosts([[110, 1600, 56, -8], [910, 1600, 56, 7]])}</div>
+  ${reelPath('M-20 1840 C160 1790 300 1890 520 1850 S860 1780 1100 1820')}
+  ${head('CHOISIS TON DIEU ÉGYPTIEN', 'yugioh', 'Les Bêtes Divines')}
+  <div class="abs h" style="left:70px;top:190px;width:940px;font-size:84px" ${A(.2, OUT, 0, 'rise')}>Ton dieu égyptien,<br><span style="color:${C}">c’est lequel&nbsp;?</span></div>
+  ${FIGHTERS.map(preview).join('')}
+  ${roster}${cursor}${trois}
+  ${st(120, 920, 840, 200, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:80px;color:${DARK}">Tu prends lequel&nbsp;?</div>`, { fill: C, r: -2, z: 6, attrs: A(ASK, OUT, -2) })}
+  <div class="abs mut" style="left:0;top:1160px;width:1080px;text-align:center;font-weight:600;font-size:40px" ${A(ASK + .5, OUT, 0, 'rise')}>Slifer, Obelisk ou Râ&nbsp;?</div>
+  <div class="abs" style="left:70px;right:70px;top:1660px;text-align:center;font-family:Exo;font-size:22px;line-height:1.35;color:rgba(255,255,255,.45)" ${A(.6, OUT, 0, 'fade')}>Cartes en version française, Speed Duel&nbsp;: Boîte Bataille-Ville (2020), Rares Secrètes, SBCB-FR201 à FR203. Source et images&nbsp;: Yugipedia, relevé le 22/12/2026. Yu-Gi-Oh!&nbsp;: ©&nbsp;Studio Dice/Shueisha, TV Tokyo, Konami.</div>
+  <div class="abs h" style="left:0;top:500px;width:1080px;text-align:center;font-size:88px" ${A(OUT + .2, null, 0, 'rise')}>Range ton dieu<br><span style="color:${C}">dans ta collection.</span></div>
+  <div ${A(OUT + .7, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, OUT + 3.6);
+</script></body></html>

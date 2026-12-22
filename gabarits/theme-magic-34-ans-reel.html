@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ Magic a 34 ans</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// Thème (type 16), Reel (thu. 05/08/2027, 10:00, slug theme-magic-34-ans): Magic: The Gathering a 34 ans,
+// Limited Edition Alpha released on 05/08/1993. Copied from theme-yugioh-28-ans-reel.html (04/02/2027):
+// an intro, five beats, the end.
+// Facts (read on 22/12/2026):
+// - Alpha: released 05/08/1993, 295 cards (Scryfall, set « lea »: released_at 1993-08-05, card_count 295,
+//   donnees/pages/sf-mg34-set-lea.json; Wikipedia, « Limited Edition (Magic: The Gathering) »: « Released:
+//   August 5, 1993; Size: 295 cards »). Print run « estimated » at about 2,600,000 cards (Wikipedia, same
+//   page): the Reel says « environ ». English only (no other language exists for lea on Scryfall). Designed
+//   by Richard Garfield, published by Wizards of the Coast (Wikipedia).
+// - Corners: Alpha's corner radius is about 2 mm, against 1 mm for every later tournament-legal set
+//   (Wikipedia, same page); visible on the two Scryfall scans (transparent corners), shown raw, unframed.
+// - Beta: released 04/10/1993 (Scryfall, set « leb »); Circle of Protection: Black and Volcanic Island were
+//   omitted from Alpha and added in Beta (Wikipedia, same page). Why they were omitted is told two ways
+//   (art not ready, or an error): the Reel says neither.
+// - Prices: Scryfall's « eur » field (Cardmarket), read on 22/12/2026 (donnees/pages/sf-mg34-*.json): Serra
+//   Angel Alpha (lea 39) 1001,94 EUR, Beta (leb 40) 342,90 EUR; Volcanic Island Beta (leb 287) 11908,87 EUR.
+//   The app's catalogue has no Alpha or Beta card (CatalogSet lea/leb hold 0 cards, 22/12/2026), so the
+//   prices are Scryfall's, said so on screen. TO CHECK AGAIN before 05/08/2027 (rafraichir of the post).
+// - Within three weeks of 05/08/2027 no other post shows these cards (PLANNING.md, legendes/, 22/12/2026);
+//   the Black Lotus, Lightning Bolt and Sol Ring of the earlier Alpha posts are left out on purpose.
+// Images: Scryfall PNG scans, 745 x 1040, English cards (Alpha and Beta exist only in English).
+// Music: Mixkit n° 763, from 31,75 s (see MUSIQUES.md).
+window.PUB = '2027-08-05';
+const C = GAMES.magic[1];
+const SERRA_A = 1001.94, SERRA_B = 342.90, VOLC = 11908.87, PDAY = '22/12/2026';
+const STEP = 4.2, T0 = 3.4;
+const IMG = { llanowar: 'assets/mg34-llanowar-lea.png', lord: 'assets/mg34-lord-atlantis-lea.png', serraA: 'assets/mg34-serra-lea.png',
+  serraB: 'assets/mg34-serra-leb.png', volc: 'assets/mg34-volcanic-leb.png', cop: 'assets/mg34-cop-black-leb.png' };
+const RATIO = 1040 / 745;
+// A scan shown raw: its own rounded corners stay visible (no frame), with the hard shadow following them.
+const raw = (img, x, y, w, r, z, attrs) => `<img class="abs" ${attrs} src="${img}" style="left:${x}px;top:${y}px;width:${w}px;height:${Math.round(w * RATIO)}px;transform:rotate(${r}deg);z-index:${z};filter:drop-shadow(14px 14px 0 ${SHADOW})">`;
+// A loupe on a scan's top-left corner, on a light ground so the corner's curve reads.
+const corner = (img, x, y, d, z, attrs) => { const W = 745 * z * d / 420;
+  return `<div class="abs" ${attrs} style="left:${x}px;top:${y}px;width:${d}px;height:${d}px;border-radius:50%;overflow:hidden;border:8px solid ${C};box-shadow:12px 12px 0 ${SHADOW};z-index:6;background:#F6F4FA">
+    <img src="${img}" style="position:absolute;max-width:none;width:${W}px;height:${W * RATIO}px;left:${d * .22}px;top:${d * .22}px"></div>`; };
+const tagP = (x, y, w, text, r, a, o, fill = C) => st(x, y, w, 120, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:62px;color:${DARK};white-space:nowrap">${text}</div>`, { fill, r, z: 7, attrs: A(a, o, r) });
+const lab = (x, y, w, text, a, o) => `<div class="abs lab" ${A(a, o, 0, 'rise')} style="left:${x}px;top:${y}px;width:${w}px;text-align:center;font-size:26px;letter-spacing:6px;color:${VSOFT};z-index:9">${text}</div>`;
+const pair = (a, o) => `${lab(150, 262, 320, 'ALPHA', a, o)}${lab(610, 262, 320, 'BETA', a + .15, o)}
+  ${raw(IMG.serraA, 160, 310, 300, -3, 3, A(a, o, -3))}${raw(IMG.serraB, 620, 310, 300, 3, 3, A(a + .15, o, 3))}`;
+const BEATS = [
+  { k: '05/08/1993 · ALPHA', t: 'La toute première<br>édition.', b: 'Le jeu de Richard Garfield, édité par<br>Wizards of the Coast. En anglais seulement.',
+    v: (a, o) => `${st(110, 380, 400, 280, `<div style="padding:40px 40px;color:${DARK}"><div class="h" style="font-size:120px;line-height:1">295</div><div class="ui" style="font-size:34px;margin-top:12px">cartes</div></div>`, { fill: C, r: -3, z: 4, attrs: A(a, o, -3) })}
+      ${st(570, 380, 400, 280, `<div style="padding:40px 40px"><div class="h" style="font-size:120px;line-height:1">2,6 M</div><div class="ui" style="font-size:34px;margin-top:12px">imprimées, environ</div></div>`, { r: 3, z: 4, attrs: A(a + .3, o, 3) })}` },
+  { k: 'LE SIGNE D’ALPHA', t: 'Des coins<br>plus ronds.', b: 'Environ 2&nbsp;mm d’arrondi sur Alpha,<br>1&nbsp;mm sur toutes les éditions<br>qui ont suivi.',
+    v: (a, o) => `${lab(100, 300, 380, 'ALPHA', a, o)}${lab(600, 300, 380, 'BETA', a + .15, o)}${corner(IMG.serraA, 100, 360, 380, 2.4, A(a, o, -3))}${corner(IMG.serraB, 600, 360, 380, 2.4, A(a + .15, o, 3))}
+      <div class="abs mut" ${A(a + .5, o, 0, 'fade')} style="left:0;top:790px;width:1080px;text-align:center;font-weight:600;font-size:26px">Le coin en haut à gauche de chaque Serra Angel, agrandi</div>` },
+  { k: `SA COTE · ${PDAY}`, t: 'Le même ange,<br>presque 3 fois plus cher.', b: 'Serra Angel, cartes anglaises.<br>Cotes Cardmarket relevées par Scryfall.',
+    v: (a, o) => `${pair(a, o)}${tagP(110, 770, 410, eur(SERRA_A).replace(' €', '&nbsp;€'), -3, a + .5, o)}${tagP(590, 770, 360, eur(SERRA_B).replace(' €', '&nbsp;€'), 3, a + .7, o, INK)}` },
+  { k: '04/10/1993 · BETA', t: 'Deux cartes<br>oubliées.', b: 'Volcanic Island et Circle of Protection:<br>Black manquaient à Alpha.<br>Beta les ajoute deux mois plus tard.',
+    v: (a, o) => `${raw(IMG.volc, 160, 300, 330, -4, 3, A(a, o, -4))}${raw(IMG.cop, 590, 300, 330, 4, 3, A(a + .25, o, 4))}` },
+  { k: `SA COTE · ${PDAY}`, t: `Volcanic Island,<br>${eur(VOLC).replace(' €', '&nbsp;€')}.`, b: 'Dans Beta, sa toute première édition.<br>Cote Cardmarket relevée par Scryfall,<br>carte anglaise.',
+    v: (a, o) => `${raw(IMG.volc, 345, 290, 390, -3, 3, A(a, o, -3))}` },
+];
+const beat = (e, i) => {
+  const at = T0 + i * STEP, out = i === BEATS.length - 1 ? END - .3 : at + STEP - .3;
+  return `${e.v(at, out)}
+  <div class="abs lab" ${A(at, out, 0, 'rise')} style="left:0;top:930px;width:1080px;text-align:center;font-size:28px;letter-spacing:7px;color:${C}">${e.k}</div>
+  <div class="abs h" ${A(at + .2, out, 0, 'rise')} style="left:0;top:985px;width:1080px;text-align:center;font-size:80px;line-height:1.08">${e.t}</div>
+  <div class="abs mut" ${A(at + .8, out, 0, 'rise')} style="left:60px;right:60px;top:1210px;text-align:center;font-weight:600;font-size:40px;line-height:1.35">${e.b}</div>`;
+};
+const END = T0 + BEATS.length * STEP + 1.2;
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[930, 1450, 80, 6], [70, 1470, 80, -8]])}</div>
+  ${reelPath('M-20 1840 C160 1800 300 1890 520 1850 S860 1790 1100 1830')}
+  <div class="abs" ${A(.2, END - .3, 0, 'rise')} style="left:70px;top:130px;display:flex;align-items:center;gap:22px">${emblemDisc('magic', 84)}<div><div class="lab" style="font-size:26px;letter-spacing:6px;color:${C}">MAGIC: THE GATHERING</div><div class="lab" style="font-size:24px;letter-spacing:5px;color:${VSOFT};margin-top:6px">34 ANS · 05/08/1993 – 05/08/2027</div></div></div>
+  ${raw(IMG.llanowar, 70, 380, 320, -7, 3, A(.4, T0 - .3, -7))}${raw(IMG.serraA, 380, 330, 320, 0, 4, A(.5, T0 - .3, 0))}${raw(IMG.lord, 690, 380, 320, 7, 5, A(.6, T0 - .3, 7))}
+  <div class="abs h" ${A(.9, T0 - .3, 0, 'rise')} style="left:0;top:1010px;width:1080px;text-align:center;font-size:96px;line-height:1.08">Il y a 34 ans,<br><span style="color:${C}">sortait Alpha.</span></div>
+  <div class="abs mut" ${A(1.5, T0 - .3, 0, 'rise')} style="left:0;top:1260px;width:1080px;text-align:center;font-weight:600;font-size:40px">Le tout premier Magic, le 05/08/1993.</div>
+  ${BEATS.map(beat).join('')}
+  <div class="abs" ${A(.3, END - .3, 0, 'fade')} style="left:70px;right:70px;top:1590px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.45)">Sources&nbsp;: Wikipedia (Limited Edition, Magic) et Scryfall, relevés le ${PDAY}&nbsp;; cotes Cardmarket via Scryfall le ${PDAY}, cartes anglaises (pas des ventes). Images&nbsp;: Scryfall. Magic: The Gathering&nbsp;: ©&nbsp;Wizards of the Coast.</div>
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:470px;width:1080px;text-align:center;font-size:88px">Et toi, ta toute<br><span style="color:${C}">première carte Magic&nbsp;?</span></div>
+  <div ${A(END + .5, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, END + 3.6);
+</script></body></html>

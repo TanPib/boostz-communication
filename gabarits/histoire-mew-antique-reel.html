@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ histoire du Mew antique</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// L'histoire d'une carte (type 22), Reel (fri. 06/08/2027, 18:00, slug histoire-mew-antique): the Ancient Mew,
+// the movie promo whose text is written in an unknown script. Copied from histoire-jcc-wow-reel.html (29/07/2027:
+// one beat per date, a card, a headline, a line), with a magnifier on the scan for the script and the typo.
+// Facts (read on 22/12/2026):
+//  - Japan: given in the pamphlet of the second film (« Maboroshi no Pokémon Lugia Bakutan », « Pokémon 2 : Le
+//    pouvoir est en toi » in France), sold in participating cinemas from 17/07/1999 while stocks lasted
+//    (Bulbapedia, « Ancient Mew (The Power of One promo) », as quoted by the search results: Bulbapedia answers 403
+//    to our page workflow).
+//  - USA: « for the first week of the film's release, buying a ticket to Pokémon the Movie 2000 » gave the card,
+//    July 2000 (Den of Geek, 04/11/2024, donnees/pages/dog-ancient-mew.html). The same article: the text « is
+//    rendered in an inscrutable alphabet (which in reality is a combination of Germanic runes and Mayan glyphs) »;
+//    Bulbapedia: runes (Futhark) for the text, Mayan glyphs on the artwork.
+//  - CoroCoro published the card's lexicon in its September 1999 issue (Bulbapedia).
+//  - Decoded: 30 HP, one attack « Psyche », 40 damage (TCGplayer's card data for product 108589: « HP 30 »,
+//    « [PP] Psyche (40) »; the glyphs « 30 » and « 40 » are visible on the scan).
+//  - The first print (« Ancient Mew I ») misspells Nintendo as « Nintedo » in the copyright line; corrected later
+//    (Bulbapedia; Den of Geek: « a major spelling error … corrected in later printings »). The Japanese scan used
+//    here (TCGplayer, product 482427) prints « Nintedo »: read on the scan, shown under a magnifier.
+//  - Price: TCGplayer market price of the English card (tcgcsv, group 2374, product 108589, Holofoil), 122.04 USD
+//    on 21/12/2026, converted at the ECB rate of 21/12/2026 (0.93397): 113.98 EUR. The BoostZ catalogue has no
+//    Ancient Mew (22/12/2026). The Japanese product's price is not quoted: TCGplayer does not say which print it is.
+//    TO CHECK AGAIN before 06/08/2027 (rafraichir of the post).
+// Images: TCGplayer product photos (the English card and the Japanese « Nintedo » print).
+// Music: Mixkit n° 104 (see MUSIQUES.md).
+window.PUB = '2027-08-06';
+const C = GAMES.pokemon[1];
+const USD = 122.04, PDAY = '2026-12-21';
+const [rateDay, RATE] = tauxDu(PDAY);
+const EURO = Math.round(USD * RATE * 100) / 100;
+const frDay = (d) => d.split('-').reverse().join('/');
+const STEP = 4.2, T0 = 3.4;
+const IMG = { en: 'assets/hma-ancient-mew-en2.jpg', jp: 'assets/hma-ancient-mew-jp.jpg' };
+const RATIO = 1000 / 712;
+const pc = (img, x, y, w, r, z, attrs) => card(img, x, y, w, r, z, { h: Math.round(w * RATIO), attrs });
+// A magnifier on (fx, fy) of a scan, z times larger than a card w px wide.
+const loupe = (img, fx, fy, z, x, y, d, attrs) => { const W = 420 * z;
+  return `<div class="abs" ${attrs} style="left:${x}px;top:${y}px;width:${d}px;height:${d}px;border-radius:50%;overflow:hidden;border:9px solid ${C};box-shadow:14px 14px 0 ${SHADOW};z-index:6;background:#000">
+    <img src="${img}" style="position:absolute;max-width:none;width:${W}px;height:${W * RATIO}px;left:${d / 2 - fx * W}px;top:${d / 2 - fy * W * RATIO}px"></div>`; };
+// A wide magnifier for a line of text.
+const bar = (img, fx, fy, z, x, y, w, h, attrs) => { const W = 420 * z;
+  return `<div class="abs" ${attrs} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:28px;overflow:hidden;border:9px solid ${C};box-shadow:14px 14px 0 ${SHADOW};z-index:6;background:#000">
+    <img src="${img}" style="position:absolute;max-width:none;width:${W}px;height:${W * RATIO}px;left:${w / 2 - fx * W}px;top:${h / 2 - fy * W * RATIO}px"></div>`; };
+const ring = (x, y, w, fx, fy, r, a, o) => `<svg class="abs" ${A(a, o, 0, 'fade')} width="1080" height="1920" style="left:0;top:0;z-index:5;overflow:visible"><circle cx="${x + 8 + fx * (w - 16)}" cy="${y + 8 + fy * (w * RATIO - 16)}" r="${r}" fill="none" stroke="${C}" stroke-width="8"/></svg>`;
+const lab = (x, y, w, text, a, o) => `<div class="abs lab" ${A(a, o, 0, 'rise')} style="left:${x}px;top:${y}px;width:${w}px;text-align:center;font-size:24px;line-height:1.35;letter-spacing:4px;color:${VSOFT};z-index:9">${text}</div>`;
+const BEATS = [
+  { k: '17/07/1999 · JAPON', t: 'Offerte<br>au cinéma.', b: 'Glissée dans le livret du deuxième film,<br>«&nbsp;Le pouvoir est en toi&nbsp;» en France,<br>vendu dans les cinémas japonais.',
+    v: (a, o) => pc(IMG.jp, 360, 290, 360, -3, 3, A(a, o, -3)) },
+  { k: 'JUILLET 2000 · ÉTATS-UNIS', t: 'Avec ta place<br>de cinéma.', b: 'La première semaine du film,<br>chaque billet donnait<br>la carte, en anglais.',
+    v: (a, o) => pc(IMG.en, 360, 290, 360, 3, 3, A(a, o, 3)) },
+  { k: 'UNE ÉCRITURE INCONNUE', t: 'Des runes<br>et des glyphes.', b: 'Son texte est écrit en runes<br>germaniques, son illustration porte<br>des glyphes mayas.',
+    v: (a, o) => `${pc(IMG.jp, 110, 300, 400, -2, 3, A(a, o, -2))}${ring(110, 300, 400, .5, .79, 70, a + .4, o)}${loupe(IMG.jp, .5, .79, 2.1, 560, 360, 420, A(a + .5, o, 0, 'rise'))}` },
+  { k: 'SEPTEMBRE 1999 · COROCORO', t: 'La clé du code.', b: 'Le magazine japonais publie l’alphabet.<br>Déchiffrée&nbsp;: 30 PV et une attaque,<br>«&nbsp;Psyche&nbsp;», 40 dégâts.',
+    v: (a, o) => `${pc(IMG.jp, 110, 300, 400, -2, 3, A(a, o, -2))}${ring(110, 300, 400, .68, .62, 70, a + .4, o)}${loupe(IMG.jp, .68, .62, 1.9, 560, 360, 420, A(a + .5, o, 0, 'rise'))}` },
+  { k: 'LA PREMIÈRE IMPRESSION', t: '«&nbsp;Nintedo&nbsp;».', b: 'Sur la toute première version,<br>Nintendo est mal écrit en bas de la carte.<br>L’erreur est corrigée ensuite.',
+    v: (a, o) => `${pc(IMG.jp, 110, 300, 400, -2, 3, A(a, o, -2))}${ring(110, 300, 400, .45, .975, 50, a + .4, o)}${bar(IMG.jp, .45, .968, 3.2, 545, 470, 470, 190, A(a + .5, o, 0, 'rise'))}
+      ${lab(545, 690, 470, 'VERSION JAPONAISE', a + .7, o)}` },
+  { k: `SA COTE · ${frDay(PDAY)}`, t: `Le Mew antique,<br>${eur(EURO).replace(' €', '&nbsp;€')}.`, b: `${usd(USD).replace(' $', '&nbsp;$')} convertis au taux BCE du ${frDay(rateDay)}.<br>Prix du marché TCGplayer,<br>carte anglaise.`,
+    v: (a, o) => pc(IMG.en, 340, 290, 400, -3, 3, A(a, o, -3)) },
+];
+const beat = (e, i) => {
+  const at = T0 + i * STEP, out = i === BEATS.length - 1 ? END - .3 : at + STEP - .3;
+  return `${e.v(at, out)}
+  <div class="abs lab" ${A(at, out, 0, 'rise')} style="left:0;top:930px;width:1080px;text-align:center;font-size:28px;letter-spacing:7px;color:${C}">${e.k}</div>
+  <div class="abs h" ${A(at + .2, out, 0, 'rise')} style="left:0;top:985px;width:1080px;text-align:center;font-size:84px;line-height:1.08">${e.t}</div>
+  <div class="abs mut" ${A(at + .8, out, 0, 'rise')} style="left:60px;right:60px;top:1210px;text-align:center;font-weight:600;font-size:40px;line-height:1.35">${e.b}</div>`;
+};
+const END = T0 + BEATS.length * STEP + 1.2;
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[930, 1450, 80, 6], [70, 1470, 80, -8]])}</div>
+  ${reelPath('M-20 1840 C160 1800 300 1890 520 1850 S860 1790 1100 1830')}
+  <div class="abs" ${A(.2, END - .3, 0, 'rise')} style="left:70px;top:130px;display:flex;align-items:center;gap:22px">${emblemDisc('pokemon', 84)}<div><div class="lab" style="font-size:26px;letter-spacing:6px;color:${C}">POKÉMON</div><div class="lab" style="font-size:24px;letter-spacing:5px;color:${VSOFT};margin-top:6px">L’HISTOIRE D’UNE CARTE</div></div></div>
+  ${pc(IMG.en, 120, 330, 380, -6, 3, A(.4, T0 - .3, -6))}${pc(IMG.jp, 580, 330, 380, 6, 4, A(.55, T0 - .3, 6))}
+  <div class="abs h" ${A(.9, T0 - .3, 0, 'rise')} style="left:0;top:980px;width:1080px;text-align:center;font-size:100px;line-height:1.08">Le Mew<br><span style="color:${C}">antique.</span></div>
+  <div class="abs mut" ${A(1.5, T0 - .3, 0, 'rise')} style="left:0;top:1230px;width:1080px;text-align:center;font-weight:600;font-size:40px">La carte que personne ne savait lire.</div>
+  ${BEATS.map(beat).join('')}
+  <div class="abs" ${A(.3, END - .3, 0, 'fade')} style="left:70px;right:70px;top:1590px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.45)">Sources&nbsp;: Bulbapedia («&nbsp;Ancient Mew&nbsp;»), Den of Geek (04/11/2024), fiche et prix du marché TCGplayer (${frDay(PDAY)}), relevés le 22/12/2026. Images&nbsp;: TCGplayer. Pokémon&nbsp;: ©&nbsp;Pokémon / Nintendo / Creatures / GAME FREAK.</div>
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:470px;width:1080px;text-align:center;font-size:88px">Et toi, tu l’as eue<br><span style="color:${C}">au cinéma&nbsp;?</span></div>
+  <div ${A(END + .5, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, END + 3.6);
+</script></body></html>

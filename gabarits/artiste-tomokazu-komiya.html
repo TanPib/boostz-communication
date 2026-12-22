@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ zoom Tomokazu Komiya</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// "Zoom sur un artiste", Pokémon, sun. 01/08/2027 (18:00): Tomokazu Komiya (copied from
+// artiste-ken-sugimori.html, 15/02/2027, the last Pokémon spotlight). Facts checked on 22/12/2026:
+//  - Credits: TCGdex, cards whose illustrator is « Tomokazu Komiya » (donnees/pages/atk-tcgdex-komiya-en
+//    .json and -fr.json, 22/12/2026): 280 English entries, 255 without the digital TCG Pocket sets (A1 to
+//    B1a, P-A): « plus de 250 cartes ». His first English set in that list is Neo Genesis (neo1, 2000).
+//    Every scan shown reads « Illus. Tomokazu Komiya ».
+//  - Bleeding Cool, « Pokémon TCG Artist Spotlight: Tomokazu Komiya » (vintage, classic and modern parts,
+//    read through search results on 22/12/2026): his first credits are in Neo Genesis, where his Slowpoke
+//    stands out; Double Gust and Moo-Moo Milk show Pokémon in creative ways; the Slowpoke line returns in
+//    the Light and Dark cards of Neo Destiny; the Galarian Slowking V alternate art of Chilling Reign
+//    (2021) is one of his best-known cards.
+//  - Bulbapedia, « Tomokazu Komiya » (through search results, the page itself answers 403 to our
+//    workflow): exaggerated proportions, especially around the eyes and face, colour and brushwork that
+//    change with the mood of the card. Paraphrased on slide 2, never quoted.
+// Prices: our own Cotes record (donnees/cotes/pokemon/2026-12-16.json, Cardmarket via TCGdex): the
+// average of the sales of the last 30 days (avg30), all languages; the app's CardPrice has no row for
+// these cards (the catalogue holds 155 Pokémon cards). Left out: Celebi XY187, whose figures do not hang
+// together (avg30 77,29 EUR under a cheapest listing of 109,90 EUR), and the Neo Genesis Politoed, which
+// TCGdex prices like another card. To check again on 31/07/2027 (rafraichir in the captions JSON).
+// Scans: TCGdex (French cards, 600 x 825), pokemontcg.io for Évoli et Ronflex GX (English, 734 x 1024:
+// TCGdex has no image of SM169). No portrait: the Wikimedia Commons search was refused (HTTP 429) on
+// 22/12/2026 and the English Wikipedia has no article on him; none is shown.
+window.PUB = '2027-08-01';
+const G = 'pokemon', GC = GAMES[G][1], SUB = 'Zoom sur un artiste';
+const IMG = {
+  ramoloss: 'assets/atk-ramoloss-neo1-73.png', rafale: 'assets/atk-double-rafale-neo1-100.png', lait: 'assets/atk-lait-meumeu-neo1-101.png',
+  marche: 'assets/atk-marche-neo1-102.png', flagadoss: 'assets/atk-flagadoss-lumineux-neo4-51.png', roigadaO: 'assets/atk-roigada-obscur-neo4-20.png',
+  roigada: 'assets/atk-roigada-galar-swsh6-179.png', soporifik: 'assets/atk-soporifik-sv01-210.png', frigodo: 'assets/atk-frigodo-sv02-208.png',
+  cryodo: 'assets/atk-cryodo-sv02-209.png', glaivodo: 'assets/atk-glaivodo-sv02-210.png', evoli: 'assets/atk-evoli-ronflex-sm169.png',
+};
+const CRED = 'Scans&nbsp;: TCGdex (cartes françaises). Pokémon ©&nbsp;Nintendo / Creatures / GAME&nbsp;FREAK.';
+const ccard = (img, x, y, w, r, z) => card(img, x, y, w, r, z, { h: Math.round(w * 1.375) });
+// One row of the price slide: the card, its name and set, then its 30-day Cardmarket average.
+const row = (y, img, name, set, v) => `${ccard(img, 90, y, 140, -3, 3)}
+  <div class="abs" style="left:280px;top:${y + 4}px;width:730px">
+    <div class="ui" style="font-size:36px;white-space:nowrap">${name}</div><div class="mut" style="font-weight:600;font-size:24px;margin-top:2px;white-space:nowrap">${set}</div>
+    <div style="display:flex;align-items:center;gap:22px;margin-top:10px"><span class="h" style="font-size:46px;color:${GC};min-width:230px;white-space:nowrap">${eur(v)}</span><div style="white-space:nowrap"><div class="ui" style="font-size:24px;line-height:1.15">moyenne sur 30 jours</div><div class="mut" style="font-size:20px;font-weight:600;line-height:1.2">Cardmarket, toutes langues</div></div></div></div>`;
+const lbl = (x, w, y, t) => `<div class="abs mut" style="left:${x}px;width:${w}px;top:${y}px;font-weight:600;font-size:24px;text-align:center;line-height:1.25">${t}</div>`;
+carousel([
+  ['1-couverture', `${ghosts([[80, 1010, 70, -6], [930, 1010, 70, 8]])}${track(0, 1180, .4)}${head('ZOOM SUR UN ARTISTE', G, 'Tomokazu Komiya')}
+    ${ccard(IMG.soporifik, 100, 230, 290, -9, 2)}${ccard(IMG.glaivodo, 690, 230, 290, 9, 2)}${ccard(IMG.roigada, 380, 190, 320, 0, 3)}
+    <div class="abs h" style="left:0;top:700px;width:1080px;text-align:center;font-size:72px;white-space:nowrap">Tomokazu Komiya,<br><span style="color:${GC}">l’art des Pokémon étranges.</span></div>
+    <div class="abs mut" style="left:0;top:920px;width:1080px;text-align:center;font-weight:600;font-size:34px">Plus de 250 cartes, et aucune comme les autres.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ['2-qui', `${ghosts([[930, 1010, 66, 8]])}${track(1, 1190, .3)}${head('QUI EST-CE ?', G, SUB)}
+    <div class="abs h" style="left:70px;top:186px;font-size:76px">Un Ramoloss<br><span style="color:${GC}">pour commencer.</span></div>
+    ${ccard(IMG.ramoloss, 680, 180, 300, 4, 3)}
+    <div class="abs mut" style="left:630px;width:400px;top:610px;font-weight:600;font-size:24px;text-align:center">Ramoloss, Neo Genesis, 73/111</div>
+    <div class="abs ui" style="left:70px;width:560px;top:400px;font-size:33px;line-height:1.4">Ses premières cartes en anglais sortent avec Neo Genesis, en 2000. Son Ramoloss tranche déjà avec le reste du jeu.</div>
+    ${st(70, 700, 940, 250, `<div style="padding:34px 46px;color:${DARK}"><div class="lab" style="font-size:22px;letter-spacing:3px">SON STYLE</div><div class="ui" style="font-size:33px;line-height:1.35;margin-top:14px">Des proportions exagérées, surtout les yeux et le visage, et des couleurs qui changent avec l’ambiance de chaque carte.</div></div>`, { fill: GC, r: -1.5, z: 3 })}
+    ${src('Sources&nbsp;: Bleeding Cool, «&nbsp;Pokémon TCG Artist Spotlight: Tomokazu Komiya&nbsp;» ; Bulbapedia, «&nbsp;Tomokazu Komiya&nbsp;» ; crédits des cartes d’après TCGdex, relevés le 22/12/2026 (255 cartes physiques, hors TCG Pocket). ' + CRED)}`],
+  ['3-dresseurs', `${track(2, 1200, .15)}${head('LES DRESSEURS AUSSI', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:84px">Même les objets<br><span style="color:${GC}">ont du caractère.</span></div>
+    ${ccard(IMG.rafale, 80, 430, 290, -4, 3)}${ccard(IMG.lait, 395, 410, 290, 0, 4)}${ccard(IMG.marche, 710, 430, 290, 4, 3)}
+    ${lbl(40, 360, 860, 'Double rafale<br>100/111')}${lbl(360, 360, 860, 'Lait Meumeu<br>101/111')}${lbl(680, 360, 860, 'La marche des Pokémon<br>102/111')}
+    <div class="abs ui" style="left:70px;right:70px;top:970px;font-size:35px;line-height:1.35;text-align:center">Trois cartes Dresseur de Neo Genesis,<br>où les Pokémon jouent la scène.</div>
+    ${src('Cartes Dresseur de Neo Genesis (2000), 1<sup>re</sup> édition française. ' + CRED)}`],
+  ['4-famille', `${track(3, 1205, .15)}${head('SON FIL ROUGE', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:84px">La famille Ramoloss,<br><span style="color:${GC}">encore et encore.</span></div>
+    ${ccard(IMG.flagadoss, 80, 430, 290, -4, 3)}${ccard(IMG.roigadaO, 395, 410, 290, 0, 4)}${ccard(IMG.roigada, 710, 430, 290, 4, 3)}
+    ${lbl(40, 360, 860, 'Flagadoss lumineux<br>Neo Destiny, 51/105')}${lbl(360, 360, 860, 'Roigada obscur<br>Neo Destiny, 20/105')}${lbl(680, 360, 860, 'Roigada de Galar V<br>Règne de Glace, 179/198')}
+    <div class="abs ui" style="left:70px;right:70px;top:970px;font-size:35px;line-height:1.35;text-align:center">De Neo Destiny (2002) à Règne de Glace (2021),<br>il revient souvent à Ramoloss.</div>
+    ${src('Neo Destiny&nbsp;: cartes françaises, sortie anglaise en 2002. Règne de Glace (2021)&nbsp;: l’illustration alternative 179/198, citée par Bleeding Cool parmi ses cartes les plus connues. ' + CRED)}`],
+  ['5-cote', `${track(4, 1215, .1)}${head('LEUR COTE', G, SUB)}
+    <div class="abs h" style="left:70px;top:160px;font-size:76px">Ses cartes,<br><span style="color:${GC}">à quel prix&nbsp;?</span></div>
+    ${row(360, IMG.evoli, 'Évoli et Ronflex GX', 'Promo SM169, image anglaise', 208.25)}
+    ${row(565, IMG.roigada, 'Roigada de Galar V', 'Règne de Glace, 179/198', 103.83)}
+    ${row(770, IMG.soporifik, 'Soporifik', 'Écarlate et Violet, 210/198', 48.40)}
+    ${row(975, IMG.glaivodo, 'Glaivodo', 'Évolutions à Paldea, 210/193', 16.63)}
+    ${src('Cotes&nbsp;: moyenne des ventes Cardmarket sur 30&nbsp;jours, toutes langues et tous états, relevé BoostZ du 16/12/2026 (via TCGdex). Scans&nbsp;: TCGdex (cartes françaises) et pokemontcg.io (Évoli et Ronflex GX, carte anglaise). Pokémon ©&nbsp;Nintendo / Creatures / GAME&nbsp;FREAK.')}`],
+  ['6-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(5, 1200, .6)}${head('SUR BOOSTZ', G, SUB)}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:96px">Tu as une carte<br><span style="color:${GC}">de Tomokazu Komiya&nbsp;?</span></div>
+    ${back(G, 330, 470, 180, -8, 2)}${back(G, 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ erreurs sans encre</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// Erreurs d'impression (type 20), sat. 31/07/2027, 10:00, copied from erreurs-sans-foil-reel.html
+// (08/05/2027): the error at frame 0 (stamped ERREUR, ringed), then one scene per card, the misprint
+// next to a normal print. Planned subject: « les cartes sans texte ou sans encre noire, les 8 ». No
+// credited photo of a card missing its black ink alone, nor of such a card from another game, was found
+// on 22/12/2026 (searches: PSA, PriceCharting, Elite Fourum; eBay listings only, which we do not use
+// without the seller's consent). The closest honest variant: four Pokémon cards that left the factory
+// with missing ink, from one colour to all of it, each photographed and certified by CGC. No public
+// sale of any of the four was found: no price on screen. Facts read on 22/12/2026 in the CGC Cards Error
+// Guide (cgccards.com/news/article/9851, donnees/pages/dp-cgc-error-guide.html), paraphrased:
+// - « How Trading Cards Are Printed »: offset presses print four colours, cyan, magenta, yellow and black,
+//   one plate per colour.
+// - « Texture Layer Only »: a Zamazenta V of Crown Zenith's Galarian Gallery (GG54/GG70), CGC 10, only the
+//   texture layer, none of the four inks; as of July 2025 seen only on Galarian Gallery cards, about 100;
+//   CGC thinks they are more likely test or press-check sheets cut and packed by mistake.
+// - « Missing Print Layer / Layers »: a Rebel Clash Ninetales (025/192, French Feunard of Clash des
+//   Rebelles), CGC 8.5, missing the yellow layer, and a 2020 Metal Energy (unnumbered), CGC 9, missing the
+//   red and yellow layers (the photo shows its back: a grey Poké Ball, a pale logo). Sun-faded cards look
+//   alike but lose their UV reaction; these errors keep it.
+// - « Blank Back »: a Surging Sparks Helioptile (154/191, French Galvaran of Étincelles Déferlantes), CGC 9,
+//   no back at all; backs are usually printed first, a plain sheet went through.
+// Photos: CGC's (330 x 558, the only size CGC serves). Normal prints: TCGdex (French Feunard) and
+// pokemontcg.io (English Zamazenta V GG54: TCGdex has no image of it); the normal back is the one of CGC's
+// Zamazenta slab. Not used: CGC's Greedent V (already in the double-printing Reel of 30/04).
+window.PUB = '2027-07-31';
+const C = SUN;
+const T0 = 4.2, STEP = 5.6;
+const RED = '#F2545B', GREEN = '#5FD3A3';
+const IMG = {
+  zama: ['assets/etm-cgc-zamazenta.jpg', 330, 558], zamaN: ['assets/etm-n-zamazenta-gg54-en.png', 734, 1024], dosN: ['assets/etm-cgc-zamazenta-dos.jpg', 330, 558],
+  feu: ['assets/etm-cgc-ninetales.jpg', 330, 558], feuN: ['assets/etm-n-feunard-25-fr.png', 600, 825],
+  metal: ['assets/etm-cgc-metal.jpg', 330, 558], helio: ['assets/etm-cgc-helioptile.jpg', 330, 558], helioR: ['assets/etm-cgc-helioptile-dos.jpg', 330, 558],
+};
+const ringMark = (cx, cy, rx, ry, color, attrs = '') => `<svg ${attrs} class="abs" width="${2 * rx + 60}" height="${2 * ry + 60}" style="left:${cx - rx - 30}px;top:${cy - ry - 30}px;overflow:visible;z-index:7;filter:drop-shadow(5px 5px 0 ${SHADOW})">${[[INK, 13], [color, 7]].map(([c, w]) => `<ellipse cx="${rx + 30}" cy="${ry + 30}" rx="${rx}" ry="${ry}" fill="none" stroke="${c}" stroke-width="${w}"/>`).join('')}</svg>`;
+// A photo (slab or card), unrotated, w px wide, optionally cropped to [x0, y0, x1, y1] (fractions).
+const photo2 = ([img, W, H], x, y, w, attrs = '', crop = [0, 0, 1, 1], border = INK) => {
+  const [x0, y0, x1, y1] = crop, iw = w / (x1 - x0), ih = iw * H / W, h = Math.round((y1 - y0) * ih);
+  return `<div ${attrs} class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;overflow:hidden;border:7px solid ${border};border-radius:22px;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box">
+    <img src="${img}" style="position:absolute;max-width:none;width:${iw}px;height:${ih}px;left:${-x0 * iw}px;top:${-y0 * ih}px"></div>`;
+};
+const hOf = ([, W, H], w, crop = [0, 0, 1, 1]) => Math.round((crop[3] - crop[1]) * (w / (crop[2] - crop[0])) * H / W);
+// A ring on a point of a photo, in fractions of its (cropped) frame.
+const ringOn = (x, y, w, h, fx, fy, frx, fry, color, attrs) => ringMark(x + 7 + fx * w, y + 7 + fy * h, frx * w, fry * h, color, attrs);
+// The opening (also the hook, accroche.html#erreurssansencre): the Zamazenta V with no ink, ringed, stamped.
+const OPW = 440, OPH = hOf(IMG.zama, OPW);
+const opening = (a) => `${photo2(IMG.zama, 90, 600, OPW, a(0, 'stick'))}
+  ${ringOn(90, 600, OPW, OPH, .5, .62, .4, .3, RED, a(1.1, 'fade'))}
+  ${st(570, 640, 400, 126, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:80px;letter-spacing:6px;color:${INK}">ERREUR</div>`, { fill: RED, r: -6, z: 8, attrs: a(.9, 'stick', -6) })}
+  <div class="abs ui" ${a(1.3, 'rise')} style="left:592px;top:830px;width:430px;font-size:40px;line-height:1.25;color:${INK}">Une vraie carte…</div>
+  <div class="abs ui" ${a(1.6, 'rise')} style="left:592px;top:910px;width:430px;font-size:44px;line-height:1.2;color:${C}">…sans une goutte d’encre&nbsp;!</div>
+  ${card(IMG.zamaN[0], 700, 1080, 200, 5, 3, { h: 279, attrs: a(1.9, 'rise', 5) })}
+  <div class="abs" ${a(2.1, 'rise')} style="left:592px;top:1390px;width:430px;text-align:center;font-family:Exo;font-size:24px;color:rgba(255,255,255,.6)">La carte normale</div>`;
+// A scene: the misprint photo on the left, the normal print (or a second photo) on the right, a title.
+const SCENES = [
+  { m: IMG.zama, mw: 540, nx: 680, nw: 290, ring: [.5, .62, .4, .3], n: [IMG.zamaN], nl: 'La carte normale',
+    title: 'Ni image, ni texte.', detail: 'Aucune des quatre encres n’est passée, seulement le vernis en relief. Une centaine de cartes comme elle, selon CGC.',
+    src: 'Zamazenta V, Zénith Suprême, Galerie de Galar (2023) GG54/GG70, carte anglaise, CGC 10 «&nbsp;Texture Layer Only&nbsp;». Photo CGC Cards (guide des erreurs). Carte normale&nbsp;: pokemontcg.io.' },
+  { m: IMG.feu, mw: 540, nx: 680, nw: 290, ring: [.5, .47, .38, .12], n: [IMG.feuN], nl: 'La carte normale',
+    title: 'Il manque le jaune.', detail: 'L’imprimerie pose cyan, magenta, jaune et noir. Ici, le jaune n’est pas passé&nbsp;: l’orange vire au rouge.',
+    src: 'Feunard (Ninetales), Clash des Rebelles (2020) 025/192, carte anglaise, CGC 8.5 «&nbsp;Missing Print Layer&nbsp;». Photo CGC Cards (guide des erreurs). Carte normale&nbsp;: TCGdex (carte française).' },
+  { m: IMG.metal, mw: 540, ring: [.5, .66, .22, .13], back: IMG.dosN, nl: 'Un dos normal',
+    title: 'Ni rouge, ni jaune.', detail: 'Au dos de cette Énergie Métal, deux encres manquent&nbsp;: la Poké Ball n’est plus rouge, le logo n’est plus jaune.',
+    src: 'Énergie Métal (2020, non numérotée), carte anglaise, CGC 9 «&nbsp;Missing Print Layers&nbsp;», vue de dos. Photos CGC Cards (guide des erreurs), le dos normal compris (celui de la Zamazenta V). Selon CGC, une carte décolorée au soleil perd sa réaction aux UV, pas celle-ci.' },
+  { m: IMG.helio, mw: 540, ring: [.5, .62, .4, .3], back: IMG.helioR, nl: 'Son recto, lui, est normal',
+    title: 'Le dos, tout blanc.', detail: 'Les dos sont d’habitude imprimés en premier. Cette feuille est passée sans le sien.',
+    src: 'Galvaran (Helioptile), Étincelles Déferlantes (2024) 154/191, carte anglaise, CGC 9 «&nbsp;Blank Back&nbsp;». Photos CGC Cards (guide des erreurs).' },
+];
+const scene = (e, i) => {
+  const at0 = T0 + i * STEP, out = at0 + STEP - .3, a = (d, kind, r = 0) => A(at0 + d, out, r, kind);
+  const mh = hOf(e.m, e.mw), MY = 190;
+  const rights = e.back ? photo2(e.back, 680, MY + 40, 320, a(.5, 'rise'))
+    : e.n.map((n, j) => { const nw = e.nw || (e.n.length > 1 ? 240 : 320), r = e.n.length > 1 ? (j ? 6 : -6) : 3;
+      return card(n[0], e.n.length > 1 ? 610 + j * 170 : (e.nx || 640), MY + 60 + j * 120, nw, r, 3 + j, { h: Math.round(nw * n[2] / n[1]), attrs: a(.5 + j * .15, 'rise', r) }); }).join('');
+  const nb = e.back ? MY + 40 + hOf(e.back, 320) + 34 : MY + 60 + (e.n.length - 1) * 120 + Math.round((e.nw || (e.n.length > 1 ? 240 : 320)) * 1.4) + 30;
+  const ty = Math.max(MY + mh + 60, nb + 70);
+  return `${photo2(e.m, 90, MY, e.mw, a(0, 'rise'))}
+  ${e.ring ? ringOn(90, MY, e.mw, mh, ...e.ring, RED, a(.9, 'fade')) : ''}${e.ring2 ? ringOn(90, MY, e.mw, mh, ...e.ring2, RED, a(1.1, 'fade')) : ''}
+  ${rights}
+  <div class="abs ui" ${a(.7, 'rise')} style="left:${(e.nx || (e.back ? 680 : 610)) - 20}px;top:${nb}px;width:${1050 - (e.nx || (e.back ? 680 : 610))}px;text-align:center;font-size:28px;color:${GREEN}">${e.nl}</div>
+  <div class="abs" ${a(.4, 'rise')} style="left:70px;right:70px;top:${ty}px;z-index:5">
+    <div class="h" style="font-size:64px;${e.price ? `color:${C}` : ''}">${e.title}</div>
+    <div class="mut" style="font-weight:600;font-size:34px;line-height:1.3;margin-top:14px">${e.detail}</div>
+    ${e.price ? `<div class="ui" style="font-size:27px;line-height:1.35;margin-top:14px;color:${INK}">${e.price}</div>` : ''}</div>
+  ${e.zoom ? photo2(e.m, 90, ty + 230, 886, a(1.2, 'rise'), e.zoom, RED) : ''}
+  <div class="abs" ${a(1.4, 'fade')} style="left:50px;right:50px;top:1570px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.5)">${e.src}</div>`;
+};
+const END = T0 + SCENES.length * STEP;
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[930, 1700, 70, 6], [50, 1700, 60, -8]])}</div>
+  ${reelPath('M-20 1840 C160 1790 300 1900 520 1850 S860 1770 1100 1830')}
+  <div class="abs lab" ${A(-1, T0 - .3, 0, 'rise')} style="left:0;top:290px;width:1080px;text-align:center;font-size:28px;letter-spacing:8px;color:${C}">ERREUR D’IMPRESSION · POKÉMON</div>
+  <div class="abs h" ${A(-1, T0 - .3, 0, 'rise')} style="left:50px;right:50px;top:350px;text-align:center;font-size:88px;line-height:1.08">Il manque<br><span style="color:${C}">de l’encre&nbsp;!</span></div>
+  ${opening((d, kind, r = 0) => A(d * .3, T0 - .3, r, kind))}
+  <div class="abs" ${A(.8, T0 - .3, 0, 'rise')} style="left:70px;right:70px;top:1470px;text-align:center">
+    <div class="h" style="font-size:52px">4 cartes sorties de l’usine</div>
+    <div class="h" style="font-size:52px;color:${C};margin-top:6px">avec de l’encre en moins.</div></div>
+  ${SCENES.map(scene).join('')}
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:430px;width:1080px;text-align:center;font-size:84px">Une encre oubliée,<br><span style="color:${C}">une carte à part.</span></div>
+  <div class="abs mut" ${A(END + .4, null, 0, 'rise')} style="left:90px;right:90px;top:660px;text-align:center;font-weight:600;font-size:34px;line-height:1.3">Tu en as déjà vu une&nbsp;?<br>Dis-le en commentaire.</div>
+  <div ${A(END + .8, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(900, 110)}</div>`, END + 3.8);
+</script></body></html>
