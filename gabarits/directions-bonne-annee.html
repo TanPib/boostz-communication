@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ bonne année, 5 directions</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// FIVE DIRECTIONS (22/12/2026) for the New Year Reel of 01/01/2027 (type 16 « Thème »), after
+// TanPib rejected the dark « 2027 » with the eight emblems orbiting (« Le post de bonne année il faut
+// le refaire hein, visuellement cela ne va pas »). Same method as directions-joyeux-noel.html: three
+// key frames of the future 9:16 Reel per direction (d<N>-<k>: the opening, which is also the cover,
+// a middle beat, the end with closing()), plus a title band (t<N>); assembled with ffmpeg into
+// sortie/directions/bonne-annee-d<N>.jpg (band on top, the three frames at 720 x 1280 under it).
+// No launch date anywhere (TanPib, 22/12/2026): closing() says « bientôt ».
+// Real scans only, one per game, none in the Christmas Reel nor in a post planned from 20/11/2026 to
+// 12/02/2027 (grep of gabarits/ and PLANNING.md, 22/12/2026), none marked « SAMPLE »:
+//   Pokémon      Celebi, promo XY187, French scan (atk-celebi-xy187.png, 600 x 825)
+//   Yu-Gi-Oh!    Slifer, le Dragon Céleste, SBCB-FR201, French (cde-slifer-sbcb-fr.png, Yugipedia)
+//   One Piece    Kouzuki Hiyori OP04-103, English, scan of the shop Card Cavern (ja-op-hiyori-op04-103-ccv.jpg)
+//   Lorcana      La Deuxième Étoile sur la Droite, enchantée 210/204, French (nu-lo-deuxieme-etoile-set4-210.jpg)
+//   Magic        Timetwister, Unlimited 1993 (p9-u-timetwister.png)
+//   Star Wars U. Faucon Millenium, Tas de ferraille, hyperespace SOR 455, English (zm-swu-faucon-sor-455-swudb.png, swu-db.com)
+//   Dragon Ball  Kinto-un BT3-104, Masters (cie-db-kintoun-bt3-104-tcgp.jpg, TCGplayer, 260 x 363: never shown wider than 300 px)
+//   Warcraft     Highlord Tirion Fordring, Wrathgate 21/220 (jw-tirion.png, warcraft.wiki.gg)
+// Direction 4's table is an AI image (Higgsfield, nano_banana_3, 22/12/2026, 756 x 1344 resized to
+// 1080 x 1920: assets/nouvel-an-reveillon-fond-ia.jpg), credited on the frames; no alcohol on it (young
+// audience, loi Evin): confetti, crackers, sparklers, a pocket watch at midnight, hot chocolate.
+window.PUB = '2027-01-01';
+const G = GAMES;
+const C8 = [
+  ['pokemon', 'atk-celebi-xy187.png', 'Celebi'], ['yugioh', 'cde-slifer-sbcb-fr.png', 'Slifer, le Dragon Céleste'],
+  ['onepiece', 'ja-op-hiyori-op04-103-ccv.jpg', 'Kouzuki Hiyori'], ['lorcana', 'nu-lo-deuxieme-etoile-set4-210.jpg', 'La Deuxième Étoile sur la Droite'],
+  ['magic', 'p9-u-timetwister.png', 'Timetwister'], ['starwarsunlimited', 'zm-swu-faucon-sor-455-swudb.png', 'Faucon Millenium'],
+  ['dragonball', 'cie-db-kintoun-bt3-104-tcgp.jpg', 'Kinto-un'], ['wow', 'jw-tirion.png', 'Tirion Fordring'],
+];
+const IMG = Object.fromEntries(C8.map(([g, f]) => [g, f]));
+const OWNER = { pokemon: 'Pokémon (FR)', yugioh: 'Konami (FR)', onepiece: 'Bandai (scan Card Cavern)', lorcana: 'Ravensburger · Disney (FR)',
+  magic: 'Wizards of the Coast', starwarsunlimited: 'Fantasy Flight Games · Lucasfilm', dragonball: 'Bandai (scan TCGplayer)', wow: 'Blizzard' };
+const credit = (games = ALL8) => 'Cartes : ' + games.map((g) => OWNER[g]).join(', ');
+const T = (x, y, w, txt, size, col, align = 'left', extra = '') => `<div class="h" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;text-align:${align};font-size:${size}px;color:${col};z-index:8;${extra}">${txt}</div>`;
+const U = (x, y, w, txt, size, col, align = 'left', extra = '') => `<div class="ui" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;text-align:${align};font-size:${size}px;color:${col};z-index:8;line-height:1.3;${extra}">${txt}</div>`;
+const SRC = (txt, y = 1640, col = 'rgba(255,255,255,.5)') => `<div style="position:absolute;left:70px;right:70px;top:${y}px;font-family:Exo;font-size:22px;line-height:1.35;color:${col};text-align:center;z-index:8">${txt}</div>`;
+const LAB = (y, txt, col = SUN) => U(0, y, 1080, `<span class="lab" style="letter-spacing:6px">${txt}</span>`, 26, col, 'center');
+const GRAD = 'background:linear-gradient(90deg,#FF4FA0,#8B3DFF,#3AA9FF);-webkit-background-clip:text;background-clip:text;color:transparent';
+const rnd = (i, k) => ((Math.sin(i * 127.1 + k * 311.7) * 43758.5453) % 1 + 1) % 1;
+const NIGHT = `<div style="position:absolute;inset:0;background:radial-gradient(1100px 1200px at 50% 40%,#1B1330 0%,#131020 50%,#0B0812 100%)"></div>`;
+const close = (top) => `<div style="position:absolute;inset:0;z-index:9">${closing(top, 96)}</div>`;
+// A real card, positioned by its centre; horiz lays it on its side. Border scales with the card.
+const cc = (img, cx, cy, w, rot = 0, z = 3, horiz = false) => { const h = w * 1.4, b = Math.max(3, Math.round(w * .04));
+  return `<div class="abs" style="left:${cx - w / 2}px;top:${cy - h / 2}px;width:${w}px;height:${h}px;transform:rotate(${(horiz ? 90 : 0) + rot}deg);border:${b}px solid ${INK};border-radius:${w * .06}px;overflow:hidden;box-shadow:${b * 2}px ${b * 2}px 0 ${SHADOW};z-index:${z};background:#000"><img src="assets/${img}" style="width:100%;height:100%;object-fit:cover;display:block"></div>`; };
+// Small stars in the night, kept out of the bands that hold text.
+const stars = (n, keep = [], op = 1) => Array.from({ length: n }, (_, i) => { const x = rnd(i, 1) * 1080, y = rnd(i, 2) * 1920;
+  if (keep.some(([a, b]) => y > a - 10 && y < b + 10)) return '';
+  const s = 2 + rnd(i, 3) * 4; return `<div style="position:absolute;left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:${s.toFixed(1)}px;height:${s.toFixed(1)}px;border-radius:50%;background:#fff;opacity:${((.2 + rnd(i, 4) * .5) * op).toFixed(2)}"></div>`; }).join('');
+
+// ---------- 1. LE COMPTE À REBOURS ----------
+// Each number is drawn in a 3 x 5 pixel font where every pixel is a real card (the eight games in turn),
+// then the cards regroup into 2027.
+const FONT = { 0: '111101101101111', 2: '111001111100111', 3: '111001111001111', 7: '111001001001001' };
+const ORDER = ['pokemon', 'lorcana', 'yugioh', 'magic', 'onepiece', 'dragonball', 'starwarsunlimited', 'wow'];
+// str centred on x = 540, its top at y; w: the card width; one empty column between digits.
+const number = (str, y, w) => { const sx = w * 1.1, sy = w * 1.4 * 1.07, cols = str.length * 4 - 1; let k = 0, out = '';
+  const x0 = 540 - (cols - 1) * sx / 2;
+  [...str].forEach((ch, d) => [...FONT[ch]].forEach((on, i) => { if (on !== '1') return;
+    const col = d * 4 + (i % 3), row = Math.floor(i / 3), n = k++;
+    out += cc(IMG[ORDER[n % 8]], x0 + col * sx, y + w * .7 + row * sy, w, (rnd(n + d * 7, 7) - .5) * 8, 3 + (n % 5)); }));
+  return out; };
+const d1a = `${NIGHT}${stars(60, [[250, 560], [1560, 1700]])}
+  ${LAB(280, '31 DÉCEMBRE · 23:59:57')}
+  ${T(0, 330, 1080, 'Plus que 3 secondes', 104, '#fff', 'center')}
+  ${T(0, 460, 1080, '<span style="' + GRAD + '">avant 2027</span>', 76, '#fff', 'center')}
+  ${number('3', 600, 120)}
+  ${SRC(credit(), 1580)}`;
+const d1b = `${NIGHT}${stars(60, [[360, 540], [640, 1100], [1160, 1250], [1560, 1700]])}
+  ${T(0, 370, 1080, 'Bonne année', 140, '#fff', 'center')}
+  ${number('2027', 660, 56)}
+  ${deco([['etincelle', 880, 200, 120, 8]])}
+  ${U(60, 1180, 960, 'Une vraie carte de chacun des 8 jeux', 44, VSOFT, 'center')}
+  ${SRC(credit(), 1580)}`;
+const d1c = `${NIGHT}${stars(50, [[180, 1700]])}
+  ${number('2027', 250, 38)}
+  ${T(60, 700, 960, 'Merci d’être là<br>depuis le début.', 84, '#fff', 'center')}
+  ${U(60, 930, 960, 'Que 2027 remplisse tes classeurs.', 44, VSOFT, 'center')}
+  ${close(1140)}`;
+
+// ---------- 2. LE FEU D'ARTIFICE ----------
+// One burst per game, in its colour, with the real card at its heart. Drawn in our flat style.
+const burst = (cx, cy, R, col, n = 18, k = 0) => {
+  const rays = Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2 + k, r0 = R * .42, r1 = R * (.86 + rnd(i, k + 3) * .14);
+    const x0 = cx + Math.cos(a) * r0, y0 = cy + Math.sin(a) * r0, x1 = cx + Math.cos(a) * r1, y1 = cy + Math.sin(a) * r1;
+    return `<line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="${col}" stroke-width="${(R * .035).toFixed(1)}" stroke-linecap="round"/>
+      <circle cx="${(cx + Math.cos(a) * R * 1.06).toFixed(1)}" cy="${(cy + Math.sin(a) * R * 1.06).toFixed(1)}" r="${(R * .03).toFixed(1)}" fill="${col}"/>`; }).join('');
+  const dots = Array.from({ length: n }, (_, i) => { const a = ((i + .5) / n) * Math.PI * 2 + k, r = R * .66;
+    return `<circle cx="${(cx + Math.cos(a) * r).toFixed(1)}" cy="${(cy + Math.sin(a) * r).toFixed(1)}" r="${(R * .022).toFixed(1)}" fill="#fff" opacity=".8"/>`; }).join('');
+  return `<svg class="abs" width="1080" height="1920" style="left:0;top:0;z-index:2;overflow:visible"><defs><radialGradient id="g${cx}${cy}"><stop offset="0" stop-color="${col}" stop-opacity=".35"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="${cx}" cy="${cy}" r="${R * 1.15}" fill="url(#g${cx}${cy})"/>${rays}${dots}</svg>`; };
+const trail = (x0, y0, x1, y1, col) => `<svg class="abs" width="1080" height="1920" style="left:0;top:0;z-index:1"><path d="M${x0} ${y0} Q${(x0 + x1) / 2 + 60} ${(y0 + y1) / 2} ${x1} ${y1}" fill="none" stroke="${col}" stroke-width="8" stroke-linecap="round" stroke-dasharray="4 22" opacity=".8"/></svg>`;
+const SKY = `<div style="position:absolute;inset:0;background:linear-gradient(180deg,#0B0812 0%,#131020 45%,#1B1330 80%,#2a1650 100%)"></div>`;
+const d2a = `${SKY}${stars(70, [[250, 600], [1540, 1700]])}
+  ${LAB(280, 'MINUIT PILE')}
+  ${T(0, 330, 1080, 'Bonne année', 140, '#fff', 'center')}
+  ${T(0, 470, 1080, '<span style="' + GRAD + '">2027</span>', 120, '#fff', 'center')}
+  ${burst(540, 1010, 330, G.yugioh[1], 22, .1)}${cc(IMG.yugioh, 540, 1010, 250, -4, 5)}
+  ${burst(190, 1380, 170, G.lorcana[1], 14, .3)}${burst(900, 1320, 150, G.onepiece[1], 14, .5)}
+  ${trail(150, 1760, 190, 1520, G.lorcana[1])}${trail(860, 1760, 900, 1480, G.onepiece[1])}
+  ${SRC(credit(['yugioh']), 1600)}`;
+// The eight bursts, two columns, the cards at their hearts.
+const B8 = [[220, 520, 'pokemon'], [860, 520, 'onepiece'], [540, 740, 'lorcana'], [220, 960, 'magic'],
+  [860, 960, 'starwarsunlimited'], [540, 1180, 'dragonball'], [220, 1400, 'wow'], [860, 1400, 'yugioh']];
+const d2b = `${SKY}${stars(60, [[250, 320], [1600, 1700]])}
+  ${U(0, 250, 1080, 'Une gerbe par jeu, dans sa couleur', 44, '#fff', 'center')}
+  ${B8.map(([x, y, g], i) => burst(x, y, 150, G[g][1], 16, i * .4)).join('')}
+  ${B8.map(([x, y, g], i) => cc(IMG[g], x, y, 140, [-6, 5, 4, -5, -3, 6, 5, -4][i], 5)).join('')}
+  ${SRC(credit(), 1620, 'rgba(255,255,255,.55)')}`;
+const d2c = `${SKY}${stars(90, [[600, 1700]])}
+  ${burst(200, 330, 150, G.pokemon[1], 14, .2)}${burst(880, 260, 130, G.magic[1], 12, .6)}${burst(560, 470, 110, G.wow[1], 12, .9)}
+  ${T(60, 700, 960, 'Merci d’être là<br>depuis le début.', 84, '#fff', 'center')}
+  ${U(60, 930, 960, 'À une belle année de collection !', 44, VSOFT, 'center')}
+  ${close(1140)}`;
+
+// ---------- 3. LE BOOSTER DE MINUIT ----------
+// A booster imagined by BoostZ (brand gradient, the eight emblems), opened at midnight: one real card
+// of each game comes out, our « pulls » of 2027. Not a real product, and said so.
+const packFace = (w, h) => `<div style="position:absolute;inset:0;background:linear-gradient(160deg,#FF4FA0 0%,#8B3DFF 55%,#3AA9FF 100%)"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.32) 44%,transparent 58%)"></div>
+  <div style="position:absolute;left:0;right:0;top:0;height:${h * .06}px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0 6px,transparent 6px 14px)"></div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:${h * .06}px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0 6px,transparent 6px 14px)"></div>
+  <div style="position:absolute;left:${w * .1}px;right:${w * .1}px;top:${h * .12}px;height:${h * .2}px;background:#0B0812;border-radius:${w * .05}px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:${h * .012}px">
+    ${wordmark(w * .2)}<div class="lab" style="font-size:${w * .052}px;letter-spacing:${w * .012}px;color:${SUN}">ÉDITION 2027</div></div>
+  <div style="position:absolute;left:${w * .12}px;right:${w * .12}px;top:${h * .41}px;display:grid;grid-template-columns:repeat(4,1fr);gap:${w * .035}px;justify-items:center">${ALL8.map((g) => emblemDisc(g, w * .16)).join('')}</div>
+  <div class="ui" style="position:absolute;left:0;right:0;bottom:${h * .1}px;text-align:center;font-size:${w * .058}px;color:#fff">8 jeux · 12 mois · 365 jours</div>`;
+const pack = (x, y, w, h, r, z = 5, clip = '') => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);z-index:${z};filter:drop-shadow(16px 16px 0 ${SHADOW})">
+  <div style="position:absolute;inset:0;border-radius:${w * .04}px;overflow:hidden;border:6px solid ${INK};${clip}">${packFace(w, h)}</div></div>`;
+const glow = (cx, cy, r, c = 'rgba(139,61,255,.35)') => `<div class="abs" style="left:${cx - r}px;top:${cy - r}px;width:${2 * r}px;height:${2 * r}px;border-radius:50%;background:radial-gradient(closest-side,${c},transparent);z-index:1"></div>`;
+const d3a = `${NIGHT}${stars(50, [[250, 560], [1570, 1700]])}${glow(540, 1080, 560)}
+  ${LAB(280, '31 DÉCEMBRE · 23:59')}
+  ${T(0, 330, 1080, 'Le booster 2027,', 104, '#fff', 'center')}
+  ${T(0, 450, 1080, '<span style="' + GRAD + '">on l’ouvre ?</span>', 104, '#fff', 'center')}
+  ${pack(290, 640, 500, 860, -4)}
+  ${deco([['etincelle', 830, 640, 120, 10]])}
+  ${SRC('Booster imaginé par BoostZ : ce n’est pas un vrai produit', 1600)}`;
+// Torn open: the top strip flies off, the cards fan out of the pack.
+const TEAR = 'clip-path:polygon(0 9%,6% 7.5%,12% 9.5%,19% 7%,26% 9%,33% 7.2%,40% 9.4%,47% 7.4%,54% 9.2%,61% 7%,68% 9.6%,75% 7.4%,82% 9.1%,89% 7.3%,95% 9.4%,100% 8%,100% 100%,0 100%)';
+const fan = (cx, cy, w, spread, lift, games = ORDER) => games.map((g, i) => { const n = games.length, a = (i - (n - 1) / 2) * spread;
+  const rad = a * Math.PI / 180; return cc(IMG[g], cx + Math.sin(rad) * lift, cy - Math.cos(rad) * lift * .55, w, a, 3 + i); }).join('');
+const d3b = `${NIGHT}${stars(50, [[230, 420], [1630, 1700]])}${glow(540, 980, 560, 'rgba(252,211,77,.22)')}
+  ${T(0, 230, 1080, 'Nos pulls de 2027', 92, '#fff', 'center')}
+  ${U(0, 345, 1080, 'une vraie carte de chaque jeu', 40, VSOFT, 'center')}
+  ${fan(540, 1130, 220, 9, 520)}
+  ${pack(330, 1040, 420, 560, 0, 12, TEAR)}
+  <div class="abs" style="left:50px;top:1130px;width:240px;height:70px;transform:rotate(-26deg);z-index:13;filter:drop-shadow(10px 10px 0 ${SHADOW})"><div style="position:absolute;inset:0;border:6px solid ${INK};border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#FF4FA0,#8B3DFF);clip-path:polygon(0 0,100% 0,100% 70%,92% 92%,84% 70%,76% 95%,68% 72%,60% 94%,52% 70%,44% 95%,36% 72%,28% 94%,20% 70%,12% 92%,0 72%)"></div></div>
+  ${SRC('Booster imaginé par BoostZ · ' + credit(), 1640)}`;
+const d3c = `${NIGHT}${stars(50, [[640, 1700]])}${glow(540, 360, 420, 'rgba(252,211,77,.18)')}
+  ${fan(540, 460, 150, 9, 300)}
+  ${T(60, 760, 960, 'Que tes pulls soient beaux<br>toute l’année.', 80, '#fff', 'center')}
+  ${U(60, 980, 960, 'De la part de toute l’équipe BoostZ', 40, VSOFT, 'center')}
+  ${close(1170)}`;
+
+// ---------- 4. LE RÉVEILLON ----------
+// The New Year's Eve table seen from above (AI image), the eight real cards laid on the cloth with soft,
+// photographic shadows; text on dark scrims, no paper notes (TanPib on Christmas, 22/12: « les blocs
+// d'écriture je les trouve nuls »).
+const TABLE = `<img src="assets/nouvel-an-reveillon-fond-ia.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`;
+const lay = (g, x, y, w, r, z = 3) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${w * 1.396}px;transform:rotate(${r}deg);border-radius:${w * .045}px;overflow:hidden;box-shadow:0 ${w * .05}px ${w * .12}px rgba(0,0,0,.6),0 2px 4px rgba(0,0,0,.4);z-index:${z}"><img src="assets/${IMG[g]}" style="width:100%;height:100%;object-fit:cover;display:block"></div>`;
+const scrimTop = (h) => `<div class="abs" style="left:0;top:0;width:1080px;height:${h}px;background:linear-gradient(180deg,rgba(11,8,18,.88),rgba(11,8,18,.7) 60%,transparent);z-index:6"></div>`;
+const AICRED = (y, games = ALL8) => `<div class="abs" style="left:0;right:0;top:${y - 20}px;height:${games.length > 3 ? 110 : 80}px;background:rgba(11,8,18,.7);z-index:7"></div>${SRC('Table : illustration générée par IA · ' + credit(games), y, 'rgba(255,255,255,.88);text-shadow:0 2px 8px #000')}`;
+// The eight cards dealt around the centre like the hours of a clock face.
+const RING = ORDER.map((g, i) => { const a = -Math.PI / 2 + (i / 8) * Math.PI * 2, x = 540 + Math.cos(a) * 345, y = 1075 + Math.sin(a) * 385;
+  return lay(g, x - 88, y - 123, 176, Math.cos(a) * 10 + (rnd(i, 9) - .5) * 8, 3 + i); }).join('');
+// The two hands of the clock, both on midnight, drawn in gold with a soft photographic shadow.
+const HANDS = `<svg class="abs" width="1080" height="1920" style="left:0;top:0;z-index:12;filter:drop-shadow(0 10px 14px rgba(0,0,0,.6))"><g stroke="#3a2a10" stroke-width="4" stroke-linejoin="round"><path d="M540 1075 L522 1060 L540 910 L558 1060 Z" fill="${SUN}"/><path d="M540 1075 L530 1062 L540 840 L550 1062 Z" fill="#FFE9A6"/><circle cx="540" cy="1075" r="22" fill="${SUN}"/></g></svg>`;
+const d4a = `${TABLE}${RING}${HANDS}${scrimTop(560)}
+  ${LAB(220, 'MINUIT PILE')}
+  ${T(0, 265, 1080, 'Bonne année', 140, '#fff', 'center', 'text-shadow:0 6px 30px rgba(0,0,0,.6)')}
+  ${T(0, 405, 1080, '<span style="' + GRAD + '">2027</span>', 110, '#fff', 'center')}
+  ${AICRED(1625)}`;
+const d4b = `${TABLE}<div class="abs" style="inset:0;background:radial-gradient(800px 900px at 50% 46%,transparent 40%,rgba(11,8,18,.55));z-index:2"></div>
+  ${lay('lorcana', 170, 520, 330, -11, 4)}${lay('starwarsunlimited', 580, 470, 330, 9, 5)}${lay('dragonball', 380, 900, 300, 2, 6)}
+  <div class="abs" style="left:0;top:1360px;width:1080px;height:560px;background:linear-gradient(180deg,transparent,rgba(11,8,18,.85) 30%,rgba(11,8,18,.92));z-index:7"></div>
+  ${T(60, 1440, 960, 'Une nouvelle année<br>pour tes 8 jeux.', 76, '#fff', 'center')}
+  ${SRC('Table : illustration générée par IA · ' + credit(['lorcana', 'starwarsunlimited', 'dragonball']), 1700, 'rgba(255,255,255,.75)')}`;
+const PILE = ORDER.map((g, i) => lay(g, 420 + i * 5, 420 - i * 8, 240, -6 + i * 1.6, 3 + i)).join('');
+const d4c = `${TABLE}${PILE}
+  <div class="abs" style="left:0;top:880px;width:1080px;height:1040px;background:linear-gradient(180deg,transparent,rgba(11,8,18,.86) 22%,rgba(11,8,18,.94));z-index:7"></div>
+  ${T(60, 980, 960, 'Merci d’être là depuis le début.', 64, '#fff', 'center')}
+  ${close(1170)}
+  ${SRC('Table : illustration générée par IA', 1740, 'rgba(255,255,255,.6)')}`;
+
+// ---------- 5. MES RÉSOLUTIONS TCG ----------
+// The list every collector has in mind, on a notebook page (the light tokens), ticked line by line,
+// with real cards taped in the margin. Ends on a question for the comments.
+const INKD = '#1A1424', ACC = '#7C3AED';
+const RES = [
+  ['Finir enfin un set', 1], ['Ne plus laisser une carte sans pochette', 1], ['« Juste un booster », promis', 2],
+  ['Ranger mon classeur par numéro', 1], ['Savoir ce que vaut ma collection', 1], ['Arrêter de dire « c’est la dernière »', 0],
+];
+const box = (state, s = 56) => `<div style="flex:none;width:${s}px;height:${s}px;border:5px solid ${INKD};border-radius:12px;background:#fff;position:relative">${state === 1 ? `<svg viewBox="0 0 50 50" style="position:absolute;left:-6px;top:-14px;width:${s + 16}px;height:${s + 16}px;overflow:visible"><path d="M8 26 L20 38 L46 6" fill="none" stroke="${ACC}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>` : ''}</div>`;
+const line = ([t, state], show = 1) => { const struck = state === 2 && show;
+  return `<div style="display:flex;align-items:center;gap:30px;height:118px">${box(show ? state : 0)}
+  <div class="ui" style="font-size:42px;line-height:1.15;color:${INKD}"><span style="position:relative;display:inline-block">${t}${struck ? `<span style="position:absolute;left:-6px;right:-6px;top:50%;height:7px;background:${PINK};border-radius:4px;transform:rotate(-1.5deg)"></span>` : ''}</span>${struck ? `<div style="font-size:32px;line-height:1.1;margin-top:4px;color:#D9455F;transform:rotate(-2deg);transform-origin:left">bon… deux.</div>` : ''}</div></div>`; };
+const PAPER = (x, y, w, h, r = 0, inner = '', z = 2, linesTop = 0) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);z-index:${z};background:linear-gradient(180deg,#FFFFFF,#F6F4FA);border-radius:18px;box-shadow:18px 18px 0 ${SHADOW};border:6px solid ${INK};overflow:hidden">
+  <div style="position:absolute;left:0;right:0;top:${linesTop}px;bottom:0;background:repeating-linear-gradient(180deg,transparent 0 116px,rgba(124,58,237,.16) 116px 118px)"></div>
+  <div style="position:absolute;left:100px;top:0;bottom:0;width:4px;background:rgba(240,137,154,.7)"></div>${inner}</div>`;
+const tape = (cx, cy, r) => `<div class="abs" style="left:${cx - 60}px;top:${cy - 20}px;width:120px;height:40px;background:rgba(196,181,253,.75);transform:rotate(${r}deg);z-index:7"></div>`;
+const taped = (g, cx, cy, w, r) => cc(IMG[g], cx, cy, w, r, 5) + tape(cx - w * .42, cy - w * .64, r - 38);
+const list = (n, shown) => RES.slice(0, n).map((it, i) => line(it, i < shown)).join('');
+const DESK = `<div style="position:absolute;inset:0;background:linear-gradient(180deg,#1B1330,#150E22)"></div>`;
+const d5a = `${DESK}${PAPER(40, 140, 1000, 1500, 0, `
+    <div class="h" style="position:absolute;left:140px;top:100px;width:820px;font-size:104px;color:${INKD};line-height:1.05">Mes résolutions<br>TCG <span style="${GRAD}">2027</span></div>
+    <div style="position:absolute;left:140px;top:354px;width:820px">${list(3, 1)}</div>`, 2, 354)}
+  ${taped('lorcana', 750, 1180, 250, 6)}${taped('pokemon', 330, 1220, 240, -7)}
+  ${deco([['etincelle', 830, 385, 110, 8]]).replace('z-index:1', 'z-index:6')}
+  ${SRC(credit(["lorcana", "pokemon"]), 1690)}`;
+const d5b = `${DESK}${PAPER(40, 140, 1000, 1500, 0, `
+    <div class="h" style="position:absolute;left:140px;top:70px;font-size:64px;color:${INKD}">Mes résolutions TCG <span style="${GRAD}">2027</span></div>
+    <div style="position:absolute;left:140px;top:236px;width:820px">${list(6, 5)}</div>`, 2, 236)}
+  ${taped('magic', 320, 1300, 200, -6)}${taped('yugioh', 560, 1330, 200, 4)}${taped('onepiece', 800, 1290, 200, 8)}
+  ${SRC(credit(["magic", "yugioh", "onepiece"]), 1690)}`;
+const d5c = `${DESK}
+  ${PAPER(190, 170, 700, 760, -4, `<div style="position:absolute;left:0;top:0;width:1000px;transform:scale(.7);transform-origin:0 0">
+    <div class="h" style="position:absolute;left:140px;top:60px;font-size:64px;color:${INKD};white-space:nowrap">Mes résolutions TCG <span style="${GRAD}">2027</span></div>
+    <div style="position:absolute;left:0;width:1000px;top:206px;height:708px;background:repeating-linear-gradient(180deg,transparent 0 116px,rgba(124,58,237,.16) 116px 118px)"></div>
+    <div style="position:absolute;left:140px;top:206px;width:820px">${list(6, 6)}</div></div>`, 2, 9999)}
+  ${T(60, 1000, 960, 'Et toi, tu tiens<br>laquelle en 2027 ?', 76, '#fff', 'center')}
+  ${close(1250)}`;
+
+// ---------- Title bands for the overviews ----------
+const DIRS = [
+  ['Le compte à rebours', '3, 2, 1… chaque chiffre est fait de vraies cartes, et à minuit elles se regroupent en 2027.', 'Réel : les 8 scans · Dessiné : rien d’autre que les étoiles'],
+  ['Le feu d’artifice', 'Minuit pile : une gerbe par jeu, dans sa couleur, et une vraie carte au cœur de chaque explosion.', 'Réel : les 8 scans · Dessiné : les gerbes, dans notre style à plat'],
+  ['Le booster de minuit', 'On ouvre le booster de l’année : il en sort une vraie carte de chaque jeu, nos « pulls » de 2027.', 'Réel : les 8 scans · Dessiné : le booster, imaginé par BoostZ (ce n’est pas un vrai produit)'],
+  ['Le réveillon', 'La table du 31 vue du dessus, confettis et cierges magiques : les 8 cartes posées en cadran d’horloge.', 'Illustration générée par IA : la table (sans alcool) · Réel : les 8 scans'],
+  ['Mes résolutions TCG', 'La liste qu’on a tous en tête, cochée ligne à ligne : on s’y reconnaît, et on répond en commentaire.', 'Réel : les scans scotchés · Dessiné : la page de carnet'],
+];
+const band = ([t, p, m], i) => `<div style="position:absolute;inset:0;background:#0B0812"></div>
+  <div class="h" style="position:absolute;left:40px;top:40px;font-size:96px;color:#fff"><span style="color:${VSOFT}">${i + 1}.</span> ${t}</div>
+  <div class="ui" style="position:absolute;left:44px;top:160px;width:2200px;font-size:40px;color:#fff;font-weight:600">${p}</div>
+  <div class="ui" style="position:absolute;left:44px;top:224px;width:2200px;font-size:30px;color:rgba(196,181,253,.8);font-weight:600">${m}</div>`;
+
+const FR = [[d1a, d1b, d1c], [d2a, d2b, d2c], [d3a, d3b, d3c], [d4a, d4b, d4c], [d5a, d5b, d5c]];
+document.head.insertAdjacentHTML('beforeend', `<style>.p.f{height:1920px}.p.t{width:2280px;height:300px}</style>`);
+carousel([...FR.flatMap((fs, i) => fs.map((h, k) => [`d${i + 1}-${k + 1}`, h])), ...DIRS.map((d, i) => [`t${i + 1}`, band(d, i)])]);
+document.querySelectorAll('.p').forEach((p) => p.classList.add(p.id.startsWith('t') ? 't' : 'f'));
+</script></body></html>
