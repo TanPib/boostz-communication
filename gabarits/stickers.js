@@ -81,9 +81,12 @@ const card = (img, x, y, w, r = 0, z = 2, o = {}) => `<div ${o.attrs || ''} clas
   <img src="${img}" style="width:100%;height:100%;display:block;object-fit:${o.fit || 'cover'};object-position:${o.pos || 'center'}">${o.over || ''}</div>`;
 const back = (game, x, y, w, r = 0, z = 1, attrs = '') => `<div ${attrs} class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${w * 1.4}px;transform:rotate(${r}deg);border:6px solid ${INK};border-radius:${w * .07}px;overflow:hidden;box-shadow:12px 12px 0 ${SHADOW};z-index:${z}"><img src="assets/dos-${game}.svg" style="width:100%;height:100%;display:block;object-fit:cover"></div>`;
 const src = (text) => `<div class="src">${text}</div>`;
-// The closing lines change when the app launches (14/01/2027): a page published after that
-// sets window.PUB to its publication date ('YYYY-MM-DD') before drawing them.
-const launched = () => (window.PUB || '') >= '2027-01-14';
+// The closing lines change when the app launches. TanPib dropped the 14/01/2027 date on
+// 22/12/2026 (« pas de date pour le lancement, mets "bientôt" partout »), so LAUNCH is null
+// and every page says « bientôt ». When a new date is decided, set it here ('YYYY-MM-DD'):
+// a page published from that day on sets window.PUB to its date and gets the launch lines.
+const LAUNCH = null;
+const launched = () => !!LAUNCH && (window.PUB || '') >= LAUNCH;
 const TAGLINE = () => `Ton compagnon TCG, ${launched() ? 'disponible' : 'bientôt'} sur ton téléphone`;
 const CALL = () => launched() ? 'Télécharge BoostZ, lien en bio' : 'Abonne-toi pour ne rien manquer';
 const closing = (top, size = 100) => `<div class="abs" style="left:0;top:${top}px;width:1080px;display:flex;justify-content:center">${wordmark(size)}</div>
