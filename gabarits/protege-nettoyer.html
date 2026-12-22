@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ nettoyer une carte</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-08-08';
+// Protège ta collection (type 18), carousel (sun. 08/08/2027, 18:00, slug protege-nettoyer): cleaning a
+// card, what never to do. Copied from protege-collection.html (the 24/12/2026 version TanPib's review
+// asked for: every gesture shown with a maker's REAL packshot, credited « exemples, sans partenariat »,
+// never a drawn accessory). The don'ts are words, not pictures: no photo of a damaged card is used (no
+// private seller photo), and the slides draw none.
+// Sources (read on 22/12/2026):
+// - PreGradeCards, « How to Clean Trading Cards » (pregradecards.com/blog, updated 30/06/2026, saved in
+//   donnees/pages/nt-pregrade.html): never water, liquids or chemicals (« Water causes warping, stains,
+//   and paper damage. Even "damp" cleaning can destroy card stock and gloss finishes »); erasers
+//   « remove paper fibers » and whitening edges with them is doctoring; a microfiber cloth, the card held
+//   by its edges, wiped gently in one direction with light pressure, « Do not rub in circles »;
+//   « Clean debris. Do not try to fix damage. » A grading-prep business: its advice matches the others.
+// - Sports Illustrated, « Should I Clean My Sports Cards? » (si.com, nt-si.html): wiping dust off is
+//   encouraged, soaking cards is « highly frowned upon ».
+// - Giant Sports Cards, « How To Clean Sports Cards (And What Not To Do) » (nt-giant.html): « A soft
+//   microfiber cloth is really all you need »; « Don't overdo it »; keeping cards protected means
+//   cleaning them less.
+// - PSA (psacard.com, grading standards and grade definitions; the pages answer 403 to our workflow,
+//   so their wording comes from a web search of 22/12/2026): PSA does not grade cards with evidence of
+//   trimming, recoloring or restoration; « Evidence of Cleaning » (N7) covers a whitener on the borders or a
+//   solution used to remove stains; « Altered Stock » (N5) covers crease/wrinkle pressing, scratch removal
+//   and enhanced gloss (added by the quality control of 22/12/2026, from psacard.com/gradingstandards).
+// Photos (examples, no partnership): SteadFiber microfiber cloths (the maker's packshot on its
+// district.net product page: « wiping down your cards to remove dust and fingerprints », 15 x 18 cm),
+// Ultra PRO Penny Sleeves and 3" x 4" toploaders (the same packshots as the 24/12 post).
+const C = SUN, DOWN = '#F0899A';
+const prod = (file, x, y, w, h, r = 0, z = 3, pad = 28, fit = 'contain') => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);background:#FFFFFF;border:6px solid ${INK};border-radius:30px;box-shadow:14px 14px 0 ${SHADOW};z-index:${z};overflow:hidden">
+  <img src="assets/${file}" style="position:absolute;left:${pad}px;top:${pad}px;width:calc(100% - ${2 * pad}px);height:calc(100% - ${2 * pad}px);object-fit:${fit}"></div>`;
+const cap = (x, y, w, n, text, color) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;display:flex;gap:16px;align-items:baseline;z-index:9">
+  ${n ? `<span class="h" style="font-size:44px;color:${color}">${n}</span>` : ''}<span class="ui" style="font-size:30px;line-height:1.2">${text}</span></div>`;
+const tip = (y, h, text, fill, r = 1, size = 34) => st(70, y, 940, h, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 46px;font-size:${size}px;line-height:1.3;color:${DARK}">${text}</div>`, { fill, r, z: 3 });
+const title = (html, size = 92) => `<div class="abs h" style="left:70px;top:160px;width:940px;font-size:${size}px">${html}</div>`;
+// One « never » row: a big cross, the thing, why.
+const never = (y, what, why, r) => st(70, y, 940, 168, `<div style="display:flex;align-items:center;gap:34px;height:100%;padding:0 40px">
+  <div class="h" style="flex:none;width:70px;text-align:center;font-size:84px;line-height:1;color:${DOWN}">✕</div>
+  <div><div class="h" style="font-size:46px;line-height:1.05">${what}</div><div class="ui" style="font-size:27px;line-height:1.3;margin-top:8px;color:rgba(245,242,251,.82)">${why}</div></div></div>`, { r, z: 3 });
+const NOPART = 'exemples, sans partenariat';
+const SRC_GUIDES = 'guides de pregradecards.com (30/06/2026), si.com et giantsportscards.com, lus le 22/12/2026';
+carousel([
+  ['1-couverture', `${track(0, 1235, .3)}${head('PROTÈGE TA COLLECTION', 'all')}
+    ${prod('pc-up-penny3-t.png', 60, 190, 340, 430, -7, 2, 30)}
+    ${prod('nt-steadfiber.jpg', 360, 150, 360, 470, 1, 4, 18)}
+    ${prod('pc-up-toploader-35-t.png', 680, 190, 340, 430, 7, 3, 30)}
+    <div class="abs h" style="left:0;top:680px;width:1080px;text-align:center;font-size:100px">Nettoyer une carte&nbsp;:</div>
+    <div class="abs h" style="left:0;top:800px;width:1080px;text-align:center;font-size:86px;line-height:1.05;color:${C}">ce qu’il ne faut<br>jamais faire.</div>
+    <div class="abs mut" style="left:0;top:1035px;width:1080px;text-align:center;font-weight:600;font-size:34px">4&nbsp;erreurs qui ne se rattrapent pas, et le bon geste.</div>
+    <div class="abs" style="left:70px;top:1140px">${wordmark(46)}</div>
+    ${location.hash === '#tiktok' ? '' : '<div class="abs ui mut" style="right:70px;top:1148px;font-size:30px">Swipe →</div>'}
+    ${src('Photos&nbsp;: Ultra PRO, SteadFiber (' + NOPART + ').')}`],
+  ['2-les-interdits', `${head('1 · LES 4 INTERDITS', 'all')}
+    ${title(`Jamais ça,<br><span style="color:${DOWN}">sur aucune carte.</span>`)}
+    ${never(400, 'L’eau', 'Même un chiffon humide&nbsp;: la carte gondole, se tache, perd son vernis.', -1)}
+    ${never(590, 'L’alcool, les produits', 'Nettoyant à vitres, lingette, spray&nbsp;: aucun liquide, aucun produit chimique.', 1)}
+    ${never(780, 'La gomme', 'Elle arrache les fibres du carton, même pour «&nbsp;blanchir&nbsp;» une tranche.', -1)}
+    ${never(970, 'Frotter fort, en rond', 'Doucement, dans un seul sens&nbsp;: ça suffit.', 1)}
+    ${src('Sources&nbsp;: ' + SRC_GUIDES + '.')}`],
+  ['3-le-bon-geste', `${head('2 · LE BON GESTE', 'all')}
+    ${title(`Un chiffon<br><span style="color:${C}">microfibre, sec.</span>`)}
+    ${prod('nt-steadfiber.jpg', 70, 390, 470, 470, -2, 3, 14)}
+    ${cap(80, 888, 460, '', 'Un chiffon microfibre, comme pour des lunettes', C)}
+    ${['Mains propres et sèches', 'La carte tenue par la tranche', 'Dans un seul sens, sans appuyer', 'Jamais en rond'].map((k, i) => `<div class="abs" style="left:590px;top:${400 + i * 118}px;width:430px;display:flex;align-items:center;gap:22px;z-index:5">${disc(0, 0, 76, [VSOFT, SUN, DONE, PINK][i], `<div class="h" style="font-size:40px;color:${DARK}">${i + 1}</div>`).replace('class="abs" style="left:0px;top:0px;', 'style="position:relative;flex:none;')}<div class="ui" style="font-size:32px;line-height:1.15">${k}</div></div>`).join('')}
+    ${tip(985, 190, 'Ça enlève la poussière et les traces de doigts. Rien de plus&nbsp;: c’est voulu.', C)}
+    ${src('Photo&nbsp;: SteadFiber, chiffons microfibre (' + NOPART + '). Sources&nbsp;: ' + SRC_GUIDES + '.')}`],
+  ['4-la-tache-qui-reste', `${head('3 · LA TACHE QUI RESTE', 'all')}
+    ${title(`Elle ne part pas&nbsp;?<br><span style="color:${C}">N’insiste pas.</span>`)}
+    <div class="abs ui" style="left:70px;top:420px;width:940px;font-size:40px;line-height:1.35">Une trace qui résiste au chiffon sec est souvent un défaut de la carte, pas de la saleté. Le nettoyage enlève ce qui est <span style="color:${C}">sur</span> la carte, jamais ce qui est <span style="color:${C}">dans</span> la carte.</div>
+    ${tip(760, 320, `<div><div class="h" style="font-size:44px;line-height:1.1">Pour la gradation, c’est pire</div><div style="margin-top:18px">PSA ne note pas une carte nettoyée avec un produit, recoupée, recolorée ou restaurée, ni une carte au pli repassé, à la rayure effacée ou au brillant ravivé.</div></div>`, C, -1, 33)}
+    ${src('Sources&nbsp;: psacard.com, normes de notation et définitions des notes («&nbsp;Evidence of Cleaning&nbsp;», «&nbsp;Altered Stock&nbsp;»), relevées le 22/12/2026&nbsp;; pregradecards.com («&nbsp;Clean debris. Do not try to fix damage.&nbsp;»), lu le 22/12/2026.')}`],
+  ['5-a-l-abri', `${head('4 · ENSUITE', 'all')}
+    ${title(`Propre&nbsp;? Alors<br><span style="color:${C}">à l’abri, tout de suite.</span>`, 86)}
+    ${prod('pc-up-penny3-t.png', 70, 390, 440, 470, -2, 3, 30)}
+    ${prod('pc-up-toploader-35-t.png', 570, 390, 440, 470, 2, 3, 30)}
+    ${cap(80, 888, 430, '1', 'Pochette souple', C)}${cap(580, 888, 430, '2', 'Étui rigide (toploader)', C)}
+    ${tip(975, 200, 'Une carte rangée ne prend ni poussière ni traces de doigts&nbsp;: c’est le meilleur nettoyage.', C)}
+    ${src('Photos&nbsp;: Ultra PRO, Penny Sleeves et Toploaders 3" x 4" (' + NOPART + '). Source&nbsp;: giantsportscards.com, lu le 22/12/2026.')}`],
+  ['6-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(5, 1200, .6)}${head('PROTÈGE TA COLLECTION', 'all')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:92px">Et toi, tu nettoies<br><span style="color:${C}">tes cartes&nbsp;?</span></div>
+    <div class="abs mut" style="left:0;top:445px;width:1080px;text-align:center;font-weight:600;font-size:36px">Enregistre ce post pour la prochaine fois.</div>
+    ${back('pokemon', 330, 520, 180, -8, 2)}${back('magic', 560, 520, 180, 7, 2)}
+    ${closing(820)}`],
+]);
+</script></body></html>

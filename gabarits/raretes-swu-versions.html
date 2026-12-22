@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ raretés Star Wars Unlimited saison 2</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Les raretés, expliquées", season 2, Star Wars Unlimited: Hyperspace, Showcase and the Prestige
+// versions (wed. 11/08/2027, 18:00, slug raretes-swu-versions). Copied from raretes-magic-traitements.html
+// (30/06/2027: one card in every version, then the prices). Season 1 (raretes.html#starwarsunlimited,
+// 26/05/2027) showed the five rarities and one card per treatment (Maul, A Lawless Time); this one
+// follows ONE card of Legends of the Force (« Légendes de la Force », set 5, out on 11/07/2025 according
+// to starwarsunlimited.com, read through a web search on 22/12/2026) in its seven versions, then the
+// Showcase of a leader.
+// The card: Yoda, My Ally is the Force (« Yoda - Mon Alliée Est La Force »), the app's catalogue
+// (CatalogCard, attributes.variant, 22/12/2026): Standard 101, Standard Foil 603, Hyperspace 365,
+// Hyperspace Foil 841, Standard Prestige 1057, Foil Prestige 1103, Serialized Prestige 1149. Read on the
+// scans: 101/264 (the set's main list holds 264 cards), art David Buisan on the four first versions,
+// another art by Kevin Sidharta and a gold frame on the three Prestige, and the stamp « 000/250 » on the
+// serialized one (swu-db's render of the stamp: every copy carries its own number out of 250). The
+// foil versions look the same as their plain ones on a flat scan, so they get a line, not a slide.
+// Prestige (official article « Packs of Prestige », starwarsunlimited.com, 08/01/2025, read through a web
+// search on 22/12/2026; the page answers 403 to our workflow): the last card of every Carbonite Edition
+// booster is a Prestige card, found nowhere else; three tiers, alternate art, the same with a Prestige
+// foil, and serialized; 250 serialized copies of each Prestige card for the whole print run.
+// The leader: Darth Revan, Scourge of the Old Republic (« Dark Revan - Fléau De L'Ancienne République »),
+// Standard 17, Hyperspace 281, Showcase 1021 (art Guillaume Ospital, read on the scan).
+// Prices: the app's own cote (CardPrice, language '' = TCGplayer market price of the English card via
+// tcgcsv, converted into euros by the app at the ECB rate), read on 22/12/2026, the TCGplayer figures
+// dated 15 to 22/12/2026 (priceUpdatedAt). TO CHECK AGAIN before 11/08/2027 (rafraichir).
+// Scans: swu-db.com renders (1117 x 1560), English cards: the official French images of the app's
+// catalogue are 300 px wide, too soft at this size.
+const game = 'starwarsunlimited';
+const PY = (n) => `rsv-db-yoda-${n}.png`;
+const RARETES = {
+  starwarsunlimited: {
+    pub: '2027-08-11',
+    title: 'Hyperspace, Prestige…',
+    size: [1117, 1560],
+    markLabel: 'LE REPÈRE',
+    zk: 2,
+    // The collector number, bottom right.
+    zooms: [[935, 1478, 170, 56]],
+    items: [
+      [PY(101), 'Normale', 'Standard', 'Numéro 101 sur 264, dans la liste du set.', 'Le cadre aux couleurs de ses aspects. Existe aussi en brillante, n°&nbsp;603.', null, 'Yoda, My Ally is the Force 101<br>(Mon alliée est la Force en VF)', '', { zooms: [[935, 1478, 170, 56], [0, 360, 300, 200]] }],
+      [PY(365), 'Hyperspace', 'Hyperspace', 'Numéro hors liste&nbsp;: 365.', 'La même illustration, le décor qui file jusqu’aux bords. Aussi en brillante, n°&nbsp;841.', null, 'Yoda, My Ally is the Force 365<br>(scan en VO)', '', { zooms: [[935, 1478, 170, 56], [0, 360, 300, 200]] }],
+      [PY(1057), 'Prestige', 'Prestige', 'Numéro hors liste&nbsp;: 1057.', 'Autre illustration, cadre doré, seulement en booster Carbonite. Brillante&nbsp;: n°&nbsp;1103.', null, 'Yoda, My Ally is the Force 1057<br>(scan en VO)', '', { zooms: [[935, 1478, 170, 56]] }],
+      [PY(1149), 'Prestige numérotée', 'Serialized Prestige', 'Chaque exemplaire a son numéro, sur&nbsp;250.', '250&nbsp;exemplaires de chaque carte Prestige, pour tout le tirage.', null, 'Yoda, My Ally is the Force 1149<br>(scan en VO)', '', { zooms: [[935, 1478, 170, 56], [40, 850, 300, 120]] }],
+      ['rsv-db-revan-1021.png', 'Showcase', 'Showcase · leaders', 'Numéro hors liste&nbsp;: 1021.', 'Réservé aux leaders&nbsp;: une illustration pleine carte, un cadre à part.', '191,99 €', 'Darth Revan, Scourge of the Old Republic 1021 (Dark Revan en VF), scan en VO', '', { size: [1560, 1117], zooms: [[1380, 1028, 170, 50]], rateNote: 'contre 0,19&nbsp;€ en normale' }],
+    ],
+    rates: '',
+    sources: 'Sources : appli BoostZ (versions et numéros), starwarsunlimited.com (boosters Carbonite, article du 08/01/2025), lus le 22/12/2026. Cartes : rendus swu-db.com en VO.',
+    credit: '© & ™ Lucasfilm Ltd., édité par Fantasy Flight Games.',
+  },
+};
+// The same card in its seven versions (the app's cote: TCGplayer market price of the English card, in
+// euros at the ECB rate, read on 22/12/2026).
+const PRIX = [['Normale', PY(101), 1.66], ['Normale brillante', PY(603), 2.52], ['Hyperspace', PY(365), 3.01], ['Hyperspace brillante', PY(841), 6.14], ['Prestige', PY(1057), 5.13], ['Prestige brillante', PY(1103), 18.32], ['Prestige numérotée', PY(1149), 1186.43]];
+const g = RARETES[game];
+window.PUB = g.pub;
+const C = GAMES[game][1], N = g.items.length;
+const [SW, SH] = g.size;
+const cardImg = (img, x, y, w, r, rev, iw = SW, ih = SH) => {
+  const h = w * ih / iw;
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);border:8px solid ${INK};border-radius:${w * .05}px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};z-index:3;background:#000"><img src="assets/${img}" style="width:100%;height:100%;display:block"></div>`;
+};
+// The zoom: a marker area of the scan, magnified to 420 px wide at most, as a sticker.
+const zoom = (img, [zx, zy, zw, zh], x, y, iw = SW, ih = SH) => {
+  const k = Math.min(g.zk || 2.8, 420 / zw), w = zw * k, h = zh * k;
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border:7px solid ${INK};border-radius:24px;box-shadow:12px 12px 0 ${SHADOW};overflow:hidden;z-index:5;transform:rotate(2deg);background:url(assets/${img}) ${-zx * k}px ${-zy * k}px / ${iw * k}px ${ih * k}px no-repeat"></div>`;
+};
+const zooms = (img, list, iw, ih) => {
+  let y = 410, html = '';
+  for (const z of list) { html += zoom(img, z, 600, y, iw, ih); y += z[3] * Math.min(g.zk || 2.8, 420 / z[2]) + 30; }
+  return [html, y + 4];
+};
+carousel([
+  ['1-couverture', `${ghosts([[70, 1080, 80, -6], [930, 1060, 70, 8]])}${track(0, 1180, .4)}${head('LE GUIDE · SAISON 2', game, 'Les versions')}
+    ${cardImg(PY(101), 120, 250, 260, -8)}${cardImg(PY(1057), 410, 220, 260, 0)}${cardImg(PY(1149), 700, 250, 260, 8)}
+    <div class="abs h" style="left:0;top:690px;width:1080px;text-align:center;font-size:84px">${g.title}<br><span style="color:${C}">tu t’y retrouves&nbsp;?</span></div>
+    <div class="abs mut" style="left:0;top:930px;width:1080px;text-align:center;font-weight:600;font-size:36px">Une carte, sept versions. Et le Showcase des leaders.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    ${location.hash === '#tiktok' ? '' : '<div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>'}`],
+  ...g.items.map(([img, name, alias, mark, look, rate, card, kind, own], i) => {
+    const o = Array.isArray(own) ? { zooms: own } : (own || {});
+    const [iw, ih] = o.size || [SW, SH];
+    const [zh, ty] = zooms(img, o.zooms || g.zooms, iw, ih);
+    return [`${i + 2}-${name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]+/g, '-')}`, `${track(i + 1, 335, .1)}${head(`VERSION ${i + 1} / ${N}`, game, 'Les raretés, saison 2')}
+    <div class="abs h" style="left:70px;top:${name.length > 16 ? 168 : 150}px;font-size:${name.length > 16 ? 70 : 100}px;white-space:nowrap">${name}</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${C}">${alias}</div>
+    ${iw > ih ? cardImg(img, 40, 400, 520, -2, false, iw, ih) : cardImg(img, 60, 360, 480, -2, false)}
+    <div class="abs lab" style="left:600px;top:372px;font-size:22px;letter-spacing:5px;color:${VSOFT}">${g.markLabel || 'LE SYMBOLE'}</div>
+    ${zh}
+    <div class="abs ui" style="left:600px;top:${ty}px;width:420px;font-size:34px;line-height:1.25">${mark}</div>
+    <div class="abs lab" style="left:600px;top:${ty + 140}px;font-size:22px;letter-spacing:5px;color:${VSOFT}">LA CARTE</div>
+    <div class="abs" style="left:600px;top:${ty + 178}px;width:420px;font-family:Poppins;font-weight:600;font-size:32px;line-height:1.3">${look}</div>
+    ${rate ? `<div class="abs" style="left:60px;top:${400 + 520 * ih / iw + 110}px;width:480px;text-align:center"><div class="h" style="font-size:72px;color:${C}">${rate.replace(' ', '&nbsp;')}</div><div class="mut" style="font-size:30px;font-weight:600;margin-top:6px">${o.rateNote || ''}</div></div>` : ''}
+    <div class="abs mut" style="left:60px;top:${iw > ih ? 400 + 520 * ih / iw + 30 : 360 + 480 * SH / SW + 24}px;width:480px;text-align:center;font-family:Exo;font-weight:600;font-size:24px">${card}</div>
+    ${src(`${rate ? 'Prix : cote de l’appli BoostZ, prix de marché TCGplayer des cartes anglaises, convertis au taux BCE, relevés du 15 au 22/12/2026. ' : ''}${g.sources} ${g.credit}`)}`];
+  }),
+  [`${N + 2}-les-prix`, `${head('LA MÊME CARTE', game, 'Les raretés, saison 2')}
+    <div class="abs h" style="left:70px;top:150px;font-size:84px">Même Yoda,<br><span style="color:${C}">plus de 700 fois le prix.</span></div>
+    ${PRIX.map(([k, img, v], i) => { const y = 420 + i * 112, last = i === PRIX.length - 1; return `${cardImg(img, 86, y - 4, 70, [-4, 3, -3, 4, -2, 3, -3][i])}
+      ${st(200, y, 810, 96, `<div style="display:flex;align-items:center;justify-content:space-between;height:100%;padding:0 36px"><div class="ui" style="font-size:34px">${k}</div><div class="h" style="font-size:48px;color:${last ? C : INK}">${eur(v).replace(' €', '&nbsp;€')}</div></div>`, { r: [-1, 1, -1, 1, -1, 1, -1][i], z: 3, fill: last ? '#2A2238' : null })}`; }).join('')}
+    ${src('Prix&nbsp;: cote de l’appli BoostZ, prix de marché TCGplayer des cartes anglaises, convertis au taux BCE, relevés du 15 au 22/12/2026. Légendes de la Force, n°&nbsp;101, 603, 365, 841, 1057, 1103 et 1149. ' + g.credit)}`],
+  [`${N + 3}-boostz`, `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [110, 1120, 70, 4], [920, 1100, 80, -6]])}${head('SUR BOOSTZ', game, 'Les raretés, saison 2')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:96px">Et la tienne,<br><span style="color:${C}">elle vaut combien&nbsp;?</span></div>
+    ${back(game, 330, 470, 180, -8, 2)}${back(game, 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>
