@@ -9,17 +9,18 @@
 // « Fidèle, en plus grand » of variantes-compte-a-rebours.html, with two changes: « avant 2027 » in plain
 // lilac (no brand gradient) and no glow behind the digits or behind 2027 (« je n'aime pas le chiffre avec
 // le glow derrière »): the plain night sky and its stars only.
-// Timeline (video without the hook, which accroche.html#bonneannee puts in front):
-//   0.5-2.0   « 31 DÉCEMBRE · 23:59:57 », « Plus que 3 secondes », « avant 2027 »; the 11 cards of the 3
-//             drop in one by one, like stickers
-//   3.2       tick: 23:59:58, « Plus que 2 secondes »; one card slides across, the 3 becomes a 2
-//   5.0       tick: 23:59:59, « Plus qu'une seconde »; the 2 re-forms into a 1 (three cards leave), the
+// Timeline. The video opens on the 3 already complete (its first frame is the cover: build the Reel with
+// the ffmpeg recipe in the post's note, a 0,5 s still then a 0,4 s dissolve, like the Christmas Reel; TanPib
+// rejected a hook that played the opening scene a second time):
+//   0-1.6     « 31 DÉCEMBRE · 23:59:57 », « Plus que 3 secondes », « avant 2027 » and the 3 of 11 cards
+//   1.6       tick: 23:59:58, « Plus que 2 secondes »; one card slides across, the 3 becomes a 2
+//   3.4       tick: 23:59:59, « Plus qu'une seconde »; the 2 re-forms into a 1 (three cards leave), the
 //             eight left are one per game
-//   6.8       midnight: « 1ER JANVIER · 00:00:00 », « Bonne année »; the eight cards fly into 2027 and 33
+//   5.2       midnight: « 1ER JANVIER · 00:00:00 », « Bonne année »; the eight cards fly into 2027 and 33
 //             more burst out from the centre into the other digits; one sparkle; then « Une vraie carte de
 //             chacun des 8 jeux »
-//   10.0      2027 breaks up: one card per game flies into a fan at the top, the others fade
-//   10.7-15.0 « Merci d'être là depuis le début. », « Que 2027 remplisse tes classeurs. », closing()
+//   8.4       2027 breaks up: one card per game flies into a fan at the top, the others fade
+//   9.1-13.4  « Merci d'être là depuis le début. », « Que 2027 remplisse tes classeurs. », closing()
 // Every digit is the 3 x 5 pixel font of direction 1, every pixel a real card. Each card keeps its game
 // and its tilt from one number to the next. window.render(t) depends on t alone.
 // The same eight real scans as the directions, credited on every frame that shows them:
@@ -63,7 +64,7 @@ const FONT = { 0: '111101101101111', 1: '010110010010111', 2: '111001111100111',
 const slots = (str, y, w) => { const sx = w * 1.1, sy = w * 1.4 * 1.07, cols = str.length * 4 - 1, x0 = 540 - (cols - 1) * sx / 2, out = [];
   [...str].forEach((ch, d) => [...FONT[ch]].forEach((on, i) => { if (on === '1') out.push([x0 + (d * 4 + (i % 3)) * sx, y + w * .7 + Math.floor(i / 3) * sy, w]); }));
   return out; };
-const W_BIG = 130, W_YEAR = 62;
+const W_BIG = 130, W_YEAR = 58; // 2027 spans x 65-1015: margins on both sides, tilt and shadow included
 const S3 = slots('3', 590, W_BIG), S2 = slots('2', 590, W_BIG), S1 = slots('1', 590, W_BIG), SY = slots('2027', 690, W_YEAR);
 const FAN = ORDER.map((g, i) => { const k = i - 3.5; return [540 + k * 106, 440 + k * k * 7, 168, k * 5]; });
 const d2 = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2;
@@ -108,7 +109,7 @@ const texts = [
   LINE('sub', 460, `<span class="h" style="font-size:76px;color:${VSOFT}">avant 2027</span>`),
 ].join('');
 
-const T1 = 3.2, T2 = 5.0, T3 = 6.8, T4 = 10.0, DUR = 15.0;
+const T1 = 1.6, T2 = 3.4, T3 = 5.2, T4 = 8.4, DUR = 13.4;
 reel(`${NIGHT}
   <div id="starsOut" class="abs" style="inset:0">${starField(80, STARS_OUT)}</div>
   <div id="starsMid" class="abs" style="inset:0">${starField(80, STARS_MID)}</div>
@@ -121,7 +122,7 @@ reel(`${NIGHT}
   <div class="abs h" ${A(T4 + .7, null, 0, 'rise')} style="left:60px;top:760px;width:960px;text-align:center;font-size:84px;color:#fff;z-index:30">Merci d’être là<br>depuis le début.</div>
   <div class="abs ui" ${A(T4 + 1.3, null, 0, 'rise')} style="left:60px;top:990px;width:960px;text-align:center;font-size:44px;line-height:1.3;color:${VSOFT};z-index:30">Que 2027 remplisse tes classeurs.</div>
   <div class="abs" ${A(T4 + 2.0, null, 0, 'rise')} style="left:0;top:0;width:1080px;height:1920px;z-index:30">${closing(1170, 96)}</div>
-  <div class="abs" ${A(.8, null, 0, 'fade')} style="left:70px;right:70px;top:1600px;font-family:Exo;font-size:22px;line-height:1.35;color:rgba(255,255,255,.5);text-align:center;z-index:30">${CREDIT}</div>`, DUR);
+  <div class="abs" ${A(-1, null, 0, 'fade')} style="left:70px;right:70px;top:1600px;font-family:Exo;font-size:22px;line-height:1.35;color:rgba(255,255,255,.5);text-align:center;z-index:30">${CREDIT}</div>`, DUR);
 
 const $ = (id) => document.getElementById(id);
 const place = (el, x, y, w, rot, op, z) => {
@@ -142,14 +143,13 @@ const baseRender = window.render;
 window.render = (t) => {
   baseRender(t); t0 = t;
   $('starsMid').style.opacity = 1 - smooth((t - T4) / .6);
-  show('l57', .5, T1); show('l58', T1, T2); show('l59', T2, T3);
-  show('t3', .7, T1, true); show('t2', T1 + .1, T2); show('t1', T2 + .1, T3);
-  show('sub', 1.0, T3, true);
+  show('l57', -1, T1); show('l58', T1, T2); show('l59', T2, T3);
+  show('t3', -1, T1); show('t2', T1 + .1, T2); show('t1', T2 + .1, T3);
+  show('sub', -1, T3);
   const sway = (i) => .7 * Math.sin(t * 1.2 + i * 1.7);
   const tick = 1 + .05 * bump((t - T1) / .45) + .05 * bump((t - T2) / .45);
   CD.forEach((c, i) => { const el = $('c' + i), r = c.r + sway(i);
-    if (t < T1) { const p = (t - .8 - i * .07) / .45, e = out3(p), s = S3[i];
-      place(el, s[0], s[1] - 40 * (1 - e), s[2] * (1.25 - .25 * backEase(p)), r + 8 * (1 - e), smooth(p / .3), 3 + (i % 5)); }
+    if (t < T1) { const s = S3[i]; place(el, s[0], s[1], s[2], r, 1, 3 + (i % 5)); }
     else if (t < T2) { const a = S3[i], b = S2[i], p = io3((t - T1) / .75), moving = d2(a, b) > 1;
       place(el, lerp(a[0], b[0], p), lerp(a[1], b[1], p), a[2] * tick * (1 + (moving ? .14 * bump(p) : 0)), r, 1, moving ? 20 : 3 + (i % 5)); }
     else if (t < T3) { const a = S2[i];
