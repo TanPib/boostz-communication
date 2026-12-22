@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ bonne année, 5 variantes du compte à rebours</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// FIVE VARIANTS (22/12/2026) of direction 1 « Le compte à rebours » of directions-bonne-annee.html, for
+// the New Year Reel of 01/01/2027: TanPib chose it (« J'adore la version 1 ! ») and asked « Propose-m'en
+// 5 variables ». Same method: three key frames of the future 9:16 Reel per variant (v<N>-<k>: the opening,
+// which is also the cover and must read at thumbnail size inside the 3:4 band, a middle beat, the end
+// with closing()), plus a title band (t<N>); assembled with ffmpeg into
+// sortie/directions/compte-a-rebours-v<N>.jpg (band on top, the three frames at 720 x 1280 under it).
+// No launch date anywhere (TanPib, 22/12/2026): closing() says « bientôt ».
+// The same eight real scans as direction 1, credited on every frame that shows them:
+//   Pokémon      Celebi, promo XY187, French scan (atk-celebi-xy187.png, 600 x 825)
+//   Yu-Gi-Oh!    Slifer, le Dragon Céleste, SBCB-FR201, French (cde-slifer-sbcb-fr.png, Yugipedia)
+//   One Piece    Kouzuki Hiyori OP04-103, English, scan of the shop Card Cavern (ja-op-hiyori-op04-103-ccv.jpg)
+//   Lorcana      La Deuxième Étoile sur la Droite, enchantée 210/204, French (nu-lo-deuxieme-etoile-set4-210.jpg)
+//   Magic        Timetwister, Unlimited 1993 (p9-u-timetwister.png)
+//   Star Wars U. Faucon Millenium, Tas de ferraille, hyperespace SOR 455, English (zm-swu-faucon-sor-455-swudb.png, swu-db.com)
+//   Dragon Ball  Kinto-un BT3-104, Masters (cie-db-kintoun-bt3-104-tcgp.jpg, TCGplayer, 260 x 363: never shown wider than 300 px)
+//   Warcraft     Highlord Tirion Fordring, Wrathgate 21/220 (jw-tirion.png, warcraft.wiki.gg)
+// Card backs are the app's own (assets/dos-<game>.svg).
+window.PUB = '2027-01-01';
+const IMG = { pokemon: 'atk-celebi-xy187.png', yugioh: 'cde-slifer-sbcb-fr.png', onepiece: 'ja-op-hiyori-op04-103-ccv.jpg',
+  lorcana: 'nu-lo-deuxieme-etoile-set4-210.jpg', magic: 'p9-u-timetwister.png', starwarsunlimited: 'zm-swu-faucon-sor-455-swudb.png',
+  dragonball: 'cie-db-kintoun-bt3-104-tcgp.jpg', wow: 'jw-tirion.png' };
+const OWNER = { pokemon: 'Pokémon (FR)', yugioh: 'Konami (FR)', onepiece: 'Bandai (scan Card Cavern)', lorcana: 'Ravensburger · Disney (FR)',
+  magic: 'Wizards of the Coast', starwarsunlimited: 'Fantasy Flight Games · Lucasfilm', dragonball: 'Bandai (scan TCGplayer)', wow: 'Blizzard' };
+const ORDER = ['pokemon', 'lorcana', 'yugioh', 'magic', 'onepiece', 'dragonball', 'starwarsunlimited', 'wow'];
+// Every frame records the games whose fronts it shows, and credits exactly those.
+let USED = new Set();
+const credit = () => 'Cartes : ' + ALL8.filter((g) => USED.has(g)).map((g) => OWNER[g]).join(', ');
+const frame = (fn, y = 1580, col) => { USED = new Set(); const html = fn(); return html + (USED.size ? SRC(credit(), y, col) : ''); };
+const T = (x, y, w, txt, size, col, align = 'left', extra = '') => `<div class="h" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;text-align:${align};font-size:${size}px;color:${col};z-index:20;${extra}">${txt}</div>`;
+const U = (x, y, w, txt, size, col, align = 'left', extra = '') => `<div class="ui" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;text-align:${align};font-size:${size}px;color:${col};z-index:20;line-height:1.3;${extra}">${txt}</div>`;
+const SRC = (txt, y = 1580, col = 'rgba(255,255,255,.5)') => `<div style="position:absolute;left:70px;right:70px;top:${y}px;font-family:Exo;font-size:22px;line-height:1.35;color:${col};text-align:center;z-index:20">${txt}</div>`;
+const LAB = (y, txt, col = SUN) => U(0, y, 1080, `<span class="lab" style="letter-spacing:6px">${txt}</span>`, 26, col, 'center');
+const GRAD = 'background:linear-gradient(90deg,#FF4FA0,#8B3DFF,#3AA9FF);-webkit-background-clip:text;background-clip:text;color:transparent';
+const rnd = (i, k) => ((Math.sin(i * 127.1 + k * 311.7) * 43758.5453) % 1 + 1) % 1;
+const NIGHT = `<div style="position:absolute;inset:0;background:radial-gradient(1100px 1200px at 50% 40%,#1B1330 0%,#131020 50%,#0B0812 100%)"></div>`;
+const close = (top) => `<div style="position:absolute;inset:0;z-index:20">${closing(top, 96)}</div>`;
+const glow = (cx, cy, r, c) => `<div class="abs" style="left:${cx - r}px;top:${cy - r}px;width:${2 * r}px;height:${2 * r}px;border-radius:50%;background:radial-gradient(closest-side,${c},transparent);z-index:1"></div>`;
+const stars = (n, keep = [], op = 1) => Array.from({ length: n }, (_, i) => { const x = rnd(i, 1) * 1080, y = rnd(i, 2) * 1920;
+  if (keep.some(([a, b]) => y > a - 10 && y < b + 10)) return '';
+  const s = 2 + rnd(i, 3) * 4; return `<div style="position:absolute;left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:${s.toFixed(1)}px;height:${s.toFixed(1)}px;border-radius:50%;background:#fff;opacity:${((.2 + rnd(i, 4) * .5) * op).toFixed(2)}"></div>`; }).join('');
+
+// A real card by its centre. o: {horiz, border, shadow, flip (rotateY degrees), back (draw the app's back)}.
+const cc = (g, cx, cy, w, rot = 0, z = 3, o = {}) => { if (!o.back) USED.add(g);
+  if (g === 'dragonball' && w > 300) w = 300;
+  const h = w * 1.4, b = Math.max(3, Math.round(w * .04)), bc = o.border || INK, sc = o.shadow || SHADOW;
+  const tf = `rotate(${(o.horiz ? 90 : 0) + rot}deg)` + (o.flip ? ` perspective(${w * 6}px) rotateY(${o.flip}deg)` : '');
+  const face = o.back ? `<img src="assets/dos-${g}.svg" style="width:100%;height:100%;object-fit:cover;display:block">`
+    : `<img src="assets/${IMG[g]}" style="width:100%;height:100%;object-fit:cover;display:block">`;
+  const shine = o.flip ? `<div style="position:absolute;inset:0;background:linear-gradient(${o.flip > 0 ? 90 : 270}deg,rgba(255,255,255,.55),transparent 55%)"></div>` : '';
+  return `<div class="abs" style="left:${cx - w / 2}px;top:${cy - h / 2}px;width:${w}px;height:${h}px;transform:${tf};border:${b}px solid ${bc};border-radius:${w * .06}px;overflow:hidden;box-shadow:${o.flip ? 0 : b * 2}px ${b * 2}px 0 ${sc};z-index:${z};background:#000">${face}${shine}</div>`; };
+
+// ---------- Two ways to draw a digit ----------
+// a) The 3 x 5 pixel font of direction 1: every pixel is a card.
+const FONT = { 0: '111101101101111', 2: '111001111100111', 3: '111001111001111', 7: '111001001001001' };
+// Calls put(n, x, y, w) for every pixel of str, centred on x = 540 with its top at y.
+const pixels = (str, y, w, put) => { const sx = w * 1.1, sy = w * 1.4 * 1.07, cols = str.length * 4 - 1; let k = 0, out = '';
+  const x0 = 540 - (cols - 1) * sx / 2;
+  [...str].forEach((ch, d) => [...FONT[ch]].forEach((on, i) => { if (on !== '1') return;
+    const n = k++; out += put(n, x0 + (d * 4 + (i % 3)) * sx, y + w * .7 + Math.floor(i / 3) * sy, w, d); }));
+  return out; };
+// b) A stroke font: each digit is a path in a 100 x 160 box; cards are dealt along it.
+const arc = (cx, cy, r, a0, a1, ry = r, n = 40) => Array.from({ length: n + 1 }, (_, i) => { const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; return [cx + Math.cos(a) * r, cy + Math.sin(a) * ry]; });
+const lineP = (x0, y0, x1, y1, n = 20) => Array.from({ length: n + 1 }, (_, i) => [x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n]);
+const PATHS = {
+  3: [...arc(50, 44, 36, -160, 90), ...arc(50, 116, 40, -90, 160).slice(1)],
+  2: (() => { const a = arc(50, 46, 38, -165, 30), e = a[a.length - 1]; return [...a, ...lineP(e[0], e[1], 12, 156).slice(1), ...lineP(12, 156, 90, 156).slice(1)]; })(),
+  0: arc(50, 80, 40, -90, 270, 74, 80),
+  7: [...lineP(10, 6, 90, 6), ...lineP(90, 6, 42, 156).slice(1)],
+};
+const LEN = (p) => p.slice(1).reduce((s, q, i) => s + Math.hypot(q[0] - p[i][0], q[1] - p[i][1]), 0);
+// n points evenly spaced along p (closed: the last one does not repeat the first), with the tangent angle.
+const along = (p, n, closed = false, inset = 0) => { const L = LEN(p), out = []; let acc = 0, j = 0;
+  for (let k = 0; k < n; k++) { const t = closed ? L * k / n : (n === 1 ? 0 : inset + (L - 2 * inset) * k / (n - 1));
+    while (j < p.length - 2 && acc + Math.hypot(p[j + 1][0] - p[j][0], p[j + 1][1] - p[j][1]) < t) { acc += Math.hypot(p[j + 1][0] - p[j][0], p[j + 1][1] - p[j][1]); j++; }
+    const seg = Math.hypot(p[j + 1][0] - p[j][0], p[j + 1][1] - p[j][1]) || 1, f = Math.min(1, (t - acc) / seg);
+    out.push([p[j][0] + (p[j + 1][0] - p[j][0]) * f, p[j][1] + (p[j + 1][1] - p[j][1]) * f, Math.atan2(p[j + 1][1] - p[j][1], p[j + 1][0] - p[j][0]) * 180 / Math.PI]); }
+  return out; };
+// Lays out str in the stroke font: s the scale, gap between digit boxes; step (px between cards) or counts.
+// Returns the card slots [x, y, angle, digit] and each digit's path in page pixels.
+const strokes = (str, top, s, gap, step, counts, inset = 0) => { const W = str.length * 100 * s + (str.length - 1) * gap, x0 = 540 - W / 2, slots = [], paths = [];
+  [...str].forEach((ch, d) => { const ox = x0 + d * (100 * s + gap), P = PATHS[ch].map(([x, y]) => [ox + x * s, top + y * s]);
+    paths.push(P); const n = counts ? counts[d] : Math.max(2, Math.round(LEN(P) / step) + (ch === '0' ? 0 : 1));
+    along(P, n, ch === '0', inset).forEach(([x, y, a]) => slots.push([x, y, a, d])); });
+  return { slots, paths }; };
+const svgPath = (P) => 'M' + P.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L') ;
+
+// ---------- 1. FIDÈLE, EN PLUS GRAND ----------
+// Direction 1 as TanPib liked it, every card as big as the frame allows: the 3 fills the 3:4 band, at
+// midnight 2027 fills the width in a warm glow, and the end shows the eight cards themselves, readable.
+const bigNum = (str, y, w) => pixels(str, y, w, (n, x, yy, ww, d) => cc(ORDER[n % 8], x, yy, ww, (rnd(n + d * 7, 7) - .5) * 8, 3 + (n % 5)));
+const v1a = frame(() => `${NIGHT}${stars(60, [[250, 560], [1560, 1700]])}
+  ${LAB(280, '31 DÉCEMBRE · 23:59:57')}
+  ${T(0, 330, 1080, 'Plus que 3 secondes', 104, '#fff', 'center')}
+  ${T(0, 460, 1080, '<span style="' + GRAD + '">avant 2027</span>', 76, '#fff', 'center')}
+  ${glow(540, 1070, 560, 'rgba(139,61,255,.30)')}
+  ${bigNum('3', 590, 130)}`, 1600);
+const v1b = frame(() => `${NIGHT}${stars(70, [[330, 560], [640, 1180], [1230, 1320], [1560, 1700]])}
+  ${glow(540, 920, 700, 'rgba(139,61,255,.34)')}${glow(540, 920, 440, 'rgba(252,211,77,.30)')}
+  ${LAB(340, '1ER JANVIER · 00:00:00')}
+  ${T(0, 390, 1080, 'Bonne année', 140, '#fff', 'center')}
+  ${bigNum('2027', 690, 62)}
+  ${deco([['etincelle', 870, 160, 120, 8]])}
+  ${U(60, 1240, 960, 'Une vraie carte de chacun des 8 jeux', 44, VSOFT, 'center')}`);
+const FAN = () => ORDER.map((g, i) => { const k = i - 3.5; return cc(g, 540 + k * 106, 440 + k * k * 7, 168, k * 5, 3 + i); }).join('');
+const v1c = frame(() => `${NIGHT}${stars(50, [[250, 1700]])}
+  ${FAN()}
+  ${T(60, 760, 960, 'Merci d’être là<br>depuis le début.', 84, '#fff', 'center')}
+  ${U(60, 990, 960, 'Que 2027 remplisse tes classeurs.', 44, VSOFT, 'center')}
+  ${close(1170)}`, 1600);
+
+// ---------- 2. L'AFFICHEUR DIGITAL ----------
+// A seven-segment clock: every lit segment is a real card lying flat (sideways for the bars), the
+// unlit ones stay as faint glass outlines.
+const SEG = { 0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 5: 'afgcd', 7: 'abc', 9: 'abcdfg' };
+let segN = 0;
+// One digit, its top left at (x, y); w the card's short side, g the gap between segments. A vertical
+// segment is two cards end to end, a horizontal one three, reaching into the corners so the digit reads
+// as one connected shape (single cards with empty corners read as scattered cards).
+const segDigit = (ch, x, y, w, g) => { const L = w * 1.4, M = 2 * L + g / 2, gc = g / 2;
+  const S = { a: [x + w + g + M / 2, y + w / 2, 1], g: [x + w + g + M / 2, y + 1.5 * w + 2 * g + M, 1], d: [x + w + g + M / 2, y + 2.5 * w + 4 * g + 2 * M, 1],
+    f: [x + w / 2, y + w + g + M / 2, 0], b: [x + 1.5 * w + 2 * g + M, y + w + g + M / 2, 0],
+    e: [x + w / 2, y + 2 * w + 3 * g + 1.5 * M, 0], c: [x + 1.5 * w + 2 * g + M, y + 2 * w + 3 * g + 1.5 * M, 0] };
+  return Object.entries(S).map(([k, [cx, cy, horiz]]) => { const on = SEG[ch].includes(k), ww = horiz ? 3 * L + 2 * gc : w, hh = horiz ? w : M;
+    const offs = horiz ? [-(L + gc), 0, L + gc] : [-(L + gc) / 2, (L + gc) / 2];
+    return on ? `<div class="abs" style="left:${cx - ww / 2}px;top:${cy - hh / 2}px;width:${ww}px;height:${hh}px;border-radius:${w * .2}px;background:rgba(139,61,255,.75);filter:blur(${w * .28}px);z-index:2"></div>`
+        + offs.map((o) => cc(ORDER[segN++ % 8], cx + (horiz ? o : 0), cy + (horiz ? 0 : o), w, 0, 4 + (horiz ? 1 : 0), { horiz: !!horiz })).join('')
+      : `<div class="abs" style="left:${cx - ww / 2}px;top:${cy - hh / 2}px;width:${ww}px;height:${hh}px;border-radius:${w * .1}px;border:3px solid rgba(196,181,253,.16);background:rgba(196,181,253,.05);z-index:2"></div>`; }).join(''); };
+const segW = (w, g) => 4.8 * w + 2.5 * g, segH = (w, g) => 8.6 * w + 5 * g;
+const colon = (x, y, w, g, col = SUN) => { const H = segH(w, g), d = w * .5;
+  return [H * .32, H * .68].map((yy) => `<div class="abs" style="left:${x - d / 2}px;top:${y + yy - d / 2}px;width:${d}px;height:${d}px;border-radius:${d * .2}px;background:${col};border:${Math.max(2, w * .06)}px solid ${INK};z-index:4"></div>`).join(''); };
+// A row of digits (':' allowed), centred on x = 540, top at y.
+const segRow = (str, y, w, g, dg) => { const items = [...str].map((c) => c === ':' ? w * .9 : segW(w, g));
+  const W = items.reduce((a, b) => a + b, 0) + (items.length - 1) * dg; let x = 540 - W / 2, out = '';
+  [...str].forEach((c, i) => { out += c === ':' ? colon(x + items[i] / 2, y, w, g) : segDigit(c, x, y, w, g); x += items[i] + dg; });
+  return out; };
+const PANEL = (x, y, w, h) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:44px;background:linear-gradient(180deg,#0E0A18,#160F26);border:6px solid ${INK};box-shadow:16px 16px 0 ${SHADOW};z-index:1"></div>`;
+const v2a = frame(() => { segN = 0; return `${NIGHT}${stars(50, [[250, 560], [580, 1560]])}
+  ${LAB(280, '31 DÉCEMBRE')}
+  ${T(0, 330, 1080, 'Plus que 3 secondes', 104, '#fff', 'center')}
+  ${T(0, 460, 1080, '<span style="' + GRAD + '">avant 2027</span>', 76, '#fff', 'center')}
+  ${PANEL(110, 590, 860, 960)}
+  ${segRow('23:59', 630, 20, 3, 14)}
+  ${segRow('57', 852, 74, 6, 40)}`; });
+const v2b = frame(() => { segN = 0; return `${NIGHT}${stars(50, [[170, 400], [420, 1700]])}
+  ${LAB(180, '1ER JANVIER · 00:00:00')}
+  ${T(0, 230, 1080, 'Bonne année', 120, '#fff', 'center')}
+  ${PANEL(190, 410, 700, 1190)}
+  ${segRow('20', 450, 58, 5, 40)}
+  ${segRow('27', 1020, 58, 5, 40)}
+  ${deco([['etincelle', 900, 70, 100, 10]])}`; }, 1640);
+const v2c = frame(() => { segN = 0; return `${NIGHT}${stars(50, [[200, 1700]])}
+  ${PANEL(240, 220, 600, 300)}
+  ${segRow('2027', 265, 22, 3, 18)}
+  ${T(60, 700, 960, 'Merci d’être là<br>depuis le début.', 84, '#fff', 'center')}
+  ${U(60, 930, 960, 'Que 2027 remplisse tes classeurs.', 44, VSOFT, 'center')}
+  ${close(1140)}`; }, 1600);
+
+// ---------- 3. LES DOS QUI SE RETOURNENT ----------
+// Direction 1's pixel digits, first dealt face down with the app's backs; each second flips them to
+// their real fronts, and at midnight the last ones turn over into 2027.
+// state(n, d): 'back', 'front', or a rotateY angle for a card caught mid-flip.
+const flipNum = (str, y, w, state) => pixels(str, y, w, (n, x, yy, ww, d) => { const g = ORDER[n % 8], s = state(n, d), r = (rnd(n + d * 7, 7) - .5) * 8;
+  return s === 'back' ? cc(g, x, yy, ww, r, 3 + (n % 5), { back: true }) : s === 'front' ? cc(g, x, yy, ww, r, 3 + (n % 5))
+    : cc(g, x, yy, ww, 0, 9, { flip: s, back: Math.abs(s) > 90 ? false : s < 0 }); });
+const v3a = frame(() => `${NIGHT}${stars(60, [[250, 560], [1560, 1700]])}
+  ${LAB(280, '31 DÉCEMBRE · 23:59:57')}
+  ${T(0, 330, 1080, 'Plus que 3 secondes', 104, '#fff', 'center')}
+  ${T(0, 460, 1080, '<span style="' + GRAD + '">avant 2027</span>', 76, '#fff', 'center')}
+  ${flipNum('3', 600, 120, (n) => n < 2 ? 'front' : n === 2 ? 52 : n === 3 ? -48 : 'back')}`);
+const v3b = frame(() => `${NIGHT}${stars(60, [[290, 560], [650, 1120], [1180, 1270], [1560, 1700]])}
+  ${LAB(320, '1ER JANVIER · 00:00:00')}
+  ${T(0, 370, 1080, 'Bonne année', 140, '#fff', 'center')}
+  ${flipNum('2027', 680, 60, (n, d) => d < 3 ? 'front' : n === 34 ? 56 : n === 36 ? -50 : n > 36 ? 'back' : 'front')}
+  ${U(60, 1190, 960, 'Tous les dos se retournent à minuit', 44, VSOFT, 'center')}
+  ${deco([['etincelle', 880, 170, 110, 8]])}`);
+const v3c = frame(() => `${NIGHT}${stars(50, [[180, 1700]])}
+  ${flipNum('2027', 250, 38, () => 'front')}
+  ${T(60, 700, 960, 'Merci d’être là<br>depuis le début.', 84, '#fff', 'center')}
+  ${U(60, 930, 960, 'Que 2027 remplisse tes classeurs.', 44, VSOFT, 'center')}
+  ${close(1140)}`, 1600);
+
+// ---------- 4. VERSION CLAIRE ----------
+// The same countdown on the light brand background: dark outlines, hard violet shadows, and at
+// midnight a confetti of tiny card backs.
+const INKD = '#1A1424', ACC = '#7C3AED';
+const LIGHT = `<div style="position:absolute;inset:0;background:linear-gradient(180deg,#FFFFFF 0%,#F6F4FA 100%)"></div>
+  <div style="position:absolute;inset:0;background:radial-gradient(900px 900px at 50% 52%,rgba(124,58,237,.07),transparent 70%)"></div>`;
+const LC = { border: INKD, shadow: 'rgba(124,58,237,.85)' };
+const lightNum = (str, y, w) => pixels(str, y, w, (n, x, yy, ww, d) => cc(ORDER[n % 8], x, yy, ww, (rnd(n + d * 7, 7) - .5) * 8, 3 + (n % 5), LC));
+// Confetti: tiny backs, scattered outside the rectangles listed in keep ([x0, y0, x1, y1]).
+const confetti = (n, keep, seed = 0, wMin = 30, wMax = 50) => { let out = '', k = 0; const placed = [];
+  for (let i = 0; k < n && i < n * 60; i++) { const x = 40 + rnd(i + seed, 1) * 1000, y = 120 + rnd(i + seed, 2) * 1700, w = wMin + rnd(i + seed, 3) * (wMax - wMin);
+    if (keep.some(([a, b, c, d]) => x > a - w && x < c + w && y > b - w && y < d + w)) continue;
+    if (placed.some(([px, py]) => Math.hypot(px - x, py - y) < 130)) continue; placed.push([x, y]);
+    out += cc(ORDER[k % 8], x, y, w, rnd(i + seed, 4) * 360, 2, { back: true, border: INKD, shadow: 'rgba(26,20,36,.25)' }); k++; }
+  return out; };
+// closing() in dark ink for the light page (same words, same wordmark).
+const closeLight = (top) => close(top).replace('color:#fff">boost', `color:${INKD}">boost`).replace('class="abs mut" style="', 'class="abs" style="color:#5B5470;').replace(`color:${VSOFT}">`, `color:${ACC}">`);
+const v4a = frame(() => `${LIGHT}
+  ${LAB(280, '31 DÉCEMBRE · 23:59:57', ACC)}
+  ${T(0, 330, 1080, 'Plus que 3 secondes', 104, INKD, 'center')}
+  ${T(0, 460, 1080, '<span style="' + GRAD + '">avant 2027</span>', 76, INKD, 'center')}
+  ${lightNum('3', 590, 128)}`, 1600, 'rgba(26,20,36,.55)');
+const v4b = frame(() => `${LIGHT}
+  ${confetti(26, [[40, 330, 1040, 580], [20, 640, 1060, 1120], [60, 1140, 1020, 1220], [60, 1560, 1020, 1660]], 5)}
+  ${LAB(350, 'MINUIT PILE', ACC)}
+  ${T(0, 400, 1080, 'Bonne année', 140, INKD, 'center')}
+  ${lightNum('2027', 660, 60)}
+  ${U(60, 1150, 960, 'Une vraie carte de chacun des 8 jeux', 44, ACC, 'center')}`, 1580, 'rgba(26,20,36,.55)');
+const v4c = frame(() => `${LIGHT}
+  ${lightNum('2027', 250, 38)}
+  ${confetti(10, [[0, 200, 1080, 1700]], 41)}
+  ${T(60, 700, 960, 'Merci d’être là<br>depuis le début.', 84, INKD, 'center')}
+  ${U(60, 930, 960, 'Que 2027 remplisse tes classeurs.', 44, ACC, 'center')}
+  ${closeLight(1140)}`, 1600, 'rgba(26,20,36,.55)');
+
+// ---------- 5. NÉON DE LA MARQUE ----------
+// Each digit is a neon tube in the brand gradient, empty at first; the cards slide into it one by one
+// (lying along the tube), and at midnight 2027 lights up in full.
+let gid = 0;
+const neon = (paths, W, x0 = 0, x1 = 1080, bright = 1) => { const id = 'n' + (gid++), d = paths.map(svgPath).join(' ');
+  return `<svg class="abs" width="1080" height="1920" style="left:0;top:0;z-index:2;overflow:visible"><defs>
+    <linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x0}" y1="0" x2="${x1}" y2="0"><stop offset="0" stop-color="#FF4FA0"/><stop offset=".5" stop-color="#8B3DFF"/><stop offset="1" stop-color="#3AA9FF"/></linearGradient>
+    <filter id="${id}b" filterUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920"><feGaussianBlur stdDeviation="${W * .22}"/></filter></defs>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="${d}" stroke="url(#${id})" stroke-width="${W + 26}" filter="url(#${id}b)" opacity="${.85 * bright}"/>
+      <path d="${d}" stroke="url(#${id})" stroke-width="${W}"/>
+      <path d="${d}" stroke="#0E0A18" stroke-width="${W - 16}"/>
+      <path d="${d}" stroke="#fff" stroke-width="3" opacity=".18"/></g></svg>`; };
+// Cards lying along the tube; filled: how many slots hold a card.
+const tube = (slots, w, filled = 1e9) => slots.map(([x, y, a], n) => n < filled ? cc(ORDER[n % 8], x, y, w, a + 90, 4 + n) : '').join('');
+const N3 = strokes('3', 716, 4.1, 0, 0, [8], 50), N27 = strokes('2027', 700, 2.25, 22, 100, null, 22), N27s = strokes('2027', 250, 1.2, 18, 1e9);
+const v5a = frame(() => `${NIGHT}${stars(50, [[250, 560], [1560, 1700]])}
+  ${LAB(280, '31 DÉCEMBRE · 23:59:57')}
+  ${T(0, 330, 1080, 'Plus que 3 secondes', 104, '#fff', 'center')}
+  ${T(0, 460, 1080, '<span style="' + GRAD + '">avant 2027</span>', 76, '#fff', 'center')}
+  ${neon(N3.paths, 170, 300, 780)}
+  ${tube(N3.slots, 132, 6)}`);
+const v5b = frame(() => `${NIGHT}${stars(60, [[340, 560], [600, 1180], [1230, 1320], [1560, 1700]])}
+  ${glow(540, 880, 620, 'rgba(139,61,255,.32)')}
+  ${LAB(350, '1ER JANVIER · 00:00:00')}
+  ${T(0, 400, 1080, 'Bonne année', 140, '#fff', 'center')}
+  ${neon(N27.paths, 92)}
+  ${tube(N27.slots, 66)}
+  ${U(60, 1250, 960, 'Une vraie carte de chacun des 8 jeux', 44, VSOFT, 'center')}
+  ${deco([['etincelle', 880, 170, 110, 8]])}`);
+const v5c = frame(() => `${NIGHT}${stars(50, [[180, 1700]])}
+  ${glow(540, 360, 420, 'rgba(139,61,255,.28)')}
+  ${neon(N27s.paths, 30, 280, 800, 1.2)}
+  ${T(60, 700, 960, 'Merci d’être là<br>depuis le début.', 84, '#fff', 'center')}
+  ${U(60, 930, 960, 'Que 2027 remplisse tes classeurs.', 44, VSOFT, 'center')}
+  ${close(1140)}`);
+
+// ---------- Title bands for the overviews ----------
+const VARS = [
+  ['Fidèle, en plus grand', 'La version 1, cartes plus grandes ; à minuit, 2027 prend toute la largeur dans une lueur dorée, et la fin montre les 8 cartes.', 'Réel : les 8 scans · Dessiné : les étoiles et la lueur'],
+  ['L’afficheur digital', 'Un réveil à 7 segments : chaque segment allumé est fait de vraies cartes posées à plat. 23:59:57, puis l’écran passe à 2027.', 'Réel : les 8 scans · Dessiné : le boîtier, les segments éteints'],
+  ['Les dos qui se retournent', 'Les chiffres sont faits des dos de l’app ; chaque seconde les retourne sur les vraies cartes, et à minuit tout bascule en 2027.', 'Réel : les 8 scans · Dos : ceux de l’app BoostZ'],
+  ['Version claire', 'Le même compte à rebours sur le fond clair de la marque, ombres violettes, et à minuit des confettis de petits dos de cartes.', 'Réel : les 8 scans · Dos : ceux de l’app BoostZ'],
+  ['Néon de la marque', 'Des tubes néon aux couleurs BoostZ, vides au départ : les cartes s’y glissent une à une, et 2027 s’allume à minuit.', 'Réel : les 8 scans · Dessiné : les tubes néon, dans le dégradé de la marque'],
+];
+const band = ([t, p, m], i) => `<div style="position:absolute;inset:0;background:#0B0812"></div>
+  <div class="h" style="position:absolute;left:40px;top:40px;font-size:96px;color:#fff"><span style="color:${VSOFT}">${i + 1}.</span> ${t}</div>
+  <div class="ui" style="position:absolute;left:44px;top:160px;width:2200px;font-size:34px;color:#fff;font-weight:600">${p}</div>
+  <div class="ui" style="position:absolute;left:44px;top:224px;width:2200px;font-size:30px;color:rgba(196,181,253,.8);font-weight:600">${m}</div>`;
+
+const FR = [[v1a, v1b, v1c], [v2a, v2b, v2c], [v3a, v3b, v3c], [v4a, v4b, v4c], [v5a, v5b, v5c]];
+document.head.insertAdjacentHTML('beforeend', `<style>.p.f{height:1920px}.p.t{width:2280px;height:300px}</style>`);
+carousel([...FR.flatMap((fs, i) => fs.map((h, k) => [`v${i + 1}-${k + 1}`, h])), ...VARS.map((d, i) => [`t${i + 1}`, band(d, i)])]);
+document.querySelectorAll('.p').forEach((p) => p.classList.add(p.id.startsWith('t') ? 't' : 'f'));
+</script></body></html>
