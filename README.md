@@ -102,6 +102,8 @@ Ce dépôt est public exprès : Metricool, qui programme les publications, récu
 | `videos/2026-12-23-story-analyse-lorcana.mp4` | mer. 23/12/2026, 10 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
 | `videos/2026-12-23-classeur-noel.mp4` | mer. 23/12/2026, 18 h — Instagram, TikTok, Facebook | Reel 9:16, Instagram : Deck The Halls (Jazz) |
 | `videos/2026-12-23-story-classeur-noel.mp4` | mer. 23/12/2026, 18 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
+| `videos/2026-12-25-joyeux-noel.mp4` | ven. 25/12/2026, 10 h — Instagram, TikTok, Facebook | Reel 9:16, 23,5 s, Mixkit n° 985 intégrée, Instagram : The First Noel |
+| `videos/2026-12-25-story-joyeux-noel.mp4` | ven. 25/12/2026, 10 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
 | `images/2026-12-25-tu-preferes-lorcana-swu/` | ven. 25/12/2026, 18 h — Instagram, TikTok, Facebook | carrousel 4:5, 3 JPEG, diaporama TikTok |
 | `videos/2026-12-25-story-tu-preferes-lorcana-swu.mp4` | ven. 25/12/2026, 18 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
 | `images/2026-12-26-artiste-pokemon/` | sam. 26/12/2026, 10 h — Instagram, TikTok, Facebook | carrousel 4:5, 6 JPEG, diaporama TikTok |

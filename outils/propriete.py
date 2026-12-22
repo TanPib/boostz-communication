@@ -264,7 +264,7 @@ POSTS = {  # date: (IPs, photo credit or '')
  '2026-12-26': ('P', "Images des cartes : TCGdex, pokemontcg.io."),
  '2026-12-28-2': ('PLOM', "Captures de l'appli BoostZ."),
  '2026-12-23-2': ('PLMY', "Images des cartes : Scryfall, Ravensburger, TCGdex, YGOPRODeck."),
- '2026-12-25': (ALL, "Images des cartes : TCGdex (Pokémon, édition française), YGOPRODeck (Yu-Gi-Oh!), TCGplayer (One Piece), Ravensburger (Lorcana, édition française), Scryfall (Magic), swu-db.com (Star Wars Unlimited), Total Cards (Dragon Ball), warcraft.wiki.gg (Warcraft). Table de Noël : illustration générée par IA. Capture de l'appli BoostZ (bêta)."),
+ '2026-12-25': (ALL, "Images des cartes : TCGdex (Pokémon, édition française), YGOPRODeck (Yu-Gi-Oh!), TCGplayer (One Piece), Ravensburger (Lorcana, édition française), Scryfall (Magic), swu-db.com (Star Wars Unlimited), Total Cards (Dragon Ball), warcraft.wiki.gg (Warcraft). Table de Noël : illustration générée par IA. Vidéo de l'appli BoostZ (bêta)."),
  '2026-12-31-2': (ALL, ''),
  '2026-12-27': ('P', "Photos des contrefaçons : justinbasil.com."),
  '2026-12-30': ('PMO', "Images : slabfol.io (Pikachu Illustrator), Dexerto (Pikachu « imperméable »), Goldin via ICv2 (Black Lotus, carte trophée de Luffy), Sports Illustrated (Dracaufeu), polkastarter.com (boîte 1re édition)."),
