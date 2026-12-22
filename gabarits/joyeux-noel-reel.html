@@ -34,7 +34,7 @@ window.PUB = '2026-12-25';
 // marked SAMPLE like every TCGplayer and dbs-cardgame.com image of Masters cards), Lady Jaina Proudmoore
 // (warcraft.wiki.gg).
 // Music: Mixkit n° 985 « Christmas Lullaby », from 5 s (Reel and story).
-const DUR = 20.5;
+const DUR = 23.0;
 const io3 = (x) => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
 const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
 const o3 = (x) => 1 - Math.pow(1 - clamp(x), 3);
@@ -97,12 +97,16 @@ const credit2 = `<div id="cr2" class="abs" style="left:64px;top:1352px;width:520
 const veil = `<div id="veil" class="abs" style="left:0;top:820px;width:1080px;height:1100px;background:linear-gradient(180deg,rgba(11,8,18,0),rgba(11,8,18,.86) 20%,rgba(11,8,18,.93));z-index:40;opacity:0"></div>`;
 const GRADTXT = 'background:linear-gradient(90deg,#FF4FA0,#8B3DFF,#3AA9FF);-webkit-background-clip:text;background-clip:text;color:transparent';
 const endTitle = `<div id="e1" class="abs h" style="left:0;top:990px;width:1080px;text-align:center;font-size:68px;z-index:41;opacity:0"><span style="${WARM}">BoostZ arrive bientôt&nbsp;!</span></div>`;
+// TanPib, 22/12/2026: « petit cadeau pour tous », how to say the name, written out phonetically.
+const giftHtml = `<div id="g1" class="abs ui" style="left:0;top:1478px;width:1080px;text-align:center;font-size:36px;font-weight:600;color:#F3EEFF;z-index:41;opacity:0">Et petit cadeau pour tous&nbsp;:</div>
+  <div id="g2" class="abs h" style="left:0;top:1536px;width:1080px;text-align:center;font-size:58px;z-index:41;opacity:0"><span style="${WARM}">ça se prononce «&nbsp;BOOSTIZE&nbsp;»</span></div>
+  <div id="g3" class="abs" style="left:0;top:1626px;width:1080px;text-align:center;font-family:Exo;font-size:34px;color:#C4B5FD;z-index:41;opacity:0">[bu.stajz]</div>`;
 const endClose = `<div id="e2" class="abs" style="left:0;top:0;width:1080px;height:1920px;z-index:41;opacity:0">${closing(1120, 100)}</div>`;
 reel(`<div id="bg" class="abs" style="left:0;top:0;width:1080px;height:1920px;transform-origin:540px 260px"><img src="assets/noel-veillee-fond-ia.jpg" style="width:100%;height:100%;display:block"></div>
   <div id="tree" class="abs" style="left:0;top:0;width:1080px;height:1920px;transform-origin:540px 480px;z-index:10">
     <div id="warm" class="abs" style="left:90px;top:520px;width:900px;height:1000px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,196,110,.20),rgba(255,170,80,.08) 60%,rgba(255,170,80,0));z-index:1;opacity:0"></div>
     ${trunkHtml}${cardsHtml}${starHtml}</div>
-  ${scrim1}${title1}${title2}${credit1}${scrim2}${phoneHtml}${thanksHtml}${veil}${endTitle}${endClose}`, DUR);
+  ${scrim1}${title1}${title2}${scrim2}${phoneHtml}${thanksHtml}${veil}${endTitle}${endClose}${giftHtml}`, DUR);
 const $ = (id) => document.getElementById(id);
 const SH = (k) => `0 ${8 + 46 * k}px ${16 + 50 * k}px rgba(0,0,0,${.55 - .25 * k}),0 2px 4px rgba(0,0,0,${.4 * (1 - k)})`;
 window.render = (t) => {
@@ -145,11 +149,10 @@ window.render = (t) => {
     $('ph').style.opacity = (t >= 12.0 ? 1 : 0) * (1 - q);
     $('ph').style.transform = `translate(${240 * (1 - p)}px,${1100 * (1 - p) + 60 * q}px) rotate(${6 + 10 * (1 - p)}deg)`; }
   // Source lines: the cards and the table while the tree is in front, then the capture.
-  $('cr1').style.opacity = smooth((t - 6.3) / .6) * (1 - smooth((t - 9.6) / .6));
   // The ending: a dark veil rises, then the lines come in one by one.
   $('veil').style.opacity = smooth((t - 16.6) / 1.0);
   const rise = (id, at) => { const p = o3((t - at) / .8); $(id).style.opacity = smooth((t - at) / .6); $(id).style.transform = `translateY(${28 * (1 - p)}px)`; };
-  rise('e1', 17.4); rise('e2', 18.1);
+  rise('e1', 17.4); rise('e2', 18.1); rise('g1', 19.0); rise('g2', 19.45); rise('g3', 19.9);
 };
 window.render(0);
 </script></body></html>
