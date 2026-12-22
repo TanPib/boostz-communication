@@ -5,76 +5,147 @@
 </head><body><script>
 window.PUB = '2026-12-25';
 // "Joyeux Noël de la part de BoostZ" (25/12/2026, 10:00): the brand's own
-// greeting. A big gift lands, shakes, its lid pops off, and the app's eight
-// card backs (assets/dos-<game>.svg) fan out of it like a hand of cards. Then
-// the wish, the launch date, the wordmark. No figures, no card named. Unlike
-// the 21/12 Reel (three cards and their prices) and the 01/01 one (the year
-// and a ring of emblems), this one is a single object that opens.
-const RED = '#FF7B7B', GOLD = SUN;
-const OPEN = 2.0, WISH = 3.4, SCENE2 = 7.4, DUR = 13;
-// The fan: each back turns around a pivot hidden in the box.
-const PIV = [540, 1570], RAD = 450, BW = 200;
-const FAN = ALL8.map((g, i) => { const a = -56 + i * 112 / 7, r = a * Math.PI / 180; return [g, a, PIV[0] + RAD * Math.sin(r), PIV[1] - RAD * Math.cos(r)]; });
-const backsHtml = FAN.map(([g, a, cx, cy], i) => `<div id="bk${i}" class="abs" style="left:${cx - BW / 2}px;top:${cy - BW * .7}px;width:${BW}px;height:${BW * 1.4}px;border:6px solid ${INK};border-radius:${BW * .07}px;overflow:hidden;box-shadow:12px 12px 0 ${SHADOW};z-index:${3 + (i < 4 ? i : 7 - i)};opacity:0"><img src="assets/dos-${g}.svg" style="width:100%;height:100%;display:block;object-fit:cover"></div>`).join('');
-// The gift, drawn in the sticker style: flat fills, white outline, hard shadow.
-const boxBody = `<svg id="box" class="abs" width="560" height="360" viewBox="0 0 560 360" style="left:260px;top:1290px;z-index:12;overflow:visible;filter:drop-shadow(14px 14px 0 ${SHADOW})">
-  <rect x="30" y="10" width="500" height="330" rx="18" fill="${PINK}" stroke="${INK}" stroke-width="7"/>
-  <rect x="245" y="10" width="70" height="330" fill="${GOLD}" stroke="${INK}" stroke-width="7"/>
-  <rect x="30" y="10" width="500" height="40" fill="#000" opacity=".12"/></svg>`;
-const boxLid = `<svg id="lid" class="abs" width="600" height="190" viewBox="0 0 600 190" style="left:240px;top:1170px;z-index:13;overflow:visible;filter:drop-shadow(14px 14px 0 ${SHADOW})">
-  <path d="M300 92 Q210 -6 178 50 Q170 92 300 92 Z M300 92 Q390 -6 422 50 Q430 92 300 92 Z" fill="${GOLD}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
-  <rect x="10" y="88" width="580" height="90" rx="16" fill="${PINK}" stroke="${INK}" stroke-width="7"/>
-  <rect x="263" y="88" width="74" height="90" fill="${GOLD}" stroke="${INK}" stroke-width="7"/>
-  <circle cx="300" cy="90" r="22" fill="${GOLD}" stroke="${INK}" stroke-width="7"/></svg>`;
-// A burst of little stars when the lid pops, seeded so every render is the same.
-let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-const BURST = Array.from({ length: 26 }, (_, i) => ({ a: -Math.PI / 2 + (rnd() - .5) * 2.6, v: 380 + rnd() * 520, s: 18 + rnd() * 22, c: [GOLD, BLUE, RED, DONE, INK][i % 5], spin: (rnd() - .5) * 600 }));
-const burstHtml = BURST.map((b, i) => `<svg id="bu${i}" class="abs" width="${b.s * 2}" height="${b.s * 2}" viewBox="-10 -10 20 20" style="left:0;top:0;z-index:11;opacity:0"><polygon points="${starPts(0, 0, 10, 3, 4)}" fill="${b.c}"/></svg>`).join('');
-// Slow snow behind everything.
+// greeting. Rebuilt on 22/12/2026 after TanPib's review (« Animations
+// horribles »): the first version dropped the gift with an overshoot, shook it
+// at 6 Hz, shot the lid off spinning with a confetti burst and snapped the
+// eight backs out with a bouncy ease. Now every move is a slow eased curve
+// (cubic in-out, or a soft out with no bounce), one thing happens at a time,
+// with a pause between beats:
+//   0.3-1.6  the gift glides down and settles;   1.9-2.8 two slow wobbles
+//   2.8-4.4  the lid lifts and glides off to the right, a warm glow rises (no flash)
+//   3.8-6.3  the app's eight card backs rise out of the box one by one, centre
+//            first, and open into a fan (rising first, then swinging out, with a
+//            slight tilt in depth that straightens)
+//   5.0-9.2  « Joyeux Noël », de la part de l'équipe, the 8 TCG line: read time
+//   9.4-11.3 the gift sinks away, the fan glides down into a smaller hand,
+//            the end card comes in line by line; held to the end.
+// Control of 22/12: the glide into the end hand now moves the fan as one along its
+// arc (it crossed into a V), the lid drifts off at half speed, the ghosts sway in
+// place, snow fades near words, and the label and gift meet the hook's dissolve.
+// window.render(t) only depends on t (seeded sparkles, sine snow).
+const RED = '#FF7B7B', GOLD = SUN, DUR = 15;
+// Easing helpers, all with zero speed at the ends (no jerk, no overshoot).
+const io3 = (x) => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+const o4 = (x) => 1 - Math.pow(1 - clamp(x), 4);
+const lerp = (a, b, k) => a + (b - a) * k;
+// The fan of the main scene (pivot hidden in the box) and the smaller hand of the end card.
+const BW = 200, BH = Math.round(BW * 332 / 240);
+const fan = (px, py, rad, span) => ALL8.map((g, i) => { const a = -span + i * 2 * span / 7, r = a * Math.PI / 180; return [px + rad * Math.sin(r), py - rad * Math.cos(r), a]; });
+const ARC1 = [540, 1480, 520, 42], ARC2 = [540, 1700, 370, 40];
+const FAN1 = fan(...ARC1), S2 = .74;
+const ORDER = [3, 4, 2, 5, 1, 6, 0, 7]; // centre first, then outwards
+const RANK = ORDER.reduce((m, g, k) => (m[g] = k, m), {});
+const START = [540, 1352]; // every back starts tucked inside the box, hidden by its front
+const backsHtml = ALL8.map((g, i) => `<div id="bk${i}" class="abs" style="left:${-BW / 2}px;top:${-BH / 2}px;width:${BW}px;height:${BH}px;border:6px solid ${INK};border-radius:${BW * .07}px;overflow:hidden;box-shadow:12px 12px 0 ${SHADOW};z-index:${3 + (i < 4 ? i : 7 - i)};will-change:transform"><img src="assets/dos-${g}.svg" style="width:100%;height:100%;display:block;object-fit:cover"></div>`).join('');
+// The gift, in the sticker style: flat fills, white outline, hard shadow.
+const DOTS = [[60, 70], [150, 150], [90, 230], [390, 60], [440, 170], [360, 240], [200, 60], [320, 150]];
+const giftHtml = `<div id="gift" class="abs" style="left:0;top:0;width:1080px;height:1920px;transform-origin:540px 1500px;z-index:12">
+  <svg class="abs" width="500" height="300" viewBox="0 0 500 300" style="left:290px;top:1200px;overflow:visible;filter:drop-shadow(14px 14px 0 ${SHADOW})">
+    <rect x="0" y="0" width="500" height="300" rx="18" fill="${PINK}" stroke="${INK}" stroke-width="7"/>
+    <g fill="#F7B3BF">${DOTS.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="13"/>`).join('')}</g>
+    <rect x="217" y="0" width="66" height="300" fill="${GOLD}" stroke="${INK}" stroke-width="7"/>
+    <rect x="4" y="4" width="492" height="34" fill="#000" opacity=".13"/></svg>
+  <svg id="lid" class="abs" width="560" height="200" viewBox="0 0 560 200" style="left:260px;top:1014px;overflow:visible;transform-origin:280px 153px;filter:drop-shadow(14px 14px 0 ${SHADOW})">
+    <path d="M272 108 L232 168 L256 172 L270 150 Z M288 108 L328 168 L304 172 L290 150 Z" fill="${GOLD}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M280 110 C230 40 158 46 170 92 C178 122 240 118 280 110 Z M280 110 C330 40 402 46 390 92 C382 122 320 118 280 110 Z" fill="${GOLD}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
+    <rect x="10" y="110" width="540" height="86" rx="16" fill="${PINK}" stroke="${INK}" stroke-width="7"/>
+    <rect x="247" y="110" width="66" height="86" fill="${GOLD}" stroke="${INK}" stroke-width="7"/>
+    <ellipse cx="280" cy="108" rx="26" ry="20" fill="${GOLD}" stroke="${INK}" stroke-width="7"/></svg></div>`;
+// Slow sparkles rising out of the open box, seeded so every render is the same.
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const SPARK = Array.from({ length: 14 }, (_, i) => ({ x: 340 + rnd() * 400, at: 3.6 + i * .17 + rnd() * .2, rise: 260 + rnd() * 200, drift: (rnd() - .5) * 120, s: 14 + rnd() * 14, c: [GOLD, INK, PINK, BLUE][i % 4], ph: rnd() * 6 }));
+const sparkHtml = SPARK.map((b, i) => `<svg id="sp${i}" class="abs" width="${b.s * 2}" height="${b.s * 2}" viewBox="-10 -10 20 20" style="left:0;top:0;z-index:2;opacity:0"><polygon points="${starPts(0, 0, 10, 3, 4)}" fill="${b.c}"/></svg>`).join('');
+// Soft snow behind everything.
 const sr = (i, k) => ((Math.sin(i * 91.7 + k * 417.3) * 43758.5453) % 1 + 1) % 1;
-const SNOW = Array.from({ length: 46 }, (_, i) => [sr(i, 1) * 1080, sr(i, 2) * 2000, 4 + sr(i, 3) * 7, 30 + sr(i, 4) * 45, .25 + sr(i, 5) * .45, sr(i, 6) * 6]);
-const center = (top, size, html, at, out, z = 6) => `<div class="abs h" ${A(at, out, 0, 'rise')} style="left:60px;right:60px;top:${top}px;text-align:center;font-size:${size}px;z-index:${z}">${html}</div>`;
-reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse 900px 900px at 540px 1150px,#3A1530 0%,#1E1028 45%,#131020 75%)"></div>
-  ${SNOW.map((_, i) => `<div id="sn${i}" class="abs" style="border-radius:50%;background:#fff"></div>`).join('')}
-  ${ghosts([[310, 120, 80, -8], [930, 230, 80, 6], [70, 1760, 90, 10], [900, 1780, 100, -6]])}
-  ${deco([['sapin', 110, 120, 120, -6]])}
-  <div class="abs lab" ${A(.2, SCENE2, 0, 'fade')} style="left:0;top:340px;width:1080px;text-align:center;font-size:30px;letter-spacing:8px;color:${GOLD};z-index:6">25 DÉCEMBRE</div>
-  ${center(410, 92, 'Un cadeau<br><span style="color:' + RED + '">pour toi…</span>', .4, WISH - .3)}
-  ${center(400, 150, 'Joyeux <span style="color:' + RED + '">Noël</span>', WISH, SCENE2)}
-  ${center(580, 52, '<span class="acc">de la part de toute l’équipe BoostZ</span>', WISH + .5, SCENE2)}
-  <div id="grp" class="abs" style="left:0;top:0;width:1080px;height:1920px;transform-origin:540px 1700px;z-index:4">${backsHtml}${burstHtml}${boxBody}${boxLid}</div>
-  ${center(1700, 44, 'Les 8 TCG sous le même sapin.', WISH + 1.4, SCENE2, 14)}
-  ${center(330, 84, 'Merci d’avoir suivi<br><span class="acc">BoostZ cette année.</span>', SCENE2 + .3, null)}
-  ${st(150, 590, 780, 170, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:58px;color:${DARK};white-space:nowrap">BoostZ arrive le 14 janvier</div>`, { fill: GOLD, r: -3, z: 6, attrs: A(SCENE2 + .9, null, -3) })}
-  <div class="abs" ${A(SCENE2 + 1.5, null, 0, 'rise')} style="left:0;top:0;width:1080px;height:1920px;z-index:5">${closing(870, 110)}</div>
-  ${reelPath('M-20 1872 C160 1832 300 1912 520 1888 S860 1824 1100 1862')}`, DUR);
+const SNOW = Array.from({ length: 34 }, (_, i) => [sr(i, 1) * 1080, sr(i, 2) * 2000, 3 + sr(i, 3) * 6, 22 + sr(i, 4) * 30, .14 + sr(i, 5) * .3, sr(i, 6) * 6]);
+// Text lines: each fades and rises in over 0.8 s, leaves over 0.5 s.
+const TXT = [];
+const line = (id, top, size, html, at, out, z = 14) => { TXT.push([id, at, out]); return `<div id="${id}" class="abs h" style="left:60px;right:60px;top:${top}px;text-align:center;font-size:${size}px;z-index:${z};opacity:0">${html}</div>`; };
+const BG = `<svg class="abs" width="1080" height="1920" style="left:0;top:0"><defs><radialGradient id="jnbg" cx="540" cy="1150" r="900" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3A1530"/><stop offset=".45" stop-color="#1E1028"/><stop offset=".75" stop-color="#131020"/></radialGradient></defs><rect width="1080" height="1920" fill="url(#jnbg)"/></svg>`;
+TXT.push(['lab', -1, 9.2]); // already shown by the hook at the same place: it stays through the dissolve
+reel(`${BG}
+  ${SNOW.map((_, i) => `<div id="sn${i}" class="abs" style="border-radius:50%;background:#fff;z-index:1"></div>`).join('')}
+  ${ghosts([[60, 120, 90, -8], [930, 140, 80, 6], [60, 1700, 90, 10], [920, 1720, 100, -6]])}
+  ${deco([['sapin', 250, 110, 120, -6]])}
+  <div id="lab" class="abs lab" style="left:0;top:290px;width:1080px;text-align:center;font-size:28px;letter-spacing:8px;color:${GOLD};z-index:14;opacity:0">25 DÉCEMBRE</div>
+  ${line('t1', 380, 104, 'Un cadeau<br><span style="color:' + RED + '">pour toi…</span>', .55, 2.9)}
+  ${line('t2', 350, 150, 'Joyeux <span style="color:' + RED + '">Noël</span>', 5.0, 9.2)}
+  ${line('t3', 540, 48, '<span class="acc">de la part de toute l’équipe BoostZ</span>', 5.6, 9.2)}
+  ${line('t4', 1580, 42, 'Les 8 TCG de l’appli, sous le même sapin.', 6.3, 9.2)}
+  <div id="cam" class="abs" style="left:0;top:0;width:1080px;height:1920px;transform-origin:540px 1350px;z-index:4">
+    <div id="glow" class="abs" style="left:90px;top:700px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(252,211,77,.42) 0%,rgba(240,137,154,.20) 38%,rgba(240,137,154,0) 70%);z-index:1;opacity:0"></div>
+    ${sparkHtml}
+    <div id="backs" class="abs" style="left:0;top:0;width:1080px;height:1920px;z-index:3">${backsHtml}</div>
+    ${giftHtml}
+  </div>
+  ${line('e1', 330, 84, 'Merci d’avoir suivi<br><span class="acc">BoostZ cette année.</span>', 10.1, null)}
+  <div id="e2" class="abs" style="left:0;top:0;width:1080px;height:1920px;z-index:14;opacity:0">${st(150, 590, 780, 170, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:58px;color:${DARK};white-space:nowrap">BoostZ arrive le 14 janvier</div>`, { fill: GOLD, r: -3 })}</div>
+  <div id="e3" class="abs" style="left:0;top:0;width:1080px;height:1920px;z-index:14;opacity:0">${closing(860, 110)}</div>
+  ${reelPath('M-20 1800 C160 1750 300 1870 520 1820 S860 1740 1100 1790')}`, DUR);
+TXT.push(['e3', 11.3, null]);
 const base = window.render;
-const ease = (x) => out3(x);
+const $ = (id) => document.getElementById(id);
 window.render = (t) => {
   base(t);
-  SNOW.forEach(([x, y, s, v, o, ph], i) => { const e = document.getElementById('sn' + i), yy = ((y + t * v) % 2000) - 40;
-    e.style.cssText = `position:absolute;border-radius:50%;background:#fff;width:${s}px;height:${s}px;opacity:${o};z-index:1;left:${x + Math.sin(t * .7 + ph) * 16}px;top:${yy}px`; });
-  // At SCENE2 the open gift sinks and shrinks to the bottom, making room for the end card.
-  const m = out3((t - SCENE2) / .9), leave = 0, fadeAll = 1;
-  document.getElementById('grp').style.transform = `translateY(${150 * m}px) scale(${1 - .22 * m})`;
-  // The box lands, then shakes before it opens.
-  const land = clamp((t - .3) / .45), shake = t > 1 && t < OPEN ? Math.sin((t - 1) * 38) * 3.2 * (1 - Math.abs((t - 1.5) / .5) * .3) : 0;
-  const by = -140 * (1 - backEase(land));
-  const box = document.getElementById('box'), lid = document.getElementById('lid');
-  box.style.opacity = clamp(land / .2) * fadeAll; box.style.transform = `translateY(${by + 40 * leave}px) rotate(${shake}deg)`;
-  // The lid pops up, spins away to the right and fades.
-  const pop = clamp((t - OPEN) / .7);
-  lid.style.opacity = clamp(land / .2) * (1 - clamp((t - OPEN - .45) / .3));
-  lid.style.transform = `translateY(${by - 520 * out3(pop) + 300 * pop * pop}px) translateX(${330 * pop}px) rotate(${shake + 40 * out3(pop)}deg)`;
-  // The eight backs fan out of the box, then sway a little.
-  FAN.forEach(([, a, cx, cy], i) => { const e = document.getElementById('bk' + i), p = clamp((t - OPEN - .1 - i * .11) / .55), q = backEase(p);
-    const sx = PIV[0] - cx, sy = 1500 - cy; // start: tucked in the box, upright
-    e.style.opacity = (p > 0 ? 1 : 0) * fadeAll;
-    e.style.transform = `translate(${sx * (1 - q)}px,${sy * (1 - q) + 40 * leave}px) rotate(${a * q + Math.sin(t * 1.3 + i) * 1.2 * q}deg) scale(${.55 + .45 * q})`; });
-  BURST.forEach((b, i) => { const e = document.getElementById('bu' + i), u = t - OPEN - .05, k = clamp(u / 1.1);
-    if (u < 0) { e.style.opacity = 0; return; }
-    const x = 540 + Math.cos(b.a) * b.v * out3(k), y = 1300 + Math.sin(b.a) * b.v * out3(k) + 260 * k * k;
-    e.style.opacity = 1 - k; e.style.transform = `translate(${x - b.s}px,${y - b.s}px) rotate(${b.spin * k}deg)`; });
+  // The dashed path is already drawn in the hook, so it stays drawn here.
+  const dr = $('drawRect'); if (dr) dr.setAttribute('width', 1100);
+  // Ghost outlines sway gently in place: the shared drift pushed two of them half out of the frame by the end.
+  document.querySelectorAll('.ghost').forEach((g, i) => { g.style.transform = `translate(${Math.sin(t * .35 + i * 1.7) * 10}px,${Math.cos(t * .3 + i) * 6}px) rotate(${+g.dataset.r + Math.sin(t / 2 + i) * 3}deg)`; });
+  for (const [id, at, out] of TXT) {
+    const p = o4((t - at) / .8), q = out == null ? 0 : io3((t - out) / .5);
+    const el = $(id); el.style.opacity = smooth((t - at) / .7) * (1 - q);
+    el.style.transform = `translateY(${30 * (1 - p) - 24 * q}px)`;
+  }
+  { const p = o4((t - 10.7) / .9); $('e2').style.opacity = smooth((t - 10.7) / .6); }
+  // Snow never sits on a word: a flake fades as it nears the glyphs of any visible line
+  // (a flake parked after « téléphone » read as a stray dot).
+  const st0 = $('stage').getBoundingClientRect(), zones = [];
+  for (const id of ['lab', 't1', 't2', 't3', 't4', 'e1', 'e2', 'e3']) { const el = $(id), op = +el.style.opacity;
+    if (op < .01) continue; const rg = document.createRange(); rg.selectNodeContents(el); const b = rg.getBoundingClientRect();
+    zones.push([b.left - st0.left, b.top - st0.top, b.right - st0.left, b.bottom - st0.top, op]); }
+  SNOW.forEach(([x, y, s, v, o, ph], i) => { const yy = ((y + t * v) % 2000) - 40, xx = x + Math.sin(t * .5 + ph) * 14;
+    let f = 1; for (const [l, tp, r, b, op] of zones) { const dx = Math.max(l - xx, 0, xx - r), dy = Math.max(tp - yy, 0, yy - b);
+      f = Math.min(f, 1 - op * smooth(1 - Math.hypot(dx, dy) / 40)); }
+    $('sn' + i).style.cssText = `position:absolute;border-radius:50%;background:#fff;z-index:1;width:${s}px;height:${s}px;opacity:${o * f};left:${xx - s / 2}px;top:${yy - s / 2}px`; });
+  // The gold date sticker settles from a slightly larger, more tilted pose: no bounce.
+  { const p = o4((t - 10.7) / .9); $('e2').style.opacity = smooth((t - 10.7) / .6);
+    $('e2').style.transform = `translateY(${24 * (1 - p)}px) rotate(${-2 * (1 - p)}deg) scale(${1.04 - .04 * p})`; $('e2').style.transformOrigin = '540px 675px'; }
+  // A slow pull-back while the box opens, so the fan gets the room.
+  const c = io3((t - 2.3) / 1.8);
+  $('cam').style.transform = `translateY(${-110 * (1 - c)}px) scale(${1.16 - .16 * c})`;
+  // The gift glides down and settles, wobbles twice, then sinks away at the end card.
+  const land = o4((t - .1) / 1.4), wob = clamp((t - 1.9) / .9), sink = io3((t - 9.4) / 1.1);
+  const tilt = Math.sin(wob * Math.PI * 2) * 2.4 * Math.sin(wob * Math.PI);
+  const gift = $('gift');
+  gift.style.opacity = smooth((t - .1) / .5) * (1 - smooth((t - 9.55) / .6));
+  gift.style.transform = `translateY(${-300 * (1 - land) + 340 * sink}px) rotate(${tilt}deg)`;
+  // The lid lifts (2.8-3.7), then floats up and to the right while fading (3.5-4.4).
+  const lift = io3((t - 2.8) / .8), away = io3((t - 3.4) / 1.3);
+  const lid = $('lid');
+  lid.style.transform = `translate(${20 * lift + 420 * away}px,${-170 * lift - 120 * away}px) rotate(${7 * lift + 12 * away}deg)`;
+  lid.style.opacity = 1 - smooth((t - 3.9) / .7);
+  // The glow rises with the opening and breathes slowly; no flash.
+  $('glow').style.opacity = smooth((t - 2.9) / 1.2) * (.85 + .1 * Math.sin(t * 1.4)) * (1 - sink);
+  // The eight backs: out of the box (y eases fast, x eases slow: they rise, then swing out),
+  // a slight depth tilt that straightens; then a gentle sway; then the glide into the end hand.
+  ALL8.forEach((g, i) => {
+    const k = RANK[i], u = clamp((t - 3.8 - k * .17) / 1.3), uy = o4(u), ux = io3(u), ur = io3(u);
+    const [fx, fy, fa] = FAN1[i];
+    const v = io3((t - 9.5) / 1.5);
+    const [ex, ey, ea] = fan(...ARC1.map((a, j) => lerp(a, ARC2[j], v)))[i];
+    const settled = smooth((t - 4.9 - k * .17) / 1.2);
+    const sway = Math.sin(t * .9 + i * .8) * (1.1 * settled * (1 - v) + .8 * smooth((t - 10.9) / 1.0)), bob = Math.sin(t * 1.1 + i * 1.3) * 5 * settled * (1 - v);
+    const x = v > 0 ? ex : lerp(START[0], fx, ux), y = (v > 0 ? ey : lerp(START[1], fy, uy)) + bob;
+    const a = (v > 0 ? ea : fa * ur) + sway, s = lerp(lerp(.86, 1, uy), S2, v), rx = 24 * (1 - o4(u));
+    $('bk' + i).style.opacity = t >= 3 ? 1 : 0; // hidden behind the box front from then on
+    $('bk' + i).style.transform = `translate(${x}px,${y}px) perspective(1400px) rotateX(${rx}deg) rotate(${a}deg) scale(${s})`;
+  });
+  // Sparkles: each rises slowly, fades in and out on a sine, never faster than the cards.
+  SPARK.forEach((b, i) => { const u = clamp((t - b.at) / 2.6), e = $('sp' + i);
+    const env = u > 0 && u < 1 ? Math.sin(u * Math.PI) : 0;
+    e.style.opacity = env * .9 * (1 - sink);
+    e.style.transform = `translate(${b.x + b.drift * o4(u) - b.s}px,${1210 - b.rise * o4(u) - b.s}px) rotate(${u * 90}deg) scale(${.7 + .3 * Math.sin(t * 2 + b.ph)})`; });
 };
 window.render(0);
 </script></body></html>
