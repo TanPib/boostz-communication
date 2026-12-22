@@ -119,7 +119,7 @@ Ce dépôt est public exprès : Metricool, qui programme les publications, récu
 | `videos/2026-12-27-story-contrefacon.mp4` | dim. 27/12/2026, 10 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
 | `images/2026-12-30-records-2026/` | mer. 30/12/2026, 10 h — Instagram, TikTok, Facebook | carrousel 4:5, 7 JPEG, plus `story.jpg` et sa story vidéo |
 | `videos/2026-12-30-story-records-2026.mp4` | mer. 30/12/2026, 10 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
-| `videos/2027-01-01-bonne-annee.mp4` | ven. 01/01/2027, 10 h — Instagram, TikTok, Facebook | Reel 9:16, 1080 × 1920, 11,3 s, musique originale |
+| `videos/2027-01-01-bonne-annee.mp4` | ven. 01/01/2027, 10 h — Instagram, TikTok, Facebook | Reel 9:16, 1080 × 1920, 13,9 s, compte à rebours en vraies cartes, musique composée `bonneannee` (refait le 22/12) |
 | `videos/2027-01-01-story-bonne-annee.mp4` | ven. 01/01/2027, 10 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
 | `images/2027-01-07-details-caches/` | jeu. 07/01/2027, 10 h — Instagram, TikTok, Facebook | carrousel 4:5, 5 JPEG |
 | `videos/2027-01-07-story-details-caches.mp4` | jeu. 07/01/2027, 10 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique originale |
