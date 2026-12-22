@@ -102,7 +102,7 @@ reel(`<div id="bg" class="abs" style="left:0;top:0;width:1080px;height:1920px;tr
   <div id="tree" class="abs" style="left:0;top:0;width:1080px;height:1920px;transform-origin:540px 480px;z-index:10">
     <div id="warm" class="abs" style="left:90px;top:520px;width:900px;height:1000px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,196,110,.20),rgba(255,170,80,.08) 60%,rgba(255,170,80,0));z-index:1;opacity:0"></div>
     ${trunkHtml}${cardsHtml}${starHtml}</div>
-  ${scrim1}${title1}${title2}${credit1}${scrim2}${phoneHtml}${thanksHtml}${credit2}${veil}${endTitle}${endClose}`, DUR);
+  ${scrim1}${title1}${title2}${credit1}${scrim2}${phoneHtml}${thanksHtml}${veil}${endTitle}${endClose}`, DUR);
 const $ = (id) => document.getElementById(id);
 const SH = (k) => `0 ${8 + 46 * k}px ${16 + 50 * k}px rgba(0,0,0,${.55 - .25 * k}),0 2px 4px rgba(0,0,0,${.4 * (1 - k)})`;
 window.render = (t) => {
@@ -146,7 +146,6 @@ window.render = (t) => {
     $('ph').style.transform = `translate(${240 * (1 - p)}px,${1100 * (1 - p) + 60 * q}px) rotate(${6 + 10 * (1 - p)}deg)`; }
   // Source lines: the cards and the table while the tree is in front, then the capture.
   $('cr1').style.opacity = smooth((t - 6.3) / .6) * (1 - smooth((t - 9.6) / .6));
-  $('cr2').style.opacity = smooth((t - 14.9) / .6) * (1 - smooth((t - 16.6) / .6));
   // The ending: a dark veil rises, then the lines come in one by one.
   $('veil').style.opacity = smooth((t - 16.6) / 1.0);
   const rise = (id, at) => { const p = o3((t - at) / .8); $(id).style.opacity = smooth((t - at) / .6); $(id).style.transform = `translateY(${28 * (1 - p)}px)`; };
