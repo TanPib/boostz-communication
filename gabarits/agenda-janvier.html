@@ -23,9 +23,10 @@
 //   Unlimited « Legacy of Skywalker » in February, day not announced
 //   (cardgamer.com); Warcraft, no new cards since 2013.
 window.PUB = '2026-12-31';
+// The BoostZ release of 14/01 was taken off on 22/12/2026: TanPib dropped the launch
+// date (« pas de date pour le lancement, mets "bientôt" partout »).
 // [day, game, title, line, image(s)]
 const EV = [
-  [14, 'boostz', 'La sortie de BoostZ', 'Sur Android et sur iPhone', null],
   [15, 'pokemon', 'Le coffret Saint-Valentin', '20 mini-boosters. Date US, la date française est à&nbsp;venir', ['ag-pk-saint-valentin.jpg']],
   [15, 'dragonball', 'Story Booster 02', 'Booster [ST02], en&nbsp;anglais', ['ag-db-st02.jpg', 'ag-db-st02-box.jpg']],
   [22, 'dragonball', 'Deux decks de démarrage', 'FS13 Son Goku et FS14 Vegeta, en&nbsp;anglais', ['ag-db-fs13.jpg', 'ag-db-fs14.jpg']],
@@ -54,7 +55,7 @@ const row = (e, y, w, h) => `${visual(e, 70, y, w, h)}
     <div class="mut" style="font-weight:600;font-size:27px;line-height:1.25;margin-top:6px">${e[3]}</div></div>`;
 const rows = (evs) => { const n = evs.length, h = n > 3 ? 214 : 270, w = n > 3 ? 380 : 450, gap = n > 3 ? 254 : 340, top = n > 3 ? 200 : 220;
   return evs.map((e, j) => row(e, top + j * gap, w, h)).join(''); };
-const WEEKS = [['Du 11 au 17 janvier', EV.slice(0, 3)], ['Du 18 au 24 janvier', EV.slice(3, 6)], ['Du 25 au 31 janvier', EV.slice(6)]];
+const WEEKS = [['Du 11 au 17 janvier', EV.slice(0, 2)], ['Du 18 au 24 janvier', EV.slice(2, 5)], ['Du 25 au 31 janvier', EV.slice(5)]];
 const SRC = src('Dates relevées le 16/12/2026&nbsp;: pokemon.com via ICv2 et Pokébip, <span style="white-space:nowrap">dbs-cardgame.com</span>, <span style="white-space:nowrap">yugioh-card.com</span>, <span style="white-space:nowrap">onepiece-cardgame.com</span> et LorenZone, wpn.wizards.com, magic.wizards.com. Photos&nbsp;: TCGplayer ; EB-06&nbsp;: visuel officiel Bandai (« SAMPLE »), via onepiece.gg.');
 // The Yu-Gi-Oh! premiere runs from 22 to 24/01: its emblem on each of those days.
 const CAL_EXTRA = [[23, 'yugioh'], [24, 'yugioh']];
@@ -65,7 +66,7 @@ const cal = () => { const X = 85, Y = 290, CW = 130, CH = 132; let h = ['L', 'M'
       <div class="ui" style="position:absolute;left:12px;top:6px;font-size:30px;color:${ev.length ? INK : 'rgba(245,242,251,.45)'}">${d}</div>
       <div style="position:absolute;left:8px;bottom:9px;display:flex;gap:${ev.length > 2 ? 3 : 6}px">${ev.map((e) => { const z = ev.length > 2 ? 31 : 42; return e[1] === 'boostz' ? `<img src="assets/icone-app.png" style="width:${z}px;height:${z}px;border-radius:10px">` : `<div style="width:${z}px;height:${z}px;border-radius:50%;background:${col(e[1])};display:flex;align-items:center;justify-content:center;flex:none">${emblemSvg(e[1], DARK, z * .64)}</div>`; }).join('')}</div></div>`; }
   return h; };
-const legend = () => `<div class="abs" style="left:70px;right:70px;top:1035px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 30px">${['pokemon', 'dragonball', 'yugioh', 'onepiece', 'magic', 'boostz'].map((g) => `<div style="display:flex;align-items:center;gap:10px">${g === 'boostz' ? `<img src="assets/icone-app.png" style="width:34px;height:34px;border-radius:9px">` : `<div style="width:34px;height:34px;border-radius:50%;background:${col(g)};display:flex;align-items:center;justify-content:center">${emblemSvg(g, DARK, 22)}</div>`}<span class="ui" style="font-size:24px;color:${col(g)}">${g === 'boostz' ? 'BoostZ' : { pokemon: 'Pokémon', dragonball: 'Dragon Ball', yugioh: 'Yu-Gi-Oh!', onepiece: 'One Piece', magic: 'Magic' }[g]}</span></div>`).join('')}</div>`;
+const legend = () => `<div class="abs" style="left:70px;right:70px;top:1035px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 30px">${['pokemon', 'dragonball', 'yugioh', 'onepiece', 'magic'].map((g) => `<div style="display:flex;align-items:center;gap:10px">${g === 'boostz' ? `<img src="assets/icone-app.png" style="width:34px;height:34px;border-radius:9px">` : `<div style="width:34px;height:34px;border-radius:50%;background:${col(g)};display:flex;align-items:center;justify-content:center">${emblemSvg(g, DARK, 22)}</div>`}<span class="ui" style="font-size:24px;color:${col(g)}">${g === 'boostz' ? 'BoostZ' : { pokemon: 'Pokémon', dragonball: 'Dragon Ball', yugioh: 'Yu-Gi-Oh!', onepiece: 'One Piece', magic: 'Magic' }[g]}</span></div>`).join('')}</div>`;
 // The three games with nothing in January, and when they come back.
 const LATER = [
   ['lorcana', 'Entrez en Encresombre', 'Avant-premières le 5 février, sortie le 12&nbsp;février', ['ag-lo-inkdark.jpg']],
@@ -103,9 +104,9 @@ const agendaCover = (o) => {
 };
 carousel([
   ['1-couverture', `${head('L’AGENDA TCG', 'all')}
-    ${agendaCover({ year: 2027, month: 1, title: 'Janvier', ev: EV.map((e) => [e[0], e[1]]).concat(CAL_EXTRA), keys: ['pokemon', 'dragonball', 'yugioh', 'onepiece', 'magic', 'boostz'] })}
-    <div class="abs mut" style="left:0;top:1098px;width:1080px;text-align:center;font-weight:600;font-size:36px;line-height:1.3">9 dates dans 5 jeux, et le 14, c’est nous.<br>Enregistre-le pour ne rien rater.</div>
-    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div><div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+    ${agendaCover({ year: 2027, month: 1, title: 'Janvier', ev: EV.map((e) => [e[0], e[1]]).concat(CAL_EXTRA), keys: ['pokemon', 'dragonball', 'yugioh', 'onepiece', 'magic'] })}
+    <div class="abs mut" style="left:0;top:1098px;width:1080px;text-align:center;font-weight:600;font-size:36px;line-height:1.3">9 dates dans 5 jeux, du 15 au 29 janvier.<br>Enregistre-le pour ne rien rater.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>${location.hash === '#tiktok' ? '' : '<div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>'}`],
   ...WEEKS.map(([w, evs], i) => [`${i + 2}-semaine-${i + 1}`, `${head(`L’AGENDA · ${w.toUpperCase()}`, 'all')}
     ${rows(evs)}${SRC}`]),
   ['5-pas-en-janvier', `${head('L’AGENDA · ET LES AUTRES ?', 'all')}

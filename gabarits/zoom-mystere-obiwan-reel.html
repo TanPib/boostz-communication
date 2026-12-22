@@ -30,7 +30,7 @@ const W = 800, H = 573, X = (1080 - W) / 2, Y = 620, [img, fx, fy, game, name, s
 // The source line names what identifies the card (set, number, artist, price):
 // it only appears with the reveal and stays to the end (control, 16/12).
 const ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
-reel(`${ghosts([[70, 1490, 70, -8], [945, 1500, 65, 7]])}
+reel(`${ghosts([[20, 1490, 70, -8], [945, 1500, 65, 7]])}
   <div class="abs lab" style="left:0;top:140px;width:1080px;text-align:center;font-size:28px;color:${VSOFT}" ${A(0, END, 0, 'fade')}>ZOOM MYSTÈRE · 5 ÉTAPES</div>
   <div class="abs h" style="left:0;top:190px;width:1080px;text-align:center;font-size:100px" ${A(0, END, 0, 'rise')}>Tu la trouves<br><span style="color:${GC}">à quelle étape&nbsp;?</span></div>
   <div class="abs" style="left:${X}px;top:${Y}px;width:${W}px;height:${H}px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};background:#000;z-index:3" ${A(.2, END, 0, 'fade')}>
