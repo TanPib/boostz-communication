@@ -933,6 +933,9 @@ Relevées le 05/10/2026, toutes reconfirmées le 07/10/2026 (Hyperia City : avan
 - Lorcana Hyperia City le 23/10, One Piece EB05 le 30/10, Pokémon Delta Reign le 06/11, Magic × Star Trek le 13/11, OP18 le 20/11 ([pokezenith](https://www.pokezenith.com/content/51-calendrier-sorties-tcg-2026), [Maison du Booster](https://maisondubooster.com/pages/calendrier-sorties-tcg)).
 - Yu-Gi-Oh! Magnificent Maestros le 13/11 ([ICv2](https://icv2.com/articles/news/view/63153/new-yu-gi-oh-tcg-booster-set-revealed)).
 
+Veille du 22/12/2026 (matin), rien qui appelle un post d'actu :
+- Rien d'officiel, vérifié et daté du jour pour les 8 jeux. Pokémon : ICv2 signale le 21/12 un coffret « Mega Lucario Z Premium Collection » pour le premier trimestre 2027, à confirmer sur pokemon.com avant de l'écrire dans l'agenda ([ICv2](https://icv2.com/articles/news/view/64116/pokemon-tcg-2027-product-release-calendar)). Magic : pas d'annonce de bans depuis les dégels Commander du 14/12, déjà notés ; prochaine annonce « début 2027 » ([Wizards](https://www.magic.wizards.com/en/news/announcements/banned-and-restricted-november-30-2026)).
+
 Veille du 21/12/2026 (soir), un post d'actu en rattrapage :
 - Pokémon : PSA (25/11/2026), Beckett (15/12/2026) et CGC (authentification seule, sans note) ne gradent plus les Méga Hyper Rares dorées, dont la dorure se dégrade une fois la carte dans son boîtier ; les cartes japonaises sont épargnées. Manquée par les veilles précédentes, elle a son post le 22/12 à 13 h (`gradation-mega-hyper-rares`), et une ligne dans le `rafraichir` du post des raretés Méga du 16/07/2027 ([PSA](https://www.psacard.com/articles/articleview/15794), [CGC](https://www.cgccards.com/news/article/15803/cgc-pokemon-mega-hyper-rare-announcement/), [ICv2, 16/12/2026](https://icv2.com/articles/news/view/64118/another-company-just-banned-grading-certain-high-end-pokemon-tcg)).
 - Rien d'autre d'officiel, vérifié et daté du jour pour les 8 jeux.
