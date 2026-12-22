@@ -15,8 +15,9 @@
 //    the Light and Dark cards of Neo Destiny; the Galarian Slowking V alternate art of Chilling Reign
 //    (2021) is one of his best-known cards.
 //  - Bulbapedia, « Tomokazu Komiya » (through search results, the page itself answers 403 to our
-//    workflow): exaggerated proportions, especially around the eyes and face, colour and brushwork that
-//    change with the mood of the card. Paraphrased on slide 2, never quoted.
+//    workflow): exaggerated proportions, especially around the eyes and face, vibrant colours or unusual tones that
+//    set the Pokémon apart from its background (control 22/12/2026: the « mood » wording was not in
+//    Bulbapedia's text). Paraphrased on slide 2, never quoted.
 // Prices: our own Cotes record (donnees/cotes/pokemon/2026-12-16.json, Cardmarket via TCGdex): the
 // average of the sales of the last 30 days (avg30), all languages; the app's CardPrice has no row for
 // these cards (the catalogue holds 155 Pokémon cards). Left out: Celebi XY187, whose figures do not hang
@@ -48,19 +49,19 @@ carousel([
     <div class="abs mut" style="left:0;top:920px;width:1080px;text-align:center;font-weight:600;font-size:34px">Plus de 250 cartes, et aucune comme les autres.</div>
     <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
     <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
-  ['2-qui', `${ghosts([[930, 1010, 66, 8]])}${track(1, 1190, .3)}${head('QUI EST-CE ?', G, SUB)}
+  ['2-qui', `${ghosts([[930, 975, 66, 8]])}${track(1, 1140, .15)}${head('QUI EST-CE ?', G, SUB)}
     <div class="abs h" style="left:70px;top:186px;font-size:76px">Un Ramoloss<br><span style="color:${GC}">pour commencer.</span></div>
     ${ccard(IMG.ramoloss, 680, 180, 300, 4, 3)}
     <div class="abs mut" style="left:630px;width:400px;top:610px;font-weight:600;font-size:24px;text-align:center">Ramoloss, Neo Genesis, 73/111</div>
     <div class="abs ui" style="left:70px;width:560px;top:400px;font-size:33px;line-height:1.4">Ses premières cartes en anglais sortent avec Neo Genesis, en 2000. Son Ramoloss tranche déjà avec le reste du jeu.</div>
-    ${st(70, 700, 940, 250, `<div style="padding:34px 46px;color:${DARK}"><div class="lab" style="font-size:22px;letter-spacing:3px">SON STYLE</div><div class="ui" style="font-size:33px;line-height:1.35;margin-top:14px">Des proportions exagérées, surtout les yeux et le visage, et des couleurs qui changent avec l’ambiance de chaque carte.</div></div>`, { fill: GC, r: -1.5, z: 3 })}
+    ${st(70, 700, 940, 250, `<div style="padding:34px 46px;color:${DARK}"><div class="lab" style="font-size:22px;letter-spacing:3px">SON STYLE</div><div class="ui" style="font-size:33px;line-height:1.35;margin-top:14px">Des proportions exagérées, surtout les yeux et le visage, et des couleurs vives ou inattendues qui détachent le Pokémon de son décor.</div></div>`, { fill: GC, r: -1.5, z: 3 })}
     ${src('Sources&nbsp;: Bleeding Cool, «&nbsp;Pokémon TCG Artist Spotlight: Tomokazu Komiya&nbsp;» ; Bulbapedia, «&nbsp;Tomokazu Komiya&nbsp;» ; crédits des cartes d’après TCGdex, relevés le 22/12/2026 (255 cartes physiques, hors TCG Pocket). ' + CRED)}`],
   ['3-dresseurs', `${track(2, 1200, .15)}${head('LES DRESSEURS AUSSI', G, SUB)}
     <div class="abs h" style="left:70px;top:170px;font-size:84px">Même les objets<br><span style="color:${GC}">ont du caractère.</span></div>
     ${ccard(IMG.rafale, 80, 430, 290, -4, 3)}${ccard(IMG.lait, 395, 410, 290, 0, 4)}${ccard(IMG.marche, 710, 430, 290, 4, 3)}
     ${lbl(40, 360, 860, 'Double rafale<br>100/111')}${lbl(360, 360, 860, 'Lait Meumeu<br>101/111')}${lbl(680, 360, 860, 'La marche des Pokémon<br>102/111')}
     <div class="abs ui" style="left:70px;right:70px;top:970px;font-size:35px;line-height:1.35;text-align:center">Trois cartes Dresseur de Neo Genesis,<br>où les Pokémon jouent la scène.</div>
-    ${src('Cartes Dresseur de Neo Genesis (2000), 1<sup>re</sup> édition française. ' + CRED)}`],
+    ${src('Cartes Dresseur de Neo Genesis (sortie anglaise en 2000), édition française. ' + CRED)}`],
   ['4-famille', `${track(3, 1205, .15)}${head('SON FIL ROUGE', G, SUB)}
     <div class="abs h" style="left:70px;top:170px;font-size:84px">La famille Ramoloss,<br><span style="color:${GC}">encore et encore.</span></div>
     ${ccard(IMG.flagadoss, 80, 430, 290, -4, 3)}${ccard(IMG.roigadaO, 395, 410, 290, 0, 4)}${ccard(IMG.roigada, 710, 430, 290, 4, 3)}

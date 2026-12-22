@@ -464,14 +464,14 @@ const HOOKS = {
     <div class="abs" style="left:70px;right:70px;top:1470px;text-align:center"><div class="h" style="font-size:52px">Le Pikachu du Set de Base,</div><div class="h" style="font-size:52px;color:${GAMES.pokemon[1]};margin-top:6px">et ce que vaut la version rouge.</div></div>`,
   // Erreurs d'impression (31/07/2027, erreurs-texte-manquant-reel.html): its opening, CGC's Zamazenta V with
   // the texture layer only (no ink at all), ringed and stamped, next to the normal card (pokemontcg.io).
-  'erreurssansencre': `${kick('ERREUR D’IMPRESSION · POKÉMON', SUN)}${big(350, 'Il manque<br><span style="color:' + SUN + '">de l’encre&nbsp;!</span>', 88)}
+  'erreurssansencre': `${kick('ERREUR D’IMPRESSION · POKÉMON', GAMES.pokemon[1])}${big(350, 'Il manque<br><span style="color:' + GAMES.pokemon[1] + '">de l’encre&nbsp;!</span>', 88)}
     <div class="abs" data-pop="1.06" style="left:90px;top:600px;width:440px;height:744px;overflow:hidden;border:7px solid ${INK};border-radius:22px;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box"><img src="assets/etm-cgc-zamazenta.jpg" style="width:100%;height:100%;display:block"></div>
     ${errRing(317, 1068, 176, 223, 0)}${errStamp(570, 640, 400, 126, -6, 80)}
     <div class="abs ui pop" style="left:592px;top:830px;width:430px;font-size:40px;line-height:1.25">Une vraie carte…</div>
-    <div class="abs ui pop" style="left:592px;top:910px;width:430px;font-size:44px;line-height:1.2;color:${SUN}">…sans une goutte d’encre&nbsp;!</div>
+    <div class="abs ui pop" style="left:592px;top:910px;width:430px;font-size:44px;line-height:1.2;color:${GAMES.pokemon[1]}">…sans une goutte d’encre&nbsp;!</div>
     ${card('assets/etm-n-zamazenta-gg54-en.png', 700, 1080, 200, 5, 3, { h: 279 })}
     <div class="abs" style="left:592px;top:1390px;width:430px;text-align:center;font-family:Exo;font-size:24px;color:rgba(255,255,255,.6)">La carte normale</div>
-    <div class="abs" style="left:70px;right:70px;top:1470px;text-align:center"><div class="h" style="font-size:52px">4 cartes sorties de l’usine</div><div class="h" style="font-size:52px;color:${SUN};margin-top:6px">avec de l’encre en moins.</div></div>`,
+    <div class="abs" style="left:70px;right:70px;top:1470px;text-align:center"><div class="h" style="font-size:52px">4 cartes sorties de l’usine</div><div class="h" style="font-size:52px;color:${GAMES.pokemon[1]};margin-top:6px">avec de l’encre en moins.</div></div>`,
   'erreurssansfoil': `${kick('ERREUR D’IMPRESSION · POKÉMON · MAGIC', SUN)}${big(350, 'Le holo,<br><span style="color:' + SUN + '">oublié à l’usine.</span>', 88)}
     <div class="abs" data-pop="1.06" style="left:90px;top:600px;width:440px;height:744px;overflow:hidden;border:7px solid ${INK};border-radius:22px;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box"><img src="assets/esf-cgc-charizard-bs2.jpg" style="width:100%;height:100%;display:block"></div>
     ${errRing(317, 957, 158, 60, 0)}${errStamp(570, 640, 400, 126, -6, 80)}
@@ -734,6 +734,11 @@ const HOOKS = {
   'collection-swu': `${kick('FONCTION À LA LOUPE · STAR WARS UNLIMITED', GAMES.starwarsunlimited[1])}${big(340, 'Le même Yoda,<br><span style="color:' + GAMES.starwarsunlimited[1] + '">trois cotes.</span>', 112)}
     <div class="abs pop" style="left:110px;top:680px;width:860px;height:616px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-2deg);background:#000"><img src="assets/fcs-yoda-sc-en.png" style="width:100%;height:100%;object-fit:cover;display:block"></div>
     ${price(70, 1350, 280, '0,18 €', GAMES.starwarsunlimited[1], -3, 70)}${price(385, 1350, 280, '0,75 €', GAMES.starwarsunlimited[1], 2, 70)}${price(700, 1350, 310, '185,70 €', INK, -2, 70)}${mark}`,
+  // Thème, Journée internationale du chat (08/08/2027, 10:00, theme-chats-reel.html): one cat per game,
+  // French scans shown raw (Miaouss 30ᵉ Anniversaire, Chat du Cheshire Premier Chapitre, Arahbo C17).
+  'chats': `${kick('08/08 · JOURNÉE INTERNATIONALE DU CHAT', SUN)}${big(340, 'Les chats<br><span style="color:' + SUN + '">des cartes.</span>', 124)}
+    ${[['chat-pk-miaouss-30th-113.png', 90, 720, -8], ['chat-lc-cheshire-1-71.jpg', 370, 680, 0], ['chat-mg-arahbo-c17-35-fr.png', 650, 720, 8]].map(([f, x, y, r], i) => `<img class="abs pop" src="assets/${f}" style="left:${x}px;top:${y}px;width:340px;transform:rotate(${r}deg);border-radius:15px;z-index:${i === 1 ? 4 : 3};filter:drop-shadow(14px 14px 0 ${SHADOW})">`).join('')}
+    <div class="abs mut" style="left:0;top:1340px;width:1080px;text-align:center;font-weight:600;font-size:40px">Pokémon, Lorcana et Magic</div>`,
   // Thème, Magic a 34 ans (05/08/2027, 10:00, theme-magic-34-ans-reel.html): three Alpha cards of the Reel's
   // opening (Scryfall scans shown raw, their round Alpha corners visible) and the two years.
   'magic-34-ans': `${kick('MAGIC: THE GATHERING · 05/08/1993', GAMES.magic[1])}${big(340, 'Magic<br><span style="color:' + GAMES.magic[1] + '">a 34 ans.</span>', 140)}
@@ -847,7 +852,7 @@ const HOOKS = {
   // the Reel, same scan (Yugipedia, 871 x 1245), zoom (4.4) and point (.25, .31), on a 500 px frame (inner
   // 484 x 692); the edge of the fur on the blue background only, no eye, no name, no text of the card.
   'zoom-kuriboh': `${kick('ZOOM MYSTÈRE · ÉPISODE 23', GAMES.yugioh[1])}${big(330, 'Tu la trouves<br><span style="color:' + GAMES.yugioh[1] + '">à quelle étape&nbsp;?</span>', 108)}
-    <div class="abs pop" style="left:290px;top:630px;width:500px;height:708px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-2deg);background:#000"><img src="assets/zmk-kuriboh-ysd-fr.png" style="position:absolute;left:-290px;top:-598px;width:2130px;height:3044px"></div>
+    <div class="abs pop" style="left:290px;top:630px;width:500px;height:708px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-2deg);background:#000"><img src="assets/zmk-kuriboh-dpyg-fr.png" style="position:absolute;left:-128px;top:-390px;width:1800px;height:2655px"></div>
     ${price(250, 1290, 580, 'Étape 1 · Légende', '#F5C93B', 3, 60)}`,
   // Choisis ton combattant, Yu-Gi-Oh! (02/08/2027, combattant-dieux-egyptiens-reel.html): the three
   // Divine-Beasts of the Speed Duel « Boîte Bataille-Ville » (Yugipedia's French scans, 686 x 1000), Slifer

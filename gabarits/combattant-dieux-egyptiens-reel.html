@@ -55,10 +55,11 @@ const cursor = FIGHTERS.map((_, k) => `<div class="abs" style="left:${RX(k) - 16
 const TW = 290, TX = (i) => 70 + i * (TW + 25);
 const trois = `${FIGHTERS.map(([img], i) => pcard(img, TX(i), 440, TW, [-4, 0, 4][i], 3 + i, A(ALL + i * .15, OUT, [-4, 0, 4][i]))).join('')}
   <div class="abs lab" style="left:0;top:910px;width:1080px;text-align:center;font-size:28px;letter-spacing:7px;color:${C}" ${A(ALL + .6, ASK - .1, 0, 'rise')}>TROIS BÊTES DIVINES</div>
-  <div class="abs h" style="left:60px;right:60px;top:960px;text-align:center;font-size:58px;line-height:1.14" ${A(ALL + .8, ASK - .1, 0, 'rise')}>Niveau 10, attribut DIVIN,<br><span style="color:${C}">trois Sacrifices chacun.</span></div>`;
+  <div class="abs h" style="left:60px;right:60px;top:960px;text-align:center;font-size:58px;line-height:1.14" ${A(ALL + .8, ASK - .1, 0, 'rise')}>Niveau 10, attribut DIVIN,<br><span style="color:${C}">trois Sacrifices chacune.</span></div>`;
 
-// The ghost outlines sit in the empty band under the roster, and are gone before the end text.
-reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, OUT - .3, 0, 'fade')}>${ghosts([[110, 1600, 56, -8], [910, 1600, 56, 7]])}</div>
+// The ghost outlines sit in the empty band under the roster, above the source line (moved up from
+// 1600 on 22/12/2026: they crossed it), and are gone before the end text.
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, OUT - .3, 0, 'fade')}>${ghosts([[110, 1490, 56, -8], [910, 1490, 56, 7]])}</div>
   ${reelPath('M-20 1840 C160 1790 300 1890 520 1850 S860 1780 1100 1820')}
   ${head('CHOISIS TON DIEU ÉGYPTIEN', 'yugioh', 'Les Bêtes Divines')}
   <div class="abs h" style="left:70px;top:190px;width:940px;font-size:84px" ${A(.2, OUT, 0, 'rise')}>Ton dieu égyptien,<br><span style="color:${C}">c’est lequel&nbsp;?</span></div>
@@ -66,7 +67,7 @@ reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, O
   ${roster}${cursor}${trois}
   ${st(120, 920, 840, 200, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:80px;color:${DARK}">Tu prends lequel&nbsp;?</div>`, { fill: C, r: -2, z: 6, attrs: A(ASK, OUT, -2) })}
   <div class="abs mut" style="left:0;top:1160px;width:1080px;text-align:center;font-weight:600;font-size:40px" ${A(ASK + .5, OUT, 0, 'rise')}>Slifer, Obelisk ou Râ&nbsp;?</div>
-  <div class="abs" style="left:70px;right:70px;top:1660px;text-align:center;font-family:Exo;font-size:22px;line-height:1.35;color:rgba(255,255,255,.45)" ${A(.6, OUT, 0, 'fade')}>Cartes en version française, Speed Duel&nbsp;: Boîte Bataille-Ville (2020), Rares Secrètes, SBCB-FR201 à FR203. Source et images&nbsp;: Yugipedia, relevé le 22/12/2026. Yu-Gi-Oh!&nbsp;: ©&nbsp;Studio Dice/Shueisha, TV Tokyo, Konami.</div>
+  <div class="abs" style="left:70px;right:70px;top:1660px;text-align:center;font-family:Exo;font-size:22px;line-height:1.35;color:rgba(255,255,255,.45)" ${A(.6, OUT, 0, 'fade')}>Cartes en version française, Speed Duel&nbsp;: Boîte Bataille-Ville (2020), Rares Secrètes, <span style="white-space:nowrap">SBCB-FR201</span> à FR203. Source et images&nbsp;: Yugipedia, relevé le 22/12/2026. Yu-Gi-Oh!&nbsp;: ©&nbsp;Studio Dice/Shueisha, TV Tokyo, Konami.</div>
   <div class="abs h" style="left:0;top:500px;width:1080px;text-align:center;font-size:88px" ${A(OUT + .2, null, 0, 'rise')}>Range ton dieu<br><span style="color:${C}">dans ta collection.</span></div>
   <div ${A(OUT + .7, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, OUT + 3.6);
 </script></body></html>

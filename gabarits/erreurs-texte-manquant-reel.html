@@ -27,7 +27,7 @@
 // pokemontcg.io (English Zamazenta V GG54: TCGdex has no image of it); the normal back is the one of CGC's
 // Zamazenta slab. Not used: CGC's Greedent V (already in the double-printing Reel of 30/04).
 window.PUB = '2027-07-31';
-const C = SUN;
+const C = GAMES.pokemon[1]; // one-game post: Pokémon's colour (control 22/12/2026)
 const T0 = 4.2, STEP = 5.6;
 const RED = '#F2545B', GREEN = '#5FD3A3';
 const IMG = {
@@ -57,13 +57,13 @@ const opening = (a) => `${photo2(IMG.zama, 90, 600, OPW, a(0, 'stick'))}
 // A scene: the misprint photo on the left, the normal print (or a second photo) on the right, a title.
 const SCENES = [
   { m: IMG.zama, mw: 540, nx: 680, nw: 290, ring: [.5, .62, .4, .3], n: [IMG.zamaN], nl: 'La carte normale',
-    title: 'Ni image, ni texte.', detail: 'Aucune des quatre encres n’est passée, seulement le vernis en relief. Une centaine de cartes comme elle, selon CGC.',
+    title: 'Ni image, ni texte.', detail: 'Aucune des quatre encres (cyan, magenta, jaune, noir) n’est passée, seulement le vernis en relief. Une centaine de cartes comme elle en juillet 2025, selon CGC.',
     src: 'Zamazenta V, Zénith Suprême, Galerie de Galar (2023) GG54/GG70, carte anglaise, CGC 10 «&nbsp;Texture Layer Only&nbsp;». Photo CGC Cards (guide des erreurs). Carte normale&nbsp;: pokemontcg.io.' },
   { m: IMG.feu, mw: 540, nx: 680, nw: 290, ring: [.5, .47, .38, .12], n: [IMG.feuN], nl: 'La carte normale',
-    title: 'Il manque le jaune.', detail: 'L’imprimerie pose cyan, magenta, jaune et noir. Ici, le jaune n’est pas passé&nbsp;: l’orange vire au rouge.',
+    title: 'Il manque une encre.', detail: 'Selon CGC, c’est le jaune qui n’est pas passé&nbsp;: compare l’illustration avec celle de la carte normale.',
     src: 'Feunard (Ninetales), Clash des Rebelles (2020) 025/192, carte anglaise, CGC 8.5 «&nbsp;Missing Print Layer&nbsp;». Photo CGC Cards (guide des erreurs). Carte normale&nbsp;: TCGdex (carte française).' },
   { m: IMG.metal, mw: 540, ring: [.5, .66, .22, .13], back: IMG.dosN, nl: 'Un dos normal',
-    title: 'Ni rouge, ni jaune.', detail: 'Au dos de cette Énergie Métal, deux encres manquent&nbsp;: la Poké Ball n’est plus rouge, le logo n’est plus jaune.',
+    title: 'Ni magenta, ni jaune.', detail: 'Au dos de cette Énergie Métal, deux encres manquent&nbsp;: la Poké Ball n’est plus rouge, le logo n’est plus jaune.',
     src: 'Énergie Métal (2020, non numérotée), carte anglaise, CGC 9 «&nbsp;Missing Print Layers&nbsp;», vue de dos. Photos CGC Cards (guide des erreurs), le dos normal compris (celui de la Zamazenta V). Selon CGC, une carte décolorée au soleil perd sa réaction aux UV, pas celle-ci.' },
   { m: IMG.helio, mw: 540, ring: [.5, .62, .4, .3], back: IMG.helioR, nl: 'Son recto, lui, est normal',
     title: 'Le dos, tout blanc.', detail: 'Les dos sont d’habitude imprimés en premier. Cette feuille est passée sans le sien.',

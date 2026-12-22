@@ -37,16 +37,16 @@ const C = GAMES.wow[1];
 const T = (id) => `assets/drw-${id}`;
 // [id, image, width / height, x and y of the detail (fractions of the card), zoom, name, set, text, source]
 const DETAILS = [
-  ['onyxia', T('anduin.png'), 745 / 1040, .785, .14, 3.2, 'Anduin Wrynn', 'Blood of Gladiators<br>n°&nbsp;93 · 2009',
+  ['onyxia', T('anduin.png'), 745 / 1040, .785, .16, 3.2, 'Anduin Wrynn', 'Blood of Gladiators<br>n°&nbsp;93 · 2009',
     'À droite du petit roi, sa conseillère <b>Lady Prestor</b>… c’est <b>Onyxia</b> déguisée, la dragonne du Repaire d’Onyxia. Dans le jeu vidéo, elle se tenait déjà là.', 'Lady Prestor sur cette carte, et à la droite d’Anduin dans le jeu vidéo&nbsp;: Warcraft Wiki, page Onyxia.'],
   ['roi-liche', T('justice.png'), 750 / 1050, .47, .255, 2.4, 'Justice of the Grave', 'Assault on Icecrown Citadel<br>n°&nbsp;36 · 2011',
     'Devant le Trône de glace, en armure et couronne de pointes&nbsp;: <b>le Roi-liche</b>, le boss de la Citadelle de la Couronne de glace.', 'Le Roi-liche&nbsp;: Warcraft Wiki, page Lich King.'],
   ['aile-de-mort', T('bold2.png'), 745 / 1040, .58, .26, 2.2, 'Battle of Life and Death', 'Twilight of the Dragons<br>n°&nbsp;205 · 2011',
-    'Le dragon noir aux fissures de lave&nbsp;: <b>Aile de mort</b>, face à Alexstrasza. Le boss de L’Âme des dragons.', 'Aile de mort et Alexstrasza&nbsp;: Warcraft Wiki, page Deathwing, et le texte de la carte.'],
+    'Le dragon noir aux fissures de lave&nbsp;: <b>Aile de mort</b>, face à Alexstrasza. Le boss de l’Âme des dragons.', 'Aile de mort et Alexstrasza&nbsp;: Warcraft Wiki, page Deathwing, et le texte de la carte.'],
   ['malchezaar', T('adp.png'), 745 / 1040, .33, .245, 2.4, 'A Demonic Presence', 'Betrayal of the Guardian<br>n°&nbsp;185 · 2013',
     'Le démon penché sur l’orbe&nbsp;: <b>le prince Malchezaar</b>, le maître de Karazhan, l’un des boss du raid.', 'Malchezaar&nbsp;: Warcraft Wiki, page Prince Malchezaar.'],
-  ['archimonde', T('hyjal.png'), 745 / 1040, .58, .24, 2, 'Legend of Mount Hyjal', 'Through the Dark Portal<br>n°&nbsp;145 · 2007',
-    'Le géant que frappent les esprits&nbsp;: <b>Archimonde</b>, le boss du raid du Sommet d’Hyjal (Grottes du temps).', 'Archimonde&nbsp;: Warcraft Wiki, page Archimonde, et le texte de la carte.'],
+  ['archimonde', T('hyjal.png'), 745 / 1040, .58, .265, 2.3, 'Legend of Mount Hyjal', 'Through the Dark Portal<br>n°&nbsp;145 · 2007',
+    'Le géant que frappent les esprits&nbsp;: <b>Archimonde</b>, le boss du raid du Sommet d’Hyjal (Grottes&nbsp;du&nbsp;temps).', 'Archimonde&nbsp;: Warcraft Wiki, page Archimonde, et le texte de la carte.'],
 ];
 const N = DETAILS.length, CW = 470, D = 440;
 const loupe = (img, ratio, fx, fy, z, x, y, d) => `<div class="abs" style="left:${x}px;top:${y}px;width:${d}px;height:${d}px;border-radius:50%;overflow:hidden;border:9px solid ${C};box-shadow:14px 14px 0 ${SHADOW};z-index:5;background:#000">
@@ -73,7 +73,7 @@ carousel([
     ${card(c0[1], 150, 520, CR, -3, 2, { h: CR / c0[2] })}
     <div class="abs" style="left:560px;top:640px;width:400px;height:400px;border-radius:50%;overflow:hidden;border:9px solid ${C};box-shadow:14px 14px 0 ${SHADOW};z-index:5;background:#000">
       <img src="${c0[1]}" style="position:absolute;max-width:none;width:${CR * c0[5]}px;left:${200 - c0[3] * CR * c0[5]}px;top:${200 - c0[4] * (CR / c0[2]) * c0[5]}px"></div>
-    <div class="abs" style="left:70px;top:1250px">${wordmark(46)}</div><div class="abs ui mut" style="right:70px;top:1258px;font-size:30px">Swipe →</div>`],
+    <div class="abs" style="left:70px;top:1250px">${wordmark(46)}</div>${location.hash === '#tiktok' ? '' : '<div class="abs ui mut" style="right:70px;top:1258px;font-size:30px">Swipe →</div>'}`],
   ...DETAILS.map(slide),
   [`${N + 2}-fin`, `${ghosts([[110, 600, 80, -6], [900, 610, 90, 8]])}${track(N + 1, 1200, .6)}${head('LE DÉTAIL CACHÉ', 'wow')}
     <div class="abs h" style="left:0;top:220px;width:1080px;text-align:center;font-size:92px">Tu connais un autre<br><span style="color:${C}">boss caché&nbsp;?</span></div>
