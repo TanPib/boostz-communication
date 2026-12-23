@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ rappel beta janvier</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// « Annonce » (type 11), sun. 10/01/2027 10:00: a reminder that the BoostZ beta
+// is open, on Android and on iPhone (via TestFlight), copied from the validated
+// reminder of 22/11/2026 (beta-reel.html#rappel), made longer and updated:
+// - no capture of the app at all (23/12/2026: the captures in shots/ are older
+//   than the app in production), only the app icon, the games' emblems and the
+//   app's own card backs;
+// - no launch date (TanPib, 22/12/2026: « bientôt » everywhere), no store
+//   badge, no Apple logo, never the TestFlight link (it is on boostz.fr/beta);
+// - the rules of the beta (CLAUDE.md): Android through Google Play's closed
+//   test (join the testers' group, accept the invitation, install from Google
+//   Play), iPhone through TestFlight (install TestFlight from the App Store,
+//   open the link on boostz.fr/beta, « Accepter » then « Installer »), one
+//   BoostZ account on both phones, from 15 years old, testers stay at least
+//   two weeks, support in the app or on Discord, #beta-android and #beta-iphone.
+// - The features named are the app's own: the collection of the 8 games, the
+//   cote of each card, price alerts, the condition « pré-estimation » (never a
+//   « note »). No figure.
+// Render: node rendu.mjs rappel-beta-janvier-reel.html video
+window.PUB = '2027-01-10';
+const center = (top, size, html, at, out, kind = 'rise') => `<div class="abs h" ${A(at, out, 0, kind)} style="left:60px;right:60px;top:${top}px;text-align:center;font-size:${size}px;z-index:5">${html}</div>`;
+const kick = (text, at, out) => `<div class="abs lab" ${A(at, out, 0, 'fade')} style="left:0;top:330px;width:1080px;text-align:center;font-size:30px;letter-spacing:8px;color:${PINK};z-index:5">${text}</div>`;
+// One way in per phone: a sticker headed by the platform, its steps below.
+const WAYS = {
+  android: ['Android', DONE, ['Rejoins le groupe des testeurs', 'Accepte l’invitation', 'Installe depuis Google Play']],
+  iphone: ['iPhone', VSOFT, ['Installe TestFlight (App Store)', 'Ouvre le lien sur boostz.fr/beta', 'Touche «&nbsp;Accepter&nbsp;», puis «&nbsp;Installer&nbsp;»']]
+};
+const way = (k, top, at, out, r) => { const [name, c, list] = WAYS[k];
+  return st(80, top, 920, 380, `<div style="padding:30px 40px"><div class="h" style="font-size:58px;color:${c}">${name}${k === 'iphone' ? '<span class="ui" style="font-size:30px;color:#A8A2B8;margin-left:18px">via TestFlight</span>' : '<span class="ui" style="font-size:30px;color:#A8A2B8;margin-left:18px">via Google Play</span>'}</div>
+    ${list.map((t, i) => `<div style="display:flex;align-items:center;gap:22px;margin-top:20px"><div class="h" style="flex:none;width:58px;height:58px;border-radius:50%;background:${c};color:${DARK};border:4px solid ${INK};display:flex;align-items:center;justify-content:center;font-size:34px">${i + 1}</div><div class="ui" style="font-size:36px;white-space:nowrap">${t}</div></div>`).join('')}</div>`,
+    { r, z: 6, attrs: A(at, out, r) }); };
+// What the beta lets you try: the app's own features, one game emblem each.
+const FEAT = [['Ta collection', 'pokemon'], ['La cote de tes cartes', 'onepiece'], ['Tes alertes de prix', 'magic'], ['La pré-estimation<br>de l’état', 'lorcana']];
+const feats = (at, out) => FEAT.map(([t, g], i) => st(i % 2 ? 560 : 90, 760 + Math.floor(i / 2) * 250, 430, 200,
+  `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;height:100%">${emblemDisc(g, 70)}<div class="ui" style="font-size:34px;line-height:1.15;text-align:center">${t}</div></div>`,
+  { r: [-3, 2, 2, -2][i], z: 6, attrs: A(at + i * .45, out, [-3, 2, 2, -2][i]) })).join('');
+const backs = (at, out, y) => ALL8.map((g, i) => back(g, 45 + i * 112, y + (i % 2) * 40, 170, -10 + i * 3, 4, A(at + i * .12, out, -10 + i * 3))).join('');
+// Good to know: three short stickers.
+const NOTES = [['Un seul compte BoostZ', 'le même sur Android et sur iPhone', VSOFT], ['Dès 15 ans', 'et tu restes au moins deux semaines', SUN], ['Ton avis compte', 'dans l’appli, ou sur Discord&nbsp;:<br>#beta-android et #beta-iphone', DONE]];
+const notes = (at, out) => NOTES.map(([a, b, c], i) => st(80, 600 + i * 290, 920, 240,
+  `<div style="padding:34px 44px"><div class="h" style="font-size:56px;color:${c}">${a}</div><div class="ui" style="font-size:34px;line-height:1.25;margin-top:12px">${b}</div></div>`,
+  { r: [-1.5, 1.5, -1][i], z: 6, attrs: A(at + i * .6, out, [-1.5, 1.5, -1][i]) })).join('');
+// The closing card: the app icon, the wordmark, both phones, the address.
+const endCard = (at) => `<div class="abs" ${A(at, null, -3)} style="left:430px;top:330px;width:220px;height:220px;border-radius:50px;overflow:hidden;border:8px solid ${INK};box-shadow:16px 16px 0 ${SHADOW};z-index:7"><img src="assets/icone-app.png" style="width:100%;height:100%;display:block"></div>
+  <div class="abs" ${A(at + .35, null, 0, 'rise')} style="left:0;top:620px;width:1080px;display:flex;flex-direction:column;align-items:center;gap:26px;z-index:5">${wordmark(120)}
+    <div class="h" style="font-size:72px;text-align:center;line-height:1.1">Rejoins les testeurs</div>
+    <div class="h" style="font-size:52px;text-align:center"><span style="color:${DONE}">Android</span> <span style="color:${VSOFT}">·</span> <span style="color:${VSOFT}">iPhone</span></div></div>
+  ${st(190, 1060, 700, 170, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:80px;color:${DARK};white-space:nowrap">boostz.fr/beta</div>`, { fill: SUN, r: -3, z: 6, attrs: A(at + .8, null, -3) })}
+  ${center(1300, 44, 'Dès 15 ans', at + 1.2, null)}
+  <div class="abs mut" ${A(at + 1.5, null, 0, 'rise')} style="left:0;top:1390px;width:1080px;text-align:center;font-weight:600;font-size:36px;z-index:5">Ton compagnon TCG, bientôt sur ton téléphone</div>`;
+const T1 = .2, T2 = 5.2, T3 = 12.4, T4 = 17.4, END = 22.6;
+// The ghosts drift (5 px/s and more): they leave before the end card (control of 23/12/2026).
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, T4 - .3, 0, 'fade')}>${ghosts([[60, 160, 90, -8], [930, 200, 80, 6], [70, 1760, 90, 10], [900, 1780, 100, -6]])}</div>
+  ${reelPath('M-20 1800 C160 1750 300 1870 520 1820 S860 1740 1100 1790')}
+  ${kick('BÊTA BOOSTZ · OUVERTE', T1, T4 - .25)}
+  ${center(400, 88, 'La bêta BoostZ<br><span class="acc">est ouverte.</span>', T1 + .1, T1 + 2.3)}
+  ${backs(T1 + .4, T1 + 2.3, 760)}
+  ${center(1170, 46, 'Sur Android et sur iPhone', T1 + .9, T1 + 2.3)}
+  ${center(400, 76, 'Essaie l’appli<br><span class="acc">avant tout le monde&nbsp;:</span>', T1 + 2.5, T2 - .25)}
+  ${feats(T1 + 2.8, T2 - .25)}
+  ${center(380, 84, 'Rejoins la bêta<br><span class="acc">depuis ton téléphone&nbsp;:</span>', T2, T3 - .25)}
+  ${way('android', 640, T2 + .6, T3 - .25, -1.5)}${way('iphone', 1070, T2 + 1.6, T3 - .25, 1.5)}
+  ${center(1500, 38, 'iPhone XS, XR ou plus récent (iOS 16.4 minimum)', T2 + 2.6, T3 - .25)}
+  ${center(400, 84, 'Bon à savoir', T3, T4 - .25)}
+  ${notes(T3 + .5, T4 - .25)}
+  ${endCard(T4)}`, END);
+</script></body></html>

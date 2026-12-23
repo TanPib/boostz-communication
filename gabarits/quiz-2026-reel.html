@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ quiz 2026</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2026-12-31';
+// « Le quiz TCG » (type 37), the year 2026, thu. 31/12/2026 18:00, copied from
+// quiz-8-tcg-reel.html (13/05/2027): five questions on the year's rules,
+// crossovers and releases, five games (the intro shows all eight), each in its
+// game's colour (the frame stays yellow, several games).
+// Nothing gives an answer away before its reveal: every question shows the
+// game's own BoostZ card back while it runs, and the real image only at the
+// reveal (the Mulan card prints its chapter, « EN • 14 »; the Death Star card
+// is the answer; the Bartolomeo prints its block icon 1). Each source line
+// appears with its reveal, never before.
+// Facts, checked on 23/12/2026 (WebSearch; most of them were already sourced
+// and controlled in our own posts of the year):
+//  1. One Piece, rules (replaced the Pikachu Illustrator record by the control
+//     of 23/12/2026: that record is the subject of « 2026, l'année des records »
+//     the day before): from 01/04/2026, Standard Regulation only permits cards
+//     with Block Icon 2 or higher; Extra Regulation, new that day, takes them all
+//     (Bandai, en.onepiece-cardgame.com/topics/025.php). The first rotation of
+//     the game (SNKRDUNK, 17/03/2025: « rotation to be introduced to tournament
+//     play from April 2026 »). Card: Bartolomeo OP01-019, block icon 1 printed
+//     bottom right (TCGplayer scan, 600 x 838); no claim on that card's own
+//     legality (some Block 1 cards are exempt through reprints).
+//  2. Magic, crossovers: Wizards and Lucasfilm announced Star Wars for Magic on
+//     08/12/2026, first set in 2027 (magic.wizards.com, starwars.com, ICv2
+//     64057); The Hobbit came out on 14/08/2026 (magic.wizards.com « Collecting
+//     The Hobbit »), Star Trek on 13/11/2026 (WPN « Star Trek dates and
+//     details », ICv2). Image: the announcement's official key art (attached by
+//     TanPib in the calendar on 17/12/2026, used by annonce-magic-star-wars.html).
+//  3. Star Wars Unlimited: Homeworlds / Mondes Natals, out on 09/10/2026; the
+//     Grand Moff Tarkin leader of its Spotlight deck flips into The Death Star,
+//     Icon of Tyranny (HMW 004) (starwarsunlimited.com, ICv2; card image from
+//     api.swu-db.com, as in sortie-mondes-natals.html).
+//  4. Yu-Gi-Oh!: Magnificent Maestros (12/11/2026 in Europe): its 18 Grand
+//     Master Rares are serial-numbered 001 to 100, with a separate run of 100
+//     for the copies distributed from Europe, marked « E » (ICv2 63062,
+//     Konami's product listing). Image: the product, Konami.
+//  5. Lorcana: Hyperia City is chapter 14, out on 23/10/2026 (Ravensburger via
+//     Wargamer's set guide, cardcosmos, Gameblog, play-in « chapitre 14 »); the
+//     First Chapter came out in August 2023. Card: Mulan, Martial Arts Master,
+//     enchantée 234/204 (TCGplayer scan).
+// None of these images is in a post of the three weeks around 31/12 (the
+// Bartolomeo is not one of the OP-01 cards of « Les raretés One Piece », 12/01).
+const GAME = 'all', EPISODE = 'Spécial 2026', C = SUN;
+const SOURCE_TAIL = ' Réponses vérifiées le&nbsp;23/12/2026.';
+const seen = (t) => t.replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, ' ').length;
+// [game, question, [three answers], index of the right one, full answer,
+//  image, image kind ('card' shown from the start, 'reveal' a card shown at
+//  the reveal, 'wide' a landscape image shown at the reveal, w/h), source]
+const Q = [
+  ['onepiece', 'Avril 2026&nbsp;: pour la première fois, des cartes One Piece quittent le format Standard. Lesquelles&nbsp;?',
+    ['Les cartes promo', 'Celles du bloc 1', 'Les manga rares'], 1,
+    'Celles qui portent l’icône de bloc&nbsp;1, en bas à droite (ici, une carte d’OP-01)&nbsp;: depuis le 01/04, le Standard n’accepte que le bloc&nbsp;2 et&nbsp;plus.',
+    'assets/rop1-c-bartolomeo-019.jpg', 'reveal', 480, 670,
+    'Source&nbsp;: Bandai (en.onepiece-cardgame.com, règles de la saison au 01/04/2026, icônes de bloc), SNKRDUNK. Carte&nbsp;: Bartolomeo OP01-019 (TCGplayer). © Eiichiro Oda / Shueisha, Toei Animation.'],
+  ['magic', 'Laquelle de ces sagas n’a PAS eu son set Magic en&nbsp;2026&nbsp;?',
+    ['Le Hobbit', 'Star Wars', 'Star Trek'], 1,
+    'Star Wars&nbsp;: annoncé le 08/12, premier set en 2027. Le Hobbit (14/08) et Star&nbsp;Trek (13/11) sont sortis en&nbsp;2026.',
+    'assets/msw-annonce-officielle.jpg', 'wide', 900, 422,
+    'Sources&nbsp;: magic.wizards.com (annonce du 08/12/2026, fiches Le Hobbit et Star Trek), starwars.com, ICv2. Visuel officiel de l’annonce&nbsp;: © &amp; ™ Lucasfilm Ltd., Wizards of the Coast.'],
+  ['starwarsunlimited', 'Dans Mondes Natals (09/10/2026), le leader Tarkin se retourne en&nbsp;quoi&nbsp;?',
+    ['Un Destroyer stellaire', 'Dark Vador', 'L’Étoile Noire'], 2,
+    'En Étoile Noire, «&nbsp;Icon of Tyranny&nbsp;»&nbsp;: c’est la face déployée de son&nbsp;leader.',
+    'assets/carte-etoile-noire-hmw-004.png', 'reveal', 480, 670,
+    'Sources&nbsp;: starwarsunlimited.com, ICv2. Carte&nbsp;: api.swu-db.com (HMW 004). © &amp; ™ Lucasfilm Ltd.'],
+  ['yugioh', 'Magnificent Maestros (novembre 2026)&nbsp;: une Grand Master Rare est tirée à combien d’exemplaires numérotés&nbsp;?',
+    ['100', '500', '1 000'], 0,
+    '100, numérotés de 001 à 100&nbsp;; et 100 autres pour l’Europe, avec un «&nbsp;E&nbsp;» après le&nbsp;numéro.',
+    'assets/sortie-magnificent-maestros.webp', 'wide', 560, 640,
+    'Sources&nbsp;: Konami (fiche du produit), ICv2. Image du produit&nbsp;: Konami.'],
+  ['lorcana', 'Hyperia City, sorti le 23/10/2026, c’est le combientième chapitre de&nbsp;Lorcana&nbsp;?',
+    ['Le 10<sup>e</sup>', 'Le 12<sup>e</sup>', 'Le 14<sup>e</sup>'], 2,
+    'Le 14<sup>e</sup>, trois ans après le Premier Chapitre (2023). Ici, Mulan, en&nbsp;enchantée.',
+    'assets/carte-hyperia-234-mulan.jpg', 'reveal', 480, 670,
+    'Sources&nbsp;: Ravensburger, Wargamer, Gameblog. Carte&nbsp;: Mulan, Martial Arts Master 234/204 (TCGplayer). © Disney, édité par Ravensburger.'],
+];
+// Timing (slow enough to read, asked twice): 2.6 s of title, then QD s a
+// question: question and answers by +1.0, 3-2-1 from +1.7 (0.8 s each),
+// the answer at +4.2, the next question at +QD. Longer questions than in the
+// rules quiz: QD 7.2 instead of 6.6.
+const S0 = 2.6, QD = 7.2, END = S0 + Q.length * QD;
+const CW = 480, CH = 670, CX = 540 - CW / 2, CY = 420;
+const OY = CY + CH + 40, OH = 104, OG = 22;
+const quiz = ([game, text, answers, right, full, img, kind, iw, ih, source], k) => {
+  const s = S0 + k * QD, o = s + QD - .45, rev = s + 4.2, GC = GAMES[game][1];
+  const r = k % 2 ? 2 : -2;
+  // The image: from the start ('card'), or the game's card back that gives way to it at the reveal.
+  let media;
+  if (kind === 'card') media = card(img, 540 - iw / 2, CY + (CH - ih) / 2, iw, r, 3, { h: ih, attrs: A(s + .15, o, r) });
+  else {
+    const shown = kind === 'wide'
+      ? `<div class="abs" ${A(rev, o, r)} style="left:${540 - iw / 2}px;top:${CY + (CH - ih) / 2}px;width:${iw}px;height:${ih}px;border:8px solid ${INK};border-radius:28px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};z-index:3;background:${img.endsWith('webp') ? '#FFFFFF' : '#000'}"><img src="${img}" style="width:100%;height:100%;display:block;object-fit:cover"></div>`
+      : card(img, CX, CY, CW, r, 3, { h: CH, attrs: A(rev, o, r) });
+    media = back(game, CX + 1, CY + 1, CW - 2, r, 2, A(s + .15, rev, r)) + shown;
+  }
+  return `<div class="abs" style="left:70px;top:150px;display:flex;align-items:center;gap:18px" ${A(s, o, 0, 'fade')}>${emblemDisc(game, 52)}<span class="lab" style="font-size:28px;color:${GC}">QUESTION ${k + 1}/5 · ${GAMES[game][0]}</span></div>
+  <div class="abs h" style="left:70px;top:222px;width:940px;font-size:${seen(text) > 95 ? 46 : seen(text) > 70 ? 50 : 54}px;line-height:1.1" ${A(s + .05, o, 0, 'rise')}>${text}</div>
+  ${media}
+  ${answers.map((a, j) => {
+    const y = OY + j * (OH + OG), ok = j === right;
+    const box = (ink, letter) => `<div style="display:flex;align-items:center;gap:26px;height:100%;padding:0 34px"><span class="h" style="font-size:46px;color:${letter}">${'ABC'[j]}</span><span class="ui" style="font-size:40px;color:${ink}">${a}</span></div>`;
+    return st(110, y, 860, OH, box(INK, GC), { r: 0, z: 4, attrs: A(s + .5 + j * .15, ok ? rev + .3 : o, 0, 'rise') })
+      + (ok ? st(110, y, 860, OH, box(DARK, DARK), { fill: GC, r: -1, z: 5, attrs: A(rev, o, -1) })
+        : `<div class="abs" style="left:100px;top:${y - 10}px;width:890px;height:${OH + 20}px;border-radius:40px;background:rgba(11,8,18,.66);z-index:6" ${A(rev + .1, o, 0, 'fade')}></div>`);
+  }).join('')}
+  <div class="abs ui" style="left:90px;top:${OY + 3 * (OH + OG) + 6}px;width:900px;text-align:center;font-size:30px;line-height:1.3;color:${INK}" ${A(rev + .3, o, 0, 'rise')}>${full}</div>
+  <div class="abs src" style="left:70px;right:70px;bottom:150px;text-align:center;font-size:23px;color:rgba(255,255,255,.5)" ${A(rev + .4, o, 0, 'fade')}>${source}${SOURCE_TAIL}</div>
+  ${[3, 2, 1].map((n, i) => `<div class="abs" style="left:${CX + CW - 90}px;top:${CY + 30}px;z-index:8" ${A(s + 1.7 + i * .8, s + 2.45 + i * .8, 0)}><div style="width:170px;height:170px;border-radius:50%;background:${GC};border:7px solid ${INK};box-shadow:12px 12px 0 ${SHADOW};display:flex;align-items:center;justify-content:center"><span class="h" style="font-size:104px;color:${DARK}">${n}</span></div></div>`).join('')}`;
+};
+// The ghosts drift right 5 px/s: they leave at END, before the end screen.
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[70, 760, 70, -8], [945, 900, 64, 7]])}</div>${head('LE QUIZ TCG', GAME, EPISODE)}
+  <div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(0, S0 - .1, 0, 'fade')}>
+    <div class="abs h" style="left:0;top:450px;width:1080px;text-align:center;font-size:120px">Le quiz<br><span style="color:${C}">de l’année 2026</span></div>
+    <div class="abs ui" style="left:0;top:740px;width:1080px;text-align:center;font-size:46px;color:${INK}">Règles, crossovers, sorties&nbsp;: 5&nbsp;questions.</div>
+    <div class="abs" style="left:0;top:860px;width:1080px;display:flex;flex-wrap:wrap;justify-content:center;gap:26px;padding:0 150px">${ALL8.map((g) => emblemDisc(g, 150)).join('')}</div>
+  </div>
+  ${Q.map(quiz).join('')}
+  <div class="abs h" style="left:0;top:500px;width:1080px;text-align:center;font-size:110px" ${A(END + .1, null, 0, 'rise')}>Ton score<br><span style="color:${C}">sur 5 ?</span></div>
+  <div class="abs ui" style="left:0;top:800px;width:1080px;text-align:center;font-size:44px;color:${VSOFT}" ${A(END + .6, null, 0, 'rise')}>Dis-le en commentaire</div>
+  <div class="abs ui mut" style="left:0;top:880px;width:1080px;text-align:center;font-size:36px" ${A(END + .9, null, 0, 'rise')}>Et bonne année 2027&nbsp;!</div>
+  <div ${A(END + 1.3, null, 0, 'fade')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(1100)}</div>
+  ${reelPath('M-20 1830 C160 1780 300 1890 520 1840 S860 1760 1100 1820')}`, END + 4.5);
+</script></body></html>

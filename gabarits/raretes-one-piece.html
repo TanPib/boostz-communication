@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ raretés One Piece</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// "Les raretés, expliquées" (type 25), One Piece, tue. 12/01/2027 10:00, copied from
+// raretes-yugioh.html (29/12/2026). One slide per rarity, each with a real scan and a zoom
+// cropped from the same scan (the rarity code, or the artwork for the parallel and the manga).
+// All the cards come from Romance Dawn (OP-01, the first set, English edition of 02/12/2022):
+// on 23/12/2026 the TCGplayer product images of 59 One Piece cards were looked at one by one
+// (Image workflow, OP-01 and the SP cards of OP-03 to OP-09): only some OP-01 cards are real
+// scans; every other image is Bandai's official visual with « SAMPLE » printed across it.
+// Kept: the eight clean scans below. Left out: the SP rarity (all 24 SP images found carry
+// SAMPLE: OP-06 to OP-09 groups), the Treasure Rare (not in OP-01), and the leaders Luffy,
+// Zoro, Law and Kaido, the SR Zoro, Luffy, Law, Kid, Kaido (SAMPLE).
+// The 12/03/2027 One Piece episode (raretes.html#onepiece, OP-09, Bandai's SAMPLE visuals) is
+// already scheduled: this one, with real scans, could replace it (said in the captions' note).
+// Rarity codes read on the scans (bottom right: OP01-xxx and the code). In OP-01 the parallel
+// and the manga print the same code as the regular card (SEC, no star): only the art changes.
+// Prices: TCGplayer market price of the English cards, tcgcsv build of 23/12/2026 07:52 UTC
+// (prices of 22/12; donnees/pages/rop-tcgcsv-68-3188-prices.json), dollars converted at the ECB
+// rate of 22/12 (see RD below). To read again on 11/01/2027.
+// Not in a post of the three weeks around 12/01 (grep of PLANNING.md and the captions): Shanks
+// OP01-120 comes back on 28/05/2027 (L'histoire d'une carte) and 13/10/2027.
+// Render: node rendu.mjs raretes-one-piece.html images (then #tiktok for the TikTok cover)
+const game = 'onepiece';
+const DAY = '2026-12-22';
+// Control of 23/12/2026: the ECB rate of the prices' own day (22/12, published 1.0690 USD per EUR;
+// origin's donnees/change/usd-eur.json stores its inverse 0.93545), and the dollar price divided by
+// the published rate, which gives the exact cent (the 5-decimal inverse is off by 6 EUR on the manga).
+// tcgcsv relu le 23/12 (last-updated 22/12/2026 20:05 UTC): same eight market prices.
+const RD = '2026-12-22', USD_PER_EUR = 1.0690;
+const fr = (s) => s.replace(/(\d) (?=\d{3})/g, '$1&nbsp;');
+const P = (usd) => fr(eur(Math.round(usd / USD_PER_EUR * 100) / 100));
+const ART = null;
+const MANGA = { label: 'LE CODE ET LE FOND', zooms: [[452, 776, 140, 44], [390, 110, 210, 100]] };
+const RARETES = {
+  onepiece: {
+    pub: '2027-01-12',
+    title: 'SR, SEC, manga…',
+    size: [600, 838],
+    markLabel: 'LE CODE',
+    // The number and the rarity code, bottom right.
+    zooms: [[452, 776, 140, 44]],
+    cover: null,
+    items: [
+      ['rop1-l-doflamingo-060.jpg', 'Leader', 'Leader · L', 'Le code L.', 'Ton chef de deck, posé face visible dès le début&nbsp;: ses vies (ici&nbsp;5) remplacent un coût.', null, 'Donquixote Doflamingo OP01-060', '', null, 0.37],
+      ['rop1-c-carrot-009.jpg', 'Commune', 'Common · C', 'Le code C.', 'Carte normale, sans brillance.', null, 'Carrot OP01-009', '', null, 0.15],
+      ['rop1-uc-brook-022.jpg', 'Peu commune', 'Uncommon · UC', 'Le code UC.', 'Carte normale, sans brillance.', null, 'Brook OP01-022', '', null, 0.22],
+      ['rop1-r-sanji-013.jpg', 'Rare', 'Rare · R', 'Le code R.', 'Carte brillante&nbsp;: c’est le premier palier en foil.', null, 'Sanji OP01-013', '', null, 0.56],
+      ['rop1-sr-hancock-078.jpg', 'Super rare', 'Super Rare · SR', 'Le code SR.', 'Carte brillante, un cran au-dessus de la rare.', null, 'Boa Hancock OP01-078', '', null, 0.97],
+      ['rop1-sec-shanks-120.jpg', 'Secrète rare', 'Secret Rare · SEC', 'Le code SEC.', 'La plus haute des raretés de base&nbsp;: Romance Dawn n’en compte que deux, Shanks et Yamato.', null, 'Shanks OP01-120', '', null, 3.61],
+      ['rop1-aa-shanks-120.jpg', 'Parallèle', 'Parallel · alt art', 'Le même numéro et le même code&nbsp;: SEC.', 'Même carte, même texte, une autre illustration&nbsp;: ici, «&nbsp;SHANKS&nbsp;» en grand dans le fond.', null, 'Shanks OP01-120, parallèle', '', ART, 70.31],
+      ['rop1-manga-shanks-120.jpg', 'Manga rare', 'Manga · alt art', 'Encore le même code&nbsp;: SEC.', 'Des cases du manga en fond. La carte la plus chère du set sur TCGplayer.', null, 'Shanks OP01-120, manga', '', MANGA, 3998.74],
+    ],
+    rates: '',
+    sources: `Sources&nbsp;: Bandai, TCGplayer. Cartes&nbsp;: scans TCGplayer, Romance Dawn (OP-01), édition anglaise. Prix de marché TCGplayer des cartes anglaises du ${DAY.slice(8, 10)}/${DAY.slice(5, 7)}/2026, dollars convertis au taux BCE du même jour (1&nbsp;€ = ${USD_PER_EUR.toFixed(4).replace('.', ',')}&nbsp;$).`,
+    credit: '©&nbsp;Eiichiro Oda / Shueisha, Toei Animation, Bandai.',
+  },
+};
+const g = RARETES[game];
+const TIKTOK = location.hash === '#tiktok';
+const SLUGS = ['leader', 'commune', 'peucommune', 'rare', 'superrare', 'secrete', 'parallele', 'manga'];
+window.PUB = g.pub;
+const C = GAMES[game][1], N = g.items.length;
+const [SW, SH] = g.size;
+const cardImg = (img, x, y, w, r, rev, iw = SW, ih = SH) => {
+  const h = w * ih / iw;
+  // Reverse: a sheen everywhere but the artwork window (x 7.8-92.2 %, y 9.7-47.3 % on this layout).
+  const sheen = rev ? `<svg class="abs" width="${w}" height="${h}" viewBox="0 0 100 137.5" preserveAspectRatio="none" style="left:0;top:0;mix-blend-mode:screen"><defs><linearGradient id="sh" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#9FE8FF" stop-opacity=".85"/><stop offset=".5" stop-color="#FFB8F0" stop-opacity=".9"/><stop offset=".65" stop-color="#FFF3A0" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+    <path fill-rule="evenodd" fill="url(#sh)" d="M0 0H100V137.5H0Z M7.8 13.3H92.2V65H7.8Z"/></svg>` : '';
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);border:8px solid ${INK};border-radius:${w * .05}px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};z-index:3;background:#000"><img src="assets/${img}" style="width:100%;height:100%;display:block">${sheen}</div>`;
+};
+// The zoom: a marker area of the scan, magnified to 420 px wide at most, as a sticker.
+const zoom = (img, [zx, zy, zw, zh], x, y, iw = SW, ih = SH) => {
+  const k = Math.min(g.zk || 2.8, 420 / zw), w = zw * k, h = zh * k;
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border:7px solid ${INK};border-radius:24px;box-shadow:12px 12px 0 ${SHADOW};overflow:hidden;z-index:5;transform:rotate(2deg);background:url(assets/${img}) ${-zx * k}px ${-zy * k}px / ${iw * k}px ${ih * k}px no-repeat"></div>`;
+};
+// One or two zooms stacked under "LE SYMBOLE"; returns the html and the y where the text can start.
+const zooms = (img, list, iw, ih) => {
+  let y = 410, html = '';
+  for (const z of list) { html += zoom(img, z, 600, y, iw, ih); y += z[3] * Math.min(g.zk || 2.8, 420 / z[2]) + 30; }
+  return [html, y + 4];
+};
+carousel([
+  ['1-couverture', `${ghosts([[70, 1080, 80, -6], [930, 1060, 70, 8]])}${track(0, 1180, .4)}${head('LE GUIDE', game, 'Les raretés')}
+    ${[[0, 120, 250, -8], [Math.floor(N / 2), 410, 220, 0], [N - 1, 700, 250, 8]].map(([k, x, y, r]) => { const it = g.items[k], sz = (it[8] && it[8].size) || [SW, SH]; return cardImg(it[0], x, y, 260, r, false, sz[0], sz[1]); }).join('')}
+    <div class="abs h" style="left:0;top:690px;width:1080px;text-align:center;font-size:${g.title.length > 24 ? 80 : 92}px">${g.title}<br><span style="color:${C}">tu t’y retrouves ?</span></div>
+    <div class="abs mut" style="left:0;top:930px;width:1080px;text-align:center;font-weight:600;font-size:36px">Les ${N} raretés de Romance Dawn (OP-01), le premier set,<br>et comment les reconnaître.</div>
+    <div class="abs mut" style="left:0;top:1060px;width:1080px;text-align:center;font-weight:600;font-size:30px">La SP et la trésor rare sont arrivées après.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    ${TIKTOK ? '' : '<div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>'}`],
+  ...g.items.map(([img, name, alias, mark, look, rate, card, kind, own, usd], i) => {
+    const o = Array.isArray(own) ? { zooms: own } : (own || {});
+    const [iw, ih] = o.size || [SW, SH];
+    const [zh, ty] = zooms(img, o.zooms || g.zooms, iw, ih);
+    return [`${i + 2}-${SLUGS[i]}`, `${track(i + 1, 335, .1)}${head(`RARETÉ ${i + 1} / ${N}`, game, 'Les raretés expliquées')}
+    <div class="abs h" style="left:70px;top:${name.length > 16 ? 168 : 150}px;font-size:${name.length > 16 ? 70 : 100}px;white-space:nowrap">${name}</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${C}">${alias}</div>
+    ${iw > ih ? cardImg(img, 40, 400, 520, -2, false, iw, ih) : cardImg(img, 60, 360, 480, -2, kind === 'reverse')}
+    <div class="abs lab" style="left:600px;top:372px;font-size:22px;letter-spacing:5px;color:${VSOFT}">${o.label || g.markLabel || 'LE SYMBOLE'}</div>
+    ${zh}
+    <div class="abs ui" style="left:600px;top:${ty}px;width:420px;font-size:34px;line-height:1.25">${mark}</div>
+    <div class="abs lab" style="left:600px;top:${ty + 140}px;font-size:22px;letter-spacing:5px;color:${VSOFT}">LA CARTE</div>
+    <div class="abs" style="left:600px;top:${ty + 178}px;width:420px;font-family:Poppins;font-weight:600;font-size:32px;line-height:1.3">${look}</div>
+    ${rate ? `<div class="abs h" style="left:600px;top:${Math.max(960, ty + 400)}px;width:420px;font-size:50px;color:${C}">${rate}</div><div class="abs mut" style="left:600px;top:${Math.max(1025, ty + 465)}px;width:420px;font-size:24px;font-weight:600">environ, estimation</div>` : ''}
+    <div class="abs mut" style="left:60px;top:${iw > ih ? 400 + 520 * ih / iw + 30 : 360 + 480 * SH / SW + 24}px;width:480px;text-align:center;font-family:Exo;font-weight:600;font-size:24px">${card}<br><span style="color:${C}">${P(usd)}</span> <span style="font-size:21px">(carte anglaise, TCGplayer, le ${DAY.slice(8, 10)}/${DAY.slice(5, 7)})</span></div>
+    ${src(`${rate ? g.rates + ' ' : ''}${g.sources} ${g.credit}`)}`];
+  }),
+  [`${N + 2}-boostz`, `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [110, 1120, 70, 4], [920, 1100, 80, -6]])}${head('SUR BOOSTZ', game, 'Les raretés expliquées')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:96px">Et toi, tu chasses<br><span style="color:${C}">quelle rareté&nbsp;?</span></div>
+    ${back(game, 330, 470, 180, -8, 2)}${back(game, 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>

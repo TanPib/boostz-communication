@@ -114,6 +114,12 @@ const STYLES = {
   // Bonne année (01/01/2027, compte à rebours en cartes): cheerful but soft and clean (lo-fi makes happy music eerie),
   // vibraphone on a written tune over F Am Bb C, strummed chords, brushes.
   bonneannee:  { bpm: 98, prog: ['F', 'Am', 'Bb', 'C'], lead: 'vibes', kit: 'brushes', swing: .06, cut: 12000, dust: 0, comp: 'strum', clean: true, melody: 'bonneannee' },
+  // Le quiz de l'année 2026 (31/12/2026, 18:00): a playful minor groove with a little tension, pizzicato arps.
+  quiz2026:    { bpm: 94, prog: ['Gm9', 'Ebmaj9', 'Cm9', 'D7b9'], lead: 'pizz', kit: 'bounce', swing: .16, cut: 5600, dust: .35, comp: 'arp' },
+  // Rappel de la bêta (10/01/2027): clean and bright (the BoostZ family), strummed, brushes, a written vibraphone tune.
+  rappelbeta:  { bpm: 96, prog: ['Am', 'F', 'C', 'G'], lead: 'vibes', kit: 'brushes', swing: .06, cut: 12000, dust: 0, comp: 'strum', clean: true, melody: 'rappelbeta' },
+  // Les raretés expliquées, One Piece (12/01/2027): calm and clear, held Rhodes chords, brushes (story and TikTok slideshow).
+  raretesop01: { bpm: 82, prog: ['Dm9', 'Am9', 'Bbmaj9', 'C13'], lead: 'rhodes', kit: 'brushes', swing: .2, cut: 5200, dust: .45, comp: 'hold' },
 };
 const S = STYLES[style];
 if (!S) throw new Error(`unknown style ${style}: ${Object.keys(STYLES).join(', ')}`);
@@ -207,6 +213,17 @@ const uke = (f, vel) => {
 // phrase (06/10/2026: the launch track sounded aimless): per chord bar, a list of
 // [16th step, MIDI note, length in 16ths]; the second phrase answers the first.
 const MELODIES = {
+  // Rappel de la bêta (10/01/2027): a bright, clean tune over Am F C G (vi IV I V), climbing in the answer.
+  rappelbeta: [
+    [[0, 76, 2], [2, 72, 2], [4, 69, 3], [8, 72, 2], [10, 76, 2], [12, 81, 4]],
+    [[0, 77, 2], [2, 81, 2], [4, 84, 3], [8, 81, 2], [10, 77, 2], [12, 72, 4]],
+    [[0, 76, 2], [2, 79, 2], [4, 84, 4], [8, 83, 2], [10, 79, 2], [12, 76, 4]],
+    [[0, 74, 2], [2, 79, 2], [4, 83, 2], [6, 81, 2], [8, 79, 6], [14, 74, 2]],
+    [[0, 72, 2], [2, 76, 2], [4, 81, 3], [8, 83, 2], [10, 84, 2], [12, 81, 4]],
+    [[0, 81, 2], [2, 77, 2], [4, 72, 2], [6, 77, 2], [8, 81, 4], [12, 84, 4]],
+    [[0, 84, 2], [2, 79, 2], [4, 76, 2], [6, 79, 2], [8, 84, 4], [12, 83, 2], [14, 81, 2]],
+    [[0, 79, 2], [2, 74, 2], [4, 71, 2], [6, 74, 2], [8, 74, 6], [14, 79, 2]],
+  ],
   // Les types de collectionneurs, épisode 2: a pizzicato tune in F that hops up and down like the characters.
   typestri: [
     [[0, 77, 1], [2, 76, 1], [4, 77, 1], [6, 81, 2], [10, 79, 1], [12, 77, 2]],
