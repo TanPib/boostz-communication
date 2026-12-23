@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ quiz 2026, 5 directions</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// FIVE DIRECTIONS (23/12/2026) for the quiz Reel « Spécial 2026 » of 31/12/2026 18:00 (type 37), after
+// TanPib rejected the look of quiz-2026-reel.html (« le look dégueulasse et peu travaillé »: a dark page,
+// a card back, three small answer bars, tiny text). The content does not change: the five questions,
+// answers and sources of quiz-2026-reel.html and donnees/calendrier/legendes/p-2026-12-31-2.json, checked
+// on 23/12/2026. Same method as directions-bonne-annee.html: three key frames of the future 9:16 Reel per
+// direction (d<N>-1 the opening, which is also the cover and must read at thumbnail size inside the 3:4
+// band y 240-1680; d<N>-2 one question at its reveal, a different question in each direction so that the
+// five are all seen; d<N>-3 the end with closing()), plus a title band (t<N>) that says how it animates;
+// assembled into sortie/directions/quiz-2026-d<N>.jpg (band on top, the three frames at 720 x 1280).
+// Rules kept: nothing gives an answer away before its reveal (the real image and the source line arrive
+// with the answer); each question in its game's colour, the frame yellow (several games); no launch date
+// (closing() says « bientôt »); 8 TCG; no chips or pills; decorations away from the text.
+// Direction 1's studio is an AI image (Higgsfield, nano_banana_3, 23/12/2026, 756 x 1344 resized to
+// 1080 x 1920: assets/quiz-plateau-fond-ia.jpg), no text, no brand, no real show, credited on the frames.
+// The real images, credited with their reveal (as in quiz-2026-reel.html):
+//   Q1 Bartolomeo OP01-019 (rop1-c-bartolomeo-019.jpg, TCGplayer)      Q2 Magic x Star Wars key art (msw-annonce-officielle.jpg)
+//   Q3 The Death Star HMW 004 (carte-etoile-noire-hmw-004.png, swu-db)  Q4 Magnificent Maestros (sortie-magnificent-maestros.webp, Konami)
+//   Q5 Mulan 234/204 (carte-hyperia-234-mulan.jpg, TCGplayer)
+// Card backs are the app's own (assets/dos-<game>.svg, dos-boostz.svg).
+// Render: node rendu.mjs directions-quiz-2026.html images
+window.PUB = '2026-12-31';
+const G = GAMES;
+const T = (x, y, w, txt, size, col, align = 'left', extra = '') => `<div class="h" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;text-align:${align};font-size:${size}px;color:${col};z-index:20;${extra}">${txt}</div>`;
+const U = (x, y, w, txt, size, col, align = 'left', extra = '') => `<div class="ui" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;text-align:${align};font-size:${size}px;color:${col};z-index:20;line-height:1.25;${extra}">${txt}</div>`;
+const SRC = (txt, y = 1640, col = 'rgba(255,255,255,.55)', extra = '') => `<div style="position:absolute;left:70px;right:70px;top:${y}px;font-family:Exo;font-size:22px;line-height:1.35;color:${col};text-align:center;z-index:20;${extra}">${txt}</div>`;
+const LAB = (y, txt, col = SUN, size = 28, x = 0, w = 1080, align = 'center') => U(x, y, w, `<span class="lab" style="letter-spacing:6px">${txt}</span>`, size, col, align);
+const GRAD = 'background:linear-gradient(90deg,#FF4FA0,#8B3DFF,#3AA9FF);-webkit-background-clip:text;background-clip:text;color:transparent';
+const rnd = (i, k) => ((Math.sin(i * 127.1 + k * 311.7) * 43758.5453) % 1 + 1) % 1;
+const NIGHT = `<div style="position:absolute;inset:0;background:radial-gradient(1100px 1200px at 50% 40%,#1B1330 0%,#131020 50%,#0B0812 100%)"></div>`;
+const close = (top) => `<div style="position:absolute;inset:0;z-index:21">${closing(top, 96)}</div>`;
+const TAIL = ' Réponses vérifiées le&nbsp;23/12/2026.';
+// A real card, positioned by its top-left corner, in a white frame with a hard shadow (or a soft one).
+const cc = (img, x, y, w, rot = 0, z = 5, o = {}) => { const h = o.h || w * 1.4, b = o.b ?? Math.max(4, Math.round(w * .025));
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${rot}deg);border:${b}px solid ${o.border || INK};border-radius:${o.rad ?? w * .05}px;overflow:hidden;box-shadow:${o.shadow || `${b * 3}px ${b * 3}px 0 ${SHADOW}`};z-index:${z};background:${o.bg || '#000'}"><img src="assets/${img}" style="width:100%;height:100%;object-fit:${o.fit || 'cover'};display:block"></div>`; };
+const dos = (game, x, y, w, rot = 0, z = 4, o = {}) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${w * 1.4}px;transform:rotate(${rot}deg) ${o.flip ? `scaleX(${o.flip})` : ''};border:${Math.max(4, w * .022)}px solid ${INK};border-radius:${w * .07}px;overflow:hidden;box-shadow:${o.shadow || `${w * .05}px ${w * .05}px 0 ${SHADOW}`};z-index:${z};${o.extra || ''}"><img src="assets/dos-${game}.svg" style="width:100%;height:100%;display:block;object-fit:cover"></div>`;
+const stars = (n, keep = [], op = 1) => Array.from({ length: n }, (_, i) => { const x = rnd(i, 1) * 1080, y = rnd(i, 2) * 1920;
+  if (keep.some(([a, b]) => y > a - 10 && y < b + 10)) return '';
+  const s = 2 + rnd(i, 3) * 4; return `<div style="position:absolute;left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:${s.toFixed(1)}px;height:${s.toFixed(1)}px;border-radius:50%;background:#fff;opacity:${((.2 + rnd(i, 4) * .5) * op).toFixed(2)}"></div>`; }).join('');
+const glow = (cx, cy, r, c) => `<div class="abs" style="left:${cx - r}px;top:${cy - r}px;width:${2 * r}px;height:${2 * r}px;border-radius:50%;background:radial-gradient(closest-side,${c},transparent);z-index:1"></div>`;
+const scrim = (y, h, a = .86, dir = 'bottom') => `<div class="abs" style="left:0;top:${y}px;width:1080px;height:${h}px;background:linear-gradient(${dir === 'bottom' ? '180deg' : '0deg'},transparent,rgba(11,8,18,${a}) 28%,rgba(11,8,18,${a}));z-index:9"></div>`;
+
+// The five questions (quiz-2026-reel.html, checked on 23/12/2026).
+// [game, kicker, question, [A, B, C], right, full answer, image, source]
+const Q = [
+  ['onepiece', 'QUESTION 1/5 · ONE PIECE', 'Avril 2026&nbsp;: pour la première fois, des cartes One Piece quittent le format Standard. Lesquelles&nbsp;?',
+    ['Les cartes promo', 'Celles du bloc&nbsp;1', 'Les manga rares'], 1,
+    'Celles qui portent l’icône de bloc&nbsp;1. Depuis le 01/04, le Standard n’accepte que le bloc&nbsp;2 et&nbsp;plus.',
+    'rop1-c-bartolomeo-019.jpg',
+    'Source&nbsp;: Bandai (en.onepiece-cardgame.com, règles de la saison au 01/04/2026, icônes de bloc), SNKRDUNK. Carte&nbsp;: Bartolomeo OP01-019 (TCGplayer). © Eiichiro Oda / Shueisha, Toei Animation.'],
+  ['magic', 'QUESTION 2/5 · MAGIC', 'Laquelle de ces sagas n’a PAS eu son set Magic en&nbsp;2026&nbsp;?',
+    ['Le Hobbit', 'Star Wars', 'Star Trek'], 1,
+    'Star Wars&nbsp;: annoncé le 08/12, premier set en&nbsp;2027. Le Hobbit (14/08) et Star&nbsp;Trek (13/11) sont sortis en&nbsp;2026.',
+    'msw-annonce-officielle.jpg',
+    'Sources&nbsp;: magic.wizards.com (annonce du 08/12/2026, fiches Le Hobbit et Star Trek), starwars.com, ICv2. Visuel officiel de l’annonce&nbsp;: © &amp; ™ Lucasfilm Ltd., Wizards of the Coast.'],
+  ['starwarsunlimited', 'QUESTION 3/5 · STAR WARS UNLIMITED', 'Dans Mondes Natals (09/10/2026), le leader Tarkin se retourne en&nbsp;quoi&nbsp;?',
+    ['Un Destroyer stellaire', 'Dark Vador', 'L’Étoile Noire'], 2,
+    'En Étoile Noire, «&nbsp;Icon of Tyranny&nbsp;»&nbsp;: c’est la face déployée de son&nbsp;leader.',
+    'carte-etoile-noire-hmw-004.png',
+    'Sources&nbsp;: starwarsunlimited.com, ICv2. Carte&nbsp;: api.swu-db.com (HMW 004). © &amp; ™ Lucasfilm Ltd.'],
+  ['yugioh', 'QUESTION 4/5 · YU-GI-OH!', 'Magnificent Maestros (novembre 2026)&nbsp;: une Grand Master Rare est tirée à combien d’exemplaires numérotés&nbsp;?',
+    ['100', '500', '1&nbsp;000'], 0,
+    '100, numérotés de 001 à 100&nbsp;; et 100 autres pour l’Europe, avec un «&nbsp;E&nbsp;» après le&nbsp;numéro.',
+    'sortie-magnificent-maestros.webp',
+    'Sources&nbsp;: Konami (fiche du produit), ICv2. Image du produit&nbsp;: Konami.'],
+  ['lorcana', 'QUESTION 5/5 · LORCANA', 'Hyperia City, sorti le 23/10/2026, c’est le combientième chapitre de&nbsp;Lorcana&nbsp;?',
+    ['Le 10<sup>e</sup>', 'Le 12<sup>e</sup>', 'Le 14<sup>e</sup>'], 2,
+    'Le 14<sup>e</sup>, trois ans après le Premier Chapitre (2023). Ici, Mulan, en&nbsp;enchantée.',
+    'carte-hyperia-234-mulan.jpg',
+    'Sources&nbsp;: Ravensburger, Wargamer, Gameblog. Carte&nbsp;: Mulan, Martial Arts Master 234/204 (TCGplayer). © Disney, édité par Ravensburger.'],
+];
+const END_LINES = ['Ton score', 'sur 5&nbsp;?', 'Dis-le en commentaire', 'Et bonne année 2027&nbsp;!'];
+
+// ---------- 1. LE PLATEAU TÉLÉ ----------
+// A game-show studio (AI image): the question on the big screen, the three answers on the three
+// podiums, which light up at the reveal; the answer image comes up on the screen.
+const STAGE = `<img src="assets/quiz-plateau-fond-ia.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`;
+const AICRED = (y, more = '') => SRC('Plateau&nbsp;: illustration générée par IA' + more, y, 'rgba(255,255,255,.85)', 'text-shadow:0 2px 8px #000');
+// The screen of the image: x 271-807, y 514-814 (inner black area x 285-795, y 530-800).
+const SCREEN = (inner) => `<div class="abs" style="left:290px;top:534px;width:500px;height:262px;z-index:6;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:6px">${inner}</div>`;
+// The podiums' front panels: centres x 252, 538, 828, y 1390.
+const POD = [252, 538, 828];
+const podium = (j, txt, state, col) => { const x = POD[j];
+  const lit = state === 'on', dim = state === 'off';
+  return `<div class="abs" style="left:${x - 125}px;top:${1336}px;width:250px;height:112px;z-index:7;border-radius:10px;background:${lit ? col : 'rgba(11,8,18,.78)'};${lit ? `box-shadow:0 0 60px 18px ${col}88;` : ''}opacity:${dim ? .55 : 1};display:flex;flex-direction:column;align-items:center;justify-content:center;border:4px solid ${lit ? '#fff' : 'rgba(255,255,255,.5)'}">
+    <span class="h" style="font-size:${txt ? 34 : 70}px;color:${lit ? DARK : '#fff'};line-height:1">${'ABC'[j]}</span>${txt ? `<span class="ui" style="font-size:35px;line-height:1.05;margin-top:4px;color:${lit ? DARK : '#fff'};text-align:center">${txt}</span>` : ''}</div>`; };
+const d1a = `${STAGE}
+  <div class="abs" style="left:0;top:0;width:1080px;height:520px;background:linear-gradient(180deg,rgba(11,8,18,.9),rgba(11,8,18,.75) 70%,transparent);z-index:5"></div>
+  ${LAB(250, 'CE SOIR, EN DIRECT DU 31 DÉCEMBRE', SUN)}
+  ${T(0, 300, 1080, 'Le quiz de l’année', 108, '#fff', 'center', 'text-shadow:0 6px 30px rgba(0,0,0,.7)')}
+  ${SCREEN(`<div class="h" style="font-size:196px;line-height:1;${GRAD};filter:drop-shadow(0 0 30px rgba(139,61,255,.7))">2026</div>`)}
+  <div class="abs" style="left:110px;top:900px;width:860px;height:330px;border-radius:40px;background:radial-gradient(closest-side,rgba(11,8,18,.85),rgba(11,8,18,.55) 70%,transparent);z-index:5"></div>
+  ${T(0, 930, 1080, 'Tu as tout suivi&nbsp;?', 92, '#fff', 'center', 'text-shadow:0 4px 20px #000')}
+  ${U(0, 1050, 1080, '5 questions&nbsp;: règles, crossovers, sorties', 46, SUN, 'center', 'text-shadow:0 3px 14px #000')}
+  ${podium(0, '', '', SUN)}${podium(1, '', '', SUN)}${podium(2, '', '', SUN)}
+  <div class="abs" style="left:0;top:1520px;width:1080px;display:flex;justify-content:center;gap:16px;z-index:8">${ALL8.map((g) => emblemDisc(g, 92)).join('')}</div>
+  ${AICRED(1690)}`;
+const [g2, k2, q2, a2, r2, f2, i2, s2] = Q[1];
+const d1b = `${STAGE}
+  <div class="abs" style="left:0;top:0;width:1080px;height:540px;background:linear-gradient(180deg,rgba(11,8,18,.94),rgba(11,8,18,.86) 75%,transparent);z-index:5"></div>
+  ${LAB(170, k2, G[g2][1])}
+  ${T(70, 222, 940, q2, 70, '#fff', 'center', 'line-height:1.08')}
+  ${SCREEN(`<img src="assets/${i2}" style="width:100%;height:100%;object-fit:cover">`)}
+  <div class="abs" style="left:290px;top:534px;width:500px;height:262px;z-index:7;box-shadow:inset 0 0 0 5px ${G[g2][1]};border-radius:6px"></div>
+  <div class="abs" style="left:90px;top:890px;width:900px;height:330px;border-radius:40px;background:radial-gradient(closest-side,rgba(11,8,18,.92),rgba(11,8,18,.7) 75%,transparent);z-index:5"></div>
+  ${U(120, 930, 840, f2, 46, '#fff', 'center', 'text-shadow:0 3px 14px #000')}
+  ${a2.map((a, j) => podium(j, a, j === r2 ? 'on' : 'off', G[g2][1])).join('')}
+  ${scrim(1520, 400, .9)}
+  ${SRC(s2 + TAIL + '<br>Plateau&nbsp;: illustration générée par IA.', 1600, 'rgba(255,255,255,.8)')}`;
+const d1c = `${STAGE}
+  <div class="abs" style="left:0;top:0;width:1080px;height:520px;background:linear-gradient(180deg,rgba(11,8,18,.9),rgba(11,8,18,.75) 70%,transparent);z-index:5"></div>
+  ${LAB(250, 'FIN DU QUIZ', SUN)}
+  ${T(0, 300, 1080, 'Ton score&nbsp;?', 116, '#fff', 'center', 'text-shadow:0 6px 30px rgba(0,0,0,.7)')}
+  ${SCREEN(`<div class="h" style="font-size:200px;line-height:1;color:${SUN};filter:drop-shadow(0 0 26px rgba(252,211,77,.6))">?/5</div>`)}
+  <div class="abs" style="left:110px;top:880px;width:860px;height:300px;border-radius:40px;background:radial-gradient(closest-side,rgba(11,8,18,.85),rgba(11,8,18,.55) 70%,transparent);z-index:5"></div>
+  ${U(0, 930, 1080, 'Dis-le en commentaire', 56, '#fff', 'center', 'text-shadow:0 3px 14px #000')}
+  ${U(0, 1015, 1080, 'Et bonne année 2027&nbsp;!', 44, SUN, 'center', 'text-shadow:0 3px 14px #000')}
+  ${scrim(1180, 740, .93)}
+  ${close(1330)}
+  ${AICRED(1720)}`;
+
+// ---------- 2. L'ARDOISE ----------
+// A slate in a wooden frame, everything written in chalk (an SVG filter eats the strokes): the
+// question is chalked line by line, the right answer gets circled, the wrong ones crossed out, and
+// the real card is stuck on the board with a magnet. Real images and sources stay sharp.
+const CHALK = '#F4F1E8';
+const chalk = (x, y, w, txt, size, col = CHALK, align = 'left', extra = '') => `<div class="h" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;text-align:${align};font-size:${size}px;color:${col};z-index:6;filter:url(#chalk);${extra}">${txt}</div>`;
+const chalkU = (x, y, w, txt, size, col = CHALK, align = 'left', extra = '') => `<div class="ui" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;text-align:${align};font-size:${size}px;line-height:1.22;color:${col};z-index:6;filter:url(#chalk);${extra}">${txt}</div>`;
+const chalkSvg = (paths, col = CHALK, sw = 9) => `<svg class="abs" width="1080" height="1920" style="left:0;top:0;z-index:6;filter:url(#chalk);overflow:visible"><g fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${paths}</g></svg>`;
+const BOARD = `<div style="position:absolute;inset:0;background:linear-gradient(135deg,#7A5534,#5A3C22 50%,#6E4A2C)"></div>
+  <div style="position:absolute;left:34px;top:34px;right:34px;bottom:34px;border-radius:10px;background:radial-gradient(900px 700px at 30% 25%,rgba(255,255,255,.07),transparent 70%),radial-gradient(700px 600px at 80% 80%,rgba(255,255,255,.05),transparent 70%),linear-gradient(180deg,#22302B,#1B2723);box-shadow:inset 0 0 60px rgba(0,0,0,.6)"></div>
+  <div style="position:absolute;left:34px;right:34px;bottom:34px;height:30px;background:linear-gradient(180deg,#6B4A2C,#4E331D);z-index:2"></div>
+  <div style="position:absolute;left:700px;bottom:52px;width:120px;height:22px;border-radius:6px;background:${CHALK};z-index:3"></div>
+  <div style="position:absolute;left:850px;bottom:52px;width:80px;height:22px;border-radius:6px;background:#F7E08A;z-index:3"></div>`;
+const magnet = (cx, cy, col) => `<div class="abs" style="left:${cx - 30}px;top:${cy - 30}px;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8,${col} 45%,${col});box-shadow:4px 8px 10px rgba(0,0,0,.5);z-index:9"></div>`;
+const chalkStar = (cx, cy, r, col) => `<polygon points="${starPts(cx, cy, r, r * .42, 5)}"/>`;
+const d2a = `${BOARD}
+  ${chalk(0, 250, 1080, 'Le quiz', 170, CHALK, 'center')}
+  ${chalk(0, 430, 1080, '2026', 330, '#F7E08A', 'center', 'letter-spacing:-6px')}
+  ${chalkSvg(`<path d="M220 800 Q540 770 860 795"/><path d="M260 830 Q560 812 820 826"/>`, '#F7E08A', 10)}
+  ${chalkU(0, 900, 1080, 'Tu as tout suivi cette année&nbsp;?', 58, CHALK, 'center')}
+  ${chalkU(0, 1010, 1080, '5 questions · prends une craie<br>et compte tes points', 48, '#9FD3F0', 'center')}
+  ${chalkSvg(`<rect x="150" y="1230" width="150" height="210" rx="16"/><rect x="465" y="1230" width="150" height="210" rx="16"/><rect x="780" y="1230" width="150" height="210" rx="16"/>`, CHALK, 7)}
+  ${chalk(150, 1268, 150, 'A', 120, '#F4A6B8', 'center')}${chalk(465, 1268, 150, 'B', 120, '#9FD3F0', 'center')}${chalk(780, 1268, 150, 'C', 120, '#BDE8B0', 'center')}
+  ${chalkSvg(chalkStar(150, 230, 36) + chalkStar(940, 1520, 30) + chalkStar(120, 1560, 22), '#F7E08A', 6)}
+  ${U(0, 1700, 1080, 'Ardoise dessinée par BoostZ', 22, 'rgba(244,241,232,.5)', 'center', 'font-family:Exo;font-weight:400')}`;
+const [g5, k5, q5, a5, r5, f5, i5, s5] = Q[4];
+const d2b = `${BOARD}
+  ${chalkU(80, 120, 920, k5, 34, '#8FE3DA', 'left', 'letter-spacing:4px;font-family:\'DM Sans\'')}
+  ${chalk(80, 180, 920, q5, 66, CHALK, 'left', 'line-height:1.08')}
+  ${a5.map((a, j) => chalk(90, 530 + j * 165, 500, `${'ABC'[j]}.&nbsp;${a}`, 92, j === r5 ? '#8FE3DA' : CHALK)).join('')}
+  ${chalkSvg(`<path d="M100 612 L440 568"/><path d="M100 777 L440 733"/><ellipse cx="290" cy="912" rx="262" ry="96" transform="rotate(-3 290 912)"/>`, '#F4A6B8', 9)}
+  ${cc(i5, 615, 500, 380, 4, 8, { border: CHALK, shadow: '10px 18px 24px rgba(0,0,0,.55)' })}
+  ${magnet(805, 512, '#E2504F')}
+  ${chalkU(80, 1130, 920, f5, 56, CHALK, 'left')}
+  ${chalkSvg(`<path d="M84 1350 Q420 1334 640 1346"/>` + chalkStar(940, 1420, 30), '#8FE3DA', 7)}
+  ${SRC(s5 + TAIL + ' Ardoise dessinée par BoostZ.', 1600, 'rgba(244,241,232,.72)')}`;
+// Five chalk tally boxes: the score to fill in.
+const d2c = `${BOARD}
+  ${chalk(0, 200, 1080, 'Ton score', 150, CHALK, 'center')}
+  ${chalkSvg([0, 1, 2, 3, 4].map((i) => `<rect x="${130 + i * 170}" y="430" width="140" height="140" rx="14"/>`).join(''), CHALK, 8)}
+  ${chalk(0, 600, 1080, 'sur 5&nbsp;?', 130, '#F7E08A', 'center')}
+  ${chalkU(0, 790, 1080, 'Dis-le en commentaire', 58, '#9FD3F0', 'center')}
+  ${chalkU(0, 880, 1080, 'Et bonne année 2027&nbsp;!', 50, CHALK, 'center')}
+  ${chalkSvg(chalkStar(120, 1010, 30) + chalkStar(960, 1000, 26), '#F7E08A', 6)}
+  ${close(1160)}
+  ${U(0, 1700, 1080, 'Ardoise dessinée par BoostZ', 22, 'rgba(244,241,232,.5)', 'center', 'font-family:Exo;font-weight:400')}`;
+
+// ---------- 3. LE MEMORY ----------
+// Every answer is a face-down card (the app's own backs): at the reveal the right one flips over and
+// shows the real card, the two others sink. The opening is a 3 x 3 wall of the eight backs around the
+// BoostZ back, one of them caught mid-flip.
+const WALL = ['pokemon', 'lorcana', 'yugioh', 'magic', 'boostz', 'onepiece', 'dragonball', 'starwarsunlimited', 'wow'];
+const d3a = `${NIGHT}${stars(40, [[200, 1700]])}${glow(540, 1050, 600, 'rgba(139,61,255,.28)')}
+  ${T(0, 230, 1080, 'Le quiz 2026', 132, '#fff', 'center')}
+  ${U(0, 385, 1080, 'Retourne la bonne carte', 56, SUN, 'center')}
+  ${WALL.map((g, i) => { const c = i % 3, r = Math.floor(i / 3), x = 137 + c * 278, y = 500 + r * 378, rot = (rnd(i, 5) - .5) * 6;
+    return i === 4 ? `<div class="abs" style="left:${x}px;top:${y}px;width:250px;height:350px;border-radius:18px;border:6px solid ${INK};background:linear-gradient(160deg,#FF4FA0,#8B3DFF 55%,#3AA9FF);box-shadow:0 0 80px 24px rgba(139,61,255,.55),13px 13px 0 ${SHADOW};z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center"><div class="h" style="font-size:190px;line-height:.9;color:#fff">?</div><div class="lab" style="font-size:30px;letter-spacing:6px;color:#fff;margin-top:10px">2026</div></div>`
+      : i === 2 ? dos(g, x, y - 16, 250, 0, 5, { shadow: `0 30px 50px rgba(0,0,0,.6)`, extra: 'transform:perspective(900px) rotateY(-58deg) rotate(-4deg);transform-origin:50% 50%' })
+      : dos(g, x, y, 250, rot, 4); }).join('')}
+  ${SRC('Dos de cartes&nbsp;: ceux de l’appli BoostZ', 1660)}`;
+const [g1, k1, q1, a1, r1, f1, i1, s1] = Q[0];
+const d3b = `${NIGHT}${stars(30, [[140, 1700]])}
+  ${LAB(150, k1, G[g1][1])}
+  ${T(70, 205, 940, q1, 62, '#fff', 'center', 'line-height:1.08')}
+  ${glow(540, 820, 360, G[g1][1] + '55')}
+  ${a1.map((a, j) => { const x = 60 + j * 330, y = 560;
+    return (j === r1 ? cc(i1, x - 10, y - 30, 320, 0, 8, { h: 447, border: G[g1][1], b: 9, shadow: `0 0 50px 10px ${G[g1][1]}66, 14px 14px 0 ${SHADOW}` })
+      : `<div style="opacity:.45">${dos(g1, x + 10, y + 20, 280, j ? 4 : -4, 4)}</div>`)
+      + `<div class="abs" style="left:${x - 20}px;top:1040px;width:340px;text-align:center;z-index:9"><div class="h" style="font-size:70px;color:${j === r1 ? G[g1][1] : 'rgba(255,255,255,.4)'}">${'ABC'[j]}</div><div class="ui" style="font-size:40px;line-height:1.12;color:${j === r1 ? '#fff' : 'rgba(255,255,255,.4)'}">${a}</div></div>`; }).join('')}
+  ${U(90, 1260, 900, f1, 46, '#fff', 'center')}
+  ${SRC(s1 + TAIL + ' Dos de cartes&nbsp;: BoostZ.', 1560)}`;
+const d3c = `${NIGHT}${stars(50, [[640, 1700]])}
+  ${['onepiece', 'magic', 'starwarsunlimited', 'yugioh', 'lorcana'].map((g, i) => dos(g, 95 + i * 170, 230 + Math.abs(i - 2) * 40, 210, (i - 2) * 7, 4 + i)).join('')}
+  ${T(0, 690, 1080, 'Ton score', 120, '#fff', 'center')}
+  ${T(0, 815, 1080, 'sur 5&nbsp;?', 120, SUN, 'center')}
+  ${U(0, 965, 1080, 'Dis-le en commentaire · Et bonne année 2027&nbsp;!', 40, VSOFT, 'center')}
+  ${close(1170)}`;
+
+// ---------- 4. L'ÉCHELLE ----------
+// A five-rung ladder like the big TV quizzes (no show's name or branding): one rung per question,
+// lit as you climb; the answers are long hexagons on a line of light, the right one turns to the
+// game's colour.
+const hex = (x, y, w, h, fill, stroke, inner, z = 6, sw = 5, tip = h / 2) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;z-index:${z}">
+  <svg width="${w}" height="${h}" style="position:absolute;left:0;top:0;overflow:visible"><polygon points="${tip},${sw / 2} ${w - tip},${sw / 2} ${w - sw / 2},${h / 2} ${w - tip},${h - sw / 2} ${tip},${h - sw / 2} ${sw / 2},${h / 2}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/></svg>
+  <div style="position:absolute;inset:0;display:flex;align-items:center;padding:0 ${tip * 1.1}px">${inner}</div></div>`;
+const beam = (y, col = 'rgba(196,181,253,.8)') => `<div class="abs" style="left:0;top:${y - 2}px;width:1080px;height:4px;background:linear-gradient(90deg,transparent,${col} 15%,${col} 85%,transparent);z-index:5"></div>`;
+const LADDER_BG = `<div style="position:absolute;inset:0;background:radial-gradient(900px 900px at 50% 30%,#2A1B5C 0%,#170F35 50%,#0B0812 100%)"></div>
+  <div style="position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% -10%,rgba(139,61,255,.13) 0deg 4deg,transparent 4deg 10deg);-webkit-mask-image:linear-gradient(180deg,#000,#000 40%,transparent 95%)"></div>`;
+const RUNGS = Q.map(([g], i) => [i + 1, g]);
+const rung = (y, n, g, state, w = 820, h = 112, x = (1080 - w) / 2, fs = 44) => hex(x, y, w, h, state === 'on' ? SUN : state === 'done' ? 'rgba(252,211,77,.18)' : 'rgba(11,8,18,.85)', state === 'on' ? '#fff' : state === 'done' ? SUN : 'rgba(196,181,253,.7)',
+  `<span class="h" style="font-size:${fs + 6}px;color:${state === 'on' ? DARK : SUN};width:${fs * 1.5}px">${n}</span><span class="ui" style="flex:1;font-size:${fs}px;color:${state === 'on' ? DARK : '#fff'}">${G[g][0] === 'STAR WARS UNLIMITED' ? 'STAR WARS U.' : G[g][0]}</span>${emblemDisc(g, h * .66)}`);
+const d4a = `${LADDER_BG}
+  ${T(0, 240, 1080, 'Le quiz de l’année', 104, '#fff', 'center')}
+  ${T(0, 350, 1080, `<span style="${GRAD}">2026</span>`, 230, '#fff', 'center', 'filter:drop-shadow(0 0 40px rgba(139,61,255,.6))')}
+  ${U(0, 615, 1080, 'Grimpe les 5 marches sans te tromper', 46, SUN, 'center')}
+  ${[...RUNGS].reverse().map(([n, g], i) => beam(780 + i * 148 + 56) + rung(780 + i * 148, n, g, n === 1 ? 'on' : '')).join('')}`;
+const [g4, k4, q4, a4, r4, f4, i4, s4] = Q[3];
+const d4b = `${LADDER_BG}
+  ${LAB(140, k4, G[g4][1])}
+  ${beam(345)}${hex(40, 200, 1000, 290, 'rgba(11,8,18,.92)', VSOFT, `<div class="h" style="font-size:56px;line-height:1.08;text-align:center;width:100%">${q4}</div>`, 6, 6, 56)}
+  <div class="abs" style="left:330px;top:525px;width:420px;height:440px;border:6px solid ${INK};border-radius:22px;overflow:hidden;background:#fff;box-shadow:16px 16px 0 ${SHADOW};z-index:6"><img src="assets/${i4}" style="position:absolute;left:-90px;top:-40px;width:600px;height:489px;object-fit:cover"></div>
+  ${a4.map((a, j) => beam(1000 + j * 140 + 55) + hex(110, 1000 + j * 140, 860, 110, j === r4 ? G[g4][1] : 'rgba(11,8,18,.9)', j === r4 ? '#fff' : 'rgba(196,181,253,.7)',
+    `<span class="h" style="font-size:52px;color:${j === r4 ? DARK : SUN};width:80px">${'ABC'[j]}</span><span class="ui" style="font-size:54px;color:${j === r4 ? DARK : '#fff'}">${a}</span>`)).join('')}
+  ${U(60, 1420, 960, f4, 40, '#fff', 'center')}
+  ${SRC(s4 + TAIL, 1600)}`;
+const d4c = `${LADDER_BG}
+  ${[...RUNGS].reverse().map(([n, g], i) => rung(200 + i * 92, n, g, 'done', 600, 76, 240, 30)).join('')}
+  <div class="abs" style="left:0;top:700px;width:1080px;z-index:8">${T(0, 0, 1080, 'Ton score', 116, '#fff', 'center')}${T(0, 118, 1080, 'sur 5&nbsp;?', 116, SUN, 'center')}</div>
+  ${U(0, 965, 1080, 'Dis-le en commentaire', 50, '#fff', 'center')}
+  ${U(0, 1040, 1080, 'Et bonne année 2027&nbsp;!', 42, VSOFT, 'center')}
+  ${close(1210)}`;
+
+// ---------- 5. L'ÉPHÉMÉRIDE 2026 ----------
+// A tear-off calendar: every question is a date of the year (01/04, 09/10, 23/10, 12/11…). Each page
+// tears off and flies, the next date comes up with its question; the last page is the 1er janvier 2027.
+const INKD = '#1A1424', ACC = '#7C3AED';
+const DESKBG = `<div style="position:absolute;inset:0;background:radial-gradient(1000px 1100px at 50% 45%,#2A1B45 0%,#170F28 55%,#0B0812 100%)"></div>`;
+const rings = (x, w, y) => [w * .07, w * .93].map((rx) => `<div class="abs" style="left:${x + rx - 22}px;top:${y - 40}px;width:44px;height:80px;border-radius:22px;border:9px solid #CFC8DC;background:transparent;z-index:9;box-shadow:3px 4px 0 rgba(0,0,0,.35)"></div>`).join('');
+// A page: header band (month, colour), body. perfo: the torn top of a page that was under another one.
+const pageEl = (x, y, w, h, head, col, body, r = 0, z = 6, headInk = INKD) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);z-index:${z};background:linear-gradient(180deg,#FFFFFF,#F6F4FA);border-radius:10px 10px 18px 18px;box-shadow:0 30px 60px rgba(0,0,0,.55),14px 14px 0 ${SHADOW};overflow:hidden">
+  <div style="position:absolute;left:0;top:0;right:0;height:${Math.round(h * .12)}px;background:${col};display:flex;align-items:center;justify-content:center"><span class="lab" style="font-size:${Math.round(w * .052)}px;letter-spacing:${Math.round(w * .012)}px;color:${headInk}">${head}</span></div>
+  ${body}</div>`;
+const fly = (x, y, w, num, month, r) => pageEl(x, y, w, w * 1.15, month, '#E7E2F0', `<div class="h" style="position:absolute;left:0;right:0;top:${w * .22}px;text-align:center;font-size:${w * .62}px;color:${INKD};opacity:.9">${num}</div>`, r, 3);
+const d5a = `${DESKBG}${stars(30, [[200, 1700]], .7)}
+  ${T(0, 230, 1080, 'Ton année TCG,', 96, '#fff', 'center')}
+  ${T(0, 335, 1080, 'tu t’en souviens&nbsp;?', 96, SUN, 'center')}
+  ${fly(30, 640, 300, '1', 'AVRIL', -16)}${fly(770, 600, 280, '9', 'OCTOBRE', 14)}${fly(60, 1190, 250, '23', 'OCTOBRE', -8)}${fly(790, 1180, 250, '12', 'NOVEMBRE', 10)}
+  ${pageEl(190, 560, 700, 900, 'DÉCEMBRE 2026', SUN, `<div class="h" style="position:absolute;left:0;right:0;top:120px;text-align:center;font-size:470px;line-height:1;color:${INKD};letter-spacing:-12px">31</div>
+    <div class="lab" style="position:absolute;left:0;right:0;top:620px;text-align:center;font-size:30px;letter-spacing:8px;color:#8A8299">JEUDI</div>
+    <div class="h" style="position:absolute;left:0;right:0;top:690px;text-align:center;font-size:72px;color:${ACC}">Le quiz de l’année</div>`, -2, 7)}
+  ${rings(190, 700, 566)}
+  ${U(0, 1530, 1080, '5 dates, 5 questions', 50, '#fff', 'center')}
+  ${SRC('Éphéméride dessinée par BoostZ', 1660)}`;
+const [g3, k3, q3, a3, r3, f3, i3, s3] = Q[2];
+const box = (on, col) => `<div style="flex:none;width:58px;height:58px;border:5px solid ${INKD};border-radius:12px;background:${on ? col : '#fff'};position:relative">${on ? `<svg viewBox="0 0 50 50" style="position:absolute;left:-4px;top:-12px;width:72px;height:72px;overflow:visible"><path d="M8 26 L20 38 L46 6" fill="none" stroke="${INKD}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>` : ''}</div>`;
+const d5b = `${DESKBG}
+  ${fly(640, 60, 330, '1', 'AVRIL', 22)}
+  ${pageEl(50, 170, 980, 1350, 'OCTOBRE 2026', G[g3][1], `
+    <div class="lab" style="position:absolute;left:0;right:0;top:182px;text-align:center;font-size:26px;letter-spacing:6px;color:#6E6780">${k3}</div>
+    <div class="h" style="position:absolute;left:30px;top:230px;width:300px;text-align:center;font-size:330px;line-height:1;color:${INKD};letter-spacing:-8px">9</div>
+    <div class="h" style="position:absolute;left:330px;top:245px;width:610px;font-size:58px;line-height:1.08;color:${INKD}">${q3}</div>
+    ${cc(i3, 45, 600, 410, -2, 6, { b: 5, shadow: '0 18px 30px rgba(0,0,0,.35)' })}
+    <div style="position:absolute;left:490px;top:640px;width:460px">${a3.map((a, j) => `<div style="display:flex;align-items:center;gap:24px;height:120px">${box(j === r3, G[g3][1])}<div class="ui" style="font-size:44px;line-height:1.05;color:${j === r3 ? INKD : '#9C95AA'};${j === r3 ? '' : 'text-decoration:line-through;text-decoration-thickness:4px;text-decoration-color:#F0899A'}">${a}</div></div>`).join('')}</div>
+    <div class="ui" style="position:absolute;left:490px;top:1030px;width:450px;font-size:38px;line-height:1.25;color:${INKD}">${f3}</div>
+    <div style="position:absolute;left:50px;right:50px;top:1250px;font-family:Exo;font-size:23px;line-height:1.35;color:#6E6780;text-align:center">${s3}${TAIL}</div>`, 0, 7)}
+  ${rings(50, 980, 176)}
+  ${SRC('Éphéméride dessinée par BoostZ', 1620)}`;
+const d5c = `${DESKBG}${stars(40, [[180, 1700]], .7)}
+  ${fly(-30, 560, 230, '31', 'DÉCEMBRE', -18)}
+  ${T(0, 200, 1080, 'Ton score', 112, '#fff', 'center')}
+  ${T(0, 315, 1080, 'sur 5&nbsp;?', 112, SUN, 'center')}
+  ${pageEl(290, 520, 500, 600, 'JANVIER 2027', `linear-gradient(90deg,#FF4FA0,#8B3DFF,#3AA9FF)`, `<div class="h" style="position:absolute;left:0;right:0;top:95px;text-align:center;font-size:300px;line-height:1;color:${INKD}">1<sup style="font-size:110px">er</sup></div>
+    <div class="h" style="position:absolute;left:0;right:0;top:430px;text-align:center;font-size:54px;color:${ACC}">Bonne année&nbsp;!</div>`, 3, 7, '#fff')}
+  ${rings(290, 500, 528)}
+  ${U(0, 1170, 1080, 'Dis-le en commentaire', 46, VSOFT, 'center')}
+  ${close(1300)}`;
+
+// ---------- Title bands for the overviews ----------
+const DIRS = [
+  ['Le plateau télé', 'Un décor de jeu télévisé : la question sur le grand écran, une réponse par pupitre.', 'Anime : projecteurs qui balaient, le bon pupitre s’allume, l’image monte sur l’écran · Plateau : image générée par IA · Réel : les images des réponses'],
+  ['L’ardoise', 'Tout écrit à la craie, en très gros : la bonne réponse entourée, les autres barrées.', 'Anime : la craie trace chaque ligne, le cercle se dessine, la carte arrive tenue par un aimant · Dessiné : l’ardoise · Réel : les images'],
+  ['Le memory', 'Chaque réponse est une carte face cachée, aux dos de l’appli : la bonne se retourne.', 'Anime : les cartes se retournent en 3D, les mauvaises s’enfoncent dans l’ombre · Dos : ceux de l’appli BoostZ · Réel : les images des réponses'],
+  ['L’échelle', 'Cinq marches, comme dans les grands jeux télé (sans aucune marque) : une par question.', 'Anime : la lumière grimpe de marche en marche, les réponses en hexagones s’allument sur leur ligne · Dessiné : tout · Réel : les images'],
+  ['L’éphéméride 2026', 'Chaque question est une date de l’année : la page s’arrache, la suivante pose sa question.', 'Anime : les pages arrachées s’envolent, la case se coche ; fin sur le 1er janvier 2027 · Dessiné : l’éphéméride · Réel : les images'],
+];
+const band = ([t, p, m], i) => `<div style="position:absolute;inset:0;background:#0B0812"></div>
+  <div class="h" style="position:absolute;left:40px;top:34px;font-size:96px;color:#fff"><span style="color:${VSOFT}">${i + 1}.</span> ${t}</div>
+  <div class="ui" style="position:absolute;left:44px;top:156px;width:2200px;font-size:40px;color:#fff;font-weight:600">${p}</div>
+  <div class="ui" style="position:absolute;left:44px;top:222px;width:2200px;font-size:28px;line-height:1.3;color:rgba(196,181,253,.85);font-weight:600">${m}</div>`;
+
+const FR = [[d1a, d1b, d1c], [d2a, d2b, d2c], [d3a, d3b, d3c], [d4a, d4b, d4c], [d5a, d5b, d5c]];
+document.head.insertAdjacentHTML('beforeend', `<style>.p.f{height:1920px}.p.t{width:2280px;height:300px}</style>`);
+carousel([...FR.flatMap((fs, i) => fs.map((h, k) => [`d${i + 1}-${k + 1}`, h])), ...DIRS.map((d, i) => [`t${i + 1}`, band(d, i)])]);
+document.querySelectorAll('.p').forEach((p) => p.classList.add(p.id.startsWith('t') ? 't' : 'f'));
+// The chalk: a fractal noise eats the strokes, and a small displacement roughens their edges.
+document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute"><filter id="chalk" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="4" result="n"/>
+  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.6 0 0 0 2.05" result="m"/>
+  <feComposite in="SourceGraphic" in2="m" operator="in" result="c"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="9" result="w"/>
+  <feDisplacementMap in="c" in2="w" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>`);
+</script></body></html>
