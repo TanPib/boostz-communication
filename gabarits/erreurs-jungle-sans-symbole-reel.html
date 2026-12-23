@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ Jungle sans symbole</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// Erreurs d'impression (type 20), fri. 15/01/2027, 18:00, copied from
+// erreurs-pikachu-joues-rouges-reel.html (16/06/2027): the « error » at frame 0 (stamped, ringed),
+// then one scene per point. Subject: the Jungle holos printed without their set symbol (1999).
+// Evergreen: no price. Facts read on 23/12/2026:
+// - CGC, « CGC Cards Registry Featured Set: Jungle – No Symbol », 12/02/2026 (saved in
+//   donnees/pages/jng-cgc.html): « In early printings of the Pokémon TCG's second English set,
+//   Jungle, some cards were mistakenly printed without the set symbol — a rafflesia-like flower
+//   usually found below the right-hand corner of the card's art box. These cards made it into some
+//   1st Edition and Unlimited Jungle packs before the error was rectified. » « many collectors have
+//   made it their goal to complete full sets »; a CGC Registry set « Jungle – No Symbol ». The CGC
+//   labels of its photos read « Jungle - Unlimited - 11/64 Holo - No Symbol » (Snorlax) and
+//   « Holo - No Set Symbol » (Flareon 3/64).
+// - Jungle released on 16/06/1999 (TCGdex, donnees/pages/jng-tcgdex-en.json), 64 cards.
+// - Bulbapedia (« Error cards », seen in a web search, not saved: its API refused the workflow)
+//   says the no-symbol cards are the unlimited holos; CGC says 1st Edition and Unlimited packs:
+//   the Reel only says what both say (holo cards, early printings), not which editions
+//   (control of 23/12; the CGC labels themselves read « Jungle - Unlimited »).
+// Photos: PriceCharting product photos (storage.googleapis.com/images.pricecharting.com, 1600 px
+// versions through the Image workflow on 23/12/2026): Snorlax no symbol (700 x 975) and with the
+// symbol (500 x 703), Scyther no symbol (739 x 1039), Flareon no symbol (747 x 1038); CGC's photos
+// of two graded no-symbol cards (330 x 558, the largest CGC serves; shown small).
+// French names: Ronflex, Insécateur, Pyroli (the cards shown are English: the error is in the
+// English set).
+window.PUB = '2027-01-15';
+const C = GAMES.pokemon[1];
+const T0 = 4.2, STEP = 5.8;
+const RED = '#F2545B', GREEN = '#5FD3A3';
+const IMG = {
+  ns: ['assets/jng-ns-snorlax-11-hd.jpg', 700, 975], ok: ['assets/jng-pc-snorlax-11-hd.jpg', 500, 703],
+  sc: ['assets/jng-ns-scyther-10-hd.jpg', 739, 1039], fl: ['assets/jng-ns-flareon-3-hd.jpg', 747, 1038],
+  cgcS: ['assets/jng-cgc-snorlax-fr.jpg', 330, 558], cgcF: ['assets/jng-cgc-flareon-fr.jpg', 330, 558],
+};
+// Where the set symbol is (or should be) on each photo, as fractions: right end of the bar under the art.
+const SYM = { ns: [.905, .56], ok: [.905, .56], sc: [.905, .565], fl: [.905, .565], cgcS: [.335, .18], cgcF: [.34, .184] };
+const RING = { ns: [.07, .045], ok: [.07, .045], sc: [.07, .045], fl: [.07, .045], cgcS: [.25, .027], cgcF: [.26, .027] };
+// On the slabs, a highlighter stroke over the label's « Holo - No Symbol » line instead of a ring
+// (control of 23/12: the ring crossed the label's lines, which sit too close for one): [x0, y0, x1, y1].
+const BAR = { cgcS: [.135, .180, .39, .204], cgcF: [.14, .176, .55, .200] };
+const ringMark = (cx, cy, rx, ry, color, attrs = '', thin = 0) => `<svg ${attrs} class="abs" width="${2 * rx + 60}" height="${2 * ry + 60}" style="left:${cx - rx - 30}px;top:${cy - ry - 30}px;overflow:visible;z-index:7;filter:drop-shadow(5px 5px 0 ${SHADOW})">${(thin ? [[INK, 9], [color, 5]] : [[INK, 13], [color, 7]]).map(([c, w]) => `<ellipse cx="${rx + 30}" cy="${ry + 30}" rx="${rx}" ry="${ry}" fill="none" stroke="${c}" stroke-width="${w}"/>`).join('')}</svg>`;
+const photo2 = ([img, W, H], x, y, w, attrs = '', crop = [0, 0, 1, 1], border = INK) => {
+  const [x0, y0, x1, y1] = crop, iw = w / (x1 - x0), ih = iw * H / W, h = Math.round((y1 - y0) * ih);
+  return `<div ${attrs} class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;overflow:hidden;border:7px solid ${border};border-radius:22px;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box">
+    <img src="${img}" style="position:absolute;max-width:none;width:${iw}px;height:${ih}px;left:${-x0 * iw}px;top:${-y0 * ih}px"></div>`;
+};
+const hOf = ([, W, H], w) => Math.round(w * H / W);
+const ringOn = (k, x, y, w, color, attrs) => { const h = hOf(IMG[k], w), [fx, fy] = SYM[k], [rx, ry, thin] = RING[k];
+  if (BAR[k]) { const [x0, y0, x1, y1] = BAR[k];
+    return `<div ${attrs} class="abs" style="left:${x + 7 + x0 * w}px;top:${y + 7 + y0 * h}px;width:${(x1 - x0) * w}px;height:${(y1 - y0) * h}px;background:${color};mix-blend-mode:multiply;border-radius:4px;z-index:7"></div>`; }
+  return ringMark(x + 7 + fx * w, y + 7 + fy * h, rx * w, ry * h, color, attrs, thin); };
+// The opening (also the hook, accroche.html#erreurs-jungle): the missing flower, ringed, stamped.
+const OPW = 460;
+const opening = (a) => `${photo2(IMG.ns, 80, 600, OPW, a(0, 'stick'))}
+  ${ringOn('ns', 80, 600, OPW, RED, a(1.1, 'fade'))}
+  ${st(590, 640, 400, 126, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:74px;letter-spacing:5px;color:${INK}">ERREUR</div>`, { fill: RED, r: -6, z: 8, attrs: a(.9, 'stick', -6) })}
+  <div class="abs ui" ${a(1.3, 'rise')} style="left:600px;top:830px;width:430px;font-size:40px;line-height:1.25;color:${INK}">Pas de fleur ici…</div>
+  <div class="abs ui" ${a(1.6, 'rise')} style="left:600px;top:905px;width:430px;font-size:44px;line-height:1.2;color:${C}">…mais là, oui&nbsp;!</div>
+  ${photo2(IMG.ok, 700, 1060, 220, a(1.9, 'rise'))}
+  ${ringOn('ok', 700, 1060, 220, GREEN, a(2.2, 'fade'))}
+  <div class="abs" ${a(0, 'fade')} style="left:50px;right:50px;top:1645px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.5)">Ronflex (Snorlax), Jungle 11/64, cartes anglaises de 1999. Photos PriceCharting.</div>`;
+// A scene: the main photo on the left (ringed), a smaller one on the right, a title, a detail.
+const SCENES = [
+  { m: 'ok', mc: GREEN, ml: 'Avec sa fleur', n: 'ns', nc: RED, nl: 'Sans', title: 'Le symbole de Jungle.',
+    detail: 'Une petite fleur, sous l’illustration, à droite&nbsp;: elle dit de quel set vient la carte.',
+    src: 'Ronflex (Snorlax), Jungle 11/64, édition illimitée anglaise. Photos PriceCharting. Le symbole&nbsp;: CGC («&nbsp;une fleur proche de la rafflésie&nbsp;»).' },
+  { m: 'sc', mc: RED, ml: 'Insécateur, sans fleur', n: 'fl', nc: RED, nl: 'Pyroli, sans fleur', title: 'Pas qu’une seule carte.',
+    detail: 'Dans les premiers tirages de Jungle (juin 1999), des cartes holo sont sorties sans leur symbole, avant correction.',
+    src: 'Insécateur (Scyther) 10/64 et Pyroli (Flareon) 3/64, cartes anglaises. Photos PriceCharting. Source&nbsp;: CGC Cards, 12/02/2026.' },
+  { m: 'cgcS', mc: C, ml: 'Ronflex, CGC 8,5', n: 'cgcF', nc: C, nl: 'Pyroli, CGC 9', title: 'Écrit sur l’étiquette.',
+    detail: 'Chez CGC, l’étiquette le dit&nbsp;: «&nbsp;No Symbol&nbsp;». Des collectionneurs complètent toute la série, et CGC lui consacre un set de son registre.',
+    src: 'Photos et source&nbsp;: CGC Cards («&nbsp;Cards Registry Featured Set: Jungle – No Symbol&nbsp;», 12/02/2026). CGC est une marque de son propriétaire.' },
+];
+const scene = (e, i) => {
+  const at0 = T0 + i * STEP, out = at0 + STEP - .3, a = (d, kind, r = 0) => A(at0 + d, out, r, kind);
+  const slab = e.m.startsWith('cgc'), MW = slab ? 430 : 540, MY = 190, mh = hOf(IMG[e.m], MW), NW = slab ? 340 : 300, nh = hOf(IMG[e.n], NW), NX = slab ? 640 : 700, NY = MY + 60;
+  const ty = MY + Math.max(mh, nh + 60) + 70;
+  return `${photo2(IMG[e.m], 90, MY, MW, a(0, 'rise'))}
+  ${ringOn(e.m, 90, MY, MW, e.mc, a(.9, 'fade'))}
+  <div class="abs ui" ${a(.5, 'rise')} style="left:90px;top:${MY + mh + 22}px;width:${MW + 14}px;text-align:center;font-size:26px;color:${e.mc}">${e.ml}</div>
+  ${photo2(IMG[e.n], NX, NY, NW, a(.5, 'rise'))}
+  ${ringOn(e.n, NX, NY, NW, e.nc, a(1.1, 'fade'))}
+  <div class="abs ui" ${a(.7, 'rise')} style="left:${NX - 20}px;top:${NY + nh + 26}px;width:${NW + 54}px;text-align:center;font-size:26px;color:${e.nc}">${e.nl}</div>
+  <div class="abs" ${a(.4, 'rise')} style="left:70px;right:70px;top:${ty + 30}px;z-index:5">
+    <div class="h" style="font-size:72px">${e.title}</div>
+    <div class="mut" style="font-weight:600;font-size:40px;line-height:1.3;margin-top:16px">${e.detail}</div></div>
+  <div class="abs" ${a(1.4, 'fade')} style="left:50px;right:50px;top:1600px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.5)">${e.src}</div>`;
+};
+const END = T0 + SCENES.length * STEP;
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[930, 1710, 70, 6], [50, 1710, 60, -8]])}</div>
+  ${reelPath('M-20 1850 C160 1800 300 1900 520 1860 S860 1780 1100 1840')}
+  <div class="abs lab" ${A(-1, T0 - .3, 0, 'rise')} style="left:0;top:290px;width:1080px;text-align:center;font-size:28px;letter-spacing:8px;color:${C}">ERREUR D’IMPRESSION · POKÉMON</div>
+  <div class="abs h" ${A(-1, T0 - .3, 0, 'rise')} style="left:50px;right:50px;top:350px;text-align:center;font-size:88px;line-height:1.08">Il manque<br><span style="color:${C}">une fleur.</span></div>
+  ${opening((d, kind, r = 0) => A(d * .3, T0 - .3, r, kind))}
+  <div class="abs" ${A(.8, T0 - .3, 0, 'rise')} style="left:70px;right:70px;top:1470px;text-align:center">
+    <div class="h" style="font-size:52px">Jungle, 1999&nbsp;: les cartes</div>
+    <div class="h" style="font-size:52px;color:${C};margin-top:6px">sorties sans leur symbole.</div></div>
+  ${SCENES.map(scene).join('')}
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:430px;width:1080px;text-align:center;font-size:84px">Et ta Jungle,<br><span style="color:${C}">elle a sa fleur&nbsp;?</span></div>
+  <div class="abs mut" ${A(END + .4, null, 0, 'rise')} style="left:90px;right:90px;top:660px;text-align:center;font-weight:600;font-size:34px;line-height:1.3">Regarde sous l’illustration, à droite,<br>et dis-le en commentaire.</div>
+  <div ${A(END + .8, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(900, 110)}</div>`, END + 3.8);
+</script></body></html>

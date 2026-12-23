@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Boostz classeur méchants</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-01-14';
+// "Le classeur à thème", villains page (thu. 14/01/2027, 18:00). Same
+// mechanics as the ice page (classeur-glace-reel.html, 02/01/2027), one game
+// this time: nine Disney Lorcana enchantées, one villain per film, slipped in
+// in the order of their film's release, the year and the film under the page
+// as each card lands. Every one of the nine prints the classification
+// « Méchant » (the scans). French scans from Ravensburger
+// (api.lorcana.ravensburger.com, 1468 x 2048, the app's catalogue URLs), card
+// names, numbers and chapters from the app's catalogue (CatalogCard, game
+// lorcana, rarity « Enchantée », read on 23/12/2026):
+//   La Reine, Devineresse 218/204 (Le Retour d'Ursula, chapter 4)
+//   Capitaine Crochet, Maître épéiste 214/204 (Les Terres d'Encres, 3)
+//   Maléfique, Maîtresse du Mal 209/204 (Les Terres d'Encres, 3)
+//   Cruella d'Enfer, Icône de la mode 236/204 (Fabuleux, 9)
+//   Ursula, Reine-Sorcière des mers 208/204 (Le Retour d'Ursula, 4)
+//   Jafar, Illusionniste ensorcelant 208/204 (Les Terres d'Encres, 3)
+//   Scar, Lion revanchard 212/204 (Ciel Scintillant, 5)
+//   Hadès, Conspirateur infernal 237/204 (Fabuleux, 9)
+//   Mère Gothel, Qu'il faut écouter 211/204 (Le Règne de Jafar, 8)
+// Film years (Disney animated features, French release titles; Wikipedia):
+// Blanche-Neige et les Sept Nains 1937, Peter Pan 1953, La Belle au bois
+// dormant 1959, Les 101 Dalmatiens 1961, La Petite Sirène 1989, Aladdin 1992,
+// Le Roi lion 1994, Hercule 1997, Raiponce 2010 (the year of the US release).
+// None of these nine cards is in a post of the six weeks around 14/01 (the
+// Ursula of the 26/01 Nicholas Kole post is « La plus perfide de toutes »).
+// Each card lands with a puff of its ink's colour. No prices.
+const GC = GAMES.lorcana[1], SMOKE = '#9B5CF0', VENOM = '#7CE38B';
+// [file, ink colour, year, film]
+const CARDS = [
+  ['vil-reine-ru-218.jpg', '#3AA9FF', 1937, 'Blanche-Neige et les Sept Nains'],
+  ['vil-crochet-tde-214.jpg', '#F0566B', 1953, 'Peter Pan'],
+  ['vil-malefique-tde-209.jpg', '#A66BF0', 1959, 'La Belle au bois dormant'],
+  ['vil-cruella-fab-236.jpg', '#3AA9FF', 1961, 'Les 101 Dalmatiens'],
+  ['vil-ursula-ru-208.jpg', '#A66BF0', 1989, 'La Petite Sirène'],
+  ['vil-jafar-tde-208.jpg', '#A66BF0', 1992, 'Aladdin'],
+  ['vil-scar-cs-212.jpg', '#5FD3A3', 1994, 'Le Roi lion'],
+  ['vil-hades-fab-237.jpg', '#3AA9FF', 1997, 'Hercule'],
+  ['vil-gothel-rdj-211.jpg', '#A66BF0', 2010, 'Raiponce'],
+];
+const T0 = 1.6, STEP = 1.25, HOLD = T0 + 9 * STEP + .5, END = HOLD + 3.2;
+const W = 220, H = 308, GX = 24, GY = 26, PAD = 34, PW = 3 * W + 2 * GX + 2 * PAD, PH = 3 * H + 2 * GY + 2 * PAD, PX = (1080 - PW) / 2, PY = 498;
+const pos = (i) => [PAD + (i % 3) * (W + GX), PAD + Math.floor(i / 3) * (H + GY)];
+// Sleeves: an empty pocket, a puff of the card's ink behind it, the card, then the sleeve's gloss.
+const pockets = CARDS.map(([img, ink], i) => { const [x, y] = pos(i); return `
+  <div class="abs" style="left:${x}px;top:${y}px;width:${W}px;height:${H}px;border-radius:14px;background:rgba(255,255,255,.07);border:3px solid rgba(255,255,255,.25)"></div>
+  <div id="pf${i}" class="abs" style="left:${x - 70}px;top:${y - 70}px;width:${W + 140}px;height:${H + 140}px;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,${ink}cc,${ink}00 64%);opacity:0;z-index:0"></div>
+  <div id="c${i}" class="abs" style="left:${x}px;top:${y}px;width:${W}px;height:${H}px;border-radius:12px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.45);opacity:0;z-index:1"><img src="assets/${img}" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+  <div class="abs" style="left:${x}px;top:${y}px;width:${W}px;height:${H}px;border-radius:14px;overflow:hidden;pointer-events:none;z-index:2"><div id="sh${i}" style="position:absolute;top:-20%;left:-60%;width:40%;height:140%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:rotate(18deg);opacity:0"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.16),transparent 40%,transparent 70%,rgba(255,255,255,.08))"></div></div>`; }).join('');
+// Dark smoke rising slowly in the margins, behind the page (never over the title or the captions).
+const rnd = (i, k) => ((Math.sin(i * 127.1 + k * 311.7) * 43758.5453) % 1 + 1) % 1;
+const WISPS = Array.from({ length: 16 }, (_, i) => [i % 2 ? 960 + rnd(i, 1) * 90 : rnd(i, 1) * 90 - 30, 600 + rnd(i, 2) * 1100, 90 + rnd(i, 3) * 90, 14 + rnd(i, 4) * 16, rnd(i, 5) * 6, i % 3 ? SMOKE : VENOM]);
+// The caption under the page: the film of the card that just landed.
+const CAP_Y = PY + PH + 30;
+const captions = CARDS.map(([, ink, year, film], i) => { const at = T0 + i * STEP, out = i < 8 ? at + STEP - .1 : HOLD + .1;
+  // Each film leaves before the next one fades in (control of 23/12: they crossed for a few frames).
+  return `<div class="abs" style="left:0;top:${CAP_Y}px;width:1080px;text-align:center;z-index:3" ${A(at + .15, out, 0, 'fade')}><span class="h" style="font-size:46px;color:${GC}">${year}</span><span class="ui" style="font-size:40px;color:${INK}">&nbsp;·&nbsp;${film}</span></div>`; }).join('');
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px;background:linear-gradient(180deg,#170A26 0%,#131020 52%,#0E1A1C 100%)"></div>
+  <div class="abs" style="left:-200px;top:380px;width:1480px;height:1400px;background:radial-gradient(ellipse at 50% 50%,rgba(155,92,240,.16),rgba(155,92,240,0) 60%)"></div>
+  ${WISPS.map((_, i) => `<div id="w${i}" class="abs" style="border-radius:50%"></div>`).join('')}
+  <div class="abs lab" style="left:0;top:170px;width:1080px;text-align:center;font-size:26px;letter-spacing:6px;color:${GC}" ${A(0, END, 0, 'fade')}>LE CLASSEUR À THÈME · LORCANA</div>
+  <div class="abs h" style="left:0;top:225px;width:1080px;text-align:center;font-size:136px" ${A(0, END, 0, 'rise')}>Page <span style="color:${GC}">Méchants</span></div>
+  <div class="abs mut" style="left:0;top:398px;width:1080px;text-align:center;font-weight:600;font-size:34px" ${A(.3, END, 0, 'rise')}>9 enchantées, 9 films Disney, de 1937 à 2010.</div>
+  <div id="page" class="abs" style="left:${PX}px;top:${PY}px;width:${PW}px;height:${PH}px;border-radius:30px;background:linear-gradient(160deg,rgba(155,92,240,.28),rgba(29,23,48,.94) 55%,rgba(53,198,188,.14));border:6px solid ${INK};box-shadow:16px 16px 0 ${SHADOW};z-index:2;transform-origin:50% 0" ${A(.4, END, 0, 'fade')}>${pockets}</div>
+  ${captions}
+  <div class="abs" style="left:0;top:${CAP_Y}px;width:1080px;text-align:center;z-index:3" ${A(HOLD + .5, END, 0, 'rise')}><span class="ui" style="font-size:40px;color:${INK}">Toutes classées <span style="color:${GC}">«&nbsp;Méchant&nbsp;»</span> sur la carte.</span></div>
+  <div class="abs src" style="left:60px;right:60px;bottom:118px;text-align:center;font-size:24px;color:rgba(255,255,255,.5)" ${A(.4, END, 0, 'fade')}>Cartes Disney Lorcana en français, rareté enchantée. Images&nbsp;: Ravensburger.<br>Années de sortie des films aux États-Unis. © Disney, édité par Ravensburger.</div>
+  <div class="abs" style="left:0;top:0;width:1080px;height:1920px;background:rgba(11,8,18,.88);z-index:8" ${A(END, null, 0, 'fade')}></div>
+  <div class="abs h" style="left:0;top:330px;width:1080px;text-align:center;font-size:96px;z-index:9" ${A(END + .2, null, 0, 'rise')}>Lequel tu glisses<br><span style="color:${GC}">dans ton classeur&nbsp;?</span></div>
+  <div class="abs ui" style="left:0;top:610px;width:1080px;text-align:center;font-size:40px;color:${VSOFT};z-index:9" ${A(END + .6, null, 0, 'rise')}>Ton méchant préféré, en commentaire</div>
+  <div class="abs mut" style="left:0;top:700px;width:1080px;text-align:center;font-weight:600;font-size:32px;z-index:9" ${A(END + .9, null, 0, 'rise')}>Et le prochain thème, tu le choisis&nbsp;?</div>
+  <div class="abs" style="left:0;top:0;width:1080px;height:1920px;z-index:9" ${A(END + 1.2, null, 0, 'fade')}>${closing(1050)}</div>`, END + 5);
+const base = window.render;
+window.render = (t) => {
+  base(t);
+  WISPS.forEach(([x, y, s, v, ph, col], i) => { const e = document.getElementById('w' + i), yy = ((y - t * v) % 1300 + 1300) % 1300 + 520;
+    // The wisps stay below the subtitle and fade out over the caption band and the source line.
+    const keep = yy > CAP_Y - 40 && yy < CAP_Y + 80 ? 0 : yy > 1700 ? 0 : 1;
+    e.style.cssText = `position:absolute;border-radius:50%;width:${s}px;height:${s}px;left:${x + Math.sin(t * .5 + ph) * 18}px;top:${yy}px;background:radial-gradient(circle,${col}55,${col}00 70%);opacity:${.8 * keep};z-index:0`; });
+  CARDS.forEach((_, i) => { const at = T0 + i * STEP, p = clamp((t - at) / .4), e = document.getElementById('c' + i);
+    // The card slides down into its sleeve, its ink puffs out behind the pocket and settles, the sleeve catches the light.
+    e.style.opacity = clamp(p / .15); e.style.transform = `translateY(${-90 * (1 - out3(p))}px) rotate(${4 * (1 - out3(p)) * (i % 2 ? 1 : -1)}deg)`;
+    const f = clamp((t - at - .2) / 1.1), pf = document.getElementById('pf' + i);
+    pf.style.opacity = (f <= 0 ? 0 : f < .25 ? f / .25 : 1 - .75 * (f - .25) / .75).toFixed(3); pf.style.transform = `scale(${.7 + .4 * out3(f)})`;
+    const g = clamp((t - at - .35) / .6), sh = document.getElementById('sh' + i);
+    sh.style.opacity = g > 0 && g < 1 ? 1 : 0; sh.style.left = `${-60 + 190 * g}%`; });
+  // A slow push in once the page is full, grown downwards so the title stays clear.
+  const z = out3((t - HOLD) / 3);
+  const pg = document.getElementById('page'); pg.style.transform = `${pg.style.transform} scale(${1 + .03 * z})`;
+};
+window.render(0);
+</script></body></html>

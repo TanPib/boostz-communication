@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ une carte, deux époques : Contresort</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Une carte, deux époques" (type 38), Magic episode (thu. 14/01/2027, 10:00),
+// copied from deux-epoques-luke.html (28/01/2027). An evergreen episode: no
+// price. Counterspell / Contresort, its first card (Alpha, 1993) and its comic
+// version of 2025, then what changed, then its 27 illustrations, then the
+// closing. Five slides.
+// Facts (Scryfall API, saved by the Page workflow on 23/12/2026 in
+// donnees/pages/cs-scry-arts.json, cs-scry-prints.json, cs-scry-fr.json):
+// - 1993: Limited Edition Alpha, released 05/08/1993, n° 54, uncommon, art by
+//   Mark Poole, black border, English only, no printed collector number
+//   (numbers started with Exodus, 1998; Scryfall's 54 is its own); printed type « Interrupt », text
+//   « Counters target spell as it is being cast. », cost {U}{U} (the scan).
+// - 2025: Marvel Universe (set code MAR), released 26/09/2025, n° 9 (printed
+//   « M 0009 »), art by Steve Ditko, borderless, French version « Contresort »,
+//   « Éphémère », « Contrecarrez un sort ciblé. », {U}{U}; promo_types
+//   « sourcematerial ». Wizards (magic.wizards.com « Collecting Marvel's
+//   Spider-Man »): the source material cards take Magic cards and give them
+//   art from Marvel's comics; 40 of them, each at the same rate, a non-foil
+//   one in 1 Play Booster out of 24, so this one in about 1 out of 960.
+//   Steve Ditko (1927-2018) co-created Spider-Man (Wikipedia). The panel shows
+//   Spider-Man against Doctor Octopus (the scan).
+// - Interrupts: the Sixth Edition rules (April 1999) removed the interrupt
+//   type; every interrupt became an instant (mtg.wiki « Interrupt », « Sixth
+//   Edition/Rules changes »).
+// - 88 printings (prints search, extras included: 84 English, plus 4 only
+//   printed in Japanese, French or Spanish) and 27 different
+//   illustrations (unique=art) on 23/12/2026, from 1993 to 2026; one of them,
+//   Rindo Karasuba's (Strixhaven Mystical Archive, 2021), was only printed in
+//   Japanese. Scans: Scryfall (745 x 1040 for the two big cards, 488 x 680 for
+//   the 27).
+window.PUB = '2027-01-14';
+const G = 'magic', GC = GAMES[G][1];
+document.head.insertAdjacentHTML('beforeend', `<style>.gc{color:${GC}} .chg b{font-family:Poppins;font-weight:700;color:${GC}}</style>`);
+const A93 = { year: '1993', img: 'assets/cs-lea-054.png', iw: 745, ih: 1040, art: [92, 110, 562, 420] };
+const B25 = { year: '2025', img: 'assets/cs-fr-mar.png', iw: 744, ih: 1040, art: [20, 25, 704, 526] };
+// The 27 illustrations, in order: [file, year, artist].
+const ARTS = [['01-lea', 1993, 'Mark Poole'], ['02-ice', 1995, 'Allen Williams'], ['03-plgm', 1996, 'Dom!'], ['04-5ed', 1997, 'Hannibal King'],
+  ['05-tmp', 1997, 'Stephen Daniele'], ['06-mmq', 1999, 'Gao Yan'], ['07-7ed', 2001, 'Mark Romanoski'], ['08-dd2', 2008, 'Jason Chan'],
+  ['09-ema', 2016, 'Zack Stella'], ['10-mp2', 2017, 'Chase Stone'], ['11-sta', 2021, 'Olena Richards'], ['12-sta', 2021, 'Rindo Karasuba'],
+  ['13-mh2', 2021, 'Ryan Yee'], ['14-sld', 2021, 'Mateus Manhanini'], ['15-cmm', 2023, 'rk post'], ['16-pf24', 2024, 'Ryan Valle'],
+  ['17-purl', 2024, 'Pauline Voss'], ['18-sld', 2025, 'Julia Metzger'], ['19-sld', 2025, 'Tyler Walpole'], ['20-fca', 2025, 'Yoshitaka Amano'],
+  ['21-mar', 2025, 'Steve Ditko'], ['22-sld', 2026, 'Diego Andrade'], ['23-sld', 2026, 'Caleb Meurer'], ['24-mar', 2026, 'Adi Granov'],
+  ['25-sld', 2026, 'Ignacio Bazán-Lazcano'], ['26-sld', 2026, 'Ignacio Bazán-Lazcano'], ['27-sld', 2026, 'Ignacio Bazán-Lazcano']];
+const SRC_FACTS = 'Sources&nbsp;: Scryfall (fiches des cartes, relevées le 23/12/2026), magic.wizards.com («&nbsp;Collecting Marvel’s Spider&#8209;Man&nbsp;»), mtg.wiki («&nbsp;Interrupt&nbsp;»).';
+const SRC_IMG = 'Scans&nbsp;: Scryfall. Magic: The Gathering © Wizards of the Coast. Marvel ©&nbsp;Marvel.';
+
+const scan = (c, x, y, w, r = 0, z = 2) => card(c.img, x, y, w, r, z, { h: Math.round(w * c.ih / c.iw) });
+const crop = (c, x, y, w, r = 0) => { const [cx, cy, cw, ch] = c.art, s = w / cw, h = Math.round(ch * s);
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border:8px solid ${INK};border-radius:28px;box-shadow:14px 14px 0 ${SHADOW};transform:rotate(${r}deg);overflow:hidden;z-index:2;background:url(${c.img}) ${-cx * s}px ${-cy * s}px/${c.iw * s}px auto no-repeat"></div>`; };
+const yearTag = (t, x, y, w, color, r = 0, size = 72) => `<div class="abs h" style="left:${x}px;top:${y}px;width:${w}px;text-align:center;font-size:${size}px;color:${color};transform:rotate(${r}deg);z-index:4">${t}</div>`;
+const ident = (c, x, w, color, game, maker, lines) => `<div class="abs" style="left:${x}px;top:850px;width:${w}px">
+  <div class="h" style="font-size:64px;color:${color}">${c.year}</div>
+  <div class="ui" style="font-size:31px;line-height:1.18;margin-top:10px;min-height:74px">${game}</div>
+  <div class="lab" style="font-size:20px;letter-spacing:3px;color:${color};margin-top:8px">${maker}</div>
+  ${lines.map((l) => `<div style="font-weight:600;font-size:26px;line-height:1.3;color:rgba(245,242,251,.82);margin-top:8px">${l}</div>`).join('')}</div>`;
+const changeRow = ([label, a, b], y) => `<div class="abs chg" style="left:70px;top:${y}px;width:940px">
+  <div class="lab" style="font-size:22px;letter-spacing:5px;color:${GC}">${label}</div>
+  <div style="display:flex;gap:40px;margin-top:10px">
+    <div style="width:450px;font-weight:600;font-size:28px;line-height:1.3;color:rgba(245,242,251,.85)">${a}</div>
+    <div style="width:450px;font-weight:600;font-size:28px;line-height:1.3;color:#fff">${b}</div></div></div>`;
+const CHANGES = [
+  ['L’IMAGE', 'Une peinture de <b>Mark&nbsp;Poole</b>&nbsp;: un mage arrête un sort du bout des&nbsp;doigts.', 'Spider-Man contre Docteur Octopus, par <b>Steve&nbsp;Ditko</b>, le co&#8209;créateur de Spider&#8209;Man.'],
+  ['LE TYPE', '<b>Interrupt</b>, un type de carte qui disparaît des règles en&nbsp;1999.', '<b>Éphémère</b>, comme tous les anciens interrupts depuis&nbsp;1999.'],
+  ['LE CADRE', 'Le <b>bord noir</b> d’Alpha, l’image dans un petit&nbsp;cadre.', '<b>Sans bordure</b>&nbsp;: la case de comics prend toute la&nbsp;carte.'],
+];
+// The grid of the 27: 7 columns, the year under each card.
+const GW = 110, GH = Math.round(GW * 1040 / 745), GX = 18, GY = 46, GL = (1080 - 7 * GW - 6 * GX) / 2, GT = 395;
+const grid = ARTS.map(([f, y], i) => { const x = GL + (i % 7) * (GW + GX), t = GT + Math.floor(i / 7) * (GH + GY);
+  const hot = f === '01-lea' || f === '21-mar';
+  return `<div class="abs" style="left:${x}px;top:${t}px;width:${GW}px;height:${GH}px;border:${hot ? 6 : 4}px solid ${hot ? GC : INK};border-radius:8px;overflow:hidden;box-shadow:7px 7px 0 ${SHADOW};z-index:2;background:#000"><img src="assets/cs-art-${f.slice(0, 2)}-${f.slice(3)}.jpg" style="width:100%;height:100%;display:block;object-fit:cover"></div>
+  <div class="abs ui" style="left:${x - 8}px;top:${t + GH + 8}px;width:${GW + 16}px;text-align:center;font-size:23px;color:${hot ? GC : 'rgba(245,242,251,.8)'}">${y}</div>`; }).join('');
+
+carousel([
+  ['1-couverture', `${ghosts([[34, 1040, 60, -8]])}${track(0, 1215, .16)}${head('UNE CARTE, DEUX ÉPOQUES', G, 'Contresort')}
+    ${scan(A93, 80, 300, 380, -6, 3)}${scan(B25, 620, 300, 380, 5, 2)}
+    ${yearTag(A93.year, 80, 188, 380, VSOFT, -4)}${yearTag(B25.year, 620, 188, 380, GC, 3)}
+    <div class="abs h" style="left:70px;top:875px;width:940px;text-align:center;font-size:84px;line-height:1.04">Contresort,<br><span class="gc">de 1993 à 2025.</span></div>
+    <div class="abs mut" style="left:0;top:1070px;width:1080px;text-align:center;font-weight:600;font-size:31px;line-height:1.35">Le même sort, deux manas bleus, 32 ans d’écart&nbsp;:<br>une peinture d’Alpha, puis une case de Spider-Man.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ['2-face-a-face', `${track(1, 172, .08)}${head('FACE À FACE', G, 'Une carte, deux époques')}
+    ${scan(A93, 70, 230, 400, -3, 3)}${scan(B25, 610, 230, 400, 3, 2)}
+    ${disc(486, 700, 110, VIOLET, `<div class="h" style="font-size:38px;color:#fff">VS</div>`, -6)}
+    ${ident(A93, 70, 440, VSOFT, 'Alpha (Limited Edition)', 'MAGIC: THE GATHERING', ['Peu commune, sans numéro', 'Sortie le 05/08/1993', 'Carte en anglais'])}
+    ${ident(B25, 570, 440, GC, 'Marvel’s Spider&#8209;Man', 'MAGIC: THE GATHERING', ['Carte «&nbsp;Source Material&nbsp;» n°&nbsp;9', 'Sortie le 26/09/2025', 'Carte en français'])}
+    ${src(`2025&nbsp;: 1 Play Booster sur 24 contient une carte «&nbsp;Source Material&nbsp;» non brillante, parmi 40, toutes aussi fréquentes&nbsp;: pour celle-ci, environ 1 Play Booster sur 960 (notre calcul). ${SRC_FACTS} ${SRC_IMG}`)}`],
+  ['3-ce-qui-a-change', `${track(2, 1182, .035)}${head('CE QUI A CHANGÉ', G, 'Une carte, deux époques')}
+    ${crop(A93, 70, 168, 450, -2)}${crop(B25, 560, 168, 450, 2)}
+    ${yearTag(A93.year, 70, 526, 450, VSOFT, 0, 58)}${yearTag(B25.year, 560, 526, 450, GC, 0, 58)}
+    ${CHANGES.map((c, i) => changeRow(c, [612, 790, 950][i])).join('')}
+    <div class="abs ui" style="left:70px;top:1098px;width:940px;text-align:center;font-size:32px;line-height:1.3">Toujours là&nbsp;: <span class="gc">deux manas bleus</span>, et le même&nbsp;effet.</div>
+    ${src(`${SRC_FACTS} ${SRC_IMG}`)}`],
+  ['4-27-illustrations', `${head('SES ILLUSTRATIONS', G, 'Une carte, deux époques')}
+    <div class="abs h" style="left:70px;top:150px;width:940px;font-size:84px;line-height:1.04"><span class="gc">27 illustrations</span><br>en 33 ans.</div>
+    <div class="abs mut" style="left:70px;top:330px;width:940px;font-weight:600;font-size:28px">88 impressions chez Scryfall, de 1993 à 2026, et 27 dessins différents.</div>
+    ${grid}
+    ${src(`Les 27 illustrations de Contresort recensées par Scryfall au 23/12/2026, par date de sortie (celle de Rindo Karasuba, 2021, n’existe qu’en japonais). Encadrées&nbsp;: les deux cartes de ce post. Scans&nbsp;: Scryfall. Magic: The Gathering © Wizards of the Coast&nbsp;; les illustrations sous licence (Marvel, Final Fantasy…) appartiennent à leurs ayants&nbsp;droit.`)}`],
+  ['5-ta-preferee', `${ghosts([[60, 760, 62, -8]])}${track(4, 978, .025)}${head('UNE CARTE, DEUX ÉPOQUES', G, 'Contresort')}
+    <div class="abs h" style="left:70px;top:170px;width:940px;text-align:center;font-size:96px;line-height:1.02">Et toi,<br><span class="gc">ta préférée&nbsp;?</span></div>
+    <div class="abs ui" style="left:70px;top:395px;width:940px;text-align:center;font-size:34px;color:${INK}">L’originale de 1993, la version comics,<br>ou l’une des 25 autres&nbsp;? Dis-le en&nbsp;commentaire.</div>
+    ${scan(A93, 200, 560, 260, -6, 3)}${scan(B25, 620, 560, 260, 6, 2)}
+    <div class="abs" style="left:0;top:1000px;width:1080px">${closing(0, 84)}</div>
+    ${src(SRC_IMG)}`],
+]);
+</script></body></html>

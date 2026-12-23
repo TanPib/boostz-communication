@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Boostz classeur panoramique murlocs</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Classeur panoramique" (type 7), Warcraft (fri. 15/01/2027, 10:00), copied from
+// pano-horde-alliance.html (07/02/2027). The murlocs of Throne of the Tides: one binder double
+// page drawn on a 3240 x 1350 stage, cut into three slides that join when swiped (the spine in
+// the middle of slide 2), its two murloc heroes as big stickers in the outer margins, then a
+// closing slide with the set's odd one out, Chompers. No prices.
+// Facts, warcraft.wiki.gg (saved by the Page workflow on 23/12/2026 in donnees/pages/
+// mrl-wiki-cards2.json and mrl-wiki-grgl.json):
+// - Throne of the Tides (TCG): 16th normal expansion of the World of Warcraft TCG, released on
+//   11/10/2011 by Cryptozoic Entertainment, 263 cards, first set of the Aftermath Block, « an
+//   aquatic theme featuring Murlocs, Naga, Ogres »; it introduced four Monster heroes, among them
+//   « Murloc Hunter Grglmrgl » and « Murloc Warrior Rawrbrgle »; « Murloc Coastrunner was
+//   Unlimited, allowing any number of copies in a deck » (the page cites wowtcg.com, archived).
+// - Grglmrgl, hero 22, Murloc Hunter, art by Alex Horley Orlandelli; Rawrbrgle, hero 24, Murloc
+//   Warrior, art by Slawomir Maniak: « You pay (8) less to flip Rawrbrgle if you control five or
+//   more Murloc allies »; both: « Deckbuilding: You can't put Horde or Alliance cards in your
+//   deck » (back side).
+// - The eleven murloc allies, 182 to 192 (race Murloc on each card page): Bobbler, Brighteye,
+//   Bubblegil, Chumly, Crabbyfin, Gobbler, Murloc Coastrunner, Nibbler, Slippyfist, Snurky,
+//   Swarmtooth; their flavour texts are in murloc (« Rr mgg Gggmlmmm Lgmlmgl m Mrrrlrml. »,
+//   Bobbler 182). The ability RwlRwlRwlRwl! (90): « Murloc allies you control have +1 ATK and
+//   Ferocity this turn ». Chompers (40), a Shark ally: « Once per turn, on your turn: Destroy a
+//   Murloc you control → Ready this ally. It heals all damage from itself. » (the scans).
+// Scans: warcraft.wiki.gg, 745 x 1040, English cards. None of these cards is in another post
+// (the 06/01 and 07/02 Warcraft posts
+// show Heroes of Azeroth heroes).
+window.PUB = '2027-01-15';
+const G = 'wow', GC = GAMES[G][1], SEA = '#2FB3A6';
+const IMG = (n) => `assets/mrl-tot-${n}.png`;
+const PW = 250, PH = 349, GAP = 22, PAD = 34, SP = 40;
+const PAGE_W = 3 * PW + 2 * GAP + 2 * PAD, PAGE_H = 2 * PH + GAP + 2 * PAD;
+const LX = 1620 - SP / 2 - PAGE_W, RX = 1620 + SP / 2, PY = 330;
+const LEFT = [182, 183, 184, 185, 186, 187], RIGHT = [188, 189, 190, 191, 192, 90];
+const page = (x, list, tint) => `<div class="abs" style="left:${x}px;top:${PY}px;width:${PAGE_W}px;height:${PAGE_H}px;border-radius:26px;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(19,32,44,.95) 45%,${tint});border:6px solid ${INK};box-shadow:16px 16px 0 ${SHADOW};z-index:2">
+  ${list.map((n, i) => { const px = PAD - 6 + (i % 3) * (PW + GAP), py = PAD - 6 + Math.floor(i / 3) * (PH + GAP);
+    return `<div class="abs" style="left:${px}px;top:${py}px;width:${PW}px;height:${PH}px;border-radius:14px;background:rgba(255,255,255,.07);border:3px solid rgba(255,255,255,.25)"></div>
+    <div class="abs" style="left:${px + 4}px;top:${py + 4}px;width:${PW - 8}px;height:${PH - 8}px;border-radius:12px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.5)"><img src="${IMG(n)}" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+    <div class="abs" style="left:${px}px;top:${py}px;width:${PW}px;height:${PH}px;border-radius:14px;background:linear-gradient(135deg,rgba(255,255,255,.2),transparent 38%,transparent 72%,rgba(255,255,255,.1))"></div>`; }).join('')}</div>`;
+const rings = [0, 1, 2].map((k) => `<div class="abs" style="left:${1620 - 46}px;top:${PY + 110 + k * 280}px;width:92px;height:44px;border-radius:22px;border:9px solid ${INK};background:transparent;box-shadow:6px 6px 0 ${SHADOW};z-index:3"></div>`).join('');
+// A hero in the outer margin, with its name and class under it.
+const hero = (n, x, r, name, cls) => `${card(IMG(n), x, 350, 380, r, 3, { h: 530 })}
+  <div class="abs" style="left:${x - 30}px;top:905px;width:440px;text-align:center;z-index:4"><div class="h" style="font-size:44px;color:${GC}">${name}</div><div class="ui" style="font-size:27px;margin-top:4px">${cls}</div></div>`;
+// Bubbles rising in the empty bands (never over the title, the cards or the text).
+const BUB = [[520, 520, 26], [560, 640, 14], [600, 760, 20], [540, 880, 12], [2620, 460, 22], [2650, 600, 12], [2600, 720, 18], [2640, 860, 26], [1180, 270, 10], [2050, 280, 12]];
+const bubbles = BUB.map(([x, y, d]) => `<div class="abs" style="left:${x}px;top:${y}px;width:${d}px;height:${d}px;border-radius:50%;border:3px solid rgba(168,221,245,.45);background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.35),rgba(255,255,255,0) 60%);z-index:1"></div>`).join('');
+const STAGE = `<div class="abs" style="left:0;top:0;width:3240px;height:1350px;background:linear-gradient(180deg,#0C1F2A 0%,#131020 55%,#0B1A22 100%)"></div>
+  <div class="abs" style="left:300px;top:150px;width:2640px;height:1100px;background:radial-gradient(ellipse at 50% 50%,rgba(47,179,166,.16),rgba(47,179,166,0) 62%)"></div>
+  ${bubbles}
+  <div class="abs lab" style="left:70px;top:66px;font-size:24px;letter-spacing:6px;color:${VSOFT}">CLASSEUR PANORAMIQUE</div>
+  <div class="abs h" style="left:70px;top:108px;font-size:112px">Les <span style="color:${GC}">murlocs</span></div>
+  <div class="abs mut" style="left:74px;top:248px;font-weight:600;font-size:30px">13 murlocs, un seul set</div>
+  <div class="abs lab" style="left:1080px;top:84px;width:1080px;text-align:center;font-size:24px;letter-spacing:6px;color:${GC}">LE JCC WORLD OF WARCRAFT</div>
+  <div class="abs h" style="left:1080px;top:108px;width:1080px;text-align:center;font-size:96px">Throne of the Tides</div>
+  <div class="abs mut" style="left:1080px;top:236px;width:1080px;text-align:center;font-weight:600;font-size:30px">le 16<sup>e</sup> set du jeu, sous la mer (Cryptozoic, 11/10/2011)</div>
+  <div class="abs" style="left:2180px;top:46px;width:990px;display:flex;justify-content:flex-end;align-items:center;gap:20px"><div style="text-align:right"><div class="lab" style="font-size:21px;letter-spacing:5px;color:${GC}">${GAMES[G][0]}</div><div style="font-weight:600;font-size:24px;color:rgba(245,242,251,.75);margin-top:2px">Throne of the Tides</div></div>${emblemDisc(G, 76)}</div>
+  <div class="abs h" style="right:70px;top:150px;width:900px;text-align:right;font-size:40px;line-height:1.15;color:${SEA}">«&nbsp;Rr mgg Gggmlmmm<br>Lgmlmgl m Mrrrlrml.&nbsp;»</div>
+  <div class="abs mut" style="right:74px;top:256px;font-weight:600;font-size:24px">la citation de Bobbler, en murloc dans le texte</div>
+  ${hero(22, 100, -3, 'Grglmrgl', 'héros murloc, chasseur')}${hero(24, 2760, 3, 'Rawrbrgle', 'héros murloc, guerrier')}
+  ${page(LX, LEFT, 'rgba(47,179,166,.12)')}${page(RX, RIGHT, 'rgba(88,166,221,.12)')}${rings}
+  <div class="abs ui" style="left:70px;width:940px;top:1140px;font-size:28px;line-height:1.38">Deux héros murlocs, qui se jouent sans <span style="color:${GC}">aucune carte de la Horde ni de l’Alliance</span>.</div>
+  <div class="abs ui" style="left:1160px;width:920px;top:1140px;font-size:28px;line-height:1.38;text-align:center">11 alliés murlocs, du n°&nbsp;182 au n°&nbsp;192, qui se renforcent entre eux,<br><span class="mut" style="font-size:26px">et RwlRwlRwlRwl!, la carte qui les rend tous plus forts d’un coup.</span></div>
+  <div class="abs ui" style="left:2230px;width:940px;top:1140px;font-size:28px;line-height:1.38;text-align:right">Dès <span style="color:${GC}">cinq alliés murlocs</span>, Rawrbrgle se retourne gratuitement.<br>Murloc Coastrunner, lui, est «&nbsp;illimité&nbsp;» dans un&nbsp;deck.</div>`;
+const SRC = 'Cartes&nbsp;: Throne of the Tides (Cryptozoic, 11/10/2011), cartes anglaises. Scans et textes&nbsp;: warcraft.wiki.gg, relevés le 23/12/2026. World of Warcraft&nbsp;: ©&nbsp;Blizzard Entertainment.';
+const slide = (k) => `<div class="abs" style="left:${-k * 1080}px;top:0;width:3240px;height:1350px">${STAGE}</div>${track(k, 308, .02)}
+  ${k === 0 ? `<div class="abs" style="left:70px;top:1262px;z-index:6">${wordmark(46)}</div><div class="abs ui mut" style="right:70px;top:1268px;font-size:30px;z-index:6">Swipe →</div>` : ''}
+  ${k === 1 ? `<div class="abs ui mut" style="right:70px;top:1268px;font-size:30px;z-index:6">Swipe →</div>` : ''}
+  ${k === 2 ? `<div class="abs" style="left:70px;right:70px;bottom:34px;font-family:Exo;font-size:20px;line-height:1.35;color:rgba(255,255,255,.42);z-index:6">${SRC}</div>` : ''}`;
+carousel([
+  ['1-couverture', slide(0)],
+  ['2-la-double-page', slide(1)],
+  ['3-rawrbrgle', slide(2)],
+  ['4-fin', `${ghosts([[860, 190, 80, 8]])}${track(3, 1225, .04)}${head('CLASSEUR PANORAMIQUE', G, 'Throne of the Tides')}
+    <div class="abs h" style="left:70px;top:170px;width:940px;font-size:84px;line-height:1.04">Et l’intrus<br><span style="color:${GC}">du set&nbsp;?</span></div>
+    ${card(IMG(40), 90, 400, 400, -4, 3, { h: 558 })}
+    <div class="abs" style="left:560px;top:420px;width:450px">
+      <div class="h" style="font-size:56px;color:${GC}">Chompers</div>
+      <div class="ui" style="font-size:30px;line-height:1.3;margin-top:12px">Un requin, dans le même set.</div>
+      <div class="mut" style="font-weight:600;font-size:29px;line-height:1.35;margin-top:18px">Une fois par tour, il détruit un de tes murlocs pour se redresser… et se soigner.</div>
+    </div>
+    <div class="abs ui" style="left:70px;top:1010px;width:940px;text-align:center;font-size:34px">Mrgl mrgl&nbsp;! Il t’en manque combien&nbsp;?</div>
+    <div class="abs" style="left:70px;top:1090px;display:flex;align-items:center;gap:26px">${wordmark(62)}<div><div class="mut" style="font-weight:600;font-size:26px">${TAGLINE()}</div><div class="ui" style="font-size:26px;color:${VSOFT};margin-top:2px">${CALL()}</div></div></div>
+    ${src('Chompers, Throne of the Tides n° 40, en anglais. Scan et texte&nbsp;: warcraft.wiki.gg. World of Warcraft&nbsp;: ©&nbsp;Blizzard Entertainment.')}`],
+]);
+</script></body></html>
