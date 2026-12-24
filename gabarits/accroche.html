@@ -1017,6 +1017,40 @@ const HOOKS = {
     <div class="abs pop" style="left:445px;top:1080px;width:190px;height:190px;border-radius:50%;background:${SUN};border:7px solid ${INK};box-shadow:12px 12px 0 ${SHADOW};display:flex;align-items:center;justify-content:center;z-index:6"><span class="h" style="font-size:130px;color:${DARK}">?</span></div>
     ${price(240, 1330, 600, '5 questions', SUN, -3, 76)}
     <div class="abs mut" style="left:0;top:1560px;width:1080px;text-align:center;font-weight:600;font-size:34px">Règles, crossovers, sorties</div>`,
+  // Rappel de la bêta, direction « POV » chosen by TanPib on 24/12/2026 (10/01/2027, rappel-beta-janvier-reel.html):
+  // the desk at night at the Reel's opening zoom (1.02, same filter) and the wordmark as a still ground (class
+  // « fond », kept through the handover; no AI mention since 24/12/2026), the POV line outlined, the icon, the two captions.
+  // No capture of the app, no store badge, no Apple logo, never the TestFlight link.
+  'rappel-beta-pov': (() => {
+    const ring = (r) => Array.from({ length: 24 }, (_, i) => { const a = i / 24 * Math.PI * 2; return `${(Math.cos(a) * r).toFixed(1)}px ${(Math.sin(a) * r).toFixed(1)}px 0 #000`; }).join(',') + `,0 ${r + 4}px ${r * 2}px rgba(0,0,0,.45)`;
+    const cap = (txt, size, bg = '#fff', ink = '#000') => `<span style="display:inline;background:${bg};color:${ink};font-family:Poppins;font-weight:800;font-size:${size}px;line-height:1.5;padding:${size * .12}px ${size * .38}px;border-radius:${size * .28}px;-webkit-box-decoration-break:clone;box-decoration-break:clone">${txt}</span>`;
+    return `<div class="abs fond" style="left:0;top:0;width:1080px;height:1920px;overflow:hidden;z-index:0"><div style="position:absolute;inset:0;background:url('assets/beta-bureau-nuit-fond-ia.jpg') center/cover;filter:brightness(.72) saturate(1.1);transform:scale(1.02)"></div>
+      <div style="position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,0) 40%,rgba(0,0,0,.25))"></div>
+      <div style="position:absolute;left:56px;top:70px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))">${wordmark(62)}</div></div>
+    <div class="abs pop" style="left:50px;top:270px;width:980px;z-index:10;text-align:center;font-family:Poppins;font-weight:800;font-size:108px;line-height:1.06;color:#fff;text-shadow:${ring(8)}">POV&nbsp;: tu testes BoostZ <span style="color:${SUN}">avant tout le monde</span></div>
+    <div class="abs pop" style="left:390px;top:800px;width:300px;height:300px;z-index:9"><img src="assets/icone-app.png" style="width:100%;height:100%;border-radius:69px;transform:rotate(-6deg);box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 120px rgba(139,61,255,.55);display:block"></div>
+    <div class="abs pop" style="left:70px;top:1210px;width:940px;z-index:10;text-align:center">${cap('La bêta est ouverte,<br>sur Android et sur iPhone', 50)}</div>
+    <div class="abs pop" style="left:70px;top:1420px;width:940px;z-index:10;text-align:center">${cap('Dès 15&nbsp;ans · boostz.fr/beta', 46, '#000', '#fff')}</div>`;
+  })(),
+  // Le quiz de l'année 2026, direction « Sur le tapis » (31/12/2026, 18:00, quiz-2026-reel.html, chosen by
+  // TanPib on 24/12/2026): the Reel's own AI playmat and its shadows (class fond: they stay through the
+  // handover, so the dissolve keeps the same ground), the title, and three 2026 cards in sleeves that answer
+  // nothing (Smaug, Pikachu 047/128, Chewbacca HMW 009). One of the BARE hooks below.
+  'quiz-2026-tapis': (() => {
+    // No AI mention (TanPib, 24/12/2026: « plus de mention IA »). The cards, the wordmark and the cards' credit line stay through the handover (class « fond »): the
+    // video's first frame has them at the same place, so nothing vanishes and drops again (contrôle, 24/12).
+    const sleeve = (img, x, y, w, h, r, z = 6) => `<div class="abs fond" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;z-index:${z}"><div style="width:100%;height:100%;transform:rotate(${r}deg);border-radius:${w * .045}px;overflow:hidden;background:#111;box-shadow:0 34px 46px rgba(0,0,0,.42),0 6px 12px rgba(0,0,0,.35);outline:14px solid rgba(255,255,255,.16)"><img src="${img}" style="width:100%;height:100%;display:block;object-fit:cover"><div style="position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 32%,rgba(255,255,255,0) 70%,rgba(255,255,255,.08) 100%)"></div></div></div>`;
+    const srcLine = (y, txt) => `<div class="abs fond" style="left:60px;top:${y}px;width:960px;font-family:Exo;font-size:23px;line-height:1.35;color:rgba(255,255,255,.7);text-align:center;z-index:10">${txt}</div>`;
+    return `<div class="abs fond" style="left:0;top:0;width:1080px;height:1920px;background:url('assets/quiz-tapis-fond-ia.jpg') center/cover;z-index:0"></div>
+    <div class="abs fond" style="left:0;top:0;width:1080px;height:700px;background:linear-gradient(rgba(0,0,0,.8),rgba(0,0,0,.56) 60%,rgba(0,0,0,0));z-index:8"></div>
+    <div class="abs fond" style="left:0;top:1250px;width:1080px;height:670px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.645) 28%,rgba(0,0,0,.86));z-index:8"></div>
+    <div class="abs fond" style="left:60px;top:70px;width:400px;z-index:10">${wordmark(54)}</div>
+    <div class="abs h pop" style="left:60px;top:255px;width:960px;font-size:104px;line-height:1;color:#fff;z-index:10">Le quiz<br>de l’année <span class="grad">2026</span></div>
+    <div class="abs ui pop" style="left:60px;top:490px;width:960px;font-size:46px;color:#fff;z-index:10">T’as tout suivi&nbsp;? 5 questions.</div>
+    ${sleeve('assets/fcl-smaug-hobbit-110-fr.jpg', 100, 640, 380, 529, -9)}${sleeve('assets/carte-chewbacca-hmw-009.png', 600, 600, 380, 531, 8)}${sleeve('assets/lxp-dedenne-me03-093.png', 330, 960, 400, 550, -2, 7)}
+    <div class="abs ui pop" style="left:60px;top:1580px;width:960px;font-size:44px;color:#fff;text-align:center;z-index:10">La réponse tombe après chaque question</div>
+    ${srcLine(1790, 'Cartes&nbsp;: Smaug le magnifique (Scryfall), Dedenne 093/088 (TCGdex), Chewbacca HMW&nbsp;009 (api.swu-db.com).')}`;
+  })(),
   // Rappel de la bêta (10/01/2027, rappel-beta-janvier-reel.html): no capture of the app (TanPib, 23/12/2026:
   // the captures are older than the app), the app icon, both phones, the address. No store badge, no Apple logo.
   'rappel-beta-janvier': `${kick('BÊTA BOOSTZ · OUVERTE', PINK)}${big(330, 'Rejoins la bêta<br><span style="color:' + VSOFT + '">BoostZ</span>', 118)}
@@ -1043,7 +1077,11 @@ const key = location.hash.slice(1);
 // squared ground, with no ghost outlines or dashed path, so the dissolve into
 // the video keeps the same background.
 const TERMINAL = new Set(['langues', 'langues-janvier']);
-document.body.innerHTML = TERMINAL.has(key)
+// The « bare » hooks draw their own full-bleed ground (class « fond », which stays through the handover):
+// no ghost outlines or dashed path, so the dissolve lands on the same picture as the video.
+const BARE = new Set(['rappel-beta-pov', 'quiz-2026-tapis']);
+document.body.innerHTML = BARE.has(key) ? `<div class="reel" id="stage" style="background:#000">${HOOKS[key]}</div>`
+  : TERMINAL.has(key)
   ? `<div class="reel" id="stage" style="background:#0B0812;background-image:linear-gradient(rgba(196,181,253,.06) 2px,transparent 2px),linear-gradient(90deg,rgba(196,181,253,.06) 2px,transparent 2px);background-size:72px 72px">${HOOKS[key]}</div>`
   : `<div class="reel" id="stage">${ghosts([[60, 120, 90, -8], [930, 140, 80, 6], [60, 1700, 90, 10], [920, 1720, 100, -6]])}
   ${reelPath('M-20 1800 C160 1750 300 1870 520 1820 S860 1740 1100 1790')}${HOOKS[key] || HOOKS.erreurs}</div>`;
@@ -1052,7 +1090,7 @@ const pops = [...document.querySelectorAll('.pop, [data-pop]')].map((el) => [el,
 const gs = [...document.querySelectorAll('.ghost')];
 // Everything but the background (ghost outlines, dashed path) and the seasonal
 // icons, which sit where the video has them, fades out on the handover.
-const fades = [...document.getElementById('stage').children].filter((el) => !el.classList.contains('ghost') && el.tagName !== 'svg');
+const fades = [...document.getElementById('stage').children].filter((el) => !el.classList.contains('ghost') && !el.classList.contains('fond') && el.tagName !== 'svg');
 window.render = (t) => {
   // A punch-in: every element starts slightly larger and settles; nothing appears from nothing.
   const p = out3(t / 1.2), q = clamp((t - HOOK) / .4), lift = q * q * (3 - 2 * q);

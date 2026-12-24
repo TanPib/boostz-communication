@@ -9,7 +9,7 @@ window.PUB = '2026-12-25';
 // saw five directions (directions-joyeux-noel.html) and chose « 1 et 4 »: this Reel merges
 // direction 1 « Le sapin de cartes » (one real card per game falls into place, bottom row first,
 // the eight make a tree, a star lights up last) and direction 4 « La veillée » (a cosy table seen
-// from above, AI-generated and credited on screen, the real app on a phone).
+// from above, the real app on a phone; no AI mention since TanPib's « plus de mention IA » of 24/12/2026).
 //   0.7-5.6   the 8 cards drop onto the table one by one (bottom row, middle row, top card): each
 //             comes down from slightly above the camera, shrinks onto the wood and settles with
 //             zero speed at the end (no bounce), its shadow tightening as it lands
@@ -94,8 +94,8 @@ const fitPhone = () => { const im = $('phimg'); if (!im.naturalWidth) return;
   $('phscr').style.width = w + 'px'; $('ph').style.left = (PH_RIGHT - w - 2 * BZ - 8) + 'px'; };
 const SRCST = 'font-family:Exo;font-size:22px;line-height:1.4;color:rgba(255,255,255,.9);text-shadow:0 2px 8px #000,0 0 3px #000';
 const credit1 = `<div id="cr1" class="abs" style="left:0;top:1510px;width:1080px;height:156px;background:linear-gradient(180deg,rgba(11,8,18,0),rgba(11,8,18,.66) 32%,rgba(11,8,18,.66) 68%,rgba(11,8,18,0));z-index:25;opacity:0">
-  <div style="position:absolute;left:60px;right:60px;top:46px;text-align:center;${SRCST}">Cartes&nbsp;: TCGdex (Pokémon, FR), YGOPRODeck, TCGplayer, Ravensburger (Lorcana, FR), Scryfall, swu-db.com, Total Cards, warcraft.wiki.gg · Table&nbsp;: illustration générée par IA</div></div>`;
-const credit2 = `<div id="cr2" class="abs" style="left:64px;top:1352px;width:520px;text-align:left;z-index:31;opacity:0;${SRCST}">Vidéo réelle de l’appli BoostZ (bêta)<br>Table&nbsp;: illustration générée par IA</div>`;
+  <div style="position:absolute;left:60px;right:60px;top:46px;text-align:center;${SRCST}">Cartes&nbsp;: TCGdex (Pokémon, FR), YGOPRODeck, TCGplayer, Ravensburger (Lorcana, FR), Scryfall, swu-db.com, Total Cards, warcraft.wiki.gg</div></div>`;
+const credit2 = `<div id="cr2" class="abs" style="left:64px;top:1352px;width:520px;text-align:left;z-index:31;opacity:0;${SRCST}">Vidéo réelle de l’appli BoostZ (bêta)</div>`;
 const veil = `<div id="veil" class="abs" style="left:0;top:820px;width:1080px;height:1100px;background:linear-gradient(180deg,rgba(11,8,18,0),rgba(11,8,18,.86) 20%,rgba(11,8,18,.93));z-index:40;opacity:0"></div>`;
 const GRADTXT = 'background:linear-gradient(90deg,#FF4FA0,#8B3DFF,#3AA9FF);-webkit-background-clip:text;background-clip:text;color:transparent';
 const endTitle = `<div id="e1" class="abs h" style="left:0;top:990px;width:1080px;text-align:center;font-size:68px;z-index:41;opacity:0"><span style="${WARM}">BoostZ arrive bientôt&nbsp;!</span></div>`;

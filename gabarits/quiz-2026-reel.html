@@ -1,126 +1,176 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><title>BoostZ quiz 2026</title>
 <link rel="stylesheet" href="fonts/local.css">
-<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="propals2.js"></script>
 </head><body><script>
+// « Le quiz de l'année » (type 37), the year 2026, thu. 31/12/2026 18:00, id 2026-12-31-2.
+// Rebuilt on 24/12/2026 in direction 3 « Sur le tapis » of propals2-quiz-2026.html, chosen by
+// TanPib that day after he rejected the sticker version (« le look dégueulasse et peu travaillé »)
+// and two rounds of directions: the real cards in sleeves on a playmat seen from above (a generated
+// image, no longer credited on screen since TanPib's « plus de mention IA » of 24/12), text on soft shadows, never on a paper block. The camera moves
+// forward slowly over the whole Reel (the mat zooms 1 -> 1.06), each question's card back slides
+// onto the mat, then slides away while the real card drops onto it (data-deal / data-drop below).
+// The helpers (photoCard, bleed, box, tick, reel2) come from propals2.js, so the look is the
+// sheet's own. The hook is accroche.html#quiz-2026-tapis, on the same mat.
+//
+// The five questions, re-checked on 24/12/2026 (WebSearch):
+//  1. One Piece: from 01/04/2026, Standard Regulation only permits cards with Block Icon 2 or
+//     higher, Block 1 moves to Extra Regulation (Bandai, en.onepiece-cardgame.com/topics/025.php
+//     and the block icon pages); the game's first rotation (SNKRDUNK). Card: Bartolomeo OP01-019,
+//     block icon 1 printed bottom right (TCGplayer scan). No claim on that card's own legality.
+//     The wrong answers are blocks 2 and 3, both Standard (OP09 and OP10 carry block icon 3 on the
+//     official card list); « les cartes promo » and « les manga rares » were dropped at the control of
+//     24/12: block-1 promos and manga rares did leave, so they were half true.
+//  2. Pokémon (NEW on 24/12, replaces Star Wars × Magic, which repeated the post of 17/12):
+//     30th Celebration came out on 16/09/2026 worldwide at the same time, Japan included, a first
+//     for the game (The Pokémon Company International media alert of 01/06/2026, press.pokemon.com;
+//     Bulbagarden « worldwide simultaneous release on September 16th »; VGC). The wrong answers are
+//     plainly false: a booster holds five foil cards, a foil basic Energy and a code card
+//     (TCGplayer « 30th Celebration Quick Facts », The Pokémon Company). Card: Pikachu 047/128 of
+//     the set (TCGdex).
+//  3. Star Wars Unlimited: in Homeworlds / Mondes Natals (09/10/2026) the Grand Moff Tarkin leader
+//     of its Spotlight deck deploys as The Death Star, Icon of Tyranny (HMW 004)
+//     (starwarsunlimited.com « Defend and Destroy », ICv2; the subtitle is printed on the card,
+//     api.swu-db.com scan). The question names Tarkin, so his leader card (TCGplayer scan) is on
+//     the mat while it runs.
+//  4. Yu-Gi-Oh!: Magnificent Maestros (12/11/2026 in Europe): its Grand Master Rares are numbered
+//     001 to 100, with a separate run of 100 distributed from Europe, an « E » after the number
+//     (Konami's product page, yugioh-card.com/en/products/mams; ICv2). The question asks « numérotées de 001 à combien ? »
+//     (control of 24/12: « tirée à combien d'exemplaires » was ambiguous, 200 copies exist in all). Image: the product, Konami.
+//  5. Lorcana: Hyperia City, out on 23/10/2026, is chapter 14 (Ravensburger, Wargamer, Gameblog);
+//     the First Chapter came out in August 2023. Card: Mulan, Martial Arts Master, enchantée
+//     234/204 (TCGplayer scan).
+// Nothing gives an answer away before its reveal: the game's own BoostZ card back (or Tarkin) while
+// a question runs; the real image, the explanation and the source line come with the answer.
+// The opening cards answer nothing: Smaug le magnifique (Le Hobbit, Magic, 14/08/2026, French
+// print, Scryfall), Dedenne 093/088 (Équilibre Parfait, 27/03/2026, French print, TCGdex; it replaced
+// the Pikachu 047/128 at the control of 24/12, which is answer 2's card), Chewbacca HMW 009 (Mondes
+// Natals, api.swu-db.com). Each question in its game's colour (GAMES); yellow only for the eight together.
+// No launch date: closing() says « bientôt » and « Abonne-toi pour ne rien manquer ».
+// Timing (TanPib asked twice for slower animations): about 3.5 s to answer once the answers are
+// up (3-2-1 from +2.2), the reveal at +4.7, held about 2.8 s.
 window.PUB = '2026-12-31';
-// « Le quiz TCG » (type 37), the year 2026, thu. 31/12/2026 18:00, copied from
-// quiz-8-tcg-reel.html (13/05/2027): five questions on the year's rules,
-// crossovers and releases, five games (the intro shows all eight), each in its
-// game's colour (the frame stays yellow, several games).
-// Nothing gives an answer away before its reveal: every question shows the
-// game's own BoostZ card back while it runs, and the real image only at the
-// reveal (the Mulan card prints its chapter, « EN • 14 »; the Death Star card
-// is the answer; the Bartolomeo prints its block icon 1). Each source line
-// appears with its reveal, never before.
-// Facts, checked on 23/12/2026 (WebSearch; most of them were already sourced
-// and controlled in our own posts of the year):
-//  1. One Piece, rules (replaced the Pikachu Illustrator record by the control
-//     of 23/12/2026: that record is the subject of « 2026, l'année des records »
-//     the day before): from 01/04/2026, Standard Regulation only permits cards
-//     with Block Icon 2 or higher; Extra Regulation, new that day, takes them all
-//     (Bandai, en.onepiece-cardgame.com/topics/025.php). The first rotation of
-//     the game (SNKRDUNK, 17/03/2025: « rotation to be introduced to tournament
-//     play from April 2026 »). Card: Bartolomeo OP01-019, block icon 1 printed
-//     bottom right (TCGplayer scan, 600 x 838); no claim on that card's own
-//     legality (some Block 1 cards are exempt through reprints).
-//  2. Magic, crossovers: Wizards and Lucasfilm announced Star Wars for Magic on
-//     08/12/2026, first set in 2027 (magic.wizards.com, starwars.com, ICv2
-//     64057); The Hobbit came out on 14/08/2026 (magic.wizards.com « Collecting
-//     The Hobbit »), Star Trek on 13/11/2026 (WPN « Star Trek dates and
-//     details », ICv2). Image: the announcement's official key art (attached by
-//     TanPib in the calendar on 17/12/2026, used by annonce-magic-star-wars.html).
-//  3. Star Wars Unlimited: Homeworlds / Mondes Natals, out on 09/10/2026; the
-//     Grand Moff Tarkin leader of its Spotlight deck flips into The Death Star,
-//     Icon of Tyranny (HMW 004) (starwarsunlimited.com, ICv2; card image from
-//     api.swu-db.com, as in sortie-mondes-natals.html).
-//  4. Yu-Gi-Oh!: Magnificent Maestros (12/11/2026 in Europe): its 18 Grand
-//     Master Rares are serial-numbered 001 to 100, with a separate run of 100
-//     for the copies distributed from Europe, marked « E » (ICv2 63062,
-//     Konami's product listing). Image: the product, Konami.
-//  5. Lorcana: Hyperia City is chapter 14, out on 23/10/2026 (Ravensburger via
-//     Wargamer's set guide, cardcosmos, Gameblog, play-in « chapitre 14 »); the
-//     First Chapter came out in August 2023. Card: Mulan, Martial Arts Master,
-//     enchantée 234/204 (TCGplayer scan).
-// None of these images is in a post of the three weeks around 31/12 (the
-// Bartolomeo is not one of the OP-01 cards of « Les raretés One Piece », 12/01).
-const GAME = 'all', EPISODE = 'Spécial 2026', C = SUN;
-const SOURCE_TAIL = ' Réponses vérifiées le&nbsp;23/12/2026.';
-const seen = (t) => t.replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, ' ').length;
-// [game, question, [three answers], index of the right one, full answer,
-//  image, image kind ('card' shown from the start, 'reveal' a card shown at
-//  the reveal, 'wide' a landscape image shown at the reveal, w/h), source]
+const TAIL = ' Réponses vérifiées le&nbsp;24/12/2026.';
+// [game, question, [answers], right, full answer, image, w, h, source, image on the mat while the question runs]
 const Q = [
   ['onepiece', 'Avril 2026&nbsp;: pour la première fois, des cartes One Piece quittent le format Standard. Lesquelles&nbsp;?',
-    ['Les cartes promo', 'Celles du bloc 1', 'Les manga rares'], 1,
-    'Celles qui portent l’icône de bloc&nbsp;1, en bas à droite (ici, une carte d’OP-01)&nbsp;: depuis le 01/04, le Standard n’accepte que le bloc&nbsp;2 et&nbsp;plus.',
-    'assets/rop1-c-bartolomeo-019.jpg', 'reveal', 480, 670,
-    'Source&nbsp;: Bandai (en.onepiece-cardgame.com, règles de la saison au 01/04/2026, icônes de bloc), SNKRDUNK. Carte&nbsp;: Bartolomeo OP01-019 (TCGplayer). © Eiichiro Oda / Shueisha, Toei Animation.'],
-  ['magic', 'Laquelle de ces sagas n’a PAS eu son set Magic en&nbsp;2026&nbsp;?',
-    ['Le Hobbit', 'Star Wars', 'Star Trek'], 1,
-    'Star Wars&nbsp;: annoncé le 08/12, premier set en 2027. Le Hobbit (14/08) et Star&nbsp;Trek (13/11) sont sortis en&nbsp;2026.',
-    'assets/msw-annonce-officielle.jpg', 'wide', 900, 422,
-    'Sources&nbsp;: magic.wizards.com (annonce du 08/12/2026, fiches Le Hobbit et Star Trek), starwars.com, ICv2. Visuel officiel de l’annonce&nbsp;: © &amp; ™ Lucasfilm Ltd., Wizards of the Coast.'],
+    ['Celles du bloc&nbsp;3', 'Celles du bloc&nbsp;1', 'Celles du bloc&nbsp;2'], 1,
+    'Celles à l’icône de bloc&nbsp;1, en bas à droite&nbsp;: depuis le 01/04, le Standard n’accepte que le bloc&nbsp;2 et&nbsp;plus, sauf quelques réimpressions.',
+    'assets/rop1-c-bartolomeo-019.jpg', 600, 838,
+    'Sources&nbsp;: Bandai (en.onepiece-cardgame.com, règles de la saison au 01/04/2026), SNKRDUNK. Carte&nbsp;: Bartolomeo OP01-019 (TCGplayer). © Eiichiro Oda / Shueisha, Toei Animation.'],
+  ['pokemon', 'Le 16/09/2026, Pokémon fête ses 30 ans avec le set 30th&nbsp;Celebration. Quelle grande première&nbsp;?',
+    ['Des boosters de 30&nbsp;cartes', 'Un même jour partout, Japon&nbsp;compris', 'Une seule carte par&nbsp;booster'], 1,
+    'Pour la première fois, un set du JCC Pokémon sort le même jour dans le monde entier, Japon compris. Ici, son Pikachu 047/128.',
+    'assets/carte-pikachu-30th-047-me.png', 600, 825,
+    'Sources&nbsp;: The Pokémon Company (press.pokemon.com, 01/06/2026), Bulbagarden, VGC&nbsp;; boosters&nbsp;: TCGplayer. Carte&nbsp;: Pikachu 047/128 (TCGdex). © Pokémon / Nintendo / Creatures / GAME FREAK.'],
   ['starwarsunlimited', 'Dans Mondes Natals (09/10/2026), le leader Tarkin se retourne en&nbsp;quoi&nbsp;?',
     ['Un Destroyer stellaire', 'Dark Vador', 'L’Étoile Noire'], 2,
-    'En Étoile Noire, «&nbsp;Icon of Tyranny&nbsp;»&nbsp;: c’est la face déployée de son&nbsp;leader.',
-    'assets/carte-etoile-noire-hmw-004.png', 'reveal', 480, 670,
-    'Sources&nbsp;: starwarsunlimited.com, ICv2. Carte&nbsp;: api.swu-db.com (HMW 004). © &amp; ™ Lucasfilm Ltd.'],
-  ['yugioh', 'Magnificent Maestros (novembre 2026)&nbsp;: une Grand Master Rare est tirée à combien d’exemplaires numérotés&nbsp;?',
-    ['100', '500', '1 000'], 0,
-    '100, numérotés de 001 à 100&nbsp;; et 100 autres pour l’Europe, avec un «&nbsp;E&nbsp;» après le&nbsp;numéro.',
-    'assets/sortie-magnificent-maestros.webp', 'wide', 560, 640,
+    'En Étoile Noire (The Death Star, «&nbsp;Icon of Tyranny&nbsp;», sur la carte anglaise)&nbsp;: c’est la face déployée de son&nbsp;leader.',
+    'assets/carte-etoile-noire-hmw-004.png', 716, 1000,
+    'Sources&nbsp;: starwarsunlimited.com, ICv2. Cartes&nbsp;: api.swu-db.com (HMW 004), TCGplayer (Tarkin). © &amp; ™ Lucasfilm Ltd.',
+    ['assets/mur-hmw-tarkin.jpg', 1000, 716]],
+  ['yugioh', 'Magnificent Maestros (novembre 2026)&nbsp;: ses Grand Master Rares sont numérotées de 001 à&nbsp;combien&nbsp;?',
+    ['100', '500', '1&nbsp;000'], 0,
+    'De 001 à 100&nbsp;; et 100 autres, distribuées depuis l’Europe, portent un «&nbsp;E&nbsp;» après le&nbsp;numéro.',
+    'assets/magnificent-maestros-recadre.jpg', 500, 738,
     'Sources&nbsp;: Konami (fiche du produit), ICv2. Image du produit&nbsp;: Konami.'],
   ['lorcana', 'Hyperia City, sorti le 23/10/2026, c’est le combientième chapitre de&nbsp;Lorcana&nbsp;?',
     ['Le 10<sup>e</sup>', 'Le 12<sup>e</sup>', 'Le 14<sup>e</sup>'], 2,
-    'Le 14<sup>e</sup>, trois ans après le Premier Chapitre (2023). Ici, Mulan, en&nbsp;enchantée.',
-    'assets/carte-hyperia-234-mulan.jpg', 'reveal', 480, 670,
+    'Le 14<sup>e</sup>, trois ans après le Premier Chapitre (2023). Ici, sa Mulan enchantée&nbsp;234/204.',
+    'assets/carte-hyperia-234-mulan.jpg', 715, 1000,
     'Sources&nbsp;: Ravensburger, Wargamer, Gameblog. Carte&nbsp;: Mulan, Martial Arts Master 234/204 (TCGplayer). © Disney, édité par Ravensburger.'],
 ];
-// Timing (slow enough to read, asked twice): 2.6 s of title, then QD s a
-// question: question and answers by +1.0, 3-2-1 from +1.7 (0.8 s each),
-// the answer at +4.2, the next question at +QD. Longer questions than in the
-// rules quiz: QD 7.2 instead of 6.6.
-const S0 = 2.6, QD = 7.2, END = S0 + Q.length * QD;
-const CW = 480, CH = 670, CX = 540 - CW / 2, CY = 420;
-const OY = CY + CH + 40, OH = 104, OG = 22;
-const quiz = ([game, text, answers, right, full, img, kind, iw, ih, source], k) => {
-  const s = S0 + k * QD, o = s + QD - .45, rev = s + 4.2, GC = GAMES[game][1];
-  const r = k % 2 ? 2 : -2;
-  // The image: from the start ('card'), or the game's card back that gives way to it at the reveal.
-  let media;
-  if (kind === 'card') media = card(img, 540 - iw / 2, CY + (CH - ih) / 2, iw, r, 3, { h: ih, attrs: A(s + .15, o, r) });
-  else {
-    const shown = kind === 'wide'
-      ? `<div class="abs" ${A(rev, o, r)} style="left:${540 - iw / 2}px;top:${CY + (CH - ih) / 2}px;width:${iw}px;height:${ih}px;border:8px solid ${INK};border-radius:28px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};z-index:3;background:${img.endsWith('webp') ? '#FFFFFF' : '#000'}"><img src="${img}" style="width:100%;height:100%;display:block;object-fit:cover"></div>`
-      : card(img, CX, CY, CW, r, 3, { h: CH, attrs: A(rev, o, r) });
-    media = back(game, CX + 1, CY + 1, CW - 2, r, 2, A(s + .15, rev, r)) + shown;
-  }
-  return `<div class="abs" style="left:70px;top:150px;display:flex;align-items:center;gap:18px" ${A(s, o, 0, 'fade')}>${emblemDisc(game, 52)}<span class="lab" style="font-size:28px;color:${GC}">QUESTION ${k + 1}/5 · ${GAMES[game][0]}</span></div>
-  <div class="abs h" style="left:70px;top:222px;width:940px;font-size:${seen(text) > 95 ? 46 : seen(text) > 70 ? 50 : 54}px;line-height:1.1" ${A(s + .05, o, 0, 'rise')}>${text}</div>
-  ${media}
-  ${answers.map((a, j) => {
-    const y = OY + j * (OH + OG), ok = j === right;
-    const box = (ink, letter) => `<div style="display:flex;align-items:center;gap:26px;height:100%;padding:0 34px"><span class="h" style="font-size:46px;color:${letter}">${'ABC'[j]}</span><span class="ui" style="font-size:40px;color:${ink}">${a}</span></div>`;
-    return st(110, y, 860, OH, box(INK, GC), { r: 0, z: 4, attrs: A(s + .5 + j * .15, ok ? rev + .3 : o, 0, 'rise') })
-      + (ok ? st(110, y, 860, OH, box(DARK, DARK), { fill: GC, r: -1, z: 5, attrs: A(rev, o, -1) })
-        : `<div class="abs" style="left:100px;top:${y - 10}px;width:890px;height:${OH + 20}px;border-radius:40px;background:rgba(11,8,18,.66);z-index:6" ${A(rev + .1, o, 0, 'fade')}></div>`);
-  }).join('')}
-  <div class="abs ui" style="left:90px;top:${OY + 3 * (OH + OG) + 6}px;width:900px;text-align:center;font-size:30px;line-height:1.3;color:${INK}" ${A(rev + .3, o, 0, 'rise')}>${full}</div>
-  <div class="abs src" style="left:70px;right:70px;bottom:150px;text-align:center;font-size:23px;color:rgba(255,255,255,.5)" ${A(rev + .4, o, 0, 'fade')}>${source}${SOURCE_TAIL}</div>
-  ${[3, 2, 1].map((n, i) => `<div class="abs" style="left:${CX + CW - 90}px;top:${CY + 30}px;z-index:8" ${A(s + 1.7 + i * .8, s + 2.45 + i * .8, 0)}><div style="width:170px;height:170px;border-radius:50%;background:${GC};border:7px solid ${INK};box-shadow:12px 12px 0 ${SHADOW};display:flex;align-items:center;justify-content:center"><span class="h" style="font-size:104px;color:${DARK}">${n}</span></div></div>`).join('')}`;
+const OPEN = [['assets/fcl-smaug-hobbit-110-fr.jpg', 672, 936], ['assets/lxp-dedenne-me03-093.png', 600, 825], ['assets/carte-chewbacca-hmw-009.png', 716, 1000]];
+const OPEN_SRC = 'Cartes&nbsp;: Smaug le magnifique (Scryfall), Dedenne 093/088 (TCGdex), Chewbacca HMW&nbsp;009 (api.swu-db.com).';
+const S0 = 3.0, QD = 8.0, END = S0 + Q.length * QD, TOT = END + 5.0;
+const TQ = (k) => { const s = S0 + k * QD; return { s, o: s + QD - .45, rev: s + 4.7 }; };
+window.KEY = [1.4, ...Q.map((_, k) => +(TQ(k).s + 3.0).toFixed(2)), ...Q.map((_, k) => +(TQ(k).rev + 1.6).toFixed(2)), +(END + 3.8).toFixed(2)];
+const fitSize = (iw, ih, W, H) => { const r = Math.min(W / iw, H / ih); return [Math.round(iw * r), Math.round(ih * r)]; };
+const seen = (t) => t.replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, ' ').length;
+const SRCCSS = (c) => `font-family:Exo;font-size:23px;line-height:1.35;color:${c};text-align:center`;
+
+const MAT = 'assets/quiz-tapis-fond-ia.jpg';
+const layer = (attrs, html, z = 8) => `<div class="abs" style="left:0;top:0;width:1080px;height:1920px;z-index:${z}" ${attrs}>${html}</div>`;
+// A card back (or the question's own card) dealt onto the mat: it slides in from the right at t0,
+// and slides away to the left at t1 (when the real card drops), or fades at t1 if it stays.
+const DEAL = (t0, t1, away = 1) => `data-deal="${t0},${t1},${away}"`;
+// A real card dropped onto the mat at t0: it falls from above (larger, its shadow wide and soft),
+// lands, settles, and leaves with the scene at t1.
+const DROP = (t0, t1) => `data-drop="${t0},${t1}"`;
+
+// The scrims and the wordmark stay for the whole Reel (one layer, never faded):
+// per-scene copies left the bare, brighter mat for 0.3 s at every change of scene
+// (contrôle qualité, 24/12/2026). No AI mention on screen (TanPib, 24/12/2026: « plus de mention IA »). The scrims' extent eases from one scene's layout to the next.
+const CHROME = `<div class="abs" id="scrT" style="left:0;top:0;width:1080px;height:700px;background:linear-gradient(rgba(0,0,0,.8),rgba(0,0,0,.56) 60%,rgba(0,0,0,0));z-index:8"></div>
+  <div class="abs" id="scrB" style="left:0;top:1250px;width:1080px;height:670px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.645) 28%,rgba(0,0,0,.86));z-index:8"></div>
+  ${box(60, 70, 400, wordmark(54), 'z-index:10')}`;
+// [time, top scrim height, bottom scrim top]: the intro (= the hook's layout), the questions, the end.
+const SCR = [[S0 - .45, 700, 1250], [S0 + .05, 620, 1150], [END - .45, 620, 1150], [END + .05, 640, 1180]];
+
+// The three opening cards are on the mat from the first frame, where the hook left them
+// (accroche.html#quiz-2026-tapis keeps them, with the scrims, the wordmark and both credit lines,
+// through the dissolve): no card vanishes and drops again. Dedenne 093/088 (Équilibre Parfait,
+// 27/03/2026, French print, TCGdex) replaces the Pikachu 047/128, which is answer 2's card.
+const intro = () => `${box(60, 175, 960, '<div class="h" style="font-size:100px;color:#fff;line-height:1">5 questions,<br>3 secondes chacune</div>', 'z-index:10', A(.25, S0 - .45, 0, 'rise'))}
+  ${box(60, 400, 960, '<div class="ui" style="font-size:46px;color:#fff;line-height:1.2">Puis la vraie carte tombe sur le tapis.</div>', 'z-index:10', A(.55, S0 - .45, 0, 'rise'))}
+  ${photoCard(OPEN[0][0], 100, 640, 380, 529, -9, A(-1, S0 - .45, 0, 'fade'), { sleeve: true })}${photoCard(OPEN[2][0], 600, 600, 380, 531, 8, A(-1, S0 - .45, 0, 'fade'), { sleeve: true })}${photoCard(OPEN[1][0], 330, 960, 400, 550, -2, A(-1, S0 - .45, 0, 'fade'), { sleeve: true, z: 7 })}
+  ${box(60, 1790, 960, OPEN_SRC, SRCCSS('rgba(255,255,255,.7)') + ';z-index:10', A(-1, S0 - .45, 0, 'fade'))}`;
+
+const question = ([g, text, ans, right, full, img, iw, ih, srcT, pre], k) => {
+  const { s, o, rev } = TQ(k), GC = GAMES[g][1], [cw, ch] = pre ? fitSize(iw, ih, 420, 600) : fitSize(iw, ih, 520, 620);
+  const cx = pre ? 590 : 540 - cw / 2, cy = pre ? 540 : 520, rot = k % 2 ? 4 : -4;
+  return `${box(700, 82, 320, `<div class="ui" style="text-align:right;font-size:40px;color:#fff">${k + 1}/5</div>`, '', A(s, o, 0, 'fade'))}
+  ${box(60, 160, 960, `<span class="lab" style="font-size:34px;letter-spacing:5px;color:${GC}">QUESTION ${k + 1} · ${GAMES[g][0]}</span>`, '', A(s, o, 0, 'fade'))}
+  ${box(60, 215, 960, `<div class="h" style="font-size:${text.length > 110 ? 58 : 64}px;line-height:1.08;color:#fff">${text}</div>`, '', A(s + .05, o, 0, 'rise'))}
+  ${pre ? photoCard(pre[0], 40, 600, 540, 387, -7, DEAL(s + .25, o, 0), { sleeve: true, z: 5 }) : photoCard(`assets/dos-${g}.svg`, 110, 560, 440, 616, rot, DEAL(s + .25, rev), { sleeve: true, glare: false })}
+  ${photoCard(img, cx, cy, cw, ch, pre ? 6 : rot, DROP(rev, o), { sleeve: true, z: 7, bg: '#111' })}
+  ${[3, 2, 1].map((n, i) => box(600, pre ? 610 : 680, 440, `<div class="h" style="text-align:center;font-size:320px;line-height:1;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.6)">${n}</div>`, 'z-index:12', A(s + 2.2 + i * .8, s + 2.95 + i * .8, 0))).join('')}
+  ${ans.map((a, j) => { const y = 1250 + j * 98, ok = j === right, fs = seen(a) > 30 ? 40 : seen(a) > 24 ? 44 : 48;
+    return box(60, y, 960, `<div style="display:flex;align-items:center;gap:24px;height:86px;padding:0 24px"><span class="h" style="font-size:50px;color:${GC}">${'ABC'[j]}</span><span class="ui" style="font-size:${fs}px;color:#fff">${a}</span></div>`, '', A(s + .5 + j * .15, rev + (ok ? 0 : .1), 0, 'rise'))
+      + (ok ? box(60, y, 960, `<div style="display:flex;align-items:center;gap:24px;height:86px;padding:0 24px;background:${GC};border-radius:14px"><span class="h" style="font-size:50px;color:${INKD}">${'ABC'[j]}</span><span class="ui" style="font-size:${fs}px;color:${INKD};flex:1;white-space:nowrap">${a}</span>${tick(54)}</div>`, 'z-index:11', A(rev, o, 0, 'fade'))
+        : box(60, y, 960, `<div style="display:flex;align-items:center;gap:24px;height:86px;padding:0 24px;opacity:.4"><span class="h" style="font-size:50px;color:#fff">${'ABC'[j]}</span><span class="ui" style="font-size:${fs}px;color:#fff;text-decoration:line-through;text-decoration-thickness:4px">${a}</span></div>`, 'z-index:11', A(rev + .4, o, 0, 'fade'))); }).join('')}
+  ${box(60, 1560, 960, `<div class="ui" style="font-size:40px;line-height:1.25;color:#fff">${full}</div>`, '', A(rev + .3, o, 0, 'rise'))}
+  ${box(60, 1745, 960, srcT + TAIL, SRCCSS('rgba(255,255,255,.75)'), A(rev + .4, o, 0, 'fade'))}`;
 };
-// The ghosts drift right 5 px/s: they leave at END, before the end screen.
-reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[70, 760, 70, -8], [945, 900, 64, 7]])}</div>${head('LE QUIZ TCG', GAME, EPISODE)}
-  <div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(0, S0 - .1, 0, 'fade')}>
-    <div class="abs h" style="left:0;top:450px;width:1080px;text-align:center;font-size:120px">Le quiz<br><span style="color:${C}">de l’année 2026</span></div>
-    <div class="abs ui" style="left:0;top:740px;width:1080px;text-align:center;font-size:46px;color:${INK}">Règles, crossovers, sorties&nbsp;: 5&nbsp;questions.</div>
-    <div class="abs" style="left:0;top:860px;width:1080px;display:flex;flex-wrap:wrap;justify-content:center;gap:26px;padding:0 150px">${ALL8.map((g) => emblemDisc(g, 150)).join('')}</div>
-  </div>
-  ${Q.map(quiz).join('')}
-  <div class="abs h" style="left:0;top:500px;width:1080px;text-align:center;font-size:110px" ${A(END + .1, null, 0, 'rise')}>Ton score<br><span style="color:${C}">sur 5 ?</span></div>
-  <div class="abs ui" style="left:0;top:800px;width:1080px;text-align:center;font-size:44px;color:${VSOFT}" ${A(END + .6, null, 0, 'rise')}>Dis-le en commentaire</div>
-  <div class="abs ui mut" style="left:0;top:880px;width:1080px;text-align:center;font-size:36px" ${A(END + .9, null, 0, 'rise')}>Et bonne année 2027&nbsp;!</div>
-  <div ${A(END + 1.3, null, 0, 'fade')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(1100)}</div>
-  ${reelPath('M-20 1830 C160 1780 300 1890 520 1840 S860 1760 1100 1820')}`, END + 4.5);
+
+// The end: the four real answer cards dropped in a fan, the score call, then the closing.
+// One discreet seasonal sparkle, top right, clear of the text.
+const end = () => `${[[Q[0][5], 100, 650, -10], [Q[2][5], 280, 605, -4], [Q[1][5], 460, 615, 5], [Q[4][5], 640, 660, 10]].map(([im, x, y, r], i) => photoCard(im, x, y, 300, 418, r, DROP(END + .1 + i * .2, null), { sleeve: true, z: 5 + i })).join('')}
+  ${box(60, 150, 960, `<div class="h" style="font-size:118px;line-height:1;color:#fff">Ton score<br><span style="color:${SUN}">sur 5&nbsp;?</span></div><div class="ui" style="margin-top:26px;font-size:46px;color:#fff;line-height:1.25">Dis-le en commentaire.<br>Et bonne année 2027&nbsp;!</div>`, '', A(END + 1.0, null, 0, 'rise'))}
+  ${layer(A(END + 1.3, null, 0, 'fade'), deco([['etincelle', 840, 180, 120, 8]]), 9)}
+  ${layer(A(END + 1.8, null, 0, 'rise'), closing(1320, 120), 10)}`;
+
+reel2(`${bleed(MAT, '', '', `0,${TOT},1,1.06`)}${CHROME}${intro()}${Q.map(question).join('')}${end()}`, TOT);
+document.head.insertAdjacentHTML('beforeend', '<style>.reel{background:#2B2B2E}</style>');
+
+// The two card moves of the direction, on top of reel()'s entrances.
+{
+  const deals = [...document.querySelectorAll('[data-deal]')].map((el) => [el, ...el.dataset.deal.split(',').map(Number)]);
+  const drops = [...document.querySelectorAll('[data-drop]')].map((el) => { const [a, b] = el.dataset.drop.split(','); return [el, el.firstElementChild, +a, b === 'null' ? Infinity : +b]; });
+  const ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+  const base = window.render;
+  window.render = (t) => {
+    base(t);
+    const scrT = document.getElementById('scrT'), scrB = document.getElementById('scrB');
+    let i = 0; while (i < SCR.length - 1 && t >= SCR[i + 1][0]) i++;
+    const [ta, ha, ya] = SCR[i], [tb, hb, yb] = SCR[Math.min(i + 1, SCR.length - 1)];
+    const u = t <= ta ? 0 : tb > ta ? ease((t - ta) / (tb - ta)) : 1;
+    scrT.style.height = (ha + (hb - ha) * u) + 'px';
+    const y = ya + (yb - ya) * u; scrB.style.top = y + 'px'; scrB.style.height = (1920 - y) + 'px';
+    for (const [el, t0, t1, away] of deals) {
+      const p = out3((t - t0) / .6), q = ease((t - t1) / .5);
+      const x = 760 * (1 - p) - (away ? 1000 * q : 0), r = 14 * (1 - p) - (away ? 10 * q : 0);
+      el.style.opacity = t < t0 ? 0 : away ? 1 : 1 - out3((t - t1) / .35);
+      el.style.transform = `translate(${x}px, ${-40 * (1 - p)}px) rotate(${r}deg)`;
+    }
+    for (const [el, inner, t0, t1] of drops) {
+      const p = clamp((t - t0) / .42), f = p * p, h = 1 - f, settle = clamp((t - t0 - .42) / .25);
+      const lv = out3((t - t1) / .35);
+      el.style.opacity = clamp(p / .25) * (1 - lv);
+      el.style.transform = `translateY(${-34 * h - 30 * lv}px) scale(${1.16 - .16 * f - .015 * Math.sin(Math.PI * settle)})`;
+      inner.style.boxShadow = `0 ${34 + 90 * h}px ${46 + 110 * h}px rgba(0,0,0,${(.42 - .2 * h).toFixed(3)}),0 ${6 + 30 * h}px ${12 + 40 * h}px rgba(0,0,0,${(.35 - .25 * h).toFixed(3)})`;
+    }
+  };
+  window.render(0);
+}
 </script></body></html>
