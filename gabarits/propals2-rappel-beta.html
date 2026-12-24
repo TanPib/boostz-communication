@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ rappel bêta, 5 directions (2e série)</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="propals2.js"></script>
+</head><body><script>
+// SECOND ROUND OF DIRECTIONS (24/12/2026) for the beta reminder « Annonce » (type 11), sun. 10/01/2027
+// 10:00, replacing rappel-beta-janvier-reel.html after TanPib rejected it, then the five directions of
+// directions-rappel-beta.html (boarding pass, invitation, AI lab, beta booster, two drawn phones:
+// « aucun ne convient »). What those shared and this round breaks: the dark violet night, a centred
+// white title over small objects, lots of small text, a still metaphor. Five short-video languages:
+//   d1 POV                  outlined platform captions over a real-looking desk at night (AI image),
+//                           caption boxes, one idea per frame (key frame: the Android steps)
+//   d2 Typo géante          the name in the brand gradient on black, then a flat colour per beat, two or three giant words
+//                           per frame on hard cuts (key frame: « Dès 15 ans »)
+//   d3 Android | iPhone     the screen split in two flat halves, green and lilac, the two ways in side
+//                           by side, a single account across the seam (key frame: both sets of steps)
+//   d4 Sur le bureau        light terrazzo desk seen from above (AI image), one real card of each of the
+//                           8 games lying on it, dark text on a soft light (key frame: the iPhone steps)
+//   d5 La quête             a game HUD on black: « Nouvelle quête », objectives that tick, a progress bar
+//                           in the brand gradient (key frame: the side quest, your feedback on Discord)
+// Every direction is a real Reel (window.TOTAL, window.render(t)) holding the whole message, in this
+// order: the beta is open (hook) · what you try · Android · iPhone · good to know · closing. Render
+// node rendu.mjs propals2-rappel-beta.html#d1 plans 0,11.8,27.6 (KEY below), #bandes for the sheets.
+//
+// The facts are CLAUDE.md's beta rules, nothing else: Android through Google Play's closed test (join
+// the testers' group from boostz.fr/beta, accept the invitation, install from Google Play); iPhone
+// through TestFlight (install TestFlight from the App Store, open the beta's link on boostz.fr/beta,
+// « Accepter » then « Installer »; iPhone XS, XR or later, iOS 16.4); the TestFlight link never appears;
+// one BoostZ account on both phones; from 15 years old; testers stay at least two weeks; feedback in
+// the app or on Discord, #beta-android and #beta-iphone. No app screenshot (shots/ is out of date), no
+// Apple logo, no store badge, no launch date (« bientôt »), no offer, no « note » for the pre-estimation.
+// The features named are the app's own (collection of the 8 games, card prices, price alerts, the
+// condition pre-estimation), as in rappel-beta-janvier-reel.html. The app icon is assets/icone-app.png.
+// AI images (Higgsfield, nano_banana_3, 24/12/2026, no text, no brand, no person, credited on screen):
+// assets/beta-bureau-nuit-fond-ia.jpg (d1), assets/beta-terrazzo-fond-ia.jpg (d4).
+// d4's eight cards, one per game, real scans: Pikachu Base Set 58 (TCGdex), Monkey.D.Luffy ST01-001
+// (TCGplayer), Belle 230/204 enchantée (TCGplayer), Priest of Titania (Scryfall), Gaia the Fierce
+// Knight, Vol.1 (Yugipedia), Dark Vador HMW 007 leader unit side (api.swu-db.com), Dragon Ball BT27-139
+// (TCGplayer), Onyxia raid card (warcraft.wiki.gg). To check before production: the Luffy was on the
+// Christmas tree of 25/12 (the six-week rule), swap it for another One Piece scan if d4 is chosen.
+window.PUB = '2027-01-10';
+const D = (location.hash.slice(1) || 'd1');
+const FEAT = [['Ta collection des 8&nbsp;jeux', 'pokemon'], ['La cote de tes cartes', 'onepiece'], ['Tes alertes de prix', 'magic'], ['La pré-estimation de l’état de tes cartes', 'lorcana']];
+const AND = ['Rejoins le groupe des testeurs sur boostz.fr/beta', 'Accepte l’invitation', 'Installe BoostZ depuis Google&nbsp;Play'];
+const IOS = ['Installe TestFlight depuis l’App&nbsp;Store', 'Ouvre le lien de la bêta sur boostz.fr/beta', 'Touche «&nbsp;Accepter&nbsp;», puis&nbsp;«&nbsp;Installer&nbsp;»'];
+const IOS_NOTE = 'iPhone XS, XR ou plus récent (iOS&nbsp;16.4)';
+const GOOD = ['Dès 15&nbsp;ans', 'Au moins deux semaines de&nbsp;test', 'Un seul compte BoostZ, le même sur Android et sur&nbsp;iPhone', 'Ton avis&nbsp;: dans l’appli, ou sur Discord'];
+// Segments: hook, features, Android, iPhone, good to know, closing.
+const T1 = 3.2, T2 = 7.6, T3 = 13, T4 = 18.6, END = 24.2, TOT = END + 4.8;
+const KEYS = { d1: 11.8, d2: 19.4, d3: 16, d4: 17.4, d5: 23.2 };
+const KEY = (d) => [0, KEYS[d], 27.6];
+const hook = (html) => `<div class="abs" style="left:0;top:0;width:1080px;height:1920px;z-index:3" ${A(-1, T1 - .15, 0, 'fade')}>${html}</div>`;
+const seg = (a, b, html, kind = 'fade') => `<div class="abs" style="left:0;top:0;width:1080px;height:1920px;z-index:3" ${A(a, b, 0, kind)}>${html}</div>`;
+const SRCCSS = (c) => `font-family:Exo;font-size:23px;line-height:1.35;color:${c};text-align:center`;
+const OUT = (r) => `color:#fff;text-shadow:${ring(r)}`;
+const col = (y, html, attrs = '', css = '') => `<div class="abs" ${attrs} style="left:0;top:${y}px;width:1080px;display:flex;flex-direction:column;align-items:center;z-index:10;${css}">${html}</div>`;
+const W = (txt, w, max, css = '') => `<div data-fit="${w},${max}" class="h" style="display:inline-block;white-space:nowrap;font-size:200px;line-height:.92;letter-spacing:-4px;${css}">${txt}</div>`;
+const icon = (x, y, s, rot = 0, attrs = '', shadow = '0 30px 60px rgba(0,0,0,.45)') => `<div class="abs" ${attrs} style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;z-index:9"><img src="assets/icone-app.png" style="width:100%;height:100%;border-radius:${s * .23}px;transform:rotate(${rot}deg);box-shadow:${shadow};display:block"></div>`;
+
+// ---------------------------------------------------------------- d1 POV
+const DESK = 'assets/beta-bureau-nuit-fond-ia.jpg';
+const d1top = () => box(56, 70, 400, `<div style="filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))">${wordmark(62)}</div>`);
+const d1steps = (list, c, y0) => list.map((t, i) => box(60, y0 + i * 230, 960, `<div style="display:flex;align-items:center;gap:30px"><div class="h" style="flex:none;width:120px;text-align:center;font-size:160px;color:${c};text-shadow:${ring(7)}">${i + 1}</div><div>${cap(t, 50, { lh: 1.55 })}</div></div>`)).join('');
+const D1 = {
+  css: '.reel{background:#000}',
+  base: () => bleed(DESK, 'filter:brightness(.72) saturate(1.1)', '', `0,${TOT},1.02,1.12`) + `<div class="abs" style="inset:0;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,0) 40%,rgba(0,0,0,.25));z-index:1"></div>`
+    + d1top() + box(60, 1850, 960, 'Bureau&nbsp;: illustration générée par IA', SRCCSS('rgba(255,255,255,.75)')),
+  intro: () => hook(`${box(50, 200, 980, `<div style="text-align:center;font-family:Poppins;font-weight:800;font-size:104px;line-height:1.06;${OUT(8)}">POV&nbsp;: tu testes BoostZ <span style="color:${SUN}">avant tout le monde</span></div>`)}
+    ${icon(380, 790, 320, -6, '', '0 40px 80px rgba(0,0,0,.6),0 0 120px rgba(139,61,255,.55)')}
+    ${box(70, 1220, 940, `<div style="text-align:center">${cap('La bêta est ouverte,<br>sur Android et sur iPhone', 48)}</div>`)}
+    ${box(70, 1410, 940, `<div style="text-align:center">${cap('Dès 15&nbsp;ans · boostz.fr/beta', 44, { bg: '#000', ink: '#fff' })}</div>`)}`),
+  segs: () => `${seg(T1, T2 - .2, `${box(50, 230, 980, `<div style="text-align:center;font-family:Poppins;font-weight:800;font-size:100px;line-height:1.05;${OUT(8)}">Ce que tu testes</div>`)}
+      ${FEAT.map(([t, g], i) => box(70, 520 + i * 190, 940, `<div style="display:flex;align-items:center;gap:30px"><div style="flex:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))">${emblemSvg(g, GAMES[g][1], 110)}</div><div>${cap(t, 48, { lh: 1.55 })}</div></div>`, '', A(T1 + .3 + i * .5, T2 - .2, 0, 'rise'))).join('')}`)}
+    ${seg(T2, T3 - .2, `${box(50, 220, 980, `<div style="text-align:center;font-family:Poppins;font-weight:800;font-size:128px;line-height:1;color:${DONE};text-shadow:${ring(8)}">Sur Android</div>`)}
+      ${box(70, 400, 940, `<div style="text-align:center">${cap('le test fermé de Google Play', 44, { bg: '#000', ink: '#fff' })}</div>`)}
+      ${d1steps(AND, DONE, 620)}`)}
+    ${seg(T3, T4 - .2, `${box(50, 220, 980, `<div style="text-align:center;font-family:Poppins;font-weight:800;font-size:128px;line-height:1;color:${VSOFT};text-shadow:${ring(8)}">Sur iPhone</div>`)}
+      ${box(70, 400, 940, `<div style="text-align:center">${cap('via TestFlight', 44, { bg: '#000', ink: '#fff' })}</div>`)}
+      ${d1steps(IOS, VSOFT, 620)}
+      ${box(70, 1260, 940, `<div style="text-align:center">${cap(IOS_NOTE, 38, { bg: '#000', ink: '#fff' })}</div>`)}`)}
+    ${seg(T4, END - .2, `${box(50, 230, 980, `<div style="text-align:center;font-family:Poppins;font-weight:800;font-size:110px;line-height:1.05;${OUT(8)}">Bon à savoir</div>`)}
+      ${GOOD.map((t, i) => box(70, 470 + i * 200, 940, `<div style="text-align:center">${cap(t, 48, { lh: 1.55 })}</div>`, '', A(T4 + .3 + i * .5, END - .2, 0, 'rise'))).join('')}
+      ${box(70, 1300, 940, `<div style="text-align:center">${cap('#beta-android · #beta-iphone', 44, { bg: '#000', ink: '#fff' })}</div>`, '', A(T4 + 2, END - .2, 0, 'rise'))}`)}`,
+  end: () => `${box(30, 330, 1020, `<div style="text-align:center"><div data-fit="940,170" style="display:inline-block;white-space:nowrap;font-family:Poppins;font-weight:800;font-size:150px;${OUT(9)}">boostz.fr/beta</div></div>`, '', A(END, null, 0))}
+    ${box(70, 590, 940, `<div style="text-align:center">${cap('Android et iPhone · dès 15&nbsp;ans', 46)}</div>`, '', A(END + .4, null, 0, 'rise'))}
+    ${icon(420, 760, 240, -6, A(END + .6, null, 0), '0 40px 80px rgba(0,0,0,.6),0 0 120px rgba(139,61,255,.55)')}
+    ${box(0, 1130, 1080, `<div style="display:flex;justify-content:center;filter:drop-shadow(0 4px 10px rgba(0,0,0,.7))">${wordmark(124)}</div>`, '', A(END + 1, null, 0, 'rise'))}
+    ${box(0, 1315, 1080, `<div style="text-align:center">${cap(TAGLINE(), 38)}</div>`, '', A(END + 1.2, null, 0, 'rise'))}
+    ${box(0, 1415, 1080, `<div style="text-align:center">${cap(CALL(), 38, { bg: 'linear-gradient(90deg,#FF4FA0,#8B3DFF,#3AA9FF)', ink: '#fff' })}</div>`, '', A(END + 1.4, null, 0, 'rise'))}`,
+};
+
+// ---------------------------------------------------------------- d2 Typo géante
+const flat = (c, a, b) => `<div class="abs" data-cut="${a},${b}" style="left:0;top:0;width:1080px;height:1920px;background:${c};z-index:0"></div>`;
+// One beat: a background, a kicker, two or three giant lines, an optional line under them.
+const beat = (a, b, bg, ink, kick, lines, sub = '', y = 520) => `${flat(bg, a, b)}<div class="abs" data-cut="${a},${b}" style="left:0;top:0;width:1080px;height:1920px;z-index:5">
+  ${box(60, 70, 960, `<div style="display:flex;justify-content:space-between;align-items:center">${wm(60, ink)}<span class="lab" style="font-size:34px;letter-spacing:6px;color:${ink}">${kick}</span></div>`)}
+  ${col(y, lines.map((l) => W(l, 960, 330, `color:${ink}`)).join('') + (sub ? `<div class="ui" style="margin-top:46px;font-size:56px;line-height:1.2;color:${ink};text-align:center;padding:0 80px">${sub}</div>` : ''))}</div>`;
+const D2 = {
+  css: '.reel{background:#000}',
+  intro: () => `${flat(INKD, -1, T1)}<div class="abs" data-cut="-1,${T1}" style="left:0;top:0;width:1080px;height:1920px;z-index:5">
+    ${box(60, 70, 960, `<div style="display:flex;justify-content:space-between;align-items:center">${wordmark(60)}<span class="lab" style="font-size:34px;letter-spacing:6px;color:#fff">BÊTA</span></div>`)}
+    ${col(300, `${W('LA BÊTA', 960, 330, 'color:#fff')}${W('<span class="grad">BoostZ</span>', 960, 330, 'letter-spacing:-6px')}${W('EST OUVERTE', 960, 330, 'color:#fff')}`)}
+    ${col(1060, `<div class="ui" style="font-size:76px;color:#fff;text-align:center;line-height:1.2">Sur Android<br>et sur iPhone.</div>`)}</div>`,
+  segs: () => [
+    beat(T1, T1 + 1.1, GAMES.pokemon[1], INKD, 'DANS LA BÊTA', ['TA', 'COLLECTION'], 'des 8&nbsp;jeux, au même endroit'),
+    beat(T1 + 1.1, T1 + 2.2, GAMES.onepiece[1], INKD, 'DANS LA BÊTA', ['LA COTE', 'DE TES', 'CARTES']),
+    beat(T1 + 2.2, T1 + 3.3, GAMES.lorcana[1], INKD, 'DANS LA BÊTA', ['TES ALERTES', 'DE PRIX']),
+    beat(T1 + 3.3, T2, GAMES.magic[1], INKD, 'DANS LA BÊTA', ['LA PRÉ-', 'ESTIMATION'], 'de l’état de tes cartes'),
+    beat(T2, T2 + 1.3, DONE, INKD, 'Android', ['SUR', 'ANDROID'], 'le test fermé de Google Play'),
+    beat(T2 + 1.3, T2 + 2.7, DONE, INKD, 'Android · 1/3', ['1. REJOINS', 'LE GROUPE'], 'des testeurs, sur boostz.fr/beta'),
+    beat(T2 + 2.7, T2 + 4.1, DONE, INKD, 'Android · 2/3', ['2. ACCEPTE', 'L’INVITATION']),
+    beat(T2 + 4.1, T3, DONE, INKD, 'Android · 3/3', ['3. INSTALLE', 'BoostZ'], 'depuis Google&nbsp;Play'),
+    beat(T3, T3 + 1.3, VSOFT, INKD, 'iPhone', ['SUR', 'iPhone'], 'via TestFlight'),
+    beat(T3 + 1.3, T3 + 2.7, VSOFT, INKD, 'iPhone · 1/3', ['1. INSTALLE', 'TESTFLIGHT'], 'depuis l’App&nbsp;Store'),
+    beat(T3 + 2.7, T3 + 4.2, VSOFT, INKD, 'iPhone · 2/3', ['2. OUVRE', 'LE LIEN'], 'de la bêta, sur boostz.fr/beta'),
+    beat(T3 + 4.2, T4, VSOFT, INKD, 'iPhone · 3/3', ['3. ACCEPTER,', 'INSTALLER'], IOS_NOTE),
+    beat(T4, T4 + 1.4, SUN, INKD, 'BON À SAVOIR', ['DÈS', '15 ANS'], 'C’est l’âge minimum pour&nbsp;tester.'),
+    beat(T4 + 1.4, T4 + 2.8, PINK, INKD, 'BON À SAVOIR', ['2 SEMAINES', 'MINIMUM'], 'C’est le temps de vraiment tester.'),
+    beat(T4 + 2.8, T4 + 4.2, BLUE, INKD, 'BON À SAVOIR', ['1 SEUL', 'COMPTE'], 'le même sur Android et sur iPhone'),
+    beat(T4 + 4.2, END, '#fff', INKD, 'BON À SAVOIR', ['TON AVIS', 'COMPTE'], 'dans l’appli, ou sur Discord&nbsp;:<br>#beta-android, #beta-iphone'),
+  ].join(''),
+  end: () => `${flat('#fff', END, 999)}<div class="abs" data-cut="${END},999" style="left:0;top:0;width:1080px;height:1920px;z-index:5">
+    ${box(60, 70, 960, `<div style="display:flex;justify-content:space-between;align-items:center">${wm(60, INKD)}<span class="lab" style="font-size:34px;letter-spacing:6px;color:${INKD}">REJOINS-NOUS</span></div>`)}
+    ${col(360, `${W('boostz.fr', 960, 330, `color:${INKD};letter-spacing:-6px`)}${W('<span class="grad">/beta</span>', 960, 330, 'letter-spacing:-6px')}`)}</div>
+    ${col(1000, `<div class="ui" style="font-size:56px;color:${INKD};text-align:center">Android et iPhone · dès 15&nbsp;ans</div>`, `data-cut="${END + .5},999"`)}
+    ${col(1240, `${wm(130, INKD)}<div class="ui" style="margin-top:44px;font-size:40px;color:${INKD};text-align:center">${TAGLINE()}</div><div class="ui" style="margin-top:22px;font-size:40px;color:${VIOLET}">${CALL()}</div>`, `data-cut="${END + 1},999"`)}`,
+};
+
+// ---------------------------------------------------------------- d3 Android | iPhone
+const HALF = (y, l, r, attrs = '', w = 440) => `${box(50, y, w, l, '', attrs)}${box(590, y, w, r, '', attrs)}`;
+const half3 = (list, c) => list.map((t, i) => `<div style="display:flex;gap:16px;align-items:flex-start;margin-bottom:78px"><div class="h" style="flex:none;font-size:110px;line-height:.8;color:${INKD}">${i + 1}</div><div class="ui" style="font-size:42px;line-height:1.18;color:${INKD};padding-top:2px">${t}</div></div>`).join('');
+const D3 = {
+  css: '.reel{background:#fff}',
+  base: () => `<div class="abs" style="left:0;top:0;width:540px;height:1920px;background:${DONE};z-index:0"></div><div class="abs" style="left:540px;top:0;width:540px;height:1920px;background:${VSOFT};z-index:0"></div>
+    ${box(0, 66, 1080, `<div style="display:flex;justify-content:center">${wm(64, INKD)}</div>`)}
+    ${HALF(190, `<div class="h" style="text-align:center;font-size:92px;color:${INKD}">Android</div>`, `<div class="h" style="text-align:center;font-size:92px;color:${INKD}">iPhone</div>`)}`,
+  intro: () => hook(`${HALF(310, `<div class="ui" style="text-align:center;font-size:40px;color:${INKD}">Google Play</div>`, `<div class="ui" style="text-align:center;font-size:40px;color:${INKD}">TestFlight</div>`)}
+    ${icon(380, 470, 320, 0, '', '0 40px 70px rgba(20,16,24,.35)')}
+    ${box(40, 900, 1000, `<div class="h" style="text-align:center;font-size:118px;line-height:1;color:${INKD}">La bêta<br>est ouverte</div>`)}
+    ${box(40, 1170, 1000, `<div class="h" style="text-align:center;font-size:96px;line-height:1"><span style="background:${INKD};color:#fff;padding:0 26px">des deux côtés</span></div>`)}
+    ${box(60, 1370, 960, `<div class="ui" style="text-align:center;font-size:46px;line-height:1.2;color:${INKD}">Un seul compte BoostZ,<br>le même sur les deux.</div>`)}`),
+  segs: () => `${seg(T1, T2 - .2, `${box(40, 330, 1000, `<div class="h" style="text-align:center;font-size:84px;color:${INKD}">Pareil des deux côtés&nbsp;:</div>`)}
+      ${FEAT.map(([t, g], i) => box(i % 2 ? 590 : 50, 560 + Math.floor(i / 2) * 420, 440, `<div style="display:flex;flex-direction:column;align-items:center;gap:22px">${emblemSvg(g, INKD, 120)}<div class="ui" style="text-align:center;font-size:46px;line-height:1.15;color:${INKD}">${t}</div></div>`, '', A(T1 + .3 + i * .45, T2 - .2, 0, 'rise'))).join('')}`)}
+    ${seg(T2, T4 - .2, `${HALF(320, `<div class="ui" style="text-align:center;font-size:36px;color:${INKD}">test fermé Google Play</div>`, `<div class="ui" style="text-align:center;font-size:36px;color:${INKD}">via TestFlight</div>`)}
+      ${box(30, 500, 480, half3(AND, DONE), '', A(T2 + .4, T4 - .2, 0, 'rise'))}${box(570, 500, 480, half3(IOS, VSOFT), '', A(T3 - 1.8, T4 - .2, 0, 'rise'))}
+      ${box(570, 1110, 480, `<div class="ui" style="font-size:36px;line-height:1.2;color:${INKD}">${IOS_NOTE}</div>`, '', A(T3 - 1.2, T4 - .2, 0, 'rise'))}
+      <div class="abs" style="left:0;top:1270px;width:1080px;height:170px;background:${INKD};z-index:9" ${A(T3, T4 - .2, 0, 'fade')}></div>
+      ${box(40, 1302, 1000, `<div class="ui" style="text-align:center;font-size:42px;line-height:1.25;color:#fff">Un seul compte BoostZ,<br>le même des deux côtés</div>`, '', A(T3 + .2, T4 - .2, 0, 'rise'))}`)}
+    ${seg(T4, END - .2, `${box(40, 330, 1000, `<div class="h" style="text-align:center;font-size:96px;color:${INKD}">Bon à savoir</div>`)}
+      ${HALF(520, `<div class="h" style="text-align:center;font-size:110px;line-height:.95;color:${INKD}">Dès<br>15 ans</div>`, `<div class="h" style="text-align:center;font-size:110px;line-height:.95;color:${INKD}">2 sem.<br>minimum</div>`, A(T4 + .3, END - .2, 0, 'rise'))}
+      ${HALF(800, `<div class="ui" style="text-align:center;font-size:40px;color:${INKD}">l’âge pour tester</div>`, `<div class="ui" style="text-align:center;font-size:40px;color:${INKD}">au moins deux semaines de test</div>`, A(T4 + .5, END - .2, 0, 'rise'))}
+      ${box(40, 1040, 1000, `<div class="h" style="text-align:center;font-size:72px;color:${INKD}">Ton avis, sur Discord&nbsp;:</div>`, '', A(T4 + 1.4, END - .2, 0, 'rise'))}
+      ${HALF(1160, `<div style="text-align:center;font-family:Exo;font-weight:600;font-size:54px;color:${INKD}">#beta-android</div>`, `<div style="text-align:center;font-family:Exo;font-weight:600;font-size:54px;color:${INKD}">#beta-iphone</div>`, A(T4 + 1.8, END - .2, 0, 'rise'))}
+      ${box(40, 1300, 1000, `<div class="ui" style="text-align:center;font-size:42px;color:${INKD}">ou directement dans l’appli</div>`, '', A(T4 + 2.2, END - .2, 0, 'rise'))}`)}`,
+  end: () => `${box(40, 380, 1000, `<div style="text-align:center"><div data-fit="930,160" class="h" style="display:inline-block;white-space:nowrap;font-size:140px;color:${INKD}">boostz.fr/beta</div></div>`, '', A(END, null, 0))}
+    ${box(40, 600, 1000, `<div class="ui" style="text-align:center;font-size:48px;color:${INKD}">Choisis ton côté · dès 15&nbsp;ans</div>`, '', A(END + .4, null, 0, 'rise'))}
+    ${icon(420, 760, 240, 0, A(END + .6, null, 0), '0 40px 70px rgba(20,16,24,.35)')}
+    ${box(0, 1130, 1080, `<div style="display:flex;justify-content:center">${wm(124, INKD)}</div>`, '', A(END + 1, null, 0, 'rise'))}
+    ${box(0, 1310, 1080, `<div class="ui" style="text-align:center;font-size:40px;color:${INKD}">${TAGLINE()}</div>`, '', A(END + 1.2, null, 0, 'rise'))}
+    ${box(0, 1390, 1080, `<div class="ui" style="text-align:center;font-size:40px;color:${INKD}"><span style="background:${INKD};color:#fff;padding:4px 20px">${CALL()}</span></div>`, '', A(END + 1.4, null, 0, 'rise'))}`,
+};
+
+// ---------------------------------------------------------------- d4 Sur le bureau
+const TERRA = 'assets/beta-terrazzo-fond-ia.jpg';
+const C8 = [['assets/carte-pikachu-base1-58.png', 600, 825], ['assets/cbt-st01-001-luffy-tcgp.jpg', 600, 838], ['assets/carte-hyperia-230-belle.jpg', 715, 1000], ['assets/carte-priest-of-titania-usg.jpg', 672, 936],
+  ['assets/ygo28-gaia.jpg', 400, 580], ['assets/carte-dark-vador-hmw-007.png', 716, 1000], ['assets/hqd-bt27-139.jpg', 714, 1000], ['assets/jw-onyxia-raid.png', 1299, 1831]];
+const C8_SRC = 'Cartes&nbsp;: TCGdex, TCGplayer, Scryfall, Yugipedia, api.swu-db.com, warcraft.wiki.gg · Bureau&nbsp;: illustration générée par IA';
+const lay = (i, x, y, w, r, attrs, z = 5) => { const [im, iw, ih] = C8[i]; return photoCard(im, x, y, w, Math.round(w * ih / iw), r, attrs, { z, shadow: '0 26px 34px rgba(60,50,40,.32),0 4px 8px rgba(60,50,40,.28)' }); };
+const glowW = (y, h) => `<div class="abs" style="left:-100px;top:${y}px;width:1280px;height:${h}px;background:radial-gradient(closest-side,rgba(255,255,255,.88),rgba(255,255,255,.7) 60%,rgba(255,255,255,0));z-index:8"></div>`;
+const GREEN_D = '#138A5C';
+const d4steps = (list, c) => list.map((t, i) => `<div style="display:flex;align-items:center;gap:34px;margin-bottom:56px"><div class="h grad" style="flex:none;width:110px;text-align:center;font-size:150px;line-height:.9">${i + 1}</div><div class="ui" style="font-size:50px;line-height:1.18;color:${INKD}">${t}</div></div>`).join('');
+const D4 = {
+  css: '.reel{background:#EDEBE6}',
+  base: () => bleed(TERRA, '', '', `0,${TOT},1,1.05`) + `<div class="abs" style="left:0;top:1800px;width:1080px;height:120px;background:linear-gradient(rgba(246,244,240,0),rgba(246,244,240,.92) 40%);z-index:20"></div>` + box(60, 1838, 960, C8_SRC, SRCCSS('rgba(20,16,24,.8)') + ';z-index:21') + box(60, 70, 400, wm(60, INKD)),
+  intro: () => hook(`${glowW(130, 700)}
+    ${box(60, 200, 760, `<div class="h" style="font-size:116px;line-height:1;color:${INKD}">La bêta BoostZ<br><span class="grad">est ouverte</span></div><div class="ui" style="margin-top:34px;font-size:46px;line-height:1.2;color:${INKD}">Tes 8&nbsp;jeux, une seule appli.<br>Sur Android et sur iPhone.</div>`)}
+    ${icon(800, 150, 220, 9, '', '0 26px 40px rgba(60,50,40,.38)')}
+    ${[[0, 40, 960, 300, -14], [1, 250, 900, 300, -6], [2, 470, 880, 300, 2], [3, 690, 920, 300, 10], [4, 90, 1290, 300, -8], [5, 330, 1250, 300, -1], [6, 570, 1260, 300, 7], [7, 790, 1320, 260, 14]].map(([i, x, y, w, r]) => lay(i, x, y, w, r, '', 5 + i)).join('')}`),
+  segs: () => `${seg(T1, T2 - .2, `${glowW(130, 1300)}${box(60, 220, 960, `<div class="h" style="font-size:110px;color:${INKD}">Dans la bêta</div>`)}
+      ${FEAT.map(([t, g], i) => box(60, 470 + i * 200, 960, `<div style="display:flex;align-items:center;gap:34px">${emblemSvg(g, GAMES[g][1] === SUN ? '#D9A600' : GAMES[g][1], 110)}<div class="ui" style="font-size:52px;line-height:1.15;color:${INKD}">${t}</div></div>`, 'z-index:10', A(T1 + .3 + i * .45, T2 - .2, 0, 'rise'))).join('')}`)}
+    ${[[T2, T3, 'Sur Android', GREEN_D, 'le test fermé de Google Play', AND, ''], [T3, T4, 'Sur iPhone', VIOLET, 'via TestFlight', IOS, IOS_NOTE]].map(([a, b, ti, c, sub, list, note]) => seg(a, b - .2, `${glowW(100, 1500)}
+      ${box(60, 200, 960, `<div class="h" style="font-size:136px;line-height:1;color:${c}">${ti}</div><div class="ui" style="margin-top:18px;font-size:48px;color:${INKD}">${sub}</div>`, 'z-index:10')}
+      ${box(60, 560, 960, d4steps(list, c), 'z-index:10')}
+      ${note ? box(60, 1200, 960, `<div class="ui" style="font-size:40px;color:rgba(20,16,24,.7)">${note}</div>`, 'z-index:10') : ''}
+      ${lay(a === T2 ? 5 : 2, 640, 1400, 320, a === T2 ? 9 : -8, '', 6)}${lay(a === T2 ? 0 : 7, 300, 1480, 300, a === T2 ? -5 : 6, '', 5)}`)).join('')}
+    ${seg(T4, END - .2, `${glowW(130, 1300)}${box(60, 220, 960, `<div class="h" style="font-size:110px;color:${INKD}">Bon à savoir</div>`)}
+      ${GOOD.map((t, i) => box(60, 470 + i * 210, 960, `<div class="ui" style="font-size:52px;line-height:1.15;color:${INKD}"><span class="h grad" style="font-size:60px;margin-right:18px">·</span>${t}</div>`, 'z-index:10', A(T4 + .3 + i * .45, END - .2, 0, 'rise'))).join('')}
+      ${box(60, 1300, 960, `<div style="font-family:Exo;font-weight:600;font-size:48px;color:${VIOLET}">#beta-android · #beta-iphone</div>`, 'z-index:10', A(T4 + 2.2, END - .2, 0, 'rise'))}`)}`,
+  end: () => `<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(END, null, 0, 'fade')}>${glowW(150, 1100)}</div>
+    ${box(30, 300, 1020, `<div style="text-align:center"><div data-fit="930,160" class="h" style="display:inline-block;white-space:nowrap;font-size:140px;color:${INKD}">boostz.fr/<span class="grad">beta</span></div></div>`, 'z-index:10', A(END, null, 0))}
+    ${box(60, 520, 960, `<div class="ui" style="text-align:center;font-size:48px;color:${INKD}">Android et iPhone · dès 15&nbsp;ans</div>`, 'z-index:10', A(END + .4, null, 0, 'rise'))}
+    ${box(0, 700, 1080, `<div style="display:flex;justify-content:center">${wm(124, INKD)}</div><div class="ui" style="margin-top:40px;text-align:center;font-size:40px;color:${INKD}">${TAGLINE()}</div><div class="ui" style="margin-top:20px;text-align:center;font-size:40px;color:${VIOLET}">${CALL()}</div>`, 'z-index:10', A(END + .9, null, 0, 'rise'))}
+    ${[[1, 80, 1230, 290, -12], [3, 300, 1190, 290, -4], [5, 520, 1200, 290, 5], [6, 730, 1250, 290, 13]].map(([i, x, y, w, r], k) => lay(i, x, y, w, r, A(END + .2 + k * .15, null, 0), 5 + k)).join('')}
+    ${icon(430, 1080, 220, -8, A(END + 1.2, null, 0), '0 26px 40px rgba(60,50,40,.38)').replace('z-index:9', 'z-index:12')}`,
+};
+
+// ---------------------------------------------------------------- d5 La quête
+const HUD = '#07070C', NEON = '#7CF5C4';
+const grid = `<div class="abs" style="inset:0;background:${HUD};z-index:0"></div><div class="abs" style="inset:0;background:linear-gradient(rgba(255,255,255,.045) 2px,transparent 2px) 0 0/72px 72px,linear-gradient(90deg,rgba(255,255,255,.045) 2px,transparent 2px) 0 0/72px 72px;z-index:0"></div><div class="abs" style="inset:0;background:radial-gradient(900px 1300px at 50% 45%,rgba(139,61,255,.0),rgba(0,0,0,.65));z-index:0"></div>`;
+const banner = (y, txt, c = SUN, attrs = '') => box(0, y, 1080, `<div style="display:flex;align-items:center;justify-content:center;gap:28px"><div style="width:170px;height:4px;background:linear-gradient(90deg,transparent,${c})"></div><span style="font-family:Exo;font-weight:600;font-size:50px;letter-spacing:10px;color:${c};text-shadow:0 0 24px ${c}">${txt}</span><div style="width:170px;height:4px;background:linear-gradient(90deg,${c},transparent)"></div></div>`, '', attrs);
+const xp = (n, attrs = '') => box(620, 80, 400, `<div style="font-family:Exo;font-weight:600;font-size:34px;letter-spacing:4px;color:#fff;text-align:right">QUÊTE ${n}/4</div><div style="margin-top:10px;height:22px;border:3px solid rgba(255,255,255,.6);padding:3px"><div style="height:100%;width:${n * 25}%;background:linear-gradient(90deg,#FF4FA0,#8B3DFF,#3AA9FF);box-shadow:0 0 16px rgba(139,61,255,.8)"></div></div>`, '', attrs);
+const obj = (list, c, y0, a, b, done = list.length) => list.map((t, i) => box(90, y0 + i * 190, 900, `<div style="display:flex;align-items:center;gap:34px"><div style="flex:none;width:84px;height:84px;border:5px solid ${c};display:flex;align-items:center;justify-content:center;box-shadow:0 0 18px ${c}55">${i < done ? tick(64, c) : ''}</div><div class="ui" style="font-size:48px;line-height:1.18;color:#fff">${t}</div></div>`, '', A(a + .3 + i * .5, b, 0, 'rise'))).join('');
+const D5 = {
+  css: `.reel{background:${HUD}}`,
+  base: () => grid + box(56, 76, 400, wordmark(60)),
+  intro: () => hook(`${xp(0)}${banner(260, 'NOUVELLE QUÊTE')}
+    ${box(40, 360, 1000, `<div class="h" style="text-align:center;font-size:128px;line-height:1;color:#fff">Rejoins la bêta<br><span class="grad">BoostZ</span></div>`)}
+    <div class="abs" style="left:345px;top:700px;width:390px;height:390px;transform:rotate(45deg);border:6px solid ${SUN};box-shadow:0 0 40px ${SUN}88,inset 0 0 40px ${SUN}44;z-index:5"></div>
+    ${icon(400, 755, 280, 0, '', '0 0 80px rgba(139,61,255,.9)')}
+    ${box(40, 1200, 1000, `<div style="text-align:center;font-family:Exo;font-weight:600;font-size:60px;letter-spacing:3px"><span style="color:${DONE}">Android</span> <span style="color:#fff">·</span> <span style="color:${VSOFT}">iPhone</span></div>`)}
+    ${box(40, 1310, 1000, `<div class="ui" style="text-align:center;font-size:46px;color:rgba(255,255,255,.85)">Âge requis&nbsp;: 15&nbsp;ans</div>`)}`),
+  segs: () => `${seg(T1, T2 - .2, `${xp(1)}${banner(260, 'CE QUE TU DÉBLOQUES', NEON)}
+      ${FEAT.map(([t, g], i) => box(90, 420 + i * 230, 900, `<div style="display:flex;align-items:center;gap:36px"><div style="flex:none;width:150px;height:150px;border:5px solid ${GAMES[g][1]};background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;box-shadow:0 0 22px ${GAMES[g][1]}66">${emblemSvg(g, GAMES[g][1], 100)}</div><div class="ui" style="font-size:50px;line-height:1.15;color:#fff">${t}</div></div>`, '', A(T1 + .3 + i * .45, T2 - .2, 0, 'rise'))).join('')}`)}
+    ${seg(T2, T3 - .2, `${xp(2)}${banner(260, 'OBJECTIFS · Android', DONE)}${box(40, 360, 1000, `<div class="ui" style="text-align:center;font-size:44px;color:rgba(255,255,255,.8)">le test fermé de Google Play</div>`)}${obj(AND, DONE, 560, T2, T3 - .2)}`)}
+    ${seg(T3, T4 - .2, `${xp(3)}${banner(260, 'OBJECTIFS · iPhone', VSOFT)}${box(40, 360, 1000, `<div class="ui" style="text-align:center;font-size:44px;color:rgba(255,255,255,.8)">via TestFlight</div>`)}${obj(IOS, VSOFT, 560, T3, T4 - .2)}
+      ${box(90, 1170, 900, `<div style="font-family:Exo;font-weight:600;font-size:38px;color:rgba(255,255,255,.75)">Appareil requis&nbsp;: ${IOS_NOTE}</div>`, '', A(T3 + 2, T4 - .2, 0, 'rise'))}`)}
+    ${seg(T4, END - .2, `${xp(4)}${banner(260, 'QUÊTE ANNEXE', PINK)}
+      ${box(40, 360, 1000, `<div class="h" style="text-align:center;font-size:120px;line-height:1;color:#fff">Donne ton avis</div>`)}
+      ${box(40, 540, 1000, `<div style="text-align:center;font-family:Exo;font-weight:600;font-size:70px;line-height:1.3"><span style="color:${DONE};text-shadow:0 0 22px ${DONE}">#beta-android</span><br><span style="color:${VSOFT};text-shadow:0 0 22px ${VSOFT}">#beta-iphone</span></div>`, '', A(T4 + .4, END - .2, 0, 'rise'))}
+      ${box(40, 770, 1000, `<div class="ui" style="text-align:center;font-size:46px;color:rgba(255,255,255,.85)">sur Discord, ou directement dans l’appli</div>`, '', A(T4 + .8, END - .2, 0, 'rise'))}
+      ${box(90, 920, 900, '<div style="height:3px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent)"></div>')}
+      ${obj(['Dès 15&nbsp;ans', 'Au moins deux semaines de&nbsp;test', 'Un seul compte BoostZ,<br>le même sur Android et sur&nbsp;iPhone'], SUN, 990, T4 + 1, END - .2)}`)}`,
+  end: () => `<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(END, null, 0, 'fade')}>${xp(4)}</div>${banner(260, 'QUÊTE ACCEPTÉE&nbsp;?', SUN, A(END, null, 0, 'fade'))}
+    ${box(30, 380, 1020, `<div style="text-align:center"><div data-fit="930,160" class="h" style="display:inline-block;white-space:nowrap;font-size:140px;color:#fff;text-shadow:0 0 40px rgba(139,61,255,.9)">boostz.fr/beta</div></div>`, '', A(END + .2, null, 0))}
+    ${box(40, 600, 1000, `<div style="text-align:center;font-family:Exo;font-weight:600;font-size:50px;letter-spacing:2px"><span style="color:${DONE}">Android</span> <span style="color:#fff">·</span> <span style="color:${VSOFT}">iPhone</span> <span style="color:#fff">· dès 15&nbsp;ans</span></div>`, '', A(END + .5, null, 0, 'rise'))}
+    ${icon(430, 760, 220, 0, A(END + .7, null, 0), '0 0 80px rgba(139,61,255,.9)')}
+    ${box(0, 1100, 1080, `<div style="display:flex;justify-content:center">${wordmark(124)}</div><div class="ui" style="margin-top:40px;text-align:center;font-size:40px;color:rgba(255,255,255,.85)">${TAGLINE()}</div><div class="ui grad" style="margin-top:20px;text-align:center;font-size:42px">${CALL()}</div>`, '', A(END + 1.1, null, 0, 'rise'))}`,
+};
+
+const DIRS = { d1: D1, d2: D2, d3: D3, d4: D4, d5: D5 };
+const BANDS = [
+  ['POV', '« POV : tu testes BoostZ avant tout le monde » : de grosses légendes sur un vrai décor, une idée par plan.', 'Anime : la caméra avance lentement sur le bureau, chaque légende tombe sur un temps · Bureau : illustration générée par IA · Réel : l’icône de l’appli'],
+  ['Typo géante', 'BoostZ en dégradé sur noir, puis une couleur par temps de musique : deux ou trois mots énormes par plan.', 'Anime : coupes franches sur le beat (16 plans), aucune transition molle · Couleurs : les jeux, vert Android, lilas iPhone · Dessiné : rien'],
+  ['Android | iPhone', 'L’écran coupé en deux, vert et lilas : les deux chemins côte à côte, et un seul compte qui traverse la frontière.', 'Anime : les deux moitiés se remplissent en même temps, le bandeau « un seul compte » traverse · Fond clair · Dessiné : la mise en page'],
+  ['Sur le bureau', 'Un bureau clair vu du dessus, une vraie carte de chacun des 8 jeux, les étapes écrites en grand.', 'Anime : les cartes glissent sur le bureau, la caméra avance doucement · Bureau : illustration générée par IA · Réel : les 8 cartes, l’icône'],
+  ['La quête', 'L’interface d’un jeu vidéo : « Nouvelle quête : rejoins la bêta », des objectifs qui se cochent.', 'Anime : chaque objectif se coche avec un éclat, la barre se remplit, « Quête annexe : donne ton avis » · Fond noir et néons · Dessiné : tout'],
+];
+if (D === 'bandes') bandes(BANDS);
+else {
+  const d = DIRS[D];
+  document.head.insertAdjacentHTML('beforeend', `<style>${d.css}</style>`);
+  reel2(`${d.base ? d.base() : ''}${d.intro()}${d.segs()}${d.end()}`, TOT);
+}
+</script></body></html>
