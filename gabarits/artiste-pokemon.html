@@ -13,11 +13,13 @@
 // 2021, FR) and Capidextre 107/094 (Flammes Fantasmagoriques, 2025, FR) from TCGdex; Entei V GG36/GG70
 // (Crown Zenith Galarian Gallery, 2023, EN) and Hitmontop 8/95 (Call of Legends, 2011, EN) from pokemontcg.io.
 // Artists of every priced Pokémon card found with type-null/PTCG-database (data_fr/<set>/<n>.json, "author").
-// Prices: the BoostZ database, CardPrice (game pokemon), read on 16/12/2026:
-//   swsh6-201: '' (Cardmarket via TCGdex) 309.97 € 15/12; en (TCGplayer, in €) 325.23 € 15/12;
-//              fr (median of 4 eBay France asking prices) 183.22 € 16/12.
-//   swsh12.5gg-GG36: '' 54.47 € 15/12 (fr: no listing).
-//   me02-107: '' 1.65 € 15/12; en 1.44 € 15/12; fr 7.99 € (9 listings) 16/12.
+// Prices: the BoostZ database, CardPrice (game pokemon), re-read on 24/12/2026:
+//   swsh6-201: '' (Cardmarket via TCGdex) 309.97 € 23/12; en (TCGplayer, in €) 326.49 € 23/12;
+//              fr (median of 4 eBay France asking prices) 183.22 € 24/12. Still his most valued card.
+//   swsh12.5gg-GG36: '' 52.18 € 23/12 (fr: no listing).
+//   me02-107: '' 1.62 € 23/12; fr 7.20 € (8 listings) 24/12.
+// First read on 16/12/2026: swsh6-201 309.97 / 325.23 / 183.22 €, GG36 54.47 €, me02-107 1.65 € and
+// 7.99 € (9 listings).
 // No free-licence photo of him was found on Wikimedia Commons: no portrait.
 window.PUB = '2026-12-26';
 const G = 'pokemon', GC = GAMES[G][1], SUB = 'Zoom sur un artiste';
@@ -52,7 +54,7 @@ carousel([
       <div class="ui" style="font-size:32px;line-height:1.45;margin-top:30px">Des griffes immenses au premier plan, une perspective qui écrase tout&nbsp;: on l’adore ou on le déteste.</div>
       <div class="ui" style="font-size:30px;line-height:1.35;margin-top:30px;color:${GC}">Et c’est sa carte la plus cotée dans l’appli BoostZ.</div>
       <div class="ui mut" style="font-size:24px;margin-top:14px">Règne de Glace (2021), 201/198, en VF.</div></div>
-    ${src('Sources : SNKRDUNK Magazine (13/02/2025), cotes de l’appli BoostZ, relevé le 16/12/2026. ' + CRED)}`],
+    ${src('Sources : SNKRDUNK Magazine (13/02/2025), lu le 16/12/2026 ; cotes de l’appli BoostZ, relevées le 24/12/2026. ' + CRED)}`],
   ['4-style', `${track(3, 1190, .2)}${head('SON STYLE', G, SUB)}
     <div class="abs h" style="left:70px;top:170px;font-size:92px">Gros traits,<br><span class="acc">couleurs franches.</span></div>
     ${card(IMG.entei, 160, 400, 330, -4, 3)}${card(IMG.capi, 590, 420, 330, 4, 3)}
@@ -61,10 +63,10 @@ carousel([
     ${src('Cartes vérifiées sur leur scan, relevé le 16/12/2026. ' + CRED)}`],
   ['5-cote', `${track(4, 1200, .1)}${head('LEUR COTE', G, SUB)}
     <div class="abs h" style="left:70px;top:170px;font-size:80px">Ses cartes,<br><span class="acc">à quel prix ?</span></div>
-    ${row(380, IMG.brase, 'Braségali VMAX 201/198', 'Règne de Glace, 2021', [[325.23, 'Version anglaise', 'TCGplayer, le 15/12'], [309.97, 'Toutes langues', 'Cardmarket, le 15/12'], [183.22, 'Version française', 'eBay France, 4 annonces, le 16/12']])}
-    ${row(700, IMG.entei, 'Entei V GG36', 'Zénith Suprême, Galerie Galaroise, 2023', [[54.47, 'Toutes langues', 'Cardmarket, le 15/12']])}
-    ${row(945, IMG.capi, 'Capidextre 107/094', 'Flammes Fantasmagoriques, 2025', [[7.99, 'Version française', 'eBay France, 9 annonces, le 16/12'], [1.65, 'Toutes langues', 'Cardmarket, le 15/12']])}
-    ${src('Cotes de l’appli BoostZ, relevées le 16/12/2026 : prix de marché TCGplayer converti en euros, cote Cardmarket via TCGdex, médiane des prix demandés sur eBay France. ' + POKE)}`],
+    ${row(380, IMG.brase, 'Braségali VMAX 201/198', 'Règne de Glace, 2021', [[326.49, 'Version anglaise', 'TCGplayer, le 23/12'], [309.97, 'Toutes langues', 'Cardmarket, le 23/12'], [183.22, 'Version française', 'eBay France, 4 annonces, le 24/12']])}
+    ${row(700, IMG.entei, 'Entei V GG36', 'Zénith Suprême, Galerie Galaroise, 2023', [[52.18, 'Toutes langues', 'Cardmarket, le 23/12']])}
+    ${row(945, IMG.capi, 'Capidextre 107/094', 'Flammes Fantasmagoriques, 2025', [[7.2, 'Version française', 'eBay France, 8 annonces, le 24/12'], [1.62, 'Toutes langues', 'Cardmarket, le 23/12']])}
+    ${src('Cotes de l’appli BoostZ, relevées le 24/12/2026 : prix de marché TCGplayer converti en euros, cote Cardmarket via TCGdex, médiane des prix demandés sur eBay France. ' + POKE)}`],
   ['6-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(5, 1200, .6)}${head('SUR BOOSTZ', G, SUB)}
     <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:96px">Tu as une carte<br><span class="acc">de Shigenori Negishi ?</span></div>
     ${back(G, 330, 470, 180, -8, 2)}${back(G, 560, 470, 180, 7, 2)}

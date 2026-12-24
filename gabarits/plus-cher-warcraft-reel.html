@@ -7,9 +7,12 @@ window.PUB = '2026-12-26';
 // "Plus cher ou moins cher ?" n° 2, World of Warcraft TCG (26/12/2026): five
 // rounds of two real cards, by the app's own cote (CardPrice, game wow,
 // language '' = TCGplayer market price of the English cards via tcgcsv,
-// converted by the app at the ECB rate of 15/12/2026, 1 $ = 0.93171 EUR),
-// refreshed on 15/12/2026 around 23:30 UTC, read on 16/12. Only cards whose
-// cote was refreshed that night (a TCGplayer product id in CardPrice).
+// converted by the app at the ECB rate of 23/12/2026, 1 $ = 0.9365 EUR),
+// refreshed on 23/12/2026 (Ysera on 24/12), re-read on 24/12 (first read on
+// 16/12 with the cotes of 15/12 at 0.93171: Lich King 37,27, Sylvanas 10,87,
+// Valeera 17,99, Leeroy 32,61, Rexxar 1,94, Woodsie 7,69, Ysera 37,27, Jaina
+// 13,97, Sulfuras 13,27, Thunderfury 29,03 €). Every round keeps its winner.
+// Only cards whose cote is refreshed nightly (a TCGplayer product id in CardPrice).
 // Round 3 is the trap: a common (Woodsie Leafsong, Drums of War) worth four
 // times an epic hero (Rexxar, Through the Dark Portal).
 // Scans: the app's catalogue images, mirrored from warcraft.wiki.gg.
@@ -17,11 +20,11 @@ const C = GAMES.wow[1];
 const money = eur;
 const W2 = (f) => `assets/wowa-${f}.jpg`;
 const ROUNDS = [
-  [W2('lich-king'), 'The Lich King, épique', 37.27, W2('sylvanas'), 'Queen Sylvanas, épique', 10.87],
-  [W2('valeera'), 'Valeera Sanguinar, épique', 17.99, W2('leeroy'), 'Leeroy Jenkins, épique', 32.61],
-  [W2('rexxar'), 'Rexxar, épique', 1.94, W2('woodsie'), 'Woodsie Leafsong, commune', 7.69],
-  [W2('ysera'), 'Ysera the Dreamer, épique', 37.27, W2('jaina-theramore'), 'Jaina, Lady of Theramore, épique', 13.97],
-  [W2('sulfuras'), 'Sulfuras, rare', 13.27, W2('thunderfury'), 'Thunderfury, épique', 29.03],
+  [W2('lich-king'), 'The Lich King, épique', 37.36, W2('sylvanas'), 'Queen Sylvanas, épique', 10.9],
+  [W2('valeera'), 'Valeera Sanguinar, épique', 18.03, W2('leeroy'), 'Leeroy Jenkins, épique', 32.69],
+  [W2('rexxar'), 'Rexxar, épique', 1.94, W2('woodsie'), 'Woodsie Leafsong, commune', 7.71],
+  [W2('ysera'), 'Ysera the Dreamer, épique', 37.37, W2('jaina-theramore'), 'Jaina, Lady of Theramore, épique', 9.11],
+  [W2('sulfuras'), 'Sulfuras, rare', 13.3, W2('thunderfury'), 'Thunderfury, épique', 29.1],
 ];
 const S0 = 1.4, RD = 5;
 const END = S0 + ROUNDS.length * RD;
@@ -41,7 +44,7 @@ reel(`${ghosts([[60, 1500, 80, -8], [940, 1540, 70, 7]])}${head('PLUS CHER OU MO
   <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:100px" ${A(0, END, 0, 'rise')}>Laquelle vaut<br><span style="color:${C}">le plus ?</span></div>
   ${ROUNDS.map(round).join('')}
   ${ROUNDS.map((_, k) => `<div class="abs" style="left:${540 - 5 * 46 + 10}px;top:1440px;display:flex;gap:28px" ${A(S0 + k * RD, S0 + (k + 1) * RD - .1, 0, 'fade')}>${[0, 1, 2, 3, 4].map((j) => `<div style="width:64px;height:64px;border-radius:50%;border:5px solid ${INK};background:${j <= k ? C : 'transparent'};${j <= k ? `box-shadow:6px 6px 0 ${SHADOW}` : 'opacity:.4'}"></div>`).join('')}</div>`).join('')}
-  <div class="abs src" style="left:70px;right:70px;bottom:215px;text-align:center;font-size:24px;color:rgba(255,255,255,.5)" ${A(.3, END, 0, 'fade')}>Cotes de l’appli BoostZ au 15/12/2026&nbsp;: prix de marché TCGplayer des cartes en anglais, convertis au taux BCE du jour. Images&nbsp;: warcraft.wiki.gg.</div>
+  <div class="abs src" style="left:70px;right:70px;bottom:215px;text-align:center;font-size:24px;color:rgba(255,255,255,.5)" ${A(.3, END, 0, 'fade')}>Cotes de l’appli BoostZ au 23/12/2026&nbsp;: prix de marché TCGplayer des cartes en anglais, convertis au taux BCE du jour. Images&nbsp;: warcraft.wiki.gg.</div>
   <div class="abs h" style="left:0;top:520px;width:1080px;text-align:center;font-size:96px" ${A(END + .1, null, 0, 'rise')}>Ton score<br><span style="color:${C}">sur 5 ?</span></div>
   <div class="abs ui" style="left:0;top:800px;width:1080px;text-align:center;font-size:44px;color:${VSOFT}" ${A(END + .6, null, 0, 'rise')}>Dis-le en commentaire</div>
   <div class="abs ui mut" style="left:0;top:880px;width:1080px;text-align:center;font-size:36px" ${A(END + .9, null, 0, 'rise')}>Dans le doute, regarde la cote sur BoostZ.</div>

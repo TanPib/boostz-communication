@@ -9,19 +9,20 @@
 // Three slides: the cover (both cards, VS), the question (what each card is),
 // the answer (both real prices, dated). To make another episode, copy this page
 // and change CA, CB, the dates and the seasonal icon.
-// Prices: the app's own cotes (BoostZ database, CardPrice language '' read on
-// 16/12/2026), TCGplayer market prices of the English editions, already
-// converted to euros by the app: Elsa 636,81 € (683,48 $, updated 16/12 09:14
-// UTC), Darth Vader 603,17 € (656,25 $, updated 15/12 16:08 UTC). Refresh both
-// before publication. Images: Lorcast (Elsa, English scan), TCGplayer (Vader,
+// Prices: the app's own cotes (BoostZ database, CardPrice language ''),
+// TCGplayer market prices of the English editions, already converted to euros
+// by the app, re-read on 24/12/2026: Elsa 639,36 € (updated 23/12), Darth
+// Vader 603,17 € (updated 23/12, unchanged). Gap 36,19 €, exactly 6,0 % of the
+// Vader: the title says « à peine 6 % » (it said « moins de 6 % » with the
+// 16/12 figures, 636,81 € and 603,17 €, a 5,6 % gap). Images: Lorcast (Elsa, English scan), TCGplayer (Vader,
 // product 640841, the serialised Prestige /250).
 window.PUB = window.PUB || '2026-12-25';
 const CA = { game: 'lorcana', img: 'assets/carte-lorcana-elsa-artisane-233.avif', nom: 'Elsa', titre: 'Artisane de la glace',
-  set: 'Givresort · 233/204', rar: 'Enchantée', prix: 636.81, le: '16/12' };
+  set: 'Givresort · 233/204', rar: 'Enchantée', prix: 639.36, le: '23/12' };
 const CB = { game: 'starwarsunlimited', img: 'assets/carte-swu-vader-lof-1116-tcgp.jpg', nom: 'Dark Vador', titre: 'Twilight of the Apprentice',
-  set: 'Légendes de la Force · 1116', rar: 'Prestige numérotée /250', prix: 603.17, le: '15/12' };
+  set: 'Légendes de la Force · 1116', rar: 'Prestige numérotée /250', prix: 603.17, le: '23/12' };
 const GAP = Math.abs(CA.prix - CB.prix), GAPPCT = GAP / Math.min(CA.prix, CB.prix) * 100;
-const SRC = `Cotes de l’appli BoostZ : prix de marché TCGplayer des éditions anglaises, convertis en euros, relevés le ${CA.le} (${CA.nom}) et le ${CB.le}/2026 (${CB.nom}). Images : Lorcast, TCGplayer.`;
+const SRC = `Cotes de l’appli BoostZ : prix de marché TCGplayer des éditions anglaises, convertis en euros, relevés le ${CB.le}/2026. Images : Lorcast, TCGplayer.`;
 // Header: the kicker on the left, both games' emblems on the right.
 const hdr = (k) => `<div class="abs lab" style="left:70px;top:66px;font-size:24px;letter-spacing:6px;color:${VSOFT}">${k}</div>
   <div class="abs" style="right:70px;top:46px;display:flex;align-items:center;gap:16px;z-index:5">${emblemDisc(CA.game, 76)}<span class="h" style="font-size:34px;color:${SUN}">×</span>${emblemDisc(CB.game, 76)}</div>`;
@@ -60,7 +61,7 @@ const price = (c, x, r) => `${card(c.img, x + 95, 330, 270, r, 3)}
   ${st(x + 20, 740, 420, 190, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:${DARK}">
     <div class="lab" style="font-size:20px;letter-spacing:3px">${c.nom.toUpperCase()} · LE ${c.le}</div><div class="h" style="font-size:80px;margin-top:6px;white-space:nowrap">${eur(c.prix)}</div></div>`, { fill: SUN, r: r / 2, z: 4 })}`;
 S.push(['3-reponse', `${hdr('LA RÉPONSE')}
-  <div class="abs h" style="left:0;top:150px;width:1080px;text-align:center;font-size:76px">${eur(Math.round(GAP))} d’écart,<br><span style="color:${SUN}">moins de ${Math.ceil(GAPPCT)} %.</span></div>
+  <div class="abs h" style="left:0;top:150px;width:1080px;text-align:center;font-size:76px">${eur(Math.round(GAP))} d’écart,<br><span style="color:${SUN}">à peine ${Math.round(GAPPCT)} %.</span></div>
   ${price(CA, 50, -4)}${price(CB, 570, 4)}
   <div class="abs mut" style="left:0;top:975px;width:1080px;text-align:center;font-weight:600;font-size:30px">Les deux en édition anglaise. Et toi, tu préfères laquelle&nbsp;?</div>
   <div class="abs" style="left:0;top:1060px;width:1080px;display:flex;justify-content:center">${wordmark(60)}</div>
