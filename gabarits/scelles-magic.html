@@ -9,24 +9,25 @@
 // Contents: magic.wizards.com « Collecting Star Trek » (20/10/2026),
 // wpn.wizards.com/fr (French product names), magic.wizards.com/fr « Collecting
 // Nauctis » (13/11/2026). Prices: the app's SealedProduct rows (English
-// edition, TCGplayer market price via tcgcsv, priceUpdatedAt 12/12/2026),
-// converted here with the ECB rate of that day (eurDu). The French edition
+// edition, TCGplayer market price via tcgcsv, marketPriceUsd updated 23/12/2026,
+// re-read on 25/12/2026; first read 12/12/2026), converted here with the ECB
+// rate of that day (eurDu). The French edition
 // exists, but its rows in the app only copy the English price or rest on eBay
 // FR listings with no sample size, so the slides keep the English edition.
 window.PUB = '2026-12-27';
-const DAY = '2026-12-12';
+const DAY = '2026-12-23';
 const MG = GAMES.magic[1];
 const SUB = 'Les scellés de Star Trek';
 // [file, name, other name, contents, who it is for, [usd, price label] or null]
 const ITEMS = [
-  ['st-mg-play.jpg', 'Le booster de jeu', 'Play Booster', '14 cartes et 1 jeton : au moins<br>1 rare ou mythique, 1 brillante<br>et 1 carte de n’importe quelle rareté.', 'Pour : jouer en draft, ou ouvrir pour le plaisir.', [5.31, 'le booster']],
-  ['st-mg-collector.jpg', 'Le booster collector', 'Collector Booster', '15 cartes, toutes brillantes<br>ou en version alternative,<br>dont 5 rares ou mythiques.', 'Pour : chasser les versions rares, et les cartes signées.', [37.44, 'le booster']],
-  ['st-mg-display.jpg', 'La boîte de boosters', 'Play Booster Display', '30 boosters de jeu,<br>soit 420 cartes.', 'Pour : un draft entre amis, ou finir le set.', [107.09, 'la boîte de 30']],
-  ['st-mg-display-collector.jpg', 'La boîte collector', 'Collector Booster Display', '12 boosters collector,<br>soit 180 cartes.', 'Pour : les collectionneurs qui visent le haut du set.', [385.18, 'la boîte de 12']],
-  ['st-mg-bundle.jpg', 'Le bundle', 'Bundle', '9 boosters de jeu, 30 terrains<br>(15 brillants), 1 carte promo brillante,<br>un compteur de vie et une boîte.', 'Pour : bien démarrer, ou offrir.', [43.24, 'le bundle']],
-  ['st-mg-teleportation.jpg', 'Le bundle Téléportation', 'Beam Me Up Bundle', '8 boosters de jeu et 1 booster collector,<br>30 terrains, 2 cartes promo brillantes,<br>un compteur de vie et une boîte.', 'Pour : goûter au collector sans prendre la boîte.', [122.35, 'le bundle']],
-  ['st-mg-avant-premiere.jpg', 'Le pack d’avant-première', 'Prerelease Pack', '6 boosters de jeu, 1 rare ou mythique<br>brillante, une boîte de rangement<br>et un dé compteur de vie.', 'Pour : le tournoi d’avant-première en boutique.', [24.58, 'le pack']],
-  ['st-mg-commander.jpg', 'Le deck Commander', 'Commander Deck', '100 cartes prêtes à jouer, dont<br>1 commandant brillant, et 10 jetons.<br>4 decks, chacun sur un thème.', 'Pour : jouer à 4 dès ce soir, sans rien construire.', [[33.55, 70.94], 'selon le deck']],
+  ['st-mg-play.jpg', 'Le booster de jeu', 'Play Booster', '14 cartes et 1 jeton : au moins<br>1 rare ou mythique, 1 brillante<br>et 1 carte de n’importe quelle rareté.', 'Pour : jouer en draft, ou ouvrir pour le plaisir.', [5.07, 'le booster']],
+  ['st-mg-collector.jpg', 'Le booster collector', 'Collector Booster', '15 cartes, toutes brillantes<br>ou en version alternative,<br>dont 5 rares ou mythiques.', 'Pour : chasser les versions rares, et les cartes signées.', [37.43, 'le booster']],
+  ['st-mg-display.jpg', 'La boîte de boosters', 'Play Booster Display', '30 boosters de jeu,<br>soit 420 cartes.', 'Pour : un draft entre amis, ou finir le set.', [106.32, 'la boîte de 30']],
+  ['st-mg-display-collector.jpg', 'La boîte collector', 'Collector Booster Display', '12 boosters collector,<br>soit 180 cartes.', 'Pour : les collectionneurs qui visent le haut du set.', [383.13, 'la boîte de 12']],
+  ['st-mg-bundle.jpg', 'Le bundle', 'Bundle', '9 boosters de jeu, 30 terrains<br>(15 brillants), 1 carte promo brillante,<br>un compteur de vie et une boîte.', 'Pour : bien démarrer, ou offrir.', [43.11, 'le bundle']],
+  ['st-mg-teleportation.jpg', 'Le bundle Téléportation', 'Beam Me Up Bundle', '8 boosters de jeu et 1 booster collector,<br>30 terrains, 2 cartes promo brillantes,<br>un compteur de vie et une boîte.', 'Pour : goûter au collector sans prendre la boîte.', [127.76, 'le bundle']],
+  ['st-mg-avant-premiere.jpg', 'Le pack d’avant-première', 'Prerelease Pack', '6 boosters de jeu, 1 rare ou mythique<br>brillante, une boîte de rangement<br>et un dé compteur de vie.', 'Pour : le tournoi d’avant-première en boutique.', [26.97, 'le pack']],
+  ['st-mg-commander.jpg', 'Le deck Commander', 'Commander Deck', '100 cartes prêtes à jouer, dont<br>1 commandant brillant, et 10 jetons.<br>4 decks, chacun sur un thème.', 'Pour : jouer à 4 dès ce soir, sans rien construire.', [[34.66, 68.95], 'selon le deck']],
 ];
 const N = ITEMS.length;
 // Product photo cut out of its white shop ground (outils/detoure.py, the
@@ -42,7 +43,7 @@ const shot = (img, x, y, w, h, r, z = 3) => `<div class="abs" style="left:${x}px
     <img src="assets/${cut(img)}" style="position:relative;display:block;max-width:${w}px;max-height:${h}px;filter:drop-shadow(14px 16px 0 rgba(5,4,10,.85)) drop-shadow(0 26px 34px rgba(0,0,0,.55))"></div></div>`;
 const price = (usd) => Array.isArray(usd) ? `${eur(eurDu(usd[0], DAY))} à ${eur(eurDu(usd[1], DAY))}` : eur(eurDu(usd, DAY));
 const [RATE_DAY] = tauxDu(DAY);
-const SRC_PRICE = `Prix&nbsp;: cote de l’appli BoostZ (TCGplayer, édition anglaise, 12/12/2026, au taux BCE du ${RATE_DAY.split('-').reverse().join('/')}).`;
+const SRC_PRICE = `Prix&nbsp;: cote de l’appli BoostZ (TCGplayer, édition anglaise, ${DAY.split('-').reverse().join('/')}, au taux BCE du ${RATE_DAY.split('-').reverse().join('/')}).`;
 const SRC_END = 'Contenu&nbsp;: magic.wizards.com, 20/10/2026. Photo&nbsp;: TCGplayer. © Wizards of the Coast. Star&nbsp;Trek&nbsp;™&nbsp;&amp;&nbsp;©&nbsp;CBS&nbsp;Studios&nbsp;Inc.';
 carousel([
   ['1-couverture', `${ghosts([[60, 1070, 80, -6], [940, 1050, 70, 8]])}${track(0, 1180, .4)}${head('LE GUIDE', 'magic', 'Les produits scellés')}
