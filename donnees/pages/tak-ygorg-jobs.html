@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="en" data-theme="ygorganization">
+  <head>
+<meta name="sentry-release" content="998ac45ed1b3538b9e73c99b33e8cf30f891940c"/><meta name="sentry-trace" content="c77752810bde48c68f74368016cc64ae-bc837f0913b88136"/><meta name="baggage" content="sentry-environment=production,sentry-release=998ac45ed1b3538b9e73c99b33e8cf30f891940c,sentry-public_key=64229838b57d93cb0283aef7ad9e558c,sentry-trace_id=c77752810bde48c68f74368016cc64ae,sentry-org_id=541633"/>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Ad scripts (Freestar/GPT, Ad Shield's ad-block recovery) wrap history.pushState and call the
+         original without binding `this`. SvelteKit then throws Illegal invocation after preventDefault,
+         so article clicks on the home page fail while direct loads work. This must run before any of
+         them, so it sits above the Ad Shield placeholder and outside the strippable ads block.
+         `this` is checked with instanceof: in this sloppy-mode function an unbound call gets `window`,
+         so `this || history` would still hand `window` to the native method. -->
+    <script data-cfasync="false">
+      (function () {
+        try {
+          var proto = History.prototype;
+          var push = proto.pushState;
+          var replace = proto.replaceState;
+          proto.pushState = function () {
+            return push.apply(this instanceof History ? this : history, arguments);
+          };
+          proto.replaceState = function () {
+            return replace.apply(this instanceof History ? this : history, arguments);
+          };
+        } catch (e) {
+          console.error('Error wrapping history.pushState', e);
+        }
+      })();
+    </script>
+    <!-- Svelte builds every component by setting innerHTML on a <template> and walking the parsed
+         nodes, anchor comments included. Ad-block recovery scripts can replace the innerHTML setter on
+         Element.prototype; a replacement that rewrites the markup leaves Svelte walking past the last
+         node, which throws "Illegal invocation" / "The Node.nextSibling getter can only be used on
+         instances of Node" and aborts client-side navigation. <template> gets its own copy of the
+         native accessor, so hooks on Element.prototype never see Svelte's templates (they still see
+         every other element). Like the pushState guard, this must run before the ad scripts.
+         __ygorgNativeDom keeps the native functions so hooks.client.ts can tag Sentry events with
+         which DOM APIs were replaced (see src/lib/analytics/dom-hooks.ts). -->
+    <script data-cfasync="false">
+      (function () {
+        try {
+          var innerHTML = Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML');
+          Object.defineProperty(HTMLTemplateElement.prototype, 'innerHTML', {
+            configurable: true,
+            enumerable: innerHTML.enumerable,
+            get: innerHTML.get,
+            set: innerHTML.set,
+          });
+          Object.defineProperty(window, '__ygorgNativeDom', {
+            value: {
+              innerHTMLSet: innerHTML.set,
+              createElement: Document.prototype.createElement,
+              importNode: Document.prototype.importNode,
+              cloneNode: Node.prototype.cloneNode,
+            },
+          });
+        } catch (e) {
+          console.error('Error pinning template innerHTML', e);
+        }
+      })();
+    </script>
+    <!-- Replaced with the Ad Shield script by hooks.server.ts when ads are shown (see tools/ad-shield-vite.ts). -->
+    <!-- vp-v2: Dec 25, 2026, 5:21 PM -->
+<!-- level: essential trigger: vite-plugin domain: ygorganization.com ts: 1798219290842 -->
+<script data-cfasync="false" nowprocket="">
+(()=>{"use strict";const Collectors={HTMLIFrameElement_contentWindow:()=>Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype,"contentWindow"),XMLHttpRequest_open:()=>collectFunction(window,"XMLHttpRequest","open"),XMLHttpRequest_send:()=>collectFunction(window,"XMLHttpRequest","send"),Window_decodeURIComponent:()=>collectFunction(window,"Window","decodeURIComponent"),Window_fetch:()=>collectFunction(window,"Window","fetch"),Element_setAttribute:()=>collectFunction(window,"Element","setAttribute"),EventTarget_addEventListener:()=>collectFunction(window,"EventTarget","addEventListener"),EventTarget_removeEventListener:()=>collectFunction(window,"EventTarget","removeEventListener"),Document_write:()=>collectFunction(window,"Document","write"),Document_writeln:()=>collectFunction(window,"Document","writeln"),Document_querySelector:()=>collectFunction(window,"Document","querySelector"),Document_querySelectorAll:()=>collectFunction(window,"Document","querySelectorAll"),Document_createElement:()=>collectFunction(window,"Document","createElement"),Node_appendChild:()=>collectFunction(window,"Node","appendChild"),Node_insertBefore:()=>collectFunction(window,"Node","insertBefore"),Node_replaceChild:()=>collectFunction(window,"Node","replaceChild"),Node_textContent:()=>Object.getOwnPropertyDescriptor(Node.prototype,"textContent"),Element_append:()=>collectFunction(window,"Element","append"),Element_prepend:()=>collectFunction(window,"Element","prepend"),Element_replaceWith:()=>collectFunction(window,"Element","replaceWith"),Element_replaceChildren:()=>collectFunction(window,"Element","replaceChildren"),Element_insertAdjacentElement:()=>collectFunction(window,"Element","insertAdjacentElement"),Element_insertAdjacentHTML:()=>collectFunction(window,"Element","insertAdjacentHTML"),Element_innerHTML:()=>Object.getOwnPropertyDescriptor(Element.prototype,"innerHTML"),Element_setAttributeNode:()=>collectFunction(window,"Element","setAttributeNode"),Attr_value:()=>Object.getOwnPropertyDescriptor(Attr.prototype,"value"),HTMLScriptElement_text:()=>Object.getOwnPropertyDescriptor(HTMLScriptElement.prototype,"text"),HTMLScriptElement_type:()=>Object.getOwnPropertyDescriptor(HTMLScriptElement.prototype,"type"),HTMLScriptElement_src:()=>Object.getOwnPropertyDescriptor(HTMLScriptElement.prototype,"src"),HTMLIFrameElement_src:()=>Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype,"src"),HTMLIFrameElement_srcdoc:()=>Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype,"srcdoc"),HTMLIFrameElement_contentDocument:()=>Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype,"contentDocument"),HTMLAnchorElement_href:()=>Object.getOwnPropertyDescriptor(HTMLAnchorElement.prototype,"href"),HTMLImageElement_src:()=>Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,"src"),HTMLMetaElement_httpEquiv:()=>Object.getOwnPropertyDescriptor(HTMLMetaElement.prototype,"httpEquiv"),HTMLMetaElement_content:()=>Object.getOwnPropertyDescriptor(HTMLMetaElement.prototype,"content"),XMLHttpRequest_getResponseHeader:()=>collectFunction(window,"XMLHttpRequest","getResponseHeader"),HTMLElement_onerror:()=>Object.getOwnPropertyDescriptor(HTMLElement.prototype,"onerror"),XMLHttpRequest_response:()=>Object.getOwnPropertyDescriptor(XMLHttpRequest.prototype,"response"),XMLHttpRequest_responseText:()=>Object.getOwnPropertyDescriptor(XMLHttpRequest.prototype,"responseText"),Window_Function:()=>Object.getOwnPropertyDescriptor(window,"Function"),Element_matches:()=>collectFunction(window,"Element","matches"),Function_toString:()=>collectFunction(window,"Function","toString")},SAFE_API="__sa_"+window.btoa(window.location.href);function resolvePropertyHost(_window,target){var _window$target;return"window"===target.toLowerCase()?_window:"document"===target?_window.document:"JSON"===target?_window.JSON:null===(_window$target=_window[target])||void 0===_window$target?void 0:_window$target.prototype}const safe={get(){return this.collect(),window[SAFE_API]},collectOne(key){window[SAFE_API]=window[SAFE_API]||{},window[SAFE_API][key]||(window[SAFE_API][key]=Collectors[key]())},collect(){window[SAFE_API]=window[SAFE_API]||{};for(const[key,collector]of Object.entries(Collectors))window[SAFE_API][key]||(window[SAFE_API][key]=collector())}};function collectFunction(_window,obj,func){var _resolvePropertyHost;return null===(_resolvePropertyHost=resolvePropertyHost(_window,obj))||void 0===_resolvePropertyHost?void 0:_resolvePropertyHost[func]}const hash=str=>{let hash=0;for(let i=0,len=str.length;i<len;i++){hash=(hash<<5)-hash+str.charCodeAt(i),hash|=0}return hash};function setPropertySafe(prototype,key,value){const propertyDescriptor=Object.getOwnPropertyDescriptor(prototype,key);if(propertyDescriptor){const newProperty={...propertyDescriptor,value};delete newProperty.get,delete newProperty.set,Object.defineProperty(prototype,key,newProperty)}else prototype[key]=value}function getAsInjectedKeyByHostname(hostname){return"as_"+hash(hostname+"_as_injected_functions")}function getAsPrehookedKeyByHostname(hostname){return"as_"+hash(hostname+"_as_prehooked_functions")}function getAsAPIs(_window,key,blankHostnameKey,create){const currentAPIs=_window[key];if(currentAPIs)return currentAPIs;if(_window!==window&&key!==blankHostnameKey){const blankHostnameAPIs=_window[blankHostnameKey];if(blankHostnameAPIs)return blankHostnameAPIs}const apis=create();return _window[key]=apis,apis}function getAsPrehookedAPIs(_window){return getAsAPIs(_window,function(_window){return getAsPrehookedKeyByHostname(_window.location.hostname)}(_window),getAsPrehookedKeyByHostname(""),(()=>({})))}function getAsInjectedAPIs(_window){return getAsAPIs(_window,function(_window){return getAsInjectedKeyByHostname(_window.location.hostname)}(_window),getAsInjectedKeyByHostname(""),(()=>({})))}(()=>{var _window,_window2;const IS_PREHOOKED=function(_window){return"as_"+hash(_window.location.hostname+"_as_prehooked")}(window);window[IS_PREHOOKED]||(safe.collect(),(_window=window)["__as_ready_resolve"]||(_window.__as_ready_resolve=[]),(_window2=window)["__as_rej"]||(_window2.__as_rej=[]),function(target,key,wrapper){let _window=arguments.length>3&&void 0!==arguments[3]?arguments[3]:window,config=arguments.length>4?arguments[4]:void 0;const targetKey=target+"_"+key,targetPrehookedAPIs=getAsPrehookedAPIs(_window);if(targetPrehookedAPIs[targetKey])return;const prototype=resolvePropertyHost(_window,target),originFunction=_window===window?safe.get()[targetKey]:null==prototype?void 0:prototype[key];if(!originFunction)return;const targetInjectedAPIs=getAsInjectedAPIs(_window),_newFunc=function(){for(var _len=arguments.length,args=new Array(_len),_key=0;_key<_len;_key++)args[_key]=arguments[_key];try{const injectedHookedFunction=targetInjectedAPIs[targetKey];return injectedHookedFunction&&"function"==typeof injectedHookedFunction?injectedHookedFunction.call(this,originFunction,...args):originFunction.call(this,...args)}catch(e){return originFunction.call(this,...args)}},newFunc=wrapper?wrapper(_newFunc):_newFunc;null!=config&&config.nonConstructible&&Object.defineProperty(newFunc,"prototype",{value:void 0}),Object.defineProperty(newFunc,"name",{value:key}),Object.defineProperty(newFunc,"__prehooked",{value:!0}),setPropertySafe(prototype,key,newFunc),window.__as_ready_resolve.push((()=>{window.adshield&&!window.adshield.isAdBlockerDetected&&prototype[key]===newFunc&&setPropertySafe(prototype,key,originFunction)})),targetPrehookedAPIs[targetKey]=newFunc}("Window","fetch"),function(target,key,onOriginGet){let _window=arguments.length>3&&void 0!==arguments[3]?arguments[3]:window;const targetKey=target+"_"+key,targetPrehookedAPIs=getAsPrehookedAPIs(_window);if(targetPrehookedAPIs[targetKey])return;const prototype=resolvePropertyHost(_window,target);if(!prototype)return;const originPropertyDescriptor=_window===window?safe.get()[targetKey]:Object.getOwnPropertyDescriptor(prototype,key);if(!originPropertyDescriptor||!originPropertyDescriptor.configurable||originPropertyDescriptor.value)return;const targetInjectedAPIs=getAsInjectedAPIs(_window),newGetter=function(){var _originPropertyDescri;const injectedHookedProperty=targetInjectedAPIs[targetKey];for(var _len2=arguments.length,args=new Array(_len2),_key2=0;_key2<_len2;_key2++)args[_key2]=arguments[_key2];if(injectedHookedProperty&&"object"==typeof injectedHookedProperty&&injectedHookedProperty.get)return injectedHookedProperty.get.call(this,originPropertyDescriptor,...args);const originValue=null===(_originPropertyDescri=originPropertyDescriptor.get)||void 0===_originPropertyDescri?void 0:_originPropertyDescri.call(this,...args);try{null==onOriginGet||onOriginGet.call(this,originValue)}catch(_){}return originValue};Object.defineProperty(newGetter,"name",{value:"get "+key}),Object.defineProperty(newGetter,"__prehooked",{value:!0});const newSetter=function(){var _originPropertyDescri2;const injectedHookedProperty=targetInjectedAPIs[targetKey];for(var _len3=arguments.length,args=new Array(_len3),_key3=0;_key3<_len3;_key3++)args[_key3]=arguments[_key3];return injectedHookedProperty&&"object"==typeof injectedHookedProperty&&injectedHookedProperty.set?injectedHookedProperty.set.call(this,originPropertyDescriptor,...args):null===(_originPropertyDescri2=originPropertyDescriptor.set)||void 0===_originPropertyDescri2?void 0:_originPropertyDescri2.call(this,...args)};Object.defineProperty(newSetter,"name",{value:"set "+key}),Object.defineProperty(newSetter,"__prehooked",{value:!0}),Object.defineProperty(prototype,key,{...originPropertyDescriptor,get:originPropertyDescriptor.get?newGetter:void 0,set:originPropertyDescriptor.set?newSetter:void 0}),targetPrehookedAPIs[targetKey]={...originPropertyDescriptor,get:originPropertyDescriptor.get?newGetter:void 0,set:originPropertyDescriptor.set?newSetter:void 0}}("HTMLIFrameElement","contentWindow"),window[IS_PREHOOKED]=!0)})()})();
+!function(){function a6D(e,t){const r=a6Q();return(a6D=function(e,t){return r[e-=324]})(e,t)}function a6Q(){const e=["map","isbot","platform","setAttribute","AdsBot-Google","appendChild","width","padStart","aarch64","colorDepth","UNMASKED_VENDOR_WEBGL","connection","deviceMemory","webgl","effectiveType","maxTouchPoints","join","test","createElement","userAgent","gpuRenderer","canvas","1405295wIAfYc","10mpbQMW","hostname","screenHeight","jsHeapSizeLimit","467541mBYvPE","error","load","Windows","gpuVendor","jsHeapSizeLimitMB","height","string",".js","webdriver","round","mozConnection","SECSSOBrowserChrome","WEBGL_debug_renderer_info","getParameter","length","14HrfFDy","src","secssobrowserchrome-ua"," daum[ /]| deusu/| yadirectfetcher|(?:^|[^g])news(?!sapphire)|(?<! (?:channel/|google/))google(?!(app|/google| pixel))|(?<! cu)bots?(?:\\b|_)|(?<!(?:lib))http|(?<![hg]m)score|@[a-z][\\w-]+\\.|\\(\\)|\\.com\\b|\\btime/|^<|^[\\w \\.\\-\\(?:\\):]+(?:/v?\\d+(?:\\.\\d+)?(?:\\.\\d{1,10})*?)?(?:,|$)|^[^ ]{50,}$|^\\d+\\b|^\\w*search\\b|^\\w+/[\\w\\(\\)]*$|^active|^ad muncher|^amaya|^avsdevicesdk/|^biglotron|^bot|^bw/|^clamav[ /]|^client/|^cobweb/|^custom|^ddg[_-]android|^discourse|^dispatch/\\d|^downcast/|^duckduckgo|^facebook|^getright/|^gozilla/|^hobbit|^hotzonu|^hwcdn/|^jeode/|^jetty/|^jigsaw|^microsoft bits|^movabletype|^mozilla/5\\.0\\s[a-z\\.-]+$|^mozilla/\\d\\.\\d \\(compatible;?\\)$|^mozilla/\\d\\.\\d \\w*$|^navermailapp|^netsurf|^offline|^owler|^php|^postman|^python|^rank|^read|^reed|^rest|^rss|^snapchat|^space bison|^svn|^swcd |^taringa|^thumbor/|^track|^valid|^w3c|^webbandit/|^webcopier|^wget|^whatsapp|^wordpress|^xenu link sleuth|^yahoo|^yandex|^zdm/\\d|^zoom marketplace/|^{{.*}}$|adscanner/|analyzer|archive|ask jeeves/teoma|bit\\.ly/|bluecoat drtr|browsex|burpcollaborator|capture|catch|check\\b|checker|chrome-lighthouse|chromeframe|classifier|cloudflare|convertify|crawl|cypress/|dareboost|datanyze|dejaclick|detect|dmbrowser|download|evc-batch/|exaleadcloudview|feed|firephp|functionize|gomezagent|headless|httrack|hubspot marketing grader|hydra|ibisbrowser|images|infrawatch|insight|inspect|iplabel|ips-agent|java(?!;)|jsjcw_scanner|library|linkcheck|mail\\.ru/|manager|measure|neustar wpm|node|nutch|offbyone|optimize|pageburst|pagespeed|parser|perl|phantomjs|pingdom|powermarks|preview|proxy|ptst[ /]\\d|reputation|resolver|retriever|rexx;|rigor|rss\\b|scanner\\.|scrape|server|sogou|sparkler/|speedcurve|spider|splash|statuscake|supercleaner|synapse|synthetic|tools|torrent|trace|transcoder|url|virtuoso|wappalyzer|webglance|webkit2png|whatcms/|zgrab","X11","rtt","connectionType","6853260SNhxaQ","head","experimental-webgl","remove","12615471qxXaUu","now","getOwnPropertyDescriptor","get","4656777BtxfKv","split","memory","getExtension","UNMASKED_RENDERER_WEBGL","currentScript","includes","2BAcyTE","result","6799832acaDBP","addEventListener","https://","downlink","replace","x11-aarch64","script","concat","Macintosh","ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_","toString","ZGF0YS1zZGs=","device-bot-detection","screenWidth","prototype","40076432nxgwUe","ZGF0YS10cw==","devicePixelRatio","indexOf","YXNfZXNzZW50aWFs","hardwareConcurrency","12Vhmrij","getContext","slice"];return(a6Q=function(){return e})()}(function(){const e=a6D,t=a6Q();for(;;)try{if(871446==-parseInt(e(359))/1*(-parseInt(e(397))/2)+-parseInt(e(390))/3+-parseInt(e(329))/4*(parseInt(e(354))/5)+-parseInt(e(382))/6+parseInt(e(375))/7*(parseInt(e(399))/8)+-parseInt(e(386))/9*(parseInt(e(355))/10)+parseInt(e(414))/11)break;t.push(t.shift())}catch(e){t.push(t.shift())}})(),(()=>{"use strict";var e,t=/bot|crawl|http|lighthouse|scan|search|spider/i;let r=!1;const a=e=>({result:!0,reason:e});(o=>{const n=a6D;null===(o=document[n(395)])||void 0===o||o[n(385)]();const c=e=>{const t=n;if(0===e[t(374)])return;const[r,...a]=e,o=document[t(350)](t(405));o[t(376)]=t(401)[t(406)](r,"/d5ml6/Tlsk3w/q3pc6/")[t(406)]((()=>{const e=t,r=e(408),a=btoa(location[e(356)])[e(403)](/\+/g,"-")[e(403)](/\//g,"_")[e(403)](/=+$/,""),o="JAgV",n=(Date[e(387)]()/36e5|0)[e(409)](36)[e(339)](4,"0")[e(331)](-4);let c="";for(let t=0;t<4;t++)c+=r[(r[e(326)](o[t])+r[e(326)](n[t]))%64];let s="";for(let t=0;t<a[e(374)];t++)s+=r[(r[e(326)](a[t])+r[e(326)](c[t%4]))%64];const i=[0,0,0,0],l=o+n+s;for(let t=0;t<l[e(374)];t++)i[t%4]=(i[t%4]+r[e(326)](l[t]))%64;return l+i[e(332)]((e=>r[e]))[e(348)]("")})(),t(367)),o[t(335)](atob(t(410)),atob("d3AtZS8xLjAuNA==")),o[t(335)](atob(t(324)),"1798219290842"),o[t(400)](t(360),(()=>c(a))),o[t(400)](t(361),(()=>window[btoa(atob(t(327))+location[t(356)])[t(403)](/=+$/,"")]||c(a))),document[t(383)][t(337)](o)};(()=>{const o=a6D;if(!r&&(r=(()=>{const e=a6D;try{var t;if(null!==(t=Object[e(388)](navigator,e(351)))&&void 0!==t&&t[e(389)])return!0;if(e(336)==Reflect[e(389)](Navigator[e(413)],e(351),navigator))try{return Reflect[e(389)](Navigator[e(413)],e(351)),!0}catch(e){}return!1}catch(e){return!0}})(),!r)){const r=navigator[o(351)];try{if(n=r,Boolean(n)&&function(){const r=o;if(e instanceof RegExp)return e;try{e=new RegExp(r(378),"i")}catch(r){e=t}return e}()[o(349)](n))return a(o(333))}catch(e){}if(r[o(396)](o(379))&&r[o(396)](o(340)))return a(o(404));if(r[o(396)](o(371)))return a(o(377))}var n;try{const{result:e}=(()=>{const e=a6D;var t;const r=function(){const e=a6D,t={};try{t[e(328)]=navigator[e(328)]}catch(e){}try{t[e(344)]=navigator[e(344)]}catch(e){}try{t[e(334)]=navigator[e(334)]}catch(e){}try{t[e(347)]=navigator[e(347)]}catch(e){}try{t[e(368)]=navigator[e(368)]}catch(e){}try{const r=document[e(350)](e(353)),a=r[e(330)](e(345))||r[e(330)](e(384));if(a){const r=a[e(393)](e(372));r&&(t[e(363)]=a[e(373)](r[e(342)]),t[e(352)]=a[e(373)](r[e(394)]))}}catch(e){}try{t[e(412)]=screen[e(338)]}catch(e){}try{t[e(357)]=screen[e(365)]}catch(e){}try{t[e(325)]=devicePixelRatio}catch(e){}try{t[e(341)]=screen[e(341)]}catch(e){}try{const r=navigator[e(343)]||navigator[e(370)];r&&(t[e(381)]=r[e(346)],t[e(402)]=r[e(402)],t[e(380)]=r[e(380)])}catch(e){}try{const r=performance[e(392)];r&&(t[e(364)]=Math[e(369)](r[e(358)]/1048576))}catch(e){}return t}();let a=0;!0===r[e(368)]&&(a+=100);const o=String(null!==(t=r[e(352)])&&void 0!==t?t:"");/SwiftShader/i[e(349)](o)&&(a+=60),/llvmpipe/i[e(349)](o)&&(a+=60);const n=Number(r[e(328)])||0;return n>128?a+=100:n>0&&n<=2&&(a+=20),800===r[e(412)]&&600===r[e(357)]&&(a+=50),10===Number(r[e(402)])&&0===Number(r[e(380)])&&(a+=40),e(366)==typeof r[e(334)]&&/^Linux\b/i[e(349)](r[e(334)])&&(navigator[e(351)][e(396)](e(362))||navigator[e(351)][e(396)](e(407)))&&(a+=60),{result:a>=70,score:a,deviceInfo:r}})();if(e)return a(o(411))}catch(e){}return{result:!1}})()[n(398)]||c(atob("aHRtbC1sb2FkLmNjLGtpdC53aGFsZWJyb29rLm1lLGNvaW4uZnVubnlhc3Rlci5jb20scGlsZS5jcmVhdGl2ZWJyYXNzLm9yZyx0ZXJtLmNhdmVoZWF0aC5wcm8=")[n(391)](","))})()})();
+}();
+</script>
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('ygorg-color-scheme');
+          document.documentElement.setAttribute('data-theme', stored === 'light' ? 'ygorganization-light' : 'ygorganization');
+        } catch (e) {}
+      })();
+    </script>
+    <!--sveltekit-ads-start-->
+    <!-- Below is a recommended list of pre-connections, which allow the network to establish each connection quicker, speeding up response times and improving ad performance. -->
+    <link rel="preconnect" href="https://a.pub.network/" crossorigin="anonymous" />
+    <link rel="preconnect" href="https://b.pub.network/" crossorigin="anonymous" />
+    <link rel="preconnect" href="https://c.pub.network/" crossorigin="anonymous" />
+    <link rel="preconnect" href="https://d.pub.network/" crossorigin="anonymous" />
+    <link rel="preconnect" href="https://btloader.com/" crossorigin="anonymous" />
+    <link rel="preconnect" href="https://api.btloader.com/" crossorigin="anonymous" />
+    <!-- Below is a link to a CSS file that accounts for Cumulative Layout Shift, a new Core Web Vitals subset that Google uses to help rank your site in search -->
+    <!-- The file is intended to eliminate the layout shifts that are seen when ads load into the page. If you don't want to use this, simply remove this file -->
+    <!-- To find out more about CLS, visit https://web.dev/vitals/ -->
+    <link rel="stylesheet" href="https://a.pub.network/ygorganization/cls.css" />
+    <script data-cfasync="false" type="text/javascript">
+      // Must be `var` so freestar is global and `freestar || {}` does not hit TDZ
+      var freestar = freestar || {};
+      freestar.queue = freestar.queue || [];
+      freestar.config = freestar.config || {};
+      freestar.config.enabled_slots = [];
+      freestar.initCallback = function () {
+        freestar.config.enabled_slots.length === 0 ? (freestar.initCallbackCalled = false) : freestar.newAdSlots(freestar.config.enabled_slots);
+      };
+    </script>
+
+    <script data-cfasync="false">
+      if (location.origin !== 'https://ygorganization.com') {
+        console.log(`Location origin is ${location.origin}, setting page_url to https://ygorganization.com/`);
+        freestar.queue.push(function () {
+          googletag.pubads().set('page_url', 'https://ygorganization.com/');
+        });
+      }
+    </script>
+    <!-- Freestar Recovered: ad-block detection / recovery messaging. Must load before pubfig. -->
+    <script data-cfasync="false" type="text/javascript">
+      (() => {
+        var h = (o, e, n) =>
+          new Promise((t, i) => {
+            var s = (p) => {
+                try {
+                  l(n.next(p));
+                } catch (y) {
+                  i(y);
+                }
+              },
+              d = (p) => {
+                try {
+                  l(n.throw(p));
+                } catch (y) {
+                  i(y);
+                }
+              },
+              l = (p) => (p.done ? t(p.value) : Promise.resolve(p.value).then(s, d));
+            l((n = n.apply(o, e)).next());
+          });
+        var R,
+          Oe = new Uint8Array(16);
+        function M() {
+          if (!R && ((R = typeof crypto != 'undefined' && crypto.getRandomValues && crypto.getRandomValues.bind(crypto)), !R))
+            throw new Error('crypto.getRandomValues() not supported. See https://github.com/uuidjs/uuid#getrandomvalues-not-supported');
+          return R(Oe);
+        }
+        var u = [];
+        for (let o = 0; o < 256; ++o) u.push((o + 256).toString(16).slice(1));
+        function me(o, e = 0) {
+          return (
+            u[o[e + 0]] +
+            u[o[e + 1]] +
+            u[o[e + 2]] +
+            u[o[e + 3]] +
+            '-' +
+            u[o[e + 4]] +
+            u[o[e + 5]] +
+            '-' +
+            u[o[e + 6]] +
+            u[o[e + 7]] +
+            '-' +
+            u[o[e + 8]] +
+            u[o[e + 9]] +
+            '-' +
+            u[o[e + 10]] +
+            u[o[e + 11]] +
+            u[o[e + 12]] +
+            u[o[e + 13]] +
+            u[o[e + 14]] +
+            u[o[e + 15]]
+          );
+        }
+        var Ne = typeof crypto != 'undefined' && crypto.randomUUID && crypto.randomUUID.bind(crypto),
+          Y = { randomUUID: Ne };
+        function Fe(o, e, n) {
+          if (Y.randomUUID && !e && !o) return Y.randomUUID();
+          o = o || {};
+          let t = o.random || (o.rng || M)();
+          if (((t[6] = (t[6] & 15) | 64), (t[8] = (t[8] & 63) | 128), e)) {
+            n = n || 0;
+            for (let i = 0; i < 16; ++i) e[n + i] = t[i];
+            return e;
+          }
+          return me(t);
+        }
+        var H = Fe;
+        typeof document != 'undefined' &&
+          ((U = document.createElement('style')),
+          U.setAttribute('type', 'text/css'),
+          U.appendChild(
+            document.createTextNode(
+              'div.njp4lk{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);z-index:999999}div.njp4lk *{box-sizing:border-box}div.njp4lk div._1fe56bu{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;justify-content:flex-start;min-height:25vh;width:50%;background-color:#fff;border:none;border-radius:1em;box-shadow:0 0 10px rgba(0,0,0,0.3);text-align:center;font-size:13px;font-family:Arial,Helvetica,sans-serif;font-weight:bold;line-height:2;color:#000000}div.njp4lk div._1fe56bu *:before,div.njp4lk div._1fe56bu *:after{content:"";display:none}@media screen and (max-width:479px){div.njp4lk div._1fe56bu{font-size:13px;width:90%}}@media screen and (min-width:480px){div.njp4lk div._1fe56bu{font-size:14px;width:80%}}@media screen and (min-width:608px){div.njp4lk div._1fe56bu{font-size:14px;width:70%}}@media screen and (min-width:960px){div.njp4lk div._1fe56bu{font-size:16px;width:70%}}@media screen and (min-width:1200px){div.njp4lk div._1fe56bu{font-size:16px;width:840px}}div.njp4lk div._1fe56bu div.g1ldst{width:100%;background-color:transparent;border:0;color:inherit;display:block;font-size:1em;font-family:inherit;letter-spacing:normal;margin:0;opacity:1;outline:none;padding:1em 2em;position:static;text-align:center}div.njp4lk div._1fe56bu div.g1ldst img{display:inline;margin:0 0 16px 0;padding:0;max-width:240px;max-height:60px}div.njp4lk div._1fe56bu div.g1ldst h2{display:block;line-height:1.3;padding:0;font-family:inherit;font-weight:normal;font-style:normal;text-decoration:initial;text-align:center;font-size:1.75em;margin:0;color:inherit}div.njp4lk div._1fe56bu div.g1ldst h2:not(img+*){margin-top:30px}div.njp4lk div._1fe56bu div.g1ldst span._1jddiyp{position:absolute;top:0;right:15px;font-size:2em;font-weight:normal;cursor:pointer;color:inherit}div.njp4lk div._1fe56bu div.g1ldst span._1jddiyp:hover{filter:brightness(115%)}div.njp4lk div._1fe56bu section{width:100%;margin:0;padding:1em 2em;text-align:center;font-family:inherit;color:inherit;background:transparent}div.njp4lk div._1fe56bu section p{display:block;margin:0 0 1em 0;line-height:1.5;text-align:center;font-size:1em;font-family:inherit;color:inherit;overflow-wrap:break-word;font-weight:normal;font-style:normal;text-decoration:initial}div.njp4lk div._1fe56bu section p:last-of-type{margin:0 0 1.5em 0}div.njp4lk div._1fe56bu section.azu1m7{display:block}div.njp4lk div._1fe56bu section.azu1m7._1mmz430{display:none}div.njp4lk div._1fe56bu section.azu1m7 a.f7bf7s._48wj66{color:var(--_48wj66)}div.njp4lk div._1fe56bu section.azu1m7 a.f7bf7s.tvc6bd{text-decoration:var(--tvc6bd)}div.njp4lk div._1fe56bu section.azu1m7 a.f7bf7s._1nr0qf9:visited{color:var(--_1nr0qf9)}div.njp4lk div._1fe56bu section.azu1m7 div._1v7fifq{display:block;margin:0.75em;padding:0}div.njp4lk div._1fe56bu section.azu1m7 div._1v7fifq p._1w37zro{max-width:80%;margin:0 auto;padding:0;font-size:0.85em;color:inherit;font-style:normal;font-weight:normal;cursor:pointer}div.njp4lk div._1fe56bu section._8kgyu3{display:block}div.njp4lk div._1fe56bu section._8kgyu3._1mmz430{display:none}div.njp4lk div._1fe56bu section._8kgyu3 h4.h883tc{color:inherit;text-align:initial;font-weight:normal;font-family:inherit;font-size:1.125em;margin:0 0 0.5em 0.5em}div.njp4lk div._1fe56bu section._8kgyu3 div._1br7q5h{display:flex;margin:1.5em 0}div.njp4lk div._1fe56bu section._8kgyu3 div._1br7q5h ul._1wjmyvl{max-height:300px;flex:2;list-style:none;overflow-y:auto;margin:0 1em 0 0;padding-inline-start:0}@media screen and (min-width:608px){div.njp4lk div._1fe56bu section._8kgyu3 div._1br7q5h ul._1wjmyvl{flex:1;margin:0 2em 0 0}}div.njp4lk div._1fe56bu section._8kgyu3 div._1br7q5h ul._1wjmyvl li{padding:0.75em;cursor:pointer;background:rgba(0,0,0,0.05);font-weight:bold}div.njp4lk div._1fe56bu section._8kgyu3 div._1br7q5h ul._1wjmyvl li:hover{background:rgba(0,0,0,0.075)}div.njp4lk div._1fe56bu section._8kgyu3 div._1br7q5h ul._1wjmyvl li._1a7k5jy{color:var(--szekeq);background:var(--_1gxi06q)}div.njp4lk div._1fe56bu section._8kgyu3 div._1br7q5h div.eqvby7{max-height:300px;overflow-y:auto;flex:3;display:flex;flex-direction:column;justify-content:space-between;text-align:initial}div.njp4lk div._1fe56bu section._8kgyu3 div._1br7q5h div.eqvby7 ol._1jzfi39{display:none;list-style-type:decimal;text-align:initial;padding:0;margin:0 2em;font-weight:normal}div.njp4lk div._1fe56bu section._8kgyu3 div._1br7q5h div.eqvby7 ol._1jzfi39._1a7k5jy{display:block}div.njp4lk div._1fe56bu section._8kgyu3 div._1br7q5h div.eqvby7 p{margin:1em 0 0;text-align:inherit;font-style:italic}div.njp4lk div._1fe56bu section._8kgyu3 button.mnu4th{font-size:1em;text-transform:initial}div.njp4lk div._1fe56bu div._1fd4dix{display:flex;flex-wrap:wrap;justify-content:center}div.njp4lk div._1fe56bu .omcvf0{width:auto;height:auto;max-width:90%;cursor:pointer;display:inline-block;letter-spacing:normal;margin:0.75em;opacity:1;outline:none;overflow-wrap:break-word;font-family:inherit;font-weight:normal;font-style:normal;text-decoration:initial;text-transform:uppercase;text-align:center;color:#FFFFFF;font-size:1.15em;padding:0.75em 2em;padding-inline:2em;padding-block:0.75em;line-height:normal;background:#40C28A;border:none;border-radius:0.25em;box-shadow:none}div.njp4lk div._1fe56bu .omcvf0:hover{filter:brightness(115%);box-shadow:none}div.njp4lk div._1fe56bu .omcvf0.g47hlj{background:transparent;color:inherit;border:1px solid currentColor;text-decoration:none}div.njp4lk div._1fe56bu .omcvf0.g47hlj:link,div.njp4lk div._1fe56bu .omcvf0.g47hlj:visited,div.njp4lk div._1fe56bu .omcvf0.g47hlj:hover,div.njp4lk div._1fe56bu .omcvf0.g47hlj:focus,div.njp4lk div._1fe56bu .omcvf0.g47hlj:active{color:inherit;text-decoration:none}div.njp4lk div._1fe56bu a._2dkx9s{height:50px;width:50px;position:absolute;bottom:5px;right:5px}div.njp4lk div._1fe56bu a._2dkx9s img{position:initial;height:100%;width:100%;filter:drop-shadow(1px 1px 1px var(--jtb1qc))}'
+            )
+          ),
+          document.head.appendChild(U));
+        var U;
+        var pe = 'aHR0cHM6Ly9hLnB1Yi5uZXR3b3JrL2NvcmUvcHJlYmlkLXVuaXZlcnNhbC1jcmVhdGl2ZS5qcw==',
+          fe = 'aHR0cHM6Ly93d3cuZ29vZ2xldGFnc2VydmljZXMuY29tL3RhZy9qcy9ncHQuanM=',
+          ge = 'aHR0cHM6Ly9hLnB1Yi5uZXR3b3JrL2NvcmUvaW1ncy8xLnBuZw==',
+          he = 'ZGF0YS1mcmVlc3Rhci1hZA==',
+          be = 'c2l0ZS1jb25maWcuY29t',
+          ve = 'aHR0cHM6Ly9mcmVlc3Rhci5jb20vYWQtcHJvZHVjdHMvZGVza3RvcC1tb2JpbGUvZnJlZXN0YXItcmVjb3ZlcmVk',
+          ye = [
+            'Y29uZmlnLmNvbmZpZy1mYWN0b3J5LmNvbQ==',
+            'Y29uZmlnLmNvbnRlbnQtc2V0dGluZ3MuY29t',
+            'Y29uZmlnLnNpdGUtY29uZmlnLmNvbQ==',
+            'Y29uZmlnLmZyZmlndXJlcy5jb20=',
+          ];
+        var k = 'ZnMtYWRiLWVycg',
+          xe = () =>
+            h(void 0, null, function* () {
+              document.body || (yield new Promise((i) => document.addEventListener('DOMContentLoaded', i)));
+              let o = [
+                  'YWQ=',
+                  'YmFubmVyLWFk',
+                  'YmFubmVyX2Fk',
+                  'YmFubmVyLWFkLWNvbnRhaW5lcg==',
+                  'YWQtc2lkZXJhaWw=',
+                  'c3RpY2t5YWRz',
+                  'aW1wcnRudC1jbnQ=',
+                ],
+                e = document.createElement('div');
+              ((e.textContent = Math.random().toString()), e.setAttribute(atob(he), Math.random().toString()));
+              for (let i = 0; i < o.length; i++) e.classList.add(atob(o[i]));
+              ((e.style.display = 'block'), document.body.appendChild(e));
+              let n = window.getComputedStyle(e),
+                t = n == null ? void 0 : n.display;
+              if ((e.remove(), t === 'none')) throw new Error(k);
+            }),
+          W = (o, e = !1) =>
+            h(void 0, null, function* () {
+              return new Promise((n, t) => {
+                let i = document.createElement('script');
+                try {
+                  ((i.src = o),
+                    i.addEventListener('load', () => {
+                      e ? _e(o, n, t) : n();
+                    }),
+                    i.addEventListener('error', () => {
+                      t(k);
+                    }),
+                    document.head.appendChild(i));
+                } catch (s) {
+                  t(s);
+                } finally {
+                  i.remove();
+                }
+              });
+            }),
+          ke = (...e) =>
+            h(void 0, [...e], function* (o = atob(ge)) {
+              return new Promise((n, t) => {
+                let i = encodeURIComponent(new Date().toISOString().split('Z')[0]),
+                  s = document.createElement('img');
+                ((s.src = `${o}?x=${i}`),
+                  (s.onload = () =>
+                    h(void 0, null, function* () {
+                      (yield _e(o, n, t), n(), s.remove());
+                    })),
+                  (s.onerror = () => {
+                    (t(k), s.remove());
+                  }),
+                  document.body.appendChild(s));
+              });
+            }),
+          _e = (o, e, n) =>
+            h(void 0, null, function* () {
+              try {
+                let t = yield fetch(o),
+                  i = t == null ? void 0 : t.redirected,
+                  s = t == null ? void 0 : t.url;
+                i || (s ? s !== o : !1) ? n(k) : e();
+              } catch (t) {
+                n(k);
+              }
+            });
+        var Ce =
+          'data:image/png;base64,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';
+        var we =
+          'data:image/png;base64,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';
+        var Ze = ['cover', 'contain'],
+          Be = ['center', 'top', 'bottom', 'left', 'right'],
+          A = class {
+            constructor(e) {
+              ((this.config = null), (this.langCode = null), (this.languages = this.getUserPreferredLanguages(e)));
+            }
+            init() {
+              return h(this, null, function* () {
+                ((this.config = yield this.fetchConfig()),
+                  this.config !== null && ((this.langCode = this.getFirstSupportedLanguage(this.languages)), this.observe()));
+              });
+            }
+            fetchConfig() {
+              return h(this, null, function* () {
+                let e = ye,
+                  n = e.length - 1,
+                  t = Number.isNaN(Number(localStorage.getItem('fs.cdi'))) ? 0 : Number(localStorage.getItem('fs.cdi')),
+                  i = Number.isNaN(Number(localStorage.getItem('fs.cfc'))) ? 0 : Number(localStorage.getItem('fs.cfc')),
+                  d = `https://${atob(e[t])}/ygorganization.json`;
+                try {
+                  return (yield fetch(d)).json();
+                } catch (l) {
+                  return (i++, i >= 3 && ((i = 0), t++), t > n && (t = 0), null);
+                } finally {
+                  (localStorage.setItem('fs.cdi', t), localStorage.setItem('fs.cfc', i));
+                }
+              });
+            }
+            killScroll(e) {
+              if (e.isScrollDisabled) {
+                ((this.existingOverflow = document.body.style.overflow), (document.body.style.overflow = 'hidden'));
+                let n = window.pageYOffset || document.documentElement.scrollTop,
+                  t = window.pageXOffset || document.documentElement.scrollLeft;
+                ((document.body.style.top = `-${n}px`),
+                  (document.body.style.left = `-${t}px`),
+                  (window.onscroll = function () {
+                    window.scrollTo(t, n);
+                  }));
+              }
+            }
+            reviveScroll() {
+              ((document.body.style.overflow = this.existingOverflow || ''), (window.onscroll = function () {}));
+            }
+            getUserPreferredLanguages({ languages: e, language: n }) {
+              let t = e === void 0 ? [n] : e;
+              if (t)
+                return t.map((i) => {
+                  let s = i.trim().toLowerCase();
+                  if (!s.includes('zh')) return s.split(/-|_/)[0];
+                  let d = s.split(/-|_/)[1],
+                    l = ['hans', 'cn', 'sg'],
+                    p = ['hant', 'hk', 'mo', 'tw'];
+                  if (s === 'zh' || l.includes(d)) return 'zh';
+                  if (p.includes(d)) return 'zh-hant';
+                });
+            }
+            getFirstSupportedLanguage(e) {
+              let n = ['title', 'paragraphOne', 'buttonText'],
+                t = e.find((s) => n.every((d) => !!this.config[d][s]));
+              return t !== void 0 ? t : Object.keys(this.config.title).find((s) => n.every((d) => !!this.config[d][s])) || 'en';
+            }
+            getLocalizedTextContent(e, n, t = !1) {
+              var s;
+              let i = e[n];
+              if (i === void 0) throw new Error(`Config text not found for text key ${n}`);
+              return t ? ((s = i[this.langCode]) != null ? s : i.en) : i[this.langCode];
+            }
+            getPixelString(e) {
+              return typeof e == 'number' ? `${e}px` : null;
+            }
+            getSafeUrl(e, n) {
+              if (typeof e != 'string' || !e) return null;
+              try {
+                let t = new URL(e);
+                return n.includes(t.protocol) ? t.href : null;
+              } catch (t) {
+                return null;
+              }
+            }
+            toCssUrl(e) {
+              return `url("${e.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\a ').replace(/\r/g, '\\d ').replace(/\f/g, '\\c ')}")`;
+            }
+            pickContrastingColorValue(e, n, t) {
+              let i = e.substring(1, 7),
+                s = parseInt(i.substring(0, 2), 16),
+                d = parseInt(i.substring(2, 4), 16),
+                l = parseInt(i.substring(4, 6), 16);
+              return s * 0.299 + d * 0.587 + l * 0.114 >= 128 ? n : t;
+            }
+            generateOverlay(e) {
+              let {
+                  siteId: n,
+                  isCloseEnabled: t,
+                  dismissDuration: i,
+                  dismissDurationPv: s,
+                  logoUrl: d,
+                  font: l,
+                  paragraphTwo: p,
+                  paragraphThree: y,
+                  closeText: j,
+                  linkText: O,
+                  linkUrl: N,
+                  textColor: E,
+                  headerTextColor: S,
+                  buttonTextColor: C,
+                  headerBgColor: $,
+                  bgColor: T,
+                  buttonBgColor: w,
+                  borderColor: F,
+                  borderWidth: je,
+                  borderRadius: Ee,
+                  closeButtonColor: X,
+                  closeTextColor: Q,
+                  linkTextColor: V,
+                  linkTextDecoration: q,
+                  linkVisitedTextColor: Z,
+                  hasFsBranding: Se,
+                  disableInstructions: Te,
+                  secondaryButtonText: Ie,
+                  secondaryButtonUrl: ze,
+                  secondaryButtonBgColor: K,
+                  secondaryButtonTextColor: ee,
+                  bgImageUrl: Re,
+                  bgImageSize: te,
+                  bgImagePosition: ne,
+                } = e,
+                f = document.createElement('div');
+              (f.style.setProperty('--_1gxi06q', w || '#40C28A'),
+                f.style.setProperty('--szekeq', C || '#000000'),
+                f.style.setProperty('--jtb1qc', this.pickContrastingColorValue(T || '#FFFFFF', 'white', 'black')),
+                V && f.style.setProperty('--_48wj66', V),
+                Z && f.style.setProperty('--_1nr0qf9', Z),
+                q && f.style.setProperty('--tvc6bd', q),
+                f.classList.add('njp4lk'),
+                (f.id = 'y63rdk'),
+                (f.dir = 'auto'),
+                (this.oid = f.id));
+              let c = document.createElement('div');
+              (c.classList.add('_1fe56bu'), T && (c.style.backgroundColor = T), l && (c.style.fontFamily = l), E && (c.style.color = E));
+              let B = this.getPixelString(Ee),
+                P = this.getPixelString(je);
+              (B && (c.style.borderRadius = B),
+                (F || P) && (c.style.borderStyle = 'solid'),
+                F && (c.style.borderColor = F),
+                P && (c.style.borderWidth = P));
+              let oe = this.getSafeUrl(Re, ['https:']);
+              oe &&
+                ((c.style.backgroundImage = this.toCssUrl(oe)),
+                (c.style.backgroundRepeat = 'no-repeat'),
+                (c.style.backgroundSize = Ze.includes(te) ? te : 'cover'),
+                (c.style.backgroundPosition = Be.includes(ne) ? ne : 'center'));
+              let b = document.createElement('div');
+              if ((b.classList.add('g1ldst'), S && (b.style.color = S), $)) {
+                b.style.backgroundColor = $;
+                let r = B || '1em';
+                ((b.style.borderTopLeftRadius = r), (b.style.borderTopRightRadius = r));
+              }
+              if (d) {
+                let r = document.createElement('img');
+                ((r.src = d),
+                  (r.alt = 'Logo'),
+                  (r.onerror = function () {
+                    this.style.display = 'none';
+                  }),
+                  b.appendChild(r));
+              }
+              let ie = document.createElement('h2');
+              ((ie.textContent = this.getLocalizedTextContent(e, 'title')), b.appendChild(ie));
+              let v = document.createElement('section');
+              v.classList.add('azu1m7');
+              let re = document.createElement('p');
+              if (((re.textContent = this.getLocalizedTextContent(e, 'paragraphOne')), v.appendChild(re), p && Object.keys(p).length !== 0)) {
+                let r = document.createElement('p');
+                ((r.textContent = this.getLocalizedTextContent(e, 'paragraphTwo')), v.appendChild(r));
+              }
+              if (y && Object.keys(y).length !== 0) {
+                let r = document.createElement('p');
+                ((r.textContent = this.getLocalizedTextContent(e, 'paragraphThree')), v.appendChild(r));
+              }
+              let se = O && this.getLocalizedTextContent(e, 'linkText'),
+                ae = N && this.getLocalizedTextContent(e, 'linkUrl', !0);
+              if (se && ae) {
+                let r = document.createElement('div');
+                r.style.margin = '0 0 1em';
+                let a = document.createElement('a');
+                (a.classList.add('f7bf7s'),
+                  V && a.classList.add('_48wj66'),
+                  Z && a.classList.add('_1nr0qf9'),
+                  q && a.classList.add('tvc6bd'),
+                  (a.textContent = se),
+                  (a.href = ae),
+                  (a.target = '_blank'),
+                  (a.rel = 'noopener noreferrer'),
+                  r.appendChild(a),
+                  v.appendChild(r));
+              }
+              let x = document.createElement('button');
+              (x.classList.add('omcvf0'),
+                (x.tabIndex = 0),
+                (x.textContent = this.getLocalizedTextContent(e, 'buttonText')),
+                w && (x.style.backgroundColor = w),
+                C && (x.style.color = C),
+                (x.onclick = function () {
+                  (document.querySelector('section.azu1m7').classList.add('_1mmz430'),
+                    document.querySelector('section._8kgyu3').classList.remove('_1mmz430'));
+                }));
+              let de = Ie && this.getLocalizedTextContent(e, 'secondaryButtonText'),
+                le = ze && this.getSafeUrl(this.getLocalizedTextContent(e, 'secondaryButtonUrl'), ['http:', 'https:']);
+              if (de && le) {
+                let r = document.createElement('a');
+                (r.classList.add('omcvf0', 'g47hlj'),
+                  (r.textContent = de),
+                  (r.href = le),
+                  K && ((r.style.backgroundColor = K), (r.style.borderColor = 'transparent')),
+                  ee && (r.style.color = ee));
+                let a = document.createElement('div');
+                (a.classList.add('_1fd4dix'), a.appendChild(x), a.appendChild(r), v.appendChild(a));
+              } else v.appendChild(x);
+              if (t) {
+                let r = () => {
+                    if ((f.remove(), this.reviveScroll(), !i && !s)) {
+                      sessionStorage.setItem(`fs.adb${n || ''}.dis`, '1');
+                      return;
+                    }
+                    (sessionStorage.removeItem(`fs.adb${n || ''}.dis`), s ? this.updateValues('p') : i && this.updateValues('dt'));
+                  },
+                  a = document.createElement('span');
+                if (
+                  (a.classList.add('_1jddiyp'),
+                  (a.innerHTML = '&times;'),
+                  (a.tabIndex = 0),
+                  X && (a.style.color = X),
+                  a.addEventListener('click', r),
+                  b.appendChild(a),
+                  j && Object.keys(j).length !== 0)
+                ) {
+                  let g = document.createElement('div');
+                  g.classList.add('_1v7fifq');
+                  let m = document.createElement('p');
+                  (m.classList.add('_1w37zro'),
+                    (m.textContent = this.getLocalizedTextContent(e, 'closeText')),
+                    Q && (m.style.color = Q),
+                    m.addEventListener('click', r),
+                    g.appendChild(m),
+                    v.appendChild(g));
+                }
+              }
+              let Ue = (r) => {
+                  let a = document.querySelectorAll('._1wjmyvl > li'),
+                    g = document.getElementsByClassName('_1jzfi39');
+                  for (let m = 0; m < g.length; m++) (a[m].classList.remove('_1a7k5jy'), g[m].classList.remove('_1a7k5jy'));
+                  (a[r].classList.add('_1a7k5jy'), g[r].classList.add('_1a7k5jy'));
+                },
+                L = document.createElement('section');
+              L.classList.add('_8kgyu3', '_1mmz430');
+              let J = document.createElement('h4');
+              (J.classList.add('h883tc'), (J.textContent = this.getLocalizedTextContent(e, 'instructionsTitle')));
+              let I = document.createElement('div');
+              I.classList.add('_1br7q5h');
+              let G = document.createElement('ul');
+              G.classList.add('_1wjmyvl');
+              let z = document.createElement('div');
+              (z.classList.add('eqvby7'),
+                Te.forEach((r, a) => {
+                  let g = document.createElement('li');
+                  ((g.onclick = () => Ue(a)), (g.textContent = this.getLocalizedTextContent(r, 'name', !0)), G.appendChild(g));
+                  let m = document.createElement('ol');
+                  (m.classList.add('_1jzfi39'),
+                    a === 0 && (g.classList.add('_1a7k5jy'), m.classList.add('_1a7k5jy')),
+                    this.getLocalizedTextContent(r, 'steps').forEach((De) => {
+                      let ue = document.createElement('li');
+                      ((ue.textContent = De), m.appendChild(ue));
+                    }),
+                    z.appendChild(m));
+                }));
+              let Ae = this.getLocalizedTextContent(e, 'disclaimerText'),
+                ce = document.createElement('p');
+              ((ce.textContent = Ae), z.appendChild(ce), I.appendChild(G), I.appendChild(z));
+              let _ = document.createElement('button');
+              if (
+                (_.classList.add('omcvf0', 'mnu4th'),
+                (_.textContent = this.getLocalizedTextContent(e, 'backButtonText')),
+                w && (_.style.backgroundColor = w),
+                C && (_.style.color = C),
+                (_.onclick = function () {
+                  (document.querySelector('section._8kgyu3').classList.add('_1mmz430'),
+                    document.querySelector('section.azu1m7').classList.remove('_1mmz430'));
+                }),
+                L.appendChild(J),
+                L.appendChild(I),
+                L.appendChild(_),
+                c.appendChild(b),
+                c.appendChild(v),
+                c.appendChild(L),
+                Se)
+              ) {
+                let r = document.createElement('a');
+                (r.classList.add('_2dkx9s'), (r.href = atob(ve)), (r.target = '_blank'), (r.rel = 'noopener noreferrer'));
+                let a = document.createElement('img');
+                ((a.alt = 'Logo'), (a.src = this.pickContrastingColorValue(T || '#FFFFFF', Ce, we)), r.appendChild(a), c.appendChild(r));
+              }
+              return (f.appendChild(c), f);
+            }
+            isModalSuppressed() {
+              let e = document.cookie.split(';').find((n) => n.trim().startsWith('disable_fsr='));
+              return (
+                window.disable_fsr === !0 ||
+                sessionStorage.getItem('disable_fsr') === 'true' ||
+                (e == null ? void 0 : e.split('=')[1].trim()) === 'true'
+              );
+            }
+            getAndSetOverlay(e) {
+              return h(this, null, function* () {
+                if (
+                  (this.post(!0, e),
+                  this.isModalSuppressed() ||
+                    (!e.dismissDuration && !e.dismissDurationPv && sessionStorage.getItem(`fs.adb${e.siteId || ''}.dis`) === '1'))
+                )
+                  return;
+                let n = localStorage.getItem('fs.adb'),
+                  t = n && JSON.parse(n);
+                if (e.dismissDurationPv && t.p && typeof t.p == 'number')
+                  if (e.dismissDurationPv <= t.p + 1) this.clearValue('p');
+                  else {
+                    this.updateValues('p');
+                    return;
+                  }
+                else this.clearValue('p');
+                let i = parseInt(t.dt, 10);
+                if (e.dismissDuration && i) {
+                  if (Math.abs((Date.now() - i) / 36e5) < e.dismissDuration) return;
+                  this.clearValue('dt');
+                } else this.clearValue('dt');
+                if (
+                  (document.body || (yield new Promise((d) => document.addEventListener('DOMContentLoaded', d))),
+                  this.killScroll(e),
+                  document.querySelector(`#${this.oid}`) !== null)
+                )
+                  return;
+                let s = this.generateOverlay(e);
+                document.body.appendChild(s);
+              });
+            }
+            getStatus(e, n) {
+              return n === !0 ? 1 : e === 2 || e === 1 ? 2 : 0;
+            }
+            getAndSetData(e) {
+              let n = localStorage.getItem('fs.adb'),
+                t = n && JSON.parse(n),
+                i = Date.now(),
+                s,
+                d,
+                l;
+              return (
+                t ? ((s = t.i), (d = t.ot), (l = this.getStatus(t.s, e))) : ((t = {}), (s = H()), (d = i), (l = e ? 1 : 0)),
+                (t.i = s),
+                (t.s = l),
+                (t.ot = d),
+                (t.lt = i),
+                localStorage.setItem('fs.adb', JSON.stringify(t)),
+                t
+              );
+            }
+            updateValues(e) {
+              let n = localStorage.getItem('fs.adb'),
+                t = n && JSON.parse(n);
+              (e === 'p' ? ((t.p = t.p ? t.p + 1 : 1), t.dt && delete t.dt) : e === 'dt' && ((t.dt = Date.now()), t.p && delete t.p),
+                localStorage.setItem('fs.adb', JSON.stringify(t)));
+            }
+            clearValue(e) {
+              let n = localStorage.getItem('fs.adb'),
+                t = n && JSON.parse(n);
+              t[e] && (delete t[e], localStorage.setItem('fs.adb', JSON.stringify(t)));
+            }
+            post(e, n) {
+              let t = atob(be),
+                s = `https://${n.cDomain || t}/v2/abr`,
+                d = this.getAndSetData(e),
+                { accountId: l, siteId: p } = n,
+                y = navigator.userAgent || window.navigator.userAgent,
+                j = document.referrer,
+                O = window.location,
+                N = (S) => {
+                  switch (S) {
+                    case 0:
+                      return 'not detected';
+                    case 1:
+                      return 'detected';
+                    case 2:
+                      return 'recovered';
+                    default:
+                      return;
+                  }
+                },
+                E = {
+                  accountId: l,
+                  siteId: p,
+                  userId: d.i,
+                  url: O.href,
+                  referalURL: j,
+                  userAgent: y,
+                  status: N(d.s),
+                  returning: d.ot !== d.lt,
+                  version: '1.7.0',
+                  id: crypto.randomUUID(),
+                };
+              fetch(s, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-Client-Geo-Location': '{client_region},{client_region_subdivision},{client_city}' },
+                body: JSON.stringify(E),
+              }).catch(() => {});
+            }
+            observe() {
+              let e = '',
+                n = new MutationObserver(() => {
+                  location.pathname !== e && ((e = location.pathname), this.run());
+                }),
+                t = { subtree: !0, childList: !0 };
+              n.observe(document, t);
+            }
+            run() {
+              let e = this.config;
+              setTimeout(
+                () =>
+                  h(this, null, function* () {
+                    try {
+                      (yield xe(), yield ke(), yield W(atob(pe), !0), yield W(atob(fe), !1), this.post(!1, e));
+                    } catch (n) {
+                      (n === k || (n == null ? void 0 : n.message) === k) && (yield this.getAndSetOverlay(e));
+                    }
+                  }),
+                500
+              );
+            }
+          };
+        var Le = [
+          'googlebot',
+          'googlebot-image',
+          'googlebot-video',
+          'storebot-google',
+          'google-inspectiontool',
+          'googleother',
+          'googleother-image',
+          'googleother-video',
+          'google-cloudvertexbot',
+          'mediapartners-google',
+          'adsbot-google',
+          'amazonadbot',
+          'bingbot',
+          'slurp',
+          'duckduckbot',
+          'baiduspider',
+          'yandexbot',
+          'konqueror/3.5',
+          'Exabot/3.0',
+          'facebot',
+          'facebookexternalhit/1.0',
+          'facebookexternalhit/1.1',
+          'ia_archiver',
+        ];
+        function Pe(o) {
+          if (!o) return !1;
+          try {
+            if (Object.getOwnPropertyDescriptor(o, 'userAgent')) return !0;
+            let e = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(o), 'userAgent');
+            return e ? (typeof e.get != 'function' ? !0 : !/\[native code\]/.test(Function.prototype.toString.call(e.get))) : !1;
+          } catch (e) {
+            return !1;
+          }
+        }
+        function Je(o, e) {
+          return RegExp(e.toLowerCase()).test(String(o).toLowerCase());
+        }
+        function Ge(o, e = window.navigator) {
+          return !o || !Le.some((n) => Je(o, n)) ? !1 : Pe(e);
+        }
+        var D = class {
+          constructor(e) {
+            this.globalNavigator = e;
+          }
+          checkForBot() {
+            let e = this.globalNavigator || window.navigator || navigator,
+              n = e == null ? void 0 : e.userAgent;
+            return Ge(n, e)
+              ? { isKnownBot: !1, botName: null }
+              : (n &&
+                  Le.forEach((t) => {
+                    if (RegExp(t.toLowerCase()).test(n.toLowerCase())) throw new Error('bot detected');
+                  }),
+                { isKnownBot: !1, botName: null });
+          }
+        };
+        var Me = new D(window.navigator);
+        Me.checkForBot();
+        var Ye = new A(window.navigator);
+        Ye.init();
+      })();
+    </script>
+    <script src="https://a.pub.network/ygorganization/pubfig.min.js" data-cfasync="false" async></script>
+    <!--sveltekit-ads-end-->
+    <!-- Replaced with the gtag scripts by hooks.server.ts in production. Kept out of <svelte:head> so
+         ad blockers removing them cannot break hydration. -->
+    <script>
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function gtag() {
+    dataLayer.push(arguments);
+  };
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: navigator.doNotTrack === '1' ? 'denied' : 'granted',
+    functionality_storage: 'denied',
+    personalization_storage: 'denied',
+    security_storage: 'granted',
+    wait_for_update: 500,
+  });
+  gtag('set', 'ads_data_redaction', true);
+  gtag('js', new Date());
+  gtag('config', "G-G2Y4NMZPTG");
+</script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-G2Y4NMZPTG"></script>
+    <link href="./_app/immutable/entry/start.pRPKW3X3.js" rel="modulepreload">
+		<link href="./_app/immutable/entry/payload.BtOupYgx.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CEpDrkQZ.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BBit9Y_h.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/imst4wr0.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DINxSBwV.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DY-MldfJ.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DloAv-rd.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Dcso3gCm.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DKCoAs-N.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DzducDaC.js" rel="modulepreload">
+		<link href="./_app/immutable/entry/app.CjXm-K2j.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/C0QS9Wpd.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DoB8GQAC.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DWmEbLEm.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/C_dpALPL.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CIAHY1wy.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/KEY1LJv7.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Cqo42JEe.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/0.C7Bm8c1j.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Dwkplacb.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DHHI5OVJ.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/D5pUST6u.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DivgRj71.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/LZmrjext.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BtlEXlkr.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/-e3wUaED.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/j6-4JW7z.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/H25TS3v6.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DNvUq_JQ.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CTIOiMig.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/76Pb919C.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Cn5FrgTR.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/C63q4_nP.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/4.B0UvhJZy.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BuUyDSzi.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BgbSChW3.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BST8nlQi.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DRUBgMPs.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/P3Z8G9vu.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/etpOXuCd.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DCr42l7f.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BnC8Zfxp.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BtnzjI0D.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/COzsLxEB.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/WIA6I7U8.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Db4qVqK5.js" rel="modulepreload">
+		<!--12qhfyh--><link rel="icon" href="/_app/immutable/assets/favicon.B0rg8zkU.ico"/> <link rel="icon" type="image/png" href="/_app/immutable/assets/favicon-96x96.BwMVxvy4.png" sizes="96x96"/> <link rel="icon" type="image/svg+xml" href="/_app/immutable/assets/favicon.CGH84sLr.svg"/> <link rel="shortcut icon" href="/_app/immutable/assets/favicon.B0rg8zkU.ico"/> <link rel="apple-touch-icon" sizes="180x180" href="/_app/immutable/assets/apple-touch-icon.CVNTW936.png"/> <meta name="apple-mobile-web-app-title" content="YGOrganization"/> <link rel="manifest" href="/site.webmanifest"/> <link rel="search" type="application/opensearchdescription+xml" title="YGOrganization" href="/opensearch.xml"/><!----><!--1yhpa6e--><meta name="description" content="We’re mostly noting this because of reference to an unnamed new digital project(s)."/> <link rel="canonical" href="https://ygorganization.com/starting2020withabangisuppose"/> <meta name="keywords" content="News, Video Games"/> <meta name="robots" content="index,follow"/> <meta name="googlebot" content="index,follow"/> <meta name="application-name" content="YGOrganization"/> <meta name="theme-color" content="#000000"/> <meta property="og:type" content="article"/> <meta property="og:url" content="https://ygorganization.com/starting2020withabangisuppose"/> <meta property="og:site_name" content="YGOrganization"/> <meta property="og:title" content="New Job Openings For Yu-Gi-Oh! In Japan | YGOrganization"/> <meta property="og:description" content="We’re mostly noting this because of reference to an unnamed new digital project(s)."/> <meta property="og:image" content="https://cdn.ygorganization.com/2020/02/FruitsofKozakysStudies-TF04-JP-VG.jpg"/> <meta property="og:image:secure_url" content="https://cdn.ygorganization.com/2020/02/FruitsofKozakysStudies-TF04-JP-VG.jpg"/> <meta property="og:image:alt" content="New Job Openings For Yu-Gi-Oh! In Japan | YGOrganization"/> <meta name="twitter:card" content="summary_large_image"/> <meta name="twitter:site" content="@YGOrganization"/> <meta name="twitter:title" content="New Job Openings For Yu-Gi-Oh! In Japan | YGOrganization"/> <meta name="twitter:description" content="We’re mostly noting this because of reference to an unnamed new digital project(s)."/> <meta name="twitter:image" content="https://cdn.ygorganization.com/2020/02/FruitsofKozakysStudies-TF04-JP-VG.jpg"/> <meta name="twitter:image:alt" content="New Job Openings For Yu-Gi-Oh! In Japan | YGOrganization"/><!----><title>New Job Openings For Yu-Gi-Oh! In Japan | YGOrganization</title>
+		<link href="./_app/immutable/assets/0.yR0-cWQH.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/TwitchPlayer.B5Oh9pSa.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/CategoryLink.VYbvKHCj.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/PostContent.XiU21B1k.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/ImageModal.DCE8L7QI.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/ShareButtons.mxQcYRM1.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/4.HyRsbTOv.css" rel="stylesheet">
+  </head>
+  <!-- data-google-interstitial="false": GPT web interstitials intercept anchor taps and push #google_vignette, which conflicts with client-side routing -->
+  <body data-sveltekit-preload-data="tap" data-google-interstitial="false" class="space-y-4">
+    <div style="display: contents"><!--[--><!--[--><!--[0--><!--[--><!----> <!--[-1--><!----><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsMediaOrganization","@id":"https://ygorganization.com/#organization","name":"YGOrganization","alternateName":"YGOrg","url":"https://ygorganization.com","description":"The #1 Yu-Gi-Oh! news site in the world. Ending the misinformation is our mission.","logo":{"@type":"ImageObject","@id":"https://ygorganization.com/#logo","url":"https://ygorganization.com/ygorg-square-logo.png","contentUrl":"https://ygorganization.com/ygorg-square-logo.png","caption":"YGOrganization"},"image":{"@id":"https://ygorganization.com/#logo"},"sameAs":["https://facebook.com/YGOrganization","https://bsky.app/profile/site.ygorganization.com","https://youtube.com/OrganizationYGO","https://twitch.tv/YGOrganization","https://twitter.com/YGOrganization","https://discord.gg/theorganization"]},{"@type":"WebSite","@id":"https://ygorganization.com/#website","name":"YGOrganization","alternateName":"YGOrg","url":"https://ygorganization.com","description":"The #1 Yu-Gi-Oh! news site in the world. Ending the misinformation is our mission.","inLanguage":"en-US","publisher":{"@id":"https://ygorganization.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://ygorganization.com/?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script><!----><!----> <!----> <section aria-label="Notifications alt+T" tabindex="-1" aria-live="polite" aria-relevant="additions text" aria-atomic="false"><!--[-1--><!--]--></section><!----> <!--[--><div class="drawer"><input id="drawer-toggle" type="checkbox" class="drawer-toggle" tabindex="-1" aria-label="Navigation drawer"/> <div class="drawer-content svelte-sj7h3y"><!--[1--><div data-freestar-ad="__320x100 __320x100" id="ygorganization-com_sticky_pushdown-pushdown-cls"><script data-cfasync="false" type="text/javascript">
+    freestar.config.enabled_slots.push({
+      placementName: 'ygorganization-com_sticky_pushdown-pushdown-cls',
+      slotId: 'ygorganization-com_sticky_pushdown-pushdown-cls',
+    });
+  </script><!----></div><!----><!--]--><!----> <header class="sticky top-(--sticky-ad-offset) z-30 duration-200 motion-safe:transition-[top]" tabindex="-1" data-site-header=""><div class="header-bar navbar min-h-12 rounded-b-xs py-0 lg:rounded-bl-none svelte-sj7h3y"><div class="navbar-start relative w-auto shrink-0 gap-1 overflow-visible"><a href="./" title="Site Home" class="shrink-0"><img src="/ygorg-square-logo.png" title="Logo" alt="YGOrganization Logo" width="38" height="38"/></a> <button type="button" class="btn btn-ghost btn-sm btn-circle text-primary-content lg:hidden" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navigation-drawer"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" class="size-5"><path fill="currentColor" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg><!----></button> <button type="button" class="btn btn-sm btn-ghost hidden gap-1 lg:inline-flex  btn-secondary btn-circle" aria-label="Hide navigation menu" aria-expanded="true" aria-controls="navigation-sidebar" title="Hide menu"><!--[-1--><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" class="size-5"><path fill="currentColor" d="M21 15.61L19.59 17l-5.01-5l5.01-5L21 8.39L17.44 12zM3 6h13v2H3zm0 7v-2h10v2zm0 5v-2h13v2z"></path></svg><!--]--></button> <a href="#main-content" data-skip-nav="" class="btn btn-secondary btn-sm z-20 whitespace-nowrap sr-only">Skip navigation</a></div> <div class="navbar-center min-w-0 flex-1 overflow-hidden px-2"><div class="grid w-full min-w-0 place-items-center overflow-hidden svelte-4pyhvb"><!--[-1--><a href="./" title="Site Home" class="text-primary-content col-start-1 row-start-1 max-w-full truncate text-base font-bold sm:text-lg svelte-4pyhvb">YGOrganization</a><!--]--></div><!----></div> <div class="navbar-end w-auto shrink-0 gap-1"><button type="button" class="btn btn-ghost btn-secondary btn-sm btn-circle" aria-label="Switch to light mode" title="Switch to light mode"><!--[0--><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" class="size-5"><path fill="currentColor" d="M12 7a5 5 0 0 1 5 5a5 5 0 0 1-5 5a5 5 0 0 1-5-5a5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3a3 3 0 0 0 3 3a3 3 0 0 0 3-3a3 3 0 0 0-3-3m0-7l2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10l1.76-3.77a7.13 7.13 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10l-4.14.36c.59-.51 1.12-1.14 1.54-1.86c.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44c.82 0 1.63-.17 2.37-.44z"></path></svg><!--]--></button><!----> <!--[-1--><button type="button" class="btn btn-secondary btn-sm text-white">Login</button><!--]--><!----></div></div></header> <div class="flex items-start"><aside id="navigation-sidebar" class="bg-base-200 hidden shrink-0 overflow-hidden motion-reduce:transition-none lg:sticky lg:top-[calc(var(--sticky-ad-offset)+3rem)] lg:block lg:h-[calc(100vh-var(--sticky-ad-offset)-3rem)] lg:transition-[width] lg:duration-200 lg:ease-out lg:w-64" tabindex="-1" aria-label="Site navigation" aria-hidden="false"><div class="h-full w-64 scrollbar-gutter-stable overflow-x-hidden overflow-y-auto"><nav aria-label="Main navigation"><div class="menu bg-base-200 text-base-content divide-primary min-h-full w-64 divide-y-2 p-3 pt-14 lg:pt-2 [&amp;>*]:pb-2"><ul><!--[--><!--[0--><li><button type="button" class="hover:bg-primary-content/10 text-primary-content hover:text-primary-content/80 flex w-full items-center justify-between gap-2 rounded-xs font-bold" aria-expanded="false" aria-controls="nav-group-news"><span>News</span> <svg viewBox="0 0 24 24" width="1.2em" height="1.2em" class="size-4 shrink-0 transition-transform duration-150"><path fill="currentColor" d="M8.59 16.58L13.17 12L8.59 7.41L10 6l6 6l-6 6z"></path></svg><!----></button><!----> <!--[-1--><!--]--></li><!--]--><!--[0--><li><button type="button" class="hover:bg-primary-content/10 text-primary-content hover:text-primary-content/80 flex w-full items-center justify-between gap-2 rounded-xs font-bold" aria-expanded="false" aria-controls="nav-group-media"><span>Media</span> <svg viewBox="0 0 24 24" width="1.2em" height="1.2em" class="size-4 shrink-0 transition-transform duration-150"><path fill="currentColor" d="M8.59 16.58L13.17 12L8.59 7.41L10 6l6 6l-6 6z"></path></svg><!----></button><!----> <!--[-1--><!--]--></li><!--]--><!--[-1--><!--[-1--><!--]--> <!--[--><li><a href="/creative-deck-archetype-archive" title="Creative Deck Profiles" class="hover:bg-primary-content/10 text-md text-primary-content hover:text-primary-content/80 rounded-xs"><!--[-1--><!--]--> Creative Deck Profiles</a></li><!--]--><!--]--><!--[-1--><!--[-1--><!--]--> <!--[--><li><a href="/category/market-watch" title="Market Watch" class="hover:bg-primary-content/10 text-md text-primary-content hover:text-primary-content/80 rounded-xs"><!--[-1--><!--]--> Market Watch</a></li><!--]--><!--]--><!--[-1--><!--[-1--><!--]--> <!--[--><li><a href="https://ygorganization.com/combo" title="Deck Calculator" class="hover:bg-primary-content/10 text-md text-primary-content hover:text-primary-content/80 rounded-xs" target="_blank" rel="noopener noreferrer"><!--[-1--><!--]--> Deck Calculator</a></li><!--]--><!--]--><!--[-1--><!--[-1--><!--]--> <!--[--><li><a href="/hall-of-fame" title="Hall of Fame" class="hover:bg-primary-content/10 text-md text-primary-content hover:text-primary-content/80 rounded-xs"><!--[-1--><!--]--> Hall of Fame</a></li><!--]--><!--]--><!--[-1--><!--[-1--><!--]--> <!--[--><li><a href="/about-us" title="About Us" class="hover:bg-primary-content/10 text-md text-primary-content hover:text-primary-content/80 rounded-xs"><!--[-1--><!--]--> About Us</a></li><!--]--><!--]--><!--[-1--><!--[-1--><!--]--> <!--[--><li><a href="https://listmonk.ygorganization.com/subscription/form" title="Newsletter" class="hover:bg-primary-content/10 text-md text-primary-content hover:text-primary-content/80 rounded-xs" target="_blank" rel="noopener noreferrer"><!--[-1--><!--]--> Newsletter</a></li><!--]--><!--]--><!--]--><!----></ul> <div><div class="menu-title text-primary-content text-sm sm:text-lg"><span>Partner Sites</span></div> <div class="partner-grid svelte-1yz3e8z"><!--[--><a href="https://yugipedia.com" title="Yugipedia" class="hover:bg-primary-content/10 text-primary-content hover:text-primary-content/80 flex min-w-0 items-center gap-2 rounded-xs px-2 py-1.5 text-sm" target="_blank" rel="noopener noreferrer"><!--[0--><img src="https://ms.yugipedia.com/6/64/Favicon.ico" alt="" class="size-5 shrink-0"/><!--]--> <span class="truncate">Yugipedia</span></a><a href="https://simorg.ca" title="SimOrg" class="hover:bg-primary-content/10 text-primary-content hover:text-primary-content/80 flex min-w-0 items-center gap-2 rounded-xs px-2 py-1.5 text-sm" target="_blank" rel="noopener noreferrer"><!--[0--><img src="https://simorg.ca/favicon.png" alt="" class="size-5 shrink-0"/><!--]--> <span class="truncate">SimOrg</span></a><a href="https://yugi.tube" title="YuGiTube" class="hover:bg-primary-content/10 text-primary-content hover:text-primary-content/80 flex min-w-0 items-center gap-2 rounded-xs px-2 py-1.5 text-sm" target="_blank" rel="noopener noreferrer"><!--[0--><img src="https://yugi.tube/favicon.png" alt="" class="size-5 shrink-0"/><!--]--> <span class="truncate">YuGiTube</span></a><a href="https://ygo.tools" title="YGO.Tools" class="hover:bg-primary-content/10 text-primary-content hover:text-primary-content/80 flex min-w-0 items-center gap-2 rounded-xs px-2 py-1.5 text-sm" target="_blank" rel="noopener noreferrer"><!--[0--><img src="https://ygo.tools/favicon.ico" alt="" class="size-5 shrink-0"/><!--]--> <span class="truncate">YGO.Tools</span></a><a href="https://spellbook.life" title="Spellbook" class="hover:bg-primary-content/10 text-primary-content hover:text-primary-content/80 flex min-w-0 items-center gap-2 rounded-xs px-2 py-1.5 text-sm" target="_blank" rel="noopener noreferrer"><!--[0--><img src="https://spellbook.life/static/favicon/favicon.ico" alt="" class="size-5 shrink-0"/><!--]--> <span class="truncate">Spellbook</span></a><a href="https://excavate.top" title="Excavate" class="hover:bg-primary-content/10 text-primary-content hover:text-primary-content/80 flex min-w-0 items-center gap-2 rounded-xs px-2 py-1.5 text-sm" target="_blank" rel="noopener noreferrer"><!--[0--><img src="https://excavate.top/favicon.ico" alt="" class="size-5 shrink-0"/><!--]--> <span class="truncate">Excavate</span></a><!--]--></div></div> <ul><!--[-1--><!--[0--><li class="menu-title text-primary-content text-sm sm:text-lg"><span>Follow Us</span></li><!--]--> <li><ul class="flex flex-row justify-between pl-0"><!--[--><li class="m-0 p-0"><a href="https://facebook.com/YGOrganization" title="Facebook" target="_blank" rel="noopener" class="hover:bg-secondary hover:bg-opacity-20 text-primary-content flex items-center justify-center rounded p-2 transition-colors hover:animate-[wiggle_2s_ease-in-out_infinite]" aria-label="Facebook"><!--[--><svg viewBox="0 0 256 256" width="1.2em" height="1.2em" class="h-5 w-5"><path fill="#1877f2" d="M256 128C256 57.308 198.692 0 128 0S0 57.308 0 128c0 63.888 46.808 116.843 108 126.445V165H75.5v-37H108V99.8c0-32.08 19.11-49.8 48.348-49.8C170.352 50 185 52.5 185 52.5V84h-16.14C152.959 84 148 93.867 148 103.99V128h35.5l-5.675 37H148v89.445c61.192-9.602 108-62.556 108-126.445"></path><path fill="#fff" d="m177.825 165l5.675-37H148v-24.01C148 93.866 152.959 84 168.86 84H185V52.5S170.352 50 156.347 50C127.11 50 108 67.72 108 99.8V128H75.5v37H108v89.445A129 129 0 0 0 128 256a129 129 0 0 0 20-1.555V165z"></path></svg><!--]--></a></li><li class="m-0 p-0"><a href="https://bsky.app/profile/site.ygorganization.com" title="Bluesky" target="_blank" rel="noopener" class="hover:bg-secondary hover:bg-opacity-20 text-primary-content flex items-center justify-center rounded p-2 transition-colors hover:animate-[wiggle_2s_ease-in-out_infinite]" aria-label="Bluesky"><!--[--><svg viewBox="0 0 256 226" width="1.37em" height="1.2em" class="h-5 w-5"><path fill="#1185fe" d="M55.491 15.172c29.35 22.035 60.917 66.712 72.509 90.686c11.592-23.974 43.159-68.651 72.509-90.686C221.686-.727 256-13.028 256 26.116c0 7.818-4.482 65.674-7.111 75.068c-9.138 32.654-42.436 40.983-72.057 35.942c51.775 8.812 64.946 38 36.501 67.187c-54.021 55.433-77.644-13.908-83.696-31.676c-1.11-3.257-1.63-4.78-1.637-3.485c-.008-1.296-.527.228-1.637 3.485c-6.052 17.768-29.675 87.11-83.696 31.676c-28.445-29.187-15.274-58.375 36.5-67.187c-29.62 5.041-62.918-3.288-72.056-35.942C4.482 91.79 0 33.934 0 26.116C0-13.028 34.314-.727 55.491 15.172"></path></svg><!--]--></a></li><li class="m-0 p-0"><a href="https://youtube.com/OrganizationYGO" title="YouTube" target="_blank" rel="noopener" class="hover:bg-secondary hover:bg-opacity-20 text-primary-content flex items-center justify-center rounded p-2 transition-colors hover:animate-[wiggle_2s_ease-in-out_infinite]" aria-label="YouTube"><!--[--><svg viewBox="0 0 256 180" width="1.72em" height="1.2em" class="h-5 w-5"><path fill="red" d="M250.346 28.075A32.18 32.18 0 0 0 227.69 5.418C207.824 0 127.87 0 127.87 0S47.912.164 28.046 5.582A32.18 32.18 0 0 0 5.39 28.24c-6.009 35.298-8.34 89.084.165 122.97a32.18 32.18 0 0 0 22.656 22.657c19.866 5.418 99.822 5.418 99.822 5.418s79.955 0 99.82-5.418a32.18 32.18 0 0 0 22.657-22.657c6.338-35.348 8.291-89.1-.164-123.134"></path><path fill="#fff" d="m102.421 128.06l66.328-38.418l-66.328-38.418z"></path></svg><!--]--></a></li><li class="m-0 p-0"><a href="https://twitch.tv/YGOrganization" title="Twitch" target="_blank" rel="noopener" class="hover:bg-secondary hover:bg-opacity-20 text-primary-content flex items-center justify-center rounded p-2 transition-colors hover:animate-[wiggle_2s_ease-in-out_infinite]" aria-label="Twitch"><!--[--><svg viewBox="0 0 256 268" width="1.16em" height="1.2em" class="h-5 w-5"><path fill="#5a3e85" d="M17.458 0L0 46.556v186.201h63.983v34.934h34.931l34.898-34.934h52.36L256 162.954V0zm23.259 23.263H232.73v128.029l-40.739 40.741H128L93.113 226.92v-34.886H40.717zm64.008 116.405H128V69.844h-23.275zm63.997 0h23.27V69.844h-23.27z"></path></svg><!--]--></a></li><li class="m-0 p-0"><a href="https://twitter.com/YGOrganization" title="Twitter" target="_blank" rel="noopener" class="hover:bg-secondary hover:bg-opacity-20 text-primary-content flex items-center justify-center rounded p-2 transition-colors hover:animate-[wiggle_2s_ease-in-out_infinite]" aria-label="Twitter"><!--[--><svg viewBox="0 0 256 209" width="1.48em" height="1.2em" class="h-5 w-5"><path fill="#55acee" d="M256 25.45a105 105 0 0 1-30.166 8.27c10.845-6.5 19.172-16.793 23.093-29.057a105.2 105.2 0 0 1-33.351 12.745C205.995 7.201 192.346.822 177.239.822c-29.006 0-52.523 23.516-52.523 52.52c0 4.117.465 8.125 1.36 11.97c-43.65-2.191-82.35-23.1-108.255-54.876c-4.52 7.757-7.11 16.78-7.11 26.404c0 18.222 9.273 34.297 23.365 43.716a52.3 52.3 0 0 1-23.79-6.57q-.004.33-.003.661c0 25.447 18.104 46.675 42.13 51.5a52.6 52.6 0 0 1-23.718.9c6.683 20.866 26.08 36.05 49.062 36.475c-17.975 14.086-40.622 22.483-65.228 22.483c-4.24 0-8.42-.249-12.529-.734c23.243 14.902 50.85 23.597 80.51 23.597c96.607 0 149.434-80.031 149.434-149.435q0-3.417-.152-6.795A106.8 106.8 0 0 0 256 25.45"></path></svg><!--]--></a></li><li class="m-0 p-0"><a href="https://discord.gg/theorganization" title="Discord" target="_blank" rel="noopener" class="hover:bg-secondary hover:bg-opacity-20 text-primary-content flex items-center justify-center rounded p-2 transition-colors hover:animate-[wiggle_2s_ease-in-out_infinite]" aria-label="Discord"><!--[--><svg viewBox="0 0 256 199" width="1.55em" height="1.2em" class="h-5 w-5"><path fill="#5865f2" d="M216.856 16.597A208.5 208.5 0 0 0 164.042 0c-2.275 4.113-4.933 9.645-6.766 14.046q-29.538-4.442-58.533 0c-1.832-4.4-4.55-9.933-6.846-14.046a207.8 207.8 0 0 0-52.855 16.638C5.618 67.147-3.443 116.4 1.087 164.956c22.169 16.555 43.653 26.612 64.775 33.193A161 161 0 0 0 79.735 175.3a136.4 136.4 0 0 1-21.846-10.632a109 109 0 0 0 5.356-4.237c42.122 19.702 87.89 19.702 129.51 0a132 132 0 0 0 5.355 4.237a136 136 0 0 1-21.886 10.653c4.006 8.02 8.638 15.67 13.873 22.848c21.142-6.58 42.646-16.637 64.815-33.213c5.316-56.288-9.08-105.09-38.056-148.36M85.474 135.095c-12.645 0-23.015-11.805-23.015-26.18s10.149-26.2 23.015-26.2s23.236 11.804 23.015 26.2c.02 14.375-10.148 26.18-23.015 26.18m85.051 0c-12.645 0-23.014-11.805-23.014-26.18s10.148-26.2 23.014-26.2c12.867 0 23.236 11.804 23.015 26.2c0 14.375-10.148 26.18-23.015 26.18"></path></svg><!--]--></a></li><!--]--></ul></li><!--]--><!----></ul> <ul><!--[0--><li class="menu-title text-primary-content text-sm sm:text-lg"><span>Support Us</span></li><!--]--> <!--[--><li><a href="https://www.patreon.com/yugioh" title="YGOrg Patreon" class="hover:bg-primary-content/10 text-md text-primary-content hover:text-primary-content/80 rounded-xs" target="_blank" rel="noopener noreferrer"><!--[0--><img src="https://www.patreon.com/favicon.ico" alt="YGOrg Patreon" title="YGOrg Patreon" class="size-6"/><!--]--> YGOrg Patreon</a></li><li><a href="https://ko-fi.com/antitcb" title="AntiTcb (Site Developer)" class="hover:bg-primary-content/10 text-md text-primary-content hover:text-primary-content/80 rounded-xs" target="_blank" rel="noopener noreferrer"><!--[0--><img src="https://ko-fi.com/favicon.ico" alt="AntiTcb (Site Developer)" title="AntiTcb (Site Developer)" class="size-6"/><!--]--> AntiTcb (Site Developer)</a></li><!--]--><!----></ul></div></nav><!----></div></aside> <div class="min-w-0 flex-1"><div class="grid grid-cols-1 gap-2 py-4 xl:grid-cols-[minmax(0,1fr)_320px]"><main id="main-content" tabindex="-1" class="relative container mx-auto flex max-w-full min-w-0 flex-col gap-4 px-4"><!--[-1--><!--]--> <!--[2--><div class="flex items-center justify-center"><div class="text-center" data-freestar-ad="__320x100 __300x100" id="ygorganization-com_header"><script data-cfasync="false" type="text/javascript">
+              freestar.config.enabled_slots.push({ placementName: 'ygorganization-com_header', slotId: 'ygorganization-com_header' });
+            </script><!----></div><!----></div><!--]--><!----> <div class="flex w-full flex-row items-stretch gap-1 rounded-xs bg-linear-to-r from-[#5865F2]/55 via-[#7A4A8A]/70 to-[#FF424D]/55 p-1.5 md:justify-between md:gap-3 md:p-2"><a href="https://discord.gg/theorganization" target="_blank" rel="noopener noreferrer" class="support-link flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xs border border-[#5865F2] bg-black/40 px-1.5 py-1 transition-colors hover:bg-[#5865F2]/10 md:max-w-md md:justify-start md:gap-2 md:px-3 svelte-1k30kdb"><div class="support-label flex shrink-0 items-center gap-1.5 text-white svelte-1k30kdb"><svg viewBox="0 0 256 199" width="1.55em" height="1.2em" class="size-5" aria-hidden="true"><path fill="#5865f2" d="M216.856 16.597A208.5 208.5 0 0 0 164.042 0c-2.275 4.113-4.933 9.645-6.766 14.046q-29.538-4.442-58.533 0c-1.832-4.4-4.55-9.933-6.846-14.046a207.8 207.8 0 0 0-52.855 16.638C5.618 67.147-3.443 116.4 1.087 164.956c22.169 16.555 43.653 26.612 64.775 33.193A161 161 0 0 0 79.735 175.3a136.4 136.4 0 0 1-21.846-10.632a109 109 0 0 0 5.356-4.237c42.122 19.702 87.89 19.702 129.51 0a132 132 0 0 0 5.355 4.237a136 136 0 0 1-21.886 10.653c4.006 8.02 8.638 15.67 13.873 22.848c21.142-6.58 42.646-16.637 64.815-33.213c5.316-56.288-9.08-105.09-38.056-148.36M85.474 135.095c-12.645 0-23.015-11.805-23.015-26.18s10.149-26.2 23.015-26.2s23.236 11.804 23.015 26.2c.02 14.375-10.148 26.18-23.015 26.18m85.051 0c-12.645 0-23.014-11.805-23.014-26.18s10.148-26.2 23.014-26.2c12.867 0 23.236 11.804 23.015 26.2c0 14.375-10.148 26.18-23.015 26.18"></path></svg><!----> <span class="text-xs font-bold tracking-wide uppercase">Discord</span></div> <p class="support-copy m-0 min-w-0 text-xs whitespace-nowrap text-white/90 md:whitespace-normal svelte-1k30kdb"><span class="hidden text-white md:inline svelte-1k30kdb">Discuss this article with fellow Duelists!</span></p></a> <a href="https://patreon.com/yugioh" target="_blank" rel="noopener noreferrer" class="support-link flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xs border border-[#FF424D] bg-black/40 px-1.5 py-1 transition-colors hover:bg-[#FF424D]/10 md:ms-auto md:max-w-md md:justify-start md:gap-2 md:px-3 svelte-1k30kdb"><div class="flex shrink-0 items-center gap-1.5 text-black"><div class="support-label flex shrink-0 items-center gap-1.5 text-white svelte-1k30kdb"><svg viewBox="0 0 256 256" width="1.2em" height="1.2em" class="size-3.5 rounded-xs bg-white text-black" aria-hidden="true"><path fill="currentColor" d="M187.37 32c-18.79-7.68-41.14-9.92-62.93-6.3c-23.44 3.9-43.73 14-58.68 29.2c-11.12 11.32-24.62 33.35-25.7 74c-.7 26.49 4.39 55.44 13.61 77.45S74.61 240 87.52 240c22.94 0 33.23-20.08 43.17-39.5c7-13.6 14.16-27.66 25.55-35.38c5.86-4 13.8-7 22.21-10.28c23.86-9.2 53.55-20.66 53.55-61.67C232 65.9 215.73 43.6 187.37 32m-14.68 107.91c-9.28 3.58-18.05 7-25.43 12c-14.78 10-23.3 26.66-30.81 41.33c-9.78 19.06-16.4 30.76-28.93 30.76c-4.52 0-12.18-7.37-19.09-23.85c-8.39-20-13-46.49-12.37-70.83c.73-27.66 8.23-50.11 21.11-63.21C95.23 47.74 120.79 40 144.57 40a98.5 98.5 0 0 1 36.74 6.76c13 5.3 34.69 18.38 34.69 46.37c0 30.08-20.07 37.87-43.31 46.78"></path></svg><!----> <span class="text-xs font-bold tracking-wide uppercase">Patreon</span></div></div> <p class="support-copy m-0 min-w-0 text-xs whitespace-nowrap text-white/90 md:whitespace-normal svelte-1k30kdb"><span class="hidden text-white md:inline svelte-1k30kdb">Support us for 13 years of all-volunteer work!</span></p></a></div><!----> <div><!--[--><!--[-1--><!--[--><!--[0--><!----><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","@id":"https://ygorganization.com/starting2020withabangisuppose#article","headline":"New Job Openings For Yu-Gi-Oh! In Japan","description":"We’re mostly noting this because of reference to an unnamed new digital project(s).","url":"https://ygorganization.com/starting2020withabangisuppose","mainEntityOfPage":{"@type":"WebPage","@id":"https://ygorganization.com/starting2020withabangisuppose","url":"https://ygorganization.com/starting2020withabangisuppose","isPartOf":{"@id":"https://ygorganization.com/#website"}},"datePublished":"2020-02-06T11:40:56+00:00","dateModified":"2020-02-06T11:40:56+00:00","author":{"@type":"Person","@id":"https://ygorganization.com/author/neoarkadia#person","name":"NeoArkadia","url":"https://ygorganization.com/author/neoarkadia","image":"https://secure.gravatar.com/avatar/d7f68094e972e99190d786b4b14fc2eff0f41061828a4c942de024b431a9410c?s=96\u0026#038;d=retro\u0026#038;r=pg"},"publisher":{"@id":"https://ygorganization.com/#organization"},"image":{"@type":"ImageObject","url":"https://cdn.ygorganization.com/2020/02/FruitsofKozakysStudies-TF04-JP-VG.jpg"},"articleSection":["News","Video Games"],"inLanguage":"en-US","isAccessibleForFree":true}]}</script><!----><!----> <!--[-1--><!--]--><!----> <div class="px-2 py-4"><!--[--><!--]--><!----> <nav aria-label="Breadcrumb" class="text-primary-content mb-6 text-sm"><ol class="m-0 flex list-none flex-wrap items-center p-0"><!--[--><li class="inline-flex items-center"><!--[-1--><!--]--> <!--[1--><a href="./" class="hover:text-accent underline underline-offset-2 transition-colors duration-200">Home</a><!--]--></li><li class="inline-flex items-center"><!--[0--><span class="mx-2" aria-hidden="true">/</span><!--]--> <!--[1--><a href="./category/news" class="hover:text-accent underline underline-offset-2 transition-colors duration-200">News</a><!--]--></li><li class="inline-flex items-center"><!--[0--><span class="mx-2" aria-hidden="true">/</span><!--]--> <!--[0--><span class="text-primary-content/60" aria-current="page">New Job Openings For Yu-Gi-Oh! In Japan</span><!--]--></li><!--]--></ol></nav><!----> <div class="grid grid-cols-1"><div class="space-y-4"><div class="animate-slide-up site-card relative bg-cover bg-clip-padding bg-center bg-no-repeat bg-blend-darken"><div class="text-primary-content relative z-10 grid grid-cols-1 gap-2 md:grid-cols-[250px_1fr]"><!--[0--><button type="button" class="view-gallery-button border-secondary block w-full cursor-pointer rounded-sm border p-2" data-activeindex="0"><div class="swiper smallswiper aspect-4/3"><div class="swiper-wrapper"><!--[--><div class="swiper-slide svelte-z7a3au"><img class="h-full w-full rounded-xs object-contain" src="https://cdn.ygorganization.com/2020/02/FruitsofKozakysStudies-TF04-JP-VG.jpg" alt="" loading="eager"/></div><!--]--> <div class="swiper-button-prev z-50"></div> <div class="swiper-button-next z-50"></div></div></div> <p class="text-center text-gray-400">Click to view the full post gallery</p></button><!--]--><!----> <div class="flex flex-col justify-between gap-2"><div class="flex flex-row flex-wrap items-center gap-4"><div class="flex flex-col gap-2"><h1 class="animate-text-glow text-primary-content flex-1 text-lg font-bold text-balance sm:text-2xl md:text-3xl">New Job Openings For Yu-Gi-Oh! In Japan</h1> <p class="text-primary-content/80 text-md italic sm:text-lg md:text-xl">We’re mostly noting this because of reference to an unnamed new digital project(s).</p> <!--[0--><div class="flex flex-wrap items-center gap-1.5"><span class="text-primary-content/80">Categories:</span> <!--[--><!--[-1--><!--[--><!--[1--><span class="inline-flex max-w-full items-center rounded border px-1.5 py-0.5 text-xs leading-4 transition-colors duration-300 sm:rounded-xs sm:px-2 sm:py-1 sm:text-sm flex-wrap gap-x-0.5 border-primary-content/30 bg-base-300/70 text-primary-content/80 hover:border-accent/50"><a href="./category/news" class="hover:text-accent whitespace-nowrap transition-colors duration-300">News</a> <span class="text-primary-content/50">/</span> <a href="./category/news/video-games" class="hover:text-accent min-w-0 wrap-break-word transition-colors duration-300">Video Games</a></span><!--]--><!--]--><!--]--><!--]--></div><!--]--><!----></div></div> <!--[-1--><!--]--> <div class="flex flex-col gap-2"><div class="flex items-center transition-colors duration-200"><!--[0--><img src="https://secure.gravatar.com/avatar/d7f68094e972e99190d786b4b14fc2eff0f41061828a4c942de024b431a9410c?s=96&amp;#038;d=retro&amp;#038;r=pg" alt="" class="mr-2 h-6 w-6 rounded-full border border-cyan-500 transition-all duration-200 hover:scale-110 hover:border-cyan-400"/><!--]--> NeoArkadia</div> <div class="flex items-center text-sm transition-colors duration-200" title="Feb 6, 2020, 11:40 AM"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" class="text-accent mr-1 h-4 w-4"><path fill="currentColor" d="M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10a10 10 0 0 0 10-10A10 10 0 0 0 12 2m4.2 14.2L11 13V7h1.5v5.2l4.5 2.7z"></path></svg><!----> Feb 6, 2020, 11:40 AM - <!--[-1--><time datetime="2020-02-06T11:40:56+00:00" class="pl-2">2/6/2020</time><!--]--><!----></div>  <a target="_blank" rel="noopener noreferrer" class="link"><div class="text-primary-content/80 flex items-center text-sm transition-colors duration-200"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" class="text-accent mr-1 h-4 w-4"><path fill="currentColor" d="M9 22a1 1 0 0 1-1-1v-3H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6.1l-3.7 3.71c-.2.19-.45.29-.7.29z"></path></svg><!----> Comment in our Discord server!</div></a> <!--[-1--><!--]--></div></div></div></div><!----> <div class="mb-6 justify-items-center"><!--[-1--><!--]--><!----></div></div> <div class="space-y-4 lg:col-span-2"><div class="post-content mb-6"><div class="flex justify-end"><div class="animate-fade-in-delayed-more flex flex-wrap items-center justify-end gap-2 text-gray-300"><span class="text-primary-content text-sm font-medium">Share:</span> <a href="https://facebook.com/sharer/sharer.php?u=https%3A%2F%2Fygorganization.com%2Fstarting2020withabangisuppose" target="_blank" rel="noopener noreferrer" class="btn-icon variant-filled-surface text-primary-content transition-all duration-300 hover:scale-110 hover:rotate-3 hover:bg-[#1877F2]! hover:text-white hover:shadow-lg" title="Share on Facebook"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" class="size-12 p-2"><path fill="currentColor" d="M12 2.04c-5.5 0-10 4.49-10 10.02c0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89c1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02"></path></svg><!----></a> <a href="https://bsky.app/intent/compose?text=New%20Job%20Openings%20For%20Yu-Gi-Oh!%20In%20Japan%20https%3A%2F%2Fygorganization.com%2Fstarting2020withabangisuppose" target="_blank" rel="noopener noreferrer" class="btn-icon variant-filled-surface text-primary-content transition-all duration-300 hover:scale-110 hover:rotate-3 hover:bg-[#0085FF]! hover:text-white hover:shadow-lg" title="Share on Bluesky"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" class="size-12 p-3"><path fill="currentColor" d="M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037c-.856 3.061-3.978 3.842-6.755 3.37c4.854.826 6.089 3.562 3.422 6.299c-5.065 5.196-7.28-1.304-7.847-2.97c-.104-.305-.152-.448-.153-.327c0-.121-.05.022-.153.327c-.568 1.666-2.782 8.166-7.847 2.97c-2.667-2.737-1.432-5.473 3.422-6.3c-2.777.473-5.899-.308-6.755-3.369C.42 10.04 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026"></path></svg><!----></a> <a href="https://twitter.com/intent/tweet?text=New%20Job%20Openings%20For%20Yu-Gi-Oh!%20In%20Japan&amp;url=https%3A%2F%2Fygorganization.com%2Fstarting2020withabangisuppose" target="_blank" rel="noopener noreferrer" class="btn-icon variant-filled-surface text-primary-content transition-all duration-300 hover:scale-110 hover:-rotate-3 hover:bg-[#1DA1F2]! hover:text-white hover:shadow-lg" title="Share on Twitter"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" class="size-12 p-2"><path fill="currentColor" d="M22.46 6c-.77.35-1.6.58-2.46.69c.88-.53 1.56-1.37 1.88-2.38c-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29c0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15c0 1.49.75 2.81 1.91 3.56c-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.2 4.2 0 0 1-1.93.07a4.28 4.28 0 0 0 4 2.98a8.52 8.52 0 0 1-5.33 1.84q-.51 0-1.02-.06C3.44 20.29 5.7 21 8.12 21C16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56c.84-.6 1.56-1.36 2.14-2.23"></path></svg><!----></a> <a href="https://reddit.com/submit?url=https%3A%2F%2Fygorganization.com%2Fstarting2020withabangisuppose&amp;title=New%20Job%20Openings%20For%20Yu-Gi-Oh!%20In%20Japan" target="_blank" rel="noopener noreferrer" class="btn-icon variant-filled-surface text-primary-content transition-all duration-300 hover:scale-110 hover:-rotate-3 hover:bg-[#FF4500]! hover:text-white hover:shadow-lg" title="Share on Reddit"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" class="size-12 p-2"><path fill="currentColor" d="M14.5 15.41c.08.09.08.28 0 .39c-.73.7-2.09.76-2.5.76c-.39 0-1.75-.06-2.46-.76c-.1-.11-.1-.3 0-.39c.11-.1.28-.1.38 0c.46.46 1.41.59 2.08.59c.69 0 1.66-.13 2.1-.59c.11-.1.28-.1.4 0m-3.75-2.37c0-.57-.47-1.04-1.04-1.04s-1.04.47-1.04 1.04s.47 1.05 1.04 1.04c.57 0 1.04-.47 1.04-1.04M14.29 12c-.57 0-1.04.5-1.04 1.05s.47 1.04 1.04 1.04s1.04-.48 1.04-1.04c0-.55-.47-1.05-1.04-1.05M22 12c0 5.5-4.5 10-10 10S2 17.5 2 12S6.5 2 12 2s10 4.5 10 10m-3.33 0c0-.81-.67-1.46-1.45-1.46c-.4 0-.76.16-1.02.41c-1-.72-2.37-1.18-3.9-1.24l.67-3.13l2.17.47c.02.55.48.99 1.04.99c.57 0 1.04-.47 1.04-1.04s-.47-1.04-1.04-1.04c-.41 0-.77.24-.93.59l-2.43-.52c-.07-.03-.14 0-.19.04c-.06.04-.09.1-.1.17l-.74 3.48c-1.55.05-2.95.51-3.97 1.24c-.26-.25-.62-.4-1.01-.4c-.81 0-1.46.65-1.46 1.44c0 .61.36 1.11.86 1.34c-.02.16-.03.28-.03.44c0 2.22 2.61 4.07 5.82 4.07c3.23 0 5.85-1.82 5.85-4.07c0-.14-.01-.28-.04-.44c.5-.23.86-.74.86-1.34"></path></svg><!----></a></div><!----></div> <div class="post-content prose prose-lg prose-headings:text-accent animate-content-reveal max-w-none"><!--[--><!--[-1--><!--]--><!--[0--><span class="contents" data-content-role="generic"><!---->The following jobs openings have been listed by Konami with regards to Yu-Gi-Oh! in Japan:<!----></span><!--]--><!--[0--><span class="contents" data-content-role="list"><!----><ul>
+ 	<li>Graphic Designer for the Official Card Game</li>
+ 	<li>Illustrator for either the Official Card Game or Duel Links</li>
+ 	<li>Designer for Yu-Gi-Oh! Digital Game Contents (Including New Projects)</li>
+ 	<li>UI Designer for Yu-Gi-Oh! Digital Game Contents (Including New Projects)</li>
+ 	<li>Programmer for Yu-Gi-Oh! Related Web Services and Smart Phone Apps</li>
+ 	<li>Programmer for Yu-Gi-Oh! Digital Game Contents (Including New Projects)</li>
+ 	<li>Planner for the Yu-Gi-Oh! Card Games</li>
+ 	<li>Planner for Yu-Gi-Oh! Digital Game Contents (Including New Projects)<b><br /></b></li>
+ 	<li>Director for Yu-Gi-Oh! Digital Game Contents (Including New Projects)</li>
+ 	<li>Localizer for Yu-Gi-Oh! Digital Game Contents (Including New Projects)</li>
+</ul><!----></span><!--]--><!--[0--><span class="contents" data-content-role="generic"><!---->Whatever these new projects are, we'll keep you guys informed, as per usual. Also, a lot of these positions ask the people being hired to either know a decent about the game, the TV show/comic books, or both.<br><br><a href="https://www.konami.com/jobs/ja/jk/spe/ygo/"><strong>Source</strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="0.9em" height="0.9em" class="post-outbound-icon" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14 3v2h3.59l-9.83 9.83l1.41 1.41L19 6.41V10h2V3m-2 16H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2z"></path></svg></a><!----></span><!--]--><!--[10--><!--[2--><div class="flex items-center justify-center flex items-center justify-center"><div class="h-[300px] text-center" data-freestar-ad="__300x600 __300x250" id="ygorganization-com_incontent_reusable_1"></div><!----></div><!--]--><!--]--><!--]--></div> <!--[-1--><!--]--><!----> <div class="flex justify-end"><div class="animate-fade-in-delayed-more flex flex-wrap items-center justify-end gap-2 text-gray-300"><span class="text-primary-content text-sm font-medium">Share:</span> <a href="https://facebook.com/sharer/sharer.php?u=https%3A%2F%2Fygorganization.com%2Fstarting2020withabangisuppose" target="_blank" rel="noopener noreferrer" class="btn-icon variant-filled-surface text-primary-content transition-all duration-300 hover:scale-110 hover:rotate-3 hover:bg-[#1877F2]! hover:text-white hover:shadow-lg" title="Share on Facebook"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" class="size-12 p-2"><path fill="currentColor" d="M12 2.04c-5.5 0-10 4.49-10 10.02c0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89c1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02"></path></svg><!----></a> <a href="https://bsky.app/intent/compose?text=New%20Job%20Openings%20For%20Yu-Gi-Oh!%20In%20Japan%20https%3A%2F%2Fygorganization.com%2Fstarting2020withabangisuppose" target="_blank" rel="noopener noreferrer" class="btn-icon variant-filled-surface text-primary-content transition-all duration-300 hover:scale-110 hover:rotate-3 hover:bg-[#0085FF]! hover:text-white hover:shadow-lg" title="Share on Bluesky"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" class="size-12 p-3"><path fill="currentColor" d="M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037c-.856 3.061-3.978 3.842-6.755 3.37c4.854.826 6.089 3.562 3.422 6.299c-5.065 5.196-7.28-1.304-7.847-2.97c-.104-.305-.152-.448-.153-.327c0-.121-.05.022-.153.327c-.568 1.666-2.782 8.166-7.847 2.97c-2.667-2.737-1.432-5.473 3.422-6.3c-2.777.473-5.899-.308-6.755-3.369C.42 10.04 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026"></path></svg><!----></a> <a href="https://twitter.com/intent/tweet?text=New%20Job%20Openings%20For%20Yu-Gi-Oh!%20In%20Japan&amp;url=https%3A%2F%2Fygorganization.com%2Fstarting2020withabangisuppose" target="_blank" rel="noopener noreferrer" class="btn-icon variant-filled-surface text-primary-content transition-all duration-300 hover:scale-110 hover:-rotate-3 hover:bg-[#1DA1F2]! hover:text-white hover:shadow-lg" title="Share on Twitter"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" class="size-12 p-2"><path fill="currentColor" d="M22.46 6c-.77.35-1.6.58-2.46.69c.88-.53 1.56-1.37 1.88-2.38c-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29c0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15c0 1.49.75 2.81 1.91 3.56c-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.2 4.2 0 0 1-1.93.07a4.28 4.28 0 0 0 4 2.98a8.52 8.52 0 0 1-5.33 1.84q-.51 0-1.02-.06C3.44 20.29 5.7 21 8.12 21C16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56c.84-.6 1.56-1.36 2.14-2.23"></path></svg><!----></a> <a href="https://reddit.com/submit?url=https%3A%2F%2Fygorganization.com%2Fstarting2020withabangisuppose&amp;title=New%20Job%20Openings%20For%20Yu-Gi-Oh!%20In%20Japan" target="_blank" rel="noopener noreferrer" class="btn-icon variant-filled-surface text-primary-content transition-all duration-300 hover:scale-110 hover:-rotate-3 hover:bg-[#FF4500]! hover:text-white hover:shadow-lg" title="Share on Reddit"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" class="size-12 p-2"><path fill="currentColor" d="M14.5 15.41c.08.09.08.28 0 .39c-.73.7-2.09.76-2.5.76c-.39 0-1.75-.06-2.46-.76c-.1-.11-.1-.3 0-.39c.11-.1.28-.1.38 0c.46.46 1.41.59 2.08.59c.69 0 1.66-.13 2.1-.59c.11-.1.28-.1.4 0m-3.75-2.37c0-.57-.47-1.04-1.04-1.04s-1.04.47-1.04 1.04s.47 1.05 1.04 1.04c.57 0 1.04-.47 1.04-1.04M14.29 12c-.57 0-1.04.5-1.04 1.05s.47 1.04 1.04 1.04s1.04-.48 1.04-1.04c0-.55-.47-1.05-1.04-1.05M22 12c0 5.5-4.5 10-10 10S2 17.5 2 12S6.5 2 12 2s10 4.5 10 10m-3.33 0c0-.81-.67-1.46-1.45-1.46c-.4 0-.76.16-1.02.41c-1-.72-2.37-1.18-3.9-1.24l.67-3.13l2.17.47c.02.55.48.99 1.04.99c.57 0 1.04-.47 1.04-1.04s-.47-1.04-1.04-1.04c-.41 0-.77.24-.93.59l-2.43-.52c-.07-.03-.14 0-.19.04c-.06.04-.09.1-.1.17l-.74 3.48c-1.55.05-2.95.51-3.97 1.24c-.26-.25-.62-.4-1.01-.4c-.81 0-1.46.65-1.46 1.44c0 .61.36 1.11.86 1.34c-.02.16-.03.28-.03.44c0 2.22 2.61 4.07 5.82 4.07c3.23 0 5.85-1.82 5.85-4.07c0-.14-.01-.28-.04-.44c.5-.23.86-.74.86-1.34"></path></svg><!----></a></div><!----></div></div> <div class="mb-6 lg:hidden"><!--[-1--><!--]--><!----></div> <div class="rounded-xs border border-indigo-300/30 bg-linear-to-br from-indigo-500 to-indigo-700 p-4 text-white shadow-xs shadow-indigo-900/30"><div class="flex flex-col items-center gap-4 text-center md:flex-row md:items-center md:gap-5 md:text-left"><div class="flex size-14 shrink-0 items-center justify-center rounded-xs"><svg viewBox="0 0 256 256" width="1.2em" height="1.2em" class="size-14"><g fill="none"><rect width="256" height="256" fill="#5865f2" rx="60"></rect><g clip-path="url(#SVGKXSAsd8x)"><path fill="#fff" d="M197.308 64.797a165 165 0 0 0-40.709-12.627a.62.62 0 0 0-.654.31c-1.758 3.126-3.706 7.206-5.069 10.412c-15.373-2.302-30.666-2.302-45.723 0c-1.364-3.278-3.382-7.286-5.148-10.412a.64.64 0 0 0-.655-.31a164.5 164.5 0 0 0-40.709 12.627a.6.6 0 0 0-.268.23c-25.928 38.736-33.03 76.52-29.546 113.836a.7.7 0 0 0 .26.468c17.106 12.563 33.677 20.19 49.94 25.245a.65.65 0 0 0 .702-.23c3.847-5.254 7.276-10.793 10.217-16.618a.633.633 0 0 0-.347-.881c-5.44-2.064-10.619-4.579-15.601-7.436a.642.642 0 0 1-.063-1.064a86 86 0 0 0 3.098-2.428a.62.62 0 0 1 .646-.088c32.732 14.944 68.167 14.944 100.512 0a.62.62 0 0 1 .655.08a80 80 0 0 0 3.106 2.436a.642.642 0 0 1-.055 1.064a102.6 102.6 0 0 1-15.609 7.428a.64.64 0 0 0-.339.889a133 133 0 0 0 10.208 16.61a.64.64 0 0 0 .702.238c16.342-5.055 32.913-12.682 50.02-25.245a.65.65 0 0 0 .26-.46c4.17-43.141-6.985-80.616-29.571-113.836a.5.5 0 0 0-.26-.238M94.834 156.142c-9.855 0-17.975-9.047-17.975-20.158s7.963-20.158 17.975-20.158c10.09 0 18.131 9.127 17.973 20.158c0 11.111-7.962 20.158-17.973 20.158m66.456 0c-9.855 0-17.974-9.047-17.974-20.158s7.962-20.158 17.974-20.158c10.09 0 18.131 9.127 17.974 20.158c0 11.111-7.884 20.158-17.974 20.158"></path></g><defs><clipPath id="SVGKXSAsd8x"><path fill="#fff" d="M28 51h200v154.93H28z"></path></clipPath></defs></g></svg><!----></div> <div class="min-w-0 flex-1"><p class="m-0 text-sm leading-relaxed text-white! sm:text-base">Join our Discord community to discuss this article, share your thoughts, and connect with other fans.</p> <a href="https://discord.gg/theorganization" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center rounded-xs bg-white/20 px-4 py-2 text-sm font-semibold text-white transition-colors duration-200 hover:bg-white/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Join YGOrganization Discord</a></div></div></div></div></div> <!--[--><div class="mt-6"><h2 class="mb-6 flex items-center gap-3 text-2xl font-bold"><span class="h-1 flex-1 bg-linear-to-l from-cyan-400/50 to-transparent"></span> <span class="text-accent">Related Posts</span> <span class="h-1 flex-1 bg-linear-to-r from-cyan-400/50 to-transparent"></span></h2> <p class="sr-only" role="status">Loading related posts</p> <div class="grid grid-cols-1 gap-6 md:grid-cols-3" aria-hidden="true"><!--[--><div class="animate-pulse"><div class="bg-base-300/60 mb-3 aspect-16/10 rounded-xs"></div> <div class="bg-base-300/60 mb-2 h-5 w-4/5 rounded"></div> <div class="bg-base-300/40 h-4 w-1/3 rounded-full"></div></div><div class="animate-pulse"><div class="bg-base-300/60 mb-3 aspect-16/10 rounded-xs"></div> <div class="bg-base-300/60 mb-2 h-5 w-4/5 rounded"></div> <div class="bg-base-300/40 h-4 w-1/3 rounded-full"></div></div><div class="animate-pulse"><div class="bg-base-300/60 mb-3 aspect-16/10 rounded-xs"></div> <div class="bg-base-300/60 mb-2 h-5 w-4/5 rounded"></div> <div class="bg-base-300/40 h-4 w-1/3 rounded-full"></div></div><!--]--></div></div><!--]--><!----></div><!--]--><!--]--><!--]--><!--]--><!----></div></main> <aside class="hidden flex-col gap-4 pr-2 xl:flex"><!--[2--><div class="flex items-center justify-center"><div class="text-center" data-freestar-ad="__300x600" id="ygorganization-com_siderail_right_1"><script data-cfasync="false" type="text/javascript">
+              freestar.config.enabled_slots.push({
+                placementName: 'ygorganization-com_siderail_right_1',
+                slotId: 'ygorganization-com_siderail_right_1',
+              });
+            </script><!----></div><!----></div><!--]--><!----> <!--[2--><div class="flex items-center justify-center sticky top-[calc(var(--sticky-ad-offset)+4rem)]"><div class="text-center" data-freestar-ad="__300x600" id="ygorganization-com_siderail_right_sticky"><script data-cfasync="false" type="text/javascript">
+              freestar.config.enabled_slots.push({
+                placementName: 'ygorganization-com_siderail_right_sticky',
+                slotId: 'ygorganization-com_siderail_right_sticky',
+              });
+            </script><!----></div><!----></div><!--]--><!----></aside></div> <footer class="footer footer-bar sm:footer-horizontal items-center justify-items-center rounded-t-xs p-4 md:justify-items-start svelte-jz8lnl"><div class="grid-flow-col items-center"><img src="/ygorg-square-logo.png" title="Logo" alt="YGOrganization" width="50" height="50"/> <div><p class="text-white!">YGOrganization - Copyright © 2026 - All right reserved</p> <p class="text-white!"><a class="link" href="./about-us" title="About Us">About Us</a> - <a class="link" href="./tos-pp/" title="Privacy Policy / Terms of Service">Privacy Policy / Terms of Service</a> - <a class="link" href="mailto:contact@ygorganization.com">Contact Us</a></p> <!--[0--><button id="pmLink" type="button" class="mt-1 inline-flex min-h-6 items-center px-1 text-white! underline svelte-jz8lnl">Advertising Privacy Manager</button><!--]--></div></div> <div class="grid-flow-col gap-4 md:place-self-center md:justify-self-end"><!--[0--><div class="flex flex-row gap-2"><!--[--><a href="https://facebook.com/YGOrganization" title="Facebook" target="_blank" rel="noopener" class="hover:bg-secondary hover:bg-opacity-20 text-primary-content flex items-center justify-center rounded p-2 transition-colors hover:animate-[wiggle_2s_ease-in-out_infinite]" aria-label="Facebook"><!--[--><svg viewBox="0 0 256 256" width="1.2em" height="1.2em" class="h-5 w-5"><path fill="#1877f2" d="M256 128C256 57.308 198.692 0 128 0S0 57.308 0 128c0 63.888 46.808 116.843 108 126.445V165H75.5v-37H108V99.8c0-32.08 19.11-49.8 48.348-49.8C170.352 50 185 52.5 185 52.5V84h-16.14C152.959 84 148 93.867 148 103.99V128h35.5l-5.675 37H148v89.445c61.192-9.602 108-62.556 108-126.445"></path><path fill="#fff" d="m177.825 165l5.675-37H148v-24.01C148 93.866 152.959 84 168.86 84H185V52.5S170.352 50 156.347 50C127.11 50 108 67.72 108 99.8V128H75.5v37H108v89.445A129 129 0 0 0 128 256a129 129 0 0 0 20-1.555V165z"></path></svg><!--]--></a><a href="https://bsky.app/profile/site.ygorganization.com" title="Bluesky" target="_blank" rel="noopener" class="hover:bg-secondary hover:bg-opacity-20 text-primary-content flex items-center justify-center rounded p-2 transition-colors hover:animate-[wiggle_2s_ease-in-out_infinite]" aria-label="Bluesky"><!--[--><svg viewBox="0 0 256 226" width="1.37em" height="1.2em" class="h-5 w-5"><path fill="#1185fe" d="M55.491 15.172c29.35 22.035 60.917 66.712 72.509 90.686c11.592-23.974 43.159-68.651 72.509-90.686C221.686-.727 256-13.028 256 26.116c0 7.818-4.482 65.674-7.111 75.068c-9.138 32.654-42.436 40.983-72.057 35.942c51.775 8.812 64.946 38 36.501 67.187c-54.021 55.433-77.644-13.908-83.696-31.676c-1.11-3.257-1.63-4.78-1.637-3.485c-.008-1.296-.527.228-1.637 3.485c-6.052 17.768-29.675 87.11-83.696 31.676c-28.445-29.187-15.274-58.375 36.5-67.187c-29.62 5.041-62.918-3.288-72.056-35.942C4.482 91.79 0 33.934 0 26.116C0-13.028 34.314-.727 55.491 15.172"></path></svg><!--]--></a><a href="https://youtube.com/OrganizationYGO" title="YouTube" target="_blank" rel="noopener" class="hover:bg-secondary hover:bg-opacity-20 text-primary-content flex items-center justify-center rounded p-2 transition-colors hover:animate-[wiggle_2s_ease-in-out_infinite]" aria-label="YouTube"><!--[--><svg viewBox="0 0 256 180" width="1.72em" height="1.2em" class="h-5 w-5"><path fill="red" d="M250.346 28.075A32.18 32.18 0 0 0 227.69 5.418C207.824 0 127.87 0 127.87 0S47.912.164 28.046 5.582A32.18 32.18 0 0 0 5.39 28.24c-6.009 35.298-8.34 89.084.165 122.97a32.18 32.18 0 0 0 22.656 22.657c19.866 5.418 99.822 5.418 99.822 5.418s79.955 0 99.82-5.418a32.18 32.18 0 0 0 22.657-22.657c6.338-35.348 8.291-89.1-.164-123.134"></path><path fill="#fff" d="m102.421 128.06l66.328-38.418l-66.328-38.418z"></path></svg><!--]--></a><a href="https://twitch.tv/YGOrganization" title="Twitch" target="_blank" rel="noopener" class="hover:bg-secondary hover:bg-opacity-20 text-primary-content flex items-center justify-center rounded p-2 transition-colors hover:animate-[wiggle_2s_ease-in-out_infinite]" aria-label="Twitch"><!--[--><svg viewBox="0 0 256 268" width="1.16em" height="1.2em" class="h-5 w-5"><path fill="#5a3e85" d="M17.458 0L0 46.556v186.201h63.983v34.934h34.931l34.898-34.934h52.36L256 162.954V0zm23.259 23.263H232.73v128.029l-40.739 40.741H128L93.113 226.92v-34.886H40.717zm64.008 116.405H128V69.844h-23.275zm63.997 0h23.27V69.844h-23.27z"></path></svg><!--]--></a><a href="https://twitter.com/YGOrganization" title="Twitter" target="_blank" rel="noopener" class="hover:bg-secondary hover:bg-opacity-20 text-primary-content flex items-center justify-center rounded p-2 transition-colors hover:animate-[wiggle_2s_ease-in-out_infinite]" aria-label="Twitter"><!--[--><svg viewBox="0 0 256 209" width="1.48em" height="1.2em" class="h-5 w-5"><path fill="#55acee" d="M256 25.45a105 105 0 0 1-30.166 8.27c10.845-6.5 19.172-16.793 23.093-29.057a105.2 105.2 0 0 1-33.351 12.745C205.995 7.201 192.346.822 177.239.822c-29.006 0-52.523 23.516-52.523 52.52c0 4.117.465 8.125 1.36 11.97c-43.65-2.191-82.35-23.1-108.255-54.876c-4.52 7.757-7.11 16.78-7.11 26.404c0 18.222 9.273 34.297 23.365 43.716a52.3 52.3 0 0 1-23.79-6.57q-.004.33-.003.661c0 25.447 18.104 46.675 42.13 51.5a52.6 52.6 0 0 1-23.718.9c6.683 20.866 26.08 36.05 49.062 36.475c-17.975 14.086-40.622 22.483-65.228 22.483c-4.24 0-8.42-.249-12.529-.734c23.243 14.902 50.85 23.597 80.51 23.597c96.607 0 149.434-80.031 149.434-149.435q0-3.417-.152-6.795A106.8 106.8 0 0 0 256 25.45"></path></svg><!--]--></a><a href="https://discord.gg/theorganization" title="Discord" target="_blank" rel="noopener" class="hover:bg-secondary hover:bg-opacity-20 text-primary-content flex items-center justify-center rounded p-2 transition-colors hover:animate-[wiggle_2s_ease-in-out_infinite]" aria-label="Discord"><!--[--><svg viewBox="0 0 256 199" width="1.55em" height="1.2em" class="h-5 w-5"><path fill="#5865f2" d="M216.856 16.597A208.5 208.5 0 0 0 164.042 0c-2.275 4.113-4.933 9.645-6.766 14.046q-29.538-4.442-58.533 0c-1.832-4.4-4.55-9.933-6.846-14.046a207.8 207.8 0 0 0-52.855 16.638C5.618 67.147-3.443 116.4 1.087 164.956c22.169 16.555 43.653 26.612 64.775 33.193A161 161 0 0 0 79.735 175.3a136.4 136.4 0 0 1-21.846-10.632a109 109 0 0 0 5.356-4.237c42.122 19.702 87.89 19.702 129.51 0a132 132 0 0 0 5.355 4.237a136 136 0 0 1-21.886 10.653c4.006 8.02 8.638 15.67 13.873 22.848c21.142-6.58 42.646-16.637 64.815-33.213c5.316-56.288-9.08-105.09-38.056-148.36M85.474 135.095c-12.645 0-23.015-11.805-23.015-26.18s10.149-26.2 23.015-26.2s23.236 11.804 23.015 26.2c.02 14.375-10.148 26.18-23.015 26.18m85.051 0c-12.645 0-23.014-11.805-23.014-26.18s10.148-26.2 23.014-26.2c12.867 0 23.236 11.804 23.015 26.2c0 14.375-10.148 26.18-23.015 26.18"></path></svg><!--]--></a><!--]--></div><!--]--><!----></div></footer><!----><!----></div></div></div> <div id="navigation-drawer" class="drawer-side z-40 lg:hidden" tabindex="-1" aria-label="Site navigation"><label for="drawer-toggle" aria-label="close sidebar" class="drawer-overlay"></label> <nav aria-label="Main navigation"><div class="menu bg-base-200 text-base-content divide-primary min-h-full w-64 divide-y-2 p-3 pt-14 lg:pt-2 [&amp;>*]:pb-2"><ul><!--[--><!--[0--><li><button type="button" class="hover:bg-primary-content/10 text-primary-content hover:text-primary-content/80 flex w-full items-center justify-between gap-2 rounded-xs font-bold" aria-expanded="false" aria-controls="nav-group-news"><span>News</span> <svg viewBox="0 0 24 24" width="1.2em" height="1.2em" class="size-4 shrink-0 transition-transform duration-150"><path fill="currentColor" d="M8.59 16.58L13.17 12L8.59 7.41L10 6l6 6l-6 6z"></path></svg><!----></button><!----> <!--[-1--><!--]--></li><!--]--><!--[0--><li><button type="button" class="hover:bg-primary-content/10 text-primary-content hover:text-primary-content/80 flex w-full items-center justify-between gap-2 rounded-xs font-bold" aria-expanded="false" aria-controls="nav-group-media"><span>Media</span> <svg viewBox="0 0 24 24" width="1.2em" height="1.2em" class="size-4 shrink-0 transition-transform duration-150"><path fill="currentColor" d="M8.59 16.58L13.17 12L8.59 7.41L10 6l6 6l-6 6z"></path></svg><!----></button><!----> <!--[-1--><!--]--></li><!--]--><!--[-1--><!--[-1--><!--]--> <!--[--><li><a href="/creative-deck-archetype-archive" title="Creative Deck Profiles" class="hover:bg-primary-content/10 text-md text-primary-content hover:text-primary-content/80 rounded-xs"><!--[-1--><!--]--> Creative Deck Profiles</a></li><!--]--><!--]--><!--[-1--><!--[-1--><!--]--> <!--[--><li><a href="/category/market-watch" title="Market Watch" class="hover:bg-primary-content/10 text-md text-primary-content hover:text-primary-content/80 rounded-xs"><!--[-1--><!--]--> Market Watch</a></li><!--]--><!--]--><!--[-1--><!--[-1--><!--]--> <!--[--><li><a href="https://ygorganization.com/combo" title="Deck Calculator" class="hover:bg-primary-content/10 text-md text-primary-content hover:text-primary-content/80 rounded-xs" target="_blank" rel="noopener noreferrer"><!--[-1--><!--]--> Deck Calculator</a></li><!--]--><!--]--><!--[-1--><!--[-1--><!--]--> <!--[--><li><a href="/hall-of-fame" title="Hall of Fame" class="hover:bg-primary-content/10 text-md text-primary-content hover:text-primary-content/80 rounded-xs"><!--[-1--><!--]--> Hall of Fame</a></li><!--]--><!--]--><!--[-1--><!--[-1--><!--]--> <!--[--><li><a href="/about-us" title="About Us" class="hover:bg-primary-content/10 text-md text-primary-content hover:text-primary-content/80 rounded-xs"><!--[-1--><!--]--> About Us</a></li><!--]--><!--]--><!--[-1--><!--[-1--><!--]--> <!--[--><li><a href="https://listmonk.ygorganization.com/subscription/form" title="Newsletter" class="hover:bg-primary-content/10 text-md text-primary-content hover:text-primary-content/80 rounded-xs" target="_blank" rel="noopener noreferrer"><!--[-1--><!--]--> Newsletter</a></li><!--]--><!--]--><!--]--><!----></ul> <div><div class="menu-title text-primary-content text-sm sm:text-lg"><span>Partner Sites</span></div> <div class="partner-grid svelte-1yz3e8z"><!--[--><a href="https://yugipedia.com" title="Yugipedia" class="hover:bg-primary-content/10 text-primary-content hover:text-primary-content/80 flex min-w-0 items-center gap-2 rounded-xs px-2 py-1.5 text-sm" target="_blank" rel="noopener noreferrer"><!--[0--><img src="https://ms.yugipedia.com/6/64/Favicon.ico" alt="" class="size-5 shrink-0"/><!--]--> <span class="truncate">Yugipedia</span></a><a href="https://simorg.ca" title="SimOrg" class="hover:bg-primary-content/10 text-primary-content hover:text-primary-content/80 flex min-w-0 items-center gap-2 rounded-xs px-2 py-1.5 text-sm" target="_blank" rel="noopener noreferrer"><!--[0--><img src="https://simorg.ca/favicon.png" alt="" class="size-5 shrink-0"/><!--]--> <span class="truncate">SimOrg</span></a><a href="https://yugi.tube" title="YuGiTube" class="hover:bg-primary-content/10 text-primary-content hover:text-primary-content/80 flex min-w-0 items-center gap-2 rounded-xs px-2 py-1.5 text-sm" target="_blank" rel="noopener noreferrer"><!--[0--><img src="https://yugi.tube/favicon.png" alt="" class="size-5 shrink-0"/><!--]--> <span class="truncate">YuGiTube</span></a><a href="https://ygo.tools" title="YGO.Tools" class="hover:bg-primary-content/10 text-primary-content hover:text-primary-content/80 flex min-w-0 items-center gap-2 rounded-xs px-2 py-1.5 text-sm" target="_blank" rel="noopener noreferrer"><!--[0--><img src="https://ygo.tools/favicon.ico" alt="" class="size-5 shrink-0"/><!--]--> <span class="truncate">YGO.Tools</span></a><a href="https://spellbook.life" title="Spellbook" class="hover:bg-primary-content/10 text-primary-content hover:text-primary-content/80 flex min-w-0 items-center gap-2 rounded-xs px-2 py-1.5 text-sm" target="_blank" rel="noopener noreferrer"><!--[0--><img src="https://spellbook.life/static/favicon/favicon.ico" alt="" class="size-5 shrink-0"/><!--]--> <span class="truncate">Spellbook</span></a><a href="https://excavate.top" title="Excavate" class="hover:bg-primary-content/10 text-primary-content hover:text-primary-content/80 flex min-w-0 items-center gap-2 rounded-xs px-2 py-1.5 text-sm" target="_blank" rel="noopener noreferrer"><!--[0--><img src="https://excavate.top/favicon.ico" alt="" class="size-5 shrink-0"/><!--]--> <span class="truncate">Excavate</span></a><!--]--></div></div> <ul><!--[-1--><!--[0--><li class="menu-title text-primary-content text-sm sm:text-lg"><span>Follow Us</span></li><!--]--> <li><ul class="flex flex-row justify-between pl-0"><!--[--><li class="m-0 p-0"><a href="https://facebook.com/YGOrganization" title="Facebook" target="_blank" rel="noopener" class="hover:bg-secondary hover:bg-opacity-20 text-primary-content flex items-center justify-center rounded p-2 transition-colors hover:animate-[wiggle_2s_ease-in-out_infinite]" aria-label="Facebook"><!--[--><svg viewBox="0 0 256 256" width="1.2em" height="1.2em" class="h-5 w-5"><path fill="#1877f2" d="M256 128C256 57.308 198.692 0 128 0S0 57.308 0 128c0 63.888 46.808 116.843 108 126.445V165H75.5v-37H108V99.8c0-32.08 19.11-49.8 48.348-49.8C170.352 50 185 52.5 185 52.5V84h-16.14C152.959 84 148 93.867 148 103.99V128h35.5l-5.675 37H148v89.445c61.192-9.602 108-62.556 108-126.445"></path><path fill="#fff" d="m177.825 165l5.675-37H148v-24.01C148 93.866 152.959 84 168.86 84H185V52.5S170.352 50 156.347 50C127.11 50 108 67.72 108 99.8V128H75.5v37H108v89.445A129 129 0 0 0 128 256a129 129 0 0 0 20-1.555V165z"></path></svg><!--]--></a></li><li class="m-0 p-0"><a href="https://bsky.app/profile/site.ygorganization.com" title="Bluesky" target="_blank" rel="noopener" class="hover:bg-secondary hover:bg-opacity-20 text-primary-content flex items-center justify-center rounded p-2 transition-colors hover:animate-[wiggle_2s_ease-in-out_infinite]" aria-label="Bluesky"><!--[--><svg viewBox="0 0 256 226" width="1.37em" height="1.2em" class="h-5 w-5"><path fill="#1185fe" d="M55.491 15.172c29.35 22.035 60.917 66.712 72.509 90.686c11.592-23.974 43.159-68.651 72.509-90.686C221.686-.727 256-13.028 256 26.116c0 7.818-4.482 65.674-7.111 75.068c-9.138 32.654-42.436 40.983-72.057 35.942c51.775 8.812 64.946 38 36.501 67.187c-54.021 55.433-77.644-13.908-83.696-31.676c-1.11-3.257-1.63-4.78-1.637-3.485c-.008-1.296-.527.228-1.637 3.485c-6.052 17.768-29.675 87.11-83.696 31.676c-28.445-29.187-15.274-58.375 36.5-67.187c-29.62 5.041-62.918-3.288-72.056-35.942C4.482 91.79 0 33.934 0 26.116C0-13.028 34.314-.727 55.491 15.172"></path></svg><!--]--></a></li><li class="m-0 p-0"><a href="https://youtube.com/OrganizationYGO" title="YouTube" target="_blank" rel="noopener" class="hover:bg-secondary hover:bg-opacity-20 text-primary-content flex items-center justify-center rounded p-2 transition-colors hover:animate-[wiggle_2s_ease-in-out_infinite]" aria-label="YouTube"><!--[--><svg viewBox="0 0 256 180" width="1.72em" height="1.2em" class="h-5 w-5"><path fill="red" d="M250.346 28.075A32.18 32.18 0 0 0 227.69 5.418C207.824 0 127.87 0 127.87 0S47.912.164 28.046 5.582A32.18 32.18 0 0 0 5.39 28.24c-6.009 35.298-8.34 89.084.165 122.97a32.18 32.18 0 0 0 22.656 22.657c19.866 5.418 99.822 5.418 99.822 5.418s79.955 0 99.82-5.418a32.18 32.18 0 0 0 22.657-22.657c6.338-35.348 8.291-89.1-.164-123.134"></path><path fill="#fff" d="m102.421 128.06l66.328-38.418l-66.328-38.418z"></path></svg><!--]--></a></li><li class="m-0 p-0"><a href="https://twitch.tv/YGOrganization" title="Twitch" target="_blank" rel="noopener" class="hover:bg-secondary hover:bg-opacity-20 text-primary-content flex items-center justify-center rounded p-2 transition-colors hover:animate-[wiggle_2s_ease-in-out_infinite]" aria-label="Twitch"><!--[--><svg viewBox="0 0 256 268" width="1.16em" height="1.2em" class="h-5 w-5"><path fill="#5a3e85" d="M17.458 0L0 46.556v186.201h63.983v34.934h34.931l34.898-34.934h52.36L256 162.954V0zm23.259 23.263H232.73v128.029l-40.739 40.741H128L93.113 226.92v-34.886H40.717zm64.008 116.405H128V69.844h-23.275zm63.997 0h23.27V69.844h-23.27z"></path></svg><!--]--></a></li><li class="m-0 p-0"><a href="https://twitter.com/YGOrganization" title="Twitter" target="_blank" rel="noopener" class="hover:bg-secondary hover:bg-opacity-20 text-primary-content flex items-center justify-center rounded p-2 transition-colors hover:animate-[wiggle_2s_ease-in-out_infinite]" aria-label="Twitter"><!--[--><svg viewBox="0 0 256 209" width="1.48em" height="1.2em" class="h-5 w-5"><path fill="#55acee" d="M256 25.45a105 105 0 0 1-30.166 8.27c10.845-6.5 19.172-16.793 23.093-29.057a105.2 105.2 0 0 1-33.351 12.745C205.995 7.201 192.346.822 177.239.822c-29.006 0-52.523 23.516-52.523 52.52c0 4.117.465 8.125 1.36 11.97c-43.65-2.191-82.35-23.1-108.255-54.876c-4.52 7.757-7.11 16.78-7.11 26.404c0 18.222 9.273 34.297 23.365 43.716a52.3 52.3 0 0 1-23.79-6.57q-.004.33-.003.661c0 25.447 18.104 46.675 42.13 51.5a52.6 52.6 0 0 1-23.718.9c6.683 20.866 26.08 36.05 49.062 36.475c-17.975 14.086-40.622 22.483-65.228 22.483c-4.24 0-8.42-.249-12.529-.734c23.243 14.902 50.85 23.597 80.51 23.597c96.607 0 149.434-80.031 149.434-149.435q0-3.417-.152-6.795A106.8 106.8 0 0 0 256 25.45"></path></svg><!--]--></a></li><li class="m-0 p-0"><a href="https://discord.gg/theorganization" title="Discord" target="_blank" rel="noopener" class="hover:bg-secondary hover:bg-opacity-20 text-primary-content flex items-center justify-center rounded p-2 transition-colors hover:animate-[wiggle_2s_ease-in-out_infinite]" aria-label="Discord"><!--[--><svg viewBox="0 0 256 199" width="1.55em" height="1.2em" class="h-5 w-5"><path fill="#5865f2" d="M216.856 16.597A208.5 208.5 0 0 0 164.042 0c-2.275 4.113-4.933 9.645-6.766 14.046q-29.538-4.442-58.533 0c-1.832-4.4-4.55-9.933-6.846-14.046a207.8 207.8 0 0 0-52.855 16.638C5.618 67.147-3.443 116.4 1.087 164.956c22.169 16.555 43.653 26.612 64.775 33.193A161 161 0 0 0 79.735 175.3a136.4 136.4 0 0 1-21.846-10.632a109 109 0 0 0 5.356-4.237c42.122 19.702 87.89 19.702 129.51 0a132 132 0 0 0 5.355 4.237a136 136 0 0 1-21.886 10.653c4.006 8.02 8.638 15.67 13.873 22.848c21.142-6.58 42.646-16.637 64.815-33.213c5.316-56.288-9.08-105.09-38.056-148.36M85.474 135.095c-12.645 0-23.015-11.805-23.015-26.18s10.149-26.2 23.015-26.2s23.236 11.804 23.015 26.2c.02 14.375-10.148 26.18-23.015 26.18m85.051 0c-12.645 0-23.014-11.805-23.014-26.18s10.148-26.2 23.014-26.2c12.867 0 23.236 11.804 23.015 26.2c0 14.375-10.148 26.18-23.015 26.18"></path></svg><!--]--></a></li><!--]--></ul></li><!--]--><!----></ul> <ul><!--[0--><li class="menu-title text-primary-content text-sm sm:text-lg"><span>Support Us</span></li><!--]--> <!--[--><li><a href="https://www.patreon.com/yugioh" title="YGOrg Patreon" class="hover:bg-primary-content/10 text-md text-primary-content hover:text-primary-content/80 rounded-xs" target="_blank" rel="noopener noreferrer"><!--[0--><img src="https://www.patreon.com/favicon.ico" alt="YGOrg Patreon" title="YGOrg Patreon" class="size-6"/><!--]--> YGOrg Patreon</a></li><li><a href="https://ko-fi.com/antitcb" title="AntiTcb (Site Developer)" class="hover:bg-primary-content/10 text-md text-primary-content hover:text-primary-content/80 rounded-xs" target="_blank" rel="noopener noreferrer"><!--[0--><img src="https://ko-fi.com/favicon.ico" alt="AntiTcb (Site Developer)" title="AntiTcb (Site Developer)" class="size-6"/><!--]--> AntiTcb (Site Developer)</a></li><!--]--><!----></ul></div></nav><!----></div></div><!--]--><!--]--><!--]--><!--]--><!--]--><!----> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					const deferred = new Map();
+
+					__sveltekit_1upi3f5 = {
+						base: new URL(".", location).pathname.slice(0, -1),
+						version: "1798219286665",
+						env: {ENVIRONMENT:"production",ENABLE_ADS:true,GRAPHQL_ENDPOINT:void 0,POSTHOG_API_KEY:"phc_uDaSUamgVcs1gN2qe4B0ElwtnUEfo9fjFkDMwvPUSml",BETTER_AUTH_IDENTIFY_URL:"https://kv.better-auth.com/projects/ogFSxqstYpojGNrYs8F47H6OiM5hIf57",BETTER_AUTH_URL:"https://ygorganization.com",LOGTO_ENDPOINT:void 0,PASSPORT_CLIENT_ID:"oxanu43azaupjj3omofkq",PASSPORT_M2M_CLIENT_ID:"de7incjf75tkjaf5mqurx",TWITCH_CLIENT_ID:"jb5krygj3vzpjlwpa4q7r1fw70rq2a",PATREON_CLIENT_ID:"J2-9UbByjwZ7VqHpOmxNtS3EDgV0OFttPjtHuQ8ryHM9bNLpYXeVYOq02JbEuI85"},
+						defer: (id) => {
+							const promise = new Promise((fulfil, reject) => {
+								deferred.set(id, { fulfil, reject });
+							});
+							promise.catch(() => {});
+							return promise;
+						},
+						resolve: async (id, fn) => {
+							const [data, error] = fn();
+
+							const try_to_resolve = () => {
+								if (!deferred.has(id)) {
+									setTimeout(try_to_resolve, 0);
+									return;
+								}
+								const { fulfil, reject } = deferred.get(id);
+								deferred.delete(id);
+								if (error) reject(error);
+								else fulfil(data);
+							}
+							try_to_resolve();
+						}
+					};
+
+					const element = document.currentScript.parentElement;
+
+					import("./_app/immutable/entry/start.pRPKW3X3.js").then(async (kit) => {
+						kit.init(__sveltekit_1upi3f5);
+						const app = await import("./_app/immutable/entry/app.CjXm-K2j.js");
+						kit.start(app, element, {
+							node_ids: [0, 4],
+							data: [{type:"data",data:{__houdini__session__:void 0,user:void 0,session:void 0,isCurrentUserStaff:false,isLoyalistPatron:false,showAds:true,isEmbed:false,environment:"production",cardLayout:"modern",cardLayoutFromKv:false,defaultFilters:{categories:[],tags:[]},contentSnapshot:false,cfRay:"a70075abfb7c2095"},uses:{url:1}},{type:"data",data:{post:{id:51834,slug:"starting2020withabangisuppose",title:"New Job Openings For Yu-Gi-Oh! In Japan",excerpt:"We’re mostly noting this because of reference to an unnamed new digital project(s).",content:"We're mostly noting this because of reference to an unnamed new digital project(s).\r\n\r\n\u003C!--more-->\r\n\r\nThe following jobs openings have been listed by Konami with regards to Yu-Gi-Oh! in Japan:\r\n\u003Cul>\r\n \t\u003Cli>Graphic Designer for the Official Card Game\u003C/li>\r\n \t\u003Cli>Illustrator for either the Official Card Game or Duel Links\u003C/li>\r\n \t\u003Cli>Designer for Yu-Gi-Oh! Digital Game Contents (Including New Projects)\u003C/li>\r\n \t\u003Cli>UI Designer for Yu-Gi-Oh! Digital Game Contents (Including New Projects)\u003C/li>\r\n \t\u003Cli>Programmer for Yu-Gi-Oh! Related Web Services and Smart Phone Apps\u003C/li>\r\n \t\u003Cli>Programmer for Yu-Gi-Oh! Digital Game Contents (Including New Projects)\u003C/li>\r\n \t\u003Cli>Planner for the Yu-Gi-Oh! Card Games\u003C/li>\r\n \t\u003Cli>Planner for Yu-Gi-Oh! Digital Game Contents (Including New Projects)\u003Cb>\r\n\u003C/b>\u003C/li>\r\n \t\u003Cli>Director for Yu-Gi-Oh! Digital Game Contents (Including New Projects)\u003C/li>\r\n \t\u003Cli>Localizer for Yu-Gi-Oh! Digital Game Contents (Including New Projects)\u003C/li>\r\n\u003C/ul>\r\nWhatever these new projects are, we'll keep you guys informed, as per usual. Also, a lot of these positions ask the people being hired to either know a decent about the game, the TV show/comic books, or both.\r\n\r\n\u003Ca href=\"https://www.konami.com/jobs/ja/jk/spe/ygo/\">\u003Cstrong>Source\u003C/strong>\u003C/a>",author:{id:6,displayName:"NeoArkadia",name:"NeoArkadia",nicename:"neoarkadia",avatar:{src:"https://secure.gravatar.com/avatar/d7f68094e972e99190d786b4b14fc2eff0f41061828a4c942de024b431a9410c?s=96&#038;d=retro&#038;r=pg"}},date:"2020-02-06T11:40:56+00:00",modifiedDate:"2020-02-06T11:40:56+00:00",hasFeaturedImage:true,featuredImage:{src:"https://cdn.ygorganization.com/2020/02/FruitsofKozakysStudies-TF04-JP-VG.jpg",srcSet:"https://cdn.ygorganization.com/2020/02/FruitsofKozakysStudies-TF04-JP-VG-300x300.jpg 300w, https://cdn.ygorganization.com/2020/02/FruitsofKozakysStudies-TF04-JP-VG-150x150.jpg 150w, https://cdn.ygorganization.com/2020/02/FruitsofKozakysStudies-TF04-JP-VG.jpg 544w",title:"FruitsofKozakysStudies-TF04-JP-VG",altText:""},categories:[{id:1,name:"News",slug:"news",parent:null},{id:141,name:"Video Games",slug:"video-games",parent:{id:1,name:"News",slug:"news"}}],tags:[]},cards:{},relatedPosts:globalThis["__sveltekit_1upi3f5"].defer(1),seo:{title:"New Job Openings For Yu-Gi-Oh! In Japan | YGOrganization",description:"We’re mostly noting this because of reference to an unnamed new digital project(s).",canonical:"https://ygorganization.com/starting2020withabangisuppose",type:"article",keywords:"News, Video Games",image:{url:"https://cdn.ygorganization.com/2020/02/FruitsofKozakysStudies-TF04-JP-VG.jpg",alt:"New Job Openings For Yu-Gi-Oh! In Japan | YGOrganization"},noindex:void 0,follow:void 0}},uses:{params:["slug"]}}],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"97319cfe66cd463084a748bc1ce469fc","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
+
+<script>__sveltekit_1upi3f5.resolve(1, () => [[{id:143994,title:"Limit Regulation for January 1st [AE]",excerpt:"Error 404 = Forbidden cards not found…",slug:"whyiscalledbystillsemi",date:"2026-12-25T17:40:51+00:00",hasFeaturedImage:true,featuredImage:{src:"https://cdn.ygorganization.com/2026/09/ygo_banlist_update_OCG-AE.png",srcSet:"https://cdn.ygorganization.com/2026/09/ygo_banlist_update_OCG-AE-300x169.png 300w, https://cdn.ygorganization.com/2026/09/ygo_banlist_update_OCG-AE-1024x576.png 1024w, https://cdn.ygorganization.com/2026/09/ygo_banlist_update_OCG-AE.png 1280w",title:"ygo_banlist_update_OCG-AE",altText:""},categories:[{id:1,name:"News",slug:"news"}],author:{id:105,displayName:"Arcknight",name:"Arcknight",nicename:"arcknight",avatar:{src:"https://secure.gravatar.com/avatar/1722ad46be2b6d03b9623833a1add58ca81e5fccb94aa21874d8cbb8dd2b8e99?s=96&#038;d=retro&#038;r=pg"}}},{id:143984,title:"Praise The Returning Sun With “Winter Raven” Support!",excerpt:"And burn the winter dread!",slug:"burnyourdread",date:"2026-12-25T12:19:02+00:00",hasFeaturedImage:true,featuredImage:{src:"https://cdn.ygorganization.com/2026/12/whiteravensofPASO.jpg",srcSet:"https://cdn.ygorganization.com/2026/12/whiteravensofPASO-300x169.jpg 300w, https://cdn.ygorganization.com/2026/12/whiteravensofPASO-1024x576.jpg 1024w, https://cdn.ygorganization.com/2026/12/whiteravensofPASO.jpg 1280w",title:"whiteravensofPASO",altText:""},categories:[{id:1,name:"News",slug:"news"}],author:{id:6,displayName:"NeoArkadia",name:"NeoArkadia",nicename:"neoarkadia",avatar:{src:"https://secure.gravatar.com/avatar/d7f68094e972e99190d786b4b14fc2eff0f41061828a4c942de024b431a9410c?s=96&#038;d=retro&#038;r=pg"}}},{id:143972,title:"[Master Duel] F&L Update and New Accessory",excerpt:"Maybe its job was to protect Santa just for this night",slug:"master-duel-fl-update-and-new-accessory",date:"2026-12-25T06:26:13+00:00",hasFeaturedImage:true,featuredImage:{src:"https://cdn.ygorganization.com/2026/12/ProtectcodeTalker-MADU-EN-VG-artwork.png",srcSet:"https://cdn.ygorganization.com/2026/12/ProtectcodeTalker-MADU-EN-VG-artwork-300x300.png 300w, https://cdn.ygorganization.com/2026/12/ProtectcodeTalker-MADU-EN-VG-artwork-150x150.png 150w, https://cdn.ygorganization.com/2026/12/ProtectcodeTalker-MADU-EN-VG-artwork.png 512w",title:"ProtectcodeTalker-MADU-EN-VG-artwork",altText:""},categories:[{id:2484,name:"Master Duel",slug:"master-duel"}],author:{id:11,displayName:"Ness",name:"Ness",nicename:"ness",avatar:{src:"https://secure.gravatar.com/avatar/867253a1ebf8ade7e902ad4fb3d0df4a6e9cf21573613c7fdfb3e8e81a98b734?s=96&#038;d=retro&#038;r=pg"}}}]])</script>

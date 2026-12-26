@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maintenance</title>
+    <link rel="shortcut icon" href="/media/43/02/bb/1722490084/favicon.ico?ts=1722490084">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #000 0%, #000 50%, #000 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                    radial-gradient(circle at 25% 25%, #d40000 0%, transparent 50%),
+                    radial-gradient(circle at 75% 75%, #d40000 0%, transparent 50%);
+            animation: backgroundShift 8s ease-in-out infinite;
+        }
+
+        @keyframes backgroundShift {
+            0%, 100% {
+                transform: scale(1) rotate(0deg);
+            }
+            50% {
+                transform: scale(1.1) rotate(2deg);
+            }
+        }
+
+        .container {
+            text-align: center;
+            color: white;
+            position: relative;
+            z-index: 10;
+            max-width: 600px;
+            padding: 2rem;
+        }
+
+        .maintenance-img {
+            max-width: 250px;
+            height: auto;
+            margin: 2rem 0;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            border: 3px solid #fff;
+            padding: 10px;
+            animation: imageGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes imageGlow {
+            0%, 100% {
+                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4),
+                0 0 20px rgba(255, 215, 0, 0.3);
+            }
+            50% {
+                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4),
+                0 0 40px rgba(255, 215, 0, 0.6);
+            }
+        }
+
+        .header {
+            line-height: 1.8;
+            opacity: 0.9;
+            color: #fff;
+            margin: 2rem 0;
+        }
+
+        .message {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            opacity: 0.9;
+            color: #ddd;
+            margin: 2rem 0;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: floatUp 6s infinite linear;
+        }
+
+        .particle:nth-child(1) {
+            left: 10%;
+            animation-delay: 0s;
+            background: #DC143C;
+            width: 4px;
+            height: 4px;
+        }
+
+        .particle:nth-child(2) {
+            left: 25%;
+            animation-delay: 2s;
+            background: #ffffff;
+            width: 6px;
+            height: 6px;
+        }
+
+        .particle:nth-child(3) {
+            left: 40%;
+            animation-delay: 4s;
+            background: #8B0000;
+            width: 3px;
+            height: 3px;
+        }
+
+        .particle:nth-child(4) {
+            left: 55%;
+            animation-delay: 1s;
+            background: #DC143C;
+            width: 5px;
+            height: 5px;
+        }
+
+        .particle:nth-child(5) {
+            left: 70%;
+            animation-delay: 3s;
+            background: #ffffff;
+            width: 4px;
+            height: 4px;
+        }
+
+        .particle:nth-child(6) {
+            left: 85%;
+            animation-delay: 5s;
+            background: #B22222;
+            width: 3px;
+            height: 3px;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10%, 90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="particle"></div>
+<div class="particle"></div>
+<div class="particle"></div>
+<div class="particle"></div>
+<div class="particle"></div>
+<div class="particle"></div>
+
+<div class="container">
+    <img
+            src="/media/logo.png"
+            alt="Maintenance in Progress"
+            class="maintenance-img"
+    />
+    <h1 class="header">We'll be back soon</h1>
+    <div class="message">
+        Our guild of developers is hard at work enhancing your gaming adventure.
+        We're optimizing inventory systems, upgrading the quest interface, and
+        preparing new features that will level up your shopping experience!
+    </div>
+</div>
+</body>
+</html>
