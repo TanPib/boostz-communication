@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>MKM API</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <!-- Le styles -->
+        <link href="/img/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+        <!-- Scripts -->
+        
+    </head>
+    <body>
+        <div class="mw-parser-output"><p><a href="/ws/documentation/API_Main_Page" title="API Main Page">API Documentation</a> &gt;&gt; <a href="/ws/documentation/API_2.0:Main_Page" title="API 2.0:Main Page">API 2.0 Main</a> &gt;&gt; <a href="/ws/documentation/API_2.0:Market_Place_Information" title="API 2.0:Market Place Information">Marketplace Information</a> &gt;&gt; Price Guide
+</p><p><b>Attention</b>: This request is restricted to Widget apps, 3rd party apps, and Dedicated apps of powersellers and professionals
+</p><p><b>The file is updated once every day. Security mechanisms will be implemented to return a 429 if requested more frequently.</b>
+</p>
+<div id="toc" class="toc" style="float:right;"><input type="checkbox" role="button" id="toctogglecheckbox" class="toctogglecheckbox" style="display:none"><div class="toctitle" lang="en" dir="ltr"><h2>Contents</h2><span class="toctogglespan"><label class="toctogglelabel" for="toctogglecheckbox"></label></span></div>
+<ul>
+<li class="toclevel-1"><a href="#Deprecation_Notice"><span class="tocnumber">1</span> <span class="toctext">Deprecation Notice</span></a></li>
+<li class="toclevel-1 tocsection-1"><a href="#Price_Guide"><span class="tocnumber">2</span> <span class="toctext">Price Guide</span></a>
+<ul>
+<li class="toclevel-2 tocsection-2"><a href="#Allowed_HTTP_Methods"><span class="tocnumber">2.1</span> <span class="toctext">Allowed HTTP Methods</span></a></li>
+<li class="toclevel-2 tocsection-3"><a href="#Resource_Information"><span class="tocnumber">2.2</span> <span class="toctext">Resource Information</span></a></li>
+<li class="toclevel-2 tocsection-4"><a href="#Parameters"><span class="tocnumber">2.3</span> <span class="toctext">Parameters</span></a></li>
+<li class="toclevel-2 tocsection-5"><a href="#Response_Object"><span class="tocnumber">2.4</span> <span class="toctext">Response Object</span></a>
+<ul>
+<li class="toclevel-3 tocsection-6"><a href="#Price_Guide_Entity"><span class="tocnumber">2.4.1</span> <span class="toctext">Price Guide Entity</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2 tocsection-7"><a href="#Example_Request"><span class="tocnumber">2.5</span> <span class="toctext">Example Request</span></a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<h2 style="color: red"><span class="mw-headline" id="Deprecation_Notice">Deprecation Notice</span></h2>
+<p>This endpoint was deprecated on 05.06.2024 as this feature was made generally available via the website
+</p>
+<h2><span class="mw-headline" id="Price_Guide">Price Guide</span></h2>
+<h3><span class="mw-headline" id="Allowed_HTTP_Methods">Allowed HTTP Methods</span></h3>
+<ul><li>GET - Returns a gzipped CSV file with relevant price guides for all MtG cards.</li></ul>
+<h3><span class="mw-headline" id="Resource_Information">Resource Information</span></h3>
+<ul><li><i>Authentication</i> - Required, but restricted to selected users</li>
+<li><i>Response Format</i> - XML or JSON</li>
+<li><i>Response Object</i> - see below</li>
+<li><i>API Version</i> - 2.0</li>
+<li><i>Resource URI</i> - <code>https://api.cardmarket.com/ws/v2.0/priceguide</code></li></ul>
+<p><b>Attention</b>: This request is restricted to Widget apps, 3rd party apps, and Dedicated apps of powersellers and professionals
+</p><p><b>3rd Party app users please note</b>: When calculating the signature, only provide the credentials for your app, leaving the user credentials empty strings.
+</p>
+<h3><span class="mw-headline" id="Parameters">Parameters</span></h3>
+<ul><li><b><code>idGame</code></b> (query parameter)
+<ul><li>Specifies the Game the pricelist is for</li>
+<li><i>Type</i>: integer</li>
+<li><i>Optional</i> (default is <code>1</code> for Magic the Gathering)</li></ul></li></ul>
+<h3><span class="mw-headline" id="Response_Object">Response Object</span></h3>
+<h4><span class="mw-headline" id="Price_Guide_Entity">Price Guide Entity</span></h4>
+<pre>{
+    priceguidefile:             // The base64 encoded string
+    mime:                       // The MIME type of the file
+    links:                      // HATEOAS links
+}
+</pre>
+<p>The response object and the relevant <code>priceguidefile</code> contains a string which is Base64 encoded. Decoding it returns a binary string that has to be written to an empty file. This file is gzipped and finally needs to be unpacked to retrieve the CSV file having the following columns:
+</p>
+<ul><li><code>idProduct</code> - The product ID</li>
+<li><code>Avg. Sell Price</code> - The average sell price as shown in the chart at the website for non-foils</li>
+<li><code>Low Price</code> - The lowest price at the market for non-foils</li>
+<li><code>Trend Price</code> - The trend price as shown at the website (and in the chart) for non-foils</li>
+<li><code>German Pro Low</code> - The lowest sell price from German professional sellers</li>
+<li><code>Suggested Price</code> - A suggested sell price for professional users, determined by an internal algorithm; this algorithm will not be made public</li>
+<li><code>Foil Sell</code> - The average sell price as shown in the chart at the website for foils</li>
+<li><code>Foil Low</code> - The lowest price at the market as shown at the website (for condition EX+) for foils</li>
+<li><code>Foil Trend</code> -  The trend price as shown at the website (and in the chart) for foils</li>
+<li><code>Low Price Ex+</code> - The lowest price at the market for non-foils with condition EX or better</li>
+<li><code>AVG1</code> - The average sale price over the last day</li>
+<li><code>AVG7</code> - The average sale price over the last 7 days</li>
+<li><code>AVG30</code> - The average sale price over the last 30 days</li>
+<li><code>Foil AVG1</code> - The average sale price over the last day for foils</li>
+<li><code>Foil AVG7</code> - The average sale price over the last 7 days for foils</li>
+<li><code>Foil AVG30</code> - The average sale price over the last 30 days for foils</li></ul>
+<h3><span class="mw-headline" id="Example_Request">Example Request</span></h3>
+<p>1. Downloading priceguide file for Magic (Default <code>idGame=1</code>)
+</p><p><code>GET https://api.cardmarket.com/ws/v2.0/priceguide</code>
+</p><p>3. Downloading priceguide file for YGO
+</p><p><code>GET https://api.cardmarket.com/ws/v2.0/priceguide?idGame=3</code>
+</p>
+<!-- 
+NewPP limit report
+Cached time: 20261226102500
+Cache expiry: 86400
+Dynamic content: false
+CPU time usage: 0.042 seconds
+Real time usage: 0.045 seconds
+Preprocessor visited node count: 52/1000000
+Preprocessor generated node count: 114/1000000
+Post&acirc;&#128;&#144;expand include size: 0/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 2/40
+Expensive parser function count: 0/100
+Unstrip recursion depth: 0/20
+Unstrip post&acirc;&#128;&#144;expand size: 339/5000000 bytes
+-->
+<!--
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    0.000      1 -total
+-->
+
+<!-- Saved in parser cache with key mkm10devwiki:pcache:idhash:9366-0!canonical and timestamp 20261226102500 and revision id 33170
+ -->
+</div>    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"f3fb2504026745738ce05b8983a5c85f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a7007b0a7aef3969',t:'MTc5ODI5MjI1MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a7007b0a7aef3969',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
