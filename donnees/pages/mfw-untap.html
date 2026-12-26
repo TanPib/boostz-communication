@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+  <!--
+   _   _       _               _
+  | | | |     | |             (_)
+  | | | |_ __ | |_ __ _ _ __   _ _ __
+  | | | | '_ \| __/ _` | '_ \ | | '_ \
+  | |_| | | | | || (_| | |_) || | | | |
+   \___/|_| |_|\__\__,_| .__(_)_|_| |_|
+                       | |
+                       |_|
+  -->
+
+  <head>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/icomoon-8f4f4617.woff2" crossorigin>
+
+    <title>Untap.in - Play-test Trading Card Games Online</title>
+    <link rel="icon" href="/assets/favicon-54560df6.ico" type="image/x-icon" />
+    <meta charset="UTF-8" />
+    <script>
+      // Stamp the saved interface theme before the first paint. main.js does this too,
+      // but that only runs once the entry module has downloaded and parsed, by which
+      // point the boot screen is already on the page - and it now paints var(--app-bg),
+      // so a themed user would see Classic first and then swap. Same username-scoped
+      // key as helpers/ls.js (`_settings_<username>`) and the same color-mix gate as
+      // helpers/browser-info.js, because the Classic-only fallbacks would render a
+      // theme half-applied. The main.js stamp stays: it is idempotent and reconciles
+      // against the account's own settings after login.
+      try {
+        var _themeUser = localStorage.getItem('_username');
+        var _theme = JSON.parse(localStorage.getItem('_settings_' + _themeUser) || '{}').theme;
+        if (_theme && _theme !== 'classic' && window.CSS && CSS.supports && CSS.supports('color', 'color-mix(in srgb, red, blue)')) document.documentElement.dataset.theme = _theme;
+      } catch (e) {}
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="A free online table for play-testing trading card game decks: build a deck, goldfish it solo, and test it against live opponents in your browser. No download."
+    />
+    <meta
+      property="og:description"
+      content="A free online table for play-testing trading card game decks: build a deck, goldfish it solo, and test it against live opponents in your browser. No download."
+    />
+    <meta name="keywords" content="untap, card game, ccg, tcg, deck builder, deck tester, play online, multiplayer, table top, draft, cube, sealed" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://untap.in/" />
+    <meta name="web_author" content="Untap.in Creators" />
+    <meta name="language" content="English" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="theme-color" content="#4A4A4A" />
+    <meta property="og:image" content="https://untap.in/static/seo-img.png" />
+    <meta property="og:image:alt" content="Untap.in - play-test trading card game decks online in the browser" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Untap.in - The ultimate play-tester" />
+    <meta property="og:url" content="https://untap.in/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Untap.in" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="format-detection" content="telephone=no" />
+    <!-- <link rel="manifest"
+    href="/static/manifest.json"> -->
+    <link rel="apple-touch-icon" href="https://untap.in/static/untap-192.png" />
+    <!-- The wordmark is the Largest Contentful Paint element on both the landing page
+         and the dashboard, and both render it from a component in a JS chunk, so without
+         this hint the browser learns the URL only after the app has booted (4.1 s into
+         the 2026-11-12 Lighthouse run, against 0.3 s for everything named here). The
+         components name the same static/ path, and Vite rewrites every reference it
+         finds — this one and theirs — to one content-hashed asset URL, so the preload and
+         the <img> agree by construction and the hash only moves when the bytes do. The
+         icon font cannot be named here the same way (its @font-face is inside a
+         stylesheet), so vite.config.js injects that preload at build (icon-font-preload). -->
+    <link rel="preload" as="image" href="/assets/untap-72289d1d.svg" fetchpriority="high" />
+
+    <script>
+      this.top.location !== this.location && (this.top.location = this.location);
+      window.onerror = function (message, _source, lineno, colno, error) {
+        if (message.includes("Unexpected token '<'")) {
+          var retries = +(sessionStorage.getItem('sw-retry') || 0);
+          if (retries < 2) {
+            sessionStorage.setItem('sw-retry', retries + 1);
+            location.reload();
+          } else {
+            sessionStorage.removeItem('sw-retry');
+            location.href = '/static/reset.html?' + Math.random();
+          }
+          return;
+        }
+        console.log('%%%%%', { message, lineno, colno, error });
+      };
+    </script>
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Source of truth for these is styles/tailwind.css :root (Classic) — this is the
+         copy that paints before that stylesheet has been parsed, which in dev is never,
+         since Vite injects bundle CSS from JS. Same specificity, so the real one wins
+         harmlessly once it lands, and :root[data-theme] in themes.css wins on
+         specificity. Keep in sync with tailwind.css if Classic is ever retuned. */
+      :root {
+        --bg-image-filter: contrast(1.1) saturate(1.1);
+        --app-bg:
+          radial-gradient(ellipse 34% 24% at 47% 59%, #292b33 0%, #292b3300 100%), radial-gradient(ellipse 28% 13% at 5% 48%, #414669 0%, #41466900 100%),
+          radial-gradient(ellipse 28% 12% at 6% 57%, #5f5880 0%, #5f588000 100%), radial-gradient(ellipse 32% 13% at 9% 66%, #7a6066 0%, #7a606600 100%),
+          radial-gradient(ellipse 32% 12% at 84% 64%, #7e4b40 0%, #7e4b4000 100%), radial-gradient(ellipse 26% 16% at 76% 50%, #654549 0%, #65454900 100%),
+          radial-gradient(ellipse 34% 26% at 55% 25%, #633d54 0%, #633d5400 100%), radial-gradient(ellipse 40% 40% at 2% 4%, #29313e 0%, #29313e00 100%),
+          radial-gradient(ellipse 40% 40% at 98% 4%, #2b3346 0%, #2b334600 100%), radial-gradient(ellipse 60% 46% at 52% 26%, #52384c 0%, #52384c00 100%),
+          radial-gradient(ellipse 60% 12% at 52% 79%, #524253 0%, #52425300 100%), linear-gradient(180deg, #343945 0%, #3a3546 35%, #3e3848 58%, #37343f 80%, #2f323d 100%);
+      }
+
+      #init-spinner {
+        position: absolute;
+        display: flex;
+        width: 100%;
+        height: 100%;
+        justify-content: center;
+        align-items: center;
+        transition: opacity 500ms ease-out;
+        z-index: 99;
+        flex-direction: column;
+      }
+
+      /* The app background, not a boot-only one. This screen hands over to the in-app
+         curtain (components/app-curtain.vue), which paints var(--app-bg) — painting
+         anything else here makes that handover a visible change of picture, which is
+         the hop the curtain exists to remove. It used to be an animated gradient; the
+         "am I loading?" job is done better by the card below, held back a second. Own
+         layer, so --bg-image-filter doesn't hit the card and the "Stuck?" link. */
+      #init-spinner:before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        background-image: var(--app-bg);
+        background-color: #2b2f35;
+        background-size: cover;
+        background-position: center;
+        filter: var(--bg-image-filter);
+      }
+
+      #init-spinner > div {
+        width: 30px;
+        height: 40px;
+        background-color: #333;
+        border-radius: 2px;
+        color: white;
+        /* Held back a second, then eased in. A boot that beats it never shows a
+           card at all — one that appears and vanishes inside a few hundred ms
+           reads as a glitch rather than as loading. `both` keeps it at zero
+           through the delay instead of flashing at full first. The gradient
+           behind it is not on a timer; it covers the blank page immediately. */
+        animation:
+          sk-rotateplane 1.2s infinite ease-in-out,
+          sk-fadein 400ms ease 1s both;
+      }
+
+      #init-spinner > a {
+        display: block;
+        margin-top: 2rem;
+        color: white;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 11px;
+        text-decoration: none;
+        opacity: 1;
+        animation: sk-delay 10s ease-in-out;
+      }
+
+      @keyframes sk-delay {
+        0% {
+          opacity: 0;
+        }
+
+        90% {
+          opacity: 0;
+        }
+
+        100% {
+          opacity: 1;
+        }
+      }
+
+      @keyframes sk-fadein {
+        from {
+          opacity: 0;
+        }
+
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes sk-rotateplane {
+        0% {
+          transform: perspective(120px) rotateX(0deg) rotateY(0deg);
+        }
+
+        50% {
+          transform: perspective(120px) rotateX(-180.1deg) rotateY(0deg);
+        }
+
+        100% {
+          transform: perspective(120px) rotateX(-180deg) rotateY(-179.9deg);
+        }
+      }
+
+      /* Seen only when the app never mounts - #init-spinner is dropped by the noscript
+         rule in the body, leaving this as the page. Deliberately plain: it exists so a
+         JS-less visitor gets something readable, not to be a second design. */
+      .initial-content {
+        max-width: 46rem;
+        margin: 0 auto;
+        padding: 3rem 1.5rem 4rem;
+        color: rgba(255, 255, 255, 0.82);
+        font-family: Helvetica, Arial, sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+      }
+
+      .initial-content h1 {
+        font-size: 2rem;
+        line-height: 1.15;
+        color: #ffffff;
+      }
+
+      .initial-content h2 {
+        margin-top: 2.5rem;
+        font-size: 1.25rem;
+        color: #ffffff;
+      }
+
+      .initial-content h3 {
+        margin-bottom: 0.25rem;
+        font-size: 1rem;
+        color: #ffffff;
+      }
+
+      .initial-content .lede {
+        font-size: 1.125rem;
+        color: #aabac5;
+      }
+
+      .initial-content a {
+        color: #c7dae5;
+      }
+
+      .initial-content .games a {
+        display: inline-block;
+        margin: 0 0.75rem 0.35rem 0;
+      }
+
+      .initial-content .foot {
+        margin-top: 1.5rem;
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.45);
+      }
+
+      .js-note {
+        margin: 0;
+        padding: 0.75rem 1.5rem;
+        background: rgba(0, 0, 0, 0.35);
+        color: #ffffff;
+        font-family: Helvetica, Arial, sans-serif;
+        font-size: 13px;
+        text-align: center;
+      }
+
+      .skip-link {
+        position: absolute;
+        top: -40px;
+        left: 0;
+        background: #000000;
+        color: white;
+        padding: 8px;
+        z-index: 100;
+      }
+
+      .skip-link:focus {
+        top: 0;
+      }
+    </style>
+
+    <!-- Structured data for the home page. The /play/* static pages
+         (backend/lib/seo-pages/render.cjs) carry their own per-game schema; this is
+         the site-level pair, and the FAQ mirrors the questions answered in the
+         .initial-content block below (and in landing/index.vue, which renders the
+         same copy once the app has mounted). -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Untap.in",
+        "alternateName": "Untap",
+        "url": "https://untap.in/",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any (web browser)",
+        "browserRequirements": "Requires JavaScript and WebSockets",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "A free, browser-based table for play-testing trading card games. Build decks for 50+ games, goldfish solo, draft with friends, and play live against opponents around the world.",
+        "sameAs": ["https://www.reddit.com/r/untap", "https://twitter.com/Untap_in", "https://www.facebook.com/untap"]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Untap.in?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Untap.in is a free online table for play-testing trading card games: a deck builder over a full card database, a play area, and live opponents. It does not enforce the rules, so you play the way you would across a real table."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Untap.in free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Untap.in is free to play-test - build decks, goldfish, draft, and join live multiplayer games at no cost. A table opens with four seats; the optional Power Up subscription opens the fifth and sixth and helps keep the servers running."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to download anything?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Untap.in runs entirely in your web browser on desktop, tablet, and phone, and can be installed as an app straight from the browser. There is nothing to download or patch."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I import a decklist I already have?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Paste a plain-text decklist, or import one by URL from over 80 deck-building sites, then start play-testing straight away."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I play with friends?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Open a table and send your friends the link, or find each other in the public lobby. A game can be open to everyone or only to the people you invite."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I play my own custom card game?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Upload your own cards - art, text, and whatever fields your game needs - and build decks from them like any published game. Nothing enforces a game's rules, so a homebrew set plays the same as anything else on the table. To flesh one out fast, goldfish it against an empty seat, or sit on both sides in Deck vs Deck, a Power Up mode, and play two prototypes against each other."
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/main-b1779f00.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-4e9d86ba.js">
+    <link rel="modulepreload" crossorigin href="/assets/core-fbfde8ea.js">
+    <link rel="stylesheet" href="/assets/core-be28e0d6.css">
+  <link rel="manifest" href="/manifest.webmanifest"></head>
+
+  <body>
+    <!-- Without JS the app never mounts, so the boot overlay would sit on top of
+         .initial-content forever. Dropping it hands those visitors (and any crawler
+         that honours noscript) the static page underneath instead. -->
+    <noscript>
+      <style>
+        #init-spinner {
+          display: none;
+        }
+      </style>
+      <p class="js-note">Untap.in needs JavaScript to run &mdash; the play area is live and interactive. Turn it on to start play-testing.</p>
+    </noscript>
+    <!-- Targets #untap, not #app: Vue replaces the #app mount node with
+         App.vue's root, so #app does not exist once the app has mounted. -->
+    <a class="skip-link" href="#untap">Skip to main</a>
+    <div id="init-spinner">
+      <div></div>
+      <a href="/static/reset.html">Stuck?</a>
+    </div>
+    <div id="app" tabindex="-1">
+      <!-- Vue replaces #app wholesale on mount (main.js `el: '#app'`), so this block is
+           only ever seen by crawlers that do not run JS, by link unfurlers, and by
+           anyone with JS off. Crawlers that DO render get the same copy from the
+           .about section of components/landing/index.vue - keep the two in sync, and
+           keep both in sync with the FAQ JSON-LD in the head. Copy rule (same as
+           backend/lib/seo-pages/render.cjs): never "free to play", always
+           "free to play-test". -->
+      <main class="initial-content">
+        <h1>Play-test trading card games online</h1>
+        <p class="lede">
+          Untap.in is a free, browser-based table for play-testing trading card game decks. Build a deck, shuffle up, and test it against live opponents anywhere in the world - no
+          download, no install, nothing to patch.
+        </p>
+
+        <h2>What you can do here</h2>
+        <ul>
+          <li><b>Build decks</b> - search the full card database for 50+ games, import a list from text or a URL, and share your deck with a link.</li>
+          <li><b>Play live</b> - open a table or join one from the public lobby, on desktop, tablet or phone - up to six seats at a table.</li>
+          <li><b>Goldfish solo</b> - test opening hands, mulligans and your lines against an empty seat before a real match.</li>
+          <li><b>Draft, cube, and sealed</b> - run booster drafts and cubes with friends. Bots fill the empty seats, and the deck you draft is played at the same table.</li>
+          <li><b>Spectate and rewind</b> - watch live matches, undo a misclick, or play a finished game back turn by turn.</li>
+        </ul>
+
+        <h2>Card games you can play-test</h2>
+        <p class="games">
+          <a href="/play/magic-the-gathering">Magic: The Gathering</a> <a href="/play/pokemon-tcg">Pok&eacute;mon TCG</a> <a href="/play/yugioh">Yu-Gi-Oh!</a>
+          <a href="/play/one-piece-card-game">One Piece Card Game</a> <a href="/play/disney-lorcana">Disney Lorcana</a> <a href="/play/flesh-and-blood">Flesh and Blood</a>
+          <a href="/play/star-wars-unlimited">Star Wars: Unlimited</a> <a href="/play/digimon-card-game">Digimon Card Game</a>
+          <a href="/play/dragon-ball-fusion-world">Dragon Ball Fusion World</a> <a href="/play/final-fantasy-tcg">Final Fantasy TCG</a>
+          <a href="/play/cardfight-vanguard">Cardfight!! Vanguard</a> <a href="/play/netrunner">Android: Netrunner</a> <a href="/play">and 30+ more</a>
+        </p>
+
+        <h2>Questions</h2>
+        <h3>What is Untap.in?</h3>
+        <p>
+          A free online table for play-testing trading card games: a deck builder over a full card database, a play area, and live opponents. It does not enforce the rules, so you
+          play the way you would across a real table.
+        </p>
+        <h3>Is Untap.in free?</h3>
+        <p>
+          Yes. Untap.in is free to play-test - build decks, goldfish, draft, and join live multiplayer games at no cost. A table opens with four seats; the optional Power Up
+          subscription opens the fifth and sixth and helps keep the servers running.
+        </p>
+        <h3>Do I need to download anything?</h3>
+        <p>No. Untap.in runs in your web browser on desktop, tablet, and phone, and installs as an app straight from the browser. There is nothing to download or patch.</p>
+        <h3>Can I import a decklist I already have?</h3>
+        <p>Yes. Paste a plain-text decklist, or import one by URL from over 80 deck-building sites, then start play-testing straight away.</p>
+        <h3>Can I play with friends?</h3>
+        <p>Yes. Open a table and send your friends the link, or find each other in the public lobby. A game can be open to everyone or only to the people you invite.</p>
+        <h3>Can I play my own custom card game?</h3>
+        <p>
+          Yes. Upload your own cards - art, text, and whatever fields your game needs - and build decks from them like any published game. Nothing enforces a game's rules, so a
+          homebrew set plays the same as anything else on the table. To flesh one out fast, goldfish it against an empty seat, or sit on both sides in Deck vs Deck, a Power Up
+          mode, and play two prototypes against each other.
+        </p>
+
+        <p class="foot">
+          <a href="/play">All supported games</a> &middot; <a href="/guides">Guides</a> &middot; <a href="/updates">Latest updates</a> &middot;
+          <a href="https://wiki.untap.in/">Wiki</a> &middot; <a href="mailto:hello@untap.in">hello@untap.in</a>
+        </p>
+        <p class="foot">
+          Untap.in is an independent, fan-built play-testing platform. It is not affiliated with, endorsed by, or sponsored by any card game publisher. Card names and images are
+          the property of their respective owners.
+        </p>
+      </main>
+    </div>
+    
+    <!-- built files will be auto injected -->
+  </body>
+</html>
