@@ -510,6 +510,28 @@ const HOOKS = {
     <div class="abs" style="left:592px;top:1390px;width:430px;text-align:center;font-family:Exo;font-size:24px;color:rgba(255,255,255,.6)">Joues jaunes</div>
     <div class="abs" style="left:50px;right:50px;top:1645px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.5)">Pikachu, Set de Base 58/102, cartes anglaises, 1<sup>re</sup> édition. Photos PriceCharting.</div>
     <div class="abs" style="left:70px;right:70px;top:1470px;text-align:center"><div class="h" style="font-size:52px">Le Pikachu du Set de Base,</div><div class="h" style="font-size:52px;color:${GAMES.pokemon[1]};margin-top:6px">et ce que vaut la version rouge.</div></div>`,
+  // Thème, Lorcana a 4 ans (18/08/2027, 10:00, theme-lorcana-4-ans-reel.html): three legendaries of the First
+  // Chapter from the Reel's opening (Ravensburger, French scans) and the two years.
+  'lorcana-4-ans': `${kick('DISNEY LORCANA · 18/08/2023', GAMES.lorcana[1])}${big(340, 'Lorcana<br><span style="color:' + GAMES.lorcana[1] + '">a 4 ans.</span>', 140)}
+    ${[['stitch-21', 90, 720, -8], ['malefique-113', 370, 680, 0], ['belle-142', 650, 720, 8]].map(([f, x, y, r], i) => card(`assets/lo4-${f}.jpg`, x, y, 340, r, i === 1 ? 4 : 3, { h: 474, attrs: 'data-pop="1.06"' })).join('')}
+    ${price(270, 1270, 540, '2023 – 2027', GAMES.lorcana[1], -3, 84)}
+    <div class="abs mut" style="left:0;top:1490px;width:1080px;text-align:center;font-weight:600;font-size:34px">Le Premier Chapitre, en boutique le 18/08/2023</div>`,
+  // Erreurs d'impression (21/08/2027, erreurs-holo-bleed-reel.html): its opening, CGC's Évolutions Zapdos whose holo
+  // shows through the yellow border (« Insufficient Ink »), ringed and stamped, next to the normal card (TCGdex).
+  'erreursholobleed': `${kick('ERREUR D’IMPRESSION · POKÉMON', GAMES.pokemon[1])}${big(350, 'Le holo<br><span style="color:' + GAMES.pokemon[1] + '">qui déborde&nbsp;!</span>', 88)}
+    <div class="abs" data-pop="1.06" style="left:90px;top:600px;width:440px;height:744px;overflow:hidden;border:7px solid ${INK};border-radius:22px;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box"><img src="assets/ehb-cgc-zapdos-evo.jpg" style="width:100%;height:100%;display:block"></div>
+    ${errRing(317, 1083, 202, 246, 0)}${errStamp(570, 640, 400, 126, -6, 80)}
+    <div class="abs ui pop" style="left:592px;top:830px;width:430px;font-size:40px;line-height:1.25">Le holo brille…</div>
+    <div class="abs ui pop" style="left:592px;top:910px;width:430px;font-size:44px;line-height:1.2;color:${GAMES.pokemon[1]}">…jusque dans<br>le cadre&nbsp;!</div>
+    ${card('assets/ehb-n-electhor-xy12-42.png', 700, 1080, 200, 5, 3, { h: 275 })}
+    <div class="abs" style="left:592px;top:1390px;width:430px;text-align:center;font-family:Exo;font-size:24px;color:rgba(255,255,255,.6)">La carte normale</div>
+    <div class="abs" style="left:70px;right:70px;top:1470px;text-align:center"><div class="h" style="font-size:52px">4 cartes holo ratées</div><div class="h" style="font-size:52px;color:${GAMES.pokemon[1]};margin-top:6px">à la sortie de l’usine.</div></div>`,
+  // Le classeur à thème, page Le feu (22/08/2027, 10:00, classeur-feu-reel.html): the Reel's own ember ground,
+  // no icon; Ho-Oh-ex de Luth in front of Pyroli-ex and Portgas.D.Ace.
+  'classeur-feu': `<svg class="abs" width="1080" height="1920" style="left:0;top:0"><defs><linearGradient id="clfebg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A1410"/><stop offset=".55" stop-color="#131020"/><stop offset="1" stop-color="#3A160C"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#clfebg)"/></svg>
+    ${kick('LE CLASSEUR À THÈME', '#FF8A3D')}${big(380, 'Page <span style="color:#FF8A3D">Le feu</span>', 110)}<div class="abs mut pop" style="left:0;top:640px;width:1080px;text-align:center;font-weight:600;font-size:40px">9 cartes en flammes, 3 jeux.</div>
+    ${card('assets/feu-pk-pyroli-sv085-146.png', 120, 840, 330, -9, 2, { h: 454, attrs: 'data-pop="1.06"' })}${card('assets/cbt-op13-002-ace-tcgp.jpg', 630, 840, 330, 9, 2, { h: 461, attrs: 'data-pop="1.06"' })}
+    ${card('assets/feu-pk-hooh-sv10-230.png', 360, 780, 360, -1, 3, { h: 495, attrs: 'data-pop="1.08"' })}${mark}`,
   // Erreurs d'impression (31/07/2027, erreurs-texte-manquant-reel.html): its opening, CGC's Zamazenta V with
   // the texture layer only (no ink at all), ringed and stamped, next to the normal card (pokemontcg.io).
   'erreurssansencre': `${kick('ERREUR D’IMPRESSION · POKÉMON', GAMES.pokemon[1])}${big(350, 'Il manque<br><span style="color:' + GAMES.pokemon[1] + '">de l’encre&nbsp;!</span>', 88)}
@@ -1134,6 +1156,34 @@ const HOOKS = {
     ${card('assets/delta-138-fr.png', 340, 640, 400, -4, 3, { attrs: 'data-pop="1.07"' })}
     ${price(110, 1300, 400, '533 €', '#3AA9FF', -3, 96)}${price(570, 1300, 400, '235 €', '#F0899A', 3, 96)}
     <div class="abs mut" style="left:110px;top:1500px;width:400px;text-align:center;font:600 28px 'DM Sans'">prix demandé, eBay France</div><div class="abs mut" style="left:570px;top:1500px;width:400px;text-align:center;font:600 28px 'DM Sans'">prix de marché, TCGplayer</div>`,
+  // Choisis ton camp et ton affinité, Star Wars Unlimited (21/07/2027, 18:00, combattant-aspects-swu-reel.html):
+  // four of its eight Mondes Natals leaders (the publisher's French images), heroes on top, villains below,
+  // and the question of the Reel.
+  'combattant-aspects-swu': `${kick('CHOISIS TON CAMP · STAR WARS UNLIMITED', GAMES.starwarsunlimited[1])}${big(340, 'Héroïsme<br><span style="color:' + GAMES.starwarsunlimited[1] + '">ou Infâmie&nbsp;?</span>', 104)}
+    ${card('assets/cas-chewbacca-hmw-009-fr.png', 70, 640, 440, -4, 3, { h: 315, attrs: 'data-pop="1.06"' })}${card('assets/cas-wicket-hmw-014-fr.png', 570, 640, 440, 4, 3, { h: 315, attrs: 'data-pop="1.06"' })}
+    ${card('assets/cas-grievous-hmw-008-fr.png', 70, 990, 440, -3, 3, { h: 315, attrs: 'data-pop="1.06"' })}${card('assets/cas-bossk-hmw-015-fr.png', 570, 990, 440, 3, 3, { h: 315, attrs: 'data-pop="1.06"' })}
+    ${price(190, 1370, 700, 'Et ton affinité&nbsp;?', GAMES.starwarsunlimited[1], -2, 66)}${mark}`,
+  // Zoom mystère n° 24 (Star Wars Unlimited, 19/08/2027, 18:00, zoom-mystere-swu-aout-reel.html): the Légende
+  // step of the Reel, same scan, zoom (3.3) and point (.16, .76), on an 860 px frame (inner 844 x 604); the
+  // claw and the folds at the bottom left only, no name, no text of the card.
+  'zoom-swu-aout': `${kick('ZOOM MYSTÈRE · ÉPISODE 24', GAMES.starwarsunlimited[1])}${big(330, 'Tu la trouves<br><span style="color:' + GAMES.starwarsunlimited[1] + '">à quelle étape&nbsp;?</span>', 108)}
+    <div class="abs pop" style="left:110px;top:650px;width:860px;height:620px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-2deg);background:#000"><img src="assets/zms-jabba-law-781-swudb.png" style="position:absolute;left:-24px;top:-1213px;width:2785px;height:1993px"></div>
+    ${price(250, 1300, 580, 'Étape 1 · Légende', '#F5C93B', 3, 60)}`,
+  // Le quiz Lorcana n° 2 (14/08/2027, 18:00, quiz-lorcana-2-reel.html): the two cards of the Reel that answer
+  // nothing on their face (Madame Mime of question 1, Kuzco of question 5; Woody, the song and Mirabel print
+  // their answers), Ravensburger's French scans.
+  'quiz-lorcana-2': `${kick('LE QUIZ TCG · LORCANA A 4 ANS', GAMES.lorcana[1])}${big(330, 'Tu connais vraiment<br><span style="color:' + GAMES.lorcana[1] + '">Lorcana&nbsp;?</span>', 100)}
+    ${card('assets/ql2-mime-dragon-2-47-fr.jpg', 100, 680, 380, -7, 3, { h: 530, attrs: 'data-pop="1.06"' })}${card('assets/ql2-kuzco-9-209-fr.jpg', 600, 680, 380, 7, 3, { h: 530, attrs: 'data-pop="1.06"' })}
+    <div class="abs pop" style="left:445px;top:1080px;width:190px;height:190px;border-radius:50%;background:${GAMES.lorcana[1]};border:7px solid ${INK};box-shadow:12px 12px 0 ${SHADOW};display:flex;align-items:center;justify-content:center;z-index:6"><span class="h" style="font-size:130px;color:${DARK}">?</span></div>
+    ${price(240, 1350, 600, '5 questions', GAMES.lorcana[1], -3, 76)}${mark}`,
+  // Choisis ton sabre laser, Star Wars Unlimited (17/08/2027, 18:00, combattant-sabres-reel.html): the first
+  // face-off of the Reel, Qui-Gon Jinn (Icons 2027, the publisher's French image) against Dark Maul (TWI 135,
+  // swu-db's English scan), the VS disc, and the question.
+  'combattant-sabres': `${kick('CHOISIS TON SABRE · STAR WARS UNLIMITED', GAMES.starwarsunlimited[1])}${big(340, 'Jedi<br><span style="color:' + GAMES.starwarsunlimited[1] + '">ou Sith&nbsp;?</span>', 108)}
+    <div class="abs" style="left:-300px;top:500px;width:900px;height:1100px;background:radial-gradient(closest-side,rgba(79,163,240,.18),rgba(79,163,240,0));z-index:0"></div><div class="abs" style="left:480px;top:500px;width:900px;height:1100px;background:radial-gradient(closest-side,rgba(240,84,91,.18),rgba(240,84,91,0));z-index:0"></div>
+    ${card('assets/csb-quigon-ic27-079-fr.png', 70, 660, 420, -4, 3, { h: 586, attrs: 'data-pop="1.06"' })}${card('assets/csb-maul-twi-135-swudb.png', 590, 660, 420, 4, 3, { h: 586, attrs: 'data-pop="1.06"' })}
+    <div class="abs pop" style="left:470px;top:880px;width:140px;height:140px;border-radius:50%;background:${GAMES.starwarsunlimited[1]};border:7px solid ${INK};box-shadow:10px 10px 0 ${SHADOW};display:flex;align-items:center;justify-content:center;z-index:6;transform:rotate(-8deg)"><span class="h" style="font-size:66px;color:${DARK}">VS</span></div>
+    ${price(190, 1340, 700, 'Tu joues quel côté&nbsp;?', GAMES.starwarsunlimited[1], -2, 62)}${mark}`,
 };
 
 const key = location.hash.slice(1);

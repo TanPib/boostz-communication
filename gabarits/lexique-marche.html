@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ lexique TCG, épisode 11, les mots du marché</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-08-22';
+// Lexique TCG, episode 11 (sun. 22/08/2027, 18:00, slug lexique-marche): the words of the market, the 8 games,
+// so yellow (SUN). Copied from lexique-gradation.html (episode 9). One real card carries every word, so the
+// figures can be compared from slide to slide: Mew-ex, Destinées de Paldea 232/091 (illustration spéciale rare),
+// French scan from TCGdex (600 x 825). No app capture (the shots of gabarits/shots/ are out of date).
+// Figures (TO CHECK AGAIN on 21/08/2027, rafraichir of the post; each slide names its date and source):
+// - Cote: the app's own price, table CardPrice (Supabase, read-only), tcgdexId sv04.5-232, language '' (all
+//   languages, Cardmarket via TCGdex), 591.30 EUR, updated 26/12/2026.
+// - Moyenne 30 jours, tendance, annonce la moins chère: our own Cardmarket record of 16/12/2026
+//   (donnees/cotes/pokemon/2026-12-16.json, « Cardmarket, via TCGdex », all languages): avg1 431.75, avg7
+//   534.46, avg30 617.58, trend 508.96, low 200.00. Trend vs avg30 = (508.96 - 617.58) / 617.58 = -17.6 %,
+//   the gap the app prints as « ▼ -18 % vs moy. 30 j » (mobile/src/components/collection/CardmarketQuote.js).
+// - Écart: CardPrice of 26/12/2026, language 'fr' (median of the eBay France asking prices, sampleSize 8)
+//   470.80 EUR; 'en' (TCGplayer, in euros) 692.16 EUR. 692.16 - 470.80 = 221.36 EUR, +47.0 % on the French one.
+// Definitions: Cardmarket's FAQ (cardmarket.com/en/WoW/Help/FAQ; the page was not saved here, the control of
+// 26/12/2026 read it through a web search): « TREND: the trend price (based on a linear regression of the last
+// 28 selling days) », fed by the sales of every language and condition; its API documentation
+// (apiv2.cardmarket.com, API 2.0 PriceGuide, lxm-mkm-api-priceguide.html): AVG30, « the average sale price over
+// the last 30 days », LOW, the lowest price of the articles on sale. The app's labels: « Tendance », « À partir
+// de », « Moy. 7 j », « Moy. 30 j » (mobile/src/lib/cardmarketQuote.js, wiki « cote-cardmarket »).
+const MEW = ['assets/lxm-mew-ex-sv045-232.png', 600, 825];
+const D1 = '26/12/2026', D2 = '16/12/2026';
+const F = { cote: 591.30, avg1: 431.75, avg7: 534.46, avg30: 617.58, trend: 508.96, low: 200, fr: 470.80, frN: 8, en: 692.16 };
+const pct = (a, b) => ((a - b) / b * 100).toFixed(1).replace('.', ',').replace('-', '−');
+// « Trois fois moins que la moyenne » from the figures, so the refresh of 21/08/2027 keeps it true.
+const LOWR = Math.round(F.avg30 / F.low), LOWTXT = LOWR >= 2 ? `${['', '', 'Deux', 'Trois', 'Quatre', 'Cinq', 'Six'][Math.min(LOWR, 6)]} fois <span style="color:${SUN}">moins que la moyenne.</span>` : `${pct(F.low, F.avg30)}&nbsp;% <span style="color:${SUN}">sous la moyenne.</span>`;
+const E = (v) => v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + '&nbsp;€';
+const CARD = 'Mew-ex, Destinées de Paldea 232/091';
+const mew = (x, y, w, r = -3, z = 3) => card(MEW[0], x, y, w, r, z, { h: Math.round(w * MEW[2] / MEW[1]) });
+const tag = (x, y, w, h, text, fill, r, size = 64, ink = DARK) => st(x, y, w, h, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:${size}px;color:${ink};white-space:nowrap">${text}</div>`, { fill, r, z: 6 });
+const lbl = (x, y, w, text, align = 'center', color = '#F5F2FB') => `<div class="abs ui" style="left:${x}px;top:${y}px;width:${w}px;text-align:${align};font-size:28px;line-height:1.25;z-index:6;color:${color}">${text}</div>`;
+// A horizontal bar, its length proportional to the value (max = full width W).
+const bar = (x, y, W, v, max, label, fill) => `<div class="abs" style="left:${x}px;top:${y}px;width:${W}px;z-index:5">
+  <div class="ui" style="font-size:27px;margin-bottom:6px">${label}</div>
+  <div style="display:flex;align-items:center;gap:16px"><div style="width:${Math.round(W * .62 * v / max)}px;height:46px;border-radius:12px;background:${fill};border:4px solid ${INK};box-shadow:7px 7px 0 ${SHADOW}"></div><div class="h" style="font-size:40px;white-space:nowrap">${E(v)}</div></div></div>`;
+// The cover as a dictionary page (TanPib, 16/12/2026), as in the other episodes.
+const DICO_TABS = ['A B', 'C D', 'E G', 'H K', 'L N', 'O Q', 'R S', 'T Z'];
+const dico = (o) => {
+  const X = 105, Y = o.top || 290, W = 850, H = o.h || 750, hl = o.color || SUN, DK = '#2A2238', size = o.size || 132;
+  const l0 = o.word.normalize('NFD')[0].toUpperCase();
+  const tab = DICO_TABS.findIndex((t) => { const [a, b] = t.split(' '); return l0 >= a && l0 <= b; });
+  const sheet = (dx, dy, fill, z, extra = '') => `<div class="abs" style="left:${X + dx}px;top:${Y + dy}px;width:${W}px;height:${H}px;border:6px solid ${INK};border-radius:30px;background:${fill};transform:rotate(-1.5deg);z-index:${z};${extra}">`;
+  const tabs = DICO_TABS.map((t, i) => `<div class="abs" style="left:${W - 86}px;top:${92 + i * 80}px;width:120px;height:64px;border-radius:32px;background:${i === tab ? hl : DK}"><div class="ui" style="position:absolute;left:16px;top:0;line-height:64px;font-size:20px;color:${i === tab ? DARK : 'rgba(245,242,251,.85)'}">${t.replace(' ', '‑')}</div></div>`).join('');
+  return `${sheet(24, 22, '#B3A9CC', 2, `box-shadow:12px 12px 0 ${SHADOW}`)}</div>${sheet(12, 11, '#D9D2E8', 3)}</div>
+  ${sheet(0, 0, '#F6F4FA', 4, `overflow:hidden;color:${DARK}`)}
+    ${tabs}
+    <div class="abs" style="left:56px;right:130px;top:34px">
+      <div class="lab" style="display:flex;justify-content:space-between;font-size:20px;color:${VIOLET}"><span>${o.word.toUpperCase()}</span><span>${o.run}</span></div>
+      <div style="height:3px;background:${DARK};opacity:.18;margin-top:12px"></div>
+      <div style="margin-top:${o.gap || 18}px;white-space:nowrap"><span class="h" style="position:relative;display:inline-block;font-size:${size}px;letter-spacing:-2px;padding:0 12px;margin-left:-12px"><span style="position:absolute;left:0;right:0;bottom:6%;height:42%;background:${hl};transform:skewX(-8deg) rotate(-1deg);border-radius:6px"></span><span style="position:relative">${o.word}</span></span></div>
+      <div style="display:flex;align-items:baseline;gap:22px;margin-top:14px"><span style="font-family:'DejaVu Sans';font-size:36px;color:${VIOLET}">${o.phon}</span><span class="ui" style="font-size:34px;color:${VIOLET}">${o.cat}</span></div>
+      <div style="font-family:Exo;font-weight:600;font-size:28px;color:#6B6380;margin-top:6px">${o.ety}</div>
+      ${o.defs.map((d, i) => `<div style="display:flex;gap:16px;margin-top:${i ? 12 : 24}px;font-family:Exo;font-weight:600;font-size:35px;line-height:1.26"><span class="ui" style="color:${VIOLET}">${i + 1}.</span><span>${d}</span></div>`).join('')}
+      <div style="height:3px;background:${DARK};opacity:.12;margin-top:28px"></div>
+      <div class="lab" style="font-size:20px;color:${VIOLET};margin-top:20px">VOIR AUSSI</div>
+      <div class="ui" style="font-size:31px;line-height:1.4;margin-top:8px">${o.see.join(', ')}.</div>
+    </div>
+  </div>`;
+};
+const CM2 = `Cardmarket via TCGdex, relevé BoostZ du ${D2}, toutes langues`;
+const WORDS = [
+  ['Cote', `${mew(70, 330, 280)}${tag(290, 790, 500, 150, E(F.cote), SUN, -3, 80)}${lbl(140, 960, 800, 'la cote de la carte dans BoostZ, toutes langues')}`,
+    'Le prix de référence d’une carte à un moment donné. Un repère qui résume le marché, pas un prix de vente garanti.',
+    `Exemple&nbsp;: ${CARD}, toutes langues, ${E(F.cote)}. Cote de l’appli BoostZ (Cardmarket via TCGdex), le ${D1}.`],
+  ['Moyenne 30&nbsp;jours', `${mew(70, 330, 280)}
+    ${bar(70, 760, 940, F.avg1, F.avg30, 'Ventes de la veille', '#8E86A8')}${bar(70, 870, 940, F.avg7, F.avg30, 'Moyenne 7 jours', VSOFT)}${bar(70, 980, 940, F.avg30, F.avg30, 'Moyenne 30 jours', SUN)}`,
+    'La moyenne des prix de vente des 30 derniers jours. Plus lente que le prix d’un jour, elle lisse les ventes isolées.',
+    `Exemple&nbsp;: ${CARD}. Moyennes des ventes sur 1, 7 et 30 jours, ${CM2}. Définition&nbsp;: Cardmarket (documentation de son API).`],
+  ['Tendance', `${mew(70, 330, 280)}
+    ${tag(120, 780, 380, 130, E(F.trend), SUN, -3, 62)}${lbl(120, 925, 380, 'tendance')}
+    ${tag(580, 780, 380, 130, E(F.avg30), '#F5F2FB', 3, 62)}${lbl(580, 925, 380, 'moyenne 30 jours')}
+    <div class="abs h" style="left:0;top:1000px;width:1080px;text-align:center;font-size:64px;color:${F.trend < F.avg30 ? '#F0899A' : '#5FD3A3'};z-index:6">${F.trend < F.avg30 ? '▼' : '▲ +'}${pct(F.trend, F.avg30)}&nbsp;% ${F.trend < F.avg30 ? 'sous' : 'au-dessus de'} la moyenne</div>`,
+    'Le prix vers lequel la carte se dirige. Cardmarket le calcule sur ses ventes des 28 derniers jours de vente.',
+    `Exemple&nbsp;: ${CARD}, ${CM2}. Définition&nbsp;: FAQ de Cardmarket («&nbsp;régression linéaire des 28 derniers jours de vente&nbsp;»).`],
+  ['Annonce la moins chère', `${mew(70, 330, 280)}
+    ${tag(120, 780, 380, 130, E(F.low), SUN, -3, 66)}${lbl(120, 925, 380, '«&nbsp;À partir de&nbsp;»')}
+    ${tag(580, 780, 380, 130, E(F.avg30), '#F5F2FB', 3, 62)}${lbl(580, 925, 380, 'moyenne 30 jours')}
+    <div class="abs h" style="left:0;top:1000px;width:1080px;text-align:center;font-size:56px;z-index:6">${LOWTXT}</div>`,
+    'Le prix le plus bas qu’un vendeur demande. Ce n’est pas une vente&nbsp;: souvent une carte abîmée ou d’une autre langue. Lis l’état avant d’acheter.',
+    `Exemple&nbsp;: ${CARD}, l’article le moins cher en vente sur Cardmarket, ${CM2}. Prix demandé, pas une vente.`],
+  ['Écart', `${mew(70, 330, 280)}
+    ${tag(120, 770, 380, 120, E(F.fr), '#3AA9FF', -3, 62)}${lbl(120, 905, 380, `en français<br><span style="color:${VSOFT};font-size:24px">médiane de ${F.frN} prix demandés, eBay France</span>`)}
+    ${tag(580, 770, 380, 120, E(F.en), '#F0899A', 3, 62)}${lbl(580, 905, 380, `en anglais<br><span style="color:${VSOFT};font-size:24px">TCGplayer, en euros</span>`)}
+    <div class="abs h" style="left:0;top:1020px;width:1080px;text-align:center;font-size:60px;color:${SUN};z-index:6">${E(Math.round((F.en - F.fr) * 100) / 100)} d’écart (+${pct(F.en, F.fr)}&nbsp;%)</div>`,
+    'La différence entre deux prix, en euros ou en %. Entre deux langues, deux sites ou deux dates, la même carte change de prix.',
+    `Exemple&nbsp;: ${CARD}, la française ${E(F.fr)} (médiane des prix demandés sur eBay France, ${F.frN} annonces), l’anglaise ${E(F.en)} (TCGplayer). Cotes de l’appli BoostZ, le ${D1}.`],
+];
+const N = WORDS.length;
+const slug = (w) => w.replace(/&nbsp;/g, ' ').toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, '').replace(/ +/g, '-');
+carousel([
+  ['1-couverture', `${track(0, 1182, .2)}${head('LEXIQUE TCG · ÉPISODE 11', 'all')}
+    <div class="abs h" style="left:0;top:156px;width:1080px;text-align:center;font-size:80px">Les mots du marché</div>
+    ${dico({ word: 'marché', run: `${N} MOTS`, phon: '[maʁ.ʃe]', cat: 'n. m.', ety: 'Du latin mercatus, «&nbsp;commerce&nbsp;».', size: 132,
+      defs: ['Lieu où l’on achète et où l’on vend.', 'TCG&nbsp;: tous les prix auxquels une carte se vend et se demande.'],
+      see: ['cote', 'moyenne 30&nbsp;jours', 'tendance', 'annonce la moins chère', 'écart'] })}
+    <div class="abs mut" style="left:0;top:1106px;width:1080px;text-align:center;font-weight:600;font-size:36px">Enregistre-le avant ton prochain achat.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    ${location.hash === '#tiktok' ? '' : '<div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>'}`],
+  ...WORDS.map(([w, visual, def, ex], i) => [`${i + 2}-${slug(w)}`,
+    `${track(i + 1, 1150, .2)}${head(`LEXIQUE · ${i + 1}/${N}`, 'all')}
+    <div class="abs h" style="left:70px;top:190px;width:940px;font-size:${w.length > 16 ? 84 : 104}px;line-height:1">${w}</div>
+    <div class="abs" style="left:0;top:0;width:1080px;height:1130px">${visual}</div>
+    ${st(400, 330, 610, 385, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 38px;font-size:35px;line-height:1.3;color:${DARK}">${def}</div>`, { fill: SUN, r: 2, z: 6 })}
+    ${src(ex + ' Pokémon&nbsp;: ©&nbsp;Pokémon / Nintendo / Creatures / GAME&nbsp;FREAK. Image&nbsp;: TCGdex, édition française.')}`]),
+  [`${N + 2}-fin`, `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [110, 1110, 64, 4], [930, 1105, 64, -6]])}${track(N + 1, 1250, .3)}${head('LEXIQUE TCG', 'all')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:80px">Avant d’acheter, tu regardes<br>la cote, la tendance ou<br>l’annonce la moins chère&nbsp;?<br><span style="color:${SUN}">Dis-le en commentaire.</span></div>
+    ${back('pokemon', 330, 600, 170, -8, 2)}${back('magic', 560, 600, 170, 7, 2)}
+    ${closing(900)}`],
+]);
+</script></body></html>

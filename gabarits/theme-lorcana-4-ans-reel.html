@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ Lorcana a 4 ans</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// Thème (type 16), Reel (wed. 18/08/2027, 10:00, slug theme-lorcana-4-ans): Disney Lorcana a 4 ans, Le Premier
+// Chapitre reached the hobby shops on 18/08/2023. Copied from theme-magic-34-ans-reel.html (05/08/2027): an
+// intro, five beats, the end. The story of the four years and its chapters, not the questions or cards of
+// the 14/08 Lorcana quiz (quiz-lorcana-2): no enchantée, no rarity, no price.
+// Facts (read on 26/12/2026):
+// - 18/08/2023: The First Chapter in local game / hobby stores, 01/09/2023 at mass retail (Wikipedia « Disney
+//   Lorcana », donnees/pages/lo4-wikipedia-lorcana.html; ICv2 53093, Ravensburger's product line announcement,
+//   lo4-icv2-first-chapter.html; for France, MGG (millenium.org 405943, lo4-mgg-sortie-france.html): « le 18 août
+//   2023 dans les magasins spécialisés puis le 1er septembre 2023 dans les grandes surfaces »). Ravensburger's
+//   own press release was not reachable from here (searched 26/12/2026); the app's catalogue keeps 01/09/2023.
+//   Published by Ravensburger under licence from Disney (Wikipedia).
+// - 204 cards (CatalogSet « Premier Chapitre », cardCountOfficial 204) and six inks: Ambre, Améthyste,
+//   Émeraude, Rubis, Saphir, Acier (CatalogCard « color » of the six legendaries shown, read 26/12/2026).
+// - The shortage: GamesRadar, 01/09/2023 (lo4-gamesradar-reprint.html): « selling out all over the place -
+//   and publisher Ravensburger is having to promise a reprint to meet demand », the hobby stock « hoovered up »
+//   since August. WDWNT (08/2023, « The First Chapter Will Be Reprinted to Meet Demand ») dates the official
+//   announcement to August (via search; its page did not answer our workflow).
+// - The chapters: CatalogSet, game lorcana (the app's catalogue, read 26/12/2026), numbered chapters 1 to 15
+//   with their release years; chapter 15 « Entrez en Encresombre » on 12/02/2027. TO CHECK AGAIN the day before
+//   (rafraichir): the chapters released between 12/02 and 18/08/2027 (« Aventure Cosmique », chapter 16, had no
+//   date on 26/12/2026) are added to CHAPTERS, and the count follows.
+// - Illumineer's Quest: Deep Trouble (« Quête des Illumineurs – Menace des profondeurs »), the official page
+//   (disneylorcana.com/en-US/product/deep-trouble, served in French, lo4-deep-trouble.html): « Jouez seul ou faites
+//   équipe avec un ami pour vaincre Ursula », « dès mai 2024 », « Jusqu'à quatre joueurs peuvent participer au
+//   total » (with two regular decks); « the first cooperative game » of Lorcana (Laughing Place and GameSpot,
+//   via search, 26/12/2026). The catalogue holds three Quêtes des Illumineurs (Menace des profondeurs 2024, Vol au Palais 2025,
+//   Équipe Miel à la rescousse 2026).
+// Images: the six legendaries of the First Chapter, one per ink, French scans from Ravensburger
+// (api.lorcana.ravensburger.com, the app's catalogue URLs, 1468 x 2048). Not used within three weeks of
+// 18/08/2027 (grep PLANNING.md and legendes/ on 26/12/2026): Mickey Brave petit tailleur (26/08) and the
+// Elsa cards (25/07) are left out on purpose.
+// Music: Mixkit n° 737, from 5 s (see MUSIQUES.md).
+window.PUB = '2027-08-18';
+const C = GAMES.lorcana[1];
+const STEP = 4.4, T0 = 3.4;
+const LO = (f) => `assets/lo4-${f}.jpg`;
+const INKS = [['stitch-21', 'Ambre', '#F2B33D'], ['ursula-59', 'Améthyste', '#A66BF0'], ['bete-70', 'Émeraude', '#3FBF6B'],
+  ['malefique-113', 'Rubis', '#F0566B'], ['belle-142', 'Saphir', '#3AA9FF'], ['teka-192', 'Acier', '#9AA7B8']];
+// [number, French name, year] (CatalogSet, read 26/12/2026). Add the chapters released before 18/08/2027 here.
+const CHAPTERS = [[1, 'Le Premier Chapitre', 2023], [2, 'L’Ascension des Floodborn', 2023], [3, 'Les Terres d’Encres', 2024],
+  [4, 'Le Retour d’Ursula', 2024], [5, 'Ciel Scintillant', 2024], [6, 'La Mer Azurite', 2024], [7, 'L’Île d’Archazia', 2025],
+  [8, 'Le Règne de Jafar', 2025], [9, 'Fabuleux', 2025], [10, 'Lueurs dans les Profondeurs', 2025], [11, 'Givresort', 2026],
+  [12, 'Contrées Inconnues', 2026], [13, 'Invasion Épineuse&nbsp;!', 2026], [14, 'Hyperia City', 2026], [15, 'Entrez en Encresombre', 2027]];
+const NCH = CHAPTERS.length;
+const RATIO = 2048 / 1468;
+const lc = (f, x, y, w, r, z, attrs) => card(LO(f), x, y, w, r, z, { h: Math.round(w * RATIO), attrs });
+const lab = (x, y, w, text, color, a, o) => `<div class="abs lab" ${A(a, o, 0, 'rise')} style="left:${x}px;top:${y}px;width:${w}px;text-align:center;font-size:24px;letter-spacing:4px;color:${color};z-index:9">${text}</div>`;
+const big = (x, y, w, h, n, unit, fill, r, a, o, ink = DARK, us = 32) => st(x, y, w, h, `<div style="padding:34px 32px;color:${ink}"><div class="h" style="font-size:112px;line-height:1">${n}</div><div class="ui" style="font-size:${us}px;margin-top:10px;white-space:nowrap">${unit}</div></div>`, { fill, r, z: 4, attrs: A(a, o, r) });
+const years = [...new Set(CHAPTERS.map((c) => c[2]))];
+const BEATS = [
+  { k: '18/08/2023 · LE PREMIER CHAPITRE', t: 'Le jeu de cartes<br>de Disney.', b: 'Édité par Ravensburger. En boutique<br>spécialisée le 18/08, en grande surface<br>le 01/09/2023.',
+    v: (a, o) => `${big(110, 400, 400, 270, '204', 'cartes', C, -3, a, o)}${big(570, 400, 400, 270, '6', 'encres', null, 3, a + .3, o, '#F5F2FB')}` },
+  { k: 'LES 6 ENCRES', t: 'Six couleurs,<br>six façons de jouer.', b: 'Une légendaire du Premier Chapitre<br>pour chacune.',
+    v: (a, o) => INKS.map(([f, name, col], i) => { const x = 60 + (i % 3) * 330, y = 250 + Math.floor(i / 3) * 330, r = [-5, 0, 5][i % 3];
+      return `${lc(f, x + 55, y, 210, r, 3 + i, A(a + i * .12, o, r))}${lab(x, y + 296, 320, name.toUpperCase(), col, a + .3 + i * .12, o)}`; }).join('') },
+  { k: 'AOÛT 2023 · RUPTURE', t: 'Tout le monde<br>en voulait.', b: 'Les boutiques en manquent dès la sortie.<br>Ravensburger annonce une réimpression<br>du Premier Chapitre.',
+    v: (a, o) => `${lc('stitch-21', 150, 300, 280, -8, 3, A(a, o, -8))}${lc('malefique-113', 400, 270, 280, 0, 4, A(a + .15, o, 0))}${lc('belle-142', 650, 300, 280, 8, 3, A(a + .3, o, 8))}
+      ${st(250, 650, 580, 140, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:72px;color:${DARK};letter-spacing:3px">RÉIMPRESSION</div>`, { fill: C, r: -4, z: 8, attrs: A(a + .6, o, -4) })}` },
+  { k: `2023 – 2027 · ${NCH} CHAPITRES`, t: 'Un chapitre<br>tous les 3 mois.', b: '',
+    v: (a, o) => `<div class="abs" style="left:70px;right:70px;top:230px;z-index:4">${years.map((y, yi) => `<div ${A(a + yi * .2, o, 0, 'rise')} style="display:flex;gap:22px;align-items:flex-start;margin-bottom:26px">
+        <div class="h" style="flex:none;width:150px;font-size:50px;line-height:1.15;color:${C}">${y}</div>
+        <div class="ui" style="font-size:34px;line-height:1.38">${CHAPTERS.filter((c) => c[2] === y).map((c) => `<span style="color:${VSOFT}">${c[0]}.</span>&nbsp;${c[1]}`).join('<br>')}</div></div>`).join('')}</div>` },
+  { k: 'MAI 2024 · EN COOPÉRATION', t: 'Tous contre<br>Ursula.', b: 'Quête des Illumineurs&nbsp;: Menace des<br>profondeurs. Seul ou en équipe contre<br>Ursula, le premier jeu coopératif de Lorcana.',
+    v: (a, o) => `${lc('ursula-59', 400, 260, 280, -3, 3, A(a, o, -3))}${big(70, 480, 320, 230, '4', 'joueurs au plus', C, -4, a + .3, o, DARK, 27)}${big(690, 480, 320, 230, '3', 'Quêtes à ce jour', null, 4, a + .5, o, '#F5F2FB', 27)}` },
+];
+const beat = (e, i) => {
+  const at = T0 + i * STEP, out = i === BEATS.length - 1 ? END - .3 : at + STEP - .3;
+  const ty = i === 3 ? 1180 : 930;
+  return `${e.v(at, out)}
+  <div class="abs lab" ${A(at, out, 0, 'rise')} style="left:0;top:${ty}px;width:1080px;text-align:center;font-size:28px;letter-spacing:7px;color:${C}">${e.k}</div>
+  <div class="abs h" ${A(at + .2, out, 0, 'rise')} style="left:0;top:${ty + 55}px;width:1080px;text-align:center;font-size:80px;line-height:1.08">${e.t}</div>
+  ${e.b ? `<div class="abs mut" ${A(at + .8, out, 0, 'rise')} style="left:60px;right:60px;top:${ty + 280}px;text-align:center;font-weight:600;font-size:40px;line-height:1.35">${e.b}</div>` : ''}`;
+};
+const END = T0 + BEATS.length * STEP + 1.2;
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[930, 1450, 80, 6], [70, 1470, 80, -8]])}</div>
+  ${reelPath('M-20 1840 C160 1800 300 1890 520 1850 S860 1790 1100 1830')}
+  <div class="abs" ${A(.2, END - .3, 0, 'rise')} style="left:70px;top:110px;display:flex;align-items:center;gap:22px">${emblemDisc('lorcana', 84)}<div><div class="lab" style="font-size:26px;letter-spacing:6px;color:${C}">DISNEY LORCANA</div><div class="lab" style="font-size:24px;letter-spacing:5px;color:${VSOFT};margin-top:6px">4 ANS · 18/08/2023 – 18/08/2027</div></div></div>
+  ${lc('stitch-21', 70, 390, 320, -7, 3, A(.4, T0 - .3, -7))}${lc('malefique-113', 380, 340, 320, 0, 4, A(.5, T0 - .3, 0))}${lc('belle-142', 690, 390, 320, 7, 5, A(.6, T0 - .3, 7))}
+  <div class="abs h" ${A(.9, T0 - .3, 0, 'rise')} style="left:0;top:1010px;width:1080px;text-align:center;font-size:96px;line-height:1.08">Il y a 4 ans,<br><span style="color:${C}">Lorcana arrivait.</span></div>
+  <div class="abs mut" ${A(1.5, T0 - .3, 0, 'rise')} style="left:0;top:1260px;width:1080px;text-align:center;font-weight:600;font-size:40px">Le Premier Chapitre, en boutique le 18/08/2023.</div>
+  ${BEATS.map(beat).join('')}
+  <div class="abs" ${A(.3, END - .3, 0, 'fade')} style="left:70px;right:70px;top:1600px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.45)">Sources&nbsp;: Wikipedia (Disney Lorcana), ICv2, MGG, GamesRadar (01/09/2023), disneylorcana.com (Menace des profondeurs), Laughing Place, catalogue de l’appli BoostZ (chapitres), relevés le 26/12/2026. Images&nbsp;: Ravensburger, éditions françaises. Disney Lorcana&nbsp;: ©&nbsp;Disney, édité par Ravensburger.</div>
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:470px;width:1080px;text-align:center;font-size:88px">Et toi, ta toute<br><span style="color:${C}">première carte Lorcana&nbsp;?</span></div>
+  <div ${A(END + .5, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, END + 3.6);
+</script></body></html>

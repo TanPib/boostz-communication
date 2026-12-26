@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ zoom Alex Horley</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Zoom sur un artiste" (type 23), Warcraft, sun. 15/08/2027 (18:00, slug artiste-alex-horley): Alex Horley and
+// his heroes of the World of Warcraft TCG. Copied from artiste-tomokazu-komiya.html (01/08/2027, the latest
+// episode) with the Warcraft colours of artiste-samwise-didier.html (09/01/2027).
+// Facts, read on 26/12/2026 (pages saved in donnees/pages/hor-*):
+// - Blizzard News, « Artist Alex Horley Reflects on 15 Years of Working with Blizzard », 25/01/2021
+//   (hor-blizzard.html): born Alessandro Orlandelli, from Opera near Milan, Italy; a self-taught painter
+//   working mostly in acrylics and oils; « Alex Horley » is a pseudonym (now his registered trademark); art
+//   for Heavy Metal Magazine, Marvel, DC Comics, Dark Horse, Wizards of the Coast…; came to Blizzard in the
+//   mid-2000s to paint commissioned art for the World of Warcraft TCG; the first non-Blizzard staff member
+//   approved to produce art for game packaging (the Warlords of Draenor key art); over 500 illustrations for
+//   Blizzard; « his portrait of Malfurion, originally featured in the World of Warcraft TCG, is the primary
+//   Druid Hero portrait » of Hearthstone.
+// - warcraft.wiki.gg, « Alex Horley » (hor-wiki.json): his TCG gallery lists « Malfurion Stormrage (War of
+//   the Elements) (Malfurion Stormrage in HS) » and « Kurzon the False (Lord Jaraxxus in HS) », and the heroes
+//   shown here (Sepirion the Poised, Chloe Mithrilbolt, Erondra Frostmoon, Marlowe the Felsworn, Kauno
+//   Stonehoof, Obliveron, Illidan the Betrayer). Each card also reads « Art by: Alex Horley Orlandelli » (or
+//   « Alex Horley ») on its scan.
+// - What a hero is: warcraft.wiki.gg, « World of Warcraft Trading Card Game » (jwow-wiki-tcg.json): « The
+//   character which a given player is playing as. Each player starts with a hero, and it is the hero which
+//   determines what other cards can be utilized… (e.g., Horde heroes can only have Horde allies) », with its
+//   health, race, class and a unique power.
+// - « Plus de 150 cartes » : 158 WoW cards credited to him (attributes.artist like Horley) in the app's
+//   catalogue (CatalogCard, game wow), read on 26/12/2026.
+// - Prices: the app's CardPrice rows (game wow, language '' = TCGplayer market price via tcgcsv, English
+//   cards, in euros), read on 26/12/2026: Malfurion Stormrage (War of the Elements, TCGplayer 39952) 9.12 €,
+//   Kauno Stonehoof (Arena Grand Melee 2/13, TCGplayer 32283) 8.09 €, Marlowe the Felsworn 4.92 €, Sepirion the
+//   Poised 4.44 €. To check again on 14/08/2027 (rafraichir).
+// Portrait: none. Wikimedia Commons could not be searched (HTTP 429 to the workflow) and no freely licensed
+// photo of him was found, so none is shown.
+// Scans: warcraft.wiki.gg card files (« … TCG Card.png », 745 x 1040), found through its allimages API (the
+// TCG.jpg files of the artist's gallery are the paintings alone). Malfurion Stormrage (War of the Elements) is an
+// ally (« Ally — Night Elf Archdruid »), not a hero: it is shown for the Hearthstone story and in the prices.
+window.PUB = '2027-08-15';
+const G = 'wow', GC = GAMES[G][1], SUB = 'Zoom sur un artiste';
+const IMG = {
+  illidan: 'assets/hor-illidan.png', malfurion: 'assets/hor-c-malfurion2.png', kurzon: 'assets/hor-c-kurzon.png',
+  sepirion: 'assets/hor-sepirion.png', chloe: 'assets/hor-c-chloe2.png', erondra: 'assets/hor-c-erondra.png',
+  marlowe: 'assets/hor-marlowe.png', kauno: 'assets/hor-kauno.png', obliveron: 'assets/hor-c-obliveron.png',
+};
+const CRED = 'Scans&nbsp;: warcraft.wiki.gg, cartes anglaises. World of Warcraft&nbsp;: ©&nbsp;Blizzard Entertainment.';
+const lbl = (x, w, y, t) => `<div class="abs mut" style="left:${x}px;width:${w}px;top:${y}px;font-weight:600;font-size:24px;text-align:center;line-height:1.25">${t}</div>`;
+// One row of the price slide: the card, its name and set, then its price.
+const row = (y, img, name, set, v) => `${card(img, 90, y, 140, -3, 3)}
+  <div class="abs" style="left:280px;top:${y + 4}px;width:730px">
+    <div class="ui" style="font-size:36px;white-space:nowrap">${name}</div><div class="mut" style="font-weight:600;font-size:24px;margin-top:2px;white-space:nowrap">${set}</div>
+    <div style="display:flex;align-items:center;gap:22px;margin-top:10px"><span class="h" style="font-size:46px;color:${GC};min-width:210px;white-space:nowrap">${eur(v)}</span><div style="white-space:nowrap"><div class="ui" style="font-size:24px;line-height:1.15">carte anglaise</div><div class="mut" style="font-size:20px;font-weight:600;line-height:1.2">cote BoostZ, prix TCGplayer</div></div></div></div>`;
+carousel([
+  ['1-couverture', `${ghosts([[80, 1010, 70, -6], [930, 1010, 70, 8]])}${track(0, 1180, .4)}${head('ZOOM SUR UN ARTISTE', G, 'Alex Horley')}
+    ${card(IMG.kurzon, 100, 230, 290, -9, 2)}${card(IMG.malfurion, 690, 230, 290, 9, 2)}${card(IMG.illidan, 380, 190, 320, 0, 3)}
+    <div class="abs h" style="left:0;top:700px;width:1080px;text-align:center;font-size:76px;white-space:nowrap">Alex Horley,<br><span style="color:${GC}">le peintre des héros.</span></div>
+    <div class="abs mut" style="left:0;top:920px;width:1080px;text-align:center;font-weight:600;font-size:34px">Ses héros du JCC World of Warcraft, jusqu’à Hearthstone.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    ${location.hash === '#tiktok' ? '' : '<div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>'}`],
+  ['2-qui', `${track(1, 1150, .15)}${head('QUI EST-CE ?', G, SUB)}
+    <div class="abs h" style="left:70px;top:186px;font-size:76px">Un Italien<br><span style="color:${GC}">au pinceau.</span></div>
+    <div class="abs ui" style="left:70px;right:70px;top:400px;font-size:33px;line-height:1.4">Né Alessandro Orlandelli, près de Milan, il apprend seul à peindre, à l’acrylique et à l’huile. Il peint pour Heavy Metal, Marvel, DC… puis, au milieu des années 2000, Blizzard lui commande des illustrations pour le JCC World of Warcraft.</div>
+    ${st(70, 720, 940, 270, `<div style="padding:34px 46px;color:${DARK}"><div class="lab" style="font-size:22px;letter-spacing:3px">LE SAVAIS-TU ?</div><div class="ui" style="font-size:33px;line-height:1.35;margin-top:14px">Il est le premier artiste extérieur à Blizzard autorisé à peindre pour ses boîtes de jeu. On lui doit l’illustration principale de Warlords of Draenor, et plus de 500 pour Blizzard.</div></div>`, { fill: GC, r: -1.5, z: 3 })}
+    ${src('Source&nbsp;: Blizzard News, «&nbsp;Artist Alex Horley Reflects on 15 Years of Working with Blizzard&nbsp;», 25/01/2021, lu le 26/12/2026.')}`],
+  ['3-heros', `${track(2, 1205, .15)}${head('SES HÉROS', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:84px">Le héros,<br><span style="color:${GC}">c’est toi.</span></div>
+    <div class="abs ui" style="left:70px;right:70px;top:395px;font-size:31px;line-height:1.38">Dans le JCC, chaque joueur commence avec un héros&nbsp;: sa race, sa classe, sa vie et son pouvoir. Horde ou Alliance, il décide des cartes du deck.</div>
+    ${card(IMG.sepirion, 80, 600, 290, -4, 3)}${card(IMG.chloe, 395, 580, 290, 0, 4)}${card(IMG.erondra, 710, 600, 290, 4, 3)}
+    ${lbl(60, 320, 1030, 'Sepirion the Poised<br>Horde<br>troll chaman')}${lbl(380, 320, 1030, 'Chloe Mithrilbolt<br>Alliance<br>gnome guerrière')}${lbl(700, 320, 1030, 'Erondra Frostmoon<br>Alliance<br>chevalier de la mort')}
+    ${src('Règle du héros&nbsp;: warcraft.wiki.gg, «&nbsp;World of Warcraft Trading Card Game&nbsp;». Cartes&nbsp;: Fields of Honor 16/208, Blood of Gladiators 2/208, Scourgewar 3/270, «&nbsp;Art by: Alex Horley Orlandelli&nbsp;» sur le scan. ' + CRED)}`],
+  ['4-hearthstone', `${track(3, 1205, .15)}${head('JUSQU’À HEARTHSTONE', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:84px">Des cartes<br><span style="color:${GC}">qui ont voyagé.</span></div>
+    ${card(IMG.malfurion, 90, 410, 380, -4, 3)}${card(IMG.kurzon, 610, 410, 380, 4, 3)}
+    ${lbl(70, 420, 960, 'Malfurion Stormrage<br>War of the Elements, 177/220')}${lbl(590, 420, 960, 'Kurzon the False<br>The Hunt for Illidan, 19/252')}
+    <div class="abs ui" style="left:70px;right:70px;top:1060px;font-size:30px;line-height:1.35;text-align:center">Son Malfurion est devenu le portrait du héros druide<br>de Hearthstone. Et son Kurzon, Seigneur Jaraxxus.</div>
+    ${src('Sources&nbsp;: Blizzard News (25/01/2021) pour Malfurion&nbsp;; warcraft.wiki.gg, galerie «&nbsp;Alex Horley&nbsp;» («&nbsp;Lord Jaraxxus in HS&nbsp;»), lue le 26/12/2026. ' + CRED)}`],
+  ['5-mechants', `${track(4, 1205, .15)}${head('LES MÉCHANTS AUSSI', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:84px">Démons et traîtres<br><span style="color:${GC}">jouables.</span></div>
+    ${card(IMG.marlowe, 80, 430, 290, -4, 3)}${card(IMG.illidan, 395, 410, 290, 0, 4)}${card(IMG.obliveron, 710, 430, 290, 4, 3)}
+    ${lbl(40, 360, 860, 'Marlowe the Felsworn<br>démoniste traître')}${lbl(360, 360, 860, 'Illidan the Betrayer<br>héros Monstre')}${lbl(680, 360, 860, 'Obliveron<br>seigneur des abîmes')}
+    <div class="abs ui" style="left:70px;right:70px;top:970px;font-size:33px;line-height:1.35;text-align:center">Chez Horley, même Illidan<br>peut être ton héros.</div>
+    ${src('Cartes&nbsp;: Servants of the Betrayer 13/264, Timewalkers 23/30, The Hunt for Illidan 23/252, «&nbsp;Art by: Alex Horley&nbsp;» sur le scan. ' + CRED)}`],
+  ['6-cote', `${track(5, 1215, .1)}${head('LEUR COTE', G, SUB)}
+    <div class="abs h" style="left:70px;top:160px;font-size:76px">Ses cartes,<br><span style="color:${GC}">à quel prix&nbsp;?</span></div>
+    ${row(360, IMG.malfurion, 'Malfurion Stormrage', 'War of the Elements, 177/220', 9.12)}
+    ${row(565, IMG.kauno, 'Kauno Stonehoof', 'Arena Grand Melee, 2/13', 8.09)}
+    ${row(770, IMG.marlowe, 'Marlowe the Felsworn', 'Servants of the Betrayer, 13/264', 4.92)}
+    ${row(975, IMG.sepirion, 'Sepirion the Poised', 'Fields of Honor, 16/208', 4.44)}
+    ${src('Cotes&nbsp;: appli BoostZ (prix de marché TCGplayer, cartes anglaises, en euros), relevées le 26/12/2026. Plus de 150 cartes du JCC sont créditées à son nom dans le catalogue BoostZ. ' + CRED)}`],
+  ['7-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(6, 1200, .6)}${head('SUR BOOSTZ', G, SUB)}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:96px">Tu as un héros<br><span style="color:${GC}">d’Alex Horley&nbsp;?</span></div>
+    ${back(G, 330, 470, 180, -8, 2)}${back(G, 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>

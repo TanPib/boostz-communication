@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ erreurs holo qui déborde</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// Erreurs d'impression (type 20), sat. 21/08/2027, 10:00, slug erreurs-holo-bleed, copied from
+// erreurs-texte-manquant-reel.html (31/07/2027): the error at frame 0 (stamped ERREUR, ringed), then one scene
+// per card, the misprint next to a normal print. Planned subject: « le holo qui déborde (holo bleed) et les
+// autres défauts de brillance ». Four Pokémon holo cards whose foil went wrong at the factory, each
+// photographed and certified by CGC. None repeats the posts of 15/01 (Jungle without symbol), 08/05 (cards
+// without their holo layer: Base Set 2 Charizard, Fossil Zapdos 1st edition, Dark Dragonite, Planar Incision),
+// 09/07 (no rarity symbol) or 31/07 (missing ink). No public sale of any of the four was found (searches of
+// 26/12/2026): no price on screen. Facts read on 26/12/2026 in the CGC Cards Error Guide
+// (cgccards.com/news/article/9851, donnees/pages/dp-cgc-error-guide.html), paraphrased:
+// - « Insufficient Ink »: an Evolutions Zapdos (42/108, French Électhor of Évolutions), CGC 8.5; the white opaque
+//   layer meant to keep the holofoil from showing through the yellow parts is nearly missing, so far more holo
+//   pattern shows through. « While CGC does not recognize so-called Holo Bleeds, the graders did recognize the
+//   clear insufficient ink error on this Evolutions Zapdos ».
+// - « Misaligned Print Layer »: a Fossil Gengar holo (5/62, French Ectoplasma of Fossile), CGC 8: the white
+//   opaque layer is misaligned with the art, so the holo box sits in the wrong place; the holofoil itself has not
+//   moved.
+// - « Holo Splice / End of Holo Roll »: a Team Rocket Dark Charizard (4/82, French Dracaufeu obscur), CGC 7:
+//   holofoil comes in rolls; at the end of a roll, the stock is spliced to a new one with a strip of tape; sheets
+//   carrying the splice should be discarded, some get through. CGC's article of 26/03/2021 on this card
+//   (cgccards.com/news/article/8921, ehb-cgc-dark-charizard-8921.html): « The 1.88-inch obstruction appears to be
+//   a piece of tape », under the holographic layer (1.88 in = 4.78 cm, said 4,8 cm).
+// - « Doubled Holo Pattern »: a Jungle Kangaskhan (5/64, French Kangourex of Jungle), CGC 7.5; the design in the
+//   holofoil is doubled; the error comes from the holographic foil maker, not the printing plant.
+// Photos: CGC's (330 x 558, the only size CGC serves: shown at most 540 px wide). Normal prints: TCGdex,
+// French cards (600 x 825). The labels on the slabs are CGC's, in English, read on the photos: Évolutions
+// (2016) NM/Mint+ 8.5, Fossil Unlimited NM/Mint 8, Team Rocket Near Mint 7, Jungle Unlimited NM/Mint+ 7.5.
+// Not used: CGC's Huntail (Italian, « Inverted Holo Layer ») and Rillaboom (« Pinched Layer »), too subtle at
+// this size.
+window.PUB = '2027-08-21';
+const C = GAMES.pokemon[1]; // one-game post: Pokémon's colour (control 22/12/2026)
+const T0 = 4.2, STEP = 5.6;
+const RED = '#F2545B', GREEN = '#5FD3A3';
+const IMG = {
+  zap: ['assets/ehb-cgc-zapdos-evo.jpg', 330, 558], zapN: ['assets/ehb-n-electhor-xy12-42.png', 600, 825],
+  gen: ['assets/ehb-cgc-gengar.jpg', 330, 558], genN: ['assets/ehb-n-ectoplasma-base3-5.png', 600, 825],
+  dch: ['assets/ehb-cgc-dark-charizard.jpg', 330, 558], dchN: ['assets/ehb-n-dracaufeu-obscur-base5-4.png', 600, 825],
+  kan: ['assets/ehb-cgc-kangaskhan.jpg', 330, 558], kanN: ['assets/ehb-n-kangourex-base2-5.png', 600, 825],
+};
+const ringMark = (cx, cy, rx, ry, color, attrs = '') => `<svg ${attrs} class="abs" width="${2 * rx + 60}" height="${2 * ry + 60}" style="left:${cx - rx - 30}px;top:${cy - ry - 30}px;overflow:visible;z-index:7;filter:drop-shadow(5px 5px 0 ${SHADOW})">${[[INK, 13], [color, 7]].map(([c, w]) => `<ellipse cx="${rx + 30}" cy="${ry + 30}" rx="${rx}" ry="${ry}" fill="none" stroke="${c}" stroke-width="${w}"/>`).join('')}</svg>`;
+// A photo (slab or card), unrotated, w px wide, optionally cropped to [x0, y0, x1, y1] (fractions).
+const photo2 = ([img, W, H], x, y, w, attrs = '', crop = [0, 0, 1, 1], border = INK) => {
+  const [x0, y0, x1, y1] = crop, iw = w / (x1 - x0), ih = iw * H / W, h = Math.round((y1 - y0) * ih);
+  return `<div ${attrs} class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;overflow:hidden;border:7px solid ${border};border-radius:22px;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box">
+    <img src="${img}" style="position:absolute;max-width:none;width:${iw}px;height:${ih}px;left:${-x0 * iw}px;top:${-y0 * ih}px"></div>`;
+};
+const hOf = ([, W, H], w, crop = [0, 0, 1, 1]) => Math.round((crop[3] - crop[1]) * (w / (crop[2] - crop[0])) * H / W);
+// A ring on a point of a photo, in fractions of its (cropped) frame.
+const ringOn = (x, y, w, h, fx, fy, frx, fry, color, attrs) => ringMark(x + 7 + fx * w, y + 7 + fy * h, frx * w, fry * h, color, attrs);
+// The opening (also the hook, accroche.html#erreursholobleed): the Évolutions Zapdos whose holo shows through
+// its yellow border, ringed, stamped.
+const OPW = 440, OPH = hOf(IMG.zap, OPW);
+const opening = (a) => `${photo2(IMG.zap, 90, 600, OPW, a(0, 'stick'))}
+  ${ringOn(90, 600, OPW, OPH, .5, .64, .46, .33, RED, a(1.1, 'fade'))}
+  ${st(570, 640, 400, 126, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:80px;letter-spacing:6px;color:${INK}">ERREUR</div>`, { fill: RED, r: -6, z: 8, attrs: a(.9, 'stick', -6) })}
+  <div class="abs ui" ${a(1.3, 'rise')} style="left:592px;top:830px;width:430px;font-size:40px;line-height:1.25;color:${INK}">Le holo brille…</div>
+  <div class="abs ui" ${a(1.6, 'rise')} style="left:592px;top:910px;width:430px;font-size:44px;line-height:1.2;color:${C}">…jusque dans<br>le cadre&nbsp;!</div>
+  ${card(IMG.zapN[0], 700, 1080, 200, 5, 3, { h: 275, attrs: a(1.9, 'rise', 5) })}
+  <div class="abs" ${a(2.1, 'rise')} style="left:592px;top:1390px;width:430px;text-align:center;font-family:Exo;font-size:24px;color:rgba(255,255,255,.6)">La carte normale</div>`;
+// A scene: the misprint photo on the left, the normal print on the right, a title.
+const SCENES = [
+  { m: IMG.zap, mw: 540, nx: 680, nw: 290, ring: [.5, .64, .46, .33], n: [IMG.zapN], nl: 'La carte normale',
+    title: 'Le holo qui déborde.', detail: 'La couche blanche qui cache le holo a manqué d’encre&nbsp;: les reflets passent à travers le cadre jaune. CGC ne reconnaît pas le «&nbsp;holo bleed&nbsp;» en soi, mais a reconnu ce manque d’encre.',
+    src: 'Électhor (Zapdos), Évolutions (2016) 42/108, carte anglaise, CGC 8.5 «&nbsp;Insufficient Ink&nbsp;». Photo CGC Cards (guide des erreurs). Carte normale&nbsp;: TCGdex (carte française).' },
+  { m: IMG.gen, mw: 540, nx: 680, nw: 290, ring: [.4, .5, .34, .17], n: [IMG.genN], nl: 'La carte normale',
+    title: 'La fenêtre holo a glissé.', detail: 'Ce n’est pas le holo qui a bougé, mais la couche blanche qui le cache&nbsp;: la zone qui brille déborde de l’image.',
+    src: 'Ectoplasma (Gengar), Fossile (1999) 5/62, carte anglaise, CGC 8 «&nbsp;Misaligned Print Layer&nbsp;». Photo CGC Cards (guide des erreurs). Carte normale&nbsp;: TCGdex (carte française).' },
+  { m: IMG.dch, mw: 540, nx: 680, nw: 290, ring: [.5, .64, .48, .06], n: [IMG.dchN], nl: 'La carte normale',
+    title: 'Le raccord du rouleau.', detail: 'Sous le holo, un ruban de 4,8&nbsp;cm raccordait la fin d’un rouleau au suivant. Cette feuille aurait dû être jetée.',
+    src: 'Dracaufeu obscur (Dark Charizard), Team Rocket (2000) 4/82, carte anglaise, CGC 7 «&nbsp;Holo Splice&nbsp;». Photo CGC Cards (guide des erreurs). Carte normale&nbsp;: TCGdex (carte française).' },
+  { m: IMG.kan, mw: 540, nx: 680, nw: 290, ring: [.5, .47, .38, .17], n: [IMG.kanN], nl: 'La carte normale',
+    title: 'Le motif en double.', detail: 'Le motif du film holo apparaît en double. L’erreur vient du fabricant du film holo, pas de l’imprimerie, selon CGC.',
+    src: 'Kangourex (Kangaskhan), Jungle (1999) 5/64, carte anglaise, CGC 7.5 «&nbsp;Doubled Holo Pattern&nbsp;». Photo CGC Cards (guide des erreurs). Carte normale&nbsp;: TCGdex (carte française).' },
+];
+const scene = (e, i) => {
+  const at0 = T0 + i * STEP, out = at0 + STEP - .3, a = (d, kind, r = 0) => A(at0 + d, out, r, kind);
+  const mh = hOf(e.m, e.mw), MY = 190;
+  const rights = e.back ? photo2(e.back, 680, MY + 40, 320, a(.5, 'rise'))
+    : e.n.map((n, j) => { const nw = e.nw || (e.n.length > 1 ? 240 : 320), r = e.n.length > 1 ? (j ? 6 : -6) : 3;
+      return card(n[0], e.n.length > 1 ? 610 + j * 170 : (e.nx || 640), MY + 60 + j * 120, nw, r, 3 + j, { h: Math.round(nw * n[2] / n[1]), attrs: a(.5 + j * .15, 'rise', r) }); }).join('');
+  const nb = e.back ? MY + 40 + hOf(e.back, 320) + 34 : MY + 60 + (e.n.length - 1) * 120 + Math.round((e.nw || (e.n.length > 1 ? 240 : 320)) * 1.4) + 30;
+  const ty = Math.max(MY + mh + 60, nb + 70);
+  return `${photo2(e.m, 90, MY, e.mw, a(0, 'rise'))}
+  ${e.ring ? ringOn(90, MY, e.mw, mh, ...e.ring, RED, a(.9, 'fade')) : ''}${e.ring2 ? ringOn(90, MY, e.mw, mh, ...e.ring2, RED, a(1.1, 'fade')) : ''}
+  ${rights}
+  <div class="abs ui" ${a(.7, 'rise')} style="left:${(e.nx || (e.back ? 680 : 610)) - 20}px;top:${nb}px;width:${1050 - (e.nx || (e.back ? 680 : 610))}px;text-align:center;font-size:28px;color:${GREEN}">${e.nl}</div>
+  <div class="abs" ${a(.4, 'rise')} style="left:70px;right:70px;top:${ty}px;z-index:5">
+    <div class="h" style="font-size:64px;${e.price ? `color:${C}` : ''}">${e.title}</div>
+    <div class="mut" style="font-weight:600;font-size:34px;line-height:1.3;margin-top:14px">${e.detail}</div>
+    ${e.price ? `<div class="ui" style="font-size:27px;line-height:1.35;margin-top:14px;color:${INK}">${e.price}</div>` : ''}</div>
+  ${e.zoom ? photo2(e.m, 90, ty + 230, 886, a(1.2, 'rise'), e.zoom, RED) : ''}
+  <div class="abs" ${a(1.4, 'fade')} style="left:50px;right:50px;top:1570px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.5)">${e.src}</div>`;
+};
+const END = T0 + SCENES.length * STEP;
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[930, 1700, 70, 6], [50, 1700, 60, -8]])}</div>
+  ${reelPath('M-20 1840 C160 1790 300 1900 520 1850 S860 1770 1100 1830')}
+  <div class="abs lab" ${A(-1, T0 - .3, 0, 'rise')} style="left:0;top:290px;width:1080px;text-align:center;font-size:28px;letter-spacing:8px;color:${C}">ERREUR D’IMPRESSION · POKÉMON</div>
+  <div class="abs h" ${A(-1, T0 - .3, 0, 'rise')} style="left:50px;right:50px;top:350px;text-align:center;font-size:88px;line-height:1.08">Le holo<br><span style="color:${C}">qui déborde&nbsp;!</span></div>
+  ${opening((d, kind, r = 0) => A(d * .3, T0 - .3, r, kind))}
+  <div class="abs" ${A(.8, T0 - .3, 0, 'rise')} style="left:70px;right:70px;top:1470px;text-align:center">
+    <div class="h" style="font-size:52px">4 cartes holo ratées</div>
+    <div class="h" style="font-size:52px;color:${C};margin-top:6px">à la sortie de l’usine.</div></div>
+  ${SCENES.map(scene).join('')}
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:430px;width:1080px;text-align:center;font-size:84px">Un holo raté,<br><span style="color:${C}">une carte à part.</span></div>
+  <div class="abs mut" ${A(END + .4, null, 0, 'rise')} style="left:90px;right:90px;top:660px;text-align:center;font-weight:600;font-size:34px;line-height:1.3">Tu en as déjà vu une&nbsp;?<br>Dis-le en commentaire.</div>
+  <div ${A(END + .8, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(900, 110)}</div>`, END + 3.8);
+</script></body></html>

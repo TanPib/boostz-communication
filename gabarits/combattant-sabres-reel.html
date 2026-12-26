@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ choisis ton sabre laser</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Choisis ton combattant", Star Wars Unlimited edition (tue. 17/08/2027, 18:00): Jedi or Sith, which
+// lightsaber? Copied from combattant-aspects-swu-reel.html (21/07/2027, the last one produced), but as a
+// two-player versus screen this time (P1 on the Jedi, P2 on the Sith, three face-offs), not a roster of
+// leaders: units, portrait cards, the saber on each card as the subject, so the two posts neither look
+// nor read alike.
+// The fighters, three Jedi and three Sith, each holding a lit saber on the card (the colours are read on
+// the scans themselves):
+//   Qui-Gon Jinn, Croyance Inébranlable (Icons 2027 Edition, IC27 079: FORCE • JEDI • RÉPUBLIQUE, cost 5,
+//   power 5, HP 5), green; Dark Maul, Se Venge Enfin (Crépuscule de la République, TWI 135: FORCE •
+//   SITH, cost 5, 5 / 6), red, double-bladed;
+//   Obi-Wan Kenobi, Je Sens un Piège (IC27 042: FORCE • JEDI • RÉPUBLIQUE, cost 8, 5 / 9), blue; Asajj
+//   Ventress, La Mort Venue d'en Haut (IC27 147: FORCE • SÉPARATISTE • SITH, cost 6, 5 / 7), two curved red
+//   sabers;
+//   Mace Windu, En Passant (IC27 081: FORCE • JEDI • RÉPUBLIQUE, cost 6, 5 / 5), purple; Dark Tyranus,
+//   Serviteur de Sidious (Légendes de la Force, LOF 231: FORCE • SÉPARATISTE • SITH, cost 4, 4 / 3), red,
+//   with his curved hilt.
+// Traits, costs, power and HP printed on the cards (swu-db.com's records for TWI 135 and LOF 231 saved as
+// donnees/pages/csb-swudb-twi-135.json and csb-swudb-lof-231.json); French names from the app's catalogue
+// (the publisher's French data). Icons 2027 Edition came out on 20/11/2026 (ICv2, Card Gamer, saved as
+// donnees/pages/csb-icv2-icons.html and csb-cardgamer-icons.html).
+// Scans: the publisher's French images (cdn.starwarsunlimited.com, 716 x 1000) for the four IC27 cards;
+// swu-db.com's English scans (1117 x 1560) for Dark Maul and Dark Tyranus, whose French images are only
+// 300 x 419 (Image workflow, 26/12/2026). Credited on the Reel.
+// No Yoda, Luke, Vador, Revan or Grogu (other SWU posts of July to September 2027); none of these six
+// cards in PLANNING.md or the captions (grep, 26/12/2026). The 21/07 post shows Mondes Natals leaders.
+// No price: the type shows no cote. Music: see MUSIQUES.md and the captions JSON.
+window.PUB = '2027-08-17';
+const C = GAMES.starwarsunlimited[1];
+const LIGHT = '#4FA3F0', DARKSIDE = '#F0545B';
+// [image, name, saber, saber colour, power, HP]
+const DUELS = [
+  [['csb-quigon-ic27-079-fr.png', 'Qui-Gon Jinn', 'Sabre vert', '#5BE37A', 5, 5], ['csb-maul-twi-135-swudb.png', 'Dark Maul', 'Sabre rouge à double lame', DARKSIDE, 5, 6]],
+  [['csb-obiwan-ic27-042-fr.png', 'Obi-Wan Kenobi', 'Sabre bleu', LIGHT, 5, 9], ['csb-ventress-ic27-147-fr.png', 'Asajj Ventress', 'Deux sabres rouges courbés', DARKSIDE, 5, 7]],
+  [['csb-mace-ic27-081-fr.png', 'Mace Windu', 'Sabre violet', '#B57BFF', 5, 5], ['csb-tyranus-lof-231-swudb.png', 'Dark Tyranus', 'Lame rouge, poignée courbée', DARKSIDE, 4, 3]],
+];
+const S0 = 1.4, D = 4.4, ASK = S0 + DUELS.length * D + .1, OUT = ASK + 4.0;
+const CW = 400, CH = Math.round(CW * 1.396), CY = 500, LX = 70, RX = 610;
+const pcard = (img, x, y, w, r, z, attrs) => card(`assets/${img}`, x, y, w, r, z, { h: Math.round(w * 1.396), attrs });
+
+// One face-off: the Jedi on the left, the Sith on the right, a VS disc between them.
+const fighter = ([img, name, saber, sc, pw, hp], x, r, s, o) => `${pcard(img, x, CY, CW, r, 3, A(s, o, r))}
+  <div class="abs" style="left:${x - 40}px;top:${CY + CH + 40}px;width:${CW + 80}px;text-align:center" ${A(s + .3, o, 0, 'rise')}>
+    <div class="ui" style="font-size:38px">${name}</div>
+    <div class="ui" style="font-size:28px;line-height:1.2;margin-top:6px;color:${sc};white-space:nowrap">${saber}</div>
+    <div class="lab mut" style="font-size:22px;letter-spacing:3px;margin-top:10px">PUISSANCE ${pw} · PV ${hp}</div></div>`;
+const duel = ([j, s], k) => {
+  const t = S0 + k * D, o = t + D - .4;
+  return `${fighter(j, LX, -3, t, o)}${fighter(s, RX, 3, t + .25, o)}
+  <div class="abs" style="left:470px;top:${CY + CH / 2 - 70}px;z-index:6" ${A(t + .55, o, -8)}><div style="width:140px;height:140px;border-radius:50%;background:${C};border:7px solid ${INK};box-shadow:10px 10px 0 ${SHADOW};display:flex;align-items:center;justify-content:center"><span class="h" style="font-size:66px;color:${DARK}">VS</span></div></div>
+  <div class="abs lab" style="left:0;top:${CY - 70}px;width:1080px;text-align:center;font-size:26px;letter-spacing:6px;color:${C}" ${A(t, o, 0, 'fade')}>FACE-À-FACE ${k + 1}/3</div>`;
+};
+// The select bar: the three Jedi under P1, the three Sith under P2, the cursors on the current pair.
+const TW = 110, TH = Math.round(TW * 1.396), TY = 1380, TX = [70, 210, 350, 620, 760, 900];
+const thumbs = DUELS.flatMap(([j, s]) => [j, s]).map((f, i) => i).map((i) => {
+  const [k, side] = [Math.floor(i / 2), i % 2], f = DUELS[k][side], x = TX[side * 3 + k];
+  return pcard(f[0], x, TY, TW, 0, 2, A(.5 + i * .06, OUT));
+}).join('');
+const cursor = (k, side) => {
+  const x = TX[side * 3 + k], col = side ? DARKSIDE : LIGHT, t = S0 + k * D;
+  return `<div class="abs" style="left:${x - 13}px;top:${TY - 13}px;width:${TW + 26}px;height:${TH + 26}px;border:7px solid ${col};border-radius:16px;z-index:4" ${A(t, t + D - .05, 0, 'fade')}>
+  <div class="ui" style="position:absolute;left:-18px;top:-32px;background:${col};color:${side ? '#fff' : DARK};border:5px solid ${INK};border-radius:16px;padding:2px 12px;font-size:26px;box-shadow:6px 6px 0 ${SHADOW}">${side ? 'P2' : 'P1'}</div></div>`;
+};
+const sides = `<div class="abs lab" style="left:70px;top:${TY + TH + 30}px;width:390px;text-align:center;font-size:22px;letter-spacing:4px;color:${LIGHT}" ${A(.7, OUT, 0, 'fade')}>CÔTÉ LUMINEUX</div>
+  <div class="abs lab" style="left:620px;top:${TY + TH + 30}px;width:390px;text-align:center;font-size:22px;letter-spacing:4px;color:${DARKSIDE}" ${A(.7, OUT, 0, 'fade')}>CÔTÉ OBSCUR</div>`;
+
+reel(`<div class="abs" style="left:-300px;top:300px;width:900px;height:1300px;background:radial-gradient(closest-side,rgba(79,163,240,.16),rgba(79,163,240,0));z-index:0" ${A(-1, OUT - .3, 0, 'fade')}></div>
+  <div class="abs" style="left:480px;top:300px;width:900px;height:1300px;background:radial-gradient(closest-side,rgba(240,84,91,.16),rgba(240,84,91,0));z-index:0" ${A(-1, OUT - .3, 0, 'fade')}></div>
+  ${reelPath('M-20 1840 C160 1790 300 1890 520 1850 S860 1780 1100 1820')}
+  ${head('CHOISIS TON SABRE', 'starwarsunlimited', 'Jedi contre Sith')}
+  <div class="abs h" style="left:70px;top:190px;width:940px;font-size:84px" ${A(.2, OUT, 0, 'rise')}>Jedi ou Sith&nbsp;?<br><span style="color:${C}">Choisis ton sabre.</span></div>
+  ${DUELS.map(duel).join('')}
+  ${thumbs}${DUELS.map((_, k) => cursor(k, 0) + cursor(k, 1)).join('')}${sides}
+  ${st(70, 560, 445, 200, `<div class="h" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;font-size:58px;line-height:1.05;color:${DARK}">Côté<br>lumineux</div>`, { fill: LIGHT, r: -3, z: 6, attrs: A(ASK, OUT, -3) })}
+  ${st(565, 560, 445, 200, `<div class="h" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;font-size:58px;line-height:1.05;color:#fff">Côté<br>obscur</div>`, { fill: DARKSIDE, r: 3, z: 6, attrs: A(ASK + .2, OUT, 3) })}
+  <div class="abs h" style="left:0;top:850px;width:1080px;text-align:center;font-size:72px" ${A(ASK + .5, OUT, 0, 'rise')}>Tu joues quel côté&nbsp;?</div>
+  <div class="abs mut" style="left:0;top:960px;width:1080px;text-align:center;font-weight:600;font-size:40px" ${A(ASK + .9, OUT, 0, 'rise')}>Et ton sabre, de quelle couleur&nbsp;?</div>
+  <div class="abs mut" style="left:0;top:1030px;width:1080px;text-align:center;font-weight:600;font-size:40px" ${A(ASK + 1.1, OUT, 0, 'rise')}>Réponds en commentaire</div>
+  <div class="abs" style="left:70px;right:70px;top:1655px;text-align:center;font-family:Exo;font-size:22px;line-height:1.35;color:rgba(255,255,255,.45)" ${A(.6, OUT, 0, 'fade')}>Cartes Icons 2027 Edition (IC27), versions françaises, images starwarsunlimited.com&nbsp;; Dark&nbsp;Maul (TWI&nbsp;135) et Dark&nbsp;Tyranus (LOF&nbsp;231)&nbsp;: swu-db.com, versions anglaises. Relevé&nbsp;le&nbsp;26/12/2026. Star&nbsp;Wars:&nbsp;Unlimited&nbsp;: ©&nbsp;&amp;&nbsp;™&nbsp;Lucasfilm Ltd., édité par Fantasy&nbsp;Flight&nbsp;Games.</div>
+  <div class="abs h" style="left:0;top:500px;width:1080px;text-align:center;font-size:88px" ${A(OUT + .2, null, 0, 'rise')}>Range tes cartes<br><span style="color:${C}">dans ta collection.</span></div>
+  <div ${A(OUT + .7, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, OUT + 3.6);
+</script></body></html>

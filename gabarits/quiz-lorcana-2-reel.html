@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ quiz Lorcana 2</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-08-14';
+// « Le quiz TCG » (type 37), Lorcana n° 2, sat. 14/08/2027 18:00, for the game's 4 years (Le Premier
+// Chapitre was in shops on 18/08/2023). Copied from quiz-dragonball-2-reel.html (06/07/2027, the last
+// card quiz: masks over the clue, a ring with the answer). Five questions on how to read a card, none of
+// quiz n° 1 (27/03: the year of the Premier Chapitre, the name of chapter 2, two inks a deck, the golden
+// inkwell ring, the 12 enchantées of chapter 1), nor of the quiz of the year 2026 (31/12: Hyperia City is
+// chapter 14) or of the 8-game quiz (20 lore to win). No card of the Premier Chapitre (its anniversary
+// Reel is on 18/08), no Elsa, no Mickey, no iconique (the 21/08 analysis), no card of PLANNING.md or the
+// captions (grep of Madame Mime, Mirabel, Woody, Il en faut peu, Kuzco, 26/12/2026: none).
+// Scans: Ravensburger's official French images (api.lorcana.ravensburger.com, the URLs of the app's
+// catalogue, 1468 x 2048), Image workflow on 26/12/2026.
+// Answers, checked on 26/12/2026 in the « Règles complètes » of Disney Lorcana (French, updated
+// 22/08/2025, files.disneylorcana.com, saved as donnees/pages/ql2-lorcana-regles-completes-fr.pdf), the
+// French card texts of the app's catalogue (CatalogCard lorcana, Ravensburger's own text) and the cards:
+//  1. The diamonds at the right of a character's text are its lore value {L}: sent on a quest, it earns
+//     that many « éclats de Lore » (4.3.5.8). Madame Mime, En dragon, L'Ascension des Floodborn 47/204,
+//     Légendaire: four diamonds, strength 5, willpower 7 (printed; catalogue lore 4).
+//  2. Alter: « Si vous avez un personnage en jeu avec le même nom que cette carte, vous pouvez jouer cette
+//     carte en payant son coût Alter au lieu de son coût standard en encre » (10.8.1). Woody, Guide de la
+//     jungle, Contrées Inconnues 15/204, Floodborn, cost 5, « Alter 3 ⬡ (Vous pouvez payer 3 ⬡ pour jouer ce
+//     personnage sur l'un de vos personnages nommé Woody.) »: that reminder is masked until the answer.
+//  3. A song can be played by exerting one of your characters with cost N or more instead of paying its ink
+//     cost (6.3.3.3 and the reminder text 6.3.3.5). Il en faut peu pour être heureux, Les Terres d'Encres
+//     28/204, Action • Chanson, cost 2, « (Vous pouvez ⟳ un personnage coûtant 2 ou plus pour chanter
+//     cette chanson gratuitement.) »: masked until the answer.
+//  4. Mirabel Madrigal, Rassembleuse de la Famille, Ciel Scintillant 14/204, Légendaire, cost 5, lore 5:
+//     « PAS SANS MA FAMILLE Vous ne pouvez pas jouer ce personnage à moins d'avoir 5 personnages ou plus
+//     en jeu. »: the sentence is masked until the answer, its title is in the question.
+//  5. Fabuleux (chapter 9, out 05/09/2025, Ravensburger) added two rarities: Épique (« plus rares que les
+//     cartes Légendaires mais plus courantes que les cartes Enchantées », 18 a set) and Iconique (« les plus
+//     rares de tout le royaume », 2 a set): disneylorcana.com, page of Fabuleux (in French, saved as
+//     donnees/pages/ql2-fabled-fr.html); Laughing Place, 06/05/2025 (ql2-laughingplace-fabled.html). The
+//     app's catalogue has 18 épiques and 2 iconiques in every chapter from 9 to 14, none before. Card:
+//     Kuzco, Lama recherché, Fabuleux 209/204, Épique, art Michaela Martin.
+// The right answers are B, A, C, B, A. Music: see MUSIQUES.md and the captions JSON.
+const GAME = 'lorcana', EPISODE = 'Quiz n° 2', C = GAMES[GAME][1];
+const IMG = {
+  mime: 'assets/ql2-mime-dragon-2-47-fr.jpg', woody: 'assets/ql2-woody-12-15-fr.jpg', chanson: 'assets/ql2-il-en-faut-peu-3-28-fr.jpg',
+  mirabel: 'assets/ql2-mirabel-5-14-fr.jpg', kuzco: 'assets/ql2-kuzco-9-209-fr.jpg',
+};
+// Masks over the clue, in % of the card: [left, top, width, height, font px].
+const MASK = {
+  // « (Vous pouvez payer 3 ⬡ pour jouer ce personnage / sur l'un de vos personnages nommé Woody.) », on two lines, « Alter 3 » left visible.
+  woody: [[15, 68.2, 73.5, 3.8, 22], [1.2, 71.7, 62, 3.4, 0]],
+  chanson: [[5, 67.8, 90, 8, 30]],        // « (Vous pouvez ⟳ un personnage coûtant 2 ou plus pour chanter cette chanson gratuitement.) »
+  mirabel: [[4, 68.4, 81, 11.6, 34]],     // « PAS SANS MA FAMILLE Vous ne pouvez pas jouer ce personnage… »
+};
+// A ring on the clue the answer explains (Madame Mime's four lore diamonds), shown with the answer.
+const RING = { mime: [[86.5, 67.6, 11, 24.6]] };
+const SRC_LINE = 'Réponses vérifiées le 26/12/2026&nbsp;: règles complètes de Disney Lorcana, page officielle de Fabuleux (disneylorcana.com), textes des cartes. Scans&nbsp;: Ravensburger, versions françaises. Disney Lorcana&nbsp;: ©&nbsp;Disney, édité par Ravensburger.';
+// [scan, kind, question, [three answers], index of the right one, full answer, mask, ring]
+const Q = [
+  [IMG.mime, 'QUEL SYMBOLE ?', 'Les 4 losanges à droite du texte de Madame Mime, c’est…', ['sa force', 'la Lore qu’elle rapporte', 'ses points de volonté'], 1,
+    'Les éclats de Lore qu’elle te rapporte quand tu l’envoies à l’aventure&nbsp;: 4. Sa force, c’est le 5&nbsp;; sa volonté, le&nbsp;7.', null, RING.mime],
+  [IMG.woody, 'QUEL MOT-CLÉ ?', 'Avec «&nbsp;Alter&nbsp;3&nbsp;», tu peux jouer ce&nbsp;Woody…', ['pour 3, posé sur un de tes Woody', 'depuis ta défausse', 'gratuitement avec 3 Jouets'], 0,
+    'Pour 3&nbsp;encres au lieu de 5, posé sur un personnage nommé Woody que tu as déjà en jeu.', MASK.woody],
+  [IMG.chanson, 'LA CHANSON', 'Pour jouer cette chanson gratuitement, tu peux…', ['défausser deux cartes', 'perdre 2 éclats de Lore', 'épuiser un de tes personnages'], 2,
+    'Un de tes personnages coûtant 2 ou plus la chante&nbsp;: tu l’épuises au lieu de payer son coût en&nbsp;encre.', MASK.chanson],
+  [IMG.mirabel, 'QUELLE CONDITION ?', 'Mirabel, «&nbsp;Pas sans ma famille&nbsp;»&nbsp;: pour la jouer, il te faut…', ['5 cartes en main', '5 personnages ou plus en jeu', '5 éclats de Lore'], 1,
+    'Au moins 5 personnages en jeu. En échange, elle rapporte 5 éclats de Lore d’un coup.', MASK.mirabel],
+  [IMG.kuzco, 'QUELLE RARETÉ ?', 'Fabuleux, le chapitre&nbsp;9 (2025), a ajouté deux raretés. Lesquelles&nbsp;?', ['Épique et Iconique', 'Mythique et Secrète', 'Ultra et Platine'], 0,
+    'L’épique, comme ce Kuzco (18 par chapitre), et l’iconique, la plus rare de toutes (2 par chapitre).', null],
+];
+const SOURCE = SRC_LINE;
+// Timing (slow enough to read, asked twice): 2.6 s of title, then QD s a
+// question: question and answers by +1.0, 3-2-1 from +1.7 (0.8 s each),
+// the answer at +4.2, the next question at +QD.
+const S0 = 2.6, QD = 6.6, END = S0 + Q.length * QD;
+const CW = 480, CH = Math.round(CW * 1.396), CX = 540 - CW / 2, CY = 380;
+const OY = CY + CH + 52, OH = 104, OG = 22;
+const quiz = ([img, kind, text, answers, right, full, mask, ring], k) => {
+  const s = S0 + k * QD, o = s + QD - .45, rev = s + 4.2;
+  const over = (mask || []).map((m) => `<div ${A(s + .1, rev, 0, 'fade')} style="position:absolute;left:${m[0]}%;top:${m[1]}%;width:${m[2]}%;height:${m[3]}%;background:${DARK};border:3px solid ${C};border-radius:8px;display:flex;align-items:center;justify-content:center"><span class="h" style="font-size:${m[4]}px;color:${C}">?</span></div>`).join('')
+    // A ring on the clue the answer explains (the lore diamonds), shown with the answer.
+    + (ring || []).map((m) => `<div ${A(rev, o, 0, 'fade')} style="position:absolute;left:${m[0]}%;top:${m[1]}%;width:${m[2]}%;height:${m[3]}%;border:7px solid ${C};border-radius:50%;box-shadow:0 0 0 4px ${SHADOW}"></div>`).join('');
+  return `<div class="abs lab" style="left:70px;top:178px;font-size:28px;color:${C}" ${A(s, o, 0, 'fade')}>QUESTION ${k + 1}/5 · ${kind}</div>
+  <div class="abs h" style="left:70px;top:226px;width:940px;font-size:62px;line-height:1.08" ${A(s + .05, o, 0, 'rise')}>${text}</div>
+  ${card(img, CX, CY, CW, k % 2 ? 2 : -2, 3, { h: CH, attrs: A(s + .15, o, k % 2 ? 2 : -2), over })}
+  ${answers.map((a, j) => {
+    const y = OY + j * (OH + OG), ok = j === right;
+    const box = (fill, ink, letter) => `<div style="display:flex;align-items:center;gap:26px;height:100%;padding:0 34px"><span class="h" style="font-size:46px;color:${letter}">${'ABC'[j]}</span><span class="ui" style="font-size:40px;color:${ink}">${a}</span></div>`;
+    return st(110, y, 860, OH, box(), { r: 0, z: 4, attrs: A(s + .5 + j * .15, ok ? rev + .3 : o, 0, 'rise') })
+      + (ok ? st(110, y, 860, OH, box(0, DARK, DARK), { fill: C, r: -1, z: 5, attrs: A(rev, o, -1) })
+        : `<div class="abs" style="left:100px;top:${y - 10}px;width:890px;height:${OH + 20}px;border-radius:40px;background:rgba(11,8,18,.66);z-index:6" ${A(rev + .1, o, 0, 'fade')}></div>`);
+  }).join('')}
+  <div class="abs ui" style="left:90px;top:${OY + 3 * (OH + OG) + 10}px;width:900px;text-align:center;font-size:30px;line-height:1.3;color:${INK}" ${A(rev + .3, o, 0, 'rise')}>${full}</div>
+  ${[3, 2, 1].map((n, i) => `<div class="abs" style="left:${CX + CW - 100}px;top:${CY + 20}px;z-index:8" ${A(s + 1.7 + i * .8, s + 2.45 + i * .8, 0)}><div style="width:170px;height:170px;border-radius:50%;background:${C};border:7px solid ${INK};box-shadow:12px 12px 0 ${SHADOW};display:flex;align-items:center;justify-content:center"><span class="h" style="font-size:104px;color:${DARK}">${n}</span></div></div>`).join('')}`;
+};
+// The ghosts drift right 5 px/s: by the end screen the left one would cross
+// « Dis-le en commentaire » (seen in control, 16/12), so they leave at END.
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[70, 760, 70, -8], [945, 900, 64, 7]])}</div>${head('LE QUIZ TCG', GAME, EPISODE)}
+  <div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(0, S0 - .1, 0, 'fade')}>
+    <div class="abs h" style="left:0;top:520px;width:1080px;text-align:center;font-size:120px">Le quiz<br><span style="color:${C}">Lorcana</span></div>
+    <div class="abs ui" style="left:0;top:810px;width:1080px;text-align:center;font-size:46px;color:${INK}">Lorcana a 4&nbsp;ans&nbsp;: 5&nbsp;questions.</div>
+    ${back(GAME, 330, 950, 190, -10, 2)}${back(GAME, 560, 930, 190, 8, 2)}
+  </div>
+  ${Q.map(quiz).join('')}
+  <div class="abs src" style="left:70px;right:70px;bottom:185px;text-align:center;font-size:23px;color:rgba(255,255,255,.5)" ${A(.3, END, 0, 'fade')}>${SOURCE}</div>
+  <div class="abs h" style="left:0;top:500px;width:1080px;text-align:center;font-size:110px" ${A(END + .1, null, 0, 'rise')}>Ton score<br><span style="color:${C}">sur 5 ?</span></div>
+  <div class="abs ui" style="left:0;top:800px;width:1080px;text-align:center;font-size:44px;color:${VSOFT}" ${A(END + .6, null, 0, 'rise')}>Dis-le en commentaire</div>
+  <div class="abs ui mut" style="left:0;top:880px;width:1080px;text-align:center;font-size:36px" ${A(END + .9, null, 0, 'rise')}>Et range tes cartes Lorcana dans BoostZ.</div>
+  <div ${A(END + 1.3, null, 0, 'fade')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(1100)}</div>
+  ${reelPath('M-20 1830 C160 1780 300 1890 520 1840 S860 1760 1100 1820')}`, END + 4.5);
+</script></body></html>

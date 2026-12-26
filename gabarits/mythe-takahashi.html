@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ mythe ou réalité, Kazuki Takahashi</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Mythe ou réalité" (type 13), Yu-Gi-Oh! edition (wed. 18/08/2027, 18:00, slug mythe-takahashi): « Kazuki
+// Takahashi a dessiné toutes les cartes de Yu-Gi-Oh! ». One claim, copied from mythe-fin-wow.html (13/07/2027).
+// Verdict: myth. He created the manga, its card game and many of its monsters, but the cards are Konami's and
+// carry no illustrator's name; the one set whose artworks he drew himself (and signed) is the Anniversary Pack
+// of 2008.
+// Facts, read on 26/12/2026 (pages saved in donnees/pages/tak-*):
+// - Yugipedia, « Kazuki Takahashi » (tak-ygp-kazuki.json): creator of the Yu-Gi-Oh! manga (1996, Weekly Shōnen
+//   Jump); the card game « Magic & Wizards » (later Duel Monsters) first appears in chapters 9 and 10 and grew
+//   from readers' letters; « Takahashi personally created, among other monsters, "Dark Magician", the
+//   "Elemental HERO" archetype, … "Stardust Dragon" »; born 04/10/1961, died 04/07/2022.
+// - Konami, « In memory of Mr. Kazuki Takahashi », 07/07/2022 (tak-konami.html): « the wonderful "Yu-Gi-Oh!"
+//   universe that he has created ».
+// - Konami employs its own illustrators: YGOrganization, « New Job Openings For Yu-Gi-Oh! In Japan »,
+//   06/02/2020 (tak-ygorg-jobs.html): Konami listed « Illustrator for either the Official Card Game or Duel
+//   Links ». No Yu-Gi-Oh! card prints an illustrator's name (visible on every scan: the bottom line only
+//   carries the copyright, « ©2020 Studio Dice/SHUEISHA, TV TOKYO, KONAMI » on Stardust Dragon L5DD-ENY36).
+// - « Plus de 14 900 cartes »: 14 928 Yu-Gi-Oh! cards in the app's catalogue (CatalogCard, game yugioh, from
+//   YGOPRODeck), counted on 26/12/2026.
+// - Yugipedia, « Anniversary Pack » (tak-ygp-yap1.json) and its English card list (tak-ygp-yap1-list.json):
+//   released 08/12/2008 in English (20/12/2008 in Japan) for the 10th anniversary of the OCG, « reprints of
+//   selected Monster Cards with new artwork drawn by Kazuki Takahashi, as well as one new card,
+//   "Shiba-Warrior Taro", based on Takahashi's own dog »; « Kazuki Takahashi's signature is present in the
+//   lower right hand corner of each card's artwork »; 8 cards in English (YAP1-EN001 to EN008), all Ultra Rare.
+//   Card Trivia: Shiba-Warrior Taro (tak-ygp-taro.json): « This card's artwork was drawn by Kazuki Takahashi.
+//   This card is based on Kazuki Takahashi's dog, Taro. »
+// French names: Magicien Sombre, Dragon Poussière d'Étoile, HÉROS Élémentaires (earlier posts), Taro
+// Guerrier-Shiba (the app's catalogue), Buster Blader et Jinzo unchanged in French.
+// Scans: Yugipedia, English (Dark Magician LOB-EN005, Stardust Dragon L5DD-ENY36, the YAP1-EN cards).
+// No prices: nothing here ages. Not the cards of the Yu-Gi-Oh! posts around it (12/08: the Elemental HEROes
+// binder, so they are only named, not shown; the Blue-Eyes of 16/07 and 26/07 is left out).
+window.PUB = '2027-08-18';
+const G = 'yugioh', GC = GAMES.yugioh[1];
+// Control 26/12/2026: the YGOPRODeck images read « Replica - Not For Use in Sanctioned Tournaments » on the card
+// itself, so real Yugipedia scans replace them (Dark Magician LOB-EN005, Stardust Dragon L5DD-ENY36).
+const IMG = { magicien: 'assets/zm-ygo-dm-lob-en-25th.png', stardust: 'assets/tak-y-stardust.png', taro: 'assets/tak-y-taro.png',
+  buster: 'assets/tak-y-buster.png', jinzo: 'assets/tak-y-jinzo.png' };
+const KON = 'Yu-Gi-Oh!&nbsp;: ©&nbsp;Studio Dice / Shueisha, TV TOKYO, KONAMI.';
+const SCAN = 'Scans&nbsp;: Yugipedia, cartes anglaises. ' + KON;
+const verdict = (real, x, y, r) => `<div class="abs" style="left:${x}px;top:${y}px;padding:14px 30px;background:${real ? DONE : PINK};border:6px solid ${INK};border-radius:28px;box-shadow:12px 12px 0 ${SHADOW};transform:rotate(${r}deg);z-index:6"><div class="h" style="font-size:66px;color:${DARK};white-space:nowrap;letter-spacing:0">${real ? 'RÉALITÉ' : 'MYTHE'}</div></div>`;
+const box = (x, y, w, h, kick, text, fill = GC, r = 1.5) => st(x, y, w, h, `<div style="padding:24px 30px;color:${DARK}"><div class="lab" style="font-size:20px;letter-spacing:3px">${kick}</div><div class="ui" style="font-size:28px;line-height:1.3;margin-top:10px">${text}</div></div>`, { fill, r, z: 3 });
+const YR = 1.457; // Yu-Gi-Oh! card ratio (height / width)
+const ycard = (img, x, y, w, r, z) => card(img, x, y, w, r, z, { h: Math.round(w * YR) });
+const lbl = (x, w, y, t) => `<div class="abs mut" style="left:${x}px;width:${w}px;top:${y}px;font-weight:600;font-size:24px;text-align:center;line-height:1.25">${t}</div>`;
+// A circle on a detail of a card and a loupe showing it big: the card's box, the detail (fractions), the loupe.
+const loupe = (img, cx, cy, cw, fx, fy, z, lx, ly, d) => {
+  const ch = cw * YR, rx = cx + fx * cw, ry = cy + fy * ch, rr = d / (2 * z);
+  return `<svg class="abs" width="1080" height="1350" style="left:0;top:0;z-index:5;overflow:visible"><line x1="${rx + rr * .7}" y1="${ry - rr * .7}" x2="${lx + d * .15}" y2="${ly + d * .85}" stroke="${GC}" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="${rx}" cy="${ry}" r="${rr}" fill="none" stroke="${GC}" stroke-width="9"/></svg>
+    <div class="abs" style="left:${lx}px;top:${ly}px;width:${d}px;height:${d}px;border-radius:50%;overflow:hidden;border:9px solid ${GC};box-shadow:14px 14px 0 ${SHADOW};z-index:6;background:#000">
+      <img src="${img}" style="position:absolute;max-width:none;width:${cw * z}px;height:${ch * z}px;left:${d / 2 - fx * cw * z}px;top:${d / 2 - fy * ch * z}px"></div>`;
+};
+
+carousel([
+  ['1-couverture', `${ghosts([[60, 1010, 60, -6], [960, 1020, 60, 8]])}${track(0, 1170, .3)}${head('MYTHE OU RÉALITÉ ?', G, 'Kazuki Takahashi')}
+    ${ycard(IMG.magicien, 200, 180, 280, -8, 2)}${ycard(IMG.stardust, 600, 180, 280, 8, 2)}
+    ${disc(450, 470, 180, VIOLET, `<div class="h" style="font-size:120px;color:#fff;line-height:1">?</div>`, -8)}
+    <div class="abs h" style="left:70px;top:720px;width:940px;text-align:center;font-size:64px;line-height:1.1">«&nbsp;Kazuki Takahashi<br>a dessiné toutes les cartes<br><span style="color:${GC}">de Yu-Gi-Oh!&nbsp;»</span></div>
+    <div class="abs mut" style="left:0;top:990px;width:1080px;text-align:center;font-weight:600;font-size:36px">Vrai ou faux&nbsp;? La réponse, sources à l’appui.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    ${location.hash === '#tiktok' ? '' : '<div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>'}`],
+  ['2-lidee', `${track(1, 1185, .2)}${head('L’IDÉE', G, 'Mythe ou réalité ?')}
+    <div class="abs h" style="left:70px;top:170px;width:940px;font-size:84px">D’où vient<br>cette idée&nbsp;?</div>
+    ${ycard(IMG.magicien, 90, 410, 360, -4, 2)}
+    <div class="abs ui" style="left:520px;top:410px;width:490px;font-size:31px;line-height:1.38">Yu-Gi-Oh!, c’est d’abord son manga, lancé en 1996. Le jeu de cartes y apparaît dès les chapitres 9 et 10. Et il a créé lui-même des monstres comme le <b>Magicien Sombre</b>, les HÉROS Élémentaires ou le Dragon Poussière d’Étoile.</div>
+    ${box(520, 860, 490, 200, 'ALORS, VRAI&nbsp;?', 'Il a inventé l’univers. Mais a&#8209;t&#8209;il dessiné chaque carte&nbsp;?')}
+    ${src(`Sur la photo&nbsp;: Magicien Sombre (LOB-EN005). Sources&nbsp;: Yugipedia, «&nbsp;Kazuki Takahashi&nbsp;» (son manga, les monstres qu’il a créés), lu le 26/12/2026. ${SCAN}`)}`],
+  ['3-konami', `${track(2, 1178, .1)}${head('LES CARTES', G, 'Mythe ou réalité ?')}
+    <div class="abs h" style="left:70px;top:170px;width:940px;font-size:76px">Les cartes,<br><span style="color:${GC}">c’est Konami.</span></div>
+    ${ycard(IMG.stardust, 90, 400, 330, -2, 2)}
+    ${loupe(IMG.stardust, 90, 400, 330, .665, .935, 2.2, 560, 380, 400)}
+    <div class="abs ui" style="left:520px;top:810px;width:490px;font-size:29px;line-height:1.35">En bas de chaque carte&nbsp;: le copyright, jamais le nom d’un illustrateur. Konami a ses propres illustrateurs&nbsp;: en 2020, il en recrutait un pour son jeu de cartes (ou Duel Links).</div>
+    ${box(90, 968, 380, 180, 'DANS BOOSTZ', 'Plus de 14&nbsp;900 cartes Yu&#8209;Gi&#8209;Oh! au catalogue.', GC, -1.5)}
+    ${src(`Sur la photo&nbsp;: Dragon Poussière d’Étoile (L5DD-ENY36). Sources&nbsp;: YGOrganization, «&nbsp;New Job Openings For Yu-Gi-Oh! In Japan&nbsp;», 06/02/2020&nbsp;; catalogue BoostZ, compté le 26/12/2026. ${SCAN}`)}`],
+  ['4-exception', `${track(3, 1178, .1)}${head('L’EXCEPTION', G, 'Mythe ou réalité ?')}
+    <div class="abs h" style="left:70px;top:170px;width:940px;font-size:76px">En 2008,<br><span style="color:${GC}">huit cartes signées.</span></div>
+    ${ycard(IMG.taro, 90, 400, 330, -2, 2)}
+    ${loupe(IMG.taro, 90, 400, 330, .835, .64, 2.6, 560, 360, 360)}
+    ${ycard(IMG.buster, 560, 770, 190, -4, 2)}${ycard(IMG.jinzo, 790, 770, 190, 4, 2)}
+    <div class="abs ui" style="left:90px;top:900px;width:400px;font-size:27px;line-height:1.32">L’Anniversary Pack, pour les 10&nbsp;ans du jeu&nbsp;: de nouvelles illustrations de sa main, signées en bas à droite. Taro Guerrier-Shiba, c’est son chien, Taro.</div>
+    ${src(`Sur la photo&nbsp;: Taro Guerrier-Shiba (YAP1-EN008), Buster Blader (YAP1-EN006), Jinzo (YAP1-EN007). Source&nbsp;: Yugipedia, «&nbsp;Anniversary Pack&nbsp;» (sorti le 08/12/2008, 8 cartes en anglais) et «&nbsp;Shiba-Warrior Taro&nbsp;», lus le 26/12/2026. ${SCAN}`)}`],
+  ['5-verdict', `${ghosts([[90, 160, 70, -6], [950, 150, 70, 8]])}${track(4, 1225, .3)}${head('LE VERDICT', G, 'Mythe ou réalité ?')}
+    ${verdict(false, 380, 160, -3)}
+    <div class="abs" style="left:90px;top:330px;width:900px;text-align:center;font-weight:600;font-size:36px;line-height:1.36;color:rgba(245,242,251,.88)">Kazuki Takahashi a créé Yu-Gi-Oh!<br>et beaucoup de ses monstres.<br>Mais les cartes sont illustrées pour Konami,<br>sans nom d’artiste. Exception célèbre&nbsp;:<br>l’Anniversary Pack de 2008, signé de sa main.</div>
+    ${st(95, 680, 890, 120, `<div class="ui" style="display:flex;align-items:center;justify-content:center;height:100%;text-align:center;font-size:30px;padding:0 28px;white-space:nowrap;color:${DARK}">Et toi, tu as une carte signée de sa main&nbsp;?</div>`, { fill: GC, r: -2, z: 3 })}
+    ${closing(890, 96)}`],
+]);
+</script></body></html>

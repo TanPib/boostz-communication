@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ classeur le feu</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-08-22';
+// "Le classeur à thème", page Le feu (sun. 22/08/2027, 10:00), copied from the sky page
+// (classeur-ciel-reel.html, 18/07/2027), the latest of the series: same binder, nine real cards in flames
+// from three games, slid in one by one; the sky blue becomes an ember orange, the clouds under the page
+// small flames that flare up as the cards land, the drifting clouds embers rising slowly in the margins.
+// No seasonal icon. No prices.
+// The plan said four games (Pokémon, Magic, One Piece, Dragon Ball). Dragon Ball is left out, as on the beach
+// page (classeur-plage-reel.html): every image of the fiery Masters cards found carries Bandai's « SAMPLE »
+// (dbs-cardgame.com/europe-fr: BT4-005, BT4-042, BT4-043, BT7-005, BT7-111, BT10-153, BT15-114, BT15-154,
+// BT16-050, BT24-082, BT25-114, BT25-118, EB1-44; TCGplayer: BT4-005, BT4-042, BT4-043, BT7-005, BT7-111,
+// EB1-44, BT12-109; checked one by one on 26/12/2026). Pokémon and Magic take the two pockets.
+// None of these nine cards is in another post of the six weeks around 22/08/2027 (grep of PLANNING.md and
+// donnees/calendrier/legendes on 26/12/2026; Ace OP13-002 and Sabo OP13-004 were last in the 18/01 and 13/05
+// posts; the Dark Charizard of the 21/08 misprint Reel is left out, and so is every Charizard).
+// Pokémon (French scans, TCGdex, 600 x 825; names, numbers and rarities from TCGdex's French API,
+// donnees/pages/feu-tcgdex-*.json): Ho-Oh-ex de Luth (Rivalités Destinées 230/182, illustration spéciale
+// rare, Atsushi Furusawa), Pyroli-ex (Évolutions Prismatiques 146/131, illustration spéciale rare, Nurikabe),
+// Lugulabre (Flamme Blanche 103/086, illustration rare, Kuroimori), Simiabraz (Mascarade Crépusculaire 173,
+// illustration rare, Krgc).
+// Magic (French scans, Scryfall, 745 x 1040, donnees/pages/feu-scryfall-*.json): Fureur (Modern Horizons 2,
+// 126, Raoul Vitale), Phénix d'arc (Guildes de Ravnica, 91, Slawomir Maniak), Titan de la fournaise (Magic
+// 2011, 146, Kev Walker).
+// One Piece: Portgas.D.Ace (OP13-002) and Sabo (OP13-004), the two leaders of OP-13, TCGplayer's scans of the
+// English cards (600 x 838), clean (no « SAMPLE »), as in combattant-leaders-op-reel.html.
+// Music: Mixkit n° 766, from 45 s (see MUSIQUES.md).
+const FLAME = '#FF8A3D', EMBER = '#FFC14D', RED = '#F0566B';
+const CARDS = ['feu-pk-hooh-sv10-230.png', 'cbt-op13-002-ace-tcgp.jpg', 'feu-mg-fureur-mh2-126.png',
+  'feu-mg-titan-inferno.png', 'feu-pk-pyroli-sv085-146.png', 'cbt-op13-004-sabo-tcgp.jpg',
+  'feu-pk-lugulabre-sv105w-103.png', 'feu-mg-phenix-grn-91.png', 'feu-pk-simiabraz-sv06-173.png'];
+const T0 = 1.6, STEP = .55, HOLD = T0 + 9 * STEP + .4, END = HOLD + 3.4;
+const W = 236, H = 330, GX = 24, GY = 28, PAD = 36, PW = 3 * W + 2 * GX + 2 * PAD, PH = 3 * H + 2 * GY + 2 * PAD, PX = (1080 - PW) / 2, PY = 506;
+const pos = (i) => [PAD + (i % 3) * (W + GX), PAD + Math.floor(i / 3) * (H + GY)];
+// Sleeves: an empty pocket, the card, a warm glow that creeps in at its corners, then the sleeve's gloss.
+const pockets = CARDS.map((img, i) => { const [x, y] = pos(i); return `
+  <div class="abs" style="left:${x}px;top:${y}px;width:${W}px;height:${H}px;border-radius:14px;background:rgba(255,255,255,.07);border:3px solid rgba(255,255,255,.25)"></div>
+  <div id="c${i}" class="abs" style="left:${x}px;top:${y}px;width:${W}px;height:${H}px;border-radius:12px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.45);opacity:0"><img src="assets/${img}" style="width:100%;height:100%;object-fit:cover;display:block">
+    <div id="fr${i}" style="position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 0 100%,rgba(255,138,61,.4),rgba(255,138,61,0) 30%),radial-gradient(circle at 100% 100%,rgba(255,193,77,.34),rgba(255,193,77,0) 26%)"></div></div>
+  <div class="abs" style="left:${x}px;top:${y}px;width:${W}px;height:${H}px;border-radius:14px;overflow:hidden;pointer-events:none"><div id="sh${i}" style="position:absolute;top:-20%;left:-60%;width:40%;height:140%;background:linear-gradient(90deg,transparent,rgba(255,236,200,.6),transparent);transform:rotate(18deg);opacity:0"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.18),transparent 40%,transparent 70%,rgba(255,255,255,.1))"></div></div>`; }).join('');
+// The page's bottom edge: an ember strip with a dotted line, and under it nine small flames, one per card, that flare up as the cards land.
+const ICL = Array.from({ length: 9 }, (_, i) => [PAD + (i % 3) * (W + GX) + W * (.2 + .3 * Math.floor(i / 3)), 14 + 7 * ((i * 5) % 3), 22 + 6 * (i % 2)]);
+// A small flame: an outer teardrop and an inner one, flat fills edged in INK.
+const flame = (x, y, r, i) => { const s = r * 1.1, c = [FLAME, RED, FLAME][i % 3];
+  return `<g id="ic${i}" style="transform-origin:${x}px ${y + s}px;transform:scale(0)"><path d="M${x} ${y - s * 1.2} C${x + s * .9} ${y - s * .2} ${x + s * .8} ${y + s} ${x} ${y + s} C${x - s * .8} ${y + s} ${x - s * .9} ${y - s * .1} ${x - s * .15} ${y - s * .5} C${x - s * .1} ${y - s * .1} ${x + s * .15} ${y - s * .3} ${x} ${y - s * 1.2} Z" fill="${c}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M${x} ${y - s * .2} C${x + s * .4} ${y + s * .3} ${x + s * .35} ${y + s * .85} ${x} ${y + s * .85} C${x - s * .35} ${y + s * .85} ${x - s * .4} ${y + s * .35} ${x} ${y - s * .2} Z" fill="${EMBER}"/></g>`; };
+const flames = `<svg class="abs" width="${PW}" height="140" viewBox="0 0 ${PW} 140" style="left:0;top:${PH - 14}px;z-index:4;overflow:visible;filter:drop-shadow(6px 6px 0 ${SHADOW})">
+  <rect x="8" y="10" width="${PW - 16}" height="18" rx="9" fill="#7A2A12" stroke="${INK}" stroke-width="4"/><path d="M30 19 H${PW - 30}" fill="none" stroke="${EMBER}" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round"/>
+  ${ICL.map(([x, dy, r], i) => flame(x, 70 + dy * .3, r * .95, i)).join('')}</svg>`;
+// Embers rising slowly in the margins, and a few warm glints. Both stay behind the page.
+const rnd = (i, k) => ((Math.sin(i * 127.1 + k * 311.7) * 43758.5453) % 1 + 1) % 1;
+const EMB = Array.from({ length: 22 }, (_, i) => [i % 2 ? 960 + rnd(i, 1) * 90 : 20 + rnd(i, 1) * 90, rnd(i, 2) * 1920, 8 + rnd(i, 3) * 10, 26 + rnd(i, 4) * 30, .3 + rnd(i, 5) * .4, rnd(i, 6) * 6]);
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px;background:linear-gradient(180deg,#3A1410 0%,#131020 55%,#3A160C 100%)"></div>
+  <div class="abs" style="left:-200px;top:380px;width:1480px;height:1400px;background:radial-gradient(ellipse at 50% 50%,rgba(255,138,61,.16),rgba(255,138,61,0) 60%)"></div>
+  ${EMB.map(([, , s], i) => `<svg id="e${i}" class="abs" width="${s * 2}" height="${s * 2}" viewBox="-10 -10 20 20"><circle r="6" fill="${i % 3 ? EMBER : FLAME}"/><circle r="9" fill="${EMBER}" opacity=".25"/></svg>`).join('')}
+  <div class="abs lab" style="left:0;top:170px;width:1080px;text-align:center;font-size:26px;letter-spacing:6px;color:${FLAME}" ${A(0, END, 0, 'fade')}>LE CLASSEUR À THÈME</div>
+  <div class="abs h" style="left:0;top:250px;width:1080px;text-align:center;font-size:84px;white-space:nowrap" ${A(0, END, 0, 'rise')}>Page <span style="color:${FLAME}">Le feu</span></div>
+  <div class="abs mut" style="left:0;top:398px;width:1080px;text-align:center;font-weight:600;font-size:34px" ${A(.3, END, 0, 'rise')}>9 cartes en flammes, 3 jeux.</div>
+  <div id="page" class="abs" style="left:${PX}px;top:${PY}px;width:${PW}px;height:${PH}px;border-radius:30px;background:linear-gradient(160deg,rgba(255,138,61,.24),rgba(29,23,48,.92) 55%,rgba(240,86,107,.14));border:6px solid ${INK};box-shadow:16px 16px 0 ${SHADOW};z-index:2;transform-origin:50% 0" ${A(.4, END, 0, 'fade')}>${pockets}${flames}</div>
+  <div class="abs src" style="left:60px;right:60px;bottom:84px;text-align:center;font-size:23px;color:rgba(255,255,255,.5)" ${A(.4, END, 0, 'fade')}>Pokémon&nbsp;: TCGdex. Magic&nbsp;: Scryfall. Éditions françaises.<br>One&nbsp;Piece&nbsp;: TCGplayer, cartes anglaises.</div>
+  <div class="abs" style="left:0;top:0;width:1080px;height:1920px;background:rgba(11,8,18,.88);z-index:8" ${A(END, null, 0, 'fade')}></div>
+  <div class="abs h" style="left:0;top:330px;width:1080px;text-align:center;font-size:96px;z-index:9" ${A(END + .2, null, 0, 'rise')}>Laquelle tu glisses<br><span style="color:${FLAME}">dans ton classeur&nbsp;?</span></div>
+  <div class="abs ui" style="left:0;top:610px;width:1080px;text-align:center;font-size:40px;color:${VSOFT};z-index:9" ${A(END + .6, null, 0, 'rise')}>Propose le prochain thème en commentaire</div>
+  <div class="abs mut" style="left:0;top:700px;width:1080px;text-align:center;font-weight:600;font-size:32px;z-index:9" ${A(END + .9, null, 0, 'rise')}>Et toi, plutôt Ho-Oh ou Ace&nbsp;?</div>
+  <div class="abs" style="left:0;top:0;width:1080px;height:1920px;z-index:9" ${A(END + 1.2, null, 0, 'fade')}>${closing(1050)}</div>`, END + 5);
+const base = window.render;
+window.render = (t) => {
+  base(t);
+  EMB.forEach(([x, y, s, v, o, ph], i) => { const e = document.getElementById('e' + i), yy = (((y - t * v) % 1960) + 1960) % 1960 - 20, xx = x + Math.sin(t * .8 + ph) * 10;
+    // The embers rise slowly in the margins; they fade out over the title band and the source line, so no
+    // decoration crosses text.
+    const keep = Math.min(clamp(Math.abs(yy - 310) / 60 - 2.2), clamp(Math.abs(yy - 1770) / 40 - 1.6));
+    const tw = .6 + .4 * Math.sin(t * 2.2 + ph * 3);
+    e.style.cssText = `position:absolute;width:${s * 2}px;height:${s * 2}px;opacity:${(o * keep * tw).toFixed(3)};z-index:0;left:${xx}px;top:${yy}px`; });
+  CARDS.forEach((_, i) => { const at = T0 + i * STEP, p = clamp((t - at) / .4), e = document.getElementById('c' + i);
+    // The card slides down into its sleeve, the sleeve catches the light, a warm glow creeps in and its flame flares.
+    e.style.opacity = clamp(p / .15); e.style.transform = `translateY(${-90 * (1 - out3(p))}px) rotate(${4 * (1 - out3(p)) * (i % 2 ? 1 : -1)}deg)`;
+    const g = clamp((t - at - .35) / .6), sh = document.getElementById('sh' + i);
+    sh.style.opacity = g > 0 && g < 1 ? 1 : 0; sh.style.left = `${-60 + 190 * g}%`;
+    document.getElementById('fr' + i).style.opacity = (out3((t - at - .3) / .9) * (.85 + .15 * Math.sin(t * 2 + i))).toFixed(3);
+    const f = out3((t - at - .2) / .7), flick = 1 + .06 * Math.sin(t * 9 + i * 1.7) * f;
+    document.getElementById('ic' + i).style.transform = `scale(${(f * flick).toFixed(3)}, ${(f * (2 - flick)).toFixed(3)})`; });
+  // A slow push in once the page is full, grown downwards so the title stays clear.
+  const z = out3((t - HOLD) / 3);
+  const pg = document.getElementById('page'); pg.style.transform = `${pg.style.transform} scale(${1 + .03 * z})`;
+};
+window.render(0);
+</script></body></html>

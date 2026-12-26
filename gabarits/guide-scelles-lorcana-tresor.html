@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ guide des scellés Lorcana 2</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Le guide des produits scellés" (type 21), Lorcana, part 2 (mon. 16/08/2027, 10:00, slug
+// guide-scelles-lorcana-tresor). Copied from guide-scelles-yugioh-decks.html (26/07/2027, the latest part 2:
+// products cut out with outils/detoure.py, prices product by product). Part 1 (19/06, produits-scelles.html
+// #lorcana) showed each format once with one line; part 2 goes into the Illumineer's Trove, the gift boxes,
+// the single-player starter decks and the 2-player starter set, with what is inside and what they are worth.
+// Facts, read on 26/12/2026 (pages saved in donnees/pages/lo-*):
+// - Illumineer's Trove, Hyperia City: 8 booster packs of 12 cards, 1 storage box, 6 card dividers, 6 damage-
+//   counter dice, 1 lore counter (Miniature Market listing RVN11090113). The First Chapter's Trove was different: 1 storage box, 2 deck boxes,
+//   8 boosters, 15 damage counters, 1 player's guide (StarCityGames listing, saved as lo-scg-trove-tfc.html).
+// - Gift boxes: Elsa (Fabled, 2025): « 5 boosters de différents sets », 1 promo card « Glimmer foil » Elsa –
+//   Le Cinquième Esprit, 1 storage box (up to 250 cards), 3 punch-out dividers (disneylorcana.com/fr,
+//   « Coffret Cadeau Elsa »). The First Chapter Gift Set (2023): 4 boosters, 2 oversized foil cards and 2 playable foil cards
+//   (Mulan – Imperial Soldier, Hades – King of Olympus: named on ravensburger.us, not in the saved SCG listing),
+//   34 game tokens (StarCityGames listing, lo-scg-gift-tfc.html).
+// - Single-player starter deck: a ready-to-play 60-card deck in two inks with a bonus booster pack (the
+//   Fabled box reads « Single-player deck », « includes bonus booster pack »; part 1 quoted play-in.com:
+//   60 cards, 2 inks, 2 foils and 1 booster).
+// - 2-Player Starter Set (« Coffret Démarrage 2 Joueurs » on disneylorcana.com/fr), Wilds Unknown (« Contrées
+//   Inconnues », 2026): its box reads « Everything 2 players need to play », « 2 player decks + 2 deck cases +
+//   2 lore counters », « 4 special foil cards inside »; Zatu's « Disney Lorcana Set 12 Product Line Overview »:
+//   a completely new product, first in this set, two ready-made 60-card decks, no booster pack unlike the
+//   single-player starter decks. Hyperia City has one too (Baymax and Madam Mim on its box).
+// - French set names: disneylorcana.com/fr menu (Hyperia City, Invasion épineuse!, Contrées Inconnues,
+//   Givresort, Fabuleux), play-in.com (Le Règne de Jafar, chapitre 8), earlier posts (Lueurs dans les
+//   Profondeurs, Les Terres d'Encres).
+// - Prices: the app's own sealed prices (SealedProduct, marketPriceEur, TCGplayer market price of the
+//   English edition via tcgcsv, converted by the app), all updated on 25/12/2026, read on 26/12/2026
+//   (catalogue table only). The French rows of these products carry the same English price, so every
+//   price says « édition anglaise ». To check again on 15/08/2027 (rafraichir in the captions JSON).
+// Photos: TCGplayer, 1000 px, Image workflow, 26/12/2026, cut out with outils/detoure.py (--tol 18 for the
+// Fabled deck).
+window.PUB = '2027-08-16';
+// #tiktok renders the cover without « Swipe → » for the TikTok slideshow (a video, nothing to swipe).
+const TIKTOK = location.hash === '#tiktok';
+const LC = GAMES.lorcana[1];
+const SUB = 'Les produits scellés';
+const cut = (img) => `assets/${img}-detoure.png`;
+const shot = (img, x, y, w, h, r, z = 1) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;z-index:${z};display:flex;align-items:center;justify-content:center">
+  <div style="position:relative;display:flex;transform:rotate(${r}deg)">
+    <div class="abs" style="left:-22%;top:-16%;right:-22%;bottom:-16%;background:radial-gradient(closest-side,${LC}66,${LC}22 60%,transparent);filter:blur(8px)"></div>
+    <img src="${cut(img)}" style="position:relative;display:block;max-width:${w}px;max-height:${h}px;filter:drop-shadow(14px 16px 0 rgba(5,4,10,.85)) drop-shadow(0 26px 34px rgba(0,0,0,.55))"></div></div>`;
+const DAY_FR = '25/12/2026';
+const SRC_PRICE = `Prix&nbsp;: cote de l’appli BoostZ (prix de marché TCGplayer, édition anglaise, en euros), mise à jour le ${DAY_FR}.`;
+const SRC_END = 'Photos&nbsp;: TCGplayer. Disney Lorcana&nbsp;: ©&nbsp;Disney, édité par Ravensburger.';
+const sticker = (v, label, x = 250, w = 580, r = 1.5, y = 1098) => st(x, y, w, 100, `<div style="height:100%;display:flex;align-items:center;justify-content:center;gap:16px;color:${DARK}"><span class="h" style="font-size:54px;white-space:nowrap">${eur(v)}</span><span class="ui" style="font-size:24px;line-height:1.15">${label},<br>édition anglaise</span></div>`, { fill: LC, r, z: 4 });
+const fact = (big, label, top) => `<div style="margin-top:${top}px"><span class="h" style="font-size:64px;color:${LC}">${big}</span><span class="ui" style="font-size:32px;margin-left:14px">${label}</span></div>`;
+const line = (n, label, top = 14, size = 31) => `<div style="margin-top:${top}px;font-size:${size}px;display:flex;line-height:1.2"><span class="h" style="color:${LC};flex:0 0 56px">${n}</span><span>${label}</span></div>`;
+// A price table: [name, detail, EUR], the highlighted row in the game colour.
+const rows = (list, hi, h = 96) => list.map(([n, d, v], i) => `<div style="display:flex;align-items:center;height:${h}px;border-top:${i ? '2px solid rgba(255,255,255,.1)' : 'none'}">
+  <div style="flex:1"><div class="ui" style="font-size:31px;line-height:1.15">${n}</div><div class="mut" style="font-weight:600;font-size:23px;margin-top:3px">${d}</div></div>
+  <span class="h" style="width:230px;text-align:right;font-size:44px;color:${hi.includes(i) ? LC : '#F5F2FB'}">${eur(v)}</span></div>`).join('');
+// The Troves, chapter by chapter (app prices of 25/12/2026, English editions), from the dearest down.
+const TROVES = [
+  ['Premier Chapitre', 'sorti en 2023', 392.65], ['Fabuleux', 'sorti en 2025', 264.12],
+  ['Lueurs dans les Profondeurs', 'sorti en 2025', 98.41], ['Contrées Inconnues', 'sorti en 2026', 93.34],
+  ['Hyperia City', 'sorti en 2026', 57.32], ['Le Règne de Jafar', 'sorti en 2025', 50.07],
+];
+// The gift boxes (same record).
+const GIFTS = [
+  ['Gift Set du Premier Chapitre', 'Mulan et Hades · 2023', 87.48], ['Coffret Elsa', 'Fabuleux · 2025', 43.53],
+  ['Coffret La Bête', 'Hyperia City · 2026', 34.68], ['Coffret Picsou', 'Givresort · 2026', 26.29],
+];
+carousel([
+  ['1-couverture', `${ghosts([[60, 1000, 80, -6], [940, 990, 70, 8]])}${track(0, 1180, .4)}${head('LE GUIDE · PARTIE 2', 'lorcana', SUB)}
+    ${shot('lst-gift-elsa', 70, 200, 260, 450, -6, 3)}${shot('lst-trove-hyperia', 320, 240, 440, 420, 1, 4)}${shot('lst-deck-fabled-er', 760, 200, 250, 450, 6, 3)}
+    <div class="abs h" style="left:0;top:690px;width:1080px;text-align:center;font-size:92px">Trésor, coffret<br><span style="color:${LC}">ou deck&nbsp;?</span></div>
+    <div class="abs mut" style="left:0;top:950px;width:1080px;text-align:center;font-weight:600;font-size:36px">Ce qu’il y a dedans,<br>et ce que ça vaut aujourd’hui.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    ${TIKTOK ? '' : '<div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>'}`],
+  ['2-tresor', `${track(1, 335, .1)}${head('LE TRÉSOR DES ILLUMINEURS', 'lorcana', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:92px;white-space:nowrap">La grosse boîte</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${LC}">Illumineer’s Trove · ici celui d’Hyperia City</div>
+    ${shot('lst-trove-hyperia', 40, 350, 470, 560, -3)}
+    <div class="abs ui" style="left:540px;top:370px;width:490px">
+      ${fact('8', 'boosters de 12 cartes', 0)}
+      <div class="mut" style="font-weight:600;font-size:27px;margin-top:22px">et pour ranger et jouer&nbsp;:</div>
+      ${line(1, 'boîte de rangement', 16)}${line(6, 'intercalaires')}${line(6, 'dés de dégâts')}${line(1, 'compteur de lore')}</div>
+    ${sticker(57.32, 'le Trésor d’Hyperia City')}
+    ${src(`Contenu&nbsp;: fiche du Trésor d’Hyperia City chez Miniature Market. ${SRC_PRICE} ${SRC_END}`)}`],
+  ['3-tresors', `${track(2, 1188, .03)}${head('UN TRÉSOR PAR CHAPITRE', 'lorcana', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:88px;white-space:nowrap">Pas tous au même prix</div>
+    <div class="abs ui" style="left:72px;top:256px;font-size:32px;color:${LC}">Six Trésors, éditions anglaises</div>
+    <div class="abs" style="left:70px;top:330px;width:940px">${rows(TROVES, [0])}</div>
+    ${shot('lst-trove-tfc', 790, 905, 220, 210, 5, 2)}
+    <div class="abs ui" style="left:70px;width:690px;top:930px;font-size:30px;line-height:1.3">Celui du Premier Chapitre vaut <span style="color:${LC}">près de 8&nbsp;fois</span> celui du Règne de Jafar. Et il était différent&nbsp;: avec ses 8&nbsp;boosters, 2&nbsp;boîtes de deck, 15&nbsp;marqueurs de dégâts et un guide du joueur.</div>
+    ${src(`Contenu du Trésor du Premier Chapitre&nbsp;: fiche StarCityGames. Années&nbsp;: sorties des éditions anglaises (TCGplayer). ${SRC_PRICE} ${SRC_END}`)}`],
+  ['4-coffret', `${track(3, 335, .1)}${head('LE COFFRET CADEAU', 'lorcana', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:92px;white-space:nowrap">Le coffret cadeau</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${LC}">Gift box · ici le Coffret Cadeau Elsa (Fabuleux)</div>
+    ${shot('lst-gift-elsa', 60, 340, 340, 460, -3)}
+    <div class="abs ui" style="left:450px;top:350px;width:580px">
+      ${fact('5', 'boosters de 12 cartes', 0)}
+      ${line(1, 'carte promo brillante&nbsp;: Elsa, Le Cinquième Esprit', 22)}${line(1, 'boîte de rangement (250 cartes)')}${line(3, 'séparateurs')}</div>
+    <div class="abs ui" style="left:450px;top:650px;width:560px;font-size:28px;line-height:1.3">Chaque coffret a son personnage et sa carte promo.</div>
+    <div class="abs" style="left:70px;top:830px;width:940px">${rows(GIFTS, [0], 80)}</div>
+    ${src(`Contenu&nbsp;: disneylorcana.com («&nbsp;Coffret Cadeau Elsa&nbsp;», 5 boosters de plusieurs chapitres) et StarCityGames et Ravensburger (Gift Set du Premier Chapitre&nbsp;: 4 boosters, Mulan et Hades en cartes géantes et en cartes jouables brillantes). ${SRC_PRICE} ${SRC_END}`)}`],
+  ['5-deck', `${track(4, 335, .1)}${head('LE DECK DE DÉMARRAGE', 'lorcana', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:92px;white-space:nowrap">Prêt à jouer</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${LC}">Starter deck · un deck pour un joueur</div>
+    ${shot('lst-deck-inklands-rs', 60, 340, 280, 470, -4, 2)}${shot('lst-deck-fabled-er', 360, 340, 280, 470, 4, 2)}
+    <div class="abs ui" style="left:680px;top:360px;width:340px">
+      ${fact('60', 'cartes', 0)}
+      ${line(2, 'encres', 18)}${line(1, 'booster en bonus')}</div>
+    <div class="abs" style="left:60px;top:840px;width:280px;text-align:center"><div class="h" style="font-size:52px">${eur(6.15)}</div><div class="ui mut" style="font-size:23px;line-height:1.25;margin-top:6px">Les Terres d’Encres<br>Rubis et Saphir</div></div>
+    <div class="abs" style="left:360px;top:840px;width:280px;text-align:center"><div class="h" style="font-size:52px;color:${LC}">${eur(53.37)}</div><div class="ui mut" style="font-size:23px;line-height:1.25;margin-top:6px">Fabuleux<br>Émeraude et Rubis</div></div>
+    <div class="abs ui" style="left:680px;top:640px;width:340px;font-size:29px;line-height:1.3">Même format, et pourtant <span style="color:${LC}">plus de 8&nbsp;fois</span> le prix d’un deck à l’autre.</div>
+    ${src(`Contenu&nbsp;: la boîte du deck Fabuleux («&nbsp;Single-player deck&nbsp;», «&nbsp;includes bonus booster pack&nbsp;»), play-in.com. Les deux extrêmes des decks à un joueur cotés dans l’appli. ${SRC_PRICE} ${SRC_END}`)}`],
+  ['6-deux-joueurs', `${track(5, 335, .1)}${head('LE COFFRET 2 JOUEURS', 'lorcana', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:92px;white-space:nowrap">À deux, d’un coup</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${LC}">Coffret Démarrage 2 Joueurs · depuis Contrées Inconnues</div>
+    ${shot('lst-2p-wilds', 40, 350, 520, 500, -3, 2)}
+    <div class="abs ui" style="left:590px;top:370px;width:440px">
+      ${fact('2', 'decks de 60 cartes', 0)}
+      ${line(2, 'boîtes de deck', 22)}${line(2, 'compteurs de lore')}${line(4, 'cartes brillantes')}</div>
+    <div class="abs ui" style="left:590px;top:760px;width:430px;font-size:28px;line-height:1.3">Pas de booster dedans, mais tout en double. Celui d’Hyperia City&nbsp;: <span style="color:${LC}">${eur(14.83)}</span>.</div>
+    ${sticker(18.60, 'le coffret Contrées Inconnues', 220, 640, 1.5, 1010)}
+    ${src(`Contenu&nbsp;: la boîte du coffret Contrées Inconnues (Wilds Unknown, 2026) et Zatu, «&nbsp;Disney Lorcana Set 12 Product Line Overview&nbsp;» (nouveau produit, sans booster). Nom français&nbsp;: disneylorcana.com. ${SRC_PRICE} ${SRC_END}`)}`],
+  ['7-boostz', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [110, 1050, 70, 4], [920, 1040, 80, -6]])}${track(6, 1200, .6)}${head('SUR BOOSTZ', 'lorcana', 'Le guide des produits scellés')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:92px">Tes scellés Lorcana<br><span style="color:${LC}">ont une cote aussi.</span></div>
+    ${back('lorcana', 330, 470, 180, -8, 2)}${back('lorcana', 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>

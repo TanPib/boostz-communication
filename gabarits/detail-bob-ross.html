@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ détail caché, les terrains de Bob Ross</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-08-23';
+// "Le détail caché" episode 12 (type 31), Magic, mon. 23/08/2027 10:00 (slug detail-bob-ross), copied from
+// detail-raids-wow.html (episode 11, 07/08/2027). Subject: the « happy little trees » of the Bob Ross Secret Lair
+// lands (Happy Little Gathering, Secretversary Superdrop, 30/11 to 14/12/2020).
+// Facts, read on 26/12/2026 (pages saved in donnees/pages/br-*):
+//  - Wizards, Secret Lair product page « Happy Little Gathering » (br-secretlair.html) and the Superdrop
+//    announcement of 26/11/2020 (br-wizards.html): ten different basic lands, two of each type, « each one with
+//    a unique piece of art by Bob Ross »; the MTG Arena code gives five of them, « SLD cards numbered 100, 103,
+//    104, 107, and 109 »; €34.99 non-foil, €44.99 foil.
+//  - Hipsters of the Coast, « New Secret Lair Features Bob Ross Paintings on 10 Lands », David McCoy, 24/11/2020
+//    (br-hipsters.html): The Joy of Painting aired on PBS from 1983 to 1994; phrases like « a happy little
+//    mountain » or « happy little trees », « that the Happy Little Gathering drop's name references »; Wizards'
+//    Senior Creative Art Director Tom Jenkot (to Vice's Motherboard; the Vice article by Matthew Gault,
+//    24/11/2020, is saved as br-vice.html): « I thought swamp was going to be the
+//    hardest, but it turned out to be plains… I did have to cheat a little with one of the plains by zooming in
+//    on the painting »; « While Evolving Wilds was originally announced as a part of this drop, it is not
+//    included in the official contents ».
+//  - Scryfall (br-scryfall.json, search artist:"Bob Ross"): SLD 100-109 (the ten lands, artist Bob Ross) and
+//    SLD 538 Evolving Wilds, promo type « sldbonus » (a Secret Lair bonus card), flavour text « "We don't make
+//    mistakes, just happy little accidents." —Bob Ross ».
+//  - Visible on the scans: the log cabin by the lake on Mountain 106, the fir trees on Mountain 107, the
+//    collector number 109 on the Forest, the flavour text on Evolving Wilds.
+// French names: Plaine, Montagne, Forêt; Evolving Wilds = « Étendues sauvages en évolution » (the app's
+// catalogue). The Secret Lair cards are printed in English only.
+// Scans: Scryfall (745 x 1040, high-res scans). No prices (the app's catalogue has no Secret Lair card).
+const C = GAMES.magic[1];
+const T = (n) => `assets/dbr-sld-${n}.png`, R = 745 / 1040;
+// [id, image, x and y of the detail (fractions of the card), zoom, name, set, text, source]
+const DETAILS = [
+  ['cabane', T(106), .17, .43, 3.4, 'Montagne', 'Secret Lair · n°&nbsp;106',
+    'Au bord du lac, sous les arbres&nbsp;: <b>une petite cabane en bois</b>. Un vrai tableau de Bob Ross, l’homme de l’émission The Joy of Painting (1983-1994).', 'The Joy of Painting, diffusée sur PBS de 1983 à 1994&nbsp;: Hipsters of the Coast, 24/11/2020.'],
+  ['arbres', T(107), .52, .31, 2.6, 'Montagne', 'Secret Lair · n°&nbsp;107',
+    'Les sapins au bord de l’eau&nbsp;: les «&nbsp;<b>happy little trees</b>&nbsp;», ses petits arbres heureux. L’expression a donné son nom au drop&nbsp;: Happy Little Gathering.', 'L’expression et le nom du drop&nbsp;: Hipsters of the Coast, 24/11/2020.'],
+];
+const N = 5, CW = 470, D = 440;
+const loupe = (img, fx, fy, z, x, y, d, cw = CW) => `<div class="abs" style="left:${x}px;top:${y}px;width:${d}px;height:${d}px;border-radius:50%;overflow:hidden;border:9px solid ${C};box-shadow:14px 14px 0 ${SHADOW};z-index:5;background:#000">
+      <img src="${img}" style="position:absolute;max-width:none;width:${cw * z * d / D}px;height:${cw / R * z * d / D}px;left:${d / 2 - fx * cw * z * d / D}px;top:${d / 2 - fy * (cw / R) * z * d / D}px"></div>`;
+const SRC = 'Image&nbsp;: scan Scryfall, carte anglaise. Les cercles et les loupes sont les nôtres. Magic&nbsp;: ©&nbsp;Wizards of the Coast&nbsp;; tableaux de Bob Ross, ©&nbsp;Bob Ross Inc.';
+// z is the loupe's magnification of the card as drawn; cw and cy let a slide draw its card smaller or higher.
+const slide = ([id, img, fx, fy, z, name, set, txt, source], k, cw = CW, cy = 250) => {
+  const CH = cw / R, cx = 80, rx = cx + fx * cw, ry = cy + fy * CH, rr = D / (2 * z);
+  const ix = 580, iy = 270;
+  return [`${k + 2}-${id}`, `${head(`LE DÉTAIL CACHÉ · ${k + 1}/${N}`, 'magic')}
+    ${card(img, cx, cy, cw, 0, 2, { h: CH })}
+    <svg class="abs" width="1080" height="1350" style="left:0;top:0;z-index:4;overflow:visible"><line x1="${rx + rr * .7}" y1="${ry - rr * .7}" x2="${ix + D * .15}" y2="${iy + D * .85}" stroke="${C}" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="${rx}" cy="${ry}" r="${rr}" fill="none" stroke="${C}" stroke-width="9"/></svg>
+    ${loupe(img, fx, fy, z, ix, iy, D, cw)}
+    <div class="abs" style="left:600px;top:735px;width:420px">
+      <div class="h" style="font-size:44px;line-height:1.05">${name}</div><div class="ui mut" style="font-size:27px;margin-top:8px;line-height:1.25">${set}</div></div>
+    ${st(70, 945, 940, 250, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 44px;font-size:32px;line-height:1.28;font-weight:600;color:${DARK}"><span>${txt}</span></div>`, { fill: C, r: -1, z: 6 })}
+    ${src(`${source} ${SRC}`)}`];
+};
+const CR = 430, CZ = 2.6, c0 = [0, T(107), .52, .31];
+carousel([
+  ['1-couverture', `${ghosts([[90, 300, 80, -6], [930, 280, 80, 8]])}${track(0, 1215, .15)}${head('LE DÉTAIL CACHÉ', 'magic')}
+    <div class="abs h" style="left:0;top:180px;width:1080px;text-align:center;font-size:104px">Tu l’avais<br><span style="color:${C}">déjà vu&nbsp;?</span></div>
+    <div class="abs ui mut" style="left:0;top:425px;width:1080px;text-align:center;font-size:34px;font-weight:600">Les «&nbsp;petits arbres heureux&nbsp;» des terrains de Bob&nbsp;Ross</div>
+    ${card(c0[1], 150, 520, CR, -3, 2, { h: CR / R })}
+    <div class="abs" style="left:560px;top:640px;width:400px;height:400px;border-radius:50%;overflow:hidden;border:9px solid ${C};box-shadow:14px 14px 0 ${SHADOW};z-index:5;background:#000">
+      <img src="${c0[1]}" style="position:absolute;max-width:none;width:${CR * CZ}px;left:${200 - c0[2] * CR * CZ}px;top:${200 - c0[3] * (CR / R) * CZ}px"></div>
+    <div class="abs" style="left:70px;top:1250px">${wordmark(46)}</div>${location.hash === '#tiktok' ? '' : '<div class="abs ui mut" style="right:70px;top:1258px;font-size:30px">Swipe →</div>'}`],
+  ...DETAILS.map((d, i) => slide(d, i)),
+  ['4-plaines', `${head(`LE DÉTAIL CACHÉ · 3/${N}`, 'magic')}
+    ${card(T(100), 80, 190, 420, -3, 2, { h: 420 / R })}${card(T(101), 580, 190, 420, 3, 2, { h: 420 / R })}
+    ${disc(450, 420, 180, VIOLET, `<div class="h" style="font-size:120px;color:#fff;line-height:1">?</div>`, -8)}
+    <div class="abs" style="left:80px;top:810px;width:920px;text-align:center"><div class="h" style="font-size:44px;line-height:1.05">Deux Plaines</div><div class="ui mut" style="font-size:27px;margin-top:8px">Secret Lair · n°&nbsp;100 et n°&nbsp;101</div></div>
+    ${st(70, 945, 940, 250, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 44px;font-size:31px;line-height:1.28;font-weight:600;color:${DARK}"><span>L’une des deux n’est qu’<b>un zoom dans un tableau</b>. «&nbsp;J’ai dû tricher un peu sur l’une des Plaines&nbsp;», a raconté le directeur artistique de Wizards. Laquelle, d’après toi&nbsp;?</span></div>`, { fill: C, r: -1, z: 6 })}
+    ${src(`Tom Jenkot, directeur artistique de Wizards, à Motherboard (Vice, Matthew Gault, 24/11/2020)&nbsp;: «&nbsp;I did have to cheat a little with one of the plains by zooming in on the painting&nbsp;». Il ne dit pas laquelle. ${SRC}`)}`],
+  slide(['arena', T(109), .075, .948, 3.6, 'Forêt', 'Secret Lair · n°&nbsp;109',
+    'Le numéro en bas à gauche compte&nbsp;: sur MTG Arena, le code n’offrait que <b>5 des 10 terrains</b>, les n°&nbsp;100, 103, 104, 107 et 109.', 'Les cinq terrains du code MTG Arena&nbsp;: page du drop sur la boutique Secret Lair et annonce de Wizards du 26/11/2020.'], 3),
+  slide(['accidents', T(538), .47, .835, 1.2, 'Étendues sauvages en évolution', 'Secret Lair · n°&nbsp;538',
+    '«&nbsp;On ne fait pas d’erreurs, juste de <b>joyeux petits accidents</b>.&nbsp;» Sa phrase est sur la carte. Annoncée avec le drop, elle n’était finalement pas dans son contenu officiel&nbsp;: c’est une carte bonus.', 'Citation imprimée sur la carte (traduite par nos soins). Absente du contenu officiel&nbsp;: Hipsters of the Coast, 24/11/2020&nbsp;; carte bonus de Secret Lair d’après Scryfall.'], 4, 430, 200),
+  [`7-fin`, `${ghosts([[110, 600, 80, -6], [900, 610, 90, 8]])}${track(6, 1200, .6)}${head('LE DÉTAIL CACHÉ', 'magic')}
+    <div class="abs h" style="left:0;top:220px;width:1080px;text-align:center;font-size:92px">Tu connais un autre<br><span style="color:${C}">détail caché&nbsp;?</span></div>
+    <div class="abs ui mut" style="left:0;top:470px;width:1080px;text-align:center;font-size:38px;line-height:1.3">Dis-le en commentaire,<br>on le met dans le prochain&nbsp;👇</div>
+    ${closing(800)}`],
+]);
+</script></body></html>

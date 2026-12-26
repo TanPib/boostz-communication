@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ choisis ton camp et ton affinité</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Choisis ton combattant", Star Wars Unlimited edition (wed. 21/07/2027, 18:00): your side and your
+// affinity. Copied from combattant-dieux-egyptiens-reel.html (02/08/2027, the last one produced: the
+// preview, the roster with the P1 cursor, a beat on all the fighters, the question, the end).
+// The plan said « aspect », the English word: the French game says « affinité » (Compendium des règles
+// FR v6.0, cdn.starwarsunlimited.com, saved as donnees/pages/cas-swu-regles-fr.pdf, 1.5.6: « Les six
+// affinités sont les suivantes : Vigilance, Commandement, Agressivité, Ruse, Infâmie et Héroïsme », with
+// the circumflex, as in the French tournament regulations cas-swu-tournoi-fr.pdf and the app's catalogue).
+// The same Compendium: the leader and the base give the affinity icons of the deck; for each missing
+// icon, a card costs 2 more resources (« pénalité d'affinité »).
+// The leaders: one for each pair of a side and one of the four other affinities, all from the same set,
+// Mondes Natals (Homeworlds, HMW, out on 09/10/2026), standard leader side, the publisher's French images
+// (cdn.starwarsunlimited.com, 1000 x 716, the URLs of the app's catalogue, Image workflow on 26/12/2026);
+// names and affinities from the app's catalogue (the publisher's French data) and printed on the cards;
+// swu-db.com's records saved as donnees/pages/cas-swudb-hmw-0NN.json:
+//   Vigilance: Jar Jar Binks, Général Bombad (HMW 005, Héroïsme) / Grand Moff Tarkin, Tyran de la
+//   Bordure Extérieure (HMW 004, Infâmie); Commandement: Chewbacca, Rebelle Obstiné (009) / Général
+//   Grievous, Seigneur de Guerre Séparatiste (008); Agressivité: Wicket, Rares Sont les Batailles Plus
+//   Grandes à Mener (014) / Poggle le Bref, Que l'Exécution Commence (012); Ruse: Osha, Hantée par son
+//   Passé (017) / Bossk, Chasseur Cruel (015).
+// What each affinity gathers: Card Gamer, « All Aspects In Star Wars Unlimited Explained » (Jason Brown,
+// 01/03/2024, saved as donnees/pages/cas-cardgamer-aspects.html): Vigilance, guard units with strong HP
+// that stop attacks; Command, big ships, elite soldiers, military leaders and support; Aggression, fighters
+// and cards that deal damage; Cunning, spies and rogues, control and manipulation of the opponent's units.
+// The official articles (starwarsunlimited.com) answer 403 to the Page workflow.
+// No card of these eight in another post within six weeks (grep of PLANNING.md and the captions,
+// 26/12/2026: Grievous on 07/07 is only the name of a TWI starter box; Chewbacca HMW 009 was in the
+// 31/12/2026 quiz hook; Bossk's double page is on 24/10/2027). The 17/08 « Choisis ton sabre laser » uses
+// other cards (Icons 2027 Jedi and Sith).
+// No price: the type shows no cote. Music: see MUSIQUES.md and the captions JSON.
+window.PUB = '2027-07-21';
+const C = GAMES.starwarsunlimited[1];
+const HERO = '#F1ECDD', VILLAIN = '#2B2238';
+// [affinity, colour, what it gathers, [hero image, name], [villain image, name]]
+const ASPECTS = [
+  ['Vigilance', '#4FA3F0', 'Tenir et protéger&nbsp;: des unités solides qui encaissent les attaques.', ['cas-jarjar-hmw-005-fr.png', 'Jar Jar Binks'], ['cas-tarkin-hmw-004-fr.png', 'Grand Moff Tarkin']],
+  ['Commandement', '#4CC26E', 'Mener l’armée&nbsp;: chefs, soldats d’élite et gros vaisseaux.', ['cas-chewbacca-hmw-009-fr.png', 'Chewbacca'], ['cas-grievous-hmw-008-fr.png', 'Général Grievous']],
+  ['Agressivité', '#EF5A52', 'Frapper fort et vite&nbsp;: des combattants et des dégâts directs.', ['cas-wicket-hmw-014-fr.png', 'Wicket'], ['cas-poggle-hmw-012-fr.png', 'Poggle le Bref']],
+  ['Ruse', '#F2C14E', 'Espions et filous&nbsp;: contrôler les unités de l’adversaire.', ['cas-osha-hmw-017-fr.png', 'Osha'], ['cas-bossk-hmw-015-fr.png', 'Bossk']],
+];
+const S0 = 1.4, CAMP = 4.2, A0 = S0 + CAMP, D = 3.6, ALL = A0 + ASPECTS.length * D + .1, ASK = ALL + 4.2, OUT = ASK + 3.4;
+const RATIO = 716 / 1000;
+const lcard = (img, x, y, w, r, z, attrs) => card(`assets/${img}`, x, y, w, r, z, { h: Math.round(w * RATIO), attrs });
+const dot = (c, d) => `<span style="display:inline-block;flex:none;width:${d}px;height:${d}px;border-radius:50%;background:${c};border:5px solid ${INK};box-shadow:6px 6px 0 ${SHADOW}"></span>`;
+const side = (name, fill) => `<span class="lab" style="font-size:22px;letter-spacing:4px;color:${fill === HERO ? HERO : '#B9B0CC'}">${name}</span>`;
+
+// The side first: the two alignment affinities and the rule that makes the choice matter.
+const camp = `<div class="abs lab" style="left:70px;top:430px;font-size:28px;letter-spacing:7px;color:${C}" ${A(S0, A0 - .4, 0, 'fade')}>D’ABORD, TON CAMP</div>
+  ${st(70, 500, 445, 210, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:70px;color:${DARK}">Héroïsme</div>`, { fill: HERO, r: -2, z: 4, attrs: A(S0 + .1, A0 - .4, -2) })}
+  ${st(565, 500, 445, 210, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:70px;color:${INK}">Infâmie</div>`, { fill: VILLAIN, r: 2, z: 4, attrs: A(S0 + .3, A0 - .4, 2) })}
+  <div class="abs h" style="left:70px;top:790px;width:940px;font-size:58px;line-height:1.12" ${A(S0 + .7, A0 - .4, 0, 'rise')}>Le bien <span style="color:${HERO}">ou</span> le mal.</div>
+  <div class="abs ui" style="left:70px;top:900px;width:940px;font-size:36px;line-height:1.3;color:rgba(245,242,251,.9)" ${A(S0 + 1.1, A0 - .4, 0, 'rise')}>Une carte d’une affinité que ton leader et ta base n’ont pas coûte <span style="color:${C}">2&nbsp;ressources de plus</span> par icône qui&nbsp;manque.</div>`;
+
+// Each affinity: its name in its colour, what it gathers, its hero leader and its villain leader.
+const CW = 450, CH = Math.round(CW * RATIO), CY = 660;
+const preview = ([name, col, idea, [hi, hn], [vi, vn]], k) => {
+  const s = A0 + k * D, o = s + D - .4;
+  return `<div class="abs" style="left:70px;top:420px;width:940px;display:flex;align-items:center;gap:24px" ${A(s, o, 0, 'rise')}>${dot(col, 64)}<span class="h" style="font-size:92px;color:${col}">${name}</span></div>
+  <div class="abs ui" style="left:70px;top:548px;width:940px;font-size:34px;line-height:1.25" ${A(s + .15, o, 0, 'rise')}>${idea}</div>
+  ${lcard(hi, 70, CY, CW, -2, 3, A(s + .3, o, -2))}${lcard(vi, 560, CY, CW, 2, 3, A(s + .45, o, 2))}
+  <div class="abs" style="left:70px;top:${CY + CH + 34}px;width:${CW}px;text-align:center" ${A(s + .5, o, 0, 'rise')}>${side('HÉROÏSME', HERO)}<div class="ui" style="font-size:32px;margin-top:4px">${hn}</div></div>
+  <div class="abs" style="left:560px;top:${CY + CH + 34}px;width:${CW}px;text-align:center" ${A(s + .6, o, 0, 'rise')}>${side('INFÂMIE', VILLAIN)}<div class="ui" style="font-size:32px;margin-top:4px">${vn}</div></div>`;
+};
+// The roster: the four affinities as discs, with the P1 cursor; it leaves before the grid.
+const RD = 150, RG = (940 - 4 * RD) / 3, RY = 1210, RX = (i) => 70 + i * (RD + RG);
+const roster = ASPECTS.map(([name, col], i) => `<div class="abs" style="left:${RX(i)}px;top:${RY}px;width:${RD}px;height:${RD}px;border-radius:50%;background:${col};border:7px solid ${INK};box-shadow:10px 10px 0 ${SHADOW};z-index:2" ${A(.5 + i * .08, ALL - .1, 0)}></div>
+  <div class="abs ui" style="left:${RX(i) - 40}px;top:${RY + RD + 22}px;width:${RD + 80}px;text-align:center;font-size:27px;white-space:nowrap" ${A(.6 + i * .08, ALL - .1, 0, 'rise')}>${name}</div>`).join('');
+const cursor = ASPECTS.map((_, k) => `<div class="abs" style="left:${RX(k) - 20}px;top:${RY - 20}px;width:${RD + 40}px;height:${RD + 40}px;border:9px solid ${C};border-radius:50%;z-index:1" ${A(A0 + k * D, A0 + (k + 1) * D - .05, 0, 'fade')}>
+  <div class="ui" style="position:absolute;left:-22px;top:-30px;background:${VIOLET};color:#fff;border:5px solid ${INK};border-radius:16px;padding:2px 14px;font-size:28px;box-shadow:6px 6px 0 ${SHADOW}">P1</div></div>`).join('');
+// All eight together, a select screen: heroes on top, villains below, one column per affinity.
+const GW = 220, GH = Math.round(GW * RATIO), GG = (940 - 4 * GW) / 3, GX = (i) => 70 + i * (GW + GG), GY = [480, 730];
+const grid = `<div class="abs" style="left:70px;top:430px" ${A(ALL + .1, ASK - .1, 0, 'fade')}>${side('HÉROÏSME', HERO)}</div>
+  <div class="abs" style="left:70px;top:680px" ${A(ALL + .1, ASK - .1, 0, 'fade')}>${side('INFÂMIE', VILLAIN)}</div>
+  ${ASPECTS.map(([name, col, , [hi], [vi]], i) => `${lcard(hi, GX(i), GY[0], GW, 0, 3, A(ALL + i * .1, OUT))}${lcard(vi, GX(i), GY[1], GW, 0, 3, A(ALL + .2 + i * .1, OUT))}
+  <div class="abs ui" style="left:${GX(i) - 20}px;top:${GY[1] + GH + 30}px;width:${GW + 40}px;text-align:center;font-size:27px;color:${col};white-space:nowrap" ${A(ALL + .5 + i * .1, ASK - .1, 0, 'rise')}>${name}</div>`).join('')}
+  <div class="abs h" style="left:70px;top:1040px;width:940px;text-align:center;font-size:64px;line-height:1.12" ${A(ALL + 1, ASK - .1, 0, 'rise')}>Deux camps, quatre affinités&nbsp;:<br><span style="color:${C}">8&nbsp;combos possibles.</span></div>`;
+
+// The ghost outlines sit in the empty band under the roster, above the source line, and are gone
+// before the end text.
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, OUT - .3, 0, 'fade')}>${ghosts([[110, 1500, 56, -8], [910, 1500, 56, 7]])}</div>
+  ${reelPath('M-20 1840 C160 1790 300 1890 520 1850 S860 1780 1100 1820')}
+  ${head('CHOISIS TON CAMP', 'starwarsunlimited', 'Les 6 affinités')}
+  <div class="abs h" style="left:70px;top:190px;width:940px;font-size:84px" ${A(.2, OUT, 0, 'rise')}>Ton camp,<br><span style="color:${C}">ton affinité&nbsp;?</span></div>
+  ${camp}${ASPECTS.map(preview).join('')}
+  ${roster}${cursor}${grid}
+  ${st(120, 1010, 840, 190, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:78px;color:${DARK}">Tu joues quel combo&nbsp;?</div>`, { fill: C, r: -2, z: 6, attrs: A(ASK, OUT, -2) })}
+  <div class="abs mut" style="left:0;top:1250px;width:1080px;text-align:center;font-weight:600;font-size:40px" ${A(ASK + .5, OUT, 0, 'rise')}>Ton camp + ton affinité, en commentaire</div>
+  <div class="abs" style="left:70px;right:70px;top:1640px;text-align:center;font-family:Exo;font-size:22px;line-height:1.35;color:rgba(255,255,255,.45)" ${A(.6, OUT, 0, 'fade')}>Leaders de Mondes Natals (HMW), versions françaises, images starwarsunlimited.com. Affinités et pénalité&nbsp;: Compendium des règles (FFG)&nbsp;; leur rôle&nbsp;: Card&nbsp;Gamer. Relevé le&nbsp;26/12/2026. Star&nbsp;Wars:&nbsp;Unlimited&nbsp;: ©&nbsp;&amp;&nbsp;™&nbsp;Lucasfilm Ltd., édité par Fantasy&nbsp;Flight&nbsp;Games.</div>
+  <div class="abs h" style="left:0;top:500px;width:1080px;text-align:center;font-size:88px" ${A(OUT + .2, null, 0, 'rise')}>Range tes leaders<br><span style="color:${C}">dans ta collection.</span></div>
+  <div ${A(OUT + .7, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, OUT + 3.6);
+</script></body></html>
