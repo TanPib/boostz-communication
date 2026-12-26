@@ -1,0 +1,604 @@
+<!doctype html><html lang='en' class='optml_no_js' prefix='og: https://ogp.me/ns#'><head>
+<meta charset='utf-8'>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="/bc_rum.js?v=1" defer></script>
+<link href="https://mlpnk72yciwc.i.optimole.com" rel="preconnect">
+<style>
+    #sidebar, #test_sidebar {min-height:1750px;}
+    #breadcrumbs {min-height:24px;}
+    section.main-content {min-height:3000px;}
+    #article {min-height:1500px;}
+    @media only screen and (min-width: 64em) {
+        #sidebar, #test_sidebar {min-height:3000px;}
+    }
+    .bc-author-box{ min-height: 250px; }
+    #bc_sharing_is_caring{ min-height: 144px; }
+    #read_more section { min-height: 1445px;}
+    @media only screen and (min-width: 64em) {
+        #read_more section {min-height:712px;}
+    }
+    nav#keywords_banner { height: 19px;}
+  /*  #header-wrapper { height: 47px; }*/
+    .latest-headline {
+        color: black;
+        font-size: 1em;
+        margin: 0 2px 5px 2px;
+    }
+  /*  [data-spotim-module=spotlight] {
+        min-height: 375px;
+        overflow: hidden;
+    }
+    .main-menu, .main-menu li{
+        background-color: #060606;
+        z-index: 3000;
+        opacity: 1;
+    }*/
+
+    #top_spacer, #bottom_spacer {
+        height: 100px;
+        background-color: #DDDDDD;
+        overflow: hidden;
+    }
+    .sidebar_spacer {
+        height: 250px;
+        background-color: #DDDDDD;
+        overflow:hidden;
+    }
+
+    .post_content_spacer {
+        height: 400px;
+        overflow: clip;
+    }
+
+    @media only screen and (max-width: 64em) {
+  /*      #search_box {
+        width: 95% !important;
+        height: 30px !important;
+        box-sizing: border-box;
+        margin: auto;
+        display: block;
+        margin-bottom: 5px;
+        }*/
+    }
+
+    @media only screen and (min-width: 64em) {
+        #top_spacer, #bottom_spacer {
+        height: 250px;
+        }
+        .sidebar_spacer {
+        height: 600px;
+        }
+    }
+
+   </style>
+
+<link rel='stylesheet' href='/pure-min.css' />
+<link rel='stylesheet' href='/grids-responsive-min.css' />
+<link rel='stylesheet' href='/theme.css?version=22' />
+<script>
+  // Initialize a variable to hold the timeout ID
+  var timeoutId;
+
+  function loadScripts() {
+    // Clear the timeout to prevent multiple executions
+    clearTimeout(timeoutId);
+    // Initialize window.ramp object and queue
+    window.ramp = window.ramp || {};
+    window.ramp.que = window.ramp.que || [];
+    // Treatment-only listeners use the exact existing RAMP trigger. Event
+    // support or a treatment failure must never block ordinary RAMP startup.
+    try {
+      window.dispatchEvent(new Event('bc:ramp:before-load'));
+    } catch (eventError) {}
+    // Load the first script
+    var pw_main1 = document.createElement('script');
+    pw_main1.type = 'text/javascript';
+    pw_main1.async = true;
+    pw_main1.src = '//cdn.intergient.com/1002214/46776/ramp_config.js';
+    document.getElementsByTagName('head')[0].appendChild(pw_main1);
+    // Add tags to the ramp queue
+    window.ramp.que.push(function() {
+      window.ramp.addTag("bottom_medium_rectangle");
+      window.ramp.addTag("bottom_medium_rectangle1");
+      window.ramp.addTag("bottom_leaderboard");
+      window.ramp.addTag("bottom_leaderboard2");
+    });
+    // Load the second script
+    var pw_main2 = document.createElement('script');
+    pw_main2.type = 'text/javascript';
+    pw_main2.async = true;
+    pw_main2.src = '//cdn.intergient.com/ramp_core.js';
+    document.getElementsByTagName('footer')[0].appendChild(pw_main2);
+    // Remove event listeners since the scripts have been loaded
+    window.removeEventListener('scroll', cancelTimeout);
+    window.removeEventListener('click', cancelTimeout);
+  }
+
+  function cancelTimeout() {
+    // Clear the timeout to prevent the scripts from loading
+    clearTimeout(timeoutId);
+    // Load the scripts immediately upon user interaction
+    loadScripts();
+    // Remove these event listeners as they are no longer needed
+    window.removeEventListener('scroll', cancelTimeout);
+    window.removeEventListener('click', cancelTimeout);
+  }
+  // Attach the function to both 'scroll' and 'click' events
+  // These will cancel the timeout if triggered
+  window.addEventListener('scroll', cancelTimeout);
+  window.addEventListener('click', cancelTimeout);
+  // Add a 3-second timeout to load the scripts if no user interaction occurs
+  timeoutId = setTimeout(loadScripts, 3000);
+</script>
+
+<style>
+    #test_sidebar, #sidebar {
+        display: flex;
+        flex-direction: column;
+    }
+    .med_rect_wrapper {
+        height: 600px;
+        background-color: #DDDDDD;
+    }
+    body:has(.flex-skin-docked) .pw-sticky {
+        top:100px;
+    }
+    body {
+      padding-bottom: 100px
+    }
+</style>
+
+<script>
+  document.addEventListener('scroll', init_ga4_on_event);
+  document.addEventListener('mousemove', init_ga4_on_event);
+  document.addEventListener('touchstart', init_ga4_on_event);
+  document.addEventListener('DOMContentLoaded', () => { setTimeout(init_ga4, 5000); });
+  function init_ga4_on_event(event) {
+    event.currentTarget.removeEventListener(event.type, init_ga4_on_event);
+    init_ga4();
+  }
+  function init_ga4() {
+    if (window.ga4_did_init) {
+      return false;
+    }
+    window.ga4_did_init = true;
+    const ga_script = document.createElement('script');
+    ga_script.type = 'text/javascript';
+    ga_script.id = 'bc_ga4_script';
+    ga_script.onload = () => {
+      console.log('Starting custom GA4.');
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('set', {
+        "permalink" : "https://bleedingcool.com/games/dragon-ball-super-card-game-announces-fusion-world-what-is-it/",
+        "is_article" : "1",
+        "post_id" : "1937301",
+        "page_title" : "Dragon Ball Super Card Game Announces Fusion World: What Is It? | 1937301",
+        "author": "Theo Dwyer",
+        "categories": "Card Games,Dragon Ball Super,Games,Tabletop",
+        "tags": "bandai,DBSCG,dragon ball,Dragon Ball Super Card Game",
+        "publish_time": "1702408328",
+        "publish_day": "20231212",
+        "publish_hour": "13",
+        "primary_category": "Games",
+      });
+      gtag('config', 'G-F25QJ8TZYF');
+      console.log('Done custom GA4.');
+(function () {
+  var script = document.createElement('script');
+  script.src =
+    'https://unpkg.com/web-vitals@3/dist/web-vitals.attribution.iife.js';
+  script.onload = function () {
+    // When loading `web-vitals` using a classic script, all the public
+    // methods can be found on the `webVitals` global namespace.
+    function sendToGoogleAnalytics({name, delta, value, id, attribution}) {
+      const eventParams = {
+        // Built-in params:
+        value: delta, // Use 'delta' so the value can be summed.
+        // Custom params:
+        metric_id: id, // Needed to aggregate events.
+      };
+    
+      switch (name) {
+        case 'CLS':
+          eventParams.debug_target = attribution.largestShiftTarget;
+          break;
+        case 'INP':
+          eventParams.debug_target = attribution.eventTarget;
+          break;
+        case 'LCP':
+          eventParams.debug_target = attribution.element;
+          break;
+      }
+    
+      // Assumes the global `gtag()` function exists, see:
+      // https://developers.google.com/analytics/devguides/collection/ga4
+      console.log(eventParams);
+      gtag('event', name, eventParams);
+    }
+    webVitals.onCLS(sendToGoogleAnalytics);
+    webVitals.onCLS(console.log);
+    webVitals.onINP(sendToGoogleAnalytics);
+    webVitals.onFID(console.log);
+    webVitals.onLCP(sendToGoogleAnalytics);
+    webVitals.onLCP(console.log);
+    console.log("Web vitals loaded.");
+  };
+  document.head.appendChild(script);
+})();;
+      console.log('Done web_vitals attribution.');
+      console.log('Now sending Playwire GA4.');
+      window._pwGA4PageviewId = ''.concat(Date.now());
+      gtag('js', new Date());
+      gtag('config', 'G-QRMCX9VK2M', { 'send_page_view': false });
+      gtag(
+        'event',
+        'ramp_js',
+        {
+          'send_to': 'G-QRMCX9VK2M',
+          'pageview_id': window._pwGA4PageviewId
+        }
+      );
+;
+    }
+    ga_script.src = 'https://www.googletagmanager.com/gtag/js?id=G-F25QJ8TZYF';
+    ga_script.async = true;
+    document.body.appendChild(ga_script);
+  }
+</script>
+<link rel="alternate" type="application/rss+xml" href="https://bleedingcool.com/feed/" />
+<link rel="alternate" type="application/rss+xml" href="https://bleedingcool.com/games/feed/" />
+         <meta name='generator' content='Optimole 2.3.1'>
+
+		<script type='application/javascript'>
+					document.documentElement.className += ' optimole_has_js';
+					(function(w, d){
+						var b = d.getElementsByTagName('head')[0];
+						var s = d.createElement('script');
+						var v = ('IntersectionObserver' in w && 'isIntersecting' in w.IntersectionObserverEntry.prototype) ? '_no_poly' : '';
+						s.async = true;
+						s.src = 'https://bleedingcool.com/optimole_lib' + v  + '.min.js';
+						b.appendChild(s);
+						w.optimoleData = {
+							lazyloadOnly: 'optimole-lazy-only',
+							backgroundReplaceClasses: [],
+							watchClasses: [],
+							backgroundLazySelectors: '',
+							network_optimizations: true,
+							ignoreDpr: true,
+							quality: 75
+						}
+
+					}(window, document));
+
+					document.addEventListener( 'DOMContentLoaded', function() { document.body.className = document.body.className.replace('optimole-no-script',''); } );
+		</script>
+<!-- This site is optimized with the Yoast SEO Premium plugin v15.5 - https://yoast.com/wordpress/plugins/seo/ --><title>Dragon Ball Super Card Game Announces Fusion World: What Is It?</title>
+<meta name="description" content="Dragon Ball Super Card Game announces a new format with Fusion World but will it replace the original card game or add another option?">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://bleedingcool.com/games/dragon-ball-super-card-game-announces-fusion-world-what-is-it/">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Dragon Ball Super Card Game Announces Fusion World: What Is It?">
+<meta property="og:description" content="Dragon Ball Super Card Game announces a new format with Fusion World but will it replace the original card game or add another option?">
+<meta property="og:url" content="https://bleedingcool.com/games/dragon-ball-super-card-game-announces-fusion-world-what-is-it/">
+<meta property="og:site_name" content="Bleeding Cool News">
+<meta property="article:publisher" content="https://www.facebook.com/bleedingcoolnews">
+<meta property="article:published_time" content="2023-12-12T13:12:08-06:00">
+<meta property="article:modified_time" content="2023-12-12T13:12:08-06:00">
+<meta property="og:image" content="https://bleedingcool.com/wp-content/uploads/2023/12/EitJnbZXkAAvp2T-1-copy-123-2-2000x1125.jpg">
+	<meta property="og:image:width" content="2000">
+	<meta property="og:image:height" content="1125">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@bleedingcool">
+<meta name="twitter:site" content="@bleedingcool">
+<meta name="twitter:label1" content="Est. reading time">
+	<meta name="twitter:data1" content="1 minute">
+<!-- / Yoast SEO Premium plugin. -->
+
+<script type='application/ld+json'>{
+    "publisher": {
+        "url": "https:\/\/bleedingcool.com",
+        "name": "Bleeding Cool News",
+        "@type": "Organization",
+        "logo": {
+            "url": "https:\/\/www.bleedingcool.com\/wp-content\/uploads\/2019\/05\/cropped-bccircle.jpg",
+            "@context": "http:\/\/schema.org",
+            "@type": "ImageObject"
+        }
+    },
+    "datePublished": "2023-12-12T13:12:08-06:00",
+    "author": {
+        "name": "Theo Dwyer",
+        "url": "https:\/\/bleedingcool.com\/authortheod\/",
+        "@context": "http:\/\/schema.org",
+        "@type": "Person"
+    },
+    "mainEntityOfPage": "https:\/\/bleedingcool.com\/games\/dragon-ball-super-card-game-announces-fusion-world-what-is-it\/",
+    "description": "Bandai has now released the next Dragon Ball Super Card Game expansion: Zenkai Series &ndash; Perfect Combination. This is the sixth expansion of the Zenkai Series and is overall the 23rd main series Dragon Ball Super Card Game set. This set does include a God Rare featuring Ultra Instinct Goku. This is the fifth God [&hellip;]\n",
+    "dateModified": "2023-12-12T13:12:08-06:00",
+    "headline": "Dragon Ball Super Card Game Announces Fusion World: What Is It?",
+    "keywords": "bandai,DBSCG,dragon ball,Dragon Ball Super Card Game",
+    "speakable": {
+        "cssSelector": [
+            ".headline",
+            ".excerpt"
+        ],
+        "@context": "http:\/\/schema.org",
+        "@type": "SpeakableSpecification"
+    },
+    "inLanguage": "en-US",
+    "isAccessibleForFree": "http:\/\/schema.org\/True",
+    "image": [
+        "https:\/\/bleedingcool.com\/wp-content\/uploads\/2023\/12\/EitJnbZXkAAvp2T-1-copy-123-2-1200x675.jpg",
+        "https:\/\/bleedingcool.com\/wp-content\/uploads\/2023\/12\/EitJnbZXkAAvp2T-1-copy-123-2-1200x900.jpg",
+        "https:\/\/bleedingcool.com\/wp-content\/uploads\/2023\/12\/EitJnbZXkAAvp2T-1-copy-123-2-900x900.jpg"
+    ],
+    "articleBody": "\nBandai has now released the next Dragon Ball Super Card Game expansion: Zenkai Series &ndash; Perfect Combination. This is the sixth expansion of the Zenkai Series and is overall the 23rd main series Dragon Ball Super Card Game set. This set does include a God Rare featuring Ultra Instinct Goku. This is the fifth God Rare in the hobby after Super Saiyan Blue Vegeta from Realm of the Gods, Bardock from Rise of the Z-Legends,&nbsp;Son Goku from Wild Resurgence, and Super Saiyan Gogeta from Critical Blow. This expansion is the last standard Zenkai Series set before this series block is retitled Dragon Ball Super Card Game Masters: Zenkai Series EX, but it now appears that there will be another line of sets coming out for&nbsp;Dragon Ball Super Card Game titled&nbsp;Fusion World. Let's take a look at what we know about this upcoming new release.\nAnnouncement for Fusion World. Credit: Dragon Ball Super Card Game\nDragon Ball Super Card Game: Fusion World essentially introduces a new format. Many players are referring to it as a different game entirely, and there is even concern that this will be the killing blow to the original&nbsp;DBSCG format. Will&nbsp;Fusion World replace the original game, with Masters: Zenkai Series EX being the final wave of releases outside of this new format? It is not yet known. It begins on February 16th with the release of four Starter Decks featuring Goku, Vegeta, Broly from the&nbsp;Z movies, and Frieza. Each has a 51-card deck and an \"Alternative Design Card Pack\" for $11.99.\nOn the same day, game stores will host pre-release events for the first set,&nbsp;Fusion World: Awakened Pulse which will see a wide release on February 23rd. Fusion World: Awakened Pulse&nbsp;contains 140 card types with eight Leaders, 52 Commons, 36 Uncommons, 30 Rares, twelve Super Rares, and two Secret Rares. There may be \"alternate art or design\" cards. The second&nbsp;Fusion World set will be released in May 2024.\nStay tuned to Bleeding Cool for more Dragon Ball Super Card Game previews from the next installment of the Zenkai Series. Stay tuned for more about this collectible hobby, including card reveals and product drops, right here daily.\n\n",
+    "dateCreated": "2023-12-12T13:12:08-06:00",
+    "copyrightYear": "2023",
+    "articleSection": "Games",
+    "url": "https:\/\/bleedingcool.com\/games\/dragon-ball-super-card-game-announces-fusion-world-what-is-it\/",
+    "@context": "http:\/\/schema.org",
+    "@type": "NewsArticle"
+}</script>
+
+</head>
+<body><div id='wrapper' style='min-height: 1000px; max-width:1024px !important;'><nav id="keywords_banner">
+<span>Breaking:</span> <a href="https://bleedingcool.com/games/prison-architect-2-plans-to-dig-out-a-spring-2027-release/" rel="bookmark">Prison Architect 2</a> | <a href="https://bleedingcool.com/games/hellcard-ii-officially-launches-on-january-21-2027/" rel="bookmark">Hellcard II</a> | <a href="https://bleedingcool.com/games/exploding-kittens-launches-new-chaotic-family-game-mystery-meat/" rel="bookmark">Mystery Meat</a> | <a href="https://bleedingcool.com/games/both-farming-simulator-games-got-free-content-updates-for-christmas/" rel="bookmark">Farming Simulator</a> | <a href="https://bleedingcool.com/movies/avengers-doomsday-review-a-beautiful-thing-empty-of-substance/" rel="bookmark">avengers: doomsday</a> | <a href="https://bleedingcool.com/movies/avengers-secret-wars-filming-schedule-russo-writing-method-revealed/" rel="bookmark">avengers: secret wars</a> | <a href="https://bleedingcool.com/comics/image-comics-previews-for-the-week-after-christmas/" rel="bookmark">Image Comics Previews</a> | <a href="https://bleedingcool.com/movies/silent-night-die-hard-hans-gruber/" rel="bookmark">Hans Gruber</a> | <a href="https://bleedingcool.com/tv/2026-pop-tarts-bowl-update-oklahoma-state-clemson-are-in-orlando/" rel="bookmark">Pop-Tarts Bowl</a> | <a href="https://bleedingcool.com/games/mattle-challenges-your-coordination-skills-with-swing-shot-tower/" rel="bookmark">Swing Shot Tower</a> | <a href="https://bleedingcool.com/comics/top-ten-bestseller-xmas-week-chart-absolute-wonder-woman-chainkata/" rel="bookmark">Absolute Wonder Woman</a> | <a href="https://bleedingcool.com/games/mattel-officially-launches-pictionary-air-takeover/" rel="bookmark">Pictionary Air Takeover</a> | <a href="https://bleedingcool.com/pop-culture/antonblast-releases-special-magazine-vinyl-soundtrack/" rel="bookmark">Antonblast</a> | <a href="https://bleedingcool.com/collectibles/take-flight-with-sentinels-marvel-fighting-armor-ironheart-figure/" rel="bookmark">ironheart</a> | <a href="https://bleedingcool.com/tv/doctor-who-legend-tom-baker-shares-christmas-message-with-fans/" rel="bookmark">Doctor Who</a></nav>
+<div id="header-wrapper">
+  <header id="bc-masthead" class="pure-g" role="banner">
+    <div class="pure-u-1-5 pure-u-md-1-6 pure-u-lg-3-24">
+      <a href="https://bleedingcool.com/">
+	     <img class="pure-img bc-logos" src="/bc-logo-headless-white-min.png" alt="Bleeding Cool News and Rumors" width='76px' height='32px'>
+      </a>
+    </div>
+    <div class="pure-u-3-5 pure-u-md-4-6 pure-u-lg-18-24">
+    <nav id="menu" class="pure-u-1-1">
+  <label for="tm" id="toggle-menu">
+    <div class='hamburger'></div>
+    <div class='hamburger'></div>
+    <div class='hamburger'></div>
+    <span class="drop-icon menu-top-level">▾</span></label>
+  <input type="checkbox" id="tm">
+  <ul class="main-menu clearfix">
+    <li><a href="#"><label class='menu-dropdown-label' title="Toggle Dropdown" for="sm1">Comics <span class="drop-icon">▾</span></label></a>
+      <input type="checkbox" id="sm1">
+      <ul class="sub-menu">
+        <li><a href="/comics/">Comics</a></li>
+        <li><a href="/comics/vintage-paper/">Vintage Paper</a></li>
+        <li><a href="/sponsored/heritage-sponsored/">Heritage Auctions</a></li>
+        <li><a href="/sponsored/comic-connect-sponsored/">ComicConnect Auctions</a></li>
+        <li><a href="/comics/comics-publishers/marvel-comics/">Marvel</a></li>
+        <li><a href="/comics/comics-publishers/dc-comics/">DC Comics</a></li>
+	<li><a href="/comics/comics-publishers/image/">Image</a></li>
+        <li><a href="/comics/comics-publishers/dark-horse-comics/">Dark Horse Comics</a></li>
+        <li><a href="/comics/comics-publishers/idw/">IDW</a></li>
+        <li><a href="/comics/comics-publishers/boom/">Boom! Studios</a></li>
+        <li><a href="/comics/comics-publishers/dynamite/">Dynamite</a></li>
+        <li><a href="/comics/comics-publishers/titan/">Titan Comics</a></li>
+	<li><a href="/tag/penguin-random-house/">Penguin Random House</a></li>
+      </ul>
+    </li>
+    <li><a href="#" ><label class='menu-dropdown-label' title="Toggle Dropdown" for="sm2">Film<span class="drop-icon">▾</span></label></a>
+      <input type="checkbox" id="sm2">
+      <ul class="sub-menu">
+        <li><a href="/movies/">Movies</a></li>
+	<li><a href="/movies/blumhouse/">Blumhouse</a></li>
+        <li><a href="/movies/disney-film/">Disney</a></li>
+	<li><a href="/movies/fox-film/">Fox</a></li>
+	<li><a href="/movies/hbo-film/">HBO</a></li>
+	<li><a href="/movies/marvel-studios/">Marvel Studios</a></li>
+        <li><a href="/movies/netflix-film/">Netflix</a></li>
+	<li><a href="/movies/paramount-pictures/">Paramount Pictures</a></li>
+        <li><a href="/movies/sony/">Sony</a></li>
+	<li><a href="/movies/star-wars/">Star Wars</a></li>
+        <li><a href="/movies/universal/">Universal</a></li>
+        <li><a href="/movies/warner-bros/">Warner Bros</a></li>
+      </ul>
+    </li>
+    <li><a href="#"><label class='menu-dropdown-label' title="Toggle Dropdown" for="sm3">TV <span class="drop-icon">▾</span></label></a>
+      <input type="checkbox" id="sm3">
+      <ul class="sub-menu">
+        <li><a href="/tv/">TV</a></li>
+        <li><a href="/tv/abc/">ABC</a></li>
+	<li><a href="/tv/comedy-central/">Adult Swim</a></li>
+        <li><a href="/tv/amazon/">Amazon Prime</a></li>
+        <li><a href="/tv/amc/">AMC</a></li>
+	<li><a href="/tv/apple/">Apple</a></li>
+        <li><a href="/tv/cbs/">CBS</a></li>
+        <li><a href="/tv/cw/">The CW</a></li>
+        <li><a href="/tv/disney-tv/">Disney+</a></li>
+        <li><a href="/tv/fox/">Fox</a></li>
+        <li><a href="/tv/hbo/">HBO/HBO Max</a></li>
+	<li><a href="/tv/hulu/">Hulu</a></li>
+	<li><a href="/tv/nbc/">NBC</a></li>
+	<li><a href="/tv/netflix/">Netflix</a></li>
+      </ul>
+    </li>
+    <li><a href="#"><label class='menu-dropdown-label' title="Toggle Dropdown" for="sm4">Games <span class="drop-icon">▾</span></label></a>
+      <input type="checkbox" id="sm4">
+      <ul class="sub-menu">
+	<li><a href="https://bleedingcool.com/games/">Video Games</a></li>
+	<li><a href="https://bleedingcool.com/games/tabletop/">Tabletop</a></li>
+	<li><a href="https://bleedingcool.com/games/mobile-games/">Mobile</a></li>
+	<li><a href="https://bleedingcool.com/games/review-games/">Reviews</a></li>
+	<li><a href="https://bleedingcool.com/games/video-games-2/esports/">Esports</a></li>
+	<li><a href="https://bleedingcool.com/games/video-games-2/arcade/">Arcade</a></li>
+      </ul>
+    </li>
+    <!--<li><a href="/collectibles/">Collectibles</a></li>-->
+    <li><a href="#"><label class='menu-dropdown-label' title="Toggle Dropdown" for="sm5">Collect<span class="drop-icon">▾</span></label></a>
+      <input type="checkbox" id="sm5">
+      <ul class="sub-menu">
+	<li><a href="/collectibles/">Collectibles</a></li>
+	<li><a href="/collectibles/lego/">LEGO</a></li>
+	<li><a href="/collectibles/hasbro/">Hasbro</a></li>
+	<li><a href="/collectibles/funko/">Funko</a></li>
+	<li><a href="/collectibles/mattel/">Mattel</a></li>
+      </ul>
+    </li>
+    <li><a href="/tag/wrestling/">Wrestling</a></li>
+    <li><a href="/trends/">Trends</a></li>
+    <li><a href="/contact/">Contact</a></li>
+    <li><form method='GET' action='/search/' target='_self'><input id='search_box' name='s' placeholder='Search...' type='text'/></form></li>
+  </ul>
+</nav>
+
+    </div>
+    <div class="pure-u-1-5 pure-u-md-1-6 pure-u-lg-3-24">
+      <a rel="nofollow" style="float:right" href="https://www.cgccomics.com">
+	     <img class="pure-img bc-logos" src="/cgc-logo-headless-min.png" alt="CGC" width='72px' height='32px'>
+      </a>
+    </div>
+  </header>
+</div>
+<div id='main' class='pure-g'><ol id="breadcrumbs" class="breadcrumbs" style="padding:0;" itemscope itemtype="http://schema.org/BreadcrumbList">
+  <li style="display:inline-block;" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+    <a itemprop="item" itemscope itemtype="http://schema.org/WebPage" href="https://bleedingcool.com/" itemid="https://bleedingcool.com/">
+      <span itemprop="name">Home</span>
+    </a>
+    <meta itemprop="position" content="1" />
+  </li>
+  <li class="breadcrumb-spacer" style="margin: 0 9px 0 5px;">»</li>
+  <li style="display:inline-block;" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+    <a itemprop="item" itemscope itemtype="http://schema.org/WebPage" href="https://bleedingcool.com/games/" itemid="https://bleedingcool.com/games/">
+      <span itemprop="name">Games</span>
+    </a>
+    <meta itemprop="position" content="2" />
+  </li>
+  <li class="breadcrumb-spacer" style="margin: 0 9px 0 5px;">»</li>
+  <li style="display: inline-block" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+    <span itemprop="item" itemscope itemtype="http://schema.org/WebPage" itemid="https://bleedingcool.com/games/dragon-ball-super-card-game-announces-fusion-world-what-is-it/">
+      <span itemprop="name">Dragon Ball Super Card Game Announces Fusion World: What Is It?</span>
+    </span>
+    <meta itemprop="position" content="3" />
+  </li>
+</ol>
+<section class='main-content pure-u-1-2'><article id='article' data-post-id='1937301' itemscope itemtype='http://schema.org/Article'><p class="taxonomy">Posted in: <a href='/games/tabletop/card-games/' rel='category'>Card Games</a>, <a href='/games/tabletop/card-games/dragon-ball-super/' rel='category'>Dragon Ball Super</a>, <a href='/games/' rel='category'>Games</a>, <a href='/games/tabletop/' rel='category'>Tabletop</a> | Tagged: <a href='/tag/bandai/' rel='tag'>bandai</a>, <a href='/tag/dbscg/' rel='tag'>DBSCG</a>, <a href='/tag/dragon-ball/' rel='tag'>dragon ball</a>, <a href='/tag/dragon-ball-super-card-game/' rel='tag'>Dragon Ball Super Card Game</a></p><hr><h1 class='headline' style='margin-top: 0;' itemprop='headline'>Dragon Ball Super Card Game Announces Fusion World: What Is It?</h1><p class='excerpt' style='font-weight:lighter;margin:6px 0;font-size:1.1em;clear:both;'>Dragon Ball Super Card Game announces a new format with Fusion World but will it replace the original card game or add another option?</p><hr><div class="byline">Published <time itemprop="datePublished" datetime="2023-12-12T13:12:08-06:00" title="Tue, 12 Dec 2023 13:12:08 -0600">Tue, 12 Dec 2023 13:12:08 -0600</time> <address class="author">by <a rel='author' href='https://bleedingcool.com/author/theod/'>Theo Dwyer</a></address><div class="byline-separator"> | </div><div class="comments-link"><a id="jump_to_comments" href="#comments-placeholder">Comments</a></div></div></header><hr><div id='post_summary' style='margin:6px 0;clear:both;'><h2 style='margin-top: 0;font-size:1.1em;'>Article Summary</h2><ul>
+<li>New expansion 'Zenkai Series - Perfect Combination' launches as DBSCG's 23rd set.</li>
+<li>Fusion World format introduced, raising questions about the future of original DBSCG.</li>
+<li>Fusion World kicks off with four Starter Decks and pre-release events on February 16th.</li>
+<li>First Fusion World set 'Awakened Pulse' to have a broad release with over 140 card types.</li>
+</ul></div><hr><p>Bandai has now released the next <em>Dragon Ball Super Card Game</em> expansion: <em>Zenkai Series &ndash; Perfect Combination</em>. This is the sixth expansion of the<em> Zenkai Series</em> and is overall the 23rd main series <em>Dragon Ball Super Card Game</em> set. This set does include a God Rare featuring Ultra Instinct Goku. This is the fifth God Rare in the hobby after Super Saiyan Blue Vegeta from<em> Realm of the Gods</em>, Bardock from <em>Rise of the Z-Legends,</em>&nbsp;Son Goku from <em>Wild Resurgence, </em>and Super Saiyan Gogeta from <em>Critical Blow</em>. This expansion is the last standard <em>Zenkai Series</em> set before this series block is retitled <em>Dragon Ball Super Card Game Masters: Zenkai Series EX</em>, but it now appears that there will be another line of sets coming out for&nbsp;<em>Dragon Ball Super Card Game</em> titled&nbsp;<em>Fusion World</em>. Let's take a look at what we know about this upcoming new release.</p>
+<figure id="attachment_1938517" aria-describedby="caption-attachment-1938517" style="width: 600px" class="wp-caption aligncenter"><a href="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:auto/h:auto/q:75/https://bleedingcool.com/wp-content/uploads/2023/12/EitJnbZXkAAvp2T-1-copy-123-2.jpg"><img data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:600/h:300/q:75/https://bleedingcool.com/wp-content/uploads/2023/12/EitJnbZXkAAvp2T-1-copy-123-2.jpg" class="wp-image-1938517 size-large" title="Announcement for Fusion World. Credit: Dragon Ball Super Card Game" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20600%20300%22%20width%3D%22600%22%20height%3D%22300%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Announcement for Fusion World. Credit: Dragon Ball Super Card Game" width="600" height="300"><noscript><img class="wp-image-1938517 size-large" title="Announcement for Fusion World. Credit: Dragon Ball Super Card Game" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:600/h:300/q:75/https://bleedingcool.com/wp-content/uploads/2023/12/EitJnbZXkAAvp2T-1-copy-123-2.jpg" alt="Announcement for Fusion World. Credit: Dragon Ball Super Card Game" width="600" height="300"></noscript></a><figcaption id="caption-attachment-1938517" class="wp-caption-text">Announcement for Fusion World. Credit: <em>Dragon Ball Super Card Game</em></figcaption></figure>
+<p><em>Dragon Ball Super Card Game: Fusion World</em> essentially introduces a new format. Many players are referring to it as a different game entirely, and there is even concern that this will be the killing blow to the original&nbsp;<em>DBSCG</em> format. Will&nbsp;<em>Fusion World</em> replace the original game, with <em>Masters: Zenkai Series EX</em> being the final wave of releases outside of this new format? It is not yet known. It begins on February 16th with the release of four Starter Decks featuring Goku, Vegeta, Broly from the&nbsp;<em>Z</em> movies, and Frieza. Each has a 51-card deck and an "Alternative Design Card Pack" for $11.99.</p>
+<p>On the same day, game stores will host pre-release events for the first set,&nbsp;<em>Fusion World: Awakened Pulse</em> which will see a wide release on February 23rd. <em>Fusion World: Awakened Pulse&nbsp;</em>contains 140 card types with eight Leaders, 52 Commons, 36 Uncommons, 30 Rares, twelve Super Rares, and two Secret Rares. There may be "alternate art or design" cards. The second&nbsp;<em>Fusion World</em> set will be released in May 2024.</p>
+<p>Stay tuned to Bleeding Cool for more <em>Dragon Ball Super Card Game</em> <a href="https://www.facebook.com/dbsupercg">previews</a> from the next installment of the <em>Zenkai Series</em>. Stay tuned for more <a href="https://bleedingcool.com/tag/dragon-ball-super/">about this collectible hobby</a>, including card reveals and product drops, right here daily.</p>
+<hr><div style="margin-bottom: 10px" id="bc_sharing_is_caring"><center><p><strong>Enjoyed this? Please share on social media!</strong></p><a class='social_link' style='margin: 0 10px;' href='https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbleedingcool.com%2Fgames%2Fdragon-ball-super-card-game-announces-fusion-world-what-is-it%2F' target='_blank' onClick='open_social_link(this);return false;'><img class='social_icon' style='width:100px;height:100px;' loading='lazy' alt='facebook' src='https://mlpnk72yciwc.i.optimole.com/w:auto/h:auto/q:auto/id:aecc72ca531213e21832d4dca9228961/directUpload/social-1_square-facebook.svg' width='100' height='100'/></a><a class='social_link' style='margin: 0 10px;' href='https://twitter.com/share?url=https%3A%2F%2Fbleedingcool.com%2Fgames%2Fdragon-ball-super-card-game-announces-fusion-world-what-is-it%2F&text=Dragon+Ball+Super+Card+Game+Announces+Fusion+World%3A+What+Is+It%3F&via=bleedingcool' target='_blank' onClick='open_social_link(this);return false;'><img class='social_icon' style='width:100px;height:100px;' loading='lazy' alt='twitter' src='https://mlpnk72yciwc.i.optimole.com/w:auto/h:auto/q:auto/id:a82df8e436e61305c1f23ad120032ba6/directUpload/social-1_square-twitter.svg' width='100' height='100'/></a><a class='social_link' style='margin: 0 10px;' href='http://pinterest.com/pin/create/button/?url=https%3A%2F%2Fbleedingcool.com%2Fgames%2Fdragon-ball-super-card-game-announces-fusion-world-what-is-it%2F&description=Dragon+Ball+Super+Card+Game+Announces+Fusion+World%3A+What+Is+It%3F' target='_blank' onClick='open_social_link(this);return false;'><img class='social_icon' style='width:100px;height:100px;' loading='lazy' alt='pinterest' src='https://mlpnk72yciwc.i.optimole.com/w:auto/h:auto/q:auto/id:5fd4a46f993aa7edbc0a05be17dce7fd/directUpload/social-1_square-pinterest.svg' width='100' height='100'/></a><a class='social_link' style='margin: 0 10px;' href='https://reddit.com/submit?url=https%3A%2F%2Fbleedingcool.com%2Fgames%2Fdragon-ball-super-card-game-announces-fusion-world-what-is-it%2F&title=Dragon+Ball+Super+Card+Game+Announces+Fusion+World%3A+What+Is+It%3F' target='_blank' onClick='open_social_link(this);return false;'><img class='social_icon' style='width:100px;height:100px;' loading='lazy' alt='reddit' src='https://mlpnk72yciwc.i.optimole.com/w:auto/h:auto/q:auto/id:0fb560188fbd3a7bb57c829b74b7e900/directUpload/social-1_square-reddit.svg' width='100' height='100'/></a></center></div><script type='text/javascript'>
+function open_social_link(e) {
+  var href = e.getAttribute('href');
+  window.open(href, 'Share the Joy of Bleeding Cool', 'height=450, width=550, top=' + (window.innerHeight / 2 - 275) + ', left=' + (window.innerWidth / 2 - 225) + ', toolbar=0, location=0, menubar=0, directories=0, scrollbars=0');
+  return false;
+}
+</script>
+    <a style="
+            display: flex;
+            margin-top: 15px;
+            margin-bottom: 10px; 
+            text-decoration: none;
+        "
+        id="google_follow"
+        href="https://news.google.com/publications/CAAqBwgKMPHflgsw1IauAw?hl=en-US&gl=US&ceid=US:en">
+        <div
+            class="pure-u-1-4 align-center"
+        >
+            <img width=100 height=81" src="https://mlpnk72yciwc.i.optimole.com/w:auto/h:auto/q:auto/id:fdbfc74deb152a0223ed74df75ffb662/directUpload/Google_News_icon.png"/>
+        </div>
+        <div
+            class="pure-u-3-4"
+            style="
+            text-align: center;
+            font-size: 1.5em;
+            vertical-align: text-top;
+            color: #24292e;
+            text-decoration: none;
+        "
+        >
+            Stay up-to-date and support the site by following Bleeding Cool on Google News today!
+        </div>
+    </a></article><section class='bc-author-box'><h2 class='bc-author-name'><img class='bc-author-avatar' data-opt-src='https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:150/h:150/q:75/https://www.gravatar.com/avatar/f14502f38b3bcaa9328f94f47aa461d3?s=150' src='data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20150%20150%22%20width%3D%22150%22%20height%3D%22150%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E' width='150px' height='150px' alt='Theo Dwyer' />About <a href='/author/theod/'>Theo Dwyer</a></h2>Theo Dwyer writes about comics, film, and games.</section><div id="comments-placeholder" style="height:758px;overflow:scroll;"><div id="comments-message"><em>Comments will load 20 seconds after page.</em> <a id="load_spot" href="#comments-section">Click here</a> to load them now.</div><div id="comments-section" style="display:none;"></div></div><script type='text/javascript' defer>
+  document.addEventListener('DOMContentLoaded', function(){
+      function makecommentsvisible() {
+          var commentssection = document.querySelector('#comments-section');
+          commentssection.setAttribute('style', 'display:block;');
+          console.log('DEBUG: making comments visible.');
+      }
+      function nogtmloadspot() {
+    	  var commentssection = document.querySelector('#comments-section');
+	      if (commentssection)
+	        var loaded = commentssection.getAttribute('data-loaded');
+	      if (!loaded) {
+              commentssection.innerHTML = '';
+	          commentssection.setAttribute('data-loaded', true);
+              console.log('DEBUG: Injecting Spot.IM script in no GTM mode.');
+              var s = document.createElement('script');
+              s.setAttribute('type', 'text/javascript');
+              s.setAttribute('src', 'https://launcher.spot.im/spot/sp_2NZshbIg');
+              s.setAttribute('data-spotim-module', 'spotim-launcher');
+              s.setAttribute('data-messages-count', '1');
+              s.setAttribute('data-post-url', 'https://bleedingcool.com/games/dragon-ball-super-card-game-announces-fusion-world-what-is-it/');
+              s.setAttribute('data-article-tags', 'bandai,DBSCG,dragon ball,Dragon Ball Super Card Game');
+              s.setAttribute('data-post-id', '1937301');
+              s.setAttribute('data-disqus-url', 'https://bleedingcool.com/games/dragon-ball-super-card-game-announces-fusion-world-what-is-it/');
+              s.setAttribute('data-disqus-identifier', '1937301 https://www.bleedingcool.com/?p=1937301');
+              document.getElementById('comments-section').appendChild(s);
+              console.log('DEBUG: Injected Spot.IM script.');
+              setTimeout(makecommentsvisible, 12000);
+          }
+      }
+      var loadspotlink = document.getElementById('load_spot');
+      loadspotlink.addEventListener('click',function(e){
+         e.preventDefault();
+         nogtmloadspot();
+      },false);
+      var jumptocomments = document.getElementById('jump_to_comments');
+      jumptocomments.addEventListener('click',function(e){
+         nogtmloadspot();
+      },false);
+      setTimeout(nogtmloadspot, 8000);
+  });
+  </script></section><aside id='test_sidebar' class='sidebar pure-u-1-2' role='complementary' data-nosnippet><div class="med_rect_wrapper"><div class="med_rect_unit"><div id="bottom_medium_rectangle" data-pw-desk="med_rect_atf" data-pw-mobi="med_rect_atf"></div></div></div><div class='google-news-source' style='padding-top:5px;text-align:center;'><a href='https://www.google.com/preferences/source?q=bleedingcool.com'><img title='Add Bleeding Cool as a preferred source in Google to support the site and see more BC results in your searches. May not be available in some regions.' src='https://mlpnk72yciwc.i.optimole.com/w:auto/h:auto/q:auto/id:25a99f8019c782d8784708b7db573400/directUpload/google_preferred_source_badge_light_bc_2x.png'/></a></div><h2 class='sidebar-header'>Popular Now</h2><ol id="popular_now">
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/both-farming-simulator-games-got-free-content-updates-for-christmas/' rel='bookmark'><span>Both Farming Simulator Games Got Free Content Updates For Christmas</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/jurassic-world-evolution-3-launches-new-sanctuary-expansion/' rel='bookmark'><span>Jurassic World Evolution 3 Launches New Sanctuary Expansion</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/sirius-dice-debuts-magic-the-gathering-dice-for-nauctis-expansion/' rel='bookmark'><span>Sirius Dice Debuts Magic: The Gathering Dice For Nauctis Expansion</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/gundam-blitz-order-officially-opens-pre-registration/' rel='bookmark'><span>Gundam Blitz Order Officially Opens Pre-Registration</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/nickelodeon-cozy-adventures-officially-announced-for-2027/' rel='bookmark'><span>Nickelodeon Cozy Adventures Officially Announced For 2027</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/prison-architect-2-plans-to-dig-out-a-spring-2027-release/' rel='bookmark'><span>Prison Architect 2 Plans To Dig Out a Spring 2027 Release</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/the-cards-of-pokemon-tcg-sword-shield-fusion-strike-part-18/' rel='bookmark'><span>The Cards Of Pokémon TCG: Sword &#038; Shield – Fusion Strike Part 18</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/tycoon-games-reveals-multiple-everdell-titles-coming-in-2027/' rel='bookmark'><span>Tycoon Games Reveals Multiple Everdell Titles Coming in 2027</span></a></li></ol><div class="med_rect_wrapper"><div class="med_rect_unit"><div id="bottom_medium_rectangle1" data-pw-desk="med_rect_btf" data-pw-mobi="med_rect_btf"></div></div></div><h2 class='sidebar-header'>Popular Now</h2><ol id="popular_next">
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/angry-birds-friends-is-available-for-free-on-browsers/' rel='bookmark'><span>Angry Birds Friends Is Available For Free On Browsers</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/dc-comics-justice-league-is-getting-a-brand-new-ttrpg/' rel='bookmark'><span>DC Comics' Justice League Is Getting a Brand-New TTRPG</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/detroit-become-human-decent-playable-movie-despite-itself/' rel='bookmark'><span>Detroit: Become Human is a Decent Playable Movie Despite Itself</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/doctor-doom-has-come-to-conquer-marvel-contest-of-champions/' rel='bookmark'><span>Doctor Doom Has Come To Conquer Marvel Contest of Champions</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/dragon-ball-super-card-game-opening-history-of-son-goku/' rel='bookmark'><span>Dragon Ball Super Card Game: Opening History Of Son Goku</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/dragon-ball-sparking-zero-receives-new-update-of-improvements/' rel='bookmark'><span>Dragon Ball: Sparking! Zero Receives New Update of Improvements</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/everything-pokemon-go-players-need-to-know-about-articuno/' rel='bookmark'><span>Everything Pokémon GO Players Need To Know About Articuno</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/games/exploding-kittens-launches-new-chaotic-family-game-mystery-meat/' rel='bookmark'><span>Exploding Kittens Launches New Chaotic Family Game: Mystery Meat</span></a></li></ol></aside><div id="read_more" data-nosnippet><section><div class='hub_section pure-u-1'><h2 class="hub_section_title"><a href="https://bleedingcool.com/author/theod/" rel="bookmark">Latest by Theo Dwyer</a></h2><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/pokemon-tcg-value-watch-paldean-fates-in-march-2026/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/03/EitJnbZXkAAvp2T-1-copy-92-2-copy-14-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Pokémon TCG Value Watch: Paldean Fates in March 2026" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/03/EitJnbZXkAAvp2T-1-copy-92-2-copy-14-350x350.jpg" alt="Pokémon TCG Value Watch: Paldean Fates in March 2026" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/pokemon-tcg-value-watch-paldean-fates-in-march-2026/"><h3 class="latest-headline" rel="bookmark">Pokémon TCG Value Watch: Paldean Fates in March 2026</h3></a></div><div class="latest-article-excerpt">Our monthly Pokémon TCG Value Watch series observes the Shiny-themed cards of Scarlet & Violet - Paldean Fates in March 2026.</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/pokemon-tcg-value-watch-scarlet-violet-151-in-march-2026/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/03/EitJnbZXkAAvp2T-1-copy-92-2-copy-11-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Pokémon TCG Value Watch: Scarlet &amp; Violet - 151 in March 2026" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/03/EitJnbZXkAAvp2T-1-copy-92-2-copy-11-350x350.jpg" alt="Pokémon TCG Value Watch: Scarlet &amp; Violet - 151 in March 2026" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/pokemon-tcg-value-watch-scarlet-violet-151-in-march-2026/"><h3 class="latest-headline" rel="bookmark">Pokémon TCG Value Watch: Scarlet &#038; Violet &#8211; 151 in March 2026</h3></a></div><div class="latest-article-excerpt">Our monthly Pokémon TCG Value Watch series observes the Generation One-themed cards of Scarlet & Violet - 151 in March 2026.</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/pokemon-tcg-value-watch-journey-together-in-march-2026/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/03/EitJnbZXkAAvp2T-1-copy-95-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Pokémon TCG Value Watch: Journey Together in March 2026" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/03/EitJnbZXkAAvp2T-1-copy-95-350x350.jpg" alt="Pokémon TCG Value Watch: Journey Together in March 2026" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/pokemon-tcg-value-watch-journey-together-in-march-2026/"><h3 class="latest-headline" rel="bookmark">Pokémon TCG Value Watch: Journey Together in March 2026</h3></a></div><div class="latest-article-excerpt">Our monthly Pokémon TCG Value Watch series observes the Trainer-themed set Scarlet & Violet - Journey Together in March 2026.</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/pokemon-tcg-value-watch-surging-sparks-in-march-2026/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/03/EitJnbZXkAAvp2T-1-copy-92-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Pokémon TCG Value Watch: Surging Sparks in March 2026" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/03/EitJnbZXkAAvp2T-1-copy-92-350x350.jpg" alt="Pokémon TCG Value Watch: Surging Sparks in March 2026" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/pokemon-tcg-value-watch-surging-sparks-in-march-2026/"><h3 class="latest-headline" rel="bookmark">Pokémon TCG Value Watch: Surging Sparks in March 2026</h3></a></div><div class="latest-article-excerpt">Our monthly Pokémon TCG Value Watch series observes the Pikachu-themed set Scarlet & Violet - Surging Sparks in March 2026.</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/pokemon-tcg-value-watch-twilight-masquerade-in-march-2026/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/03/EitJnbZXkAAvp2T-1-copy-92-2-copy-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Pokémon TCG Value Watch: Twilight Masquerade in March 2026" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/03/EitJnbZXkAAvp2T-1-copy-92-2-copy-350x350.jpg" alt="Pokémon TCG Value Watch: Twilight Masquerade in March 2026" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/pokemon-tcg-value-watch-twilight-masquerade-in-march-2026/"><h3 class="latest-headline" rel="bookmark">Pokémon TCG Value Watch: Twilight Masquerade in March 2026</h3></a></div><div class="latest-article-excerpt">Our monthly Pokémon TCG Value Watch series observes the Ogerpon-themed set Scarlet & Violet - Twilight Masquerade in March 2026.</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/silicobra-shiny-toedscool-costumed-corsola-debut-in-pokemon-go/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/03/Screenshot-2023-01-04-at-9.56.00-PM-10-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Silicobra, Shiny Toedscool, &amp; Costumed Corsola Debut in Pokémon GO" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/03/Screenshot-2023-01-04-at-9.56.00-PM-10-350x350.jpg" alt="Silicobra, Shiny Toedscool, &amp; Costumed Corsola Debut in Pokémon GO" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/silicobra-shiny-toedscool-costumed-corsola-debut-in-pokemon-go/"><h3 class="latest-headline" rel="bookmark">Silicobra, Shiny Toedscool, &#038; Costumed Corsola Debut in Pokémon GO</h3></a></div><div class="latest-article-excerpt">A newly announced Pokémon GO event harkens back to the old days of hype with a new costume, a new species drop, and a new Shiny.</div></div></a></article></div></section><div id="bottom_leaderboard2" class="center" data-pw-desk="leaderboard_btf" data-pw-mobi="leaderboard_btf"></div><section><div class='hub_section pure-u-1'><h2 class="hub_section_title"><a href="https://bleedingcool.com/games/" rel="bookmark">Latest in Games</a></h2><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/prison-architect-2-plans-to-dig-out-a-spring-2027-release/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Prison-Architect-2-Main-Art-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Prison Architect 2 Plans To Dig Out a Spring 2027 Release" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Prison-Architect-2-Main-Art-350x350.jpg" alt="Prison Architect 2 Plans To Dig Out a Spring 2027 Release" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/prison-architect-2-plans-to-dig-out-a-spring-2027-release/"><h3 class="latest-headline" rel="bookmark">Prison Architect 2 Plans To Dig Out a Spring 2027 Release</h3></a></div><div class="latest-article-excerpt">Prison Architect 2 has a plan in the works to bust out of development and onto Steam, as the title has a tentative Spring 2027 window.</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/hellcard-ii-officially-launches-on-january-21-2027/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Hellcard-II-Art-No-Logo-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Hellcard II Officially Launches on January 21, 2027" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Hellcard-II-Art-No-Logo-350x350.jpg" alt="Hellcard II Officially Launches on January 21, 2027" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/hellcard-ii-officially-launches-on-january-21-2027/"><h3 class="latest-headline" rel="bookmark">Hellcard II Officially Launches on January 21, 2027</h3></a></div><div class="latest-article-excerpt">The cooperative roguelike deckbuilder sequel Hellcard II has been given a launch date, as it arrives on PC via Steam on January 21.</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/exploding-kittens-launches-new-chaotic-family-game-mystery-meat/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Mystery-Meat-Box-Art-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Exploding Kittens Launches New Chaotic Family Game: Mystery Meat" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Mystery-Meat-Box-Art-350x350.jpg" alt="Exploding Kittens Launches New Chaotic Family Game: Mystery Meat" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/exploding-kittens-launches-new-chaotic-family-game-mystery-meat/"><h3 class="latest-headline" rel="bookmark">Exploding Kittens Launches New Chaotic Family Game: Mystery Meat</h3></a></div><div class="latest-article-excerpt">Mystery Meat is the latest chaotic family game from Exploding Kittens, where you'll be challenged mentally and physically for points</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/both-farming-simulator-games-got-free-content-updates-for-christmas/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/FS25-CU8-Summers-1-en-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Both Farming Simulator Games Got Free Content Updates For Christmas" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/FS25-CU8-Summers-1-en-350x350.jpg" alt="Both Farming Simulator Games Got Free Content Updates For Christmas" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/both-farming-simulator-games-got-free-content-updates-for-christmas/"><h3 class="latest-headline" rel="bookmark">Both Farming Simulator Games Got Free Content Updates For Christmas</h3></a></div><div class="latest-article-excerpt">Both of the current Farming Simulator titles were given free updates this month as a sort of Christmas present to players</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/mattle-challenges-your-coordination-skills-with-swing-shot-tower/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Swing-Shot-Tower-1-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Mattle Challenges Your Coordination Skills With Swing Shot Tower" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Swing-Shot-Tower-1-350x350.jpg" alt="Mattle Challenges Your Coordination Skills With Swing Shot Tower" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/mattle-challenges-your-coordination-skills-with-swing-shot-tower/"><h3 class="latest-headline" rel="bookmark">Mattel Challenges Your Coordination Skills With Swing Shot Tower</h3></a></div><div class="latest-article-excerpt">Mattel dropped a new challenging title called Swing Shot Tower, which will put your coordination to the test while getting hooked</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/mattel-officially-launches-pictionary-air-takeover/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Pictionary-Air-Takeover-1-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Mattel Officially Launches Pictionary Air Takeover" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Pictionary-Air-Takeover-1-350x350.jpg" alt="Mattel Officially Launches Pictionary Air Takeover" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/mattel-officially-launches-pictionary-air-takeover/"><h3 class="latest-headline" rel="bookmark">Mattel Officially Launches Pictionary Air: Takeover</h3></a></div><div class="latest-article-excerpt">Take Pictionary to an entirely new level as Pictionary Air Takeover will have you drawing your challenges in air to appear on a TV</div></div></a></article></div></section></div><div id="bottom_spacer"><div id="bottom_leaderboard" class="center" data-pw-desk="leaderboard_btf" data-pw-mobi="leaderboard_btf"></div></div>
+</div><div id="footer-wrapper">
+  <footer id="colophon" class="pure-u-1-1 align-center" role="contentinfo">
+    <div id="ownership_statement">Bleeding Cool is owned and operated by Avatar Press, Inc.  For more information, visit our <a href='/contact/'>contact page</a>.</div>
+     &copy; 2021 <a href ="/">Bleeding Cool</a> | <a href='/contact/'>Contact Us</a> | <a href='/about/'>About Us</a> | <a href='/privacy-policy/'>Privacy Policy</a>
+  </footer>
+</div>
+</div><script>
+  setTimeout(function() {
+      if (document.querySelector('.gallery')) {
+          var css = document.createElement("link");
+          css.rel = "stylesheet";
+          css.type = "text/css";
+          css.href = "/simpleLightbox.min.css";
+          document.getElementsByTagName("head")[0].appendChild(css);
+          var js = document.createElement("script");
+          js.src = "/simpleLightbox.min.js";
+          document.getElementsByTagName("head")[0].appendChild(js);
+          setTimeout(function() {
+              new SimpleLightbox({elements: '.gallery a'});
+              console.log("Created lightbox for gallery.");
+              new SimpleLightbox({elements: 'figure a'});
+              console.log("Created lightbox for all images w/ captions.");
+          }, 2000);
+      }
+  }, 5000);
+</script>
+</body></html>
