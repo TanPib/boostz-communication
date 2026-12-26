@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ c'est les vacances, les cartes qui sentent l'été</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// Thème (type 16), Reel (sat. 03/07/2027, 10:00): the French summer holidays start on Saturday
+// 03/07/2027, after classes, in all three zones (calendrier scolaire 2026-2027, service-public.gouv.fr,
+// vacances-scolaires.com, read on 26/12/2026). The cards that smell of summer, one card per beat,
+// Pokémon, Lorcana, One Piece. Copied from theme-fete-musique-reel.html (21/06).
+// What each beat says is printed on the card or seen on its art (scans read on 26/12/2026):
+// - Pokémon, Évolutions (xy12, ©2016), Pikachu Surfeur 111/108, Toshinao Aoki: Pikachu on a
+//   surfboard, « L'été, on aperçoit souvent des bandes de Pikachu surfant sur les vagues. »
+// - Lorcana, Premier Chapitre, Stitch, Surfeur insouciant 21/204, Marcel Berg: red sunglasses, a
+//   surfboard, a sandwich, and « "Alors, comme ça, tu viens de l'espace ? Il paraît qu'il y a de
+//   belles vagues là-haut." – David ».
+// - One Piece, Adventure on Kami's Island (OP-15, English edition), Franky OP15-089 UC: sunglasses,
+//   an open shirt and swim trunks, fist raised (Bandai's official image via the app's catalogue,
+//   « SAMPLE »). Franky is the shipwright of Luffy's Straw Hat crew (the One Piece manga).
+// - Lorcana, Premier Chapitre, Vaiana, Choisie par l'Océan 117/204, Tanisha Cherislin: barefoot on
+//   the sand between two walls of waves, « "Tu sais qui tu es." » (« Know Who You Are » on the card).
+// The surfing cards of the 08/07 « La plage » binder page were chosen so as not to meet these: none
+// of these four cards is elsewhere in PLANNING.md or the caption drafts (grep of 26/12/2026); the
+// Vaiana of the 12/05 « Choisis ta princesse » is another card (de Motunui 14/204).
+// Two seasonal icons: the sun of the summer pages and the sparkle of stickers.js. No prices.
+// Music: Mixkit n° 27 (Serene Moments), from 0 s.
+window.PUB = '2027-07-03';
+ICONS.soleil = ICONS.soleil || `<circle cx="50" cy="50" r="22" fill="${SUN}"/><g fill="${SUN}">${[0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<path d="M46 6 L54 6 L50 20 Z" transform="rotate(${a} 50 50)"/>`).join('')}</g>`;
+const STEP = 4.6, T0 = 3.6;
+const P = 'pokemon', L = 'lorcana', O = 'onepiece';
+const TCGD = 825 / 600, RAV = 2048 / 1468, OPB = 838 / 600;
+const one = (img, k, w = 420) => (a, o) => card(img, 540 - w / 2, 290, w, -3, 3, { h: Math.round(w * k), attrs: A(a, o, -3) });
+const BEATS = [
+  { g: P, k: 'POKÉMON · ÉVOLUTIONS', t: 'L’été,<br>c’est écrit dessus.', b: 'Pikachu Surfeur, et sur sa carte&nbsp;:<br>«&nbsp;L’été, on aperçoit souvent des bandes<br>de Pikachu surfant sur les vagues.&nbsp;»',
+    v: one('assets/va-pk-pikachu-surfeur-xy12-111.png', TCGD) },
+  { g: L, k: 'LORCANA · PREMIER CHAPITRE', t: 'Lunettes de soleil<br>et sandwich.', b: 'Stitch, Surfeur insouciant, et ce que<br>lui dit David sur la carte&nbsp;: «&nbsp;Alors, comme ça,<br>tu viens de l’espace&nbsp;? Il paraît qu’il y a<br>de belles vagues là-haut.&nbsp;»',
+    v: one('assets/va-lo-stitch-surfeur-set1-21.jpg', RAV) },
+  { g: O, k: 'ONE PIECE · ADVENTURE ON KAMI’S ISLAND', t: 'En tenue<br>de plage.', b: 'Franky, le charpentier de l’équipage<br>de Luffy&nbsp;: lunettes de soleil, chemise<br>ouverte et maillot de bain, même au combat.',
+    v: one('assets/va-op-franky-op15-089.png', OPB) },
+  { g: L, k: 'LORCANA · PREMIER CHAPITRE', t: 'Les pieds<br>dans le sable.', b: 'Vaiana, Choisie par l’Océan, marche<br>pieds nus entre deux murs de vagues.<br>Sur sa carte&nbsp;: «&nbsp;Tu sais qui tu es.&nbsp;»',
+    v: one('assets/va-lo-vaiana-ocean-set1-117.jpg', RAV) },
+];
+const beat = (e, i) => {
+  const at = T0 + i * STEP, out = at + STEP - .3;
+  return `${e.v(at, out)}
+  <div class="abs lab" ${A(at, out, 0, 'rise')} style="left:0;top:930px;width:1080px;text-align:center;font-size:28px;letter-spacing:6px;color:${GAMES[e.g][1]}">${e.k}</div>
+  <div class="abs h" ${A(at + .2, out, 0, 'rise')} style="left:0;top:985px;width:1080px;text-align:center;font-size:84px;line-height:1.08">${e.t}</div>
+  <div class="abs mut" ${A(at + .8, out, 0, 'rise')} style="left:50px;right:50px;top:1200px;text-align:center;font-weight:600;font-size:38px;line-height:1.35">${e.b}</div>`;
+};
+const END = T0 + BEATS.length * STEP;
+// The opening repeats the hook (accroche.html#vacances), so the dissolve lands on it.
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[930, 1440, 80, 6], [70, 1450, 80, -8]])}</div>
+  ${reelPath('M-20 1840 C160 1800 300 1890 520 1850 S860 1790 1100 1830')}
+  ${deco([['soleil', 190, 110, 120, -8], ['etincelle', 790, 115, 115, 6]])}
+  <div class="abs lab" ${A(-1, T0 - .3, 0, 'fade')} style="left:0;top:290px;width:1080px;text-align:center;font-size:30px;letter-spacing:8px;color:${SUN}">C’EST LES VACANCES</div>
+  <div class="abs h" ${A(-1, T0 - .3, 0, 'fade')} style="left:0;top:350px;width:1080px;text-align:center;font-size:96px;line-height:1.05">Les cartes qui<br><span style="color:${SUN}">sentent l’été.</span></div>
+  ${card('assets/va-pk-pikachu-surfeur-xy12-111.png', 90, 700, 330, -9, 3, { h: Math.round(330 * TCGD), attrs: A(-1, T0 - .3, -9) })}${card('assets/va-op-franky-op15-089.png', 660, 700, 330, 9, 3, { h: Math.round(330 * OPB), attrs: A(-1, T0 - .3, 9) })}${card('assets/va-lo-stitch-surfeur-set1-21.jpg', 365, 660, 350, 0, 4, { h: Math.round(350 * RAV), attrs: A(-1, T0 - .3, 0) })}
+  ${st(240, 1260, 600, 170, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:76px;color:${DARK};white-space:nowrap">4 cartes d’été</div>`, { fill: SUN, r: -3, z: 8, attrs: A(-1, T0 - .3, -3) })}
+  <div class="abs mut" ${A(-1, T0 - .3, 0, 'fade')} style="left:0;top:1480px;width:1080px;text-align:center;font-weight:600;font-size:34px">Pokémon, Lorcana et One Piece</div>
+  ${BEATS.map(beat).join('')}
+  <div class="abs" ${A(T0, END - .3, 0, 'fade')} style="left:70px;right:70px;top:1580px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.45)">Textes lus sur les cartes. Scans&nbsp;: TCGdex (Pokémon), Ravensburger (Lorcana), Bandai (One&nbsp;Piece, carte anglaise, «&nbsp;SAMPLE&nbsp;»).<br>Pokémon&nbsp;©&nbsp;Nintendo / Creatures / GAME&nbsp;FREAK. Disney&nbsp;Lorcana&nbsp;©&nbsp;Disney. One&nbsp;Piece&nbsp;©&nbsp;Eiichiro&nbsp;Oda / Shueisha, Toei&nbsp;Animation.</div>
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:430px;width:1080px;text-align:center;font-size:88px">Bonnes<br><span style="color:${SUN}">vacances&nbsp;!</span></div>
+  <div class="abs mut" ${A(END + .4, null, 0, 'rise')} style="left:0;top:760px;width:1080px;text-align:center;font-weight:600;font-size:36px">Et toi, tu emportes quelles cartes&nbsp;?</div>
+  <div ${A(END + .7, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(900, 110)}</div>`, END + 3.6);
+</script></body></html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ histoire du Luffy ST01-001</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// L'histoire d'une carte (type 22), Reel, sun. 11/07/2027, 18:00: the Monkey.D.Luffy leader ST01-001
+// of the Straw Hat Crew starter deck, copied from histoire-shanks-op01-reel.html (28/05/2027).
+// Facts, read on 26/12/2026 (pages saved in donnees/pages/):
+//  - Bandai Japan, lst-jp-st01-04.html: the four starter decks ST-01 to ST-04 « 同時発売 » (released the
+//    same day), 08/07/2022, 990 yen each. The first booster, OP-01, followed on 22/07/2022 (Bandai, see
+//    histoire-shanks-op01-reel.html). So ST01-001 is the game's card n° 001, one of its four first
+//    leaders: the Reel says so, not « the first leader ».
+//  - Bandai English, lst-bandai-st01-04-en.html: released 02/12/2022, 11,99 $, a 51-card deck, 1 leader;
+//    lst-bandai-st01-04-pre.html: « Super Pre-Release Version », 30/09/2022, « Exclusive Leader Card
+//    illustration and first edition gold stamp ».
+//  - Bandai card lists (lst-cardlist-st01-001-en.html, -jp.html): Life 5, Power 5000, red, Supernovas/
+//    Straw Hat Crew, « [Activate: Main] [Once Per Turn] Give this Leader or 1 of your Characters up to
+//    1 rested DON!! card. » The Japanese list has three other versions: _p1 Family Deck Set, _p3 Flagship
+//    Battle 2022 winner's prize (numbered 001/500 on Bandai's image), _p4 Weekly Shōnen Jump mail-in.
+//  - Bandai errata page (lst-errata-en.html), 26/09/2022 (announced on 02/09): ST01-001 « Before: ...
+//    Give this Leader or 1 of your Characters 1 rested DON!! card. After: ... up to 1 rested DON!!
+//    card. », to « better match the Japanese text ». TCGplayer's photo of the English deck card and of the
+//    Super Pre-Release still read « 1 rested DON!! »; the Revision Pack reprint (TCGplayer group 23890,
+//    published 26/11/2024) reads « up to 1 ».
+//  - Prices: TCGplayer through tcgcsv, read on 26/12/2026 06:40 UTC (the prices of 25/12), English cards,
+//    market price: ST01-001 of the deck 28.97 $ (288228), Super Pre-Release 752.86 $ (412113), Revision
+//    Pack 5.15 $ (599769). Converted at the ECB rate of 24/12/2026 (0.93502, the last before 25/12).
+//    The app's catalogue has no starter-deck card: the Reel never says « suis sa cote dans BoostZ ».
+// Images: TCGplayer photos of the English deck card (715 x 1000, already in assets for the 24/06 Reel),
+// of the Super Pre-Release (674 x 941) and of the ST-01 box (521 x 1000), clean; Bandai's official
+// images (600 x 838) of the Revision Pack and of the Japanese Flagship Battle and Family versions carry
+// « SAMPLE », printed by Bandai, and the credit line says so.
+// Six weeks: ST01-001 is one of the six leaders of the 24/06 Reel « Choisis ta couleur » (17 days before,
+// same TCGplayer photo); nothing else in PLANNING.md or the captions (grep « ST01-001 », 26/12/2026).
+window.PUB = '2027-07-11';
+const C = GAMES.onepiece[1];
+const R = '2026-12-24';
+const P = { deck: [28.97, eurDu(28.97, R)], pre: [752.86, eurDu(752.86, R)], rp: [5.15, eurDu(5.15, R)] };
+const STEP = 4.2, T0 = 3.4;
+const IMG = {
+  deck: ['assets/cbt-st01-001-luffy-tcgp.jpg', 715, 1000], pre: ['assets/lst-st01-001-pre-tcgp.jpg', 674, 941],
+  rp: ['assets/lst-st01-001-rp-tcgp.jpg', 600, 838], box: ['assets/lst-st01-deck-tcgp.jpg', 521, 1000],
+  fb: ['assets/lst-st01-001-p3-jp.png', 600, 837], fam: ['assets/lst-st01-001-p1-jp.png', 600, 838],
+};
+const ocard = (k, x, y, w, r, z, attrs) => { const [img, iw, ih] = IMG[k]; return card(img, x, y, w, r, z, { h: Math.round(w * ih / iw), attrs }); };
+// A band [y0, y1] (fractions of the height) of a card image, w px wide, in a sticker frame: its text line.
+const band = (k, y0, y1, x, y, w, r, attrs, b = INK) => {
+  const [img, iw, ih] = IMG[k], s = w / iw, h = Math.round((y1 - y0) * ih * s);
+  return `<div ${attrs} class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);border:7px solid ${b};border-radius:20px;overflow:hidden;box-shadow:12px 12px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box">
+    <img src="${img}" style="position:absolute;left:0;top:${-y0 * ih * s}px;width:${w}px;height:${ih * s}px;max-width:none"></div>`;
+};
+const tag = (x, y, w, text, fill, r, at, out, size = 52) => st(x, y, w, 110, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:${size}px;color:${DARK};white-space:nowrap">${text}</div>`, { fill, r, z: 6, attrs: A(at, out, r) });
+const lab = (x, y, w, text, at, out, color = VSOFT) => `<div class="abs lab" ${A(at, out, 0, 'rise')} style="left:${x}px;top:${y}px;width:${w}px;text-align:center;font-size:24px;letter-spacing:4px;color:${color}">${text}</div>`;
+const BEATS = [
+  { k: '08/07/2022 · AU JAPON', t: 'Quatre decks<br>le même jour.', b: 'Le jeu de cartes One Piece commence<br>par ses decks de démarrage ST-01 à ST-04,<br>990 yens chacun. Le premier booster suit le 22/07.',
+    v: (a, o) => ocard('box', 395, 300, 290, -3, 3, A(a, o, -3)) },
+  { k: 'ST01-001 · LEADER', t: 'Cinq vies,<br>5&nbsp;000 de puissance.', b: 'Une fois par tour, il donne une carte DON!!<br>au repos à lui-même ou à un de tes persos.',
+    v: (a, o) => ocard('deck', 365, 300, 350, 2, 3, A(a, o, 2)) },
+  { k: '30/09/2022 · EN ANGLAIS', t: 'Une version<br>avant-première.', b: 'Le deck «&nbsp;Super Pre-Release&nbsp;» arrive avant<br>la sortie, avec une autre illustration<br>et un tampon doré.',
+    v: (a, o) => `${ocard('deck', 130, 320, 330, -5, 3, A(a, o, -5))}${ocard('pre', 600, 300, 330, 4, 4, A(a + .3, o, 4))}
+      ${lab(110, 820, 370, 'LE DECK, 02/12/2022', a + .5, o)}${lab(580, 820, 370, 'SUPER PRE-RELEASE', a + .7, o, C)}` },
+  { k: 'DEUX MOTS EN PLUS', t: '«&nbsp;Up to&nbsp;»,<br>comme au Japon.', b: 'Bandai corrige son texte anglais le 26/09/2022&nbsp;:<br>«&nbsp;jusqu’à&nbsp;» une DON!!, comme en japonais.<br>La réimpression de 2024 l’écrit.',
+    v: (a, o) => `${lab(90, 330, 900, 'LA CARTE DU DECK', a, o)}
+      ${band('deck', .615, .705, 90, 370, 900, -1, A(a + .1, o, -1))}
+      ${lab(90, 610, 900, 'LA RÉIMPRESSION DE 2024', a + .6, o, C)}
+      ${band('rp', .615, .705, 90, 650, 900, 1, A(a + .7, o, 1), C)}` },
+  { k: 'AU JAPON, ENCORE', t: 'Gagnée en tournoi,<br>numérotée.', b: 'Le prix des vainqueurs des Flagship Battle 2022,<br>numéroté sur 500, et une version<br>du Family Deck Set.',
+    v: (a, o) => `${ocard('fb', 140, 300, 340, -4, 3, A(a, o, -4))}${ocard('fam', 600, 300, 340, 4, 4, A(a + .3, o, 4))}
+      ${lab(110, 820, 400, 'FLAGSHIP BATTLE 2022', a + .5, o, C)}${lab(570, 820, 400, 'FAMILY DECK SET', a + .7, o)}` },
+  { k: 'SA COTE · 25/12/2026', t: 'De ' + eur(P.rp[1]) + '<br>à ' + eur(P.pre[1]) + '.', b: '',
+    v: (a, o) => `${ocard('rp', 70, 300, 280, -5, 3, A(a, o, -5))}${ocard('deck', 400, 300, 280, 0, 3, A(a + .2, o, 0))}${ocard('pre', 730, 300, 280, 5, 3, A(a + .4, o, 5))}
+      ${tag(60, 720, 300, eur(P.rp[1]), INK, -3, a + .9, o)}${tag(380, 720, 300, eur(P.deck[1]), INK, 2, a + 1.1, o)}${tag(700, 720, 330, eur(P.pre[1]), C, -2, a + 1.4, o, 48)}
+      <div class="abs mut" ${A(a + 1.6, o, 0, 'rise')} style="left:60px;right:60px;top:1210px;text-align:center;font-weight:600;font-size:32px;line-height:1.4">Cartes anglaises, prix du marché TCGplayer&nbsp;:<br>réimpression (${usd(P.rp[0])}), deck (${usd(P.deck[0])}) et Super<br>Pre-Release (${usd(P.pre[0])}), convertis au taux BCE du 24/12/2026.</div>` },
+];
+const beat = (e, i) => {
+  const at = T0 + i * STEP, out = i === BEATS.length - 1 ? END - .3 : at + STEP - .3;
+  return `${e.v(at, out)}
+  <div class="abs lab" ${A(at, out, 0, 'rise')} style="left:0;top:930px;width:1080px;text-align:center;font-size:28px;letter-spacing:7px;color:${C}">${e.k}</div>
+  <div class="abs h" ${A(at + .2, out, 0, 'rise')} style="left:0;top:985px;width:1080px;text-align:center;font-size:84px;line-height:1.08">${e.t}</div>
+  ${e.b ? `<div class="abs mut" ${A(at + .8, out, 0, 'rise')} style="left:50px;right:50px;top:1210px;text-align:center;font-weight:600;font-size:38px;line-height:1.35">${e.b}</div>` : ''}`;
+};
+const END = T0 + BEATS.length * STEP + 1.6;
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[940, 1400, 64, 6], [70, 1410, 64, -8]])}</div>
+  ${reelPath('M-20 1840 C160 1800 300 1890 520 1850 S860 1790 1100 1830')}
+  <div class="abs" ${A(.2, END - .3, 0, 'rise')} style="left:70px;top:130px;display:flex;align-items:center;gap:22px">${emblemDisc('onepiece', 84)}<div><div class="lab" style="font-size:26px;letter-spacing:6px;color:${C}">ONE PIECE</div><div class="lab" style="font-size:24px;letter-spacing:5px;color:${VSOFT};margin-top:6px">L’HISTOIRE D’UNE CARTE</div></div></div>
+  ${ocard('deck', 350, 290, 380, -3, 3, A(.4, T0 - .3, -3))}
+  <div class="abs h" ${A(.9, T0 - .3, 0, 'rise')} style="left:0;top:950px;width:1080px;text-align:center;font-size:100px;line-height:1.08">La carte n°&nbsp;001<br><span style="color:${C}">du jeu One Piece.</span></div>
+  <div class="abs mut" ${A(1.5, T0 - .3, 0, 'rise')} style="left:0;top:1200px;width:1080px;text-align:center;font-weight:600;font-size:40px">Monkey.D.Luffy, ST01-001, leader.</div>
+  ${BEATS.map(beat).join('')}
+  <div class="abs" ${A(.3, END - .3, 0, 'fade')} style="left:70px;right:70px;top:1590px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.45)">Sources&nbsp;: Bandai (ST-01 à ST-04 au Japon le 08/07/2022, en anglais le 02/12/2022, Super Pre-Release le 30/09/2022, errata du 26/09/2022, liste officielle des cartes), prix du marché TCGplayer du 25/12/2026. Images&nbsp;: TCGplayer (deck, Super Pre-Release, boîte), Bandai («&nbsp;SAMPLE&nbsp;» d’origine&nbsp;: réimpression, Flagship Battle, Family Deck Set). One&nbsp;Piece&nbsp;©&nbsp;Eiichiro&nbsp;Oda&nbsp;/ Shueisha, Toei&nbsp;Animation.</div>
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:470px;width:1080px;text-align:center;font-size:88px">Et toi, ton premier<br><span style="color:${C}">leader&nbsp;?</span></div>
+  <div ${A(END + .5, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, END + 3.6);
+</script></body></html>

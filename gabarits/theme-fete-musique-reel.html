@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ fête de la musique, les musiciens des cartes</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// Thème (type 16), Reel (mon. 21/06/2027, 10:00): the Fête de la musique, every 21 June in France
+// since 1982 (ministère de la Culture). The musicians of the cards, one card per beat, Pokémon,
+// Lorcana, One Piece. Copied from theme-fete-des-meres-reel.html (30/05).
+// Every fact is printed on the card shown (read on the scans, 26/12/2026), except Brook's role:
+// - Pokémon, Jungle (French edition, « ©1999-2000 Wizards »), Rondoudou 54/64, Kagemaru Himeno:
+//   « Quand ses yeux s'illuminent, il chante une mystérieuse berceuse. », its attack « Comptine :
+//   Le Pokémon Défenseur est maintenant Endormi. » (TCGdex base2-54, same text).
+// - Pokémon, Mascarade Crépusculaire (sv06, © 2024), Gorythmic 016/167, toriyufu: « N° 0812
+//   Pokémon Batteur », « Il contrôle le pouvoir de sa souche singulière en tapant en rythme
+//   dessus. », attack « Tambour Battant » (TCGdex sv06-016).
+// - Lorcana, Premier Chapitre, Sébastien, Compositeur à la Cour 19/204, Isaiah Mesq: a baton in
+//   his claw, « Mélomane 4 (Ce personnage est considéré comme ayant un coût de 4 pour chanter des
+//   chansons.) » (the app's catalogue, CatalogCard lorcana, same text).
+// - Lorcana, Hyperia City, Miguel Rivera, Musicien de rue, enchantée 224/204, Omar Lozano: a guitar
+//   in his hands, ability « PARTAGER LA MUSIQUE » (Coco, « ©Disney/Pixar » on the card).
+// - One Piece, Adventure on Kami's Island (OP-15, English edition), Brook OP15-032 SR, parallel
+//   art: Brook playing the violin among musical notes (Bandai's official image via the app's
+//   catalogue, « SAMPLE »). Brook is the musician of Luffy's Straw Hat crew (the One Piece manga).
+// None of these five cards is elsewhere in PLANNING.md or the caption drafts (grep of 26/12/2026);
+// the Sébastien card was in the hidden-Mickey carousel of 22/03, thirteen weeks before.
+// Two seasonal icons: a double note (drawn here) and the sparkle of stickers.js. No prices.
+// Music: Mixkit n° 135 (Sleepy Cat), from 0 s.
+window.PUB = '2027-06-21';
+ICONS.note = `<g fill="${PINK}"><ellipse cx="28" cy="80" rx="17" ry="12" transform="rotate(-22 28 80)"/><ellipse cx="76" cy="70" rx="17" ry="12" transform="rotate(-22 76 70)"/><path d="M38 78 L38 22 L92 10 L92 68 L84 68 L84 26 L46 34 L46 78 Z"/></g>`;
+const STEP = 4.6, T0 = 3.6;
+const P = 'pokemon', L = 'lorcana', O = 'onepiece';
+const TCGD = 825 / 600, RAV = 2048 / 1468, OPB = 838 / 600;
+const one = (img, k, w = 420) => (a, o) => card(img, 540 - w / 2, 290, w, -3, 3, { h: Math.round(w * k), attrs: A(a, o, -3) });
+const BEATS = [
+  { g: P, k: 'POKÉMON · JUNGLE', t: 'Le chanteur<br>qui endort la salle.', b: 'Rondoudou, sur sa carte de Jungle&nbsp;:<br>«&nbsp;Quand ses yeux s’illuminent, il chante<br>une mystérieuse berceuse.&nbsp;» Son attaque,<br>Comptine, endort le Pokémon adverse.',
+    v: one('assets/fm-pk-rondoudou-base2-54.png', TCGD) },
+  { g: P, k: 'POKÉMON · MASCARADE CRÉPUSCULAIRE', t: 'Le batteur.', b: 'Gorythmic, «&nbsp;Pokémon Batteur&nbsp;»&nbsp;:<br>«&nbsp;Il contrôle le pouvoir de sa souche<br>singulière en tapant en rythme dessus.&nbsp;»<br>Son attaque&nbsp;: Tambour Battant.',
+    v: one('assets/fm-pk-gorythmic-sv06-016.png', TCGD) },
+  { g: L, k: 'LORCANA · PREMIER CHAPITRE', t: 'Le chef<br>d’orchestre.', b: 'Sébastien, Compositeur à la Cour,<br>la baguette dans la pince. Dans Lorcana,<br>on chante des chansons&nbsp;: avec Mélomane&nbsp;4,<br>il chante celles qui coûtent jusqu’à&nbsp;4.',
+    v: one('assets/hm-sebastien.jpg', RAV) },
+  { g: L, k: 'LORCANA · HYPERIA CITY', t: 'Le guitariste<br>de rue.', b: 'Miguel Rivera, Musicien de rue,<br>en version enchantée, la guitare à la main.<br>Le nom de sa capacité&nbsp;: «&nbsp;Partager la musique&nbsp;».',
+    v: one('assets/fm-lo-miguel-set14-224.jpg', RAV) },
+  { g: O, k: 'ONE PIECE · ADVENTURE ON KAMI’S ISLAND', t: 'Le violoniste.', b: 'Brook, le musicien de l’équipage<br>de Luffy, joue du violon au milieu<br>des notes sur sa version parallèle.',
+    v: one('assets/fm-op-brook-op15-032-p1.png', OPB) },
+];
+const beat = (e, i) => {
+  const at = T0 + i * STEP, out = at + STEP - .3;
+  return `${e.v(at, out)}
+  <div class="abs lab" ${A(at, out, 0, 'rise')} style="left:0;top:930px;width:1080px;text-align:center;font-size:28px;letter-spacing:6px;color:${GAMES[e.g][1]}">${e.k}</div>
+  <div class="abs h" ${A(at + .2, out, 0, 'rise')} style="left:0;top:985px;width:1080px;text-align:center;font-size:84px;line-height:1.08">${e.t}</div>
+  <div class="abs mut" ${A(at + .8, out, 0, 'rise')} style="left:50px;right:50px;top:1200px;text-align:center;font-weight:600;font-size:38px;line-height:1.35">${e.b}</div>`;
+};
+const END = T0 + BEATS.length * STEP;
+// The opening repeats the hook (accroche.html#fete-musique), so the dissolve lands on it.
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[930, 1440, 80, 6], [70, 1450, 80, -8]])}</div>
+  ${reelPath('M-20 1840 C160 1800 300 1890 520 1850 S860 1790 1100 1830')}
+  ${deco([['note', 190, 110, 120, -8], ['etincelle', 790, 115, 115, 6]])}
+  <div class="abs lab" ${A(-1, T0 - .3, 0, 'fade')} style="left:0;top:290px;width:1080px;text-align:center;font-size:30px;letter-spacing:8px;color:${SUN}">FÊTE DE LA MUSIQUE · 21 JUIN</div>
+  <div class="abs h" ${A(-1, T0 - .3, 0, 'fade')} style="left:0;top:350px;width:1080px;text-align:center;font-size:96px;line-height:1.05">Les musiciens<br><span style="color:${SUN}">des cartes.</span></div>
+  ${card('assets/fm-pk-rondoudou-base2-54.png', 90, 700, 330, -9, 3, { h: Math.round(330 * TCGD), attrs: A(-1, T0 - .3, -9) })}${card('assets/fm-op-brook-op15-032-p1.png', 660, 700, 330, 9, 3, { h: Math.round(330 * OPB), attrs: A(-1, T0 - .3, 9) })}${card('assets/hm-sebastien.jpg', 365, 660, 350, 0, 4, { h: Math.round(350 * RAV), attrs: A(-1, T0 - .3, 0) })}
+  ${st(240, 1260, 600, 170, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:76px;color:${DARK};white-space:nowrap">5 musiciens</div>`, { fill: SUN, r: -3, z: 8, attrs: A(-1, T0 - .3, -3) })}
+  <div class="abs mut" ${A(-1, T0 - .3, 0, 'fade')} style="left:0;top:1480px;width:1080px;text-align:center;font-weight:600;font-size:34px">Pokémon, Lorcana et One Piece</div>
+  ${BEATS.map(beat).join('')}
+  <div class="abs" ${A(T0, END - .3, 0, 'fade')} style="left:70px;right:70px;top:1580px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.45)">Textes lus sur les cartes. Scans&nbsp;: TCGdex (Pokémon), Ravensburger (Lorcana), Bandai (One&nbsp;Piece, carte anglaise, «&nbsp;SAMPLE&nbsp;»).<br>Pokémon&nbsp;©&nbsp;Nintendo / Creatures / GAME&nbsp;FREAK. Disney&nbsp;Lorcana&nbsp;©&nbsp;Disney, Coco&nbsp;©&nbsp;Disney/Pixar. One&nbsp;Piece&nbsp;©&nbsp;Eiichiro&nbsp;Oda / Shueisha, Toei&nbsp;Animation.</div>
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:430px;width:1080px;text-align:center;font-size:88px">Bonne fête<br><span style="color:${SUN}">de la<br>musique.</span></div>
+  <div class="abs mut" ${A(END + .4, null, 0, 'rise')} style="left:0;top:760px;width:1080px;text-align:center;font-weight:600;font-size:36px">Et toi, tu joues de quoi&nbsp;?</div>
+  <div ${A(END + .7, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(900, 110)}</div>`, END + 3.6);
+</script></body></html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ Jungle sans symbole</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// Erreurs d'impression (type 20), Pokémon, fri. 09/07/2027, 18:00, copied from
+// erreurs-jungle-sans-symbole-reel.html (15/01/2027). Subject: the Japanese Base Set of 1996, whose first
+// print has no rarity symbol. Not the angle of the 15/01 Reel (an English set, 1999, missing its SET
+// symbol): here a Japanese set, its RARITY symbol, the first print and its other line, and its sales.
+// Facts, read on 26/12/2026 (pages in donnees/pages/):
+// - CGC Cards, « CGC Trading Cards Grades "No Rarity" Charizard a CGC 9.5 », 09/02/2023 (nr-cgc-11258.html):
+//   « In Japan, however, the first print release of Base Set didn't include a 1st Edition symbol.
+//   Instead, this early print run included cards that lacked a rarity symbol in the bottom right-hand
+//   corner of the card. These cards are extremely scarce due to their short print run. »
+// - CGC Cards, « Featured Card of the Month: (1996) Japanese Base Set Charizard », 07/01/2026
+//   (nr-cgc-14812.html): « CGC has certified 3,009 examples of standard Charizard and 123 of the No
+//   Rarity Symbol variety »; its photos: cert 4188729003 (« Holo - No Rarity Symbol », CGC 10) and cert
+//   4308773015 (« Holo », CGC 10). On them: no symbol after « No.006 » on the first, a small one on the
+//   second; and the Pokédex line reads 身長1.5m 体重70.5kg on the first, 身長1.7m 体重90.5kg on the second.
+// - Release date 20/10/1996: Elite Fourum, « A Guide Explaining Why No Rarity Comes From Packs AND
+//   Decks », 01/06/2017 (nr-ef-16617.json; « Pokemon cards were released and printed by Media Factory in
+//   Japan on 20th October 1996 »). Bulbapedia refused the workflow.
+// - Sales, PSA 10 no-rarity Charizard: 264 000 $ at Heritage's Trading Card Games Signature Auction of
+//   23-24/09/2022 (Antiques and the Arts Weekly, 27/09/2022, nr-antiques-ha.html), converted at the ECB
+//   rate of 23/09/2022 (1.0252, nr-fx-usd-eur-2022-09.json); 1 700 000 $ on 03/03/2026, « the most
+//   expensive Charizard of all time » (Sports Illustrated Collectibles, 03/04/2026, figures from Card
+//   Ladder, nr-si-march2026.html), at the ECB rate of 03/03/2026 (0.86162, nr-fx-usd-eur-2026-03.json).
+//   The copies in the photos are CGC-graded ones, not the copies sold: the source line says so.
+// Photos: CGC's own photos of two slabs (320 x 541, the largest CGC serves, shown at most 1.3x).
+// French name: Dracaufeu (the card is Japanese, リザードン). Six weeks: a Dracaufeu (English 1st Edition,
+// another card) is the 26/06 « histoire » Reel, and the 10/07 « Tu préfères ? » plans « un Dracaufeu »:
+// said in the note to TanPib.
+window.PUB = '2027-07-09';
+const C = GAMES.pokemon[1];
+const T0 = 4.2, STEP = 5.6;
+const RED = '#F2545B', GREEN = '#5FD3A3';
+const R1 = 1.0252, R2 = 0.86162, S1 = 264000, S2 = 1700000;
+const E1 = Math.round(S1 * R1 * 100) / 100, E2 = Math.round(S2 * R2 * 100) / 100;
+// Converted euros always to the cent (1 464 754,00 €), as the other posts write them.
+const eurCent = (v) => v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €';
+const IMG = { nr: ['assets/nr-cgc-cz10-std.jpg', 320, 541], std: ['assets/nr-cgc-cz10-nr.jpg', 320, 541] };
+// Where the rarity symbol is (or should be) on each slab photo, as fractions: after « No.006 ».
+const SYM = { nr: [.86, .921], std: [.86, .921] };
+const RING = { nr: [.075, .03], std: [.075, .03] };
+// The Pokédex line (height, weight) on each slab, a highlighter stroke [x0, y0, x1, y1].
+const DEX = { nr: [.2, .641, .8, .673], std: [.2, .654, .8, .686] };
+const ringMark = (cx, cy, rx, ry, color, attrs = '', thin = 0) => `<svg ${attrs} class="abs" width="${2 * rx + 60}" height="${2 * ry + 60}" style="left:${cx - rx - 30}px;top:${cy - ry - 30}px;overflow:visible;z-index:7;filter:drop-shadow(5px 5px 0 ${SHADOW})">${(thin ? [[INK, 9], [color, 5]] : [[INK, 13], [color, 7]]).map(([c, w]) => `<ellipse cx="${rx + 30}" cy="${ry + 30}" rx="${rx}" ry="${ry}" fill="none" stroke="${c}" stroke-width="${w}"/>`).join('')}</svg>`;
+const photo2 = ([img, W, H], x, y, w, attrs = '', crop = [0, 0, 1, 1], border = INK) => {
+  const [x0, y0, x1, y1] = crop, iw = w / (x1 - x0), ih = iw * H / W, h = Math.round((y1 - y0) * ih);
+  return `<div ${attrs} class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;overflow:hidden;border:7px solid ${border};border-radius:22px;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box">
+    <img src="${img}" style="position:absolute;max-width:none;width:${iw}px;height:${ih}px;left:${-x0 * iw}px;top:${-y0 * ih}px"></div>`;
+};
+const hOf = ([, W, H], w) => Math.round(w * H / W);
+// NB: CGC's photo files are named against their labels: nr-cgc-cz10-std.jpg is the slab labelled
+// « Holo - No Rarity Symbol » (cert 4188729003), nr-cgc-cz10-nr.jpg the one labelled « Holo » (cert
+// 4308773015), checked by eye on 26/12/2026: IMG maps them by what they show.
+const ringOn = (k, x, y, w, color, attrs) => { const h = hOf(IMG[k], w), [fx, fy] = SYM[k], [rx, ry] = RING[k];
+  return ringMark(x + 7 + fx * w, y + 7 + fy * h, rx * w, ry * h, color, attrs); };
+// A highlighter stroke over the Pokédex line of a slab photo placed at (x, y), w px wide.
+const dexOn = (k, x, y, w, color, attrs) => { const h = hOf(IMG[k], w), [x0, y0, x1, y1] = DEX[k];
+  return `<div ${attrs} class="abs" style="left:${x + 7 + x0 * w - 9}px;top:${y + 7 + y0 * h - 9}px;width:${(x1 - x0) * w + 8}px;height:${(y1 - y0) * h + 8}px;border:5px solid ${color};border-radius:8px;z-index:7;box-shadow:0 0 0 3px ${INK}"></div>`; };
+// The opening (also the hook, accroche.html#erreurs-no-rarity): the empty corner ringed, stamped.
+const OPW = 410, OPX = 90, OPY = 560;
+const opening = (a) => `${photo2(IMG.nr, OPX, OPY, OPW, a(0, 'stick'))}
+  ${ringOn('nr', OPX, OPY, OPW, RED, a(1.1, 'fade'))}
+  ${st(560, 600, 440, 126, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:70px;letter-spacing:5px;color:${INK}">ERREUR&nbsp;?</div>`, { fill: RED, r: -6, z: 8, attrs: a(.9, 'stick', -6) })}
+  <div class="abs ui" ${a(1.3, 'rise')} style="left:580px;top:790px;width:450px;font-size:40px;line-height:1.25;color:${INK}">Rien dans le coin…</div>
+  <div class="abs ui" ${a(1.6, 'rise')} style="left:580px;top:860px;width:450px;font-size:44px;line-height:1.2;color:${C}">…un symbole ici&nbsp;!</div>
+  ${photo2(IMG.std, 700, 990, 240, a(1.9, 'rise'))}
+  ${ringOn('std', 700, 990, 240, GREEN, a(2.2, 'fade'))}
+  <div class="abs" ${a(0, 'fade')} style="left:50px;right:50px;top:1645px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.5)">Dracaufeu (リザードン), set de base japonais de 1996. Photos CGC Cards.</div>`;
+const SCENES = [
+  { m: 'std', mc: GREEN, ml: 'Avec son symbole', n: 'nr', nc: RED, nl: 'Sans', mark: 'ring', title: 'Le symbole de rareté.',
+    detail: 'En bas à droite, après «&nbsp;No.006&nbsp;»&nbsp;: un petit symbole donne la rareté de la carte.',
+    src: 'Dracaufeu, set de base japonais (1996), deux cartes notées CGC 10. Photos et source&nbsp;: CGC Cards (09/02/2023, 07/01/2026).' },
+  { m: 'nr', mc: RED, ml: 'Le premier tirage', n: 'std', nc: GREEN, nl: 'La suite', mark: 'ring', title: 'Le tout premier tirage.',
+    detail: 'Au Japon, pas de tampon «&nbsp;1re édition&nbsp;»&nbsp;: les cartes sorties le 20/10/1996 n’ont pas de symbole de rareté.',
+    src: 'Source&nbsp;: CGC Cards (09/02/2023). Date de sortie&nbsp;: Elite Fourum (guide de 2017). Photos&nbsp;: CGC Cards.' },
+  { m: 'nr', mc: RED, ml: '1,5 m · 70,5 kg', n: 'std', nc: GREEN, nl: '1,7 m · 90,5 kg', mark: 'dex', title: 'Et une autre taille.',
+    detail: 'Sous l’illustration, la ligne du Pokédex donne une autre taille et un autre poids.',
+    src: 'Lignes lues sur les photos de CGC Cards&nbsp;: 身長1.5m 体重70.5kg, puis 身長1.7m 体重90.5kg.' },
+  { m: 'nr', mc: RED, ml: '123 chez CGC', n: 'std', nc: GREEN, nl: '3&nbsp;009 chez CGC', mark: '', title: '123 contre 3&nbsp;009.',
+    detail: 'CGC a certifié 3&nbsp;009 Dracaufeu normaux de 1996, et 123 sans symbole de rareté.',
+    src: 'Source&nbsp;: CGC Cards, «&nbsp;Featured Card of the Month&nbsp;», 07/01/2026. Photos&nbsp;: CGC Cards.' },
+];
+const scene = (e, i) => {
+  const at0 = T0 + i * STEP, out = at0 + STEP - .3, a = (d, kind, r = 0) => A(at0 + d, out, r, kind);
+  const MW = 400, MY = 190, mh = hOf(IMG[e.m], MW), NW = 300, nh = hOf(IMG[e.n], NW), NX = 680, NY = MY + 90;
+  const mk = (k, x, y, w, c, d) => e.mark === 'ring' ? ringOn(k, x, y, w, c, a(d, 'fade')) : e.mark === 'dex' ? dexOn(k, x, y, w, c, a(d, 'fade')) : '';
+  const ty = MY + mh + 90;
+  return `${photo2(IMG[e.m], 110, MY, MW, a(0, 'rise'))}
+  ${mk(e.m, 110, MY, MW, e.mc, .9)}
+  <div class="abs ui" ${a(.5, 'rise')} style="left:110px;top:${MY + mh + 22}px;width:${MW + 14}px;text-align:center;font-size:28px;color:${e.mc}">${e.ml}</div>
+  ${photo2(IMG[e.n], NX, NY, NW, a(.5, 'rise'))}
+  ${mk(e.n, NX, NY, NW, e.nc, 1.1)}
+  <div class="abs ui" ${a(.7, 'rise')} style="left:${NX - 30}px;top:${NY + nh + 22}px;width:${NW + 74}px;text-align:center;font-size:28px;color:${e.nc}">${e.nl}</div>
+  <div class="abs" ${a(.4, 'rise')} style="left:70px;right:70px;top:${ty}px;z-index:5">
+    <div class="h" style="font-size:72px">${e.title}</div>
+    <div class="mut" style="font-weight:600;font-size:40px;line-height:1.3;margin-top:16px">${e.detail}</div></div>
+  <div class="abs" ${a(1.4, 'fade')} style="left:50px;right:50px;top:1600px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.5)">${e.src}</div>`;
+};
+// The last scene: the two dated public PSA 10 sales, in euros first.
+const T5 = T0 + SCENES.length * STEP;
+const sale = (x, y, w, eurs, usds, when, fill, r, at, out) => st(x, y, w, 210, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:${DARK}"><span class="h" style="font-size:62px;white-space:nowrap">${eurs}</span><span class="ui" style="font-size:26px;margin-top:6px">${usds} · ${when}</span></div>`, { fill, r, z: 6, attrs: A(at, out, r) });
+const record = (at, out) => `${photo2(IMG.nr, 340, 190, 400, A(at, out, 0, 'rise'))}
+  ${sale(60, 930, 470, eurCent(E1), usd(S1), 'sept. 2022', INK, -3, at + .8, out)}${sale(550, 930, 470, eurCent(E2), usd(S2), '03/03/2026', C, 3, at + 1.3, out)}
+  <div class="abs" ${A(at + .4, out, 0, 'rise')} style="left:70px;right:70px;top:1210px;z-index:5">
+    <div class="h" style="font-size:72px">Et des records.</div>
+    <div class="mut" style="font-weight:600;font-size:40px;line-height:1.3;margin-top:16px">Deux Dracaufeu sans symbole notés PSA&nbsp;10&nbsp;: le second, en mars 2026, est devenu le Dracaufeu le plus cher jamais vendu.</div></div>
+  <div class="abs" ${A(at + 1.6, out, 0, 'fade')} style="left:50px;right:50px;top:1560px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.5)">Heritage Auctions, vente des 23 et 24/09/2022 (Antiques and the Arts Weekly, 27/09/2022)&nbsp;; Card Ladder, d’après Sports Illustrated (03/04/2026). Au taux BCE du 23/09/2022 et du 03/03/2026. Photo&nbsp;: un autre exemplaire, noté CGC 10 (CGC Cards).</div>`;
+const END = T5 + 6.2;
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[930, 1720, 64, 6], [50, 1720, 56, -8]])}</div>
+  ${reelPath('M-20 1850 C160 1800 300 1900 520 1860 S860 1780 1100 1840')}
+  <div class="abs lab" ${A(-1, T0 - .3, 0, 'rise')} style="left:0;top:290px;width:1080px;text-align:center;font-size:28px;letter-spacing:8px;color:${C}">ERREUR D’IMPRESSION · POKÉMON</div>
+  <div class="abs h" ${A(-1, T0 - .3, 0, 'rise')} style="left:50px;right:50px;top:350px;text-align:center;font-size:84px;line-height:1.08">Un coin vide<br><span style="color:${C}">qui vaut une fortune.</span></div>
+  ${opening((d, kind, r = 0) => A(d * .3, T0 - .3, r, kind))}
+  <div class="abs" ${A(.8, T0 - .3, 0, 'rise')} style="left:70px;right:70px;top:1470px;text-align:center">
+    <div class="h" style="font-size:52px">Japon, 1996&nbsp;: les cartes</div>
+    <div class="h" style="font-size:52px;color:${C};margin-top:6px">sans symbole de rareté.</div></div>
+  ${SCENES.map(scene).join('')}
+  ${record(T5, END - .3)}
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:430px;width:1080px;text-align:center;font-size:80px">Et ton Dracaufeu japonais,<br><span style="color:${C}">il a son symbole&nbsp;?</span></div>
+  <div class="abs mut" ${A(END + .4, null, 0, 'rise')} style="left:90px;right:90px;top:660px;text-align:center;font-weight:600;font-size:34px;line-height:1.3">Regarde en bas à droite, après le numéro,<br>et dis-le en commentaire.</div>
+  <div ${A(END + .8, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(900, 110)}</div>`, END + 3.8);
+</script></body></html>

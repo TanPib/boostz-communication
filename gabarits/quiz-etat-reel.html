@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ quiz de l'état</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-07-19';
+// « Le quiz TCG » (type 37), Le quiz de l'état (mon. 19/07/2027, 18:00), the 8 games, copied from
+// quiz-pokemon-2-reel.html (13/06/2027). The plan wanted « 5 cartes en photo, Near Mint, Excellent
+// ou Played ? »: no photo of real cards in clearly different conditions could be used (26/12/2026):
+// the condition guides of Cardmarket, TCGplayer and CardTrader illustrate each grade with their own
+// photos, under their copyright; the others are private sellers' eBay photos, never used without
+// their consent; Wikimedia Commons has none; nor do this repo or the app's. So each question
+// describes a card in words, like a seller's listing, and asks its Cardmarket grade; no photo, no
+// drawn card stands in for one.
+// Every answer is Cardmarket's own rule, help.cardmarket.com/fr/CardCondition (« Conditions des
+// cartes », saved by the Page workflow in donnees/pages/qe-cardmarket-etat-fr.html, read on 26/12/2026),
+// whose scale is Mint, Near Mint, Excellent, Good, Light Played, Played, Poor:
+//  1. Near Mint: « Les bords d'une carte NM peuvent parfois avoir des petites marques blanches, mais
+//     il doit y en avoir très peu et elles doivent être très petites. […] les éraflures ne sont pas
+//     autorisées pour les cartes NM. »
+//  2. Excellent: « quelques marques blanches aux coins et sur les bords. La surface de la carte peut
+//     avoir quelques éraflures mineures, visibles avec une inspection plus approfondie. »
+//  3. Égratignure: « Si la carte a été égratignée, cette carte devrait être considérée maximum comme
+//     GOOD. »
+//  4. Planéité: « un peu concave, ou bien convexe. Les deux sont acceptables pour une carte qui n'est
+//     pas Mint. Cependant, si la carte a été déformée de façon si importante et durable que la carte
+//     n'est plus légale en tournoi, elle doit être notée Played. »
+//  5. Encrée: « quand les bords de la carte ont été repassés avec un marqueur ou un feutre pour en
+//     améliorer l'apparence. Les cartes qui ont subi ce traitement seront toujours considérées comme
+//     étant en condition Poor. »
+// Wrong answers are real grades of the same scale. Yellow: the post covers the 8 games.
+// Music: Mixkit n° 766, from 45 s.
+const GAME = 'all', C = SUN;
+const SRC_LINE = 'Réponses&nbsp;: le guide des états de Cardmarket («&nbsp;Conditions des cartes&nbsp;», help.cardmarket.com, lu le 26/12/2026), barème Mint, Near&nbsp;Mint, Excellent, Good, Light&nbsp;Played, Played, Poor. Des descriptions, pas des photos de cartes.';
+// [kind, question, the card's description (one line each), [three answers], index of the right one, full answer]
+const Q = [
+  ['LES BORDS', 'Une annonce décrit sa carte comme ça. Elle est…',
+    ['Très peu de marques blanches sur les bords, et toutes petites', 'Surface nette sous la lumière', 'Aucune éraflure'],
+    ['Mint', 'Near Mint', 'Excellent'], 1,
+    'Near Mint&nbsp;: de minuscules marques blanches sont admises, les éraflures non.'],
+  ['LES COINS', 'Et celle-ci, elle est…',
+    ['Des marques blanches aux coins et sur les bords', 'Quelques éraflures mineures, visibles en regardant de près'],
+    ['Near Mint', 'Excellent', 'Played'], 1,
+    'Excellent&nbsp;: les défauts se voient, mais ils restent superficiels.'],
+  ['LA SURFACE', 'Une seule égratignure. Au&nbsp;mieux, elle est…',
+    ['Une égratignure sur la surface', 'Coins, bords et dos impeccables'],
+    ['Near Mint', 'Excellent', 'Good'], 2,
+    'Good, au maximum&nbsp;: une carte égratignée ne peut pas faire mieux chez Cardmarket.'],
+  ['LA PLANÉITÉ', 'Elle n’est plus tout à fait plate. Au&nbsp;mieux, elle est…',
+    ['Un peu bombée quand elle est posée sur la table', 'Aucune autre trace', 'Toujours jouable en tournoi'],
+    ['Mint', 'Near Mint', 'Played'], 1,
+    'Near Mint&nbsp;: bombée, elle peut l’être, pas Mint. Played si elle n’est plus jouable en tournoi.'],
+  ['LE FEUTRE', 'Ses bords blancs ont été noircis. Elle est…',
+    ['Bords repassés au feutre noir pour faire plus propre', 'Le reste est en très bon état'],
+    ['Excellent', 'Played', 'Poor'], 2,
+    'Poor, toujours&nbsp;: une carte aux bords encrés est classée Poor, quel que soit le reste.'],
+];
+const SOURCE = SRC_LINE;
+const S0 = 2.6, QD = 7.2, END = S0 + Q.length * QD;
+const CW = 860, CH = 580, CX = 540 - CW / 2, CY = 400;
+const OY = CY + CH + 52, OH = 104, OG = 22;
+const quiz = ([kind, text, lines, answers, right, full], k) => {
+  const s = S0 + k * QD, o = s + QD - .45, rev = s + 4.6;
+  // The card's description, as a listing would give it: a sticker, never a drawn card.
+  const fiche = `<div style="display:flex;flex-direction:column;height:100%;padding:34px 44px;box-sizing:border-box">
+    <div class="lab" style="font-size:24px;letter-spacing:5px;color:${C}">LA CARTE, D’APRÈS SON ANNONCE</div>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:30px">${lines.map((l) => `<div style="display:flex;gap:20px;align-items:baseline"><span class="h" style="font-size:46px;color:${C}">•</span><span class="ui" style="font-size:46px;line-height:1.18;color:${INK}">${l}</span></div>`).join('')}</div></div>`;
+  return `<div class="abs lab" style="left:70px;top:178px;font-size:28px;color:${C}" ${A(s, o, 0, 'fade')}>QUESTION ${k + 1}/5 · ${kind}</div>
+  <div class="abs h" style="left:70px;top:226px;width:940px;font-size:62px;line-height:1.08" ${A(s + .05, o, 0, 'rise')}>${text}</div>
+  ${st(CX, CY, CW, CH, fiche, { r: k % 2 ? 1 : -1, z: 3, attrs: A(s + .15, o, k % 2 ? 1 : -1) })}
+  ${answers.map((a, j) => {
+    const y = OY + j * (OH + OG), ok = j === right;
+    const box = (fill, ink, letter) => `<div style="display:flex;align-items:center;gap:26px;height:100%;padding:0 34px"><span class="h" style="font-size:46px;color:${letter}">${'ABC'[j]}</span><span class="ui" style="font-size:40px;color:${ink}">${a}</span></div>`;
+    return st(110, y, 860, OH, box(), { r: 0, z: 4, attrs: A(s + .5 + j * .15, ok ? rev + .3 : o, 0, 'rise') })
+      + (ok ? st(110, y, 860, OH, box(0, DARK, DARK), { fill: C, r: -1, z: 5, attrs: A(rev, o, -1) })
+        : `<div class="abs" style="left:100px;top:${y - 10}px;width:890px;height:${OH + 20}px;border-radius:40px;background:rgba(11,8,18,.66);z-index:6" ${A(rev + .1, o, 0, 'fade')}></div>`);
+  }).join('')}
+  <div class="abs ui" style="left:90px;top:${OY + 3 * (OH + OG) + 10}px;width:900px;text-align:center;font-size:36px;line-height:1.3;color:${INK}" ${A(rev + .3, o, 0, 'rise')}>${full}</div>
+  ${[3, 2, 1].map((n, i) => `<div class="abs" style="left:${CX + CW - 120}px;top:${CY - 70}px;z-index:8" ${A(s + 2.1 + i * .8, s + 2.85 + i * .8, 0)}><div style="width:150px;height:150px;border-radius:50%;background:${C};border:7px solid ${INK};box-shadow:12px 12px 0 ${SHADOW};display:flex;align-items:center;justify-content:center"><span class="h" style="font-size:92px;color:${DARK}">${n}</span></div></div>`).join('')}`;
+};
+// The ghosts drift right 5 px/s: by the end screen the left one would cross
+// « Dis-le en commentaire » (seen in control, 16/12), so they leave at END.
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[70, 760, 70, -8], [945, 900, 64, 7]])}</div>${head('LE QUIZ TCG', GAME, 'Le quiz de l’état')}
+  <div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(0, S0 - .1, 0, 'fade')}>
+    <div class="abs h" style="left:0;top:480px;width:1080px;text-align:center;font-size:120px">Le quiz<br><span style="color:${C}">de l’état</span></div>
+    <div class="abs ui" style="left:0;top:820px;width:1080px;text-align:center;font-size:46px;color:${INK}">Near Mint, Excellent ou Played&nbsp;?</div>
+    ${back('pokemon', 330, 950, 190, -10, 2)}${back('magic', 560, 930, 190, 8, 2)}
+  </div>
+  ${Q.map(quiz).join('')}
+  <div class="abs src" style="left:70px;right:70px;bottom:185px;text-align:center;font-size:23px;color:rgba(255,255,255,.5)" ${A(.3, END, 0, 'fade')}>${SOURCE}</div>
+  <div class="abs h" style="left:0;top:500px;width:1080px;text-align:center;font-size:110px" ${A(END + .1, null, 0, 'rise')}>Ton score<br><span style="color:${C}">sur 5 ?</span></div>
+  <div class="abs ui" style="left:0;top:800px;width:1080px;text-align:center;font-size:44px;color:${VSOFT}" ${A(END + .6, null, 0, 'rise')}>Dis-le en commentaire</div>
+  <div class="abs ui mut" style="left:0;top:880px;width:1080px;text-align:center;font-size:36px" ${A(END + .9, null, 0, 'rise')}>Et indique l’état de chaque carte dans BoostZ.</div>
+  <div ${A(END + 1.3, null, 0, 'fade')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(1100)}</div>
+  ${reelPath('M-20 1830 C160 1780 300 1890 520 1840 S860 1760 1100 1820')}`, END + 4.5);
+</script></body></html>

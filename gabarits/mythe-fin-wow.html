@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ mythe ou réalité, le JCC World of Warcraft après 2013</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Mythe ou réalité", Warcraft edition (tue. 13/07/2027, 18:00, slug mythe-fin-wow): « Plus personne ne joue
+// au JCC World of Warcraft depuis 2013 ». One claim, copied from mythe-blizzard.html (02/06/2027).
+// Verdict: myth. The official game ended in 2013, but a fan project, WoW TCG Reborn, has kept it alive: new
+// (unofficial, free, not for sale) sets, a monthly online circuit, live events, a ban list updated in 2026.
+// Facts, read on 26/12/2026 (pages saved in donnees/pages/):
+// - The end: Reign of Fire (July 2013), the last set; Blizzard's announcement of 23/08/2013 (warcraft.wiki.gg,
+//   as in mythe-blizzard.html: that post told Upper Deck, Cryptozoic and Hearthstone, this one starts after).
+// - WoW TCG Reborn: « Your source for the continued play of WoW TCG! » (wowtcgreborn.com, mfw-reborn-home.html);
+//   introduced on 26/11/2018 (« Welcome to the World of Warcraft TCG Reborn! », mfw-reborn-intro.html: « the
+//   people whose hearts were broken back in 2013 with the untimely death of our favorite game »; 2019 the first
+//   year of the Reborn Circuit); warcraft.wiki.gg « World of Warcraft Trading Card Game Reborn » (fan content,
+//   mfw-wiki-reborn.json): Into the Mists released 02/07/2019, Siege of Orgrimmar raid deck December 2019 and
+//   treasure set 12/06/2020, Echoes of Thunder 29/08/2021. Cards page (mfw-reborn-cardspage.html): Warlords of
+//   the Iron Horde released 17/09/2024 (110 new abilities, mfw-reborn-warlords.html), Heroic 20/07/2025, Crafting
+//   29/10/2025 (96 cards, mfw-reborn-crafting.html), « French Reborn Card Sets », « This product is not for sale ».
+// - Play: « Reborn hosts tournaments every month on Untap.in … a free-to-use in-browser website that hosts every
+//   card for the WoWTCG, both official and Reborn », a format per month in 2026 (mfw-reborn-circuit.html); Gen Con
+//   2026 in Indianapolis: a Cube Draft on 30/07, a Classic tournament on 31/07 and a Chaos event on 01/08/2026 (mfw-reborn-events.html);
+//   « Ban List Update 10/26 », posted 10/10/2026, effective 17/10/2026 (mfw-reborn-ban.html). Every Reborn page:
+//   « World of Warcraft in all forms is copyright and trademark Blizzard Entertainment, Inc. which has no
+//   affiliation with WoW TCG Reborn ».
+// - Market: the app's CardPrice rows for game 'wow' (language '' = TCGplayer market price via tcgcsv): 2 722
+//   cards priced, all updated on 25/12/2026; Leeroy Jenkins, Heroes of Azeroth 198/361, 32,73 € (updatedDate
+//   25/12/2026). Query of 26/12/2026, catalogue tables only.
+// Cards (warcraft.wiki.gg scans, 745 x 1040, English, the game's only edition): Leeroy Jenkins (Heroes of
+// Azeroth 198/361, 2006), Chen Stormstout (Fires of Outland 192/246, 2007), Valeera Sanguinar (Blood of
+// Gladiators 150/208, 2008). Not the cards of the Warcraft posts around it (02/06 Boris Brightbeard, Wooly White
+// Rhino, Drek'Thar; 29/07 Elendril, Onyxia, Saltwater Snapjaw, Angrathar, Malorne, Aegwynn, Muradin, Lady Jaina;
+// 07/08 the raid bosses); no raid deck and no loot card (the 29/07 Reel tells those). Reborn images: its set
+// logos and card back on warcraft.wiki.gg (fan content, credited).
+window.PUB = '2027-07-13';
+const G = 'wow', GC = GAMES.wow[1];
+const IMG = { leeroy: 'assets/mfw-leeroy.png', chen: 'assets/mfw-chen.png', valeera: 'assets/mfw-valeera.png',
+  dos: 'assets/mfw-reborn-dos.jpg', mists: 'assets/mfw-reborn-mists.png', echoes: 'assets/mfw-reborn-echoes.png' };
+const SRC_IMG = 'Images&nbsp;: warcraft.wiki.gg (cartes anglaises). World of Warcraft&nbsp;: ©&nbsp;Blizzard Entertainment.';
+const SRC_REB = 'Images WoW TCG Reborn&nbsp;: projet de fans, non officiel, via warcraft.wiki.gg.';
+const verdict = (real, x, y, r) => `<div class="abs" style="left:${x}px;top:${y}px;padding:14px 30px;background:${real ? DONE : PINK};border:6px solid ${INK};border-radius:28px;box-shadow:12px 12px 0 ${SHADOW};transform:rotate(${r}deg);z-index:6"><div class="h" style="font-size:66px;color:${DARK};white-space:nowrap;letter-spacing:0">${real ? 'RÉALITÉ' : 'MYTHE'}</div></div>`;
+const box = (x, y, w, h, kick, text, fill = GC, r = 1.5) => st(x, y, w, h, `<div style="padding:24px 30px;color:${DARK}"><div class="lab" style="font-size:20px;letter-spacing:3px">${kick}</div><div class="ui" style="font-size:28px;line-height:1.3;margin-top:10px">${text}</div></div>`, { fill, r, z: 3 });
+// A square set logo in a sticker frame.
+const logo = (img, x, y, w, r) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${w}px;transform:rotate(${r}deg);border:6px solid ${INK};border-radius:24px;overflow:hidden;box-shadow:12px 12px 0 ${SHADOW};z-index:3;background:#000"><img src="${img}" style="width:100%;height:100%;object-fit:cover;display:block"></div>`;
+// The 2026 circuit: one format a month (wowtcgreborn.com, « 2026 Reborn Circuit »).
+const MONTHS = [['JANV.', 'Classic'], ['FÉVR.', 'Scellé'], ['MARS', 'Contemporary'], ['AVRIL', 'Classic'], ['MAI', 'Core89'], ['JUIN', 'Draft'],
+  ['JUIL.', 'Classic'], ['AOÛT', 'Chaos'], ['SEPT.', 'Contemporary'], ['OCT.', 'Classic'], ['NOV.', 'Core89'], ['DÉC.', 'Bloc 9']];
+const grid = (x, y) => `<div class="abs" style="left:${x}px;top:${y}px;width:940px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;z-index:4">${MONTHS.map(([m, f], i) =>
+  `<div style="height:108px;border:5px solid ${i % 2 ? INK : GC};border-radius:20px;background:${i % 2 ? 'rgba(255,255,255,.06)' : 'rgba(88,166,221,.18)'};box-shadow:8px 8px 0 ${SHADOW};display:flex;flex-direction:column;justify-content:center;padding:0 18px"><div class="lab" style="font-size:20px;letter-spacing:3px;color:${GC}">${m}</div><div class="ui" style="font-size:27px;margin-top:6px;white-space:nowrap">${f}</div></div>`).join('')}</div>`;
+
+carousel([
+  ['1-couverture', `${ghosts([[60, 1010, 60, -6], [960, 1020, 60, 8]])}${track(0, 1170, .3)}${head('MYTHE OU RÉALITÉ ?', G, 'Le JCC World of Warcraft')}
+    ${card(IMG.leeroy, 150, 190, 250, -9, 2)}${card(IMG.chen, 415, 170, 250, 0, 3)}${card(IMG.valeera, 680, 190, 250, 9, 2)}
+    ${disc(450, 520, 180, VIOLET, `<div class="h" style="font-size:120px;color:#fff;line-height:1">?</div>`, -8)}
+    <div class="abs h" style="left:70px;top:740px;width:940px;text-align:center;font-size:64px;line-height:1.1">«&nbsp;Plus personne ne joue<br>au JCC World of Warcraft<br><span style="color:${GC}">depuis 2013.&nbsp;»</span></div>
+    <div class="abs mut" style="left:0;top:1000px;width:1080px;text-align:center;font-weight:600;font-size:36px">Vrai ou faux&nbsp;? La réponse, sources à l’appui.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    ${location.hash === '#tiktok' ? '' : '<div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>'}`],
+  ['2-lidee', `${track(1, 1185, .2)}${head('L’IDÉE', G, 'Mythe ou réalité ?')}
+    <div class="abs h" style="left:70px;top:170px;width:940px;font-size:84px">D’où vient<br>cette idée&nbsp;?</div>
+    ${card(IMG.valeera, 90, 410, 380, -4, 2)}
+    <div class="abs ui" style="left:540px;top:420px;width:470px;font-size:31px;line-height:1.38">Le jeu officiel s’est arrêté en 2013&nbsp;: <b>Reign of Fire</b>, sorti en juillet, est son dernier set. Depuis, plus aucune carte officielle.</div>
+    ${box(540, 790, 470, 230, 'ALORS, FINI&nbsp;?', 'Pour l’éditeur, oui. Pour les joueurs, c’est une autre histoire…')}
+    ${src(`Sur la photo&nbsp;: Valeera Sanguinar, Blood of Gladiators 150/208 (2008). Source&nbsp;: warcraft.wiki.gg, «&nbsp;World of Warcraft Trading Card Game&nbsp;» (annonce de Blizzard du 23/08/2013). ${SRC_IMG}`)}`],
+  ['3-les-fans', `${track(2, 1100, .12)}${head('LES FANS', G, 'Mythe ou réalité ?')}
+    <div class="abs h" style="left:70px;top:170px;width:940px;font-size:76px">Les fans ont pris<br><span style="color:${GC}">le relais.</span></div>
+    ${card(IMG.dos, 90, 410, 330, -4, 2, { h: Math.round(330 * 1110 / 815) })}
+    ${logo(IMG.mists, 470, 760, 230, -3)}${logo(IMG.echoes, 740, 770, 230, 4)}
+    <div class="abs ui" style="left:470px;top:410px;width:540px;font-size:30px;line-height:1.36">Depuis 2018, <b>WoW TCG Reborn</b> continue le jeu&nbsp;: <span style="color:${GC}">Into the Mists</span> en 2019, <span style="color:${GC}">Echoes of Thunder</span> en 2021, Warlords of the Iron Horde en 2024, deux sets en 2025. Ses cartes ne se vendent pas&nbsp;: on les imprime soi&#8209;même, et il en existe en français.</div>
+    ${src(`Sur la photo&nbsp;: le dos des cartes Reborn et les logos de deux de ses sets. Sources&nbsp;: wowtcgreborn.com (présentation du 26/11/2018, page des sets), warcraft.wiki.gg («&nbsp;World of Warcraft Trading Card Game Reborn&nbsp;»), lus le 26/12/2026. Reborn n’est pas affilié à Blizzard. ${SRC_REB}`)}`],
+  ['4-les-tournois', `${track(3, 1196, .12)}${head('LES TOURNOIS', G, 'Mythe ou réalité ?')}
+    <div class="abs h" style="left:70px;top:170px;width:940px;font-size:76px">En 2026, un tournoi<br><span style="color:${GC}">chaque mois.</span></div>
+    ${grid(70, 400)}
+    ${box(70, 830, 940, 262, 'ET EN VRAI', 'En ligne, sur le site gratuit Untap.in. Trois tournois étaient aussi au programme de la Gen Con d’Indianapolis, du 30/07 au 01/08/2026. Et la liste des cartes bannies a encore changé le 17/10/2026.', GC, -1)}
+    ${src('Source&nbsp;: wowtcgreborn.com («&nbsp;2026 Reborn Circuit&nbsp;», événements de la Gen Con 2026, «&nbsp;Ban List Update 10/26&nbsp;» du 10/10/2026), lu le 26/12/2026. Formats nommés comme sur le site&nbsp;; en juin, draft ou scellé&nbsp;; en décembre, Bloc 9 ou Timewalking.')}`],
+  ['5-les-cartes', `${track(4, 1196, .12)}${head('LES CARTES', G, 'Mythe ou réalité ?')}
+    <div class="abs h" style="left:70px;top:170px;width:940px;font-size:76px">Et ses cartes<br><span style="color:${GC}">ont toujours une cote.</span></div>
+    ${card(IMG.leeroy, 90, 410, 380, -4, 2)}
+    <div class="abs" style="left:540px;top:430px;width:470px;z-index:5"><div class="lab" style="font-size:22px;letter-spacing:4px;color:${GC}">LEEROY JENKINS</div><div class="h" style="font-size:96px;line-height:1;margin-top:10px">${eur(32.73)}</div><div class="ui mut" style="font-size:27px;line-height:1.3;margin-top:10px">carte anglaise, cote BoostZ du 25/12/2026 (prix du marché TCGplayer)</div></div>
+    ${box(540, 790, 470, 230, 'DANS BOOSTZ', '2&nbsp;722 cartes du jeu ont une cote, mise à jour le 25/12/2026.')}
+    ${src(`Sur la photo&nbsp;: Leeroy Jenkins, Heroes of Azeroth 198/361 (2006). Cotes&nbsp;: appli BoostZ (TCGplayer), relevées le 26/12/2026. ${SRC_IMG}`)}`],
+  ['6-verdict', `${ghosts([[90, 160, 70, -6], [950, 150, 70, 8]])}${track(5, 1225, .3)}${head('LE VERDICT', G, 'Mythe ou réalité ?')}
+    ${verdict(false, 380, 160, -3)}
+    <div class="abs" style="left:90px;top:330px;width:900px;text-align:center;font-weight:600;font-size:36px;line-height:1.36;color:rgba(245,242,251,.88)">Le jeu officiel s’est arrêté en 2013.<br>Les joueurs, eux, ne se sont pas arrêtés&nbsp;:<br>de nouveaux sets faits par des fans,<br>un tournoi par mois en 2026, et des bans<br>encore mis à jour en octobre 2026.</div>
+    ${st(95, 680, 890, 120, `<div class="ui" style="display:flex;align-items:center;justify-content:center;height:100%;text-align:center;font-size:30px;padding:0 28px;white-space:nowrap;color:${DARK}">Et toi, tu as encore ton deck de 2013&nbsp;?</div>`, { fill: GC, r: -2, z: 3 })}
+    ${closing(890, 96)}`],
+]);
+</script></body></html>

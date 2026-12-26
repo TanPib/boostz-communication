@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ histoire du Dragon Ball Super Card Game 2017</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// L'histoire d'une carte (type 22), Reel, tue. 20/07/2027, 18:00: the Dragon Ball Super Card Game of 2017,
+// the game called « Masters » since Fusion World came out, eight days before its 10th birthday (28/07/2027).
+// Copied from histoire-luffy-st01-reel.html (11/07/2027). Facts, read on 26/12/2026:
+//  - ICv2, « The 'Dragon Ball' Universe Returns in New TCG », 24/02/2017 (donnees/pages/dbs17-icv2-36831.html):
+//    Bandai's Card Business Department launches the Dragon Ball Super Card Game, « will debut in July »,
+//    with Super Saiyan God Son Goku and Golden Frieza; starter decks of 50 cards and 1 Leader; « When
+//    players get low on life, they can flip their Leader Card over, to gain the characters "awaken"
+//    skill »; booster packs of 12 cards, 114 kinds (60 C, 30 UC, 12 R, 8 SR, 4 « Premium Rare »), MSRP
+//    3.99 $ a pack, 24 packs a display.
+//  - TCGplayer catalogue (tcgcsv group 1962, donnees/pages/qdb-tcgcsv-27-1962-products.json): Galactic
+//    Battle booster box and pack released 28/07/2017; the starter « The Awakening » (SD1) with its leader
+//    SD1-01 « Super Saiyan God Son Goku // SSGSS Son Goku, The Soul Striker »; four SPR: BT1-011 Hit,
+//    BT1-031 God Break Son Goku, BT1-073 Broly, BT1-086 Golden Frieza. The leader's text on TCGplayer's
+//    photo: « Awaken: When your life is at 4 or less: You may draw 2 cards and flip this card over. »
+//  - « Masters »: TCGplayer seller blog, 01/02/2024 (dbs17-tcgp-fw.html): Fusion World is listed
+//    « alongside new releases for the previously established Dragon Ball Super Card Game, now titled
+//    Dragon Ball Super Card Game: Masters »; Bleeding Cool, 12/12/2023 (dbs17-bleeding-fw.html): the block
+//    is « retitled Dragon Ball Super Card Game Masters: Zenkai Series EX », Fusion World starts on
+//    16/02/2024; its first booster, Awakened Pulse, on 23/02/2024 (tcgcsv group 23326).
+//  - French names: the app's catalogue (CatalogCard, Bandai's French card list): « Son Goku Super Saiyan
+//    divin » (SD1-01), « Son Goku God Break » (BT1-031), « Broly, la Peur rampante » (BT1-073), « Hit à la
+//    vitesse de l'éclair » (BT1-011), « Golden Freezer, la Terreur ressuscitée » (BT1-086).
+//  - Prices: the app's own cotes (CardPrice, language '' = TCGplayer market price of the English card,
+//    updated 25/12/2026 19:39 UTC), the same as tcgcsv read on 26/12/2026 (dbs17-tcgcsv-27-1962-prices.json):
+//    SD1-01 1.16 $ -> 1,08 EUR; BT1-073 SPR 54.56 $ -> 51,01 EUR; BT1-031 SPR 84.54 $ -> 79,05 EUR, at the
+//    ECB rate of 24/12/2026 (0.93502). To check again the day before publication.
+// Images: TCGplayer photos of the English cards and products (product-images.tcgplayer.com, 714 x 1000 for
+// the cards, 607 x 1000 for the pack, 521 x 1000 for the starter deck), clean. Bandai's own BT1 images are
+// 260 x 363: not used. No Fusion World card is shown.
+// Six weeks: none of these cards is in another post of PLANNING.md or the captions (grep of BT1- and
+// SD1-, 26/12/2026). Dragon Ball posts nearby: the 06/07 quiz, the 09/07 Ultra-Bout release, the 21/07
+// Toriyama tribute (other cards).
+window.PUB = '2027-07-20';
+const C = GAMES.dragonball[1];
+const R = '2026-12-24';
+const P = { sd1: [1.16, eurDu(1.16, R)], broly: [54.56, eurDu(54.56, R)], goku: [84.54, eurDu(84.54, R)] };
+const STEP = 4.2, T0 = 3.4;
+const IMG = {
+  sd1: ['assets/dbs17-sd1-01-pi.jpg', 716, 1000], pack: ['assets/dbs17-bt1-booster-pi.jpg', 607, 1000],
+  deck: ['assets/dbs17-sd1-deck-pi.jpg', 521, 1000], hit: ['assets/dbs17-bt1-011-spr-pi.jpg', 714, 1000],
+  goku: ['assets/dbs17-bt1-031-spr-pi.jpg', 714, 1000], broly: ['assets/dbs17-bt1-073-spr-pi.jpg', 714, 1000],
+  frieza: ['assets/dbs17-bt1-086-spr-pi.jpg', 714, 1000],
+};
+const ocard = (k, x, y, w, r, z, attrs) => { const [img, iw, ih] = IMG[k]; return card(img, x, y, w, r, z, { h: Math.round(w * ih / iw), attrs }); };
+const tag = (x, y, w, text, fill, r, at, out, size = 52) => st(x, y, w, 110, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:${size}px;color:${DARK};white-space:nowrap">${text}</div>`, { fill, r, z: 6, attrs: A(at, out, r) });
+const lab = (x, y, w, text, at, out, color = VSOFT) => `<div class="abs lab" ${A(at, out, 0, 'rise')} style="left:${x}px;top:${y}px;width:${w}px;text-align:center;font-size:24px;letter-spacing:4px;color:${color}">${text}</div>`;
+const BEATS = [
+  { k: 'FÉVRIER 2017 · L’ANNONCE', t: 'Bandai lance<br>son jeu Dragon Ball.', b: 'Annoncé pour juillet, avec Son Goku<br>Super Saiyan divin et Golden Freezer,<br>les héros de Dragon Ball Super.',
+    v: (a, o) => ocard('deck', 395, 300, 290, -3, 3, A(a, o, -3)) },
+  { k: '28/07/2017 · LA SORTIE', t: 'Galactic Battle,<br>le premier booster.', b: '12 cartes par paquet, 24 paquets par boîte,<br>3,99&nbsp;$ le paquet (prix conseillé).',
+    v: (a, o) => ocard('pack', 385, 300, 310, 3, 3, A(a, o, 3)) },
+  { k: 'LE LEADER', t: 'Une carte<br>qui se retourne.', b: 'Quand ta vie est à 4 ou moins, tu peux<br>piocher 2 cartes et retourner ton leader&nbsp;:<br>c’est l’Éveil.',
+    v: (a, o) => ocard('sd1', 365, 300, 350, -2, 3, A(a, o, -2)) },
+  { k: 'LES PREMIÈRES SPR', t: 'Quatre rares<br>spéciales.', b: 'Hit, Son Goku, Broly et Golden Freezer,<br>dans une version dorée.',
+    v: (a, o) => `${ocard('hit', 60, 340, 250, -8, 3, A(a, o, -8))}${ocard('goku', 290, 310, 250, -3, 4, A(a + .2, o, -3))}${ocard('broly', 520, 310, 250, 3, 5, A(a + .4, o, 3))}${ocard('frieza', 750, 340, 250, 8, 6, A(a + .6, o, 8))}` },
+  { k: '2024 · UN NOUVEAU NOM', t: 'Il devient<br>«&nbsp;Masters&nbsp;».', b: 'Bandai lance un second jeu, Fusion World,<br>en février 2024&nbsp;: le premier s’appelle<br>désormais Masters.',
+    v: (a, o) => ocard('goku', 365, 300, 350, 2, 3, A(a, o, 2)) },
+  { k: 'SA COTE · 25/12/2026', t: 'De ' + eur(P.sd1[1]) + '<br>à ' + eur(P.goku[1]) + '.', b: '',
+    v: (a, o) => `${ocard('sd1', 70, 300, 280, -5, 3, A(a, o, -5))}${ocard('broly', 400, 300, 280, 0, 3, A(a + .2, o, 0))}${ocard('goku', 730, 300, 280, 5, 3, A(a + .4, o, 5))}
+      ${tag(60, 720, 300, eur(P.sd1[1]), INK, -3, a + .9, o)}${tag(380, 720, 300, eur(P.broly[1]), INK, 2, a + 1.1, o)}${tag(710, 720, 310, eur(P.goku[1]), C, -2, a + 1.4, o)}
+      <div class="abs mut" ${A(a + 1.6, o, 0, 'rise')} style="left:60px;right:60px;top:1210px;text-align:center;font-weight:600;font-size:32px;line-height:1.4">Cotes de l’appli BoostZ, TCGplayer, cartes anglaises&nbsp;:<br>Son Goku Super Saiyan divin (${usd(P.sd1[0])}), Broly SPR (${usd(P.broly[0])}),<br>Son Goku God Break SPR (${usd(P.goku[0])}). Taux BCE du 24/12/2026.</div>` },
+];
+const beat = (e, i) => {
+  const at = T0 + i * STEP, out = i === BEATS.length - 1 ? END - .3 : at + STEP - .3;
+  return `${e.v(at, out)}
+  <div class="abs lab" ${A(at, out, 0, 'rise')} style="left:0;top:930px;width:1080px;text-align:center;font-size:28px;letter-spacing:7px;color:${C}">${e.k}</div>
+  <div class="abs h" ${A(at + .2, out, 0, 'rise')} style="left:0;top:985px;width:1080px;text-align:center;font-size:84px;line-height:1.08">${e.t}</div>
+  ${e.b ? `<div class="abs mut" ${A(at + .8, out, 0, 'rise')} style="left:50px;right:50px;top:1210px;text-align:center;font-weight:600;font-size:38px;line-height:1.35">${e.b}</div>` : ''}`;
+};
+const END = T0 + BEATS.length * STEP + 1.6;
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[940, 1400, 64, 6], [70, 1410, 64, -8]])}</div>
+  ${reelPath('M-20 1840 C160 1800 300 1890 520 1850 S860 1790 1100 1830')}
+  <div class="abs" ${A(.2, END - .3, 0, 'rise')} style="left:70px;top:130px;display:flex;align-items:center;gap:22px">${emblemDisc('dragonball', 84)}<div><div class="lab" style="font-size:26px;letter-spacing:6px;color:${C}">DRAGON BALL</div><div class="lab" style="font-size:24px;letter-spacing:5px;color:${VSOFT};margin-top:6px">L’HISTOIRE D’UNE CARTE</div></div></div>
+  ${ocard('pack', 385, 290, 310, -3, 3, A(.4, T0 - .3, -3))}
+  <div class="abs h" ${A(.9, T0 - .3, 0, 'rise')} style="left:0;top:950px;width:1080px;text-align:center;font-size:92px;line-height:1.08">Il y a presque 10 ans,<br><span style="color:${C}">le premier booster.</span></div>
+  <div class="abs mut" ${A(1.5, T0 - .3, 0, 'rise')} style="left:0;top:1200px;width:1080px;text-align:center;font-weight:600;font-size:40px">Dragon Ball Super Card Game, juillet 2017.</div>
+  ${BEATS.map(beat).join('')}
+  <div class="abs" ${A(.3, END - .3, 0, 'fade')} style="left:70px;right:70px;top:1590px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.45)">Sources&nbsp;: ICv2 (24/02/2017, l’annonce, le paquet, l’Éveil), TCGplayer (sortie le 28/07/2017, les quatre SPR, «&nbsp;Masters&nbsp;» depuis le 01/02/2024), Bleeding Cool (12/12/2023), relevé BoostZ des prix TCGplayer du 25/12/2026. Images&nbsp;: TCGplayer, photos des cartes et produits anglais. Dragon&nbsp;Ball&nbsp;©&nbsp;Bird&nbsp;Studio&nbsp;/ Shueisha, Toei&nbsp;Animation.</div>
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:470px;width:1080px;text-align:center;font-size:88px">Et toi, tu as commencé<br><span style="color:${C}">à quel set&nbsp;?</span></div>
+  <div ${A(END + .5, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, END + 3.6);
+</script></body></html>

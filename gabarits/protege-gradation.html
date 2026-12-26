@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ préparer ses cartes pour la gradation</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-07-18';
+// Protège ta collection (type 18), carousel (sun. 18/07/2027, 18:00, slug protege-gradation): preparing cards
+// before sending them to a grading company. Copied from protege-nettoyer.html (08/08/2027), itself from the
+// 24/12/2026 model TanPib's review asked for: every accessory shown with a maker's REAL packshot, credited
+// « exemples, sans partenariat », never a drawn accessory. The don'ts and the parcel are words.
+// Sources (read on 26/12/2026):
+// - PSA, « PSA Card Packaging Guidelines » of its European submission center run by Dave & Adam's Card World
+//   Europe in Roermond (psa.dacardworld.eu/shipguide, saved in donnees/pages/lg-psa-shipguide-eu.html):
+//   « Place each card into a clear penny sleeve. Do not use solid or opaque sleeves »; « Slide each sleeved card
+//   into a semi-rigid holder (Ex. Card Saver I®). Make sure both sides are fully visible. Do not use pull tabs,
+//   tape, or sticky notes »; « top loaders and screw-down holders are strictly prohibited »; a charge for
+//   « writing or numbers »; « place the items in the same order they are listed on your Online Submission Center
+//   confirmation page »; « between two slightly larger pieces cardboard », « rubber bands … not too tight »,
+//   « bubble wrap », « a new, sturdy cardboard box along with your Online Submission Center confirmation pages.
+//   Do not re-use old boxes », tape on all edges. psacard.com/info/shipguide answers 403 to our workflow; a web
+//   search of 26/12/2026 quotes the same rules from it (clear penny sleeve, semi-rigid 3 5/16" x 4 7/8", no
+//   toploaders, tape, pull tabs or sticky notes).
+// - CGC Cards, « Shipping Your Cards » (cgccards.com/services/shipping-cards-to-cgc, lg-cgc-shipping.html):
+//   protective sleeve, then a semi-rigid sleeve « sturdy enough to allow us to remove the card safely », two
+//   larger cardboard pieces, the order of the packing slip, rubber bands not too tight, bubble wrap, a sturdy box,
+//   the packing slip inside, tape over the outside; « Instructions … are only suggestions ».
+// Photos (examples, no partnership): Ultra PRO Penny Sleeves (pc-up-penny3-t.png, as on 24/12/2026 and
+// 08/08/2027), Ultra PRO 3" x 4" toploader (pc-up-toploader-35-t.png, shown as what NOT to send), Cardboard Gold
+// Card Saver I (pg-cardsaver1.png, cropped from the PSA store's product photo, store.psacard.com, 1200 x 1200; printed on the
+// box: 3 5/16" x 4 7/8", « Grading Submissions Size »). No prices: grading fees change, none is quoted.
+// Not the same angle as the cases episode of 04/05/2027 (toploader, magnetic, semi-rigid), which already said
+// « pochette transparente, puis semi-rigide » for PSA in one line: here, the whole parcel.
+const C = SUN, DOWN = '#F0899A';
+const prod = (file, x, y, w, h, r = 0, z = 3, pad = 28, fit = 'contain') => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);background:#FFFFFF;border:6px solid ${INK};border-radius:30px;box-shadow:14px 14px 0 ${SHADOW};z-index:${z};overflow:hidden">
+  <img src="assets/${file}" style="position:absolute;left:${pad}px;top:${pad}px;width:calc(100% - ${2 * pad}px);height:calc(100% - ${2 * pad}px);object-fit:${fit}"></div>`;
+const cap = (x, y, w, n, text, color) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;display:flex;gap:16px;align-items:baseline;z-index:9">
+  ${n ? `<span class="h" style="font-size:44px;color:${color}">${n}</span>` : ''}<span class="ui" style="font-size:30px;line-height:1.2">${text}</span></div>`;
+const tip = (y, h, text, fill, r = 1, size = 34) => st(70, y, 940, h, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 46px;font-size:${size}px;line-height:1.3;color:${DARK}">${text}</div>`, { fill, r, z: 3 });
+const title = (html, size = 92) => `<div class="abs h" style="left:70px;top:160px;width:940px;font-size:${size}px">${html}</div>`;
+// One « never » row: a big cross, the thing, why.
+const never = (y, what, why, r) => st(70, y, 940, 150, `<div style="display:flex;align-items:center;gap:34px;height:100%;padding:0 40px">
+  <div class="h" style="flex:none;width:70px;text-align:center;font-size:80px;line-height:1;color:${DOWN}">✕</div>
+  <div><div class="h" style="font-size:44px;line-height:1.05">${what}</div><div class="ui" style="font-size:27px;line-height:1.3;margin-top:8px;color:rgba(245,242,251,.82)">${why}</div></div></div>`, { r, z: 3 });
+// One numbered step of the parcel.
+const step = (y, n, what, why, color) => `<div class="abs" style="left:70px;top:${y}px;width:940px;display:flex;align-items:center;gap:28px;z-index:5">
+  ${disc(0, 0, 84, color, `<div class="h" style="font-size:44px;color:${DARK}">${n}</div>`).replace('class="abs" style="left:0px;top:0px;', 'style="position:relative;flex:none;')}
+  <div><div class="h" style="font-size:42px;line-height:1.08">${what}</div><div class="ui" style="font-size:28px;line-height:1.3;margin-top:6px;color:rgba(245,242,251,.82)">${why}</div></div></div>`;
+const NOPART = 'exemples, sans partenariat';
+const SRC_PSA = 'PSA, consignes d’emballage de son centre de dépôt européen (psa.dacardworld.eu)';
+const SRC_CGC = 'CGC Cards, «&nbsp;Shipping Your Cards&nbsp;» (cgccards.com)';
+carousel([
+  ['1-couverture', `${track(0, 1235, .3)}${head('PROTÈGE TA COLLECTION', 'all')}
+    ${prod('pc-up-penny3-t.png', 70, 200, 330, 420, -7, 2, 30)}
+    ${prod('pg-cardsaver1.png', 365, 160, 360, 470, 1, 4, 12)}
+    ${prod('pc-up-toploader-35-t.png', 690, 200, 320, 420, 7, 3, 30)}
+    <div class="abs h" style="left:${690 + 160 - 75}px;top:${200 + 210 - 90}px;width:150px;text-align:center;font-size:170px;line-height:1;color:${DOWN};z-index:6;text-shadow:8px 8px 0 ${SHADOW}">✕</div>
+    <div class="abs h" style="left:0;top:690px;width:1080px;text-align:center;font-size:88px">Avant la gradation&nbsp;:</div>
+    <div class="abs h" style="left:0;top:800px;width:1080px;text-align:center;font-size:86px;line-height:1.05;color:${C}">prépare bien<br>tes cartes.</div>
+    <div class="abs mut" style="left:0;top:1035px;width:1080px;text-align:center;font-weight:600;font-size:34px">Pochette, semi-rigide, colis&nbsp;: les consignes de PSA et&nbsp;CGC.</div>
+    <div class="abs" style="left:70px;top:1140px">${wordmark(46)}</div>
+    ${location.hash === '#tiktok' ? '' : '<div class="abs ui mut" style="right:70px;top:1148px;font-size:30px">Swipe →</div>'}
+    ${src('Photos&nbsp;: Ultra PRO, Cardboard Gold (' + NOPART + ').')}`],
+  ['2-la-pochette', `${head('1 · LA POCHETTE', 'all')}
+    ${title(`D’abord, une pochette<br><span style="color:${C}">transparente.</span>`, 86)}
+    ${prod('pc-up-penny3-t.png', 70, 390, 470, 500, -2, 3, 30)}
+    ${cap(80, 915, 460, '', 'Une pochette souple, fine et transparente', C)}
+    ${['Une carte par pochette', 'Transparente des deux côtés', 'Jamais opaque ni colorée&nbsp;: ça retarde le traitement'].map((k, i) => `<div class="abs" style="left:590px;top:${410 + i * 150}px;width:430px;display:flex;align-items:center;gap:22px;z-index:5">${disc(0, 0, 76, [VSOFT, SUN, PINK][i], `<div class="h" style="font-size:40px;color:${DARK}">${i + 1}</div>`).replace('class="abs" style="left:0px;top:0px;', 'style="position:relative;flex:none;')}<div class="ui" style="font-size:32px;line-height:1.15">${k}</div></div>`).join('')}
+    ${tip(1005, 170, 'Glisse la carte avec soin, sans forcer sur les coins.', C)}
+    ${src('Photo&nbsp;: Ultra PRO, Penny Sleeves (' + NOPART + '). Sources&nbsp;: ' + SRC_PSA + ', ' + SRC_CGC + ', relevées le 26/12/2026.')}`],
+  ['3-le-semi-rigide', `${head('2 · LE SEMI-RIGIDE', 'all')}
+    ${title(`Puis, un étui<br><span style="color:${C}">semi-rigide.</span>`)}
+    ${prod('pg-cardsaver1.png', 70, 390, 470, 500, -2, 3, 14)}
+    ${cap(80, 915, 470, '', 'Le Card Saver I, l’exemple que cite PSA', C)}
+    ${[['84 × 124 mm', 'la taille des envois en gradation'], ['Les deux faces', 'bien visibles'], ['Assez solide', 'pour qu’on en sorte la carte sans risque']].map(([k, v], i) => `<div class="abs" style="left:590px;top:${410 + i * 165}px;width:430px;z-index:5"><div class="h" style="font-size:44px;color:${[C, VSOFT, DONE][i]}">${k}</div><div class="ui" style="font-size:30px;line-height:1.2;margin-top:4px">${v}</div></div>`).join('')}
+    ${tip(1005, 170, 'La carte, déjà dans sa pochette, entre dans le semi-rigide.', C)}
+    ${src('Photo&nbsp;: Cardboard Gold, Card Saver I, 3 5/16 × 4 7/8 pouces (store.psacard.com, ' + NOPART + '). Sources&nbsp;: ' + SRC_PSA + ', ' + SRC_CGC + ', relevées le 26/12/2026.')}`],
+  ['4-les-interdits', `${head('3 · LES INTERDITS', 'all')}
+    ${title(`Ça, PSA<br><span style="color:${DOWN}">n’en veut pas.</span>`)}
+    ${never(395, 'Le toploader', 'L’étui rigide&nbsp;: interdit, il retarde tout le traitement.', -1)}
+    ${never(565, 'L’étui vissé', 'Le bloc en plastique fermé par des vis&nbsp;: interdit aussi.', 1)}
+    ${never(735, 'Scotch, languette, post-it', 'Rien de collé sur l’étui ni sur la pochette.', -1)}
+    ${never(905, 'Écrire sur l’étui', 'Ni nom ni numéro&nbsp;: l’ordre du formulaire suffit.', 1)}
+    ${src('Source&nbsp;: ' + SRC_PSA + ', relevées le 26/12/2026&nbsp;: «&nbsp;top loaders and screw-down holders are strictly prohibited&nbsp;». Même liste sur psacard.com (recherche du 26/12/2026).')}`],
+  ['5-le-colis', `${head('4 · LE COLIS', 'all')}
+    ${title(`Et maintenant,<br><span style="color:${C}">le colis.</span>`)}
+    ${step(395, 1, 'Dans l’ordre du formulaire', 'Range les cartes comme sur ta confirmation de commande en ligne.', VSOFT)}
+    ${step(540, 2, 'Entre deux cartons', 'Un peu plus grands que les cartes, tenus par des élastiques pas trop serrés.', SUN)}
+    ${step(685, 3, 'Du papier bulle autour', 'Pour que la pile ne bouge pas dans la boîte.', DONE)}
+    ${step(800, 4, 'Une boîte neuve et solide', 'Avec ta confirmation dedans, du scotch sur tous les bords.', PINK)}
+    ${tip(975, 190, 'Trop serré, les cartes peuvent s’abîmer&nbsp;: PSA et CGC le disent toutes les deux.', C, -1)}
+    ${src('Sources&nbsp;: ' + SRC_PSA + ', ' + SRC_CGC + ', relevées le 26/12/2026. CGC précise que ses consignes sont des conseils&nbsp;: l’emballage reste sous ta responsabilité.')}`],
+  ['6-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(5, 1200, .6)}${head('PROTÈGE TA COLLECTION', 'all')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:92px">Ta première carte<br><span style="color:${C}">en gradation&nbsp;?</span></div>
+    <div class="abs mut" style="left:0;top:445px;width:1080px;text-align:center;font-weight:600;font-size:36px">Dis-la en commentaire, et enregistre ce post.</div>
+    ${back('lorcana', 330, 520, 180, -8, 2)}${back('onepiece', 560, 520, 180, 7, 2)}
+    ${closing(820)}`],
+]);
+</script></body></html>

@@ -16,6 +16,14 @@ ALL = 'PLMOYDSW'
 # Games and photo credits of the posts already scheduled, by publication date.
 # Add an entry for every new post.
 POSTS = {  # date: (IPs, photo credit or '')
+ '2027-07-09-2': ('P', "Photos des cartes en boîtier : CGC Cards. CGC et PSA sont des marques de leurs propriétaires."),
+ '2027-07-11-2': ('O', "Images des cartes : photos TCGplayer (deck, Super Pre-Release et boîte, éditions anglaises) et visuels officiels Bandai (réimpression et versions japonaises, marqués SAMPLE par Bandai)."),
+ '2027-07-20-2': ('D', "Images des cartes et des produits : photos TCGplayer (éditions anglaises)."),
+ '2027-07-22-2': ('M', "Images des cartes : Scryfall (éditions anglaises et française)."),
+ '2027-06-21': ('PLO', "Images des cartes : TCGdex (Pokémon) et Ravensburger (Lorcana), éditions françaises ; Bandai (One Piece, édition anglaise). Coco : © Disney/Pixar."),
+ '2027-07-03': ('PLO', "Images des cartes : TCGdex (Pokémon) et Ravensburger (Lorcana), éditions françaises ; Bandai (One Piece, édition anglaise)."),
+ '2027-07-15-2': ('L', 'Image de la carte : Ravensburger (édition française).'),
+ '2027-07-19-2': (ALL, "Barème des états : guide « Conditions des cartes » de Cardmarket (help.cardmarket.com). Cardmarket est une marque de son propriétaire."),
  '2027-07-31': ('P', "Photos des cartes en boîtier : CGC Cards (guide des erreurs) ; cartes normales : pokemontcg.io et TCGdex. CGC est une marque de son propriétaire."),
  '2027-08-01-2': ('P', "Images des cartes : TCGdex (éditions françaises) ; Évoli et Ronflex GX : pokemontcg.io (édition anglaise)."),
  '2027-08-02': ('Y', "Images des cartes : Yugipedia (éditions françaises)."),
@@ -25,6 +33,10 @@ POSTS = {  # date: (IPs, photo credit or '')
  '2027-08-07': (ALL, ''),
  '2027-08-07-2': ('W', "Images des cartes : warcraft.wiki.gg (éditions anglaises)."),
  '2027-08-08': ('PLM', "Images des cartes : TCGdex (Pokémon), Ravensburger (Lorcana) et Scryfall (Magic), éditions françaises."),
+ '2027-06-10-2': ('PL', "Photos des cartes en boîtier : Screen Rant (PSA), CGC Cards (CGC) et PokéZentrum (Beckett). PSA, CGC et Beckett sont des marques de leurs propriétaires."),
+ '2027-06-24-2': ('M', "Images des cartes : Scryfall (éditions françaises ; Nicol Bolas, édition anglaise). Photo du deck : play-in.com."),
+ '2027-07-13-2': ('W', "Images des cartes : warcraft.wiki.gg (éditions anglaises). Logos et dos de cartes de WoW TCG Reborn, projet de fans non officiel, via warcraft.wiki.gg."),
+ '2027-07-18-2': (ALL, "Photos des produits : Ultra PRO et Cardboard Gold (exemples, sans partenariat). Ultra PRO, Cardboard Gold, Card Saver, PSA et CGC sont des marques de leurs propriétaires."),
  '2027-08-08-2': (ALL, "Photos des produits : SteadFiber et Ultra PRO (exemples, sans partenariat). SteadFiber et Ultra PRO sont des marques de leurs propriétaires."),
  '2027-08-11-2': ('S', "Images des cartes : swu-db.com (éditions anglaises)."),
  '2027-08-12-2': ('Y', "Images des cartes : Yugipedia (éditions françaises)."),

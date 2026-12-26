@@ -35,6 +35,43 @@ const errStamp = (x, y, w, h, r, size = 84) => st(x, y, w, h, `<div class="h" st
 
 const qzMask = (list) => list.map((m) => `<div style="position:absolute;left:${m[0]}%;top:${m[1]}%;width:${m[2]}%;height:${m[3]}%;background:${DARK};border:3px solid ${GAMES.starwarsunlimited[1]};border-radius:6px;display:flex;align-items:center;justify-content:center"><span class="h" style="font-size:${m[4]}px;color:${GAMES.starwarsunlimited[1]}">?</span></div>`).join('');
 const HOOKS = {
+  // Erreurs d'impression, le set de base japonais sans symbole de rareté (09/07/2027, 18:00,
+  // erreurs-no-rarity-reel.html): the Reel's opening, the no-rarity Dracaufeu CGC 10 with its empty corner
+  // ringed, the standard one beside it (green ring). Photos CGC Cards (nr-cgc-cz10-std.jpg is the
+  // no-rarity slab, despite its name).
+  'erreurs-no-rarity': `${kick('ERREUR D’IMPRESSION · POKÉMON', GAMES.pokemon[1])}${big(350, 'Un coin vide<br><span style="color:' + GAMES.pokemon[1] + '">qui vaut une fortune.</span>', 84)}
+    <div class="abs" data-pop="1.06" style="left:90px;top:560px;width:410px;height:693px;overflow:hidden;border:7px solid ${INK};border-radius:22px;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box"><img src="assets/nr-cgc-cz10-std.jpg" style="width:100%;height:100%;display:block"></div>
+    ${errRing(450, 1205, 31, 21, 0)}${st(560, 600, 440, 126, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:70px;letter-spacing:5px;color:${INK}">ERREUR&nbsp;?</div>`, { fill: ERR_RED, r: -6, z: 8, attrs: 'data-pop="1.1"' })}
+    <div class="abs ui pop" style="left:580px;top:790px;width:450px;font-size:40px;line-height:1.25">Rien dans le coin…</div>
+    <div class="abs ui pop" style="left:580px;top:860px;width:450px;font-size:44px;line-height:1.2;color:${GAMES.pokemon[1]}">…un symbole ici&nbsp;!</div>
+    <div class="abs" data-pop="1.06" style="left:700px;top:990px;width:240px;height:406px;overflow:hidden;border:7px solid ${INK};border-radius:22px;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box"><img src="assets/nr-cgc-cz10-nr.jpg" style="width:100%;height:100%;display:block"></div>
+    <svg class="abs pop" width="96" height="84" style="left:865px;top:1330px;overflow:visible;z-index:7;filter:drop-shadow(5px 5px 0 ${SHADOW})">${[[INK, 13], ['#5FD3A3', 7]].map(([c, w]) => `<ellipse cx="48" cy="42" rx="18" ry="12" fill="none" stroke="${c}" stroke-width="${w}"/>`).join('')}</svg>
+    <div class="abs" style="left:70px;right:70px;top:1470px;text-align:center"><div class="h" style="font-size:52px">Japon, 1996&nbsp;: les cartes</div><div class="h" style="font-size:52px;color:${GAMES.pokemon[1]};margin-top:6px">sans symbole de rareté.</div></div>
+    <div class="abs" style="left:50px;right:50px;top:1645px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.5)">Dracaufeu (リザードン), set de base japonais de 1996. Photos CGC Cards.</div>`,
+  // Erreurs d'impression, Serendib Efreet (22/07/2027, 18:00, erreurs-wrong-front-reel.html): the Revised
+  // misprint stamped, its blue mana ringed, an arrow to its green frame, the 1993 original beside it. Scryfall scans.
+  'erreurs-wrong-front': `${kick('ERREUR D’IMPRESSION · MAGIC', GAMES.magic[1])}${big(350, 'Une carte bleue<br>avec <span style="color:' + GAMES.magic[1] + '">l’image d’une autre.</span>', 80)}
+    ${card('assets/wf-serendib-arn.png', 690, 1010, 290, 6, 2, { h: 405, attrs: 'data-pop="1.06"' })}
+    <div class="abs ui pop" style="left:650px;top:915px;width:380px;text-align:center;font-size:30px;line-height:1.15;color:#3AA9FF">La vraie&nbsp;:<br>bleue, en 1993</div>
+    ${card('assets/wf-serendib-3ed.png', 90, 610, 480, -3, 3, { h: 670, attrs: 'data-pop="1.06"' })}
+    ${errStamp(120, 830, 420, 130, -9)}${errRing(508, 648, 62, 38, -3)}
+    <div class="abs ui pop" style="left:640px;top:640px;font-size:38px;color:#3AA9FF">mana bleu…</div>
+    <div class="abs ui pop" style="left:640px;top:740px;font-size:44px;color:#5FD3A3">…cadre vert&nbsp;!</div>
+    ${errArrow(680, 820, 585, 1060, -.25)}
+    <div class="abs" style="left:70px;right:70px;top:1460px;text-align:center"><div class="h" style="font-size:58px">Serendib Efreet, 1994&nbsp;:</div><div class="h" style="font-size:58px;color:${GAMES.magic[1]};margin-top:8px">l’image et le cadre<br>d’une autre carte.</div></div>`,
+  // L'histoire d'une carte, le Luffy ST01-001 (11/07/2027, 18:00, histoire-luffy-st01-reel.html): the deck's
+  // leader and its Super Pre-Release version, the gap between them (TCGplayer, prices of 25/12/2026).
+  'histoire-luffy-st01': `${kick('ONE PIECE · L’HISTOIRE D’UNE CARTE', GAMES.onepiece[1])}${big(340, 'La carte n°&nbsp;001<br><span style="color:' + GAMES.onepiece[1] + '">du jeu One Piece.</span>', 92)}
+    ${card('assets/cbt-st01-001-luffy-tcgp.jpg', 120, 660, 390, -6, 3, { h: 545, attrs: 'data-pop="1.06"' })}${card('assets/lst-st01-001-pre-tcgp.jpg', 570, 680, 390, 6, 4, { h: 545, attrs: 'data-pop="1.06"' })}
+    ${price(130, 1300, 360, '27,09 €', INK, -3, 76)}${price(530, 1300, 460, '703,94 €', GAMES.onepiece[1], 3, 76)}
+    <div class="abs" style="left:90px;right:90px;top:1505px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.5)">Monkey.D.Luffy ST01-001, cartes anglaises&nbsp;: le deck et la Super Pre-Release.<br>Prix du marché TCGplayer du 25/12/2026&nbsp;: 28,97&nbsp;$ et 752,86&nbsp;$,<br>convertis au taux BCE du 24/12/2026.</div>`,
+  // L'histoire d'une carte, le Dragon Ball Super Card Game de 2017 (20/07/2027, 18:00, histoire-dbs-2017-reel.html):
+  // the first booster pack and its dearest SPR, with its cote in the app (TCGplayer, 25/12/2026).
+  'histoire-dbs-2017': `${kick('DRAGON BALL · L’HISTOIRE D’UNE CARTE', GAMES.dragonball[1])}${big(340, 'Il y a presque 10 ans,<br><span style="color:' + GAMES.dragonball[1] + '">le premier booster.</span>', 88)}
+    ${card('assets/dbs17-bt1-booster-pi.jpg', 130, 660, 340, -6, 3, { h: 560, attrs: 'data-pop="1.06"' })}${card('assets/dbs17-bt1-031-spr-pi.jpg', 560, 680, 400, 6, 4, { h: 560, attrs: 'data-pop="1.06"' })}
+    ${price(560, 1300, 420, '79,05 €', GAMES.dragonball[1], 3, 80)}
+    <div class="abs mut" style="left:0;top:1260px;width:540px;text-align:center;font-weight:600;font-size:34px;line-height:1.3">Galactic Battle,<br>28/07/2017</div>
+    <div class="abs" style="left:90px;right:90px;top:1505px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.5)">Son Goku God Break, rare spéciale (SPR) de Galactic Battle, carte anglaise.<br>Cote de l’appli BoostZ (TCGplayer) le 25/12/2026&nbsp;: 84,54&nbsp;$,<br>convertis au taux BCE du 24/12/2026.</div>`,
   // Thème, 1er avril (01/04/2027, theme-1er-avril-reel.html): the official joke cards, Blacker Lotus
   // (Unglued) and Imakuni ? (Pokémon, Générations), and Gleemax's cost as the line that stops the scroll.
   'theme-1er-avril': `${kick('1ER AVRIL · MAGIC · POKÉMON', SUN)}${big(340, 'Ces cartes sont<br><span style="color:' + SUN + '">de vraies blagues</span>', 100)}
@@ -996,6 +1033,33 @@ const HOOKS = {
     ${card('assets/hcl-slashdance-loot.png', 70, 700, 340, -9, 3, { h: 475 })}${card('assets/hcl-rhino-loot.png', 670, 700, 340, 9, 3, { h: 475 })}${card('assets/hcl-fortune-telling-loot.png', 350, 650, 380, 0, 4, { h: 530, attrs: 'data-pop="1.06"' })}
     ${price(240, 1290, 600, 'Les cartes loot', GAMES.wow[1], -3, 76)}
     <div class="abs mut" style="left:0;top:1500px;width:1080px;text-align:center;font-weight:600;font-size:34px">Le JCC World of Warcraft (2006-2013)</div>`,
+  // Thème, fête de la musique (21/06/2027, theme-fete-musique-reel.html): the Reel's opening, three of
+  // its five cards (Rondoudou, Sébastien, Brook) and its two icons (a double note, redrawn here, and a sparkle).
+  'fete-musique': `${(ICONS.note = ICONS.note || `<g fill="${PINK}"><ellipse cx="28" cy="80" rx="17" ry="12" transform="rotate(-22 28 80)"/><ellipse cx="76" cy="70" rx="17" ry="12" transform="rotate(-22 76 70)"/><path d="M38 78 L38 22 L92 10 L92 68 L84 68 L84 26 L46 34 L46 78 Z"/></g>`, '')}${deco([['note', 190, 110, 120, -8], ['etincelle', 790, 115, 115, 6]])}
+    ${kick('FÊTE DE LA MUSIQUE · 21 JUIN', SUN)}${big(350, 'Les musiciens<br><span style="color:' + SUN + '">des cartes.</span>', 96)}
+    ${card('assets/fm-pk-rondoudou-base2-54.png', 90, 700, 330, -9, 3, { h: 454 })}${card('assets/fm-op-brook-op15-032-p1.png', 660, 700, 330, 9, 3, { h: 461 })}${card('assets/hm-sebastien.jpg', 365, 660, 350, 0, 4, { h: 488, attrs: 'data-pop="1.06"' })}
+    ${price(240, 1260, 600, '5 musiciens', SUN, -3, 76)}
+    <div class="abs mut" style="left:0;top:1480px;width:1080px;text-align:center;font-weight:600;font-size:34px">Pokémon, Lorcana et One Piece</div>`,
+  // Thème, c'est les vacances (03/07/2027, theme-vacances-reel.html): the Reel's opening, three of its four
+  // cards (Pikachu Surfeur, Stitch, Franky) and its two icons (the sun of the summer pages and a sparkle).
+  'vacances': `${(ICONS.soleil = ICONS.soleil || `<circle cx="50" cy="50" r="22" fill="${SUN}"/><g fill="${SUN}">${[0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<path d="M46 6 L54 6 L50 20 Z" transform="rotate(${a} 50 50)"/>`).join('')}</g>`, '')}${deco([['soleil', 190, 110, 120, -8], ['etincelle', 790, 115, 115, 6]])}
+    ${kick('C’EST LES VACANCES', SUN)}${big(350, 'Les cartes qui<br><span style="color:' + SUN + '">sentent l’été.</span>', 96)}
+    ${card('assets/va-pk-pikachu-surfeur-xy12-111.png', 90, 700, 330, -9, 3, { h: 454 })}${card('assets/va-op-franky-op15-089.png', 660, 700, 330, 9, 3, { h: 461 })}${card('assets/va-lo-stitch-surfeur-set1-21.jpg', 365, 660, 350, 0, 4, { h: 488, attrs: 'data-pop="1.06"' })}
+    ${price(240, 1260, 600, '4 cartes d’été', SUN, -3, 76)}
+    <div class="abs mut" style="left:0;top:1480px;width:1080px;text-align:center;font-weight:600;font-size:34px">Pokémon, Lorcana et One Piece</div>`,
+  // Zoom mystère n° 21 (Lorcana, 15/07/2027, 18:00, zoom-mystere-belle-reel.html): the Légende step of
+  // the Reel, same scan, zoom (4.0) and point (.88, .12), on a 500 px frame (inner 484 x 675); petals and
+  // a gold swirl only, no name, no cost, no text of the card.
+  'zoom-belle': `${kick('ZOOM MYSTÈRE · ÉPISODE 21', GAMES.lorcana[1])}${big(330, 'Tu la trouves<br><span style="color:' + GAMES.lorcana[1] + '">à quelle étape&nbsp;?</span>', 108)}
+    <div class="abs pop" style="left:290px;top:630px;width:500px;height:691px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-2deg);background:#000"><img src="assets/zm-lor-belle-226-fr.jpg" style="position:absolute;left:-1452px;top:0px;width:1936px;height:2700px"></div>
+    ${price(250, 1270, 580, 'Étape 1 · Légende', '#F5C93B', 3, 60)}`,
+  // Le quiz de l'état (19/07/2027, 18:00, quiz-etat-reel.html): the question of the Reel and its first
+  // description, as a listing gives it (no photo: see the page's header), without its answer.
+  'quiz-etat': `${kick('LE QUIZ TCG · LES 8 TCG', SUN)}${big(350, 'Near Mint,<br><span style="color:' + SUN + '">Excellent ou Played&nbsp;?</span>', 96)}
+    ${st(110, 700, 860, 520, `<div style="display:flex;flex-direction:column;height:100%;padding:34px 44px;box-sizing:border-box"><div class="lab" style="font-size:24px;letter-spacing:5px;color:${SUN}">LA CARTE, D’APRÈS SON ANNONCE</div><div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:30px">${['Très peu de marques blanches sur les bords, et toutes petites', 'Surface nette sous la lumière', 'Aucune éraflure'].map((l) => `<div style="display:flex;gap:20px;align-items:baseline"><span class="h" style="font-size:46px;color:${SUN}">•</span><span class="ui" style="font-size:46px;line-height:1.18;color:${INK}">${l}</span></div>`).join('')}</div></div>`, { r: -1, z: 4, attrs: 'data-pop="1.04"' })}
+    <div class="abs pop" style="left:820px;top:620px;width:170px;height:170px;border-radius:50%;background:${SUN};border:7px solid ${INK};box-shadow:12px 12px 0 ${SHADOW};display:flex;align-items:center;justify-content:center;z-index:6"><span class="h" style="font-size:116px;color:${DARK}">?</span></div>
+    ${price(240, 1300, 600, '5 questions', SUN, -3, 76)}
+    <div class="abs mut" style="left:0;top:1520px;width:1080px;text-align:center;font-weight:600;font-size:34px">Le barème des états de Cardmarket</div>`,
   // Thème, fête des mères (30/05/2027, theme-fete-des-meres-reel.html): the Reel's opening, its three
   // cards and its two icons (the heart of the Valentine's hooks and the gift).
   'fete-des-meres': `${(ICONS.coeur = ICONS.coeur || '<path d="M50 88 C18 64 6 46 10 30 C14 14 34 8 50 26 C66 8 86 14 90 30 C94 46 82 64 50 88 Z" fill="#FF8FB8"/><path d="M26 30 C28 22 34 20 38 22" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>', '')}${deco([['coeur', 190, 110, 120, -8], ['cadeau', 790, 115, 115, 6]])}

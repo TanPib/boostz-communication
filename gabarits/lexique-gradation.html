@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ lexique TCG, épisode 9, la gradation</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-06-10';
+// Lexique TCG, episode 9 (thu. 10/06/2027, 18:00, slug lexique-gradation): the words of grading, the 8
+// games, so yellow (SUN). Copied from lexique-pokemon-ancien.html (episode 8, the dictionary cover TanPib
+// asked for on 16/12/2026). Every slab is a real photo, credited.
+// Facts, read on 26/12/2026:
+// - PSA: Professional Sports Authenticator, founded in July 1991 (psacard.com « About PSA », Wikipedia, via
+//   search); 1-to-10 scale, its top grade « GEM MT 10 » (printed on the label in the photo). GemRate's 2025
+//   year-end data (cllct.com, « Major authenticators graded more than 26 million cards in 2025 »): PSA graded
+//   69 % of the TCG cards, CGC 25 %.
+// - CGC Cards (cgccards.com « CGC Cards Grading Scale », saved in donnees/pages/lg-cgc-scale.html): « Pristine 10:
+//   a virtually flawless card to the naked eye. The centering is 50/50 »; « Gem Mint 10 … one of the grading
+//   criteria does not meet the requirements of a Pristine 10 ». CGC (Certified Guaranty Company, comics) opened
+//   its trading card division in July 2020 (cgccards.com news, via search).
+// - Beckett (BGS): 1 to 10 by half points, four subgrades (centering, corners, edges, surface), Pristine 10;
+//   Black Label: the four subgrades at 10; Gem Mint is 9.5 (beckett.com grading scale, via search: beckett.com
+//   answers 403 to our workflow). Collectors, PSA's parent company, announced on 15/12/2025 an agreement to buy
+//   Beckett, which keeps its own grading (ESPN, cllct.com, SI) - in the caption only.
+// - Slab: CGC « Holder and Label » (fsl-cgc-holder.html): an « ultrasonically-welded case » that « resists impacts
+//   and tampering », a label with a unique certification number and a barcode.
+// - Pop report: PSA's is free at psacard.com/pop, a count per card and per grade, only of the cards it graded
+//   (RotoWire, lg-rotowire-pop.html). Example, CGC Cards news of 09/04/2026 (lg-cgc-lugia.html): « Out of the
+//   1,275 examples of this Lugia in the CGC Cards Population Report, only seven are certified a CGC Pristine 10 »
+//   (Pokémon, Neo Genesis 1st Edition Holo, 2000).
+// Photos: PSA 10 Discard card enchanted (Lorcana, Screen Rant, as in erreurs-impression-reel.html); CGC Pristine
+// 10 Elsa, Snow Queen (Lorcana, D23 Expo 2022 promo, CGC Cards' own picture, cgccards.com); BGS 10 Pristine
+// Black Label Poncho-wearing Pikachu (Mega Charizard X special box, 2015), cropped from PokéZentrum's photo
+// (pokezentrum.de, « Die 10 wertvollsten Black Label Pokémon Karten », 2000 x 1500); Lugia in CGC Pristine 10
+// (CGC Cards, the 09/04/2026 article, 330 x 558: shown small). No prices.
+const IM = {
+  psa: ['assets/erreur-discard-enchantee-psa10.jpg', 438, 750], cgc: ['assets/lg-cgc-elsa.png', 420, 700],
+  bgs: ['assets/lg-bgs-poncho.jpg', 635, 865], lugia: ['assets/lg-cgc-lugia.jpg', 330, 558],
+};
+// A whole photo, w px wide, in a sticker frame.
+const pic = ([f, iw, ih], x, y, w, r = 0, z = 3) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${Math.round(w * ih / iw)}px;transform:rotate(${r}deg);border:7px solid ${INK};border-radius:22px;overflow:hidden;box-shadow:14px 14px 0 ${SHADOW};z-index:${z};background:#000;box-sizing:content-box"><img src="${f}" style="width:100%;height:100%;display:block;object-fit:cover"></div>`;
+// A region [x0, y0, x1, y1] of a photo (its pixels), W px wide, framed in yellow.
+const zoom = ([f, iw, ih], [x0, y0, x1, y1], x, y, W, r = 0) => { const k = W / (x1 - x0);
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${W}px;height:${Math.round((y1 - y0) * k)}px;transform:rotate(${r}deg);border:7px solid ${SUN};border-radius:20px;overflow:hidden;box-shadow:12px 12px 0 ${SHADOW};z-index:5;background:#000;box-sizing:content-box">
+    <img src="${f}" style="position:absolute;left:${-x0 * k}px;top:${-y0 * k}px;width:${iw * k}px;height:${ih * k}px;max-width:none"></div>`; };
+// A ring on a photo drawn by pic() at (x, y, w): around the point (px, py) of the photo, rx, ry in photo px.
+const ring = ([f, iw], x, y, w, px, py, rx, ry) => { const k = w / iw, cx = x + 7 + px * k, cy = y + 7 + py * k;
+  return `<svg class="abs" width="${2 * rx * k + 60}" height="${2 * ry * k + 60}" style="left:${cx - rx * k - 30}px;top:${cy - ry * k - 30}px;overflow:visible;z-index:6;filter:drop-shadow(5px 5px 0 ${SHADOW})"><ellipse cx="${rx * k + 30}" cy="${ry * k + 30}" rx="${rx * k}" ry="${ry * k}" fill="none" stroke="${SUN}" stroke-width="8"/></svg>`; };
+const lbl = (x, y, w, text, align = 'center') => `<div class="abs ui" style="left:${x}px;top:${y}px;width:${w}px;text-align:${align};font-size:28px;line-height:1.2;z-index:6">${text}</div>`;
+// The cover as a dictionary page (TanPib, 16/12/2026: « La première slide il doit y avoir un aspect
+// "dictionnaire" vu qu'on est sur du lexique »). Phonetics in DejaVu Sans (the web fonts lack IPA).
+const DICO_TABS = ['A B', 'C D', 'E G', 'H K', 'L N', 'O Q', 'R S', 'T Z'];
+const dico = (o) => {
+  const X = 105, Y = o.top || 290, W = 850, H = o.h || 750, hl = o.color || SUN, DK = '#2A2238', size = o.size || 132;
+  const l0 = o.word.normalize('NFD')[0].toUpperCase();
+  const tab = DICO_TABS.findIndex((t) => { const [a, b] = t.split(' '); return l0 >= a && l0 <= b; });
+  const sheet = (dx, dy, fill, z, extra = '') => `<div class="abs" style="left:${X + dx}px;top:${Y + dy}px;width:${W}px;height:${H}px;border:6px solid ${INK};border-radius:30px;background:${fill};transform:rotate(-1.5deg);z-index:${z};${extra}">`;
+  const tabs = DICO_TABS.map((t, i) => `<div class="abs" style="left:${W - 86}px;top:${92 + i * 80}px;width:120px;height:64px;border-radius:32px;background:${i === tab ? hl : DK}"><div class="ui" style="position:absolute;left:16px;top:0;line-height:64px;font-size:20px;color:${i === tab ? DARK : 'rgba(245,242,251,.85)'}">${t.replace(' ', '‑')}</div></div>`).join('');
+  return `${sheet(24, 22, '#B3A9CC', 2, `box-shadow:12px 12px 0 ${SHADOW}`)}</div>${sheet(12, 11, '#D9D2E8', 3)}</div>
+  ${sheet(0, 0, '#F6F4FA', 4, `overflow:hidden;color:${DARK}`)}
+    ${tabs}
+    <div class="abs" style="left:56px;right:130px;top:34px">
+      <div class="lab" style="display:flex;justify-content:space-between;font-size:20px;color:${VIOLET}"><span>${o.word.toUpperCase()}</span><span>${o.run}</span></div>
+      <div style="height:3px;background:${DARK};opacity:.18;margin-top:12px"></div>
+      <div style="margin-top:${o.gap || 18}px;white-space:nowrap"><span class="h" style="position:relative;display:inline-block;font-size:${size}px;letter-spacing:-2px;padding:0 12px;margin-left:-12px"><span style="position:absolute;left:0;right:0;bottom:6%;height:42%;background:${hl};transform:skewX(-8deg) rotate(-1deg);border-radius:6px"></span><span style="position:relative">${o.word}</span></span></div>
+      <div style="display:flex;align-items:baseline;gap:22px;margin-top:14px"><span style="font-family:'DejaVu Sans';font-size:36px;color:${VIOLET}">${o.phon}</span><span class="ui" style="font-size:34px;color:${VIOLET}">${o.cat}</span></div>
+      <div style="font-family:Exo;font-weight:600;font-size:28px;color:#6B6380;margin-top:6px">${o.ety}</div>
+      ${o.defs.map((d, i) => `<div style="display:flex;gap:16px;margin-top:${i ? 12 : 24}px;font-family:Exo;font-weight:600;font-size:35px;line-height:1.26"><span class="ui" style="color:${VIOLET}">${i + 1}.</span><span>${d}</span></div>`).join('')}
+      <div style="height:3px;background:${DARK};opacity:.12;margin-top:28px"></div>
+      <div class="lab" style="font-size:20px;color:${VIOLET};margin-top:20px">VOIR AUSSI</div>
+      <div class="ui" style="font-size:31px;line-height:1.4;margin-top:8px">${o.see.join(', ')}.</div>
+    </div>
+  </div>`;
+};
+const GEM = 'GemRate, données 2025 (cllct.com)';
+const WORDS = [
+  ['PSA', `${pic(IM.psa, 90, 330, 380)}${ring(IM.psa, 90, 330, 380, 225, 118, 42, 22)}`,
+    'Professional Sports Authenticator, créée en 1991 aux États-Unis. Elle note les cartes de 1&nbsp;à&nbsp;10. En 2025, 69&nbsp;% des cartes de TCG notées l’ont été par PSA.',
+    `Exemple&nbsp;: la carte Discard enchantée (Lorcana) en PSA 10, le logo PSA entouré. Sources&nbsp;: psacard.com (À propos), ${GEM}. Photo&nbsp;: Screen Rant.`],
+  ['CGC', `${pic(IM.cgc, 90, 330, 380)}${ring(IM.cgc, 90, 330, 380, 324, 113, 62, 48)}`,
+    'Certified Guaranty Company, connue pour les comics, note les cartes depuis 2020. Sa note suprême, Pristine&nbsp;10, passe au&#8209;dessus du Gem&nbsp;Mint&nbsp;10.',
+    `Exemple&nbsp;: Elsa, Snow Queen (Lorcana, promo D23 Expo 2022) en CGC Pristine 10. 25&nbsp;% des cartes de TCG notées en 2025. Sources&nbsp;: cgccards.com (barème, relevé le 26/12/2026), ${GEM}. Photo&nbsp;: CGC Cards.`],
+  ['Beckett', `${pic(IM.bgs, 90, 330, 380)}${ring(IM.bgs, 90, 330, 380, 300, 160, 140, 46)}`,
+    'Beckett (BGS) note par demi-points, avec quatre sous-notes&nbsp;: centrage, coins, bords, surface. Quatre&nbsp;10&nbsp;: c’est le Black Label.',
+    'Exemple&nbsp;: Pikachu au poncho Méga-Dracaufeu X (promo japonaise, 2015) en BGS 10 Pristine, ses quatre sous-notes à 10 sur l’étiquette noire. Source&nbsp;: beckett.com (barème). Photo&nbsp;: PokéZentrum.'],
+  ['Slab', `${pic(IM.psa, 70, 360, 290, -4, 3)}${pic(IM.cgc, 395, 345, 290, 0, 4)}${pic(IM.bgs, 720, 360, 290, 4, 3)}
+    ${lbl(70, 885, 300, 'PSA')}${lbl(395, 885, 300, 'CGC')}${lbl(720, 885, 300, 'Beckett')}`,
+    '',
+    `Les trois boîtiers des photos précédentes. Source&nbsp;: cgccards.com («&nbsp;Holder and Label&nbsp;»). Photos&nbsp;: Screen Rant, CGC Cards, PokéZentrum.`],
+  ['Pop report', `${pic(IM.lugia, 100, 340, 260, -3)}
+    <div class="abs" style="left:100px;top:820px;width:300px;z-index:6"><div class="h" style="font-size:84px;line-height:1">1&nbsp;275</div><div class="ui" style="font-size:28px;line-height:1.2;margin-top:6px">Lugia notés par CGC</div></div>
+    <div class="abs" style="left:100px;top:990px;width:300px;z-index:6"><div class="h" style="font-size:84px;line-height:1;color:${SUN}">7</div><div class="ui" style="font-size:28px;line-height:1.2;margin-top:6px">en Pristine 10</div></div>`,
+    'Le rapport de population&nbsp;: combien d’exemplaires d’une carte une société a notés, note par note. Il ne compte que ses propres boîtiers.',
+    'Exemple&nbsp;: Lugia, Neo Genesis 1re édition (2000), au pop report de CGC le 09/04/2026. Sources&nbsp;: CGC Cards (09/04/2026), RotoWire (pop report de PSA). Photo&nbsp;: CGC Cards.'],
+  ['Gem mint', `${zoom(IM.psa, [36, 26, 412, 134], 80, 380, 400, -1)}${lbl(80, 512, 400, 'PSA&nbsp;: GEM MT 10, la note maximale', 'left')}
+    ${zoom(IM.cgc, [44, 40, 380, 170], 80, 640, 400, 1)}${lbl(80, 812, 400, 'CGC&nbsp;: Pristine 10, au-dessus du Gem Mint 10', 'left')}`,
+    '«&nbsp;Gem Mint&nbsp;»&nbsp;: comme neuve, quasi parfaite. Chez PSA, c’est le&nbsp;10. Chez CGC, un cran sous le Pristine&nbsp;10. Chez Beckett, c’est le&nbsp;9,5.',
+    'Exemples&nbsp;: les étiquettes des deux premières photos, agrandies. Sources&nbsp;: psacard.com (barème), cgccards.com (barème, relevé le 26/12/2026), beckett.com (barème). Photos&nbsp;: Screen Rant, CGC Cards.'],
+];
+const N = WORDS.length;
+const slug = (w) => w.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, '').replace(/ +/g, '-');
+carousel([
+  ['1-couverture', `${track(0, 1182, .2)}${head('LEXIQUE TCG · ÉPISODE 9', 'all')}
+    <div class="abs h" style="left:0;top:156px;width:1080px;text-align:center;font-size:80px">Les mots de la gradation</div>
+    ${dico({ word: 'gradation', run: `${N} MOTS`, phon: '[ɡʁa.da.sjɔ̃]', cat: 'n. f.', ety: 'Du latin gradatio, de gradus, «&nbsp;degré&nbsp;».', size: 124,
+      defs: ['Progression par degrés.', 'TCG&nbsp;: faire noter l’état d’une carte par une société, qui la scelle dans un boîtier.'],
+      see: ['PSA', 'CGC', 'Beckett', 'slab', 'pop&nbsp;report', 'gem&nbsp;mint'] })}
+    <div class="abs mut" style="left:0;top:1106px;width:1080px;text-align:center;font-weight:600;font-size:36px">Enregistre-le avant ta première gradation.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    ${location.hash === '#tiktok' ? '' : '<div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>'}`],
+  ...WORDS.map(([w, visual, def, ex], i) => [`${i + 2}-${slug(w)}`,
+    `${track(i + 1, 1160, .3)}${head(`LEXIQUE · ${i + 1}/${N}`, 'all')}
+    <div class="abs h" style="left:70px;top:190px;width:940px;font-size:110px;line-height:1">${w}</div>
+    <div class="abs" style="left:0;top:0;width:1080px;height:1100px">${visual}</div>
+    ${def ? st(520, 390, 490, 500, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 38px;font-size:34px;line-height:1.3;color:${DARK}">${def}</div>`, { fill: SUN, r: 2, z: 6 })
+      : st(70, 960, 940, 150, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 40px;font-size:31px;line-height:1.3;color:${DARK}">Le boîtier scellé de la carte, avec son étiquette&nbsp;: la note, le nom, un numéro de certification. CGC soude le sien par ultrasons.</div>`, { fill: SUN, r: -1, z: 6 })}
+    ${src(ex + ' Disney Lorcana&nbsp;: ©&nbsp;Disney, édité par Ravensburger. Pokémon&nbsp;: ©&nbsp;Pokémon / Nintendo / Creatures / GAME&nbsp;FREAK.')}`]),
+  [`${N + 2}-fin`, `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [110, 1110, 64, 4], [930, 1105, 64, -6]])}${track(N + 1, 1250, .3)}${head('LEXIQUE TCG', 'all')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:86px">PSA, CGC ou Beckett&nbsp;:<br>tu fais confiance à qui&nbsp;?<br><span style="color:${SUN}">Dis-le en commentaire.</span></div>
+    ${back('pokemon', 330, 560, 170, -8, 2)}${back('lorcana', 560, 560, 170, 7, 2)}
+    ${closing(880)}`],
+]);
+</script></body></html>

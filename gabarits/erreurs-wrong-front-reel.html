@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ erreurs d'impression Serendib Efreet</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// Erreurs d'impression (type 20), Magic, thu. 22/07/2027, 18:00, copied from
+// erreurs-summer-magic-reel.html (07/01/2027). Planned subject: « wrong front », a card printed with
+// the front of another. No credited photo of a Magic card printed with another card's whole front was
+// found (searches of 26/12/2026: CGC, Heritage, Draftsim, MTG Wiki; the Modern Horizons 3 foil
+// double-faced uncommons « misprinted with incorrectly matched faces » that MTG Wiki lists have no
+// photo we can credit). The closest honest variant, with real scans: Serendib Efreet of Revised,
+// printed with the picture and the green frame of another card, Ifh-Bíff Efreet.
+// Facts, read on 26/12/2026:
+// - Scryfall API (donnees/pages/wf-scry-serendib.json, wf-scry-ifh.json): Serendib Efreet, Arabian
+//   Nights 20, 17/12/1993, {2}{U}, Anson Maddocks; Ifh-Bíff Efreet, Arabian Nights 50, {2}{G}{G},
+//   Jesper Myrfors; Serendib Efreet, Revised Edition 79, 11/04/1994, credited Jesper Myrfors (the
+//   scan shows Ifh-Bíff's picture, the green frame, the blue cost and Serendib's text); the French
+//   Revised print (« Efrit de Serendib », 3ed fr) credits Anson Maddocks and shows the right picture;
+//   Summer Magic 79 (21/06/1994) shows the right picture with « Illus. © 1994 Jesper Myrfors ».
+// - MTG Wiki, « Revised Edition » (wf-mtgwiki-revised.html): « Serendib Efreet — Printed with a
+//   green background and the picture of the Ifh-Bíff Efreet. It still has the proper casting cost and
+//   text, however. The French version (printed with the correct background and picture) has flavor
+//   text that is missing on the English card. » Summer Magic: « Serendib Efreet had its artwork
+//   corrected, but the artist's credit was not », and « the entire print run was recalled for
+//   destruction ». Commander's Herald (wf-cmdh-misprints.html) says the same of the credit.
+// - Magic Untapped, 04/09/2025 (wf-untapped-serendib.html): « a huge glaring error that was never
+//   fixed in a core set ».
+// - Prices: Cardmarket trend relayed by Scryfall's API on 26/12/2026 (eur field), English cards:
+//   Revised 5,71 €, Arabian Nights 463,81 €. To check again the day before publication.
+// Scans: Scryfall PNG scans (745 x 1040) of the real cards, fetched with the Image workflow on
+// 26/12/2026 (the German and French black-bordered prints are Scryfall placeholders: not used).
+// Not in another post of PLANNING.md or the captions (grep of « Serendib », « Ifh », 26/12/2026).
+window.PUB = '2027-07-22';
+const MG = GAMES.magic[1];
+const P_REV = 5.71, P_ARN = 463.81, P_DAY = '26/12/2026';
+const T0 = 3.8, STEP = 4.6;
+const RED = '#F2545B', GREEN = '#5FD3A3', AZUR = '#3AA9FF';
+const IMG = { arn: 'wf-serendib-arn.png', ifh: 'wf-ifh-arn.png', rev: 'wf-serendib-3ed.png', fr: 'wf-serendib-3ed-fr.png', sum: 'wf-serendib-sum.png' };
+const HR = 1040 / 745;
+const mcard = (k, x, y, w, r, z, attrs) => card(`assets/${IMG[k]}`, x, y, w, r, z, { h: Math.round(w * HR), attrs });
+const ringMark = (cx, cy, rx, ry, rot, attrs = '', color = RED) => `<svg ${attrs} class="abs" width="${2 * rx + 60}" height="${2 * ry + 60}" style="left:${cx - rx - 30}px;top:${cy - ry - 30}px;overflow:visible;z-index:7;filter:drop-shadow(6px 6px 0 ${SHADOW})">${[[INK, 17], [color, 9]].map(([c, w]) => `<ellipse cx="${rx + 30}" cy="${ry + 30}" rx="${rx}" ry="${ry}" transform="rotate(${rot} ${rx + 30} ${ry + 30})" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`).join('')}</svg>`;
+const arrowMark = (x1, y1, x2, y2, bend, attrs = '') => {
+  const mx = (x1 + x2) / 2 - (y2 - y1) * bend, my = (y1 + y2) / 2 + (x2 - x1) * bend;
+  const a = Math.atan2(y2 - my, x2 - mx), L = 34, W = .55;
+  const head = `${x2},${y2} ${x2 - L * Math.cos(a - W)},${y2 - L * Math.sin(a - W)} ${x2 - L * Math.cos(a + W)},${y2 - L * Math.sin(a + W)}`;
+  return `<svg ${attrs} class="abs" width="1080" height="1920" style="left:0;top:0;overflow:visible;z-index:7;filter:drop-shadow(6px 6px 0 ${SHADOW})">${[[INK, 17], [RED, 9]].map(([c, w]) => `<path d="M${x1} ${y1} Q${mx} ${my} ${x2 - 14 * Math.cos(a)} ${y2 - 14 * Math.sin(a)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/><polygon points="${head}" fill="${c}" stroke="${c}" stroke-width="${w - 9}" stroke-linejoin="round"/>`).join('')}</svg>`;
+};
+// The misprint at frame 0 (also the hook, accroche.html#erreurs-wrong-front): the Revised Serendib
+// Efreet stamped ERREUR, its blue mana ringed, an arrow to its green frame, the true one beside it.
+const OW = 480, OX = 90, OY = 610;
+const misprint = (a) => `${mcard('arn', 690, 1010, 290, 6, 2, a(.5, 6))}
+  <div class="abs ui" ${a(.7, 0, 'rise')} style="left:650px;top:915px;width:380px;text-align:center;font-size:30px;line-height:1.15;color:${AZUR}">La vraie&nbsp;:<br>bleue, en 1993</div>
+  ${mcard('rev', OX, OY, OW, -3, 3, a(0, -3))}
+  ${st(120, 830, 420, 130, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:84px;letter-spacing:6px;color:${INK}">ERREUR</div>`, { fill: RED, r: -9, z: 8, attrs: a(.9, -9) })}
+  ${ringMark(OX + 8 + OW * .855, OY + 4 + OW * HR * .05, 62, 38, -3, a(1.2, 0, 'fade'))}
+  <div class="abs ui" ${a(1.3, 0, 'rise')} style="left:640px;top:640px;font-size:38px;color:${AZUR}">mana bleu…</div>
+  <div class="abs ui" ${a(1.6, 0, 'rise')} style="left:640px;top:740px;font-size:44px;color:${GREEN}">…cadre vert&nbsp;!</div>
+  ${arrowMark(680, 820, 585, 1060, -.25, a(1.7, 0, 'fade'))}`;
+const pair = (l, r, ll, lc, rl, rc, at, out) => `${mcard(l, 110, 300, 380, -4, 3, A(at, out, -4))}${mcard(r, 590, 300, 380, 4, 4, A(at + .25, out, 4))}
+  <div class="abs ui" ${A(at + .3, out, 0, 'rise')} style="left:80px;top:868px;width:440px;text-align:center;font-size:30px;color:${lc}">${ll}</div>
+  <div class="abs ui" ${A(at + .5, out, 0, 'rise')} style="left:560px;top:868px;width:440px;text-align:center;font-size:30px;color:${rc}">${rl}</div>`;
+// A strip cropped from the scan itself (the artist line), never redrawn: y0 is its top in the scan.
+const strip = (k, y0, x, y, w, attrs) => { const s = w / 705; return `<div ${attrs} class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${Math.round(66 * s)}px;border:7px solid ${INK};border-radius:20px;box-shadow:12px 12px 0 ${SHADOW};background:url(assets/${IMG[k]}) ${-20 * s}px ${-y0 * s}px/${745 * s}px auto no-repeat;z-index:4"></div>`; };
+const tag = (x, y, w, text, fill, r, at, out, size = 70) => st(x, y, w, 140, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:${size}px;color:${DARK};white-space:nowrap">${text}</div>`, { fill, r, z: 6, attrs: A(at, out, r) });
+const SCENES = [
+  { visual: (at, out) => pair('arn', 'ifh', 'Serendib Efreet&nbsp;: bleue', AZUR, 'Ifh-Bíff Efreet&nbsp;: verte', GREEN, at, out),
+    title: '1993&nbsp;: deux efrits<br>dans Arabian Nights.', detail: 'Deux cartes, deux couleurs, deux artistes&nbsp;:<br>Anson Maddocks et Jesper Myrfors.',
+    src: 'Arabian Nights, décembre 1993, cartes anglaises. Scans&nbsp;: Scryfall.' },
+  { visual: (at, out) => pair('ifh', 'rev', 'Ifh-Bíff Efreet, 1993', GREEN, 'Serendib Efreet, Revised', RED, at, out),
+    title: '1994&nbsp;: Revised mélange les deux.', detail: 'Serendib Efreet reçoit l’image et le cadre vert<br>d’Ifh-Bíff. Son coût et son texte, eux, sont justes.',
+    src: 'Revised Edition, avril 1994. Source&nbsp;: MTG Wiki («&nbsp;Revised Edition&nbsp;»). Scans&nbsp;: Scryfall.' },
+  { visual: (at, out) => pair('rev', 'fr', 'En anglais', RED, 'En français', AZUR, at, out),
+    title: 'En français&nbsp;? Pas d’erreur.', detail: 'L’Efrit de Serendib français a la bonne image,<br>et même un texte d’ambiance en plus.',
+    src: 'Revised Edition, anglaise et française (1994). Source&nbsp;: MTG Wiki. Scans&nbsp;: Scryfall.' },
+  { visual: (at, out) => `${mcard('sum', 375, 280, 330, -3, 3, A(at, out, -3))}
+      <div class="abs lab" ${A(at + .5, out, 0, 'rise')} style="left:110px;top:780px;font-size:26px;letter-spacing:5px;color:${MG}">LA LIGNE DE L’ARTISTE</div>
+      ${strip('sum', 950, 110, 830, 860, A(at + .6, out, 1.5))}`,
+    title: 'Summer Magic corrige l’image…<br>pas l’artiste.', detail: 'Été 1994&nbsp;: la bonne image d’Anson Maddocks,<br>mais toujours «&nbsp;Jesper Myrfors&nbsp;» en bas. Puis le tirage<br>est rappelé pour être détruit.',
+    ty: 990, src: 'Summer Magic, 1994. Sources&nbsp;: MTG Wiki, Commander’s Herald. Scan&nbsp;: Scryfall.' },
+  { visual: (at, out) => `${mcard('rev', 130, 300, 360, -4, 3, A(at, out, -4))}${mcard('arn', 590, 300, 360, 4, 4, A(at + .25, out, 4))}
+      ${tag(120, 690, 380, eur(P_REV), RED, -3, at + .8, out)}${tag(580, 690, 380, eur(P_ARN), MG, 3, at + 1.1, out)}
+      <div class="abs ui" ${A(at + .5, out, 0, 'rise')} style="left:80px;top:860px;width:460px;text-align:center;font-size:30px;color:${RED}">L’erreur, Revised</div>
+      <div class="abs ui" ${A(at + .7, out, 0, 'rise')} style="left:560px;top:860px;width:440px;text-align:center;font-size:30px;color:${AZUR}">L’originale, 1993</div>`,
+    title: 'Et l’erreur… vaut 5,71&nbsp;€.', detail: 'Toutes les Serendib Efreet anglaises de Revised<br>la portent&nbsp;: l’erreur n’a rien de rare.',
+    src: `Cotes Cardmarket des cartes anglaises, relayées par Scryfall le ${P_DAY}.<br>«&nbsp;Jamais corrigée dans une édition de base&nbsp;» : Magic Untapped (04/09/2025).` },
+];
+const scene = (e, i) => {
+  const at = T0 + i * STEP, out = at + STEP - .3, ty = e.ty || 960;
+  return `${e.visual(at, out)}
+  <div class="abs" ${A(at + .4, out, 0, 'rise')} style="left:0;top:${ty}px;width:1080px;text-align:center;z-index:5">
+    <div class="h" style="font-size:64px">${e.title}</div>
+    ${e.detail ? `<div class="mut" style="font-weight:600;font-size:34px;line-height:1.3;margin-top:18px">${e.detail}</div>` : ''}</div>
+  <div class="abs" ${A(at + 1.3, out, 0, 'fade')} style="left:60px;right:60px;top:1490px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.5)">${e.src}</div>`;
+};
+const END = T0 + SCENES.length * STEP;
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[50, 1660, 60, -8], [950, 1660, 60, 8]])}</div>
+  ${reelPath('M-20 1800 C160 1750 300 1870 520 1820 S860 1740 1100 1790')}
+  <div class="abs lab" ${A(.1, T0 - .3, 0, 'rise')} style="left:0;top:290px;width:1080px;text-align:center;font-size:28px;letter-spacing:8px;color:${MG}">ERREUR D’IMPRESSION · MAGIC</div>
+  <div class="abs h" ${A(.1, T0 - .3, 0, 'rise')} style="left:60px;right:60px;top:350px;text-align:center;font-size:80px;line-height:1.08">Une carte bleue<br>avec <span style="color:${MG}">l’image d’une autre.</span></div>
+  ${misprint((at, r, kind) => A(at * .2, T0 - .3, r, kind))}
+  <div class="abs" ${A(.7, T0 - .3, 0, 'rise')} style="left:70px;right:70px;top:1460px;text-align:center">
+    <div class="h" style="font-size:58px">Serendib Efreet, 1994&nbsp;:</div>
+    <div class="h" style="font-size:58px;color:${MG};margin-top:8px">l’image et le cadre<br>d’une autre carte.</div></div>
+  ${SCENES.map(scene).join('')}
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:470px;width:1080px;text-align:center;font-size:86px">Et toi, tu l’as<br><span style="color:${MG}">dans ton classeur&nbsp;?</span></div>
+  <div ${A(END + .5, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, END + 3.4);
+</script></body></html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ lexique TCG, épisode 10, Commander</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-06-24';
+// Lexique TCG, episode 10 (thu. 24/06/2027, 18:00, slug lexique-commander): the words of Commander,
+// Magic. Copied from lexique-pokemon-ancien.html (episode 8, the dictionary cover TanPib asked for on
+// 16/12/2026). Magic colour (GAMES.magic[1]) for the filled blocks; French card names and French scans.
+// Facts, read on 26/12/2026:
+// - Wizards of the Coast, « Format Commander » (magic.wizards.com/fr/formats/commander, saved in
+//   donnees/pages/lc-wotc-fr.html): « des decks composés de 99 cartes + 1 carte de commandant »; « vous
+//   choisissez une créature légendaire qui sert de commandant et construisez votre deck autour de son
+//   identité couleur »; « Un deck ne peut contenir qu'un seul exemplaire d'une même carte (à l'exception
+//   des terrains de base) »; identité couleur: « la carte dans son ensemble, son coût de mana et tout
+//   symbole se trouvant dans son texte de règle. Toutes les cartes de votre deck Commander doivent
+//   uniquement avoir des symboles de mana apparaissant sur votre commandant. Les cartes incolores sont
+//   aussi autorisées »; zone de commandement: « chaque joueur met son commandant face visible dans la zone
+//   de commandement. Un commandant peut être lancé depuis la zone de commandement »; « Chaque joueur
+//   commence avec 40 points de vie »; « au moins 21 blessures de combat du même commandant ».
+// - The Commander rules page (mtgcommander.net, lc-mtgcommander.html): exactly 100 cards including the
+//   commander; « Some cards (e.g. Relentless Rats) may have rules text that overrides this restriction ».
+// - EDH: the fan format Elder Dragon Highlander, created by Adam Staley and his playgroup in Alaska in the
+//   late 1990s; « Elder Dragon » for the five Elder Dragons of Legends (1994), « Highlander » for the 1986
+//   film's line « there can be only one » (Wikipedia, « Magic: The Gathering Commander », via search on
+//   26/12/2026; NME). Wizards made it official as « Commander » with five preconstructed decks on
+//   17/06/2011 (mtg.wiki « Commander (2011) », Card Kingdom blog, CoolStuffInc).
+// Scans: Scryfall (French): Edgar Markov (Commander 2017, 36/309), Atraxa, voix des praetors (Multiverse
+// Legends, 33), Rats implacables (Bloomburrow Special Guests, 57); Nicol Bolas (Legends, 1994) in
+// English, Legends had no French edition. Deck photo: play-in.com, « Multivers reforgé » (Réalité
+// fracturée), French box (as in produits-scelles.html). No prices.
+// Not cards of the posts around it: the Magic posts from 13/05 to 05/08/2027 show Emrakul, Avacyn,
+// Magali Villeneuve's planeswalkers, Secret Lair, the One Ring, Volcanic Island and Serra Angel.
+const MG = GAMES.magic[1];
+const IMG = { edgar: 'assets/lc-edgar-fr.png', atraxa: 'assets/lc-atraxa-fr.png', rats: 'assets/lc-rats-fr.png', bolas: 'assets/lc-bolas-leg.png' };
+const CW = 745, CH = 1040;
+const CP = (img, x, y, w, r = 0, z = 3) => card(img, x, y, w, r, z, { h: Math.round(w * CH / CW) });
+// A band of a scan, zoomed: the region [x0, y0, x1, y1] (fractions of the scan) shown W px wide,
+// with a line of the game colour, under the card.
+const zband = (img, [x0, y0, x1, y1], x, y, W, r = 0) => { const k = W / ((x1 - x0) * CW), h = Math.round((y1 - y0) * CH * k);
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${W}px;height:${h}px;transform:rotate(${r}deg);border:7px solid ${MG};border-radius:20px;overflow:hidden;box-shadow:12px 12px 0 ${SHADOW};z-index:5;background:#000;box-sizing:content-box">
+    <img src="${img}" style="position:absolute;left:${-x0 * CW * k}px;top:${-y0 * CH * k}px;width:${CW * k}px;height:${CH * k}px;max-width:none"></div>`; };
+// A frame on the card around the same region (card drawn at x, y, w, unrotated).
+const mark = ([x0, y0, x1, y1], x, y, w) => { const iw = w - 16, ih = Math.round(w * CH / CW) - 16;
+  return `<div class="abs" style="left:${x + 8 + x0 * iw - 8}px;top:${y + 8 + y0 * ih - 8}px;width:${(x1 - x0) * iw + 16}px;height:${(y1 - y0) * ih + 16}px;border:6px solid ${MG};border-radius:14px;z-index:4;box-sizing:border-box"></div>`; };
+// The cover as a dictionary page (TanPib, 16/12/2026: « La première slide il doit y avoir un aspect
+// "dictionnaire" vu qu'on est sur du lexique »). Phonetics in DejaVu Sans (the web fonts lack IPA).
+const DICO_TABS = ['A B', 'C D', 'E G', 'H K', 'L N', 'O Q', 'R S', 'T Z'];
+const dico = (o) => {
+  const X = 105, Y = o.top || 290, W = 850, H = o.h || 750, hl = o.color || SUN, DK = '#2A2238', size = o.size || 132;
+  const l0 = o.word.normalize('NFD')[0].toUpperCase();
+  const tab = DICO_TABS.findIndex((t) => { const [a, b] = t.split(' '); return l0 >= a && l0 <= b; });
+  const sheet = (dx, dy, fill, z, extra = '') => `<div class="abs" style="left:${X + dx}px;top:${Y + dy}px;width:${W}px;height:${H}px;border:6px solid ${INK};border-radius:30px;background:${fill};transform:rotate(-1.5deg);z-index:${z};${extra}">`;
+  const tabs = DICO_TABS.map((t, i) => `<div class="abs" style="left:${W - 86}px;top:${92 + i * 80}px;width:120px;height:64px;border-radius:32px;background:${i === tab ? hl : DK}"><div class="ui" style="position:absolute;left:16px;top:0;line-height:64px;font-size:20px;color:${i === tab ? DARK : 'rgba(245,242,251,.85)'}">${t.replace(' ', '‑')}</div></div>`).join('');
+  return `${sheet(24, 22, '#B3A9CC', 2, `box-shadow:12px 12px 0 ${SHADOW}`)}</div>${sheet(12, 11, '#D9D2E8', 3)}</div>
+  ${sheet(0, 0, '#F6F4FA', 4, `overflow:hidden;color:${DARK}`)}
+    ${tabs}
+    <div class="abs" style="left:56px;right:130px;top:34px">
+      <div class="lab" style="display:flex;justify-content:space-between;font-size:20px;color:${VIOLET}"><span>${o.word.toUpperCase()}</span><span>${o.run}</span></div>
+      <div style="height:3px;background:${DARK};opacity:.18;margin-top:12px"></div>
+      <div style="margin-top:${o.gap || 18}px;white-space:nowrap"><span class="h" style="position:relative;display:inline-block;font-size:${size}px;letter-spacing:-2px;padding:0 12px;margin-left:-12px"><span style="position:absolute;left:0;right:0;bottom:6%;height:42%;background:${hl};transform:skewX(-8deg) rotate(-1deg);border-radius:6px"></span><span style="position:relative">${o.word}</span></span></div>
+      <div style="display:flex;align-items:baseline;gap:22px;margin-top:14px"><span style="font-family:'DejaVu Sans';font-size:36px;color:${VIOLET}">${o.phon}</span><span class="ui" style="font-size:34px;color:${VIOLET}">${o.cat}</span></div>
+      <div style="font-family:Exo;font-weight:600;font-size:28px;color:#6B6380;margin-top:6px">${o.ety}</div>
+      ${o.defs.map((d, i) => `<div style="display:flex;gap:16px;margin-top:${i ? 12 : 24}px;font-family:Exo;font-weight:600;font-size:35px;line-height:1.26"><span class="ui" style="color:${VIOLET}">${i + 1}.</span><span>${d}</span></div>`).join('')}
+      <div style="height:3px;background:${DARK};opacity:.12;margin-top:28px"></div>
+      <div class="lab" style="font-size:20px;color:${VIOLET};margin-top:20px">VOIR AUSSI</div>
+      <div class="ui" style="font-size:31px;line-height:1.4;margin-top:8px">${o.see.join(', ')}.</div>
+    </div>
+  </div>`;
+};
+const R_TYPE = [.04, .565, .96, .62], R_COST = [.70, .045, .955, .095], R_BOLAS = [.04, .55, .96, .605], R_RATS = [.06, .752, .94, .812];
+const WIZ = 'magic.wizards.com, «&nbsp;Format Commander&nbsp;»';
+const WORDS = [
+  ['Commandant', `${CP(IMG.edgar, 90, 330, 380, 0)}${mark(R_TYPE, 90, 330, 380)}${zband(IMG.edgar, R_TYPE, 200, 915, 680, -1)}`,
+    'La créature légendaire qui mène ton deck. Elle attend dans la zone de commandement, face visible, et tu peux la lancer de là.',
+    `Exemple&nbsp;: Edgar Markov (Commander 2017), «&nbsp;Créature légendaire&nbsp;». Sa capacité Éminence marche même depuis la zone de commandement. Source&nbsp;: ${WIZ}. Scan&nbsp;: Scryfall, version française.`],
+  ['Identité couleur', `${CP(IMG.atraxa, 90, 330, 380, 0)}${mark(R_COST, 90, 330, 380)}${zband(IMG.atraxa, R_COST, 200, 915, 360, -1)}
+    <div class="abs ui" style="left:620px;top:925px;width:400px;font-size:30px;line-height:1.3;z-index:6">Vert, blanc, bleu, noir&nbsp;: <span style="color:${MG}">pas de rouge</span> dans son deck.</div>`,
+    'Les couleurs de ton commandant&nbsp;: son coût de mana et les symboles de son texte. Toutes tes cartes doivent y rester. Les incolores sont permises.',
+    `Exemple&nbsp;: Atraxa, voix des praetors (Multiverse Legends, 2023). Son deck ne peut contenir aucune carte rouge. Source&nbsp;: ${WIZ}. Scan&nbsp;: Scryfall, version française.`],
+  ['EDH', `${CP(IMG.bolas, 90, 330, 380, 0)}${mark(R_BOLAS, 90, 330, 380)}${zband(IMG.bolas, R_BOLAS, 200, 915, 680, -1)}`,
+    'Elder Dragon Highlander, le premier nom du format, inventé par des joueurs à la fin des années 1990. Repris par Wizards en 2011, sous le nom Commander.',
+    'Exemple&nbsp;: Nicol Bolas, l’un des cinq «&nbsp;Elder Dragons&nbsp;» de Legends (1994)&nbsp;; «&nbsp;Highlander&nbsp;», c’est le film où «&nbsp;il ne peut en rester qu’un&nbsp;». Premiers decks Commander de Wizards&nbsp;: le 17/06/2011. Sources&nbsp;: Wikipédia, mtg.wiki. Scan&nbsp;: Scryfall, version anglaise (Legends n’existe pas en français).'],
+  ['100 cartes', `<div class="abs" style="left:80px;top:330px;width:400px;height:629px;z-index:3;filter:drop-shadow(14px 14px 0 ${SHADOW})"><img src="assets/item-mg-commander-detoure.png" style="width:100%;height:100%;object-fit:contain"></div>
+    <div class="abs h" style="left:120px;top:985px;width:400px;text-align:center;font-size:84px;line-height:1;color:${MG};z-index:6">99&nbsp;+&nbsp;1</div>`,
+    'Ton deck fait 100&nbsp;cartes tout pile, commandant compris&nbsp;: 99&nbsp;cartes et lui. Chaque joueur commence à 40&nbsp;points de vie.',
+    `Exemple&nbsp;: un deck Commander prêt à jouer, Multivers reforgé (Réalité fracturée, version française)&nbsp;: 100&nbsp;cartes. Sources&nbsp;: ${WIZ}, mtgcommander.net. Photo&nbsp;: play-in.com.`],
+  ['Singleton', `${CP(IMG.rats, 90, 330, 380, 0)}${mark(R_RATS, 90, 330, 380)}${zband(IMG.rats, R_RATS, 210, 915, 660, -1)}`,
+    'Un seul exemplaire de chaque carte, sauf les terrains de base. Seule exception&nbsp;: une carte dont le texte autorise plusieurs exemplaires.',
+    `Exemple&nbsp;: Rats implacables (Bloomburrow, Special Guests)&nbsp;: «&nbsp;Un deck peut contenir n’importe quel nombre de cartes appelées Rats implacables.&nbsp;» Sources&nbsp;: ${WIZ}, mtgcommander.net. Scan&nbsp;: Scryfall, version française.`],
+];
+const N = WORDS.length;
+const slug = (w) => w.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, '').replace(/ +/g, '-');
+carousel([
+  ['1-couverture', `${track(0, 1182, .2)}${head('LEXIQUE TCG · ÉPISODE 10', 'magic')}
+    <div class="abs h" style="left:0;top:156px;width:1080px;text-align:center;font-size:80px">Les mots de Commander</div>
+    ${dico({ word: 'Commander', color: MG, run: `${N} MOTS`, phon: '[kɔ.mɑ̃.dœʁ]', cat: 'n. m.', ety: 'De l’anglais commander, «&nbsp;commandant&nbsp;».', size: 120,
+      defs: ['Format de Magic à plusieurs joueurs, autour d’une créature légendaire.', 'Ici&nbsp;: 5 mots pour ta première partie.'],
+      see: ['commandant', 'identité couleur', 'EDH', '100&nbsp;cartes', 'singleton'] })}
+    <div class="abs mut" style="left:0;top:1106px;width:1080px;text-align:center;font-weight:600;font-size:36px">Enregistre-le avant ta première partie.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    ${location.hash === '#tiktok' ? '' : '<div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>'}`],
+  ...WORDS.map(([w, visual, def, ex], i) => [`${i + 2}-${slug(w)}`,
+    `${track(i + 1, 1160, .3)}${head(`LEXIQUE · ${i + 1}/${N}`, 'magic')}
+    <div class="abs h" style="left:70px;top:190px;width:940px;font-size:${w.length > 12 ? 92 : 110}px;line-height:1">${w}</div>
+    <div class="abs" style="left:0;top:0;width:1080px;height:1100px">${visual}</div>
+    ${st(520, 390, 490, 470, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 38px;font-size:34px;line-height:1.3;color:${DARK}">${def}</div>`, { fill: MG, r: 2, z: 6 })}
+    ${src(ex + ' Magic: The Gathering&nbsp;: ©&nbsp;Wizards of the Coast.')}`]),
+  [`${N + 2}-fin`, `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [110, 1110, 64, 4], [930, 1105, 64, -6]])}${track(N + 1, 1250, .3)}${head('LEXIQUE TCG', 'magic')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:86px">Ton premier<br>commandant, c’était qui&nbsp;?<br><span style="color:${MG}">Dis-le en commentaire.</span></div>
+    ${back('magic', 330, 560, 170, -8, 2)}${back('magic', 560, 560, 170, 7, 2)}
+    ${closing(880)}`],
+]);
+</script></body></html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ zoom mystère Belle</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+window.PUB = '2027-07-15';
+// "Zoom mystère" episode 21 (type 30), Lorcana, thu. 15/07/2027 18:00, copied from
+// zoom-mystere-iconique-reel.html (episode 18, the last Lorcana one: 600 px frame, the
+// source line and the cote at the reveal, the ghosts faded before the end text).
+// Subject: « une enchantée de Belle ». The app's catalogue (CatalogCard lorcana, rarity
+// Enchantée, name Belle, read on 26/12/2026) lists five: Étrange demoiselle 214 (Premier
+// Chapitre), Mécanicienne extraordinaire 217 (L'île d'Archazia), Mystique accomplie 226
+// (Fabuleux), Écrivaine exceptionnelle 230 (Hyperia City) and Stratège du champ de neige 236
+// (Givresort). This episode is the dearest of the five, Belle, Mystique accomplie, 226/204 of
+// Fabuleux (chapter 9, « 226/204 · FR · 9 » printed on the card), art by Giulia Riva (printed
+// on the card; cardlist.io and Pack Magik list the same card as Enchanted 226/204). No Belle
+// enchantée in an earlier zoom, nor anywhere in PLANNING.md or the captions (grep of 26/12/2026);
+// the 12/05 « Choisis ta princesse » shows another Belle card (Étrange demoiselle 142).
+// Scan: Ravensburger's official French image (api.lorcana.ravensburger.com, the catalogue's
+// image URL, 1468 x 2048), Image workflow on 26/12/2026.
+// Cote: the app's own (CatalogCard cms2ag20u01mhri30ntnh9g6v, CardPrice lorcana, language '',
+// TCGplayer product 651121 via tcgcsv): 329,08 USD (TCGplayer market price, English edition,
+// priceUpdatedAt 25/12/2026 17:28 UTC), shown 307,70 EUR in the app, i.e. 329,08 USD at the ECB
+// rate of 24/12/2026 (0,93502, donnees/change/usd-eur.json). To check again on 14/07/2027.
+// Music: Mixkit n° 737, from 5 s.
+// Steps: the red petals and the gold swirl, top right (Légende), the folds of the cape on
+// the right and the falling petals (Expert), the rose under its glass and the hand, the face still out of frame (Intermédiaire),
+// the face, the rose and the dress (Débutant), the whole card (Noob). Before Noob every frame stays
+// above the name (y < .55, « BELLE Mystique accomplie »), off the cost (x < .14, y < .1) and the
+// stats (x > .72, y > .61): no step shows the name, the text, the number or the artist.
+const CARD = ['assets/zm-lor-belle-226-fr.jpg', 0, 0, 'lorcana', 'Belle', 'Mystique accomplie · enchantée · Fabuleux'];
+const GC = GAMES[CARD[3]][1], COTE = eur(307.70);
+// Each step: level, zoom, the point of the scan at the centre of the frame.
+// Start on a corner nobody looks at (asked on 08/10/2026: not the centre of
+// the card, which gives it away), then move towards the subject.
+const STEPS = [['LÉGENDE', 4.0, '#F5C93B', .88, .12], ['EXPERT', 3.0, '#C4B5FD', .82, .42], ['INTERMÉDIAIRE', 3.0, '#35C6BC', .32, .27], ['DÉBUTANT', 1.9, '#3AA9FF', .5, .25], ['NOOB', 1, '#F0899A', .5, .5]];
+const S0 = 1.4, HOLD = 2.8, MOVE = .6, STEP = HOLD + MOVE, REV = S0 + STEPS.length * STEP - MOVE, END = REV + 2.6;
+// The frame has the card's own ratio (1468 x 2048): no squeeze.
+const W = 600, IW = W - 16, IH = Math.round(IW * 2048 / 1468), H = IH + 16, X = (1080 - W) / 2, Y = 470, [img, fx, fy, game, name, sub] = CARD;
+// The source line names what identifies the card (set, number, artist, price):
+// it only appears with the reveal and stays to the end (control, 16/12).
+const ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+// The drifting ghost outlines fade out before the end text, as on Tortank and Ahsoka (control, 17/12).
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[70, 760, 80, -8], [940, 980, 70, 7]])}</div>
+  <div class="abs lab" style="left:0;top:140px;width:1080px;text-align:center;font-size:28px;color:${VSOFT}" ${A(0, END, 0, 'fade')}>ZOOM MYSTÈRE · 5 ÉTAPES</div>
+  <div class="abs h" style="left:0;top:190px;width:1080px;text-align:center;font-size:100px" ${A(0, END, 0, 'rise')}>Tu la trouves<br><span style="color:${GC}">à quelle étape&nbsp;?</span></div>
+  <div class="abs" style="left:${X}px;top:${Y}px;width:${W}px;height:${H}px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};background:#000;z-index:3" ${A(.2, END, 0, 'fade')}>
+    <img id="im" src="${img}" style="position:absolute;left:0;top:0;width:${IW}px;height:${IH}px"></div>
+  ${STEPS.map(([lvl, , c], k) => { const s = S0 + k * STEP; return st(250, Y - 50, 580, 100, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:46px;color:${DARK}">Étape ${k + 1} · ${lvl}</div>`, { fill: c, r: k % 2 ? 2 : -2, z: 6, attrs: A(s, s + HOLD, k % 2 ? 2 : -2) }); }).join('')}
+  <div class="abs" style="left:0;top:${Y + H + 50}px;width:1080px;display:flex;justify-content:center;gap:22px;z-index:4" ${A(.3, REV, 0, 'fade')}>${STEPS.map(([, , c], k) => `<div id="d${k}" style="width:150px;height:22px;border-radius:11px;background:rgba(196,181,253,.15)"></div>`).join('')}</div>
+  ${st(140, Y + H - 130, 800, 190, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:${DARK}"><div class="h" style="font-size:64px;white-space:nowrap">${name}</div><div class="ui" style="font-size:28px;white-space:nowrap">${sub}</div></div>`, { fill: GC, r: -2, z: 6, attrs: A(REV + .1, END, -2) })}
+  ${st(330, Y + H + 110, 420, 150, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%"><div class="lab mut" style="font-size:20px;letter-spacing:3px">SA COTE · VERSION ANGLAISE</div><div class="h" style="font-size:76px;margin-top:2px">${COTE}</div></div>`, { r: 2, z: 6, attrs: A(REV + .7, END, 2) })}
+  <div class="abs src" style="left:70px;right:70px;bottom:215px;text-align:center;font-size:24px;color:rgba(255,255,255,.5)" ${A(REV + .7, null, 0, 'fade')}>Scan français&nbsp;: Ravensburger. Fabuleux, 226/204, illustration&nbsp;: Giulia Riva. Cote de l’appli BoostZ&nbsp;: prix du marché TCGplayer, version anglaise, le 25/12/2026 (329,08&nbsp;$ convertis au taux BCE du&nbsp;24/12). Disney Lorcana&nbsp;: © Disney, édité par Ravensburger.</div>
+  <div class="abs h" style="left:0;top:250px;width:1080px;text-align:center;font-size:92px" ${A(END + .1, null, 0, 'rise')}>Tu l’as trouvée<br><span style="color:${GC}">à quelle étape&nbsp;?</span></div>
+  ${STEPS.map(([lvl, , c], k) => `<div class="abs h" style="left:0;top:${520 + k * 92}px;width:1080px;text-align:center;font-size:56px;color:${c}" ${A(END + .4 + k * .18, null, 0, 'rise')}>${k + 1} · ${lvl}</div>`).join('')}
+  <div class="abs ui" style="left:0;top:1010px;width:1080px;text-align:center;font-size:42px;color:${VSOFT}" ${A(END + 1.4, null, 0, 'rise')}>Dis-le en commentaire 👇</div>
+  <div ${A(END + 1.8, null, 0, 'fade')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(1220, 90)}</div>
+  ${reelPath('M-20 1830 C160 1780 300 1890 520 1840 S860 1760 1100 1820')}`, END + 6);
+const base = window.render;
+window.render = (t) => {
+  base(t);
+  // Held on each step's zoom, then a slow move to the next one.
+  let [, z, , px, py] = STEPS[0];
+  STEPS.forEach(([, zk, , xk, yk], k) => { if (k) { const a = S0 + k * STEP - MOVE, e = ease((t - a) / MOVE), [, zp, , xp, yp] = STEPS[k - 1];
+    z += (zk - zp) * e; px += (xk - xp) * e; py += (yk - yp) * e; } });
+  // The point (px, py) at the centre, the frame never leaving the card.
+  const im = document.getElementById('im'), w = IW * z, h = IH * z;
+  im.style.width = `${w}px`; im.style.height = `${h}px`;
+  im.style.left = `${Math.min(0, Math.max(IW - w, IW / 2 - px * w))}px`; im.style.top = `${Math.min(0, Math.max(IH - h, IH / 2 - py * h))}px`;
+  const cur = Math.min(STEPS.length - 1, Math.floor((t - S0) / STEP));
+  STEPS.forEach(([, , c], k) => { document.getElementById('d' + k).style.background = t >= S0 && k <= cur ? c : 'rgba(196,181,253,.15)'; });
+};
+window.render(0);
+</script></body></html>
