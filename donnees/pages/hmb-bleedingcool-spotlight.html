@@ -1,0 +1,671 @@
+<!doctype html><html lang='en' class='optml_no_js' prefix='og: https://ogp.me/ns#'><head>
+<meta charset='utf-8'>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="/bc_rum.js?v=1" defer></script>
+<link href="https://mlpnk72yciwc.i.optimole.com" rel="preconnect">
+<style>
+    #sidebar, #test_sidebar {min-height:1750px;}
+    #breadcrumbs {min-height:24px;}
+    section.main-content {min-height:3000px;}
+    #article {min-height:1500px;}
+    @media only screen and (min-width: 64em) {
+        #sidebar, #test_sidebar {min-height:3000px;}
+    }
+    .bc-author-box{ min-height: 250px; }
+    #bc_sharing_is_caring{ min-height: 144px; }
+    #read_more section { min-height: 1445px;}
+    @media only screen and (min-width: 64em) {
+        #read_more section {min-height:712px;}
+    }
+    nav#keywords_banner { height: 19px;}
+  /*  #header-wrapper { height: 47px; }*/
+    .latest-headline {
+        color: black;
+        font-size: 1em;
+        margin: 0 2px 5px 2px;
+    }
+  /*  [data-spotim-module=spotlight] {
+        min-height: 375px;
+        overflow: hidden;
+    }
+    .main-menu, .main-menu li{
+        background-color: #060606;
+        z-index: 3000;
+        opacity: 1;
+    }*/
+
+    #top_spacer, #bottom_spacer {
+        height: 100px;
+        background-color: #DDDDDD;
+        overflow: hidden;
+    }
+    .sidebar_spacer {
+        height: 250px;
+        background-color: #DDDDDD;
+        overflow:hidden;
+    }
+
+    .post_content_spacer {
+        height: 400px;
+        overflow: clip;
+    }
+
+    @media only screen and (max-width: 64em) {
+  /*      #search_box {
+        width: 95% !important;
+        height: 30px !important;
+        box-sizing: border-box;
+        margin: auto;
+        display: block;
+        margin-bottom: 5px;
+        }*/
+    }
+
+    @media only screen and (min-width: 64em) {
+        #top_spacer, #bottom_spacer {
+        height: 250px;
+        }
+        .sidebar_spacer {
+        height: 600px;
+        }
+    }
+
+   </style>
+
+<link rel='stylesheet' href='/pure-min.css' />
+<link rel='stylesheet' href='/grids-responsive-min.css' />
+<link rel='stylesheet' href='/theme.css?version=22' />
+<script>
+  // Initialize a variable to hold the timeout ID
+  var timeoutId;
+
+  function loadScripts() {
+    // Clear the timeout to prevent multiple executions
+    clearTimeout(timeoutId);
+    // Initialize window.ramp object and queue
+    window.ramp = window.ramp || {};
+    window.ramp.que = window.ramp.que || [];
+    // Treatment-only listeners use the exact existing RAMP trigger. Event
+    // support or a treatment failure must never block ordinary RAMP startup.
+    try {
+      window.dispatchEvent(new Event('bc:ramp:before-load'));
+    } catch (eventError) {}
+    // Load the first script
+    var pw_main1 = document.createElement('script');
+    pw_main1.type = 'text/javascript';
+    pw_main1.async = true;
+    pw_main1.src = '//cdn.intergient.com/1002214/46776/ramp_config.js';
+    document.getElementsByTagName('head')[0].appendChild(pw_main1);
+    // Add tags to the ramp queue
+    window.ramp.que.push(function() {
+      window.ramp.addTag("bottom_medium_rectangle");
+      window.ramp.addTag("bottom_medium_rectangle1");
+      window.ramp.addTag("bottom_leaderboard");
+      window.ramp.addTag("bottom_leaderboard2");
+    });
+    // Load the second script
+    var pw_main2 = document.createElement('script');
+    pw_main2.type = 'text/javascript';
+    pw_main2.async = true;
+    pw_main2.src = '//cdn.intergient.com/ramp_core.js';
+    document.getElementsByTagName('footer')[0].appendChild(pw_main2);
+    // Remove event listeners since the scripts have been loaded
+    window.removeEventListener('scroll', cancelTimeout);
+    window.removeEventListener('click', cancelTimeout);
+  }
+
+  function cancelTimeout() {
+    // Clear the timeout to prevent the scripts from loading
+    clearTimeout(timeoutId);
+    // Load the scripts immediately upon user interaction
+    loadScripts();
+    // Remove these event listeners as they are no longer needed
+    window.removeEventListener('scroll', cancelTimeout);
+    window.removeEventListener('click', cancelTimeout);
+  }
+  // Attach the function to both 'scroll' and 'click' events
+  // These will cancel the timeout if triggered
+  window.addEventListener('scroll', cancelTimeout);
+  window.addEventListener('click', cancelTimeout);
+  // Add a 3-second timeout to load the scripts if no user interaction occurs
+  timeoutId = setTimeout(loadScripts, 3000);
+</script>
+
+<style>
+    #test_sidebar, #sidebar {
+        display: flex;
+        flex-direction: column;
+    }
+    .med_rect_wrapper {
+        height: 600px;
+        background-color: #DDDDDD;
+    }
+    body:has(.flex-skin-docked) .pw-sticky {
+        top:100px;
+    }
+    body {
+      padding-bottom: 100px
+    }
+</style>
+
+<script>
+  document.addEventListener('scroll', init_ga4_on_event);
+  document.addEventListener('mousemove', init_ga4_on_event);
+  document.addEventListener('touchstart', init_ga4_on_event);
+  document.addEventListener('DOMContentLoaded', () => { setTimeout(init_ga4, 5000); });
+  function init_ga4_on_event(event) {
+    event.currentTarget.removeEventListener(event.type, init_ga4_on_event);
+    init_ga4();
+  }
+  function init_ga4() {
+    if (window.ga4_did_init) {
+      return false;
+    }
+    window.ga4_did_init = true;
+    const ga_script = document.createElement('script');
+    ga_script.type = 'text/javascript';
+    ga_script.id = 'bc_ga4_script';
+    ga_script.onload = () => {
+      console.log('Starting custom GA4.');
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('set', {
+        "permalink" : "https://bleedingcool.com/collectibles/disney-lorcana-spotlight-jeremys-pick-the-brave-little-tailor/",
+        "is_article" : "1",
+        "post_id" : "1918421",
+        "page_title" : "Disney Lorcana Spotlight &#8211; Jeremy's Pick &#8211; The Brave Little Tailor  | 1918421",
+        "author": "Tyler Roberts",
+        "categories": "Card Games,Collectibles,Disney Lorcana,Games,Ravensburger,Tabletop",
+        "tags": "disney,mickey mouse",
+        "publish_time": "1699377757",
+        "publish_day": "20231107",
+        "publish_hour": "11",
+        "primary_category": "Games",
+      });
+      gtag('config', 'G-F25QJ8TZYF');
+      console.log('Done custom GA4.');
+(function () {
+  var script = document.createElement('script');
+  script.src =
+    'https://unpkg.com/web-vitals@3/dist/web-vitals.attribution.iife.js';
+  script.onload = function () {
+    // When loading `web-vitals` using a classic script, all the public
+    // methods can be found on the `webVitals` global namespace.
+    function sendToGoogleAnalytics({name, delta, value, id, attribution}) {
+      const eventParams = {
+        // Built-in params:
+        value: delta, // Use 'delta' so the value can be summed.
+        // Custom params:
+        metric_id: id, // Needed to aggregate events.
+      };
+    
+      switch (name) {
+        case 'CLS':
+          eventParams.debug_target = attribution.largestShiftTarget;
+          break;
+        case 'INP':
+          eventParams.debug_target = attribution.eventTarget;
+          break;
+        case 'LCP':
+          eventParams.debug_target = attribution.element;
+          break;
+      }
+    
+      // Assumes the global `gtag()` function exists, see:
+      // https://developers.google.com/analytics/devguides/collection/ga4
+      console.log(eventParams);
+      gtag('event', name, eventParams);
+    }
+    webVitals.onCLS(sendToGoogleAnalytics);
+    webVitals.onCLS(console.log);
+    webVitals.onINP(sendToGoogleAnalytics);
+    webVitals.onFID(console.log);
+    webVitals.onLCP(sendToGoogleAnalytics);
+    webVitals.onLCP(console.log);
+    console.log("Web vitals loaded.");
+  };
+  document.head.appendChild(script);
+})();;
+      console.log('Done web_vitals attribution.');
+      console.log('Now sending Playwire GA4.');
+      window._pwGA4PageviewId = ''.concat(Date.now());
+      gtag('js', new Date());
+      gtag('config', 'G-QRMCX9VK2M', { 'send_page_view': false });
+      gtag(
+        'event',
+        'ramp_js',
+        {
+          'send_to': 'G-QRMCX9VK2M',
+          'pageview_id': window._pwGA4PageviewId
+        }
+      );
+;
+    }
+    ga_script.src = 'https://www.googletagmanager.com/gtag/js?id=G-F25QJ8TZYF';
+    ga_script.async = true;
+    document.body.appendChild(ga_script);
+  }
+</script>
+<link rel="alternate" type="application/rss+xml" href="https://bleedingcool.com/feed/" />
+<link rel="alternate" type="application/rss+xml" href="https://bleedingcool.com/games/feed/" />
+         <meta name='generator' content='Optimole 2.3.1'>
+
+		<script type='application/javascript'>
+					document.documentElement.className += ' optimole_has_js';
+					(function(w, d){
+						var b = d.getElementsByTagName('head')[0];
+						var s = d.createElement('script');
+						var v = ('IntersectionObserver' in w && 'isIntersecting' in w.IntersectionObserverEntry.prototype) ? '_no_poly' : '';
+						s.async = true;
+						s.src = 'https://bleedingcool.com/optimole_lib' + v  + '.min.js';
+						b.appendChild(s);
+						w.optimoleData = {
+							lazyloadOnly: 'optimole-lazy-only',
+							backgroundReplaceClasses: [],
+							watchClasses: [],
+							backgroundLazySelectors: '',
+							network_optimizations: true,
+							ignoreDpr: true,
+							quality: 75
+						}
+
+					}(window, document));
+
+					document.addEventListener( 'DOMContentLoaded', function() { document.body.className = document.body.className.replace('optimole-no-script',''); } );
+		</script>
+<!-- This site is optimized with the Yoast SEO Premium plugin v15.5 - https://yoast.com/wordpress/plugins/seo/ --><title>Disney Lorcana Spotlight - Jeremy&rsquo;s Pick - The Brave Little Tailor&nbsp;</title>
+<meta name="description" content="In preparation for Disney Lorcana Rise of the Floodborn, we are showcasing all the cards from Chapter One, including Card Spotlights">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://bleedingcool.com/collectibles/disney-lorcana-spotlight-jeremys-pick-the-brave-little-tailor/">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Disney Lorcana Spotlight - Jeremy&rsquo;s Pick - The Brave Little Tailor&nbsp;">
+<meta property="og:description" content="In preparation for Disney Lorcana Rise of the Floodborn, we are showcasing all the cards from Chapter One, including Card Spotlights">
+<meta property="og:url" content="https://bleedingcool.com/collectibles/disney-lorcana-spotlight-jeremys-pick-the-brave-little-tailor/">
+<meta property="og:site_name" content="Bleeding Cool News">
+<meta property="article:publisher" content="https://www.facebook.com/bleedingcoolnews">
+<meta property="article:published_time" content="2023-11-07T11:22:37-06:00">
+<meta property="article:modified_time" content="2023-11-07T11:22:37-06:00">
+<meta property="og:image" content="https://bleedingcool.com/wp-content/uploads/2023/11/LOR_Set1-Standard_CN115-1-e1699115210585-1200x628.png">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="628">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@WebheadOriginal">
+<meta name="twitter:site" content="@bleedingcool">
+<meta name="twitter:label1" content="Est. reading time">
+	<meta name="twitter:data1" content="2 minutes">
+<!-- / Yoast SEO Premium plugin. -->
+
+<script type='application/ld+json'>{
+    "publisher": {
+        "url": "https:\/\/bleedingcool.com",
+        "name": "Bleeding Cool News",
+        "@type": "Organization",
+        "logo": {
+            "url": "https:\/\/www.bleedingcool.com\/wp-content\/uploads\/2019\/05\/cropped-bccircle.jpg",
+            "@context": "http:\/\/schema.org",
+            "@type": "ImageObject"
+        }
+    },
+    "datePublished": "2023-11-07T11:22:37-06:00",
+    "author": {
+        "name": "Tyler Roberts",
+        "url": "https:\/\/bleedingcool.com\/authortylerroberts\/",
+        "@context": "http:\/\/schema.org",
+        "@type": "Person"
+    },
+    "mainEntityOfPage": "https:\/\/bleedingcool.com\/collectibles\/disney-lorcana-spotlight-jeremys-pick-the-brave-little-tailor\/",
+    "description": "Disney Lorcana is a delightful new card game that celebrates the enchanting universe of Disney. Ravensburger really changed the game from their board games and puzzles to a beautifully crafted Trading Card Game. The game brings Disney's beloved characters to life in a unique and captivating way like never before. Strategy, skill, and the charm [&hellip;]\n",
+    "dateModified": "2023-11-07T11:22:37-06:00",
+    "headline": "Disney Lorcana Spotlight &#8211; Jeremy's Pick &#8211; The Brave Little Tailor\u00a0",
+    "keywords": "disney,mickey mouse",
+    "speakable": {
+        "cssSelector": [
+            ".headline",
+            ".excerpt"
+        ],
+        "@context": "http:\/\/schema.org",
+        "@type": "SpeakableSpecification"
+    },
+    "inLanguage": "en-US",
+    "isAccessibleForFree": "http:\/\/schema.org\/True",
+    "image": [
+        "https:\/\/bleedingcool.com\/wp-content\/uploads\/2023\/11\/LOR_Set1-Standard_CN115-1-e1699115210585-1200x675.png",
+        "https:\/\/bleedingcool.com\/wp-content\/uploads\/2023\/11\/LOR_Set1-Standard_CN115-1-e1699115210585-1200x900.png",
+        "https:\/\/bleedingcool.com\/wp-content\/uploads\/2023\/11\/LOR_Set1-Standard_CN115-1-e1699115210585-900x900.png"
+    ],
+    "articleBody": "\nDisney Lorcana is a delightful new card game that celebrates the enchanting universe of Disney. Ravensburger really changed the game from their board games and puzzles to a beautifully crafted Trading Card Game. The game brings Disney's beloved characters to life in a unique and captivating way like never before. Strategy, skill, and the charm of Disney come to life, and a new set of cards are on the way, with Chapter Two: Rise of the Floodborn releasing later this month. As we prepare for this new set, we are shining a spotlight on some of the game's captivating cards, like Mickey Mouse in his daring role as the Brave Little Tailor.\n\n\t\t\n\t\t\t#gallery-1 {\n\t\t\t\tmargin: auto;\n\t\t\t}\n\t\t\t#gallery-1 .gallery-item {\n\t\t\t\tfloat: left;\n\t\t\t\tmargin-top: 10px;\n\t\t\t\ttext-align: center;\n\t\t\t\twidth: 100%;\n\t\t\t}\n\t\t\t#gallery-1 img {\n\t\t\t\tborder: 2px solid #cfcfcf;\n\t\t\t}\n\t\t\t#gallery-1 .gallery-caption {\n\t\t\t\tmargin-left: 0;\n\t\t\t}\n\t\t\t\/* see gallery_shortcode() in wp-includes\/media.php *\/\n\t\t\n\t\t\n\t\t\t\n\t\t\t\t\n\t\t\t\n\t\t\t\t\n\t\t\t\tCredit: Ravensburger\n\t\t\t\t\n\t\t\n\nThe Brave Little Tailor: A Classic Disney Tale\nThis card pays tribute to a classic Disney short film, which was released all the way back in 1938. In this charming tale, Mickey Mouse takes on the role of a humble tailor who ends up becoming a legendary giant slayer. As the newly appointed Royal High Killer of the Giant, Mickey must lie his way to the top and take on this giant in the hopes of marrying Princess Minnie if he can succeed. The story is filled with action, adventure, daring feats, and a happily-ever-after ending. Ravensburger showcasing Mickey Mouse as The Brave Little Tailor does just that with fun artwork and a sought-after card that Lorcana fans are still hunting down. While there are other versions of Mickey in Chapter One, this version seems to really stand out compared to the rest in collections and decks.\n\n\t\t\n\t\t\t#gallery-2 {\n\t\t\t\tmargin: auto;\n\t\t\t}\n\t\t\t#gallery-2 .gallery-item {\n\t\t\t\tfloat: left;\n\t\t\t\tmargin-top: 10px;\n\t\t\t\ttext-align: center;\n\t\t\t\twidth: 33%;\n\t\t\t}\n\t\t\t#gallery-2 img {\n\t\t\t\tborder: 2px solid #cfcfcf;\n\t\t\t}\n\t\t\t#gallery-2 .gallery-caption {\n\t\t\t\tmargin-left: 0;\n\t\t\t}\n\t\t\t\/* see gallery_shortcode() in wp-includes\/media.php *\/\n\t\t\n\t\t\n\t\t\t\n\t\t\t\t\n\t\t\t\n\t\t\t\t\n\t\t\t\tCredit: Ravensburger\n\t\t\t\t\n\t\t\t\n\t\t\t\t\n\t\t\t\n\t\t\t\t\n\t\t\t\tCredit: Ravensburger\n\t\t\t\t\n\t\t\t\n\t\t\t\t\n\t\t\t\n\t\t\t\t\n\t\t\t\tCredit: Ravensburger\n\t\t\t\t\n\t\t\n\nIt is not just a visual delight of this Brave Little Tailor, but it is the opportunity to revisit a fun piece of Disney history. As one of the earliest short films featuring Mickey Mouse, it is nice to see the hero return to this day and age and bigger than ever. The card's artwork beautifully captures the essence of the character and the adventurous spirit of the short film and can easily turn the tide in any game. Cards like this easily serve as a delightful reminder of the legacy that Disney' has created and Mickey's iconic status in the world of animation. Fans can check out everything Disney Lorcana offers right here, and stay tuned for a general release of Rise of the Floodborn on December 1. If you need more Lorcana Spotlights from Bleeding Cool, then be sure to check out Kaitlyn's Pick with Maleficent as a Monsterous Dragon here.\n\n",
+    "dateCreated": "2023-11-07T11:22:37-06:00",
+    "copyrightYear": "2023",
+    "articleSection": "Games",
+    "url": "https:\/\/bleedingcool.com\/collectibles\/disney-lorcana-spotlight-jeremys-pick-the-brave-little-tailor\/",
+    "@context": "http:\/\/schema.org",
+    "@type": "NewsArticle"
+}</script>
+
+</head>
+<body><div id='wrapper' style='min-height: 1000px; max-width:1024px !important;'><nav id="keywords_banner">
+<span>Breaking:</span> <a href="https://bleedingcool.com/tv/pop-tarts-bowl-the-onion-holiday-bowl-twd-bctv-daily-dispatch/" rel="bookmark">Pop-Tarts Bowl</a> | <a href="https://bleedingcool.com/games/state-of-decay-3-arrives-in-early-access-on-march-2-2027/" rel="bookmark">State of Decay 3</a> | <a href="https://bleedingcool.com/comics/marvel-switches-indiana-joneses-in-the-daily-litg-27th-december-2026/" rel="bookmark">Indiana Jones</a> | <a href="https://bleedingcool.com/tv/ghosts-2027-preview-s06e05-gets-scary-100th-episode-gets-real/" rel="bookmark">Ghosts</a> | <a href="https://bleedingcool.com/games/fallout-76-world-pets-gives-you-unlimited-companionship/" rel="bookmark">Fallout 76</a> | <a href="https://bleedingcool.com/tv/matlock-our-2027-preview-includes-s03e01-s03e02-overviews-more/" rel="bookmark">Matlock</a> | <a href="https://bleedingcool.com/tv/fire-country-2027-preview-what-you-should-know-about-s05e09-s05e11/" rel="bookmark">Fire Country</a> | <a href="https://bleedingcool.com/comics/marvel-winter-break-special-2026-1-preview-extra-time/" rel="bookmark">Marvel Winter Break Special 2026 #1</a> | <a href="https://bleedingcool.com/tv/our-boston-blue-2027-preview-includes-s02e09-s02e10-early-looks/" rel="bookmark">Boston Blue</a> | <a href="https://bleedingcool.com/tv/saturday-night-live-2027-preview-5-thoughts-on-what-were-looking-for/" rel="bookmark">Saturday Night Live</a> | <a href="https://bleedingcool.com/comics/marc-spector-moon-knight-11-preview-whose-apprentice/" rel="bookmark">Marc Spector: Moon Knight #11</a> | <a href="https://bleedingcool.com/games/mirthwoods-seafarers-dlc-officially-launches-on-january-26/" rel="bookmark">Mirthwood</a> | <a href="https://bleedingcool.com/games/lucky-luke-the-lonesome-cowboy-collection-arrives-january-13/" rel="bookmark">Lucky Luke: The Lonesome Cowboy Collection</a> | <a href="https://bleedingcool.com/tv/aew-collision-holiday-bash-preview-death-riders-face-the-cut/" rel="bookmark">AEW Collision</a> | <a href="https://bleedingcool.com/games/runescape-encourages-players-to-return-after-major-overhaul/" rel="bookmark">RuneScape</a></nav>
+<div id="header-wrapper">
+  <header id="bc-masthead" class="pure-g" role="banner">
+    <div class="pure-u-1-5 pure-u-md-1-6 pure-u-lg-3-24">
+      <a href="https://bleedingcool.com/">
+	     <img class="pure-img bc-logos" src="/bc-logo-headless-white-min.png" alt="Bleeding Cool News and Rumors" width='76px' height='32px'>
+      </a>
+    </div>
+    <div class="pure-u-3-5 pure-u-md-4-6 pure-u-lg-18-24">
+    <nav id="menu" class="pure-u-1-1">
+  <label for="tm" id="toggle-menu">
+    <div class='hamburger'></div>
+    <div class='hamburger'></div>
+    <div class='hamburger'></div>
+    <span class="drop-icon menu-top-level">▾</span></label>
+  <input type="checkbox" id="tm">
+  <ul class="main-menu clearfix">
+    <li><a href="#"><label class='menu-dropdown-label' title="Toggle Dropdown" for="sm1">Comics <span class="drop-icon">▾</span></label></a>
+      <input type="checkbox" id="sm1">
+      <ul class="sub-menu">
+        <li><a href="/comics/">Comics</a></li>
+        <li><a href="/comics/vintage-paper/">Vintage Paper</a></li>
+        <li><a href="/sponsored/heritage-sponsored/">Heritage Auctions</a></li>
+        <li><a href="/sponsored/comic-connect-sponsored/">ComicConnect Auctions</a></li>
+        <li><a href="/comics/comics-publishers/marvel-comics/">Marvel</a></li>
+        <li><a href="/comics/comics-publishers/dc-comics/">DC Comics</a></li>
+	<li><a href="/comics/comics-publishers/image/">Image</a></li>
+        <li><a href="/comics/comics-publishers/dark-horse-comics/">Dark Horse Comics</a></li>
+        <li><a href="/comics/comics-publishers/idw/">IDW</a></li>
+        <li><a href="/comics/comics-publishers/boom/">Boom! Studios</a></li>
+        <li><a href="/comics/comics-publishers/dynamite/">Dynamite</a></li>
+        <li><a href="/comics/comics-publishers/titan/">Titan Comics</a></li>
+	<li><a href="/tag/penguin-random-house/">Penguin Random House</a></li>
+      </ul>
+    </li>
+    <li><a href="#" ><label class='menu-dropdown-label' title="Toggle Dropdown" for="sm2">Film<span class="drop-icon">▾</span></label></a>
+      <input type="checkbox" id="sm2">
+      <ul class="sub-menu">
+        <li><a href="/movies/">Movies</a></li>
+	<li><a href="/movies/blumhouse/">Blumhouse</a></li>
+        <li><a href="/movies/disney-film/">Disney</a></li>
+	<li><a href="/movies/fox-film/">Fox</a></li>
+	<li><a href="/movies/hbo-film/">HBO</a></li>
+	<li><a href="/movies/marvel-studios/">Marvel Studios</a></li>
+        <li><a href="/movies/netflix-film/">Netflix</a></li>
+	<li><a href="/movies/paramount-pictures/">Paramount Pictures</a></li>
+        <li><a href="/movies/sony/">Sony</a></li>
+	<li><a href="/movies/star-wars/">Star Wars</a></li>
+        <li><a href="/movies/universal/">Universal</a></li>
+        <li><a href="/movies/warner-bros/">Warner Bros</a></li>
+      </ul>
+    </li>
+    <li><a href="#"><label class='menu-dropdown-label' title="Toggle Dropdown" for="sm3">TV <span class="drop-icon">▾</span></label></a>
+      <input type="checkbox" id="sm3">
+      <ul class="sub-menu">
+        <li><a href="/tv/">TV</a></li>
+        <li><a href="/tv/abc/">ABC</a></li>
+	<li><a href="/tv/comedy-central/">Adult Swim</a></li>
+        <li><a href="/tv/amazon/">Amazon Prime</a></li>
+        <li><a href="/tv/amc/">AMC</a></li>
+	<li><a href="/tv/apple/">Apple</a></li>
+        <li><a href="/tv/cbs/">CBS</a></li>
+        <li><a href="/tv/cw/">The CW</a></li>
+        <li><a href="/tv/disney-tv/">Disney+</a></li>
+        <li><a href="/tv/fox/">Fox</a></li>
+        <li><a href="/tv/hbo/">HBO/HBO Max</a></li>
+	<li><a href="/tv/hulu/">Hulu</a></li>
+	<li><a href="/tv/nbc/">NBC</a></li>
+	<li><a href="/tv/netflix/">Netflix</a></li>
+      </ul>
+    </li>
+    <li><a href="#"><label class='menu-dropdown-label' title="Toggle Dropdown" for="sm4">Games <span class="drop-icon">▾</span></label></a>
+      <input type="checkbox" id="sm4">
+      <ul class="sub-menu">
+	<li><a href="https://bleedingcool.com/games/">Video Games</a></li>
+	<li><a href="https://bleedingcool.com/games/tabletop/">Tabletop</a></li>
+	<li><a href="https://bleedingcool.com/games/mobile-games/">Mobile</a></li>
+	<li><a href="https://bleedingcool.com/games/review-games/">Reviews</a></li>
+	<li><a href="https://bleedingcool.com/games/video-games-2/esports/">Esports</a></li>
+	<li><a href="https://bleedingcool.com/games/video-games-2/arcade/">Arcade</a></li>
+      </ul>
+    </li>
+    <!--<li><a href="/collectibles/">Collectibles</a></li>-->
+    <li><a href="#"><label class='menu-dropdown-label' title="Toggle Dropdown" for="sm5">Collect<span class="drop-icon">▾</span></label></a>
+      <input type="checkbox" id="sm5">
+      <ul class="sub-menu">
+	<li><a href="/collectibles/">Collectibles</a></li>
+	<li><a href="/collectibles/lego/">LEGO</a></li>
+	<li><a href="/collectibles/hasbro/">Hasbro</a></li>
+	<li><a href="/collectibles/funko/">Funko</a></li>
+	<li><a href="/collectibles/mattel/">Mattel</a></li>
+      </ul>
+    </li>
+    <li><a href="/tag/wrestling/">Wrestling</a></li>
+    <li><a href="/trends/">Trends</a></li>
+    <li><a href="/contact/">Contact</a></li>
+    <li><form method='GET' action='/search/' target='_self'><input id='search_box' name='s' placeholder='Search...' type='text'/></form></li>
+  </ul>
+</nav>
+
+    </div>
+    <div class="pure-u-1-5 pure-u-md-1-6 pure-u-lg-3-24">
+      <a rel="nofollow" style="float:right" href="https://www.cgccomics.com">
+	     <img class="pure-img bc-logos" src="/cgc-logo-headless-min.png" alt="CGC" width='72px' height='32px'>
+      </a>
+    </div>
+  </header>
+</div>
+<div id='main' class='pure-g'><ol id="breadcrumbs" class="breadcrumbs" style="padding:0;" itemscope itemtype="http://schema.org/BreadcrumbList">
+  <li style="display:inline-block;" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+    <a itemprop="item" itemscope itemtype="http://schema.org/WebPage" href="https://bleedingcool.com/" itemid="https://bleedingcool.com/">
+      <span itemprop="name">Home</span>
+    </a>
+    <meta itemprop="position" content="1" />
+  </li>
+  <li class="breadcrumb-spacer" style="margin: 0 9px 0 5px;">»</li>
+  <li style="display:inline-block;" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+    <a itemprop="item" itemscope itemtype="http://schema.org/WebPage" href="https://bleedingcool.com/collectibles/" itemid="https://bleedingcool.com/collectibles/">
+      <span itemprop="name">Collectibles</span>
+    </a>
+    <meta itemprop="position" content="2" />
+  </li>
+  <li class="breadcrumb-spacer" style="margin: 0 9px 0 5px;">»</li>
+  <li style="display: inline-block" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+    <span itemprop="item" itemscope itemtype="http://schema.org/WebPage" itemid="https://bleedingcool.com/collectibles/disney-lorcana-spotlight-jeremys-pick-the-brave-little-tailor/">
+      <span itemprop="name">Disney Lorcana Spotlight &#8211; Jeremy's Pick &#8211; The Brave Little Tailor </span>
+    </span>
+    <meta itemprop="position" content="3" />
+  </li>
+</ol>
+<section class='main-content pure-u-1-2'><article id='article' data-post-id='1918421' itemscope itemtype='http://schema.org/Article'><p class="taxonomy">Posted in: <a href='/games/tabletop/card-games/' rel='category'>Card Games</a>, <a href='/collectibles/' rel='category'>Collectibles</a>, <a href='/games/tabletop/card-games/disney-lorcana/' rel='category'>Disney Lorcana</a>, <a href='/games/' rel='category'>Games</a>, <a href='/games/tabletop/tabletop-publishers/ravensburger/' rel='category'>Ravensburger</a>, <a href='/games/tabletop/' rel='category'>Tabletop</a> | Tagged: <a href='/tag/disney/' rel='tag'>disney</a>, <a href='/tag/mickey-mouse/' rel='tag'>mickey mouse</a></p><hr><h1 class='headline' style='margin-top: 0;' itemprop='headline'>Disney Lorcana Spotlight &#8211; Jeremy's Pick &#8211; The Brave Little Tailor </h1><p class='excerpt' style='font-weight:lighter;margin:6px 0;font-size:1.1em;clear:both;'>In preparation for Disney Lorcana Rise of the Floodborn, we are showcasing all the cards from Chapter One, including Card Spotlights</p><hr><div class="byline">Published <time itemprop="datePublished" datetime="2023-11-07T11:22:37-06:00" title="Tue, 07 Nov 2023 11:22:37 -0600">Tue, 07 Nov 2023 11:22:37 -0600</time> <address class="author">by <a rel='author' href='https://bleedingcool.com/author/tylerroberts/'>Tyler Roberts</a></address><div class="byline-separator"> | </div><div class="comments-link"><a id="jump_to_comments" href="#comments-placeholder">Comments</a></div></div></header><hr><div id='post_summary' style='margin:6px 0;clear:both;'><h2 style='margin-top: 0;font-size:1.1em;'>Article Summary</h2><ul>
+<li>Disney Lorcana is a captivating new card game from Ravensburger that showcases Disney's iconic characters.</li>
+<li>The game's new set, Chapter Two: Rise of the Floodborn, will be released later this month. </li>
+<li>A highlight of the game's cards is Mickey Mouse in his role as the Brave Little Tailor from the 1938 short film.</li>
+<li>Fans can expect more Lorcana Spotlights in the lead-up to the release of Rise of the Floodborn.</li>
+</ul></div><hr><p class="p3">Disney Lorcana is a delightful new card game that celebrates the enchanting universe of Disney. Ravensburger really changed the game from their board games and puzzles to a beautifully crafted Trading Card Game. The game brings Disney's beloved characters to life in a unique and captivating way like never before. Strategy, skill, and the charm of Disney come to life, and a new set of cards are on the way, with Chapter Two: Rise of the Floodborn releasing later this month. As we prepare for this new set, we are shining a spotlight on some of the game's captivating cards, like Mickey Mouse in his daring role as the Brave Little Tailor.</p>
+
+		<style type="text/css">
+			#gallery-1 {
+				margin: auto;
+			}
+			#gallery-1 .gallery-item {
+				float: left;
+				margin-top: 10px;
+				text-align: center;
+				width: 100%;
+			}
+			#gallery-1 img {
+				border: 2px solid #cfcfcf;
+			}
+			#gallery-1 .gallery-caption {
+				margin-left: 0;
+			}
+			/* see gallery_shortcode() in wp-includes/media.php */
+		</style>
+		<div id="gallery-1" class="gallery galleryid-1918421 gallery-columns-1 gallery-size-medium"><dl class="gallery-item">
+			<dt class="gallery-icon portrait">
+				<a href="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:auto/h:auto/q:75/https://bleedingcool.com/wp-content/uploads/2023/11/LOR_Set1-Standard_CN115.png"><img data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:489/q:75/https://bleedingcool.com/wp-content/uploads/2023/11/LOR_Set1-Standard_CN115.png" width="350" height="489" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20350%20489%22%20width%3D%22350%22%20height%3D%22489%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" class="attachment-medium size-medium" alt="Disney Lorcana Spotlight - Kaitlyn's Pick: Maleficent Monstrous Dragon" aria-describedby="gallery-1-1917928"><noscript><img width="350" height="489" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:489/q:75/https://bleedingcool.com/wp-content/uploads/2023/11/LOR_Set1-Standard_CN115.png" class="attachment-medium size-medium" alt="Disney Lorcana Spotlight - Kaitlyn's Pick: Maleficent Monstrous Dragon" aria-describedby="gallery-1-1917928"></noscript></a>
+			</dt>
+				<dd class="wp-caption-text gallery-caption" id="gallery-1-1917928">
+				Credit: Ravensburger
+				</dd></dl><br style="clear: both">
+		</div>
+
+<h2 class="p3"><b>The Brave Little Tailor: A Classic Disney Tale</b></h2>
+<p class="p3">This card pays tribute to a classic Disney short film, which was released all the way back in 1938. In this charming tale, Mickey Mouse takes on the role of a humble tailor who ends up becoming a legendary giant slayer. As the newly appointed Royal High Killer of the Giant, Mickey must lie his way to the top and take on this giant in the hopes of marrying Princess Minnie if he can succeed. The story is filled with action, adventure, daring feats, and a happily-ever-after ending. Ravensburger showcasing Mickey Mouse as The Brave Little Tailor does just that with fun artwork and a sought-after card that Lorcana fans are still hunting down.<span class="Apple-converted-space"> While there are other versions of Mickey in Chapter One, this version seems to really stand out compared to the rest in collections and decks.</span></p>
+
+		<style type="text/css">
+			#gallery-2 {
+				margin: auto;
+			}
+			#gallery-2 .gallery-item {
+				float: left;
+				margin-top: 10px;
+				text-align: center;
+				width: 33%;
+			}
+			#gallery-2 img {
+				border: 2px solid #cfcfcf;
+			}
+			#gallery-2 .gallery-caption {
+				margin-left: 0;
+			}
+			/* see gallery_shortcode() in wp-includes/media.php */
+		</style>
+		<div id="gallery-2" class="gallery galleryid-1918421 gallery-columns-3 gallery-size-full"><dl class="gallery-item">
+			<dt class="gallery-icon portrait">
+				<a href="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:auto/h:auto/q:75/https://bleedingcool.com/wp-content/uploads/2023/11/LOR_Set1-Standard_CN129.png"><img data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:auto/h:auto/q:75/https://bleedingcool.com/wp-content/uploads/2023/11/LOR_Set1-Standard_CN129.png" width="1431" height="2000" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20100%%20100%%22%20width%3D%22100%%22%20height%3D%22100%%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" class="attachment-full size-full" alt="Disney Lorcana Spotlight - Denz Pick's - Giant Fairy Tinker Bell&nbsp;" aria-describedby="gallery-2-1918463"><noscript><img width="1431" height="2000" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:auto/h:auto/q:75/https://bleedingcool.com/wp-content/uploads/2023/11/LOR_Set1-Standard_CN129.png" class="attachment-full size-full" alt="Disney Lorcana Spotlight - Denz Pick's - Giant Fairy Tinker Bell&nbsp;" aria-describedby="gallery-2-1918463"></noscript></a>
+			</dt>
+				<dd class="wp-caption-text gallery-caption" id="gallery-2-1918463">
+				Credit: Ravensburger
+				</dd></dl><dl class="gallery-item">
+			<dt class="gallery-icon portrait">
+				<a href="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:auto/h:auto/q:75/https://bleedingcool.com/wp-content/uploads/2023/11/LOR_Set1-Standard_CN88.png"><img data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:auto/h:auto/q:75/https://bleedingcool.com/wp-content/uploads/2023/11/LOR_Set1-Standard_CN88.png" width="1431" height="2000" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20100%%20100%%22%20width%3D%22100%%22%20height%3D%22100%%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" class="attachment-full size-full" alt="Disney Lorcana Spotlight - Denz Pick's - Giant Fairy Tinker Bell&nbsp;" aria-describedby="gallery-2-1918461"><noscript><img width="1431" height="2000" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:auto/h:auto/q:75/https://bleedingcool.com/wp-content/uploads/2023/11/LOR_Set1-Standard_CN88.png" class="attachment-full size-full" alt="Disney Lorcana Spotlight - Denz Pick's - Giant Fairy Tinker Bell&nbsp;" aria-describedby="gallery-2-1918461"></noscript></a>
+			</dt>
+				<dd class="wp-caption-text gallery-caption" id="gallery-2-1918461">
+				Credit: Ravensburger
+				</dd></dl><dl class="gallery-item">
+			<dt class="gallery-icon portrait">
+				<a href="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:auto/h:auto/q:75/https://bleedingcool.com/wp-content/uploads/2023/11/LOR_Set1-Standard_CN51.png"><img data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:auto/h:auto/q:75/https://bleedingcool.com/wp-content/uploads/2023/11/LOR_Set1-Standard_CN51.png" width="1431" height="2000" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20100%%20100%%22%20width%3D%22100%%22%20height%3D%22100%%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" class="attachment-full size-full" alt="Disney Lorcana Spotlight - Denz Pick's - Giant Fairy Tinker Bell&nbsp;" aria-describedby="gallery-2-1918460"><noscript><img width="1431" height="2000" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:auto/h:auto/q:75/https://bleedingcool.com/wp-content/uploads/2023/11/LOR_Set1-Standard_CN51.png" class="attachment-full size-full" alt="Disney Lorcana Spotlight - Denz Pick's - Giant Fairy Tinker Bell&nbsp;" aria-describedby="gallery-2-1918460"></noscript></a>
+			</dt>
+				<dd class="wp-caption-text gallery-caption" id="gallery-2-1918460">
+				Credit: Ravensburger
+				</dd></dl><br style="clear: both">
+		</div>
+
+<p class="p3">It is not just a visual delight of this Brave Little Tailor, but it is the opportunity to revisit a fun piece of Disney history. As one of the earliest short films featuring Mickey Mouse, it is nice to see the hero return to this day and age and bigger than ever. The card's artwork beautifully captures the essence of the character and the adventurous spirit of the short film and can easily turn the tide in any game. Cards like this easily serve as a delightful reminder of the legacy that Disney' has created and Mickey's iconic status in the world of animation. Fans can check out everything Disney Lorcana offers right <a href="https://www.disneylorcana.com/en-US">here</a>, and stay tuned for a general release of Rise of the Floodborn on December 1. If you need more Lorcana Spotlights from Bleeding Cool, then be sure to check out Kaitlyn's Pick with Maleficent as a Monsterous Dragon <a href="https://bleedingcool.com/games/disney-lorcana-spotlight-kaitlyns-pick-maleficent-monstrous-dragon/">here.</a></p>
+<hr><div style="margin-bottom: 10px" id="bc_sharing_is_caring"><center><p><strong>Enjoyed this? Please share on social media!</strong></p><a class='social_link' style='margin: 0 10px;' href='https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbleedingcool.com%2Fcollectibles%2Fdisney-lorcana-spotlight-jeremys-pick-the-brave-little-tailor%2F' target='_blank' onClick='open_social_link(this);return false;'><img class='social_icon' style='width:100px;height:100px;' loading='lazy' alt='facebook' src='https://mlpnk72yciwc.i.optimole.com/w:auto/h:auto/q:auto/id:aecc72ca531213e21832d4dca9228961/directUpload/social-1_square-facebook.svg' width='100' height='100'/></a><a class='social_link' style='margin: 0 10px;' href='https://twitter.com/share?url=https%3A%2F%2Fbleedingcool.com%2Fcollectibles%2Fdisney-lorcana-spotlight-jeremys-pick-the-brave-little-tailor%2F&text=Disney+Lorcana+Spotlight+%26%238211%3B+Jeremy%27s+Pick+%26%238211%3B+The+Brave+Little+Tailor%C2%A0&via=bleedingcool' target='_blank' onClick='open_social_link(this);return false;'><img class='social_icon' style='width:100px;height:100px;' loading='lazy' alt='twitter' src='https://mlpnk72yciwc.i.optimole.com/w:auto/h:auto/q:auto/id:a82df8e436e61305c1f23ad120032ba6/directUpload/social-1_square-twitter.svg' width='100' height='100'/></a><a class='social_link' style='margin: 0 10px;' href='http://pinterest.com/pin/create/button/?url=https%3A%2F%2Fbleedingcool.com%2Fcollectibles%2Fdisney-lorcana-spotlight-jeremys-pick-the-brave-little-tailor%2F&description=Disney+Lorcana+Spotlight+%26%238211%3B+Jeremy%27s+Pick+%26%238211%3B+The+Brave+Little+Tailor%C2%A0' target='_blank' onClick='open_social_link(this);return false;'><img class='social_icon' style='width:100px;height:100px;' loading='lazy' alt='pinterest' src='https://mlpnk72yciwc.i.optimole.com/w:auto/h:auto/q:auto/id:5fd4a46f993aa7edbc0a05be17dce7fd/directUpload/social-1_square-pinterest.svg' width='100' height='100'/></a><a class='social_link' style='margin: 0 10px;' href='https://reddit.com/submit?url=https%3A%2F%2Fbleedingcool.com%2Fcollectibles%2Fdisney-lorcana-spotlight-jeremys-pick-the-brave-little-tailor%2F&title=Disney+Lorcana+Spotlight+%26%238211%3B+Jeremy%27s+Pick+%26%238211%3B+The+Brave+Little+Tailor%C2%A0' target='_blank' onClick='open_social_link(this);return false;'><img class='social_icon' style='width:100px;height:100px;' loading='lazy' alt='reddit' src='https://mlpnk72yciwc.i.optimole.com/w:auto/h:auto/q:auto/id:0fb560188fbd3a7bb57c829b74b7e900/directUpload/social-1_square-reddit.svg' width='100' height='100'/></a></center></div><script type='text/javascript'>
+function open_social_link(e) {
+  var href = e.getAttribute('href');
+  window.open(href, 'Share the Joy of Bleeding Cool', 'height=450, width=550, top=' + (window.innerHeight / 2 - 275) + ', left=' + (window.innerWidth / 2 - 225) + ', toolbar=0, location=0, menubar=0, directories=0, scrollbars=0');
+  return false;
+}
+</script>
+    <a style="
+            display: flex;
+            margin-top: 15px;
+            margin-bottom: 10px; 
+            text-decoration: none;
+        "
+        id="google_follow"
+        href="https://news.google.com/publications/CAAqBwgKMPHflgsw1IauAw?hl=en-US&gl=US&ceid=US:en">
+        <div
+            class="pure-u-1-4 align-center"
+        >
+            <img width=100 height=81" src="https://mlpnk72yciwc.i.optimole.com/w:auto/h:auto/q:auto/id:fdbfc74deb152a0223ed74df75ffb662/directUpload/Google_News_icon.png"/>
+        </div>
+        <div
+            class="pure-u-3-4"
+            style="
+            text-align: center;
+            font-size: 1.5em;
+            vertical-align: text-top;
+            color: #24292e;
+            text-decoration: none;
+        "
+        >
+            Stay up-to-date and support the site by following Bleeding Cool on Google News today!
+        </div>
+    </a></article><section class='bc-author-box'><h2 class='bc-author-name'><img class='bc-author-avatar' data-opt-src='https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:150/h:150/q:75/https://www.gravatar.com/avatar/95f374bdea900cad823437563c4e790b?s=150' src='data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20150%20150%22%20width%3D%22150%22%20height%3D%22150%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E' width='150px' height='150px' alt='Tyler Roberts' />About <a href='/author/tylerroberts/'>Tyler Roberts</a></h2>He has been the Collectibles Editor since late 2019. Historian, Air Force Veteran, and dedicated collector of Mezco Toyz, Marvel Legends, and is obsessed with Star Wars.<div class="bc-author-socials"><a class='bc-author-social' href='https://twitter.com/WebheadOriginal'><img src='https://mlpnk72yciwc.i.optimole.com/w:auto/h:auto/q:auto/id:3a11be075d96c5f4d0123b84fb961e95/directUpload/social_twitter.png' loading='lazy' alt='twitter' width='64px' height='64px' /></a></div></section><div id="comments-placeholder" style="height:758px;overflow:scroll;"><div id="comments-message"><em>Comments will load 20 seconds after page.</em> <a id="load_spot" href="#comments-section">Click here</a> to load them now.</div><div id="comments-section" style="display:none;"></div></div><script type='text/javascript' defer>
+  document.addEventListener('DOMContentLoaded', function(){
+      function makecommentsvisible() {
+          var commentssection = document.querySelector('#comments-section');
+          commentssection.setAttribute('style', 'display:block;');
+          console.log('DEBUG: making comments visible.');
+      }
+      function nogtmloadspot() {
+    	  var commentssection = document.querySelector('#comments-section');
+	      if (commentssection)
+	        var loaded = commentssection.getAttribute('data-loaded');
+	      if (!loaded) {
+              commentssection.innerHTML = '';
+	          commentssection.setAttribute('data-loaded', true);
+              console.log('DEBUG: Injecting Spot.IM script in no GTM mode.');
+              var s = document.createElement('script');
+              s.setAttribute('type', 'text/javascript');
+              s.setAttribute('src', 'https://launcher.spot.im/spot/sp_2NZshbIg');
+              s.setAttribute('data-spotim-module', 'spotim-launcher');
+              s.setAttribute('data-messages-count', '1');
+              s.setAttribute('data-post-url', 'https://bleedingcool.com/collectibles/disney-lorcana-spotlight-jeremys-pick-the-brave-little-tailor/');
+              s.setAttribute('data-article-tags', 'disney,mickey mouse');
+              s.setAttribute('data-post-id', '1918421');
+              s.setAttribute('data-disqus-url', 'https://bleedingcool.com/collectibles/disney-lorcana-spotlight-jeremys-pick-the-brave-little-tailor/');
+              s.setAttribute('data-disqus-identifier', '1918421 https://www.bleedingcool.com/?p=1918421');
+              document.getElementById('comments-section').appendChild(s);
+              console.log('DEBUG: Injected Spot.IM script.');
+              setTimeout(makecommentsvisible, 12000);
+          }
+      }
+      var loadspotlink = document.getElementById('load_spot');
+      loadspotlink.addEventListener('click',function(e){
+         e.preventDefault();
+         nogtmloadspot();
+      },false);
+      var jumptocomments = document.getElementById('jump_to_comments');
+      jumptocomments.addEventListener('click',function(e){
+         nogtmloadspot();
+      },false);
+      setTimeout(nogtmloadspot, 8000);
+  });
+  </script></section><aside id='test_sidebar' class='sidebar pure-u-1-2' role='complementary' data-nosnippet><div class="med_rect_wrapper"><div class="med_rect_unit"><div id="bottom_medium_rectangle" data-pw-desk="med_rect_atf" data-pw-mobi="med_rect_atf"></div></div></div><div class='google-news-source' style='padding-top:5px;text-align:center;'><a href='https://www.google.com/preferences/source?q=bleedingcool.com'><img title='Add Bleeding Cool as a preferred source in Google to support the site and see more BC results in your searches. May not be available in some regions.' src='https://mlpnk72yciwc.i.optimole.com/w:auto/h:auto/q:auto/id:25a99f8019c782d8784708b7db573400/directUpload/google_preferred_source_badge_light_bc_2x.png'/></a></div><h2 class='sidebar-header'>Popular Now</h2><ol id="popular_now">
+ 	<li class='trending_article'><a href='https://bleedingcool.com/collectibles/lego-debuts-some-prehistoric-monster-jam-action-with-dinospike/' rel='bookmark'><span>LEGO Debuts Some Prehistoric Monster Jam Action with DinoSPIKE</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/collectibles/hasbro-unveils-new-harry-potter-hbo-original-series-5-figure/' rel='bookmark'><span>Hasbro Unveils New Harry Potter (HBO Original Series) 5" Figure</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/collectibles/mondo-masters-of-the-universe-he-man-figure/' rel='bookmark'><span>Preorders Are Now Open For Mondo's First Masters of the Universe 1/6 Scale Figure</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/collectibles/ron-weasley-joins-hasbros-new-wave-of-harry-potter-hbo-figures/' rel='bookmark'><span>Ron Weasley Joins Hasbro's New Wave of Harry Potter (HBO) Figures</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/collectibles/hot-toys-star-wars-range-trooper-showcase-imperial-winter-warfare/' rel='bookmark'><span>Hot Toys Star Wars Range Trooper Showcase: Imperial Winter Warfare</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/collectibles/monolophosaurus-joins-mattels-jurassic-world-hammond-collection/' rel='bookmark'><span>Monolophosaurus Joins Mattel's Jurassic World Hammond Collection</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/collectibles/take-flight-with-sentinels-marvel-fighting-armor-ironheart-figure/' rel='bookmark'><span>Take Flight with Sentinel's Marvel Fighting Armor Ironheart Figure</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/collectibles/avengers-doomsday-1-6-scale-ultimate-doctor-doom-revealed-by-hot-toys/' rel='bookmark'><span>Avengers: Doomsday 1/6 Scale Ultimate Doctor Doom Revealed by Hot Toys</span></a></li></ol><div class="med_rect_wrapper"><div class="med_rect_unit"><div id="bottom_medium_rectangle1" data-pw-desk="med_rect_btf" data-pw-mobi="med_rect_btf"></div></div></div><h2 class='sidebar-header'>Popular Now</h2><ol id="popular_next">
+ 	<li class='trending_article'><a href='https://bleedingcool.com/collectibles/batman-dons-new-emp-batsuit-for-mattels-dc-comics-premier-wave-4/' rel='bookmark'><span>Batman Dons New EMP Batsuit for Mattel's DC Comics Premier Wave 4</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/collectibles/blokees-announces-star-wars-champion-class-general-grievous-model/' rel='bookmark'><span>Blokees Announces Star Wars Champion Class General Grievous Model</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/collectibles/bow-before-the-new-marvel-legends-god-emperor-doom/' rel='bookmark'><span>Bow Before the New Marvel Legends God Emperor Doom</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/collectibles/hasbro-brings-feral-fury-to-marvel-legends-with-x-men-97-sabretooth/' rel='bookmark'><span>Hasbro Brings Feral Fury to Marvel Legends with X-Men '97 Sabretooth</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/collectibles/hasbro-debuts-exclusive-g-i-joe-cobra-pilot-cobra-c-l-a-w-set/' rel='bookmark'><span>Hasbro Debuts Exclusive G.I. Joe Cobra Pilot &#038; Cobra C.L.A.W. Set</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/collectibles/marvel-comics-iron-man-tony-stark-hot-toys-origins/' rel='bookmark'><span>Hot Toys Debuts The Origins Collection With Invincible Iron Man</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/collectibles/jada-toys-brings-mega-mans-loyal-robot-dog-rush-to-112-format/' rel='bookmark'><span>Jada Toys Brings Mega Man's Loyal Robot Dog Rush to 1:12 Format</span></a></li>
+ 	<li class='trending_article'><a href='https://bleedingcool.com/collectibles/japanese-spider-man-1978-swings-in-with-new-hot-toys-exclusive/' rel='bookmark'><span>Japanese Spider-Man (1978) Swings In with New Hot Toys Exclusive </span></a></li></ol></aside><div id="read_more" data-nosnippet><section><div class='hub_section pure-u-1'><h2 class="hub_section_title"><a href="https://bleedingcool.com/author/tylerroberts/" rel="bookmark">Latest by Tyler Roberts</a></h2><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/collectibles/take-flight-with-sentinels-marvel-fighting-armor-ironheart-figure/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/1440w-jpg-57-350x350.jpeg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Take Flight with Sentinel&#039;s Marvel Fighting Armor Ironheart Figure" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/1440w-jpg-57-350x350.jpeg" alt="Take Flight with Sentinel&#039;s Marvel Fighting Armor Ironheart Figure" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/collectibles/take-flight-with-sentinels-marvel-fighting-armor-ironheart-figure/"><h3 class="latest-headline" rel="bookmark">Take Flight with Sentinel's Marvel Fighting Armor Ironheart Figure</h3></a></div><div class="latest-article-excerpt">Sentinel is expanding their Marvel Fighting Armor collection once again as Ironheart enters the fight with a new 1:12 figure</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/collectibles/hot-toys-star-wars-range-trooper-showcase-imperial-winter-warfare/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/IMG-3492-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Hot Toys Star Wars Range Trooper Showcase: Imperial Winter Warfare" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/IMG-3492-350x350.jpg" alt="Hot Toys Star Wars Range Trooper Showcase: Imperial Winter Warfare" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/collectibles/hot-toys-star-wars-range-trooper-showcase-imperial-winter-warfare/"><h3 class="latest-headline" rel="bookmark">Hot Toys Star Wars Range Trooper Showcase: Imperial Winter Warfare</h3></a></div><div class="latest-article-excerpt">We're taking a closer look at the Hot Toys Andor Range Trooper, a rugged Imperial soldier with weathered armor, a fur-lined coat, and more</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/collectibles/hot-toys-brings-spider-man-3s-epic-finale-to-life-with-new-figure/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Hot-Toys-Spider-Man-3-Updated-001-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Hot Toys Brings Spider-Man 3&#039;s Epic Finale to Life with New Figure" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Hot-Toys-Spider-Man-3-Updated-001-350x350.jpg" alt="Hot Toys Brings Spider-Man 3&#039;s Epic Finale to Life with New Figure" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/collectibles/hot-toys-brings-spider-man-3s-epic-finale-to-life-with-new-figure/"><h3 class="latest-headline" rel="bookmark">Hot Toys Brings Spider-Man 3's Epic Finale to Life with New Figure</h3></a></div><div class="latest-article-excerpt">Hot Toys returns to Spider-Man 3 with a new Deluxe 1/6 scale Spider-Man figure featuring Tobey Maguire's likeness, web effects, and more.</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/collectibles/hasbro-unveils-new-harry-potter-hbo-original-series-5-figure/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/11/G50795L00-Pkg-26-tif-2000px-300DPI-350x350.jpeg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Hasbro Unveils New Harry Potter (HBO Original Series) 5&quot; Figure" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/11/G50795L00-Pkg-26-tif-2000px-300DPI-350x350.jpeg" alt="Hasbro Unveils New Harry Potter (HBO Original Series) 5&quot; Figure" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/collectibles/hasbro-unveils-new-harry-potter-hbo-original-series-5-figure/"><h3 class="latest-headline" rel="bookmark">Hasbro Unveils New Harry Potter (HBO Original Series) 5" Figure</h3></a></div><div class="latest-article-excerpt">Hasbro brings Harry Potter's first year at Hogwarts to life with a new 5-inch action figure featuring a fabric school robe.</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/collectibles/ron-weasley-joins-hasbros-new-wave-of-harry-potter-hbo-figures/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/11/G50805L00-Pkg-26-tif-2000px-300DPI-350x350.jpeg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Ron Weasley Joins Hasbro&#039;s New Wave of Harry Potter (HBO) Figures" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/11/G50805L00-Pkg-26-tif-2000px-300DPI-350x350.jpeg" alt="Ron Weasley Joins Hasbro&#039;s New Wave of Harry Potter (HBO) Figures" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/collectibles/ron-weasley-joins-hasbros-new-wave-of-harry-potter-hbo-figures/"><h3 class="latest-headline" rel="bookmark">Ron Weasley Joins Hasbro's New Wave of Harry Potter (HBO) Figures</h3></a></div><div class="latest-article-excerpt">Hasbro celebrates the beginning of Ron Weasley's Hogwarts journey with a new 5-inch Harry Potter figure featuring a fabric robe</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/collectibles/cast-a-spell-with-hasbros-new-harry-potter-hbo-hermione-5-figure/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/11/G51245L00-Pkg-26-tif-2000px-300DPI-350x350.jpeg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Cast a Spell with Hasbro&#039;s New Harry Potter (HBO) Hermione 5&quot; Figure" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/11/G51245L00-Pkg-26-tif-2000px-300DPI-350x350.jpeg" alt="Cast a Spell with Hasbro&#039;s New Harry Potter (HBO) Hermione 5&quot; Figure" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/collectibles/cast-a-spell-with-hasbros-new-harry-potter-hbo-hermione-5-figure/"><h3 class="latest-headline" rel="bookmark">Cast a Spell with Hasbro's New Harry Potter (HBO) Hermione 5" Figure</h3></a></div><div class="latest-article-excerpt">Hasbro adds Hermione Granger to its new Harry Potter figure lineup with a 5-inch collectible featuring real fabric clothing.</div></div></a></article></div></section><div id="bottom_leaderboard2" class="center" data-pw-desk="leaderboard_btf" data-pw-mobi="leaderboard_btf"></div><section><div class='hub_section pure-u-1'><h2 class="hub_section_title"><a href="https://bleedingcool.com/collectibles/" rel="bookmark">Latest in Collectibles</a></h2><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/collectibles/take-flight-with-sentinels-marvel-fighting-armor-ironheart-figure/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/1440w-jpg-57-350x350.jpeg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Take Flight with Sentinel&#039;s Marvel Fighting Armor Ironheart Figure" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/1440w-jpg-57-350x350.jpeg" alt="Take Flight with Sentinel&#039;s Marvel Fighting Armor Ironheart Figure" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/collectibles/take-flight-with-sentinels-marvel-fighting-armor-ironheart-figure/"><h3 class="latest-headline" rel="bookmark">Take Flight with Sentinel's Marvel Fighting Armor Ironheart Figure</h3></a></div><div class="latest-article-excerpt">Sentinel is expanding their Marvel Fighting Armor collection once again as Ironheart enters the fight with a new 1:12 figure</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/collectibles/hot-toys-star-wars-range-trooper-showcase-imperial-winter-warfare/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/IMG-3492-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Hot Toys Star Wars Range Trooper Showcase: Imperial Winter Warfare" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/IMG-3492-350x350.jpg" alt="Hot Toys Star Wars Range Trooper Showcase: Imperial Winter Warfare" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/collectibles/hot-toys-star-wars-range-trooper-showcase-imperial-winter-warfare/"><h3 class="latest-headline" rel="bookmark">Hot Toys Star Wars Range Trooper Showcase: Imperial Winter Warfare</h3></a></div><div class="latest-article-excerpt">We're taking a closer look at the Hot Toys Andor Range Trooper, a rugged Imperial soldier with weathered armor, a fur-lined coat, and more</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/collectibles/hot-toys-brings-spider-man-3s-epic-finale-to-life-with-new-figure/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Hot-Toys-Spider-Man-3-Updated-001-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Hot Toys Brings Spider-Man 3&#039;s Epic Finale to Life with New Figure" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Hot-Toys-Spider-Man-3-Updated-001-350x350.jpg" alt="Hot Toys Brings Spider-Man 3&#039;s Epic Finale to Life with New Figure" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/collectibles/hot-toys-brings-spider-man-3s-epic-finale-to-life-with-new-figure/"><h3 class="latest-headline" rel="bookmark">Hot Toys Brings Spider-Man 3's Epic Finale to Life with New Figure</h3></a></div><div class="latest-article-excerpt">Hot Toys returns to Spider-Man 3 with a new Deluxe 1/6 scale Spider-Man figure featuring Tobey Maguire's likeness, web effects, and more.</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/collectibles/hasbro-unveils-new-harry-potter-hbo-original-series-5-figure/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/11/G50795L00-Pkg-26-tif-2000px-300DPI-350x350.jpeg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Hasbro Unveils New Harry Potter (HBO Original Series) 5&quot; Figure" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/11/G50795L00-Pkg-26-tif-2000px-300DPI-350x350.jpeg" alt="Hasbro Unveils New Harry Potter (HBO Original Series) 5&quot; Figure" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/collectibles/hasbro-unveils-new-harry-potter-hbo-original-series-5-figure/"><h3 class="latest-headline" rel="bookmark">Hasbro Unveils New Harry Potter (HBO Original Series) 5" Figure</h3></a></div><div class="latest-article-excerpt">Hasbro brings Harry Potter's first year at Hogwarts to life with a new 5-inch action figure featuring a fabric school robe.</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/collectibles/ron-weasley-joins-hasbros-new-wave-of-harry-potter-hbo-figures/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/11/G50805L00-Pkg-26-tif-2000px-300DPI-350x350.jpeg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Ron Weasley Joins Hasbro&#039;s New Wave of Harry Potter (HBO) Figures" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/11/G50805L00-Pkg-26-tif-2000px-300DPI-350x350.jpeg" alt="Ron Weasley Joins Hasbro&#039;s New Wave of Harry Potter (HBO) Figures" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/collectibles/ron-weasley-joins-hasbros-new-wave-of-harry-potter-hbo-figures/"><h3 class="latest-headline" rel="bookmark">Ron Weasley Joins Hasbro's New Wave of Harry Potter (HBO) Figures</h3></a></div><div class="latest-article-excerpt">Hasbro celebrates the beginning of Ron Weasley's Hogwarts journey with a new 5-inch Harry Potter figure featuring a fabric robe</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/collectibles/cast-a-spell-with-hasbros-new-harry-potter-hbo-hermione-5-figure/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/11/G51245L00-Pkg-26-tif-2000px-300DPI-350x350.jpeg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Cast a Spell with Hasbro&#039;s New Harry Potter (HBO) Hermione 5&quot; Figure" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/11/G51245L00-Pkg-26-tif-2000px-300DPI-350x350.jpeg" alt="Cast a Spell with Hasbro&#039;s New Harry Potter (HBO) Hermione 5&quot; Figure" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/collectibles/cast-a-spell-with-hasbros-new-harry-potter-hbo-hermione-5-figure/"><h3 class="latest-headline" rel="bookmark">Cast a Spell with Hasbro's New Harry Potter (HBO) Hermione 5" Figure</h3></a></div><div class="latest-article-excerpt">Hasbro adds Hermione Granger to its new Harry Potter figure lineup with a 5-inch collectible featuring real fabric clothing.</div></div></a></article></div></section><section><div class='hub_section pure-u-1'><h2 class="hub_section_title"><a href="https://bleedingcool.com/games/" rel="bookmark">Latest in Games</a></h2><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/state-of-decay-3-arrives-in-early-access-on-march-2-2027/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/State-of-Decay-3-Logo-Art-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="State of Decay 3 Arrives in Early Access on March 3, 2027" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/State-of-Decay-3-Logo-Art-350x350.jpg" alt="State of Decay 3 Arrives in Early Access on March 3, 2027" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/state-of-decay-3-arrives-in-early-access-on-march-2-2027/"><h3 class="latest-headline" rel="bookmark">State of Decay 3 Arrives in Early Access on March 2, 2027</h3></a></div><div class="latest-article-excerpt">State of Decay 3 will officially be released for Steam in Early Access, as well as Xbox PC Game Preview, on March 2, 2027</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/fallout-76-world-pets-gives-you-unlimited-companionship/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Fallout-76-World-Pets-1-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Fallout 76: World Pets Gives You Unlimited Companionship" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Fallout-76-World-Pets-1-350x350.jpg" alt="Fallout 76: World Pets Gives You Unlimited Companionship" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/fallout-76-world-pets-gives-you-unlimited-companionship/"><h3 class="latest-headline" rel="bookmark">Fallout 76: World Pets Gives You Unlimited Companionship</h3></a></div><div class="latest-article-excerpt">Fallout 76 recently added the World Pets update to the title, giving you access to a lot of creatures to call your companion</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/mirthwoods-seafarers-dlc-officially-launches-on-january-26/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Mirthwood-Seafarers-Art-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Mirthwood’s Seafarers DLC Officially Launches on January 26" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Mirthwood-Seafarers-Art-350x350.jpg" alt="Mirthwood’s Seafarers DLC Officially Launches on January 26" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/mirthwoods-seafarers-dlc-officially-launches-on-january-26/"><h3 class="latest-headline" rel="bookmark">Mirthwood's Seafarers DLC Officially Launches on January 26</h3></a></div><div class="latest-article-excerpt">Mirthwood is getting a new content pack in the form of the Seafarers DLC, along with a free co-op update, both arriving January 26, 2027.</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/lucky-luke-the-lonesome-cowboy-collection-arrives-january-13/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Lucky-Luke-The-Lonesome-Cowboy-Collection-Art-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Lucky Luke: The Lonesome Cowboy Collection Arrives January 13" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Lucky-Luke-The-Lonesome-Cowboy-Collection-Art-350x350.jpg" alt="Lucky Luke: The Lonesome Cowboy Collection Arrives January 13" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/lucky-luke-the-lonesome-cowboy-collection-arrives-january-13/"><h3 class="latest-headline" rel="bookmark">Lucky Luke: The Lonesome Cowboy Collection Arrives January 13</h3></a></div><div class="latest-article-excerpt">Lucky Luke: The Lonesome Cowboy Collection brings together six games from the franchise and releases on January 13, 2027.</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/runescape-encourages-players-to-return-after-major-overhaul/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/runescape-keyart-1920x1080-logo-1024-350x350.jpg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="RuneScape Encourages Players To Return After Major Overhaul" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/runescape-keyart-1920x1080-logo-1024-350x350.jpg" alt="RuneScape Encourages Players To Return After Major Overhaul" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/runescape-encourages-players-to-return-after-major-overhaul/"><h3 class="latest-headline" rel="bookmark">RuneScape Encourages Players To Return After Major Overhaul</h3></a></div><div class="latest-article-excerpt">RuneScape would really love it if former players could come back and check out the game after giving it a massive overhaul this year.</div></div></a></article><article class="latest-article-container pure-u-1 pure-u-lg-8-24"><div class="latest-article-image-container pure-u-2-5 pure-u-lg-1"><a href="https://bleedingcool.com/games/where-winds-meet-launches-the-jiangnan-expansion/"><img class="pure-img" data-opt-src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Where-Winds-Meet-Jiangnan-Expansion-2-350x350.jpeg" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20225%20225%22%20width%3D%22225%22%20height%3D%22225%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C%2Fsvg%3E" alt="Where Winds Meet Launches The Jiangnan Expansion" width="225" height="225"/><noscript><img itemprop="image" class="pure-img" src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:350/h:350/q:75/rt:fill/g:ce/https://bleedingcool.com/wp-content/uploads/2026/12/Where-Winds-Meet-Jiangnan-Expansion-2-350x350.jpeg" alt="Where Winds Meet Launches The Jiangnan Expansion" width="225" height="225" /></noscript></a></div><div class="latest-article-text pure-u-3-5 pure-u-lg-1"><div class="pure-u-1"><a href="https://bleedingcool.com/games/where-winds-meet-launches-the-jiangnan-expansion/"><h3 class="latest-headline" rel="bookmark">Where Winds Meet Launches The Jiangnan Expansion</h3></a></div><div class="latest-article-excerpt">Where Winds Meet has launched the largest expansion made to date, as the Jiangnan expansion brings new content and some massive improvements</div></div></a></article></div></section></div><div id="bottom_spacer"><div id="bottom_leaderboard" class="center" data-pw-desk="leaderboard_btf" data-pw-mobi="leaderboard_btf"></div></div>
+</div><div id="footer-wrapper">
+  <footer id="colophon" class="pure-u-1-1 align-center" role="contentinfo">
+    <div id="ownership_statement">Bleeding Cool is owned and operated by Avatar Press, Inc.  For more information, visit our <a href='/contact/'>contact page</a>.</div>
+     &copy; 2021 <a href ="/">Bleeding Cool</a> | <a href='/contact/'>Contact Us</a> | <a href='/about/'>About Us</a> | <a href='/privacy-policy/'>Privacy Policy</a>
+  </footer>
+</div>
+</div><script>
+  setTimeout(function() {
+      if (document.querySelector('.gallery')) {
+          var css = document.createElement("link");
+          css.rel = "stylesheet";
+          css.type = "text/css";
+          css.href = "/simpleLightbox.min.css";
+          document.getElementsByTagName("head")[0].appendChild(css);
+          var js = document.createElement("script");
+          js.src = "/simpleLightbox.min.js";
+          document.getElementsByTagName("head")[0].appendChild(js);
+          setTimeout(function() {
+              new SimpleLightbox({elements: '.gallery a'});
+              console.log("Created lightbox for gallery.");
+              new SimpleLightbox({elements: 'figure a'});
+              console.log("Created lightbox for all images w/ captions.");
+          }, 2000);
+      }
+  }, 5000);
+</script>
+</body></html>
