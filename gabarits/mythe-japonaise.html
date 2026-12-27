@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ mythe ou réalité, la carte japonaise</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Mythe ou réalité" (type 13), Pokémon edition (thu. 26/08/2027, 18:00, slug mythe-japonaise): « Une carte
+// japonaise vaut toujours moins que la même en anglais ». Copied from mythe-takahashi.html (18/08/2027).
+// Verdict: myth. The data agree that the Japanese card is often far cheaper, but not always: the gold Mega
+// Hyper Rares go the other way.
+// Prices, read on 27/12/2026 (pages saved in donnees/pages/mj-*):
+// - The app's own prices (CardPrice, game pokemon): the only two cards the app quotes in Japanese
+//   (language 'ja', Cardmarket's Japanese product via TCGdex) whose international twin it also quotes
+//   (language '' = Cardmarket, all languages of the international print; 'en' = TCGplayer, English, in
+//   euros). Twins matched by name, number and illustrator (TCGdex cards-database, data-asia/SV/SV2a/169.ts
+//   and data/Scarlet & Violet/151/169.ts: Charmeleon, miki kudo, Illustration rare; data-asia/M/M2a/205.ts and
+//   data/Mega Evolution/Ascended Heroes/238.ts: Team Rocket's Mimikyu, GOSSAN, Illustration rare):
+//     SV2a-169 (ja) 16.81 € (updated 27/12/2026) vs sv03.5-169 '' 54.18 € and en 50.37 € (26/12/2026);
+//     M2a-205 (ja) 2.88 € (27/12/2026) vs me02.5-238 '' 14.42 € and en 14.24 € (both updated 27/12/2026 13:56; en was 14.35 € on 26/12).
+//   The same figures are in TCGdex's answers (mj-tcgdex-*.json: Cardmarket avg 16.81, 54.18, 2.88, 14.42).
+//   The three other Japanese prices of the app have no quoted twin (SV5a-070, SV10-101, M2a-197).
+// - The exception, not yet quoted in the app: TCGdex, Cardmarket, 26/12/2026 (mj-tcgdex-ja-m5-118.json,
+//   mj-tcgdex-en-me05-120.json): Mega Darkrai ex Mega Hyper Rare, Japanese M5 118/081 (Abyss Eye) avg
+//   204.63 €, international me05 120/084 (Pitch Black, « Nuit Noire ») avg 121.09 €; both by 5ban Graphics.
+// - Nerdsnack, Jeff Benson, « Japanese vs English Pokémon Cards: Which Are Worth More? », 26/11/2026
+//   (mj-nerdsnack.html), TCGplayer prices of 23/11/2026: across the six Mega Evolution sets, English Special
+//   Illustration Rares sell for a median of 1.9 times their Japanese twins; « Japanese costs more for all
+//   seven gold Mega cards », « about 1.4 to 3.5 times the English ones ».
+// French names: TCGdex in French (Reptincel 169/165, 151; Mimiqui de la Team Rocket 238/217, Héros
+// Transcendants; Méga-Darkrai-ex 120/084, Nuit Noire, « Méga Hyper Rare »).
+// Scans: TCGdex (Japanese Reptincel, English cards), Limitless TCG (Japanese Mimiqui and Méga-Darkrai, which
+// TCGdex has no image of). Prices age: to check again on 25/08/2027 (rafraichir).
+window.PUB = '2027-08-26';
+const G = 'pokemon', GC = GAMES.pokemon[1];
+const IMG = {
+  repJa: 'assets/mj-ja-sv2a-169.png', repEn: 'assets/mj-en-sv035-169.png',
+  mimJa: 'assets/mj-ja-m2a-205.png', mimEn: 'assets/mj-en-me025-238.png',
+  darJa: 'assets/mj-ja-m5-118.png', darEn: 'assets/mj-en-me05-120.png',
+};
+const CRED = 'Pokémon&nbsp;: ©&nbsp;Nintendo, Creatures, GAME FREAK, The Pokémon Company.';
+const verdict = (real, x, y, r) => `<div class="abs" style="left:${x}px;top:${y}px;padding:14px 30px;background:${real ? DONE : PINK};border:6px solid ${INK};border-radius:28px;box-shadow:12px 12px 0 ${SHADOW};transform:rotate(${r}deg);z-index:6"><div class="h" style="font-size:66px;color:${DARK};white-space:nowrap;letter-spacing:0">${real ? 'RÉALITÉ' : 'MYTHE'}</div></div>`;
+const PR = 1.4;
+const pcard = (img, x, y, w, r, z) => card(img, x, y, w, r, z, { h: Math.round(w * PR) });
+// A language tag over a card's top edge (plain coloured text on the dark table, no pill).
+const tag = (x, w, y, t, c = INK) => `<div class="abs lab" style="left:${x}px;width:${w}px;top:${y}px;text-align:center;font-size:24px;letter-spacing:4px;color:${c}">${t}</div>`;
+// The price under a card: the big figure, then what it is.
+const price = (x, w, y, v, l1, l2, fill) => st(x, y, w, 150, `<div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:${DARK}"><div class="h" style="font-size:60px;white-space:nowrap">${eur(v)}</div><div class="ui" style="font-size:21px;line-height:1.2;text-align:center;margin-top:4px">${l1}<br>${l2}</div></div>`, { fill, r: 0, z: 4 });
+// One comparison slide: Japanese card left, international right, prices under them.
+const pair = (ja, en, vJa, vEn, lEn2) => `${tag(70, 420, 286, 'JAPONAISE', GC)}${tag(590, 420, 286, 'ANGLAISE', INK)}
+    ${pcard(ja, 120, 334, 320, -3, 2)}${pcard(en, 640, 334, 320, 3, 2)}
+    ${price(80, 400, 820, vJa, 'carte japonaise', 'Cardmarket', GC)}${price(600, 400, 820, vEn, 'édition internationale', lEn2, INK)}`;
+
+carousel([
+  ['1-couverture', `${ghosts([[60, 1010, 60, -6], [960, 1020, 60, 8]])}${track(0, 1170, .3)}${head('MYTHE OU RÉALITÉ ?', G, 'Japonaise ou anglaise')}
+    ${tag(170, 300, 175, 'JAPONAISE', GC)}${tag(610, 300, 175, 'ANGLAISE', INK)}
+    ${pcard(IMG.repJa, 200, 225, 260, -8, 2)}${pcard(IMG.repEn, 620, 225, 260, 8, 2)}
+    ${disc(450, 420, 180, VIOLET, `<div class="h" style="font-size:120px;color:#fff;line-height:1">?</div>`, -8)}
+    <div class="abs h" style="left:70px;top:700px;width:940px;text-align:center;font-size:64px;line-height:1.1">«&nbsp;Une carte japonaise<br>vaut toujours moins<br><span style="color:${GC}">que la même en anglais&nbsp;»</span></div>
+    <div class="abs mut" style="left:0;top:970px;width:1080px;text-align:center;font-weight:600;font-size:36px">Vrai ou faux&nbsp;? La réponse, prix à l’appui.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    ${location.hash === '#tiktok' ? '' : '<div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>'}`],
+  ['2-reptincel', `${track(1, 1150, .05)}${head('DANS BOOSTZ', G, 'Mythe ou réalité ?')}
+    <div class="abs h" style="left:70px;top:166px;width:940px;font-size:76px;white-space:nowrap">Souvent, <span style="color:${GC}">c’est vrai.</span></div>
+    ${pair(IMG.repJa, IMG.repEn, 16.81, 54.18, 'Cardmarket, toutes langues')}
+    <div class="abs ui" style="left:70px;right:70px;top:1000px;font-size:29px;line-height:1.35;text-align:center">Reptincel n°&nbsp;169 de 151&nbsp;: plus de 3&nbsp;fois moins chère en japonais.<br>En anglais seul, chez TCGplayer&nbsp;: 50,37&nbsp;€.</div>
+    ${src(`Cotes de l’appli BoostZ&nbsp;: japonaise (151 japonais, SV2a 169/165) relevée le 27/12/2026, internationale et anglaise (151, 169/165) le 26/12/2026. Même illustration (miki kudo). Scans&nbsp;: TCGdex. ${CRED}`)}`],
+  ['3-mimiqui', `${track(2, 1150, .05)}${head('DANS BOOSTZ', G, 'Mythe ou réalité ?')}
+    <div class="abs h" style="left:70px;top:166px;width:940px;font-size:76px;white-space:nowrap">Et même <span style="color:${GC}">5 fois moins.</span></div>
+    ${pair(IMG.mimJa, IMG.mimEn, 2.88, 14.42, 'Cardmarket, toutes langues')}
+    <div class="abs ui" style="left:70px;right:70px;top:1000px;font-size:29px;line-height:1.35;text-align:center">Mimiqui de la Team Rocket, illustration rare.<br>Sur les illustrations spéciales des sets Méga,<br>l’anglaise vaut en médiane 1,9&nbsp;fois la japonaise.</div>
+    ${src(`Cotes de l’appli BoostZ&nbsp;: japonaise (MEGA Dream ex, M2a 205/193), internationale (Héros Transcendants, 238/217) et anglaise (TCGplayer, 14,24&nbsp;€), toutes trois le 27/12/2026. Médiane&nbsp;: Nerdsnack, prix TCGplayer du 23/11/2026. Scans&nbsp;: Limitless TCG (japonaise), TCGdex. ${CRED}`)}`],
+  ['4-exception', `${track(3, 1150, .05)}${head('L’EXCEPTION', G, 'Mythe ou réalité ?')}
+    <div class="abs h" style="left:70px;top:166px;width:940px;font-size:76px;white-space:nowrap">Méga dorées&nbsp;: <span style="color:${GC}">l’inverse.</span></div>
+    ${pair(IMG.darJa, IMG.darEn, 204.63, 121.09, 'Cardmarket, toutes langues')}
+    <div class="abs ui" style="left:70px;right:70px;top:1000px;font-size:29px;line-height:1.35;text-align:center">Méga-Darkrai-ex, Méga Hyper Rare&nbsp;: 1,7&nbsp;fois plus chère<br>en japonais. Et les sept Méga dorées comparées<br>par Nerdsnack&nbsp;: de 1,4 à 3,5&nbsp;fois plus chères.</div>
+    ${src(`Cotes Cardmarket via TCGdex, la source des cotes BoostZ, le 26/12/2026&nbsp;: japonaise (Abyss Eye, M5 118/081), internationale (Nuit Noire, 120/084). Nerdsnack, «&nbsp;Japanese vs English Pokémon Cards&nbsp;», 26/11/2026 (prix TCGplayer du 23/11). Scans&nbsp;: Limitless TCG (japonaise), TCGdex. ${CRED}`)}`],
+  ['5-verdict', `${ghosts([[90, 160, 70, -6], [950, 150, 70, 8]])}${track(4, 1225, .3)}${head('LE VERDICT', G, 'Mythe ou réalité ?')}
+    ${verdict(false, 380, 160, -3)}
+    <div class="abs" style="left:90px;top:330px;width:900px;text-align:center;font-weight:600;font-size:36px;line-height:1.36;color:rgba(245,242,251,.88)">La japonaise est souvent bien moins chère,<br>parfois 3 à 5 fois. Mais pas toujours&nbsp;:<br>les Méga Hyper Rares dorées valent plus<br>en japonais. Compare la même carte,<br>langue par langue, avant d’acheter.</div>
+    ${st(95, 680, 890, 120, `<div class="ui" style="display:flex;align-items:center;justify-content:center;height:100%;text-align:center;font-size:30px;padding:0 28px;white-space:nowrap;color:${DARK}">Et toi, tu collectionnes en japonais&nbsp;?</div>`, { fill: GC, r: -2, z: 3 })}
+    ${closing(890, 96)}`],
+]);
+</script></body></html>

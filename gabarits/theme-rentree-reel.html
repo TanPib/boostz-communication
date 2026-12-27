@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ c'est la rentrée</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// Thème (type 16), Reel (wed. 01/09/2027, 10:00, slug theme-rentree): back to school, through the cards of Magic
+// and Pokémon. Copied from theme-lorcana-4-ans-reel.html (18/08/2027): an intro, five beats, the end. Two games:
+// yellow (SUN). One seasonal icon, a pencil drawn in our style (local ICONS entry: stickers.js is not edited).
+// Facts (read on 27/12/2026):
+// - Strixhaven: l'Académie des Mages, Magic, 23/04/2021 (Wizards' release dates article of 18/03/2021, via search;
+//   CatalogSet stx in the app's catalogue, from Scryfall). The French product page (magic.wizards.com/fr/products/
+//   strixhaven, donnees/pages/trn-wotc-stx-fr.html): « Rejoignez l'un des cinq instituts de Strixhaven »,
+//   « Plumargent, Forsapience, Prismari, Flestrefleur, Quandrix : chaque institut bicolore ». MTG Wiki
+//   (trn-mtgwiki-strixhaven.html): « Each college is named after an elder dragon who founded it ». The five elder
+//   dragons, French scans (Scryfall, donnees/pages/trn-scry-stx-dragons.json, Raymond Swanland's regular prints):
+//   Velomachus Forsapience 245, Shadrix Plumargent 230, Galazeth Prismari 189, Tanazir Quandrix 240, Beledros
+//   Flestrefleur 163.
+// - Les secrets de Strixhaven, 24/04/2026 (CatalogSet sos, Scryfall). The French product page
+//   (trn-wotc-sos-fr.html): « Maintenant que vous entrez en deuxième année, il est temps de choisir votre
+//   institut ! ». Cards (French scans, Scryfall, from the app's catalogue): Ral Zarek, conférencier invité (sos 97),
+//   Professeur pensif (sos 63).
+// - Pokémon, TCGdex's French API (donnees/pages/ecl-tcgdex-*.json, trn-tcgdex-*.json): Professeur Chen, Set de
+//   Base 88/102, Ken Sugimori, « Défaussez-vous de votre main, puis piochez 7 cartes. »; the same effect on
+//   Professeur Keteleeria (Noir & Blanc 101), Professeur Platane (XY 122), Recherches Professorales (Professeure
+//   Magnolia) (Épée et Bouclier 178) and Recherches Professorales (Professeur Chen) (Célébrations 23, the 25th
+//   anniversary set): « Défaussez votre main et piochez 7 cartes » / « Défaussez votre main, puis piochez 7 cartes ».
+//   One professor per region (Poképédia): Chen (Kanto), Orme (Johto, Neo Genesis 96), Seko (Hoenn, EX Rubis &
+//   Saphir 89), Sorbier (Sinnoh, Merveilles Secrètes 123), Keteleeria (Unys), Platane (Kalos), Euphorbe (Alola,
+//   Soleil et Lune 128), Magnolia (Galar), Turum (Paldea, Plan du Professeur Turum, Faille Paradoxe 171).
+// None of these cards is in another post within six weeks of 01/09/2027 (grep of PLANNING.md and legendes/ on
+// 27/12/2026); the 03/09 binder page « L'école » uses other cards (no Strixhaven, no Chen).
+// Music: Mixkit n° 741 (see MUSIQUES.md).
+window.PUB = '2027-09-01';
+const C = SUN;
+ICONS.crayon = `<g transform="rotate(-35 50 50)"><rect x="40" y="10" width="20" height="58" fill="${SUN}"/><rect x="40" y="10" width="20" height="10" fill="${PINK}"/><rect x="40" y="20" width="20" height="5" fill="#C0A183"/><path d="M40 68 L60 68 L50 90 Z" fill="#F3D9B1"/><path d="M46.5 82 L53.5 82 L50 90 Z" fill="${DARK}" stroke="none"/></g>`;
+const STEP = 4.6, T0 = 3.6;
+const MG = (f) => `assets/trn-mg-${f}.png`, PK = (f) => `assets/trn-pk-${f}.png`;
+const mc = (f, x, y, w, r, z, attrs) => card(MG(f), x, y, w, r, z, { h: Math.round(w * 1040 / 745), attrs });
+const pc = (f, x, y, w, r, z, attrs) => card(PK(f), x, y, w, r, z, { h: Math.round(w * 825 / 600), attrs });
+const lab = (x, y, w, text, color, a, o, size = 22) => `<div class="abs lab" ${A(a, o, 0, 'rise')} style="left:${x}px;top:${y}px;width:${w}px;text-align:center;font-size:${size}px;letter-spacing:3px;color:${color};z-index:9">${text}</div>`;
+const quote = (x, y, w, h, text, r, a, o, size = 40) => st(x, y, w, h, `<div class="ui" style="display:flex;align-items:center;justify-content:center;height:100%;padding:0 36px;text-align:center;font-size:${size}px;line-height:1.25;color:${DARK}">${text}</div>`, { fill: C, r, z: 8, attrs: A(a, o, r) });
+const DRAGONS = [['velomachus-stx-245', 'FORSAPIENCE'], ['shadrix-stx-230', 'PLUMARGENT'], ['galazeth-stx-189', 'PRISMARI'], ['tanazir-stx-240', 'QUANDRIX'], ['beledros-stx-163', 'FLESTREFLEUR']];
+const PROFS = [['chen-base1-88', 'KANTO'], ['orme-neo1-96', 'JOHTO'], ['seko-ex1-89', 'HOENN'], ['sorbier-dp3-123', 'SINNOH'], ['keteleeria-bw1-101', 'UNYS'],
+  ['platane-xy1-122', 'KALOS'], ['euphorbe-sm1-128', 'ALOLA'], ['magnolia-swsh1-178', 'GALAR'], ['turum-sv04-171', 'PALDEA']];
+const BEATS = [
+  { k: 'MAGIC · 23/04/2021', t: 'Une université<br>de magie.', b: 'Strixhaven&nbsp;: l’Académie des Mages.<br>Cinq instituts, chacun fondé par<br>un dragon qui lui donne son nom.',
+    v: (a, o) => DRAGONS.map(([f, name], i) => { const x = 14 + i * 205, y = 300 + [50, 10, -10, 10, 50][i], r = [-6, -3, 0, 3, 6][i];
+      return `${mc(f, x, y, 226, r, 3 + i, A(a + i * .12, o, r))}${lab(x - 4, y + 340, 234, name, VSOFT, a + .4 + i * .12, o, 21)}`; }).join('') },
+  { k: 'MAGIC · 24/04/2026', t: 'La deuxième<br>année.', b: 'Les secrets de Strixhaven&nbsp;: retour à<br>l’académie, avec un conférencier<br>invité, Ral Zarek.',
+    v: (a, o) => `${mc('pensif-sos-63', 150, 300, 360, -6, 3, A(a, o, -6))}${mc('ral-sos-97', 560, 270, 370, 5, 4, A(a + .2, o, 5))}` },
+  { k: 'POKÉMON · SET DE BASE', t: 'Le prof<br>le plus célèbre.', b: 'Professeur Chen, dessiné par<br>Ken Sugimori pour le tout premier<br>set de Pokémon.',
+    v: (a, o) => `${pc('chen-base1-88', 110, 250, 400, -4, 3, A(a, o, -4))}${quote(550, 360, 450, 360, '«&nbsp;Défaussez-vous de votre main, puis piochez 7&nbsp;cartes.&nbsp;»', 4, a + .5, o, 38)}` },
+  { k: 'POKÉMON · 9 RÉGIONS', t: 'Un prof par région.', b: '', ty: 1330,
+    v: (a, o) => PROFS.map(([f, reg], i) => { const x = 105 + (i % 3) * 300, y = 200 + Math.floor(i / 3) * 370, r = [-3, 0, 3][i % 3];
+      return `${pc(f, x + 5, y, 220, r, 3 + i, A(a + i * .08, o, r))}${lab(x - 20, y + 332, 270, reg, C, a + .3 + i * .08, o)}`; }).join('') },
+  { k: 'POKÉMON · LA MÊME LEÇON', t: 'Toujours<br>7 cartes.', b: 'Keteleeria, Platane, Magnolia…<br>et Chen lui-même pour les 25 ans&nbsp;:<br>l’effet de la carte de 1999 est resté.',
+    v: (a, o) => `${pc('keteleeria-bw1-101', 60, 330, 250, -8, 3, A(a, o, -8))}${pc('platane-xy1-122', 290, 290, 250, -3, 4, A(a + .12, o, -3))}${pc('magnolia-swsh1-178', 520, 290, 250, 3, 5, A(a + .24, o, 3))}${pc('chen-cel25-23', 760, 330, 250, 8, 6, A(a + .36, o, 8))}
+      ${quote(180, 700, 720, 140, 'Défaussez votre main, piochez 7&nbsp;cartes.', -2, a + .7, o, 38)}` },
+];
+const beat = (e, i) => {
+  const at = T0 + i * STEP, out = i === BEATS.length - 1 ? END - .3 : at + STEP - .3, ty = e.ty || 930;
+  return `${e.v(at, out)}
+  <div class="abs lab" ${A(at, out, 0, 'rise')} style="left:0;top:${ty}px;width:1080px;text-align:center;font-size:28px;letter-spacing:7px;color:${C}">${e.k}</div>
+  <div class="abs h" ${A(at + .2, out, 0, 'rise')} style="left:0;top:${ty + 55}px;width:1080px;text-align:center;font-size:80px;line-height:1.08">${e.t}</div>
+  ${e.b ? `<div class="abs mut" ${A(at + .8, out, 0, 'rise')} style="left:60px;right:60px;top:${ty + 280}px;text-align:center;font-weight:600;font-size:40px;line-height:1.35">${e.b}</div>` : ''}`;
+};
+const END = T0 + BEATS.length * STEP + 1.2;
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[930, 1450, 80, 6], [70, 1470, 80, -8]])}</div>
+  ${reelPath('M-20 1840 C160 1800 300 1890 520 1850 S860 1790 1100 1830')}
+  <div class="abs" ${A(.2, T0 - .3, 0, 'rise')} style="left:70px;top:110px;display:flex;align-items:center;gap:18px">${emblemDisc('magic', 76)}${emblemDisc('pokemon', 76)}<div><div class="lab" style="font-size:26px;letter-spacing:6px;color:${C}">C’EST LA RENTRÉE</div><div class="lab" style="font-size:24px;letter-spacing:5px;color:${VSOFT};margin-top:6px">MAGIC · POKÉMON</div></div></div>
+  ${deco([['crayon', 740, 120, 120, 8]])}
+  ${mc('velomachus-stx-245', 80, 390, 320, -7, 3, A(.4, T0 - .3, -7))}${pc('chen-base1-88', 380, 350, 320, 0, 4, A(.5, T0 - .3, 0))}${mc('ral-sos-97', 680, 390, 320, 7, 5, A(.6, T0 - .3, 7))}
+  <div class="abs h" ${A(.9, T0 - .3, 0, 'rise')} style="left:0;top:1010px;width:1080px;text-align:center;font-size:96px;line-height:1.08">C’est la rentrée,<br><span style="color:${C}">dans les cartes aussi.</span></div>
+  <div class="abs mut" ${A(1.5, T0 - .3, 0, 'rise')} style="left:0;top:1260px;width:1080px;text-align:center;font-weight:600;font-size:40px">De Strixhaven au Professeur Chen.</div>
+  ${BEATS.map(beat).join('')}
+  <div class="abs" ${A(.3, END - .3, 0, 'fade')} style="left:70px;right:70px;top:1600px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.45)">Sources&nbsp;: magic.wizards.com (Strixhaven, Les secrets de Strixhaven), MTG Wiki, catalogue de l’appli BoostZ (dates de sortie), TCGdex (textes des cartes), Poképédia (régions), relevés le 27/12/2026. Images&nbsp;: Scryfall (Magic) et TCGdex (Pokémon), éditions françaises.</div>
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:470px;width:1080px;text-align:center;font-size:88px">Et toi, tu t’inscris<br><span style="color:${C}">où cette année&nbsp;?</span></div>
+  <div class="abs mut" ${A(END + .3, null, 0, 'rise')} style="left:0;top:700px;width:1080px;text-align:center;font-weight:600;font-size:36px">Strixhaven ou chez le Professeur Chen&nbsp;?</div>
+  <div ${A(END + .5, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(900, 110)}</div>`, END + 3.6);
+</script></body></html>

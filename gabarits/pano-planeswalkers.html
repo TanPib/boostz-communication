@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ classeur panoramique Planeswalkers de Lorwyn</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Classeur panoramique" (type 7), wed. 25/08/2027, 18:00 (slug pano-planeswalkers): Magic, the first
+// Planeswalkers, from Jace to Chandra, on a binder's double page. Copied from pano-heros-elementaires.html
+// (12/08/2027): a 3240 x 1350 stage cut into three slides that join when swiped (the spine in the middle of
+// slide 2), then a closing slide.
+// Subject made precise: the five Planeswalkers of Lorwyn, the first cards of the type (« Arpenteur » in
+// French), left page Jace, Ajani, Liliana, right page Garruk, Chandra and an empty sixth pocket (the closing
+// question: « tu mets qui dans la 6e pochette ? »).
+// Facts, read on 27/12/2026 (pages saved in donnees/pages/pw-*):
+// - Scryfall, set:lrw t:planeswalker (pw-scry-lrw-en.json, pw-scry-lrw-fr.json): Lorwyn, released
+//   12/10/2007; Ajani Goldmane n° 1 (FR « Ajani Crinièredor »), Jace Beleren 71, Liliana Vess 121,
+//   Chandra Nalaar 159 (FR « Chandra Nalaàr »), Garruk Wildspeaker 213 (FR « Garruk Languebestion »);
+//   French type line « Arpenteur : … »; starting loyalty 3, 4, 5, 6, 3 (Jace, Ajani, Liliana, Chandra,
+//   Garruk), one colour each; artist « Aleksi Briclot » on all five (also printed on the scans).
+// - The first Planeswalker cards: Wizards of the Coast, Mark Rosewater, « The Lorwyn Five », 31/08/2026
+//   (pw-wotc-lorwyn-five.html): « the five characters who appeared on the very first planeswalker cards
+//   (Ajani, Jace, Liliana, Chandra, and Garruk, known as the Lorwyn Five) », « a brand-new card type ».
+// - StarCityGames, « Lithwalkers: Interview With Magic Artist Aleksi Briclot » (pw-scg-briclot.html):
+//   « French artist Aleksi Briclot »; « in 2007, Wizards of the Coast introduced a brand new card type in
+//   Magic: planeswalkers. The first five … were introduced in Lorwyn, and they were beautifully illustrated
+//   by the man himself ».
+// Scans: Scryfall, English cards (745 x 1040, high resolution). The French scans of Lorwyn on Scryfall are
+// low resolution (« lowres »), so the English ones are shown with the French names written under them.
+// No prices: nothing here ages. None of these cards elsewhere in PLANNING.md within six weeks (Liliana Vess
+// of Lorwyn is in the Magic quiz of 08/02/2027; the Jace of Worldwake of 15/09 is another card).
+window.PUB = '2027-08-25';
+const G = 'magic', GC = GAMES[G][1];
+const IMG = (n) => `assets/pw-lrw-${n}.png`;
+const PW = 410, PH = Math.round(PW * 1040 / 745), GAP = 24, PAD = 30, SP = 40;
+const PAGE_W = 3 * PW + 2 * GAP + 2 * PAD, PAGE_H = PH + 2 * PAD;
+const LX = 1620 - SP / 2 - PAGE_W, RX = 1620 + SP / 2, PY = 292;
+// [file key, French name, colour, starting loyalty]; null = the empty sixth pocket.
+const LEFT = [['jace', 'Jace Beleren', 'bleu', 3], ['ajani', 'Ajani Crinièredor', 'blanc', 4], ['liliana', 'Liliana Vess', 'noir', 5]];
+const RIGHT = [['garruk', 'Garruk Languebestion', 'vert', 3], ['chandra', 'Chandra Nalaàr', 'rouge', 6], null];
+const pocketBox = (px, py) => `<div class="abs" style="left:${px}px;top:${py}px;width:${PW}px;height:${PH}px;border-radius:14px;background:rgba(255,255,255,.07);border:3px solid rgba(255,255,255,.25)"></div>`;
+const filled = (k, px, py) => `${pocketBox(px, py)}<div class="abs" style="left:${px + 4}px;top:${py + 4}px;width:${PW - 8}px;height:${PH - 8}px;border-radius:12px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.5)"><img src="${IMG(k)}" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+  <div class="abs" style="left:${px}px;top:${py}px;width:${PW}px;height:${PH}px;border-radius:14px;background:linear-gradient(135deg,rgba(255,255,255,.2),transparent 38%,transparent 72%,rgba(255,255,255,.1))"></div>`;
+// The empty pocket: a dashed slot waiting for the reader's card.
+const empty = (px, py) => `<div class="abs" style="left:${px}px;top:${py}px;width:${PW}px;height:${PH}px;border-radius:14px;background:rgba(255,255,255,.04);border:5px dashed rgba(192,161,131,.75);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px">
+  <div class="h" style="font-size:190px;line-height:1;color:${GC}">?</div><div class="ui" style="font-size:30px;line-height:1.25;text-align:center;color:rgba(245,242,251,.85)">La 6<sup>e</sup>&nbsp;pochette<br>est pour toi.</div></div>`;
+const page = (x, list, tint) => `<div class="abs" style="left:${x}px;top:${PY}px;width:${PAGE_W}px;height:${PAGE_H}px;border-radius:26px;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(29,23,48,.94) 45%,${tint});border:6px solid ${INK};box-shadow:16px 16px 0 ${SHADOW};z-index:2">
+  ${list.map((it, i) => { const px = PAD - 6 + i * (PW + GAP), py = PAD - 6; return it ? filled(it[0], px, py) : empty(px, py); }).join('')}</div>`;
+const rings = [0, 1].map((k) => `<div class="abs" style="left:${1620 - 46}px;top:${PY + 160 + k * 280}px;width:92px;height:44px;border-radius:22px;border:9px solid ${INK};background:transparent;box-shadow:6px 6px 0 ${SHADOW};z-index:3"></div>`).join('');
+// The names under each page, in the pockets' order (« · » between them, the colour in the game's colour).
+const roll = (list) => list.filter(Boolean).map(([, name, col]) => `${name.replace(/ /g, '&nbsp;')} <span style="color:${GC}">${col}</span>`).join(' · ');
+const STAGE = `<div class="abs" style="left:0;top:0;width:3240px;height:1350px;background:linear-gradient(90deg,#10131F 0%,#131020 40%,#131020 60%,#1A1210 100%)"></div>
+  <div class="abs" style="left:-300px;top:220px;width:1700px;height:1000px;background:radial-gradient(ellipse at 50% 50%,rgba(90,140,230,.13),rgba(90,140,230,0) 62%)"></div>
+  <div class="abs" style="left:1840px;top:220px;width:1700px;height:1000px;background:radial-gradient(ellipse at 50% 50%,rgba(240,112,80,.13),rgba(240,112,80,0) 62%)"></div>
+  <div class="abs lab" style="left:70px;top:66px;font-size:24px;letter-spacing:6px;color:${VSOFT}">CLASSEUR PANORAMIQUE</div>
+  <div class="abs h" style="left:70px;top:124px;font-size:100px;line-height:1">Les cinq</div>
+  <div class="abs lab" style="left:1080px;top:84px;width:1080px;text-align:center;font-size:24px;letter-spacing:6px;color:${GC}">DE JACE À CHANDRA</div>
+  <div class="abs h" style="left:1080px;top:132px;width:1080px;text-align:center;font-size:88px;line-height:1;color:${GC}">premiers Planeswalkers</div>
+  <div class="abs h" style="right:70px;top:124px;font-size:100px;line-height:1">de Magic.</div>
+  <div class="abs" style="left:2180px;top:46px;width:990px;display:flex;justify-content:flex-end;align-items:center;gap:20px"><div style="text-align:right"><div class="lab" style="font-size:21px;letter-spacing:5px;color:${GC}">${GAMES[G][0]}</div><div style="font-weight:600;font-size:24px;color:rgba(245,242,251,.75);margin-top:2px">Lorwyn, 2007</div></div>${emblemDisc(G, 76)}</div>
+  ${st(70, 1030, 940, 170, `<div style="display:flex;align-items:center;gap:34px;height:100%;padding:0 40px;color:${DARK}"><div class="h" style="font-size:50px;line-height:1.02;flex:none">12/10<br>2007</div>
+    <div class="ui" style="font-size:29px;line-height:1.35">Lorwyn invente un nouveau type de carte&nbsp;: l’<b>Arpenteur</b> (Planeswalker en VO), avec ses points de loyauté.</div></div>`, { fill: GC, r: -1, z: 4 })}
+  ${st(2230, 1030, 940, 170, `<div style="display:flex;align-items:center;gap:34px;height:100%;padding:0 40px;color:${DARK}"><div class="h" style="font-size:50px;line-height:1.02;flex:none">Un seul<br>pinceau</div>
+    <div class="ui" style="font-size:29px;line-height:1.35">Les cinq sont signés du même artiste&nbsp;: le&nbsp;Français <b>Aleksi&nbsp;Briclot</b>.</div></div>`, { fill: GC, r: 1, z: 4 })}
+  ${page(LX, LEFT, 'rgba(90,140,230,.12)')}${page(RX, RIGHT, 'rgba(240,112,80,.12)')}${rings}
+  <div class="abs ui" style="left:${LX}px;width:${PAGE_W}px;top:${PY + PAGE_H + 22}px;font-size:30px;line-height:1.4;text-align:center">${roll(LEFT)}</div>
+  <div class="abs ui" style="left:${RX}px;width:${PAGE_W}px;top:${PY + PAGE_H + 22}px;font-size:30px;line-height:1.4;text-align:center">${roll(RIGHT)}</div>`;
+const slide = (k) => `<div class="abs" style="left:${-k * 1080}px;top:0;width:3240px;height:1350px">${STAGE}</div>
+  ${k === 0 ? `<div class="abs" style="left:70px;top:1262px;z-index:6">${wordmark(46)}</div>${location.hash === '#tiktok' ? '' : '<div class="abs ui mut" style="right:70px;top:1268px;font-size:30px;z-index:6">Swipe →</div>'}` : ''}
+  ${k === 1 ? `<div class="abs ui mut" style="left:0;width:1080px;text-align:center;top:1268px;font-size:28px;z-index:6">Une couleur chacun, les cinq couleurs de Magic</div>` : ''}
+  ${k === 2 ? src('Cartes&nbsp;: Lorwyn (sortie le 12/10/2007), n°&nbsp;71, 1, 121, 213 et 159, illustrations d’Aleksi Briclot, d’après Scryfall&nbsp;; les premiers Planeswalkers&nbsp;: Wizards of the Coast, «&nbsp;The Lorwyn Five&nbsp;», 31/08/2026. Scans&nbsp;: Scryfall, cartes anglaises, noms français. Magic: The Gathering&nbsp;: ©&nbsp;Wizards of the Coast.') : ''}`;
+carousel([
+  ['1-couverture', slide(0)],
+  ['2-double-page', slide(1)],
+  ['3-chandra', slide(2)],
+  ['4-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(3, 1200, .6)}${head('CLASSEUR PANORAMIQUE', G, 'Lorwyn')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:88px">Dans la 6<sup style="font-size:.5em">e</sup> pochette,<br><span style="color:${GC}">tu mets qui&nbsp;?</span></div>
+    <div class="abs mut" style="left:0;top:445px;width:1080px;text-align:center;font-weight:600;font-size:36px">Ton Planeswalker préféré, en commentaire.</div>
+    ${back(G, 330, 520, 180, -8, 2)}${back(G, 560, 520, 180, 7, 2)}
+    ${closing(820)}`],
+]);
+</script></body></html>

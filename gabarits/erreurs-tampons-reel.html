@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ erreurs les tampons ratés</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// Erreurs d'impression (type 20), tue. 31/08/2027, 10:00, slug erreurs-tampons, copied from
+// erreurs-holo-bleed-reel.html (21/08/2027): the error at frame 0 (stamped ERREUR, ringed), then one scene per
+// error, the CGC slab next to zooms on the stamp. Planned subject: « les tampons ratés : des 1re édition
+// décalés, absents ou doublés ». No doubled 1st Edition stamp on a Pokémon card was found with a grader's photo
+// (CGC's « Double Stamped » example is a Magic card, The Celestus): the Reel shows the four stamp errors CGC
+// documents with its own photos on Pokémon cards. None repeats the posts of 15/01 (Jungle without symbol), 16/06
+// (Pikachu red cheeks), 09/07 (no rarity symbol), 31/07 (missing ink) or 21/08 (holo bleed).
+// Facts read on 27/12/2026, CGC Cards articles saved in donnees/pages/ (paraphrased on screen):
+// - « Ghost » stamp Pikachu (Base Set 1st Edition 58/102): CGC, « Counterfeit Card Alert: 'Ghost' Stamp Error
+//   Pikachu », 07/06/2022 (etp-cgc-ghost-pikachu.html): found in some gold-strip sealed ZAP! theme decks; only
+//   the outlines of the letters in EDITION are visible, the « 1 » and the « D » are missing; according to former
+//   WotC lead typesetter Christopher Nitz, the outline is a « trap » that was accidentally put on the regular
+//   CMYK plates of the Pikachu, so even without the separate 1st Edition plate the card shows this partial stamp;
+//   « a "Ghost" Stamp Error graded CGC 8 sold for $900 on eBay in May 2022, whereas a non-error example in the
+//   same grade is currently only worth around $25 » (900 / 25 = 36: « 36 fois », no conversion to euros: no day
+//   is given for the sale, and the ratio does not depend on the currency). Also CGC, « Favorite Pokémon Base Set
+//   Variants », 01/10/2020 (etp-cgc-variants.html): Zap! theme deck « specifically those with a gold opening
+//   strip ». Photos: the CGC 8 slab of the 2020 article (500 x 825), CGC's close-up of a genuine ghost stamp and
+//   of a normal stamp of the same era (2022 article).
+// - Gray stamp: CGC, « Altered Card Alert: Gray Stamp Zapdos », 18/08/2022 (etp-cgc-gray-zapdos.html): « lighter
+//   or gray instead of jet black », « occurs when the plate responsible for the First Edition symbol has
+//   insufficient ink »; the genuine 1st Edition Machamp photo of the same article as the normal black stamp.
+//   CGC 2020 variants article: « CGC will recognize these on a case-by-case basis ». The CGC Cards Registry
+//   feature of 07/02/2024 (etp-cgc-gray-registry.html): shades « from slightly gray to barely visible », and its
+//   Base Set Machamp CGC 9, label « Holo - Gray Stamp » (the photo shown). Its Gyarados CGC 9.5 was left out: the
+//   Base Set Gyarados (Léviator 6/102) is in the 27/07/2027 Reel, five weeks earlier.
+// - Inverted / misaligned stamp: CGC Cards Error Guide (cgccards.com/news/article/9851, dp-cgc-error-guide.html):
+//   two Prerelease Clefable, one « Inverted Stamp », one « Misaligned Stamp »; the foil text stamp; the sheet
+//   fed into the foil embossing machine upside down or misaligned; « these errors … often command a large
+//   premium ». Slab labels read on CGC's photos: Jungle - Unlimited - 1/64, Inverted Stamp, CGC 6.5 ERROR, and
+//   Misaligned Stamp, CGC 4.5 ERROR; back label « League Prerelease Promo ».
+// French names: Pikachu (Set de base 58/102), Mackogneur (Machamp, 8/102),
+// Mélodelfe (Clefable, Jungle 1/64). CGC serves its photos at 330 px wide (500 px for the 2020 ones): shown at
+// most 470 px wide, the zooms are soft and the note says so.
+// Music: Mixkit n° 27 (see MUSIQUES.md).
+window.PUB = '2027-08-31';
+const C = GAMES.pokemon[1];
+const T0 = 4.2, STEP = 6.2;
+const RED = '#F2545B', GREEN = '#5FD3A3';
+const IMG = {
+  ghost: ['assets/etp-cgc-ghost-v1.jpg', 500, 825], ghostCu: ['assets/etp-cgc-ghost-cu.jpg', 352, 349], norm3d: ['assets/etp-cgc-stamp-3d.jpg', 400, 305],
+  machG: ['assets/etp-cgc-machamp-gray.jpg', 330, 558], mach: ['assets/etp-cgc-machamp-normal.jpg', 330, 458],
+  inv: ['assets/etp-cgc-clefable-inv-fr.jpg', 330, 558], off: ['assets/etp-cgc-clefable-off-fr.jpg', 330, 558],
+};
+const ringMark = (cx, cy, rx, ry, color, attrs = '') => `<svg ${attrs} class="abs" width="${2 * rx + 60}" height="${2 * ry + 60}" style="left:${cx - rx - 30}px;top:${cy - ry - 30}px;overflow:visible;z-index:7;filter:drop-shadow(5px 5px 0 ${SHADOW})">${[[INK, 13], [color, 7]].map(([c, w]) => `<ellipse cx="${rx + 30}" cy="${ry + 30}" rx="${rx}" ry="${ry}" fill="none" stroke="${c}" stroke-width="${w}"/>`).join('')}</svg>`;
+// A photo (slab or close-up), unrotated, w px wide, optionally cropped to [x0, y0, x1, y1] (fractions).
+const photo2 = ([img, W, H], x, y, w, attrs = '', crop = [0, 0, 1, 1], border = INK) => {
+  const [x0, y0, x1, y1] = crop, iw = w / (x1 - x0), ih = iw * H / W, h = Math.round((y1 - y0) * ih);
+  return `<div ${attrs} class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;overflow:hidden;border:7px solid ${border};border-radius:22px;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box">
+    <img src="${img}" style="position:absolute;max-width:none;width:${iw}px;height:${ih}px;left:${-x0 * iw}px;top:${-y0 * ih}px"></div>`;
+};
+const hOf = ([, W, H], w, crop = [0, 0, 1, 1]) => Math.round((crop[3] - crop[1]) * (w / (crop[2] - crop[0])) * H / W);
+const ringOn = (x, y, w, h, fx, fy, frx, fry, color, attrs) => ringMark(x + 7 + fx * w, y + 7 + fy * h, frx * w, fry * h, color, attrs);
+const lbl = (x, y, w, text, color, attrs) => `<div class="abs ui" ${attrs} style="left:${x}px;top:${y}px;width:${w}px;text-align:center;font-size:28px;color:${color}">${text}</div>`;
+// The opening (also the hook, accroche.html#erreurstampons): the ghost stamp Pikachu, its half stamp ringed.
+const OPW = 440, OPH = hOf(IMG.ghost, OPW);
+const opening = (a) => `${photo2(IMG.ghost, 90, 600, OPW, a(0, 'stick'))}
+  ${ringOn(90, 600, OPW, OPH, .2, .625, .15, .05, RED, a(1.1, 'fade'))}
+  ${st(570, 640, 400, 126, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:80px;letter-spacing:6px;color:${INK}">ERREUR</div>`, { fill: RED, r: -6, z: 8, attrs: a(.9, 'stick', -6) })}
+  <div class="abs ui" ${a(1.3, 'rise')} style="left:592px;top:830px;width:430px;font-size:40px;line-height:1.25;color:${INK}">Le tampon «&nbsp;1re&nbsp;édition&nbsp;»…</div>
+  <div class="abs ui" ${a(1.6, 'rise')} style="left:592px;top:960px;width:430px;font-size:44px;line-height:1.2;color:${C}">…à moitié imprimé&nbsp;!</div>
+  ${photo2(IMG.ghostCu, 640, 1110, 300, a(1.9, 'rise'), [.05, .3, .75, .85], RED)}`;
+// Scene 1: the ghost stamp Pikachu, the slab and two close-ups (ghost, normal).
+const S = [];
+S.push((a) => { const w = 470, h = hOf(IMG.ghost, w), Y = 190;
+  return `${photo2(IMG.ghost, 70, Y, w, a(0, 'rise'))}${ringOn(70, Y, w, h, .2, .625, .15, .05, RED, a(.9, 'fade'))}
+  ${photo2(IMG.ghostCu, 610, Y, 380, a(.4, 'rise'), [0, .1, 1, .9], RED)}${lbl(600, Y + hOf(IMG.ghostCu, 380, [0, .1, 1, .9]) + 30, 410, 'Le tampon fantôme', RED, a(.6, 'rise'))}
+  ${photo2(IMG.norm3d, 610, Y + 400, 380, a(.6, 'rise'), [.1, 0, .9, 1], GREEN)}${lbl(600, Y + 400 + hOf(IMG.norm3d, 380, [.1, 0, .9, 1]) + 30, 410, 'Un tampon normal', GREEN, a(.8, 'rise'))}
+  <div class="abs" ${a(.4, 'rise')} style="left:70px;right:70px;top:${Y + h + 60}px;z-index:5">
+    <div class="h" style="font-size:64px">Le tampon fantôme.</div>
+    <div class="mut" style="font-weight:600;font-size:34px;line-height:1.3;margin-top:14px">Seuls les contours de «&nbsp;EDITION&nbsp;» sont imprimés&nbsp;: ni le «&nbsp;1&nbsp;», ni le «&nbsp;D&nbsp;». On le trouve dans certains decks Zap! à bande dorée.</div>
+    <div class="ui" style="font-size:31px;line-height:1.35;margin-top:16px;color:${C}">Environ 36 fois le prix d’une carte normale en CGC 8.</div></div>
+  <div class="abs" ${a(1.4, 'fade')} style="left:50px;right:50px;top:1570px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.5)">Pikachu, Set de base 1re édition (1999) 58/102, carte anglaise, CGC 8 «&nbsp;Ghost Stamp Error&nbsp;». Vendue 900&nbsp;$ sur eBay en mai 2022, contre environ 25&nbsp;$ sans l’erreur, selon CGC (07/06/2022). Photos CGC Cards.</div>`; });
+// Scene 2: the gray stamp, the gray-stamp Machamp slab, a zoom on its stamp and on the black one of another Machamp.
+S.push((a) => { const w = 470, h = hOf(IMG.machG, w), Y = 190, cg = [.07, .585, .35, .705], cm = [0, .5, .26, .62];
+  const hg = hOf(IMG.machG, 380, cg), hm = hOf(IMG.mach, 380, cm);
+  return `${photo2(IMG.machG, 70, Y, w, a(0, 'rise'))}${ringOn(70, Y, w, h, .2, .645, .09, .045, RED, a(.9, 'fade'))}
+  ${photo2(IMG.machG, 610, Y, 380, a(.4, 'rise'), cg, RED)}${lbl(600, Y + hg + 30, 410, 'Gris', RED, a(.6, 'rise'))}
+  ${photo2(IMG.mach, 610, Y + hg + 110, 380, a(.6, 'rise'), cm, GREEN)}${lbl(600, Y + hg + 110 + hm + 30, 410, 'Noir, normal', GREEN, a(.8, 'rise'))}
+  <div class="abs" ${a(.4, 'rise')} style="left:70px;right:70px;top:${Y + h + 60}px;z-index:5">
+    <div class="h" style="font-size:64px">Le tampon gris.</div>
+    <div class="mut" style="font-weight:600;font-size:34px;line-height:1.3;margin-top:14px">La plaque du tampon a manqué d’encre&nbsp;: il sort gris, parfois presque invisible, au lieu de noir. CGC le reconnaît au cas par cas.</div></div>
+  <div class="abs" ${a(1.4, 'fade')} style="left:50px;right:50px;top:1570px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.5)">Mackogneur (Machamp), Set de base 1re édition (1999) 8/102, carte anglaise, CGC 9 «&nbsp;Gray Stamp&nbsp;». Tampon noir&nbsp;: un autre Mackogneur 1re édition. Photos CGC Cards (2022 et 2024).</div>`; });
+// Scene 3: the Prerelease stamp of Jungle's Clefable, upside down on one, out of place on the other.
+S.push((a) => { const w = 430, h = hOf(IMG.inv, w), Y = 190;
+  return `${photo2(IMG.inv, 70, Y, w, a(0, 'rise'))}${ringOn(70, Y, w, h, .32, .625, .21, .035, RED, a(.9, 'fade'))}${lbl(70, Y + h + 34, w + 14, 'À l’envers', RED, a(.6, 'rise'))}
+  ${photo2(IMG.off, 566, Y, w, a(.3, 'rise'))}${ringOn(566, Y, w, h, .65, .625, .21, .035, RED, a(1.1, 'fade'))}${lbl(566, Y + h + 34, w + 14, 'Décalé', RED, a(.8, 'rise'))}
+  <div class="abs" ${a(.4, 'rise')} style="left:70px;right:70px;top:${Y + h + 110}px;z-index:5">
+    <div class="h" style="font-size:64px">À l’envers, ou décalé.</div>
+    <div class="mut" style="font-weight:600;font-size:34px;line-height:1.3;margin-top:14px">Le mot PRERELEASE est posé à part, par une machine qui l’imprime en métallisé. Si la feuille y entre à l’envers ou de travers, le tampon tombe au mauvais endroit.</div></div>
+  ${photo2(IMG.inv, 70, Y + h + 400, 430, a(1.1, 'rise'), [.12, .585, .56, .665], RED)}${photo2(IMG.off, 566, Y + h + 400, 430, a(1.3, 'rise'), [.42, .585, .86, .665], RED)}
+  <div class="abs" ${a(1.4, 'fade')} style="left:50px;right:50px;top:1570px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.5)">Mélodelfe (Clefable), Jungle (1999) 1/64, promo d’avant-première, cartes anglaises, CGC 6.5 «&nbsp;Inverted Stamp&nbsp;» et CGC 4.5 «&nbsp;Misaligned Stamp&nbsp;». Photos CGC Cards (guide des erreurs).</div>`; });
+const scene = (f, i) => { const at0 = T0 + i * STEP, out = at0 + STEP - .3; return f((d, kind, r = 0) => A(at0 + d, out, r, kind)); };
+const END = T0 + S.length * STEP;
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[930, 1700, 70, 6], [50, 1700, 60, -8]])}</div>
+  ${reelPath('M-20 1840 C160 1790 300 1900 520 1850 S860 1770 1100 1830')}
+  <div class="abs lab" ${A(-1, T0 - .3, 0, 'rise')} style="left:0;top:290px;width:1080px;text-align:center;font-size:28px;letter-spacing:8px;color:${C}">ERREUR D’IMPRESSION · POKÉMON</div>
+  <div class="abs h" ${A(-1, T0 - .3, 0, 'rise')} style="left:50px;right:50px;top:350px;text-align:center;font-size:88px;line-height:1.08">Les tampons<br><span style="color:${C}">ratés&nbsp;!</span></div>
+  ${opening((d, kind, r = 0) => A(d * .3, T0 - .3, r, kind))}
+  <div class="abs" ${A(.8, T0 - .3, 0, 'rise')} style="left:70px;right:70px;top:1470px;text-align:center">
+    <div class="h" style="font-size:52px">Fantôme, gris, à l’envers, décalé&nbsp;:</div>
+    <div class="h" style="font-size:52px;color:${C};margin-top:6px">4 tampons certifiés par CGC.</div></div>
+  ${S.map(scene).join('')}
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:430px;width:1080px;text-align:center;font-size:84px">Un tampon raté,<br><span style="color:${C}">une carte à part.</span></div>
+  <div class="abs mut" ${A(END + .4, null, 0, 'rise')} style="left:90px;right:90px;top:660px;text-align:center;font-weight:600;font-size:34px;line-height:1.3">Vérifie tes 1re édition&nbsp;!<br>Tu en as déjà vu une&nbsp;? Dis-le en commentaire.</div>
+  <div ${A(END + .8, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(900, 110)}</div>`, END + 3.8);
+</script></body></html>

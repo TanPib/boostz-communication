@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ zoom John Avon</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Zoom sur un artiste" (type 23), Magic, sat. 28/08/2027 (10:00, slug artiste-john-avon): John Avon, the
+// landscape painter of Magic's lands. Copied from artiste-alex-horley.html (15/08/2027, the latest episode).
+// Facts, read on 27/12/2026 (pages saved in donnees/pages/avon-*):
+// - StarCityGames, Lauren Lee, « Who Is John Avon? (An Interview) », 25/07/2012 (avon-sgc.html): « When I first
+//   started working for Magic I had never heard of the game and only did the work because … I wanted a break
+//   from book covers », « over a decade of book jacket art »; the Unhinged lands « were originally painted about
+//   7 inches high »; « My favorite has always been the Forest because the small yellow tree represents that
+//   intimate moment when we connect with something magical »; « Mountains in Magic necessitate them to be red,
+//   and yet of course Mountains are very rarely red, so I confess to enjoying, year after year, creating red
+//   Mountains »; Angelic Wall: « My father passed away right in the middle of painting the artwork ».
+// - Born on 21/11/1961 in Cardiff, Wales, a degree in graphic design: Cardsrealm, « Everything About John Avon:
+//   Works, History and Career » (avon-cardsrealm.html; Wikipedia, which also says born in Cardiff in 1961,
+//   answered 429 to the workflow and could not be saved). Where he studied differs between the two sources
+//   (Cardiff for Cardsrealm, Brighton for Wikipedia), so the slide names no school.
+// - Scryfall (avon-scry-art.json, avon-scry-eur.json), a:"John Avon": 343 different artworks on 27/12/2026;
+//   his earliest cards are Grasslands and Mountain of Mirage, 08/10/1996; Unhinged (19/11/2004) basic lands
+//   n° 137 Island, 139 Mountain, 140 Forest (full art); Angelic Wall, Odyssey n° 3 (2001).
+// - French names: the app's catalogue (CatalogCard, Magic, Scryfall data): Herbages, Montagne, Mur angélique,
+//   Ruines dévastées, Urborg, tombe de Yaugzebul, Opalescence, Armaguedon. Unhinged was printed in English only.
+// - Prices: the app's CardPrice rows (game magic), read on 27/12/2026: language '' = Cardmarket via Scryfall,
+//   all languages; 'en' = TCGplayer via Scryfall, English, in euros. Ruines dévastées (Weatherlight 166) 41.53 €
+//   / 61.64 €, Urborg (Planar Chaos 165) 34.53 / 54.09, Opalescence (Urza's Destiny 13) 28.96 / 33.27,
+//   Armaguedon (Portal 5) 28.52 / 34.13: his four highest among the cards the app quotes (the Un-sets are not
+//   in the app's catalogue). To check again on 27/08/2027 (rafraichir).
+// Portrait: none. Wikimedia Commons could not be searched (HTTP 429 to the workflow) and no freely licensed
+// photo of him was found, so none is shown.
+// Scans: Scryfall, English cards (745 x 1040, high resolution; the French scans of these old sets are low
+// resolution), French names under them.
+window.PUB = '2027-08-28';
+const G = 'magic', GC = GAMES[G][1], SUB = 'Zoom sur un artiste';
+const IMG = {
+  foret: 'assets/avon-unh-foret.png', ile: 'assets/avon-unh-ile.png', montUnh: 'assets/avon-unh-montagne.png',
+  montMir: 'assets/avon-mir-montagne.png', herbages: 'assets/avon-mir-grasslands.png', mur: 'assets/avon-ody-mur.png',
+  ruines: 'assets/avon-wth-ruines.png', urborg: 'assets/avon-plc-urborg.png', opal: 'assets/avon-uds-opalescence.png',
+  arma: 'assets/avon-por-armageddon.png',
+};
+const CRED = 'Scans&nbsp;: Scryfall, cartes anglaises, noms français. Magic: The Gathering&nbsp;: ©&nbsp;Wizards of the Coast.';
+const SGC = 'StarCityGames, «&nbsp;Who Is John Avon? (An Interview)&nbsp;», 25/07/2012';
+const MR = 1.396;
+const mcard = (img, x, y, w, r, z) => card(img, x, y, w, r, z, { h: Math.round(w * MR) });
+const lbl = (x, w, y, t) => `<div class="abs mut" style="left:${x}px;width:${w}px;top:${y}px;font-weight:600;font-size:24px;text-align:center;line-height:1.25">${t}</div>`;
+// One row of the price slide: the card, its name and set, then its two prices.
+const row = (y, img, name, set, v, vEn) => `${mcard(img, 90, y, 140, -3, 3)}
+  <div class="abs" style="left:280px;top:${y + 4}px;width:730px">
+    <div class="ui" style="font-size:36px;white-space:nowrap">${name}</div><div class="mut" style="font-weight:600;font-size:24px;margin-top:2px;white-space:nowrap">${set}</div>
+    <div style="display:flex;align-items:center;gap:22px;margin-top:10px"><span class="h" style="font-size:46px;color:${GC};min-width:210px;white-space:nowrap">${eur(v)}</span><div style="white-space:nowrap"><div class="ui" style="font-size:24px;line-height:1.15">toutes langues, Cardmarket</div><div class="mut" style="font-size:20px;font-weight:600;line-height:1.2">en anglais chez TCGplayer&nbsp;: ${eur(vEn)}</div></div></div></div>`;
+carousel([
+  ['1-couverture', `${ghosts([[80, 1010, 70, -6], [930, 1010, 70, 8]])}${track(0, 1180, .4)}${head('ZOOM SUR UN ARTISTE', G, 'John Avon')}
+    ${mcard(IMG.urborg, 100, 230, 290, -9, 2)}${mcard(IMG.montMir, 690, 230, 290, 9, 2)}${mcard(IMG.foret, 380, 190, 320, 0, 3)}
+    <div class="abs h" style="left:0;top:700px;width:1080px;text-align:center;font-size:76px;white-space:nowrap">John Avon,<br><span style="color:${GC}">le paysagiste de Magic.</span></div>
+    <div class="abs mut" style="left:0;top:920px;width:1080px;text-align:center;font-weight:600;font-size:34px">Plus de 340 illustrations, et surtout des terrains.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    ${location.hash === '#tiktok' ? '' : '<div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>'}`],
+  ['2-qui', `${track(1, 1212, .08)}${head('QUI EST-CE ?', G, SUB)}
+    <div class="abs h" style="left:70px;top:186px;font-size:76px">Un Gallois<br><span style="color:${GC}">et ses paysages.</span></div>
+    <div class="abs ui" style="left:70px;width:560px;top:400px;font-size:31px;line-height:1.4">Né à Cardiff en 1961, il étudie le graphisme, puis peint des couvertures de livres pendant plus de dix ans. En 1996, ses premières cartes Magic sortent dans Mirage&nbsp;: Herbages et Montagne.</div>
+    ${mcard(IMG.herbages, 680, 400, 300, 4, 3)}${lbl(660, 340, 836, 'Herbages<br>Mirage, 1996')}
+    ${st(70, 948, 940, 210, `<div style="padding:30px 46px;color:${DARK}"><div class="lab" style="font-size:22px;letter-spacing:3px">LE SAVAIS-TU ?</div><div class="ui" style="font-size:31px;line-height:1.35;margin-top:12px">«&nbsp;Quand j’ai commencé à travailler pour Magic, je n’avais jamais entendu parler du jeu.&nbsp;» Il voulait juste faire une pause dans les couvertures de livres.</div></div>`, { fill: GC, r: -1.5, z: 3 })}
+    ${src(`Sources&nbsp;: ${SGC}&nbsp;; Cardsrealm, «&nbsp;Everything About John Avon&nbsp;»&nbsp;; Scryfall (Mirage, sortie le 08/10/1996), lus le 27/12/2026. ${CRED}`)}`],
+  ['3-unhinged', `${track(2, 1205, .15)}${head('SES TERRAINS', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:84px">18&nbsp;cm de haut,<br><span style="color:${GC}">toute la carte.</span></div>
+    <div class="abs ui" style="left:70px;right:70px;top:395px;font-size:31px;line-height:1.38">En 2004, Unhinged imprime ses terrains de base en illustration pleine carte. Peints à environ 18&nbsp;cm de haut. Son préféré&nbsp;: la Forêt, pour son petit arbre jaune.</div>
+    ${mcard(IMG.ile, 80, 610, 290, -4, 3)}${mcard(IMG.foret, 395, 590, 290, 0, 4)}${mcard(IMG.montUnh, 710, 610, 290, 4, 3)}
+    ${lbl(60, 320, 1030, 'Île<br>n°&nbsp;137')}${lbl(380, 320, 1030, 'Forêt<br>n°&nbsp;140')}${lbl(700, 320, 1030, 'Montagne<br>n°&nbsp;139')}
+    ${src(`Unhinged (sortie le 19/11/2004, en anglais uniquement), d’après Scryfall. «&nbsp;Environ 7 pouces de haut&nbsp;», la Forêt préférée&nbsp;: ${SGC}. ${CRED}`)}`],
+  ['4-rouge', `${track(3, 1205, .15)}${head('LA MONTAGNE ROUGE', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:84px">Une montagne,<br><span style="color:${GC}">c’est rouge&nbsp;?</span></div>
+    ${mcard(IMG.montMir, 90, 410, 380, -4, 3)}${mcard(IMG.montUnh, 610, 410, 380, 4, 3)}
+    ${lbl(70, 420, 960, 'Montagne<br>Mirage, 1996')}${lbl(590, 420, 960, 'Montagne<br>Unhinged, 2004')}
+    <div class="abs ui" style="left:70px;right:70px;top:1050px;font-size:30px;line-height:1.35;text-align:center">«&nbsp;Magic veut des Montagnes rouges, alors qu’une montagne<br>l’est rarement.&nbsp;» Il dit adorer les peindre, année après année.</div>
+    ${src(`Source&nbsp;: ${SGC}, traduit de l’anglais. ${CRED}`)}`],
+  ['5-mur', `${track(4, 1205, .15)}${head('UNE HISTOIRE', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:84px">La carte<br><span style="color:${GC}">de son père.</span></div>
+    ${mcard(IMG.mur, 90, 410, 400, -3, 3)}
+    <div class="abs ui" style="left:540px;top:420px;width:470px;font-size:31px;line-height:1.4">Il peignait Mur angélique quand son père est mort. Il l’a terminé chez ses parents. Au fond, l’ange et deux silhouettes, comme un père et son fils.</div>
+    ${lbl(70, 440, 990, 'Mur angélique<br>Odyssey, 2001')}
+    ${src(`Source&nbsp;: ${SGC}. Carte&nbsp;: Odyssey n°&nbsp;3, d’après Scryfall. ${CRED}`)}`],
+  ['6-cote', `${track(5, 1215, .1)}${head('LEUR COTE', G, SUB)}
+    <div class="abs h" style="left:70px;top:160px;font-size:76px">Ses cartes,<br><span style="color:${GC}">à quel prix&nbsp;?</span></div>
+    ${row(360, IMG.ruines, 'Ruines dévastées', 'Weatherlight, 1997', 41.53, 61.64)}
+    ${row(565, IMG.urborg, 'Urborg, tombe de Yaugzebul', 'Planar Chaos, 2007', 34.53, 54.09)}
+    ${row(770, IMG.opal, 'Opalescence', 'Urza’s Destiny, 1999', 28.96, 33.27)}
+    ${row(975, IMG.arma, 'Armaguedon', 'Portal, 1997', 28.52, 34.13)}
+    ${src('Cotes de l’appli BoostZ des 26 et 27/12/2026, via Scryfall&nbsp;: Cardmarket toutes langues&nbsp;; TCGplayer en anglais, dollars convertis au taux BCE du 24/12. Ses quatre mieux cotées dans BoostZ. ' + CRED)}`],
+  ['7-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(6, 1200, .6)}${head('SUR BOOSTZ', G, SUB)}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:96px">Tu as un terrain<br><span style="color:${GC}">de John Avon&nbsp;?</span></div>
+    ${back(G, 330, 470, 180, -8, 2)}${back(G, 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>

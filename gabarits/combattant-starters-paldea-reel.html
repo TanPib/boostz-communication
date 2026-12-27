@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ choisis ton starter de Paldea</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Choisis ton combattant", Pokémon edition (sun. 29/08/2027, 10:00, slug combattant-starters-paldea): which
+// Paldea starter, Poussacha, Chochodile or Coiffeton? Copied from combattant-starters-reel.html (21/02/2027,
+// the Kanto starters: the same subject, three fighters and their two evolutions); the latest Pokémon episode,
+// combattant-illustrateurs-reel.html (27/07), gave this one its closing beat on the three together.
+// One coherent printing: the French cards of the Écarlate et Violet base set (SV01, 198 cards), the three
+// starters (013, 036, 052) and their evolutions (014-015, 037-038, 053-054), TCGdex's French scans
+// (600 x 825), Image workflow on 27/12/2026.
+// Card data read in TCGdex's French API on 27/12/2026 (donnees/pages/csp-tcgdex-sv01-*.json):
+// 013 Poussacha, Plante, 70 PV, Griffe (10), Feuillage (20), illus. Saya Tsuruta;
+// 036 Chochodile, Feu, 80 PV, Ronge (10), Fournaise (50), illus. Akira Komayama;
+// 052 Coiffeton, Eau, 70 PV, Écras'Face (10), Koud'Pied (20), illus. Mizue;
+// 014 Matourgeon / 015 Miascarade (160 PV), 037 Crocogril / 038 Flâmigator (180 PV),
+// 053 Canarbello / 054 Palmaval (170 PV): « evolveFrom » and « hp » of each card.
+// None of these nine cards in another post from 18/07 to 10/10/2027 (grep of PLANNING.md and the captions,
+// 27/12/2026; the 26/08 « Mythe ou réalité » is about Japanese cards, no starter named).
+// No price: the type shows no cote.
+// Music: Mixkit n° 737 (see MUSIQUES.md).
+window.PUB = '2027-08-29';
+const C = GAMES.pokemon[1];
+const IMGP = (n) => `assets/csp-sv01-${n}-fr.png`;
+// [number, name, type, type colour, PV, two attacks, [evo1 number, name], [evo2 number, name, PV]]
+const FIGHTERS = [
+  ['013', 'Poussacha', 'Plante', '#3DBE6C', 70, 'Griffe&nbsp;: 10&nbsp;dégâts<br>Feuillage&nbsp;: 20&nbsp;dégâts', ['014', 'Matourgeon'], ['015', 'Miascarade', 160]],
+  ['036', 'Chochodile', 'Feu', '#E8485E', 80, 'Ronge&nbsp;: 10&nbsp;dégâts<br>Fournaise&nbsp;: 50&nbsp;dégâts', ['037', 'Crocogril'], ['038', 'Flâmigator', 180]],
+  ['052', 'Coiffeton', 'Eau', '#3AA9FF', 70, 'Écras’Face&nbsp;: 10&nbsp;dégâts<br>Koud’Pied&nbsp;: 20&nbsp;dégâts', ['053', 'Canarbello'], ['054', 'Palmaval', 170]],
+];
+const S0 = 1.4, D = 3.8, ALL = S0 + FIGHTERS.length * D + .1, ASK = ALL + 3.6, OUT = ASK + 3.4;
+const RW = 250, RH = 344, RY = 1150, RX = (i) => 90 + i * 320;
+const pcard = (n, x, y, w, r, z, attrs) => card(IMGP(n), x, y, w, r, z, { h: Math.round(w * 825 / 600), attrs });
+
+// The preview: the hovered starter in large, its type, its card and its evolutions.
+const preview = ([n, name, type, tc, pv, atk, [e1, n1], [e2, n2, pv2]], k) => {
+  const s = S0 + k * D, o = s + D - .05;
+  return `${pcard(n, 70, 400, 420, -3, 3, A(s, o, -3))}
+  <div class="abs" style="left:550px;top:400px;width:470px" ${A(s + .15, o, 0, 'rise')}>
+    <div class="h" style="font-size:84px;line-height:1">${name}</div>
+    <div class="h" style="font-size:54px;margin-top:14px;color:${tc}">Type ${type}</div>
+    <div class="ui" style="font-size:30px;line-height:1.3;margin-top:22px;color:rgba(245,242,251,.85)">Sur sa carte&nbsp;: ${pv}&nbsp;PV.<br>${atk}</div></div>
+  <div class="abs lab" style="left:550px;top:772px;font-size:22px;letter-spacing:5px;color:${VSOFT}" ${A(s + .3, o, 0, 'rise')}>IL ÉVOLUE EN</div>
+  ${pcard(e1, 560, 815, 160, -2, 3, A(s + .45, o, -2))}
+  <div class="abs h" style="left:736px;top:895px;font-size:50px;color:${tc}" ${A(s + .55, o, 0, 'fade')}>→</div>
+  ${pcard(e2, 810, 815, 160, 3, 3, A(s + .65, o, 3))}
+  <div class="abs ui" style="left:535px;top:1050px;width:210px;text-align:center;font-size:24px;white-space:nowrap" ${A(s + .5, o, 0, 'rise')}>${n1}</div>
+  <div class="abs ui" style="left:785px;top:1050px;width:210px;text-align:center;font-size:24px;white-space:nowrap" ${A(s + .7, o, 0, 'rise')}>${n2} · ${pv2}&nbsp;PV</div>`;
+};
+// The roster: the three starters, there until the beat on the three; a bar in each type's colour.
+const roster = FIGHTERS.map(([n, name, , tc], i) => `${pcard(n, RX(i), RY, RW, 0, 2, A(.5 + i * .12, ALL - .1, 0))}
+  <div class="abs ui" style="left:${RX(i) - 30}px;top:${RY + RH + 28}px;width:${RW + 60}px;text-align:center;font-size:32px;white-space:nowrap" ${A(.6 + i * .12, ALL - .1, 0, 'rise')}>${name}</div>
+  <div class="abs" style="left:${RX(i) + RW / 2 - 45}px;top:${RY + RH + 80}px;width:90px;height:12px;border-radius:6px;background:${tc}" ${A(.6 + i * .12, ALL - .1, 0, 'fade')}></div>`).join('');
+const cursor = FIGHTERS.map((_, k) => `<div class="abs" style="left:${RX(k) - 20}px;top:${RY - 20}px;width:${RW + 40}px;height:${RH + 40}px;border:10px solid ${C};border-radius:28px;z-index:1" ${A(S0 + k * D, S0 + (k + 1) * D - .05, 0, 'fade')}>
+  <div class="ui" style="position:absolute;left:-18px;top:-34px;background:${VIOLET};color:#fff;border:5px solid ${INK};border-radius:16px;padding:2px 14px;font-size:28px;box-shadow:6px 6px 0 ${SHADOW}">P1</div></div>`).join('');
+// The three final forms together, then the question.
+const finals = `${FIGHTERS.map(([, , , tc, , , , [e2, n2, pv2]], i) => `${pcard(e2, 60 + i * 330, 470, 300, [-4, 0, 4][i], 3 + i, A(ALL + i * .15, OUT, [-4, 0, 4][i]))}
+  <div class="abs ui" style="left:${40 + i * 330}px;top:${890}px;width:340px;text-align:center;font-size:30px;white-space:nowrap" ${A(ALL + .3 + i * .15, ASK - .1, 0, 'rise')}>${n2}</div>
+  <div class="abs" style="left:${165 + i * 330}px;top:940px;width:90px;height:12px;border-radius:6px;background:${tc}" ${A(ALL + .3 + i * .15, ASK - .1, 0, 'fade')}></div>`).join('')}
+  <div class="abs lab" style="left:0;top:1010px;width:1080px;text-align:center;font-size:28px;letter-spacing:7px;color:${C}" ${A(ALL + .7, ASK - .1, 0, 'rise')}>ET À LA FIN</div>
+  <div class="abs h" style="left:60px;right:60px;top:1060px;text-align:center;font-size:60px;line-height:1.14" ${A(ALL + .9, ASK - .1, 0, 'rise')}>Trois évolutions finales,<br><span style="color:${C}">de 160 à 180&nbsp;PV.</span></div>`;
+
+// The ghost outline sits in the empty band between the preview and the roster, gone before the three finals.
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, ALL - .1, 0, 'fade')}>${ghosts([[24, 1010, 60, -6]])}</div>
+  ${reelPath('M-20 1840 C160 1790 300 1890 520 1850 S860 1780 1100 1820')}
+  ${head('CHOISIS TON STARTER', 'pokemon', 'Les 3 starters de Paldea')}
+  <div class="abs h" style="left:70px;top:190px;width:940px;font-size:84px" ${A(.2, OUT, 0, 'rise')}>Ton premier Pokémon&nbsp;?<br><span style="color:${C}">Choisis ton starter.</span></div>
+  ${FIGHTERS.map(preview).join('')}
+  ${roster}${cursor}${finals}
+  ${st(120, 980, 840, 200, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:88px;color:${DARK}">Tu prends lequel&nbsp;?</div>`, { fill: C, r: -2, z: 6, attrs: A(ASK, OUT, -2) })}
+  <div class="abs mut" style="left:0;top:1240px;width:1080px;text-align:center;font-weight:600;font-size:40px" ${A(ASK + .5, OUT, 0, 'rise')}>Poussacha, Chochodile ou Coiffeton&nbsp;?</div>
+  <div class="abs" style="left:70px;right:70px;top:1660px;text-align:center;font-family:Exo;font-size:22px;line-height:1.35;color:rgba(255,255,255,.45)" ${A(.6, OUT, 0, 'fade')}>Cartes en version française d’Écarlate et Violet (2023), n°&nbsp;013 à 015, 036 à 038 et 052 à 054. Images et textes des cartes&nbsp;: TCGdex, relevés le 27/12/2026. Pokémon&nbsp;: ©&nbsp;Pokémon / Nintendo / Creatures / GAME FREAK.</div>
+  <div class="abs h" style="left:0;top:500px;width:1080px;text-align:center;font-size:88px" ${A(OUT + .2, null, 0, 'rise')}>Range tes cartes<br><span style="color:${C}">dans ta collection.</span></div>
+  <div ${A(OUT + .7, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, OUT + 3.6);
+</script></body></html>

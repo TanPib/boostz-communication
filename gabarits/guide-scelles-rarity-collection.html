@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ guide des scellés Yu-Gi-Oh! 3</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// "Le guide des produits scellés" (type 21), Yu-Gi-Oh!, part 3 (tue. 31/08/2027, 18:00, slug
+// guide-scelles-rarity-collection): the Rarity Collection sets and the anniversary boxes. Copied from
+// guide-scelles-yugioh-decks.html (part 2, 26/07/2027: products cut out with outils/detoure.py, TCGplayer
+// prices of our record converted to euros). Part 2 showed the 25th Anniversary tins, so they stay out.
+// Facts, read on 27/12/2026 (pages saved in donnees/pages/grc-*):
+// - Official French pages, yugioh-card.com/eu/fr (grc-kc-*-fr.html): « La Collection Rareté du 25e
+//   Anniversaire est un set avec 100 % de cartes brillantes regroupant 79 des cartes les plus populaires du
+//   jeu, chacune disponible en 7 raretés différentes, dont 2 raretés inédites » (Secrète Rare Quart de Siècle,
+//   Platinium Secrète Rare), the Collector and Ultime Rares « Prismatique » « uniquement disponibles en Asie »
+//   until then; the II « contient deux fois plus de Cartes Ultra Rares et Secrètes Rares » per pack; La
+//   Bonanza du Quart de Siècle « contient 5 cartes … nous avons remplacé 1 Super Rare dans chaque pack par une
+//   carte Secrète Rare de luxe GARANTIE (Platinium ou Quart de Siècle) », from « une sélection nostalgique
+//   spéciale de 200 cartes »; La Ruée du Quart de Siècle, « dernière chance » for the Quart de Siècle rarity,
+//   its nostalgic selection chosen after « notre récent sondage en ligne »; La Collection Rareté 5: « une
+//   carte d'illustration alternative spéciale dans chaque pack », « les premières cartes d'illustration
+//   étendue de Yu-Gi-Oh! »; Collection Légendaire : Édition 25e Anniversaire: « 6 boosters et 6 cartes Ultra
+//   Rares » (with « les cartes Promos des Dieu Égyptien originaux ») and « une 7e carte bonus », a Secrète
+//   Rare Quart de Siècle version of one of the six.
+// - Yugipedia (grc-yp-*.json): prefixes RA01 to RA05 and European release dates (02/11/2023, 23/05/2024,
+//   07/11/2024, 10/04/2025, 09/04/2026); packs of 5 cards (2 Super, 2 Ultra, 1 Secret in RA01; 9 cards in
+//   RA02: 3 Super, 4 Ultra, 2 Secret); French names; Legendary Collection 25th: out 20/04/2023 in Europe;
+//   Legend of Blue Eyes White Dragon 25th Anniversary Edition: 9 cards a pack, 24 packs a box; 25th Anniversary
+//   Ultimate Kaiba Set: made to order (pre-orders closed 17/07/2023, cited tweets of Konami), shipped
+//   01/03/2024, 3 Secret Rare Blue-Eyes White Dragon, 61 Ultra Rares of Kaiba's cards, 1 Quarter Century Secret
+//   Rare Blue-Eyes, a case with 14 dividers; English and Japanese lists only (no French edition).
+// - Prices: TCGplayer market price, English editions, our record of 16/12/2026 (donnees/scelles/2026-12-16.json,
+//   outils/scelles.py; product ids 501748, 534532, 575145, 605103, 668522, 477987, 488581, 530853), converted
+//   with the ECB rate of that day (eurDu). They age: to check again on 30/08/2027 (rafraichir).
+// Photos: TCGplayer, 1000 px, Image workflow, 27/12/2026, cut out with outils/detoure.py.
+window.PUB = '2027-08-31';
+const TIKTOK = location.hash === '#tiktok';
+const DAY = '2026-12-16';
+const YC = GAMES.yugioh[1];
+const SUB = 'Les produits scellés';
+const cut = (img) => img.replace(/\.\w+$/, '-detoure.png');
+const shot = (img, x, y, w, h, r, z = 1) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;z-index:${z};display:flex;align-items:center;justify-content:center">
+  <div style="position:relative;display:flex;transform:rotate(${r}deg)">
+    <div class="abs" style="left:-22%;top:-16%;right:-22%;bottom:-16%;background:radial-gradient(closest-side,${YC}66,${YC}22 60%,transparent);filter:blur(8px)"></div>
+    <img src="assets/${cut(img)}" style="position:relative;display:block;max-width:${w}px;max-height:${h}px;filter:drop-shadow(14px 16px 0 rgba(5,4,10,.85)) drop-shadow(0 26px 34px rgba(0,0,0,.55))"></div></div>`;
+const price = (v) => eur(eurDu(v, DAY));
+const [RATE_DAY] = tauxDu(DAY);
+const RATE_FR = RATE_DAY.split('-').reverse().join('/');
+const usdFr = (v) => v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '&nbsp;') + '&nbsp;$';
+const SRC_PRICE_OF = (...v) => `Prix&nbsp;: TCGplayer, prix de marché, édition anglaise, relevé BoostZ du 16/12/2026&nbsp;: ${v.map(usdFr).join(', ')} convertis au taux BCE du ${RATE_FR}.`;
+const SRC_END = 'Photos&nbsp;: TCGplayer. Yu-Gi-Oh!&nbsp;: ©&nbsp;Studio Dice/Shueisha, TV TOKYO, KONAMI.';
+const sticker = (v, label, x = 250, w = 580, r = 1.5, y = 1066) => st(x, y, w, 100, `<div style="height:100%;display:flex;align-items:center;justify-content:center;gap:16px;color:${DARK}"><span class="h" style="font-size:54px;white-space:nowrap">${price(v)}</span><span class="ui" style="font-size:24px;line-height:1.15">${label},<br>édition anglaise</span></div>`, { fill: YC, r, z: 4 });
+const fact = (big, label, top) => `<div style="margin-top:${top}px"><span class="h" style="font-size:64px;color:${YC}">${big}</span><span class="ui" style="font-size:32px;margin-left:14px">${label}</span></div>`;
+const line = (n, label, top = 14, size = 31) => `<div style="margin-top:${top}px;font-size:${size}px;display:flex;line-height:1.2"><span class="h" style="color:${YC};flex:0 0 56px">${n}</span><span>${label}</span></div>`;
+// The five sets: [image, prefix, French name, European release, USD of the booster box].
+const SETS = [
+  ['grc-ra01-box.jpg', 'RA01', 'Collection Rareté du 25<sup>e</sup>&nbsp;Anniversaire', 'nov. 2023', 128.17],
+  ['grc-ra02-box.jpg', 'RA02', 'Collection Rareté du 25<sup>e</sup>&nbsp;Anniversaire&nbsp;II', 'mai 2024', 59.97],
+  ['grc-ra03-box.jpg', 'RA03', 'La Bonanza du Quart de Siècle', 'nov. 2024', 224.32],
+  ['grc-ra04-box.jpg', 'RA04', 'La Ruée du Quart de Siècle', 'avril 2025', 156.87],
+  ['grc-ra05-box.jpg', 'RA05', 'La Collection Rareté 5', 'avril 2026', 106.89],
+];
+const setRows = SETS.map(([img, code, n, d, v], i) => `<div style="display:flex;align-items:center;height:142px;border-top:${i ? '2px solid rgba(255,255,255,.1)' : 'none'}">
+  <div style="width:120px;height:130px;display:flex;align-items:center;justify-content:center"><img src="assets/${cut(img)}" style="max-width:116px;max-height:124px;filter:drop-shadow(6px 6px 0 rgba(5,4,10,.85))"></div>
+  <div style="flex:1;margin-left:24px"><div class="ui" style="font-size:29px;line-height:1.15">${n}</div><div class="mut" style="font-weight:600;font-size:24px;margin-top:4px"><span style="color:${YC}">${code}</span> · ${d}</div></div>
+  <span class="h" style="width:210px;text-align:right;font-size:44px;color:${v === 224.32 ? YC : '#F5F2FB'}">${price(v)}</span></div>`).join('');
+carousel([
+  ['1-couverture', `${ghosts([[60, 1000, 80, -6], [940, 990, 70, 8]])}${track(0, 1180, .4)}${head('LE GUIDE · PARTIE 3', 'yugioh', SUB)}
+    ${shot('grc-ra01-box.jpg', 40, 200, 360, 440, -7, 3)}${shot('grc-lc25-box.jpg', 340, 230, 400, 420, 1, 4)}${shot('grc-ra05-box.jpg', 680, 200, 360, 440, 7, 3)}
+    <div class="abs h" style="left:0;top:690px;width:1080px;text-align:center;font-size:88px">Collection Rareté<br><span style="color:${YC}">et boîtes d’anniversaire</span></div>
+    <div class="abs mut" style="left:0;top:950px;width:1080px;text-align:center;font-weight:600;font-size:36px">Ce qu’il y a dedans,<br>et ce que ça vaut aujourd’hui.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    ${TIKTOK ? '' : '<div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>'}`],
+  ['2-principe', `${track(1, 335, .1)}${head('LA COLLECTION RARETÉ', 'yugioh', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:92px;white-space:nowrap">100&nbsp;% brillant</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${YC}">Collection Rareté du 25<sup>e</sup>&nbsp;Anniversaire (2023)</div>
+    ${shot('grc-ra01-box.jpg', 50, 350, 440, 520, -3)}${shot('grc-ra01-pack.jpg', 320, 640, 190, 340, 8, 2)}
+    <div class="abs ui" style="left:540px;top:360px;width:480px">
+      ${fact('5', 'cartes par booster', 0)}
+      ${line(2, 'Super Rares', 22)}${line(2, 'Ultra Rares')}${line(1, 'Secrète Rare')}
+      ${fact('7', 'raretés par carte', 34)}
+      <div class="mut" style="font-weight:600;font-size:26px;line-height:1.25;margin-top:8px">79 des cartes les plus populaires du jeu. Avec la Secrète Rare Quart de Siècle, et les Ultimes et Collector Rares, jusque-là réservées à l’Asie.</div></div>
+    ${sticker(128.17, 'la boîte de boosters')}
+    ${src(`Contenu&nbsp;: yugioh-card.com (Konami Europe), page du set en français&nbsp;; Yugipedia (RA01, sortie le 02/11/2023 en Europe). ${SRC_PRICE_OF(128.17)} ${SRC_END}`)}`],
+  ['3-serie', `${track(2, 1188, .03)}${head('CINQ SETS', 'yugioh', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:88px;white-space:nowrap">Une série, cinq sets</div>
+    <div class="abs ui" style="left:72px;top:256px;font-size:32px;color:${YC}">La boîte de boosters, édition anglaise</div>
+    <div class="abs" style="left:70px;top:320px;width:940px">${setRows}</div>
+    <div class="abs ui" style="left:70px;right:70px;top:1050px;font-size:30px;line-height:1.3">La Bonanza vaut aujourd’hui <span style="color:${YC}">près de 4 fois</span> la II.<br>La II&nbsp;: 9 cartes par booster, dont 4 Ultra et 2 Secrètes Rares.</div>
+    ${src(`Noms français et sorties en Europe&nbsp;: yugioh-card.com (Konami Europe), Yugipedia. ${SRC_PRICE_OF(...SETS.map((s) => s[4]))} ${SRC_END}`)}`],
+  ['4-quart-de-siecle', `${track(3, 335, .1)}${head('BONANZA ET RUÉE', 'yugioh', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:88px;white-space:nowrap">Le jackpot garanti</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${YC}">La Bonanza (2024) et La Ruée (2025) du Quart de Siècle</div>
+    ${shot('grc-ra03-box.jpg', 40, 350, 470, 440, -4, 2)}${shot('grc-ra04-box.jpg', 560, 350, 470, 440, 4, 2)}
+    <div class="abs ui" style="left:70px;right:70px;top:830px;font-size:31px;line-height:1.36">Dans chaque booster de 5 cartes, une <b style="color:${YC}">Secrète Rare de luxe garantie</b>, Platinium ou Quart de Siècle, tirée d’une sélection nostalgique de 200&nbsp;cartes. Pour La Ruée, ce sont les duellistes qui l’ont choisie, par un sondage. Et c’était la dernière chance pour la Quart de Siècle.</div>
+    ${src(`Contenu&nbsp;: yugioh-card.com (Konami Europe), pages des deux sets en français. Les prix des deux boîtes sont sur la slide précédente. ${SRC_END}`)}`],
+  ['5-rarete-5', `${track(4, 335, .1)}${head('COLLECTION RARETÉ 5', 'yugioh', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:88px;white-space:nowrap">L’illustration étendue</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${YC}">La Collection Rareté 5 (2026)</div>
+    ${shot('grc-ra05-box.jpg', 50, 350, 450, 560, -3)}
+    <div class="abs ui" style="left:540px;top:370px;width:480px">
+      ${fact('5<sup style="font-size:.5em">e</sup>', 'carte de chaque booster', 0)}
+      <div class="mut" style="font-weight:600;font-size:27px;line-height:1.3;margin-top:10px">une carte d’illustration alternative, tirée d’une sélectiontirée d’une sélection à part.nbsp;àtirée d’une sélection à part.nbsp;part.</div>
+      ${fact('1<sup style="font-size:.5em">re</sup>', 'fois dans Yu-Gi-Oh!', 34)}
+      <div class="mut" style="font-weight:600;font-size:27px;line-height:1.3;margin-top:10px">les cartes d’illustration étendue, où l’image déborde du cadre.</div>
+      ${line('+', 'la Starlight Rare, à la place de la Quart de Siècle', 30, 28)}</div>
+    ${sticker(106.89, 'la boîte de boosters')}
+    ${src(`Contenu&nbsp;: yugioh-card.com (Konami Europe), page du set en français (mise à jour du 20/12/2025)&nbsp;; Yugipedia (RA05, sortie le 09/04/2026 en Europe). ${SRC_PRICE_OF(106.89)} ${SRC_END}`)}`],
+  ['6-legendaire', `${track(5, 335, .1)}${head('LES 25 ANS', 'yugioh', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:88px;white-space:nowrap">Les premiers sets</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${YC}">Collection Légendaire&nbsp;: Édition 25<sup>e</sup>&nbsp;Anniversaire (2023)</div>
+    ${shot('grc-lc25-box.jpg', 40, 340, 480, 460, -3, 2)}${shot('grc-lob25-box.jpg', 560, 340, 470, 460, 3, 2)}
+    <div class="abs ui" style="left:70px;top:830px;width:450px;font-size:29px;line-height:1.32">6 boosters des tout premiers sets réédités, 6 Ultra Rares dont les promos des Dieux Égyptiens, et une 7<sup>e</sup>&nbsp;carte en Secrète Rare Quart de Siècle.</div>
+    <div class="abs ui" style="left:560px;top:830px;width:450px;font-size:29px;line-height:1.32">La Légende du Dragon Blanc aux Yeux Bleus, rééditée aussi en boîte&nbsp;: 24&nbsp;boosters de 9&nbsp;cartes.</div>
+    ${sticker(60.15, 'le coffret', 70, 450, -1.5, 1066)}${sticker(230.32, 'la boîte', 560, 450, 1.5, 1066)}
+    ${src(`Contenu&nbsp;: yugioh-card.com (Konami Europe), page en français&nbsp;; Yugipedia (sorties le 20/04/2023 en Europe, 24 boosters de 9 cartes). ${SRC_PRICE_OF(60.15, 230.32)} ${SRC_END}`)}`],
+  ['7-kaiba', `${track(6, 335, .1)}${head('LE COFFRET ULTIME', 'yugioh', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:88px;white-space:nowrap">La mallette de Kaiba</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${YC}">25th Anniversary Ultimate Kaiba Set (2024, en anglais)</div>
+    ${shot('grc-kaiba.jpg', 40, 340, 520, 560, -3, 2)}
+    <div class="abs ui" style="left:590px;top:370px;width:440px">
+      ${fact('61', 'Ultra Rares', 0)}
+      <div class="mut" style="font-weight:600;font-size:26px;line-height:1.25;margin-top:6px">les cartes de Seto Kaiba</div>
+      ${fact('4', 'Dragons Blancs', 26)}
+      <div class="mut" style="font-weight:600;font-size:26px;line-height:1.25;margin-top:6px">aux Yeux Bleus&nbsp;: 3 en Secrète Rare, 1 en Quart de Siècle</div>
+      <div class="ui" style="font-size:28px;line-height:1.3;margin-top:26px">Une mallette avec 14 intercalaires, vendue sur commande jusqu’au 17/07/2023.</div></div>
+    ${sticker(3200, 'la mallette', 250, 580, 1.5, 1066)}
+    ${src(`Contenu&nbsp;: Yugipedia, «&nbsp;25th Anniversary Ultimate Kaiba Set&nbsp;» (livré le 01/03/2024, listes anglaise et japonaise seulement). ${SRC_PRICE_OF(3200)} ${SRC_END}`)}`],
+  ['8-boostz', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [110, 1050, 70, 4], [920, 1040, 80, -6]])}${track(7, 1200, .6)}${head('SUR BOOSTZ', 'yugioh', 'Le guide des produits scellés')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:92px">Tu ouvrirais<br><span style="color:${YC}">laquelle&nbsp;?</span></div>
+    ${back('yugioh', 330, 470, 180, -8, 2)}${back('yugioh', 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>

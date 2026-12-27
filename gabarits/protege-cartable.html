@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ le classeur dans le cartable</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-09-02';
+// Protège ta collection (type 18), carousel (thu. 02/09/2027, 18:00, slug protege-cartable): the binder in the
+// schoolbag, trading at break without damaging the cards. Copied from protege-gradation.html (18/07/2027): every
+// accessory shown with a maker's REAL packshot, credited « exemples, sans partenariat ». No app capture (control of
+// 27/12/2026: the captures in shots/ are out of date): slide 6 shows two of the app's card backs.
+// Eight games: yellow. Not the same angle as the Christmas edition (24/12/2026, which showed the
+// Vault X binder as storage) or the cases episode (04/05/2027): here, the trip to school and the trade at break.
+// Sources (read on 27/12/2026, saved in donnees/pages/):
+// - Vault X, 9-Pocket Exo-Tec Zip Binder (us.vaultx.com, pct-vaultx-9zip.html): « High quality zip keeps the Vault X
+//   Binder closed when not in use. No more card spills. », « Side loading pockets are designed to keep your cards
+//   securely in place », « a lightweight padded layer built into each page … protects your cards from scrapes and
+//   dings », « water-resistant Exo-Tec® cover », « 20 double-sided pages with 9 side-loading pockets per page »,
+//   « Holds up to 360 standard-sized cards » (20 x 2 x 9 = 360: one card per pocket).
+// - Ultra PRO, Penny Sleeves (printed on the pack photographed, SKU 81126): « Protects your collectibles from
+//   scratches », clear polypropylene, no PVC; the toploader takes the sleeved card (ultrapro.com toploader guide,
+//   as in protege-sleeves.html and protege-toploaders.html).
+// - CGC Cards, grading scale (cgccards.com, lg-cgc-scale.html): each grade is described by the corners, the edges,
+//   the surface and the centering (e.g. Mint 9: « four sharp corners », « slight minor flaws on the edges »,
+//   « the surface must have all original gloss », centering limits), and « TCG cards could show small handling
+//   defects » at 8.5.
+// - Topps, « How to protect rare cards » (ripped.topps.com/uk/how-to-protect-rare-cards; the page failed in our Page
+//   workflow on 27/12/2026, its text quoted by a web search the same day): « Oils and dirt from your fingers can degrade
+//   the surface over time, particularly on glossy or foil cards »; « When inserting the card, take care to avoid
+//   catching the edges, which can cause fraying »; « A soft sleeve alone does not provide sufficient protection from
+//   bending … it should be placed in a toploader or a semi-rigid card saver ».
+// « Ta carte la plus chère peut rester à la maison » and « Un doute ? Demande à un adulte » are our advice, and the
+// slides say so. Slide 6's line on the app (Cardmarket price and its update date on a card page) matches
+// boostz-mobile/mobile/src/lib/cardmarketQuote.js (« Mis à jour le »).
+const C = SUN, DOWN = '#F0899A';
+const prod = (file, x, y, w, h, r = 0, z = 3, pad = 28, fit = 'contain') => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);background:#FFFFFF;border:6px solid ${INK};border-radius:30px;box-shadow:14px 14px 0 ${SHADOW};z-index:${z};overflow:hidden">
+  <img src="assets/${file}" style="position:absolute;left:${pad}px;top:${pad}px;width:calc(100% - ${2 * pad}px);height:calc(100% - ${2 * pad}px);object-fit:${fit}"></div>`;
+const tip = (y, h, text, fill, r = 1, size = 34) => st(70, y, 940, h, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 46px;font-size:${size}px;line-height:1.3;color:${DARK}">${text}</div>`, { fill, r, z: 3 });
+const title = (html, size = 92) => `<div class="abs h" style="left:70px;top:160px;width:940px;font-size:${size}px">${html}</div>`;
+const num = (n, color, d = 76) => disc(0, 0, d, color, `<div class="h" style="font-size:${d * .53}px;color:${DARK}">${n}</div>`).replace('class="abs" style="left:0px;top:0px;', 'style="position:relative;flex:none;');
+// A numbered point: a disc, a bold line, a lighter explanation.
+const point = (x, y, w, n, what, why, color) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;display:flex;align-items:flex-start;gap:24px;z-index:5">
+  ${num(n, color)}<div><div class="h" style="font-size:40px;line-height:1.08">${what}</div>${why ? `<div class="ui" style="font-size:27px;line-height:1.3;margin-top:6px;color:rgba(245,242,251,.82)">${why}</div>` : ''}</div></div>`;
+const NOPART = 'exemples, sans partenariat';
+const SRC_VX = 'Vault X, fiche du classeur Exo-Tec Zip 9&nbsp;pochettes (vaultx.com)';
+const SRC_UP = 'Ultra PRO (Penny Sleeves, guide des toploaders)', SRC_UP_T = SRC_UP + ', Topps («&nbsp;How to protect rare cards&nbsp;», ripped.topps.com)';
+const SRC_CGC = 'CGC Cards, barème de notation des cartes (cgccards.com)';
+const SRC_TOPPS = 'Topps, «&nbsp;How to protect rare cards&nbsp;» (ripped.topps.com)';
+carousel([
+  ['1-couverture', `${track(0, 1235, .3)}${head('PROTÈGE TA COLLECTION', 'all')}
+    ${prod('pc-up-penny3-t.png', 70, 210, 320, 410, -7, 2, 30)}
+    ${prod('pc-vx-blue2-t.jpg', 365, 160, 360, 470, 1, 4, 26)}
+    ${prod('pc-up-toploader-35-t.png', 690, 210, 320, 410, 7, 3, 30)}
+    <div class="abs h" style="left:0;top:690px;width:1080px;text-align:center;font-size:88px">Le classeur</div>
+    <div class="abs h" style="left:0;top:795px;width:1080px;text-align:center;font-size:88px;line-height:1.05;color:${C}">dans le cartable.</div>
+    <div class="abs mut" style="left:0;top:935px;width:1080px;text-align:center;font-weight:600;font-size:34px">Le sac, les cartes précieuses, l’échange à la récré&nbsp;: 5&nbsp;réflexes.</div>
+    <div class="abs" style="left:70px;top:1140px">${wordmark(46)}</div>
+    ${location.hash === '#tiktok' ? '' : '<div class="abs ui mut" style="right:70px;top:1148px;font-size:30px">Swipe →</div>'}
+    ${src('Photos&nbsp;: Ultra PRO, Vault X (' + NOPART + ').')}`],
+  ['2-le-classeur', `${head('1 · LE CLASSEUR', 'all')}
+    ${title(`Un classeur<br><span style="color:${C}">qui ferme.</span>`)}
+    ${prod('pc-vx-b7.jpg', 70, 400, 450, 450, -2, 3, 0, 'cover')}
+    ${point(570, 405, 450, 1, 'Une fermeture éclair', 'Il reste fermé&nbsp;: plus de cartes qui tombent.', VSOFT)}
+    ${point(570, 620, 450, 2, 'Des pochettes ouvertes sur le côté', 'La carte reste en place.', C)}
+    ${point(570, 800, 450, 3, 'Des pages rembourrées', 'Contre les éraflures et les chocs.', DONE)}
+    ${tip(1000, 150, 'Une carte par pochette&nbsp;: 9 par face, 360 dans ce classeur de 20&nbsp;pages.', C)}
+    ${src('Photo&nbsp;: Vault X, classeur Exo-Tec Zip 9 pochettes (' + NOPART + '). Source&nbsp;: ' + SRC_VX + ', relevée le 27/12/2026.')}`],
+  ['3-les-precieuses', `${head('2 · LES CARTES PRÉCIEUSES', 'all')}
+    ${title(`Pochette,<br><span style="color:${C}">puis étui rigide.</span>`)}
+    ${prod('pc-up-penny3-t.png', 70, 400, 420, 470, -3, 3, 30)}
+    ${prod('pc-up-toploader-35-t.png', 560, 400, 420, 470, 3, 3, 30)}
+    <div class="abs ui" style="left:70px;top:895px;width:430px;text-align:center;font-size:30px;line-height:1.25">D’abord la pochette souple&nbsp;: elle protège des rayures.</div>
+    <div class="abs ui" style="left:560px;top:895px;width:430px;text-align:center;font-size:30px;line-height:1.25">Puis le toploader&nbsp;: la carte ne plie plus.</div>
+    ${tip(1035, 150, 'Notre conseil&nbsp;: ta carte la plus chère peut aussi rester à la maison.', C, -1, 32)}
+    ${src('Photos&nbsp;: Ultra PRO, Penny Sleeves et toploaders 3 × 4 pouces (' + NOPART + '). Sources&nbsp;: ' + SRC_UP_T + ', relevées le 27/12/2026.')}`],
+  ['4-l-etat', `${head('3 · AVANT D’ÉCHANGER', 'all')}
+    ${title(`Regarde bien<br><span style="color:${C}">son état.</span>`)}
+    ${back('pokemon', 90, 410, 330, -4, 3)}
+    ${point(480, 400, 540, 1, 'Les coins', 'Bien pointus, ou arrondis&nbsp;?', VSOFT)}
+    ${point(480, 545, 540, 2, 'Les bords', 'Nets, ou blanchis&nbsp;?', C)}
+    ${point(480, 685, 540, 3, 'La surface', 'Une rayure, une tache, un pli&nbsp;?', DONE)}
+    ${point(480, 845, 540, 4, 'Le centrage', 'Le cadre est-il bien au milieu&nbsp;?', PINK)}
+    ${tip(1030, 160, 'Ce sont les 4 points que regarde un service de gradation pour noter une carte.', C)}
+    ${src('Source&nbsp;: ' + SRC_CGC + ', relevé le 27/12/2026. Dos de carte&nbsp;: celui de l’appli BoostZ.')}`],
+  ['5-l-echange', `${head('4 · PENDANT L’ÉCHANGE', 'all')}
+    ${title(`Mains propres,<br><span style="color:${C}">gestes doux.</span>`)}
+    ${point(70, 420, 940, 1, 'Des mains propres et sèches', 'Le gras et la saleté des doigts abîment la surface, surtout sur les cartes brillantes.', VSOFT)}
+    ${point(70, 610, 940, 2, 'Glisse-la sans forcer', 'Dans la pochette, sans accrocher les bords&nbsp;: ils s’effilochent.', C)}
+    ${point(70, 760, 940, 3, 'Range-la tout de suite', 'Pas de carte qui traîne sur la table ou dans une poche.', DONE)}
+    ${tip(960, 200, 'Même jamais jouée, une carte perd des points chez CGC si elle porte des marques de manipulation.', C, -1)}
+    ${src('Sources&nbsp;: ' + SRC_TOPPS + ', ' + SRC_UP + ', ' + SRC_CGC + ' («&nbsp;handling defects&nbsp;»), relevés le 27/12/2026.')}`],
+  ['6-la-cote', `${head('5 · UN ÉCHANGE ÉQUITABLE', 'all')}
+    ${title(`Regardez la cote<br><span style="color:${C}">ensemble.</span>`)}
+    ${back('onepiece', 80, 430, 240, -6, 2)}${back('lorcana', 390, 430, 240, 6, 2)}
+    ${disc(290, 535, 120, C, `<div class="h" style="font-size:72px;line-height:1;color:${DARK};margin-top:-6px">=</div>`)}
+    <div class="abs" style="left:690px;top:410px;width:330px;z-index:5"><div class="h" style="font-size:42px;line-height:1.1">Dans BoostZ</div><div class="ui" style="font-size:29px;line-height:1.3;margin-top:10px;color:rgba(245,242,251,.85)">la fiche d’une carte montre sa cote Cardmarket et la date de sa mise à jour.</div></div>
+    <div class="abs ui" style="left:70px;top:822px;width:940px;font-size:31px;line-height:1.3;color:rgba(245,242,251,.85);z-index:5">La cote, c’est le prix auquel une carte se vend. Deux cotes proches&nbsp;: personne n’y perd.</div>
+    ${tip(980, 180, 'Notre conseil&nbsp;: un doute sur un échange&nbsp;? Demande à un adulte avant de dire oui.', C, 1, 32)}
+    ${src('Dos de cartes&nbsp;: ceux de l’appli BoostZ.')}`],
+  ['7-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(6, 1200, .6)}${head('PROTÈGE TA COLLECTION', 'all')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:92px">Ton classeur part<br><span style="color:${C}">à l’école&nbsp;?</span></div>
+    <div class="abs mut" style="left:0;top:445px;width:1080px;text-align:center;font-weight:600;font-size:36px">Dis-le en commentaire, et enregistre ce post.</div>
+    ${back('yugioh', 330, 520, 180, -8, 2)}${back('magic', 560, 520, 180, 7, 2)}
+    ${closing(820)}`],
+]);
+</script></body></html>

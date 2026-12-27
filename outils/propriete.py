@@ -16,6 +16,10 @@ ALL = 'PLMOYDSW'
 # Games and photo credits of the posts already scheduled, by publication date.
 # Add an entry for every new post.
 POSTS = {  # date: (IPs, photo credit or '')
+ '2027-08-25-2': ('M', 'Images des cartes : Scryfall (éditions anglaises).'),
+ '2027-08-26-2': ('P', 'Images des cartes : TCGdex (éditions anglaises et Reptincel japonais) et Limitless TCG (Mimiqui de la Team Rocket et Méga-Darkrai-ex japonais). Cardmarket, TCGplayer et Nerdsnack sont des marques de leurs propriétaires.'),
+ '2027-08-28': ('M', 'Images des cartes : Scryfall (éditions anglaises).'),
+ '2027-08-31-2': ('Y', 'Photos des produits : TCGplayer (éditions anglaises).'),
  '2027-07-09-2': ('P', "Photos des cartes en boîtier : CGC Cards. CGC et PSA sont des marques de leurs propriétaires."),
  '2027-07-11-2': ('O', "Images des cartes : photos TCGplayer (deck, Super Pre-Release et boîte, éditions anglaises) et visuels officiels Bandai (réimpression et versions japonaises, marqués SAMPLE par Bandai)."),
  '2027-07-20-2': ('D', "Images des cartes et des produits : photos TCGplayer (éditions anglaises)."),
@@ -31,6 +35,10 @@ POSTS = {  # date: (IPs, photo credit or '')
  '2027-08-14-2': ('L', "Images des cartes : Ravensburger (éditions françaises). Toy Story : © Disney/Pixar."),
  '2027-08-17-2': ('S', "Images des cartes : starwarsunlimited.com (éditions françaises) ; Dark Maul et Dark Tyranus : swu-db.com (éditions anglaises)."),
  '2027-08-19-2': ('S', "Image de la carte : swu-db.com (édition anglaise)."),
+ '2027-08-26': ('L', "Images des cartes : Ravensburger (édition française) et Lorcast (éditions anglaises)."),
+ '2027-08-29': ('P', 'Images des cartes : TCGdex (éditions françaises).'),
+ '2027-08-30-2': ('M', "Image de la carte : Scryfall (édition anglaise)."),
+ '2027-09-04-2': ('S', "Images des cartes : swu-db.com (éditions anglaises)."),
  '2027-08-04-2': ('Y', "Image de la carte : Yugipedia (édition française)."),
  '2027-08-05': ('M', "Images des cartes : Scryfall (éditions anglaises)."),
  '2027-08-06-2': ('P', "Images des cartes : photos TCGplayer (version anglaise et version japonaise)."),
@@ -41,6 +49,10 @@ POSTS = {  # date: (IPs, photo credit or '')
  '2027-08-18-2': ('Y', "Images des cartes : Yugipedia (éditions anglaises)."),
  '2027-08-23': ('M', "Images des cartes : Scryfall (éditions anglaises). Tableaux de Bob Ross : © Bob Ross Inc."),
  '2027-08-18': ('L', "Images des cartes : Ravensburger (éditions françaises)."),
+ '2027-08-31': ('P', "Photos des cartes en boîtier et gros plans : CGC Cards (guide des erreurs et articles). CGC est une marque de son propriétaire."),
+ '2027-09-01': ('PM', "Images des cartes : Scryfall (Magic) et TCGdex (Pokémon), éditions françaises."),
+ '2027-09-02-2': (ALL, "Photos des produits : Ultra PRO et Vault X (exemples, sans partenariat). Ultra PRO, Vault X, Topps et CGC sont des marques de leurs propriétaires."),
+ '2027-09-03-2': ('PMLY', "Images des cartes : TCGdex (Pokémon), Scryfall (Magic), Ravensburger (Lorcana) et Yugipedia (Yu-Gi-Oh!), éditions françaises. Ichabod Crane, La Belle et la Bête : © Disney."),
  '2027-08-21': ('P', "Photos des cartes en boîtier : CGC Cards (guide des erreurs) ; cartes normales : TCGdex (éditions françaises). CGC est une marque de son propriétaire."),
  '2027-08-22': ('PMO', "Images des cartes : TCGdex (Pokémon) et Scryfall (Magic), éditions françaises ; TCGplayer (One Piece, éditions anglaises)."),
  '2027-08-22-2': ('P', "Image de la carte : TCGdex (édition française). Cardmarket, TCGplayer et eBay sont des marques de leurs propriétaires."),

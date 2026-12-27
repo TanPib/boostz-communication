@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ histoire du Faucon Millenium</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// L'histoire d'une carte (type 22), Reel (sat. 04/09/2027, 18:00, slug histoire-faucon): the Millennium Falcon in
+// Star Wars: Unlimited, six cards in five sets, each named after a line or a moment of the films. Built from
+// histoire-jcc-wow-reel.html (29/07/2027: one beat per date, a card, a headline, a line), with its own layout so it
+// does not look like the Mickey episode of 26/08 (cards centred, text under them): here a log book, the card on
+// the left, the date and the text on the right, a rail of the five sets that fills beat after beat.
+// The planned subject said « le vaisseau le plus joué et le plus collectionné »: no source says so (searches of
+// 27/12/2026); the Reel tells the six cards instead.
+// The cards (swu-db.com, donnees/pages/hf-swudb-search.json, read on 27/12/2026; French names from the app's
+// catalogue, the publisher's French data; set dates: TCGplayer's publishedOn, donnees/pages/hf-tcgcsv-79-groups.json):
+//  - Spark of Rebellion (Étincelle de Rébellion), 08/03/2024: « Piece Of Junk » (Tas de Ferraille), SOR 193,
+//    Legendary, cost 3, 3/4, « This unit enters play ready. When you ready cards during the regroup phase:
+//    Either pay 1 or return this unit to her owner's hand. » Its hyperspace version (SOR 455) was the 25/06
+//    Zoom mystère, ten weeks earlier: this Reel shows the normal 193.
+//  - Shadows of the Galaxy (Ombres de la Galaxie), 12/07/2024: « Lando's Pride » (Fierté de Lando), SHD 204.
+//  - Jump to Lightspeed (Passage En Vitesse Lumière), 14/03/2025: « Get Out And Push » (Besoin d'Aide Pour
+//    Pousser ?), JTL 249, « You may play or deploy 1 additional Pilot on this unit. This unit gets +1/+0 for
+//    each Pilot on it. »
+//  - Intro Battle: Hoth (Bataille d'Intro : Hoth), 03/10/2025: « Bucket of Bolts » (Amoncellement De Boulons),
+//    IBH 31, reprinted in Icons 2027 Edition (164).
+//  - A Lawless Time (Sans Foi Ni Loi), 13/03/2026: « Dodging Patrols » (Esquive Les Patrouilles), LAW 68, « On Attack:
+//    You may give a space unit -2/-0 for this phase. You may give a ground unit +2/+0 for this phase. » (both).
+//  - Icons 2027 Edition, 20/11/2026: « Ya-Hoo! » (Yaooouh !), IC27 158, and « Bucket of Bolts » again (164).
+// The film lines (starwars.com): the Databank, « Millennium Falcon » (donnees/pages/hf-databank-falcon.html):
+// « What a piece of junk! » (A New Hope); « The Millennium Falcon was Lando Calrissian's pride and joy »; Han
+// « won the ship in a game of sabacc »; « 40 quotes from The Empire Strikes Back » (hf-starwars-esb-quotes.html):
+// Leia, « Would it help[ed] if I got out and pushed? ».
+// Cote: the app's own (CardPrice starwarsunlimited, language '', TCGplayer market price via tcgcsv, English
+// cards), 27/12/2026: Dodging Patrols LAW 68, 0,18 EUR (product 675519); its Prestige serialized version LAW 890,
+// 92,57 EUR = 99,00 USD at the ECB rate of 24/12/2026 (product 682446, TCGplayer « (Serialized) »,
+// hf-tcgcsv-law-*.json). The serialized Get Out And Push (JTL 1120) is not quoted: TCGplayer has no current price
+// for it (its product is missing from tcgcsv's JTL prices of 27/12/2026). TO CHECK AGAIN before 04/09/2027.
+// Images: swu-db.com, English cards (1117 x 1560; IC27 716 x 1000): the official French images of the first
+// three are 300 x 419 only.
+// Music: Mixkit n° 741 (see MUSIQUES.md).
+window.PUB = '2027-09-04';
+const C = GAMES.starwarsunlimited[1];
+const RDAY = '2026-12-24', PDAY = '2026-12-27';
+const NORMAL = 0.18, SERIAL = eurDu(99.00, RDAY);
+const frDay = (d) => d.split('-').reverse().join('/');
+const STEP = 4.3, T0 = 3.4;
+const IMG = { sor: 'assets/hf-sor-193-swudb.png', shd: 'assets/hf-shd-204-swudb.png', jtl: 'assets/hf-jtl-249-swudb.png',
+  law: 'assets/hf-law-068-swudb.png', yahoo: 'assets/hf-ic27-158-swudb.png', bolts: 'assets/hf-ic27-164-swudb.png', serial: 'assets/hf-law-890-swudb.png' };
+const RATIO = 1560 / 1117;
+const pc = (img, x, y, w, r, z, attrs) => card(img, x, y, w, r, z, { h: Math.round(w * RATIO), attrs });
+// The left card of a beat: it comes in from the left, like a ship out of hyperspace.
+const left = (img, r) => (a, o) => pc(img, 60, 420, 440, r, 3, A(a, o, r));
+// The rail: the five sets, a dot each, filled up to the current beat.
+const SETS = [['2024', 'Étincelle'], ['2024', 'Ombres'], ['2025', 'Vitesse<br>Lumière'], ['2026', 'Sans Foi<br>Ni Loi'], ['2026', 'Icons<br>2027']];
+const RX = (i) => 140 + i * 200, RY = 1330;
+const BEATS = [
+  { k: '08/03/2024 · ÉTINCELLE DE RÉBELLION', t: 'Tas de<br>ferraille.', b: 'Le premier Faucon du jeu, légendaire. Son nom vient de Luke dans <i>Un nouvel espoir</i>&nbsp;: «&nbsp;What a piece of&nbsp;junk!&nbsp;»', v: left(IMG.sor, -3), set: 0 },
+  { k: '12/07/2024 · OMBRES DE LA GALAXIE', t: 'Fierté<br>de Lando.', b: 'Avant Han, le Faucon était la fierté de Lando Calrissian. Han le lui gagne au sabacc, un jeu de&nbsp;cartes.', v: left(IMG.shd, 3), set: 1 },
+  { k: '14/03/2025 · PASSAGE EN VITESSE LUMIÈRE', t: 'Besoin d’aide<br>pour pousser&nbsp;?', b: 'La réplique de Leia quand le Faucon cale, dans <i>L’Empire contre-attaque</i>. Sur la carte&nbsp;: un pilote de plus à&nbsp;bord.', v: left(IMG.jtl, -3), set: 2 },
+  { k: '13/03/2026 · SANS FOI NI LOI', t: 'Esquive<br>les patrouilles.', b: 'En attaque, il peut affaiblir un vaisseau et renforcer une unité au&nbsp;sol.', v: left(IMG.law, 3), set: 3 },
+  { k: '20/11/2026 · ICONS 2027 EDITION', t: 'Deux Faucons<br>d’un coup.', b: '«&nbsp;Yaooouh&nbsp;!&nbsp;», et «&nbsp;Amoncellement de boulons&nbsp;», paru d’abord dans Bataille d’Intro&nbsp;: Hoth en&nbsp;2025.',
+    v: (a, o) => `${pc(IMG.yahoo, 40, 470, 250, -5, 3, A(a, o, -5))}${pc(IMG.bolts, 270, 500, 250, 4, 4, A(a + .3, o, 4))}`, set: 4 },
+  { k: `SA COTE · ${frDay(PDAY)}`, t: `De 0,18&nbsp;€<br>à ${eur(SERIAL).replace(' €', '&nbsp;€')}.`, b: `Esquive les patrouilles, version normale, et sa version Prestige numérotée (99,00&nbsp;$ au taux BCE du ${frDay(RDAY)}). Prix du marché TCGplayer, cartes anglaises, dans l’appli&nbsp;BoostZ.`,
+    v: (a, o) => `${pc(IMG.law, 40, 500, 230, -5, 3, A(a, o, -5))}${pc(IMG.serial, 260, 450, 270, 4, 4, A(a + .3, o, 4))}
+      <div class="abs lab" ${A(a + .6, o, 0, 'rise')} style="left:30px;top:850px;width:230px;text-align:center;font-size:22px;letter-spacing:3px;color:${VSOFT}">NORMALE</div>
+      <div class="abs lab" ${A(a + .8, o, 0, 'rise')} style="left:260px;top:850px;width:290px;text-align:center;font-size:22px;letter-spacing:3px;color:${C}">NUMÉROTÉE</div>`, set: 5 },
+];
+const END = T0 + BEATS.length * STEP + 1.4;
+const beat = (e, i) => {
+  const at = T0 + i * STEP, out = i === BEATS.length - 1 ? END - .3 : at + STEP - .3;
+  return `${e.v(at, out)}
+  <div class="abs lab" ${A(at, out, 0, 'rise')} style="left:560px;top:420px;width:480px;font-size:23px;line-height:1.5;letter-spacing:4px;color:${C}">${e.k.replace(' · ', '<br>')}</div>
+  <div class="abs h" ${A(at + .2, out, 0, 'rise')} style="left:560px;top:560px;width:480px;font-size:70px;line-height:1.06">${e.t}</div>
+  <div class="abs mut" ${A(at + .8, out, 0, 'rise')} style="left:560px;top:745px;width:470px;font-weight:600;font-size:32px;line-height:1.38">${e.b}</div>`;
+};
+// The rail of the five sets, under the beats; each dot lights at its beat and stays lit.
+const rail = `<div class="abs" ${A(T0 - .2, END - .3, 0, 'fade')} style="left:${RX(0)}px;top:${RY + 16}px;width:${RX(4) - RX(0)}px;height:8px;border-radius:4px;background:rgba(196,181,253,.18)"></div>
+  ${SETS.map(([y, n], i) => { const at = T0 + i * STEP; const lit = (a) => A(a, END - .3, 0, 'fade');
+    return `<div class="abs" ${A(T0 - .2, END - .3, 0, 'fade')} style="left:${RX(i) - 20}px;top:${RY}px;width:40px;height:40px;border-radius:50%;background:#1B1330;border:6px solid rgba(196,181,253,.35);box-sizing:border-box"></div>
+    <div class="abs" ${lit(at)} style="left:${RX(i) - 20}px;top:${RY}px;width:40px;height:40px;border-radius:50%;background:${C};border:6px solid ${INK};box-sizing:border-box;box-shadow:5px 5px 0 ${SHADOW}"></div>
+    ${i ? `<div class="abs" ${lit(at)} style="left:${RX(i - 1) + 20}px;top:${RY + 16}px;width:${200 - 40}px;height:8px;border-radius:4px;background:${C}"></div>` : ''}
+    <div class="abs ui" ${A(T0 - .2, END - .3, 0, 'fade')} style="left:${RX(i) - 100}px;top:${RY + 58}px;width:200px;text-align:center;font-size:24px;color:${VSOFT}">${y}</div>
+    <div class="abs ui" ${A(T0 - .2, END - .3, 0, 'fade')} style="left:${RX(i) - 100}px;top:${RY + 92}px;width:200px;text-align:center;font-size:22px;line-height:1.2;color:rgba(245,242,251,.7)">${n}</div>`; }).join('')}`;
+// The intro: a fan of five Falcons. The ghost outlines come with the first beat (under the right column).
+const FAN = [[IMG.sor, -14, 90, 470], [IMG.shd, -7, 245, 420], [IMG.jtl, 0, 390, 400], [IMG.law, 7, 535, 420], [IMG.yahoo, 14, 690, 470]];
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(T0 - .2, END - .3, 0, 'fade')}>${ghosts([[950, 1170, 66, 6], [560, 1180, 66, -8]])}</div>
+  ${reelPath('M-20 1840 C160 1800 300 1890 520 1850 S860 1790 1100 1830')}
+  <div class="abs" ${A(.2, END - .3, 0, 'rise')} style="left:70px;top:130px;display:flex;align-items:center;gap:22px">${emblemDisc('starwarsunlimited', 84)}<div><div class="lab" style="font-size:26px;letter-spacing:6px;color:${C}">STAR WARS UNLIMITED</div><div class="lab" style="font-size:24px;letter-spacing:5px;color:${VSOFT};margin-top:6px">L’HISTOIRE D’UNE CARTE</div></div></div>
+  ${FAN.map(([img, r, x, y], i) => pc(img, x, y, 300, r, 3 + i, A(.35 + i * .1, T0 - .3, r))).join('')}
+  <div class="abs h" ${A(.9, T0 - .3, 0, 'rise')} style="left:0;top:1010px;width:1080px;text-align:center;font-size:100px;line-height:1.08">Le Faucon<br><span style="color:${C}">Millenium.</span></div>
+  <div class="abs mut" ${A(1.5, T0 - .3, 0, 'rise')} style="left:0;top:1260px;width:1080px;text-align:center;font-weight:600;font-size:40px">Un seul vaisseau, six cartes depuis 2024.</div>
+  ${BEATS.map(beat).join('')}${rail}
+  <div class="abs" ${A(.3, END - .3, 0, 'fade')} style="left:70px;right:70px;top:1500px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.45)">Sources&nbsp;: swu-db.com (textes des cartes), starwars.com (Databank «&nbsp;Millennium Falcon&nbsp;», répliques de <i>L’Empire contre-attaque</i>), dates de sortie TCGplayer, cotes de l’appli BoostZ (prix du marché TCGplayer, cartes anglaises) le ${frDay(PDAY)}, relevés le 27/12/2026. Images&nbsp;: swu-db.com, cartes anglaises. Star&nbsp;Wars:&nbsp;Unlimited&nbsp;: ©&nbsp;&amp;&nbsp;™&nbsp;Lucasfilm Ltd., édité par Fantasy Flight Games.</div>
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:470px;width:1080px;text-align:center;font-size:88px">Et toi, tu joues<br><span style="color:${C}">quel Faucon&nbsp;?</span></div>
+  <div ${A(END + .5, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, END + 3.6);
+</script></body></html>
