@@ -373,10 +373,11 @@ const HOOKS = {
   'combattantop': `${kick('CHOISIS TON LEADER · ONE PIECE', GAMES.onepiece[1])}${big(350, 'Ton capitaine&nbsp;?<br><span style="color:' + GAMES.onepiece[1] + '">Choisis ton leader.</span>', 104)}
     ${['op13-001-luffy', 'op01-001-zoro', 'op13-002-ace', 'op13-004-sabo', 'st04-001-kaido'].map((f, i) => card(`assets/cbt-${f}-tcgp.jpg`, 48 + i * 194, 700 + [36, 8, 0, 8, 36][i], 210, [-8, -4, 0, 4, 8][i], 3 + [0, 1, 2, 1, 0][i], { h: 293 })).join('')}
     ${price(170, 1130, 740, 'Tu joues lequel&nbsp;?', GAMES.onepiece[1], -3, 76)}${mark}`,
-  // Choisis ton combattant, Dragon Ball Fusion World (29/12/2026): the four starter leaders.
-  'combattantdb': `${kick('CHOISIS TON COMBATTANT · DRAGON BALL', GAMES.dragonball[1])}${big(350, 'Ton premier deck&nbsp;?<br><span style="color:' + GAMES.dragonball[1] + '">Choisis ton héros.</span>', 100)}
-    ${['fs01', 'fs02', 'fs03', 'fs04'].map((f, i) => card(`assets/fw-${f}-leader-f.webp`, 75 + i * 236, 700 + [30, 0, 0, 30][i], 220, [-6, -2, 2, 6][i], 3 + i, { h: 307 })).join('')}
-    ${price(170, 1130, 740, 'Tu prends lequel&nbsp;?', GAMES.dragonball[1], -3, 76)}${mark}`,
+  // Choisis ton combattant, Dragon Ball Masters (29/12/2026, remade on 27/12, combattant-dragonball-reel.html):
+  // the four Zenkai starter decks SD17 to SD20, their boxes (TCGplayer; SD17 The Card Vault's render).
+  'combattantdb': `${kick('COMBATTANT · DRAGON BALL MASTERS', GAMES.dragonball[1])}${big(350, 'Ton premier deck&nbsp;?<br><span style="color:' + GAMES.dragonball[1] + '">Choisis ton héros.</span>', 100)}
+    ${['sd17-box', 'sd18-deck', 'sd19-deck', 'sd20-deck'].map((f, i) => card(`assets/dbm-${f}.jpg`, 80 + i * 236, 680 + [34, 0, 0, 34][i], 210, [-6, -2, 2, 6][i], 3 + i, { h: 357 })).join('')}
+    ${price(170, 1150, 740, 'Tu prends lequel&nbsp;?', GAMES.dragonball[1], -3, 76)}${mark}`,
   // Sorti hier : OP18 et Star Wars Unlimited Icons (21/11/2026).
   'op18icons': `${kick('SORTI HIER · ONE PIECE ET STAR WARS UNLIMITED', GAMES.onepiece[1])}${big(350, 'Déjà <span style="color:${GAMES.onepiece[1]}">1 500 $</span><br>pour une carte.', 112)}
     ${card('assets/carte-op18-031-robin-manga.jpg', 330, 650, 420, -3, 3)}

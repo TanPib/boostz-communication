@@ -1,57 +1,67 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><title>BoostZ choisis ton combattant Dragon Ball</title>
 <link rel="stylesheet" href="fonts/local.css">
-<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+<script src="posts-emblems.js"></script><script src="change-donnees.js"></script><script src="stickers.js"></script>
 </head><body><script>
-// "Choisis ton combattant", Dragon Ball Super Card Game Fusion World edition
-// (29/12/2026): which hero for a first deck? The four founding starter decks
-// (FS01 to FS04, out on 16/02/2024), one per colour, as a fighting-game select
-// screen: the cursor stops on each leader in turn, its card fills the preview,
-// then the question. Leader scans: Bandai's official card images
-// (dbs-cardgame.com, English edition, front side), Image workflow.
-// Colours and leaders: the cards themselves. Play styles: beginner guides read
-// on 16/12/2026 (shonentcg.com and geekydomain.com for red, blue and green,
-// dotgg.gg and alcasthq.com for yellow), worded as their opinion. The closing promises no
-// price: the app's Dragon Ball catalogue is the Masters format only, not
-// Fusion World (quality control, 16/12/2026).
+// "Choisis ton combattant", Dragon Ball Super Card Game Masters edition
+// (29/12/2026, remade on 27/12: since 21/12 Dragon Ball in BoostZ posts means
+// Masters, the game the app follows, never Fusion World). Which hero for a
+// first deck? The four Zenkai starter decks SD17 to SD20 (September 2022, one
+// per colour, the last full set of Masters starter decks, still sold), as a
+// fighting-game select screen: the cursor stops on each deck in turn, its box
+// fills the preview with its leader, colour, universe and price, then the
+// question.
+// Leaders, colours and the cards each deck holds: the app's catalogue (Bandai's
+// French card list, CatalogCard SD17-SD20). Deck boxes: TCGplayer product
+// images for SD18 to SD20; SD17's TCGplayer and Bandai images are only
+// 247 x 420 px, so its box is The Card Vault's render (800 x 800, cropped to
+// the box, 471 x 799, on white like the others). The leader card scans of Bandai and TCGplayer all carry a "SAMPLE" watermark,
+// so the boxes stand in for them: they show each leader.
+// Prices: the app's cote (SealedProduct, TCGplayer market price of the English
+// deck, recorded 26/12/2026), converted at the ECB rate of 24/12 (eurDu).
 window.PUB = '2026-12-29';
 const C = GAMES.dragonball[1];
+const DAY = '2026-12-26';
+// [code, box, leader, colour, colour hex, deck name, universe, price USD]
 const FIGHTERS = [
-  ['fs01', 'Son Goku', 'Rouge', '#E8485E', 'équilibré,<br>conseillé pour débuter'],
-  ['fs02', 'Vegeta', 'Bleu', '#3AA9FF', 'contrôle<br>et pioche'],
-  ['fs03', 'Broly', 'Vert', '#3DBE6C', 'monte son énergie,<br>puis frappe fort'],
-  ['fs04', 'Freezer', 'Jaune', '#F4C430', 'contrôle&nbsp;: met au repos<br>les cartes adverses'],
+  ['SD17', 'assets/dbm-sd17-box.jpg', 'Pan', 'Rouge', '#E8485E', 'Red Rage', '<i>Dragon Ball GT</i>,<br>avec Son Goku SS4', 11.25],
+  ['SD18', 'assets/dbm-sd18-deck.jpg', 'Trunks', 'Bleu', '#3AA9FF', 'Blue Future', 'Trunks du futur,<br>avec Vegetto SSB', 9.75],
+  ['SD19', 'assets/dbm-sd19-deck.jpg', 'Gotenks', 'Vert', '#3DBE6C', 'Green Fusion', 'la fusion de Goten et Trunks,<br>avec Gogeta SS3', 6.01],
+  ['SD20', 'assets/dbm-sd20-deck.jpg', 'Son Goku', 'Jaune', '#F4C430', 'Yellow Transformation', 'Son Goku enfant,<br>avec Bulma et Yamcha', 7.85],
 ];
-const S0 = 1.4, D = 2.5, ASK = S0 + FIGHTERS.length * D + .1, OUT = ASK + 3.4;
-const RW = 200, RH = 280, RY = 1150, RX = (i) => 70 + i * 245;
-const leader = (f) => `assets/fw-${f}-leader-f.webp`;
+const S0 = 1.4, D = 2.8, ASK = S0 + FIGHTERS.length * D + .1, OUT = ASK + 3.4;
+const BOXR = 1000 / 589;
+const RW = 170, RH = Math.round(RW * BOXR), RY = 1150, RX = (i) => 95 + i * 240;
+const PW = 370, PH = Math.round(PW * BOXR);
 
-// The preview: the hovered fighter's card in large, its deck, colour and style.
-const preview = ([f, name, col, cc, style], k) => {
+// The preview: the hovered deck's box in large, its leader, colour, universe and price.
+const preview = ([code, box, name, col, cc, deck, uni, usdP], k) => {
   const s = S0 + k * D, o = s + D - .05;
-  return `${card(leader(f), 90, 420, 440, -3, 3, { h: 614, attrs: A(s, o, -3) })}
-  <div class="abs" style="left:590px;top:450px;width:440px" ${A(s + .15, o, 0, 'rise')}>
-    <div class="lab" style="font-size:26px;letter-spacing:5px;color:${C}">DECK ${f.toUpperCase()}</div>
-    <div class="h" style="font-size:96px;margin-top:14px">${name}</div>
-    <div class="h" style="font-size:52px;margin-top:22px;color:${cc}">${col}</div>
-    <div class="ui" style="font-size:34px;line-height:1.3;margin-top:26px;color:rgba(245,242,251,.85)">${style}</div></div>`;
+  return `${card(box, 100, 430, PW, -3, 3, { h: PH, fit: 'cover', attrs: A(s, o, -3) })}
+  <div class="abs" style="left:545px;top:440px;width:480px" ${A(s + .15, o, 0, 'rise')}>
+    <div class="lab" style="font-size:24px;letter-spacing:5px;color:${C}">DECK ${code}</div>
+    <div class="ui" style="font-size:28px;margin-top:8px;color:rgba(245,242,251,.7);white-space:nowrap">${deck} · leader</div>
+    <div class="h" style="font-size:${name.length > 7 ? 84 : 96}px;margin-top:4px;white-space:nowrap">${name}</div>
+    <div class="h" style="font-size:52px;margin-top:16px;color:${cc}">${col}</div>
+    <div class="ui" style="font-size:31px;line-height:1.3;margin-top:22px;color:rgba(245,242,251,.85)">${uni}</div></div>
+  ${st(560, 930, 330, 120, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:66px;color:${DARK};white-space:nowrap">${eur(eurDu(usdP, DAY))}</div>`, { fill: C, r: 3, z: 6, attrs: A(s + .4, o, 3) })}`;
 };
-// The roster: the four leaders, always there; the cursor frames the current one.
-const roster = FIGHTERS.map(([f, name, , cc], i) => `${card(leader(f), RX(i), RY, RW, 0, 2, { h: RH, attrs: A(.5 + i * .1, null, 0) })}
-  <div class="abs ui" style="left:${RX(i) - 20}px;top:${RY + RH + 26}px;width:${RW + 40}px;text-align:center;font-size:30px;white-space:nowrap" ${A(.6 + i * .1, null, 0, 'rise')}>${name}</div>
-  <div class="abs" style="left:${RX(i) + RW / 2 - 40}px;top:${RY + RH + 76}px;width:80px;height:12px;border-radius:6px;background:${cc}" ${A(.6 + i * .1, null, 0, 'fade')}></div>`).join('');
+// The roster: the four boxes, there until the end text; the cursor frames the current one.
+const roster = FIGHTERS.map(([code, box, name, , cc], i) => `${card(box, RX(i), RY, RW, 0, 2, { h: RH, attrs: A(.5 + i * .1, OUT, 0) })}
+  <div class="abs ui" style="left:${RX(i) - 30}px;top:${RY + RH + 24}px;width:${RW + 60}px;text-align:center;font-size:29px;white-space:nowrap" ${A(.6 + i * .1, OUT, 0, 'rise')}>${name}</div>
+  <div class="abs" style="left:${RX(i) + RW / 2 - 40}px;top:${RY + RH + 70}px;width:80px;height:12px;border-radius:6px;background:${cc}" ${A(.6 + i * .1, OUT, 0, 'fade')}></div>`).join('');
 const cursor = FIGHTERS.map((_, k) => `<div class="abs" style="left:${RX(k) - 22}px;top:${RY - 22}px;width:${RW + 44}px;height:${RH + 44}px;border:10px solid ${C};border-radius:30px;z-index:1" ${A(S0 + k * D, S0 + (k + 1) * D - .05, 0, 'fade')}>
   <div class="ui" style="position:absolute;left:-18px;top:-34px;background:${VIOLET};color:#fff;border:5px solid ${INK};border-radius:16px;padding:2px 14px;font-size:28px;box-shadow:6px 6px 0 ${SHADOW}">P1</div></div>`).join('');
 
-reel(`${ghosts([[930, 300, 80, 6], [950, 1700, 70, -8]])}
-  ${reelPath('M-20 1840 C160 1790 300 1890 520 1850 S860 1780 1100 1820')}
-  ${head('CHOISIS TON COMBATTANT', 'dragonball', 'Fusion World')}
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(0, OUT - .3, 0, 'fade')}>${ghosts([[930, 215, 70, 8], [955, 840, 58, -8]])}</div>
+  ${reelPath('M-20 1850 C160 1800 300 1900 520 1860 S860 1790 1100 1830')}
+  ${head('CHOISIS TON COMBATTANT', 'dragonball', 'Masters')}
   <div class="abs h" style="left:70px;top:190px;width:940px;font-size:84px" ${A(.2, OUT, 0, 'rise')}>Ton premier deck&nbsp;?<br><span style="color:${C}">Choisis ton héros.</span></div>
   ${FIGHTERS.map(preview).join('')}
   ${roster}${cursor}
   ${st(120, 560, 840, 200, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:92px;color:${DARK}">Tu prends lequel ?</div>`, { fill: C, r: -2, z: 6, attrs: A(ASK, OUT, -2) })}
   <div class="abs mut" style="left:0;top:820px;width:1080px;text-align:center;font-weight:600;font-size:40px" ${A(ASK + .5, OUT, 0, 'rise')}>Un seul héros, réponds en commentaire</div>
-  <div class="abs" style="left:70px;right:70px;top:1620px;text-align:center;font-family:Exo;font-size:22px;line-height:1.35;color:rgba(255,255,255,.45)" ${A(.6, OUT, 0, 'fade')}>Dragon Ball Super Card Game Fusion World, decks de démarrage FS01 à FS04 (sortis le 16/02/2024). Cartes&nbsp;: Bandai. Styles de jeu&nbsp;: guides shonentcg.com, geekydomain.com, dotgg.gg et alcasthq.com, lus le 16/12/2026.</div>
+  <div class="abs" style="left:70px;right:70px;top:1655px;text-align:center;font-family:Exo;font-size:22px;line-height:1.35;color:rgba(255,255,255,.45)" ${A(.6, OUT, 0, 'fade')}>Dragon Ball Super Card Game Masters, decks de démarrage Zenkai SD17 à SD20 (septembre 2022). Leaders et cartes&nbsp;: liste officielle Bandai. Prix&nbsp;: cote de l’appli BoostZ, prix du marché TCGplayer des decks en anglais (11,25&nbsp;$, 9,75&nbsp;$, 6,01&nbsp;$, 7,85&nbsp;$) convertis au taux BCE du 24/12, relevés le 26/12/2026. Boîtes&nbsp;: TCGplayer (SD18 à SD20), The Card Vault (SD17).</div>
   <div class="abs h" style="left:0;top:500px;width:1080px;text-align:center;font-size:88px" ${A(OUT + .2, null, 0, 'rise')}>À toi de jouer.<br><span style="color:${C}">Bon premier combat&nbsp;!</span></div>
   <div ${A(OUT + .7, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, OUT + 3.6);
 </script></body></html>
