@@ -261,7 +261,7 @@ POSTS = {  # date: (IPs, photo credit or '')
  '2026-12-26-2': ('W', "Images des cartes : warcraft.wiki.gg."),
  '2026-12-29-2': ('D', "Photos des produits : TCGplayer (decks SD18 à SD20) et The Card Vault (deck SD17), éditions anglaises."),
  '2026-12-27-2': ('MT', "Photos des produits : TCGplayer."),
- '2026-12-31': (ALL, "Photos des produits : TCGplayer. Visuel du booster EB-06 : Bandai, via onepiece.gg."),
+ '2026-12-31': (ALL, "Photos des produits : TCGplayer. Pack Récompense Série 10 : The Pokémon Company (pokemon.fr). Présentoir Legacy of Skywalker : Fantasy Flight Games, via ICv2."),
  '2026-12-22-2': ('O', "Image de la carte : visuel officiel Bandai (marqué « SAMPLE »), via TCGplayer. Image du display : TCGplayer."),
  '2027-01-02-2': ('O', "Images des cartes : visuels officiels Bandai, via TCGplayer."),
  '2027-01-01-2': ('O', "Images des cartes : visuels officiels Bandai, via TCGplayer."),
