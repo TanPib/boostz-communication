@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ histoire du Dragon Noir aux Yeux Rouges</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// L'histoire d'une carte (type 22), Reel (sat. 18/09/2027, 18:00, slug histoire-yeux-rouges): Dragon Noir aux Yeux
+// Rouges, Joey's card, from its first printing to its latest reprint. Built from histoire-faucon-reel.html
+// (04/09/2027: one beat per date) with a layout of its own, so that it looks neither like the Faucon log book
+// nor like the Kangourex carousel of 11/09: a big year counter at the top, each printing landing on a pile of
+// cards in the middle, the headline and the line under the pile.
+// Facts (Yugipedia, read on 29/12/2026, pages saved in donnees/pages/yr-*):
+// - « Red-Eyes Black Dragon » (yr-yugipedia-card.json): French name « Dragon Noir aux Yeux Rouges »; jp_sets
+//   starts with Vol.3 (Ultra Rare); na_sets LOB-070; fr_sets LDD-F056 (La Légende du Dragon Blanc aux Yeux
+//   Bleus), DDJ-F001 (Deck de Démarrage : Joey) … 31 French printings in all; « In the TCG, this card was
+//   originally printed with the name "Red-Eyes B. Dragon" … errata'd in Legendary Duelists: Season 1 to revert the
+//   abbreviation to "Black" »; cover card of Starter Deck: Joey; « the signature card of Katsuya Jonouchi in the
+//   Yu-Gi-Oh! manga (Joey Wheeler in the anime) »; « This card's first OCG/TCG artwork is taken from chapter 086,
+//   specifically from the panel showing this monster being Summoned »; Kazuki Takahashi « revealed in the foreword
+//   of Yu-Gi-Oh! Volume 21 that this is his 4th favorite monster card ».
+// - Dates: Vol.3, jp_release_date May 27, 1999 (yr-yugipedia-vol3.json); Legend of Blue Eyes White Dragon,
+//   na_release_date March 8, 2002, fr_release_date March 2003, fr_prefix LDD-F (yr-yugipedia-lob.json); Starter
+//   Deck: Joey, fr_name « Deck de Démarrage: Joey », fr_release_date May 2004 (yr-yugipedia-sdj.json); Legendary
+//   Duelists: Season 1, fr « Duellistes Legendaires : Saison 1 », 2 July 2020 in Europe (yr-yugipedia-lds1.json);
+//   LOB 25th Anniversary Edition, 20 April 2023 in Europe, « All languages use LOB as the set abbreviation and
+//   include the 126 cards of the original North American release » (yr-yugipedia-lob25.json), hence LOB-FR070;
+//   Ultimate Tournament Pack 2, fr « Pack de Tournoi Ultime 2 », 5 November 2026 in Europe, UP02-FR001, Ultimate
+//   Rare (yr-yugipedia-up02.json).
+// Images: Yugipedia scans (V3 Japanese, LOB North American 1st edition, LDD French, DDJ French, LDS1 English blue,
+// LOB 25th English, UP02 English; no French scan of the last two there), none stamped « Replica ». No price: the
+// app has none for this card, and the public PSA 10 sales found disagree too much (5 250 $ to 31 200 $, wavy
+// prints apart) to quote one honestly. The figure that ages is the count of French printings (31 on 29/12/2026).
+// Not in PLANNING.md within six weeks: the 12/07 « Même carte, trois langues » LOB-070 is ten weeks earlier.
+// Music: Mixkit n° 737 from 5 s (see MUSIQUES.md); the Kangourex episode of 11/09 has n° 282 in its story.
+window.PUB = '2027-09-18';
+const C = GAMES.yugioh[1];
+const STEP = 4.2, T0 = 3.6;
+const IMG = { v3: 'assets/yr-v3-jp.jpg', lob: 'assets/yr-lob-na-1e.jpg', ldd: 'assets/yr-ldd-fr.png', ddj: 'assets/yr-ddj-fr.jpg',
+  lds1: 'assets/yr-lds1-en.png', lob25: 'assets/yr-lob25-en.png', up02: 'assets/yr-up02-en.png' };
+const CW = 470, CH = Math.round(CW * 1.458), CX = 305, CY = 540;
+// [year, label, headline, line, image, rotation, note under the card]
+const BEATS = [
+  ['1999', '27/05/1999 · JAPON · VOL.3', 'Né dans<br>le manga.', 'Sa première illustration vient du chapitre 86 du manga, la case où il est invoqué.', IMG.v3, -4, 'carte japonaise'],
+  ['2002', '08/03/2002 · ÉTATS-UNIS · LOB-070', '«&nbsp;Red-Eyes<br>B.&nbsp;Dragon&nbsp;»', 'Dans le tout premier booster en anglais, son nom est abrégé&nbsp;: «&nbsp;B.&nbsp;» pour Black.', IMG.lob, 3, 'carte américaine, 1re édition'],
+  ['2003', 'MARS 2003 · FRANCE · LDD-F056', 'Le voilà<br>en français.', 'Il arrive dans La Légende du Dragon Blanc aux Yeux Bleus, sous le numéro 056, pas&nbsp;070.', IMG.ldd, -3, 'carte française'],
+  ['2004', 'MAI 2004 · DECK DE DÉMARRAGE&nbsp;: JOEY', 'La carte<br>de Joey.', 'Il fait la couverture du deck de Joey, le duelliste qui en a fait sa carte fétiche.', IMG.ddj, 4, 'carte française, 1re édition'],
+  ['2020', '02/07/2020 · DUELLISTES LÉGENDAIRES', 'Enfin<br>«&nbsp;Black&nbsp;».', 'En anglais, son nom s’écrit désormais en entier. En français, il n’a jamais changé.', IMG.lds1, -4, 'carte anglaise'],
+  ['2023', '20/04/2023 · LE LOB DES 25 ANS', 'Le 070,<br>enfin.', 'La réédition des 25 ans reprend la liste américaine dans toutes les langues&nbsp;: en français, il devient LOB-FR070.', IMG.lob25, 3, 'carte anglaise'],
+  ['2026', '05/11/2026 · PACK DE TOURNOI ULTIME 2', 'Encore et<br>toujours.', 'Sa dernière édition en date, en rareté Ultimate. Et la 31<sup>e</sup>&nbsp;édition française.', IMG.up02, -2, 'carte anglaise'],
+];
+const END = T0 + BEATS.length * STEP + .6;
+const beat = ([year, k, t, b, img, r, note], i) => {
+  const at = T0 + i * STEP, out = i === BEATS.length - 1 ? END - .3 : at + STEP - .3;
+  // The card lands on the pile and stays there (it leaves only at the end); the texts change with the beat.
+  return `${card(img, CX + [0, 14, -10, 18, -16, 10, 0][i], CY + i * 4, CW, r, 3 + i, { h: CH, attrs: A(at, END - .3, r) })}
+  <div class="abs h" ${A(at, out, 0, 'rise')} style="left:0;top:250px;width:1080px;text-align:center;font-size:170px;line-height:1;color:${C}">${year}</div>
+  <div class="abs lab" ${A(at + .1, out, 0, 'rise')} style="left:40px;right:40px;top:450px;text-align:center;font-size:25px;letter-spacing:4px;color:${VSOFT}">${k}</div>
+  <div class="abs ui" ${A(at + .4, out, 0, 'fade')} style="left:0;top:${CY + CH + 44}px;width:1080px;text-align:center;font-size:22px;color:rgba(245,242,251,.55)">${note}</div>
+  <div class="abs h" ${A(at + .3, out, 0, 'rise')} style="left:70px;width:440px;top:${CY + CH + 96}px;font-size:62px;line-height:1.05">${t}</div>
+  <div class="abs mut" ${A(at + .7, out, 0, 'rise')} style="left:540px;right:60px;top:${CY + CH + 100}px;font-weight:600;font-size:31px;line-height:1.34">${b}</div>`;
+};
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[70, 700, 70, -8], [930, 760, 70, 7]])}</div>
+  ${reelPath('M-20 1840 C160 1800 300 1890 520 1850 S860 1790 1100 1830')}
+  <div class="abs" ${A(.2, END - .3, 0, 'rise')} style="left:70px;top:120px;display:flex;align-items:center;gap:22px">${emblemDisc('yugioh', 84)}<div><div class="lab" style="font-size:26px;letter-spacing:6px;color:${C}">YU-GI-OH!</div><div class="lab" style="font-size:24px;letter-spacing:5px;color:${VSOFT};margin-top:6px">L’HISTOIRE D’UNE CARTE</div></div></div>
+  ${card(IMG.ldd, 290, 330, 500, -3, 3, { h: Math.round(500 * 1.458), attrs: A(.3, T0 - .3, -3) })}
+  <div class="abs h" ${A(.8, T0 - .3, 0, 'rise')} style="left:0;top:1100px;width:1080px;text-align:center;font-size:96px;line-height:1.06">Le dragon<br><span style="color:${C}">de Joey.</span></div>
+  <div class="abs mut" ${A(1.4, T0 - .3, 0, 'rise')} style="left:80px;right:80px;top:1330px;text-align:center;font-weight:600;font-size:38px;line-height:1.3">Dragon Noir aux Yeux Rouges,<br>de 1999 à aujourd’hui.</div>
+  ${BEATS.map(beat).join('')}
+  <div class="abs" ${A(T0, END - .3, 0, 'fade')} style="left:70px;right:70px;top:1560px;text-align:center;font-family:Exo;font-size:22px;line-height:1.4;color:rgba(255,255,255,.45)">Sources&nbsp;: Yugipedia («&nbsp;Red-Eyes Black Dragon&nbsp;», dates et listes des sets), relevé le 29/12/2026. Images&nbsp;: Yugipedia. Yu-Gi-Oh!&nbsp;: ©&nbsp;Studio Dice / Shueisha, TV TOKYO, KONAMI.</div>
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:400px;width:1080px;text-align:center;font-size:80px;line-height:1.08">Le 4<sup style="font-size:.5em">e</sup> monstre préféré<br><span style="color:${C}">de son créateur.</span></div>
+  <div class="abs mut" ${A(END + .4, null, 0, 'rise')} style="left:90px;right:90px;top:640px;text-align:center;font-weight:600;font-size:32px;line-height:1.3">Kazuki Takahashi l’écrit dans la préface du tome 21 du manga. Et toi, il est dans ton top&nbsp;?</div>
+  <div ${A(END + .8, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(880, 110)}</div>`, END + 3.8);
+</script></body></html>

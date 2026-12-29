@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ zoom Wei Wang</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Zoom sur un artiste" (type 23), Warcraft, thu. 16/09/2027 (10:00, slug artiste-wei-wang): Wei Wang and his
+// illustrations for the World of Warcraft TCG. Copied from artiste-alex-horley.html (15/08/2027, the previous
+// Warcraft episode); none of Horley's cards comes back here.
+// Facts, read on 29/12/2026 (pages saved in donnees/pages/):
+// - warcraft.wiki.gg, « Wei Wang » (aww-wiki.json): alias Glowei; joined Blizzard « after he met Mike Morhaime in
+//   China and showed him his portfolio » (BlizzPro, 05/11/2016, cited there); « the majority of the most iconic
+//   artwork for World of Warcraft, such as expansion box cover art, race leader loading screens, and content patch
+//   artwork »; « art for many World of Warcraft Trading Card Game cards, some of which have also been used for
+//   Hearthstone »; concept art for the Warcraft film; left Blizzard on 17/01/2017; founded Imagendary Studios, a game
+//   studio, in January 2021. Its gallery lists the TCG art of Chromie, Kael'thas Sunstrider, Jaina Apprentice of
+//   Antonidas, Varanis Bitterstar, Nimaasus and « NOW FOR YOU, INSECTS! » (Ragnaros).
+// - warcraft.wiki.gg, « World of Warcraft Trading Card Game » (jwow-wiki-tcg.json, saved on 21/12/2026): first set
+//   Heroes of Azeroth, October 2006; latest set Reign of Fire, July 2013; and « Cryptozoic Entertainment »
+//   (wq-cryptozoic.json): Reign of Fire announced in August 2013 as the last set.
+// - Every card shown reads « Art by: Wei Wang » on its scan; set, number and year read on the scans: Chromie Heroes of
+//   Azeroth 277/361 (2006), Varanis Bitterstar BC Promo 2/3 (2006), Nimaasus the Implacable BC Promo 1/3 (2006), Krog
+//   the Deathfist Wrathgate 14/220 (2010), Prince Kael'thas Sunstrider Servants of the Betrayer 213/264, Jaina,
+//   Apprentice of Antonidas Reign of Fire 83/197, Rexxar the Wanderer Reign of Fire 165/197, Anub'arak, The Traitor
+//   King Reign of Fire 121/197 (2013).
+// - Prices: the app's CardPrice rows (game wow, language '' = TCGplayer market price via tcgcsv, English cards, in
+//   euros at the ECB rate), updated 28/12/2026: Prince Kael'thas Sunstrider 32.73 €, Chromie 20.57 €, Varanis
+//   Bitterstar 5.91 €, Krog the Deathfist 1.87 €. To check again on 15/09/2027 (rafraichir).
+// - Mike Morhaime co-founded the studio (Silicon & Synapse, 1991) with Allen Adham and Frank Pearce: GamesRadar, « 23
+//   years ago, 3 UCLA grads started Blizzard Entertainment », through a web search of 29/12/2026.
+// Portrait: none. No freely licensed photo of him was found on Wikimedia Commons (web search of 29/12/2026).
+// Scans: warcraft.wiki.gg card files (« … TCG Card.png », 745 x 1040).
+window.PUB = '2027-09-16';
+const G = 'wow', GC = GAMES[G][1], SUB = 'Zoom sur un artiste';
+const IMG = {
+  kael: 'assets/aww-kaelthas.png', chromie: 'assets/aww-chromie.png', varanis: 'assets/aww-varanis.png',
+  nimaasus: 'assets/aww-nimaasus.png', krog: 'assets/aww-krog.png', jaina: 'assets/aww-jaina.png',
+  rexxar: 'assets/aww-rexxar.png', anubarak: 'assets/aww-anubarak.png',
+};
+const CRED = 'Scans&nbsp;: warcraft.wiki.gg, cartes anglaises. World of Warcraft&nbsp;: ©&nbsp;Blizzard Entertainment.';
+const WIKI = 'warcraft.wiki.gg, «&nbsp;Wei Wang&nbsp;», lu le 29/12/2026';
+const lbl = (x, w, y, t) => `<div class="abs mut" style="left:${x}px;width:${w}px;top:${y}px;font-weight:600;font-size:24px;text-align:center;line-height:1.25">${t}</div>`;
+// One row of the price slide: the card, its name and set, then its price.
+const row = (y, img, name, set, v) => `${card(img, 90, y, 140, -3, 3)}
+  <div class="abs" style="left:280px;top:${y + 4}px;width:730px">
+    <div class="ui" style="font-size:36px;white-space:nowrap">${name}</div><div class="mut" style="font-weight:600;font-size:24px;margin-top:2px;white-space:nowrap">${set}</div>
+    <div style="display:flex;align-items:center;gap:22px;margin-top:10px"><span class="h" style="font-size:46px;color:${GC};min-width:210px;white-space:nowrap">${eur(v)}</span><div style="white-space:nowrap"><div class="ui" style="font-size:24px;line-height:1.15">carte anglaise</div><div class="mut" style="font-size:20px;font-weight:600;line-height:1.2">cote BoostZ, prix TCGplayer</div></div></div></div>`;
+carousel([
+  ['1-couverture', `${ghosts([[80, 1010, 70, -6], [930, 1010, 70, 8]])}${track(0, 1180, .4)}${head('ZOOM SUR UN ARTISTE', G, 'Wei Wang')}
+    ${card(IMG.chromie, 100, 230, 290, -9, 2)}${card(IMG.varanis, 690, 230, 290, 9, 2)}${card(IMG.kael, 380, 190, 320, 0, 3)}
+    <div class="abs h" style="left:0;top:700px;width:1080px;text-align:center;font-size:76px;white-space:nowrap">Wei Wang,<br><span style="color:${GC}">le peintre d’Azeroth.</span></div>
+    <div class="abs mut" style="left:0;top:920px;width:1080px;text-align:center;font-weight:600;font-size:34px">Ses cartes du JCC World of Warcraft, du premier set au dernier.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    ${location.hash === '#tiktok' ? '' : '<div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>'}`],
+  ['2-qui', `${track(1, 1150, .15)}${head('QUI EST-CE ?', G, SUB)}
+    <div class="abs h" style="left:70px;top:186px;font-size:76px">L’artiste<br><span style="color:${GC}">des boîtes de WoW.</span></div>
+    <div class="abs ui" style="left:70px;right:70px;top:400px;font-size:33px;line-height:1.4">Surnommé Glowei, il signe chez Blizzard une grande partie des images les plus célèbres de World of Warcraft&nbsp;: des couvertures de boîtes, des écrans de chargement, les affiches des mises à jour. Et beaucoup de cartes du JCC.</div>
+    ${st(70, 700, 940, 320, `<div style="padding:34px 46px;color:${DARK}"><div class="lab" style="font-size:22px;letter-spacing:3px">LE SAVAIS-TU ?</div><div class="ui" style="font-size:33px;line-height:1.35;margin-top:14px">Il entre chez Blizzard après avoir montré son portfolio à Mike Morhaime, cofondateur du studio, rencontré en Chine. Parti le 17/01/2017, il fonde son studio de jeux, Imagendary, en 2021.</div></div>`, { fill: GC, r: -1.5, z: 3 })}
+    ${src('Sources&nbsp;: ' + WIKI + ' (d’après BlizzPro, 05/11/2016)&nbsp;; GamesRadar, «&nbsp;23 years ago, 3 UCLA grads started Blizzard Entertainment&nbsp;» (Mike Morhaime, cofondateur).')}`],
+  ['3-heros', `${track(2, 1205, .15)}${head('SES HÉROS', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:84px">Trois héros,<br><span style="color:${GC}">trois classes.</span></div>
+    <div class="abs ui" style="left:70px;right:70px;top:395px;font-size:31px;line-height:1.38">Le héros, c’est le personnage que tu joues&nbsp;: sa race, sa classe, sa vie et son pouvoir, qui s’active en retournant la carte.</div>
+    ${card(IMG.varanis, 80, 600, 290, -4, 3)}${card(IMG.nimaasus, 395, 580, 290, 0, 4)}${card(IMG.krog, 710, 600, 290, 4, 3)}
+    ${lbl(60, 320, 1030, 'Varanis Bitterstar<br>Horde<br>elfe de sang mage')}${lbl(380, 320, 1030, 'Nimaasus the Implacable<br>Alliance<br>draeneï paladin')}${lbl(700, 320, 1030, 'Krog the Deathfist<br>Horde<br>orc chevalier de la mort')}
+    ${src('Cartes&nbsp;: BC Promo 2/3 et 1/3 (2006), Wrathgate 14/220 (2010), «&nbsp;Art by: Wei Wang&nbsp;» sur le scan. Le pouvoir «&nbsp;Flip&nbsp;» se lit sur chaque carte. ' + CRED)}`],
+  ['4-legendes', `${track(3, 1205, .15)}${head('LES GRANDS NOMS', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:84px">Les légendes<br><span style="color:${GC}">de Warcraft.</span></div>
+    ${card(IMG.jaina, 80, 430, 290, -4, 3)}${card(IMG.kael, 395, 410, 290, 0, 4)}${card(IMG.rexxar, 710, 430, 290, 4, 3)}
+    ${lbl(65, 320, 870, 'Jaina, Apprentice<br>of Antonidas<br>Reign of Fire, 83/197')}${lbl(380, 320, 870, 'Prince Kael’thas<br>Sunstrider<br>Servants of the Betrayer, 213/264')}${lbl(695, 320, 870, 'Rexxar<br>the Wanderer<br>Reign of Fire, 165/197')}
+    <div class="abs ui" style="left:70px;right:70px;top:1030px;font-size:33px;line-height:1.35;text-align:center">Jaina encore apprentie, le prince<br>des elfes de sang, le chasseur vagabond.</div>
+    ${src('Cartes&nbsp;: «&nbsp;Art by: Wei Wang&nbsp;» sur chaque scan. Galerie de l’artiste&nbsp;: ' + WIKI + '. ' + CRED)}`],
+  ['5-premier-dernier', `${track(4, 1205, .15)}${head('DU PREMIER AU DERNIER', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:84px">De 2006<br><span style="color:${GC}">à 2013.</span></div>
+    ${card(IMG.chromie, 90, 410, 380, -4, 3)}${card(IMG.anubarak, 610, 410, 380, 4, 3)}
+    ${lbl(70, 420, 960, 'Chromie<br>Heroes of Azeroth, 277/361')}${lbl(590, 420, 960, 'Anub’arak, The Traitor King<br>Reign of Fire, 121/197')}
+    <div class="abs ui" style="left:70px;right:70px;top:1060px;font-size:30px;line-height:1.35;text-align:center">Il peint dans le premier set du JCC, en 2006,<br>et jusque dans le dernier, Reign of Fire, en 2013.</div>
+    ${src('Sources&nbsp;: warcraft.wiki.gg, «&nbsp;World of Warcraft Trading Card Game&nbsp;» (premier set Heroes of Azeroth, octobre 2006&nbsp;; dernier set Reign of Fire, juillet 2013). «&nbsp;©2006&nbsp;» et «&nbsp;©2013&nbsp;» sur les scans. ' + CRED)}`],
+  ['6-cote', `${track(5, 1215, .1)}${head('LEUR COTE', G, SUB)}
+    <div class="abs h" style="left:70px;top:160px;font-size:76px">Ses cartes,<br><span style="color:${GC}">à quel prix&nbsp;?</span></div>
+    ${row(360, IMG.kael, 'Prince Kael’thas Sunstrider', 'Servants of the Betrayer, 213/264', 32.73)}
+    ${row(565, IMG.chromie, 'Chromie', 'Heroes of Azeroth, 277/361', 20.57)}
+    ${row(770, IMG.varanis, 'Varanis Bitterstar', 'BC Promo, 2/3', 5.91)}
+    ${row(975, IMG.krog, 'Krog the Deathfist', 'Wrathgate, 14/220', 1.87)}
+    ${src('Cotes&nbsp;: appli BoostZ (prix de marché TCGplayer, cartes anglaises, en euros au taux BCE), relevées le 28/12/2026. ' + CRED)}`],
+  ['7-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(6, 1200, .6)}${head('SUR BOOSTZ', G, SUB)}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:96px">Tu as une carte<br><span style="color:${GC}">de Wei Wang&nbsp;?</span></div>
+    ${back(G, 330, 470, 180, -8, 2)}${back(G, 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>

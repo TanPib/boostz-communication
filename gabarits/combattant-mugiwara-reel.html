@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ choisis ton membre du Chapeau de paille</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Choisis ton combattant", One Piece Card Game (fri. 10/09/2027, 18:00, slug combattant-mugiwara): which member
+// of the Straw Hat crew are you, from Luffy to Jinbe? Copied from combattant-guildes-reel.html (19/05/2027, ten
+// fighters in two rows of five, each shown for 2.5 s).
+// One coherent printing: the ten members in the first deck of the game, ST-01 Straw Hat Crew, in its Super
+// Pre-Release Edition (TCGplayer group 17659, 30/09/2022; the regular deck came out on 02/12/2022 in English,
+// group 3189: donnees/pages/lst-tcgcsv-68-17659-products.json and lst-tcgcsv-68-3189-products.json). The cards,
+// their power and cost: Monkey.D.Luffy ST01-001 (Leader, 5000, 5 Life), Roronoa Zoro ST01-013 (SR, 5000, cost 3),
+// Nami ST01-007 (1000, 1), Usopp ST01-002 (2000, 2), Sanji ST01-004 (4000, 2), Tony Tony.Chopper ST01-006
+// (1000, 1), Nico Robin ST01-008 (5000, 3), Franky ST01-010 (6000, 4), Brook ST01-011 (3000, 2), Jinbe ST01-005
+// (5000, 3): read on the cards and in the app's catalogue (CatalogCard onepiece, 29/12/2026).
+// Why the Super Pre-Release prints: TCGplayer's images of the regular ST01-005 Jinbe and ST01-007 Nami are
+// « Image Coming Soon », and every other Nami or Jinbe tried (20 products, 29/12/2026) is Bandai's visual
+// marked SAMPLE; the Super Pre-Release images are clean, except Jinbe's, which has a white strip on his chest.
+// The producer had filled that strip with pixels of Bandai's SAMPLE visuals; the quality control of 29/12/2026
+// found the SAMPLE residue visible in the Reel and replaced it with an unaltered image of the regular ST01-005
+// Jinbe (no SAMPLE), the product photo of the shop Total Cards (totalcards.net, « One Piece - Starter Deck -
+// Straw Hat Crew - Jinbe - ST01-005 », 800 x 800, card cropped and set to 600 x 838: cmw-st01-005-jinbe-tc.jpg).
+// Same card, same art and text, without the « Super Pre-Release » stamp; slightly softer than the others.
+// Also tried at the control and refused: TCGplayer 1000 px (SPR: same strip; regular: Image Coming Soon),
+// optcgapi and Limitless (SAMPLE), PriceCharting (403).
+// The roles, in the crew's order: capitaine, sabreur, navigatrice, tireur d'élite, cuisinier, médecin,
+// archéologue, charpentier, musicien, timonier (Vikidia, « Équipage de Chapeau de paille »,
+// donnees/pages/cmw-vikidia-equipage.html; Le Claireur Fnac, « One Piece : guide complet des personnages »,
+// cmw-fnac-personnages.html: « Roronoa Zoro, l'épéiste », « Jinbe, le timonier »).
+// No card of these ten in another post from 30/07 to 22/10/2027 (grep of PLANNING.md and the captions,
+// 29/12/2026; the Luffy ST01-001 of 11/07 is two months earlier; theme-pirates, 19/09, shows ST01-012).
+// No prices. Music: see MUSIQUES.md and the captions JSON.
+window.PUB = '2027-09-10';
+const C = GAMES.onepiece[1];
+// [image, name, role, what the card says]
+const FIGHTERS = [
+  ['lst-st01-001-pre-tcgp.jpg', 'Luffy', 'le capitaine', 'Leader du deck&nbsp;: 5000 de puissance, 5&nbsp;Vies'],
+  ['cmw-spr-st01-013-zoro.jpg', 'Zoro', 'le sabreur', '5000 de puissance, coût&nbsp;3'],
+  ['cmw-spr-st01-007-nami.jpg', 'Nami', 'la navigatrice', '1000 de puissance, coût&nbsp;1'],
+  ['cmw-spr-st01-002-usopp.jpg', 'Usopp', 'le tireur d’élite', '2000 de puissance, coût&nbsp;2'],
+  ['cmw-spr-st01-004-sanji.jpg', 'Sanji', 'le cuisinier', '4000 de puissance, coût&nbsp;2'],
+  ['cmw-spr-st01-006-chopper.jpg', 'Chopper', 'le médecin', '1000 de puissance, coût&nbsp;1'],
+  ['cmw-spr-st01-008-robin.jpg', 'Robin', 'l’archéologue', '5000 de puissance, coût&nbsp;3'],
+  ['cmw-spr-st01-010-franky.jpg', 'Franky', 'le charpentier', '6000 de puissance, coût&nbsp;4'],
+  ['cmw-spr-st01-011-brook.jpg', 'Brook', 'le musicien', '3000 de puissance, coût&nbsp;2'],
+  ['cmw-st01-005-jinbe-tc.jpg', 'Jinbe', 'le timonier', '5000 de puissance, coût&nbsp;3'],
+];
+const IMG = (f) => `assets/${f}`;
+// D 2.5, as in the guilds episode (control of 18/12/2026): four lines to read in each preview.
+const S0 = 1.4, D = 2.5, ASK = S0 + FIGHTERS.length * D + .1, OUT = ASK + 3.4;
+const RATIO = 838 / 600;
+// The roster: two rows of five.
+const RW = 150, RH = Math.round(RW * RATIO), RG = (940 - 5 * RW) / 4;
+const RX = (i) => 70 + (i % 5) * (RW + RG);
+const RY = (i) => (i < 5 ? 1010 : 1010 + RH + 120);
+const pcard = (img, x, y, w, r, z, attrs) => card(IMG(img), x, y, w, r, z, { h: Math.round(w * RATIO), attrs });
+// The preview: the hovered member's card in large, the name, the role, what the card says.
+const preview = ([img, name, role, says], k) => {
+  const s = S0 + k * D, o = s + D - .05;
+  return `${pcard(img, 70, 400, 380, -3, 3, A(s, o, -3))}
+  <div class="abs" style="left:500px;top:420px;width:540px" ${A(s + .12, o, 0, 'rise')}>
+    <div class="lab" style="font-size:24px;letter-spacing:5px;color:${VSOFT}">MEMBRE N°&nbsp;${k + 1}</div>
+    <div class="h" style="font-size:100px;line-height:1;margin-top:12px;white-space:nowrap;color:${C}">${name}</div>
+    <div class="ui" style="font-size:44px;line-height:1.2;margin-top:18px">${role}</div></div>
+  <div class="abs" style="left:500px;top:720px;width:520px" ${A(s + .3, o, 0, 'rise')}>
+    <div class="lab" style="font-size:20px;letter-spacing:4px;color:${VSOFT}">SUR SA CARTE</div>
+    <div class="ui" style="font-size:30px;line-height:1.25;margin-top:8px;color:rgba(245,242,251,.85)">${says}</div></div>`;
+};
+const roster = FIGHTERS.map(([img, name], i) => `${pcard(img, RX(i), RY(i), RW, 0, 2, A(.5 + i * .05, OUT, 0))}
+  <div class="abs ui" style="left:${RX(i) - 30}px;top:${RY(i) + RH + 16}px;width:${RW + 60}px;text-align:center;font-size:26px;white-space:nowrap" ${A(.6 + i * .05, OUT, 0, 'rise')}>${name}</div>
+  <div class="abs" style="left:${RX(i) + RW / 2 - 34}px;top:${RY(i) + RH + 58}px;width:68px;height:10px;border-radius:5px;background:${C}" ${A(.6 + i * .05, OUT, 0, 'fade')}></div>`).join('');
+const cursor = FIGHTERS.map((_, k) => `<div class="abs" style="left:${RX(k) - 14}px;top:${RY(k) - 14}px;width:${RW + 28}px;height:${RH + 28}px;border:8px solid ${C};border-radius:22px;z-index:1" ${A(S0 + k * D, S0 + (k + 1) * D - .05, 0, 'fade')}>
+  <div class="ui" style="position:absolute;left:-18px;top:-34px;background:${VIOLET};color:#fff;border:5px solid ${INK};border-radius:16px;padding:2px 14px;font-size:26px;box-shadow:6px 6px 0 ${SHADOW}">P1</div></div>`).join('');
+
+reel(`${reelPath('M-20 1840 C160 1790 300 1890 520 1850 S860 1780 1100 1820')}
+  ${head('CHOISIS TON COMBATTANT', 'onepiece', 'Le Chapeau de paille')}
+  <div class="abs h" style="left:70px;top:190px;width:940px;font-size:84px" ${A(.2, OUT, 0, 'rise')}>Dix pirates.<br><span style="color:${C}">Tu es lequel&nbsp;?</span></div>
+  ${FIGHTERS.map(preview).join('')}
+  ${roster}${cursor}
+  ${st(120, 560, 840, 200, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:84px;color:${DARK}">Ton pirate&nbsp;?</div>`, { fill: C, r: -2, z: 6, attrs: A(ASK, OUT, -2) })}
+  <div class="abs mut" style="left:0;top:820px;width:1080px;text-align:center;font-weight:600;font-size:40px" ${A(ASK + .5, OUT, 0, 'rise')}>Un seul, réponds en commentaire</div>
+  <div class="abs" style="left:70px;right:70px;top:1665px;text-align:center;font-family:Exo;font-size:22px;line-height:1.35;color:rgba(255,255,255,.45)" ${A(.6, OUT, 0, 'fade')}>One Piece Card Game, deck ST-01 Straw Hat Crew (2022, en Super Pre-Release sauf Jinbe), cartes anglaises. Rôles&nbsp;: Vikidia, Le Claireur (Fnac). Images&nbsp;: TCGplayer, Total Cards (Jinbe). ©&nbsp;Eiichiro Oda / Shueisha, Toei Animation, Bandai.</div>
+  <div class="abs h" style="left:0;top:500px;width:1080px;text-align:center;font-size:88px" ${A(OUT + .2, null, 0, 'rise')}>Range tes cartes<br><span style="color:${C}">One Piece dans BoostZ.</span></div>
+  <div ${A(OUT + .7, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, OUT + 3.6);
+</script></body></html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ raretés Lorcana saison 2, épique et iconique</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Les raretés, expliquées", season 2, Lorcana: the two rarities born with chapter 9 (sun. 05/09/2027, 18:00, slug
+// raretes-lorcana-epique-iconique). Copied from raretes-swu-versions.html (11/08/2027). Season 1
+// (raretes.html#lorcana, 12/12/2026) showed the eight rarities with one card each (épique Jasmine 208/207, iconique
+// Lilo & Stitch 244/207, chapter 13); this one puts each new rarity next to the SAME character's ordinary card of the
+// same chapter, then ranks the first ten iconiques. The two iconiques of Hyperia City (Mickey 241/204, Cendrillon
+// 242/204) are left out on purpose: one of them is the subject of the 21/08/2027 analysis.
+// Facts:
+// - Both rarities appear with chapter 9, Fabuleux (« Fabled »): in specialist shops from 29/08/2025 (disneylorcana.com
+//   news of 04/08/2025, « Découvrez-le le 29 août », rle-lorcana-news-rarities.html; Lorcast, rle-lorcast-sets.json),
+//   everywhere on 05/09/2025 (the app's catalogue, CatalogSet.releaseDate); the post goes out two years after the
+//   wide release, to the day, and says so (control of 29/12/2026: « sorti partout le 05/09/2025 »).
+// - Iconique: « amazing new full-card artwork, a custom lore star foil pattern, and 3D hot stamp effects »,
+//   disneylorcana.com/fr, Fabuleux, « Nouvelles raretés et mises à jour » (rle-lorcana-fabled-gb.html), read on 29/12/2026.
+// - Épique: the same art as the ordinary card, borderless, rainbow foil (Rare Candy, « Lorcana's New Iconic and Epic
+//   Rarities », rle-rarecandy.html); both take the foil slot of the booster, like the enchantées (same source); no
+//   pull rate is published by Ravensburger (same source, and CoolStuffInc, 23/05/2025, through a web search).
+// - Counts and numbers: the app's catalogue (CatalogCard, game lorcana, 29/12/2026): 18 épiques and 2 iconiques in each
+//   of chapters 9 to 14; épiques 205 to 222 (208 to 225 in chapter 13, 207 cards), iconiques 241-242 (244-245 in 13).
+//   Read on the scans: Aurore 6/204 and 206/204 (art Jeanne Plounevez), Minnie 5/204 (Ellie Horie) and 241/204
+//   (Alice Pisoni).
+// - Prices: the app's cote (CardPrice, language '' = TCGplayer market price of the ENGLISH card via tcgcsv, converted
+//   by the app at the ECB rate of 28/12/2026, 0.93659), updated 28/12/2026. Aurore 6: 1.31 $ = 1.23 €; Aurore 206:
+//   23.29 $ = 21.81 €; Minnie 5: 0.83 $ = 0.78 €; Minnie 241: 3 235.71 $ = 3 030.53 €. Median of the 90 épiques of
+//   chapters 9 to 13: 3.79 €; the dearest épique, Elsa Reine des Neiges 210/204: 36.41 €; the cheapest of the ten
+//   iconiques, Merida 242/204: 797.81 € (21.9 times 36.41). TO CHECK AGAIN on 04/09/2027 (rafraichir).
+// Scans: the official French images of the app's catalogue (api.lorcana.ravensburger.com, 1468 x 2048).
+window.PUB = '2027-09-05';
+const game = 'lorcana', C = GAMES[game][1], SUB = 'Les raretés, saison 2';
+const RL = (n) => `rle-${n}.jpg`, IW = 1468, IH = 2048;
+const D = '28/12/2026';
+const P = { aurore6: 1.23, aurore206: 21.81, minnie5: 0.78, minnie241: 3030.53, medEpique: 3.79, maxEpique: 36.41 };
+// The first ten iconiques (chapters 9 to 13), the app's cote of 28/12/2026, dearest first.
+const ICO = [
+  ['minnie-241', 'Minnie, Adorable princesse', 'Fabuleux · 241', 3030.53],
+  ['mickey-242', 'Mickey Mouse, Brave petit prince', 'Fabuleux · 242', 2341.48],
+  ['buzz-241', 'Buzz l’Éclair, Ranger de la jungle', 'Contrées Inconnues · 241', 1628.98],
+  ['belle-245', 'Belle & La Bête, Tout comme les étoiles', 'Invasion Épineuse ! · 245', 1452.50],
+  ['ariel-241', 'Ariel, Voix éthérée', 'Lueurs dans les Profondeurs · 241', 1299.83],
+  ['lilo-244', 'Lilo & Stitch, Amis qui aiment s’amuser', 'Invasion Épineuse ! · 244', 1236.35],
+  ['vaiana-242', 'Vaiana, Exploratrice curieuse', 'Givresort · 242', 1052.34],
+  ['pocahontas-241', 'Pocahontas, Gardienne de la paix', 'Givresort · 241', 921.83],
+  ['hades-242', 'Hadès, Cherchant un accord', 'Lueurs dans les Profondeurs · 242', 908.24],
+  ['merida-242', 'Merida, Archère redoutable', 'Contrées Inconnues · 242', 797.81],
+];
+const RATIO = Math.round(ICO[ICO.length - 1][3] / P.maxEpique);
+const PRIXSRC = `Prix&nbsp;: cote de l’appli BoostZ, prix de marché TCGplayer des cartes anglaises, convertis au taux BCE, le ${D}.`;
+const CRED = 'Cartes&nbsp;: images officielles françaises (Ravensburger). ©&nbsp;Disney, édité par Ravensburger.';
+const E = (v) => eur(v).replace(' €', '&nbsp;€');
+const lcard = (n, x, y, w, r = 0, z = 3) => card('assets/' + RL(n), x, y, w, r, z);
+const lbl = (x, w, y, t, size = 26) => `<div class="abs mut" style="left:${x}px;width:${w}px;top:${y}px;font-family:Exo;font-weight:600;font-size:${size}px;text-align:center;line-height:1.25">${t}</div>`;
+const price = (x, w, y, v, hot) => `<div class="abs h" style="left:${x}px;width:${w}px;top:${y}px;text-align:center;font-size:${hot ? 64 : 52}px;color:${hot ? C : '#F5F2FB'};white-space:nowrap">${E(v)}</div><div class="abs mut" style="left:${x}px;width:${w}px;top:${y + (hot ? 84 : 74)}px;text-align:center;font-weight:600;font-size:24px">carte anglaise, cote BoostZ</div>`;
+// A magnified area of a scan, as a sticker (same as raretes-swu-versions.html).
+const zoom = (img, [zx, zy, zw, zh], x, y, k, r = 2) => `<div class="abs" style="left:${x}px;top:${y}px;width:${zw * k}px;height:${zh * k}px;border:7px solid ${INK};border-radius:24px;box-shadow:12px 12px 0 ${SHADOW};overflow:hidden;z-index:5;transform:rotate(${r}deg);background:url(assets/${img}) ${-zx * k}px ${-zy * k}px / ${IW * k}px ${IH * k}px no-repeat"></div>`;
+const NUM = [40, 1962, 330, 66], SYM = [660, 1912, 150, 112];
+const mark = (y, t) => `<div class="abs lab" style="left:70px;top:${y}px;font-size:22px;letter-spacing:5px;color:${VSOFT}">${t}</div>`;
+const line = (y, t, size = 34) => `<div class="abs ui" style="left:70px;width:940px;top:${y}px;font-size:${size}px;line-height:1.3">${t}</div>`;
+// One ranking row: a small card, the name, the set and number, the price.
+const row = (y, [n, name, set, v], i) => `${card('assets/' + RL(n), 92, y, 52, [-4, 3, -3, 4, -2, 3, -3, 2, -4, 3][i], 3, { h: 73 })}
+  <div class="abs" style="left:180px;top:${y + 4}px;width:560px"><div class="ui" style="font-size:27px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${name}</div><div class="mut" style="font-weight:600;font-size:21px;margin-top:2px;white-space:nowrap">${set}</div></div>
+  <div class="abs h" style="left:720px;top:${y + 14}px;width:290px;text-align:right;font-size:44px;color:${i ? '#F5F2FB' : C};white-space:nowrap">${E(v)}</div>`;
+carousel([
+  ['1-couverture', `${ghosts([[70, 1080, 80, -6], [930, 1060, 70, 8]])}${track(0, 1180, .4)}${head('LE GUIDE · SAISON 2', game, 'Épique et iconique')}
+    ${lcard('aurore-206', 110, 250, 270, -8, 2)}${lcard('minnie-241', 405, 215, 280, 0, 3)}${lcard('mickey-242', 710, 250, 270, 8, 2)}
+    <div class="abs h" style="left:0;top:690px;width:1080px;text-align:center;font-size:84px">Épique, iconique&nbsp;:<br><span style="color:${C}">tu t’y retrouves&nbsp;?</span></div>
+    <div class="abs mut" style="left:0;top:925px;width:1080px;text-align:center;font-weight:600;font-size:34px;line-height:1.35">Les deux raretés nées avec Fabuleux, sorti partout<br>le 05/09/2025&nbsp;: il y a deux ans jour pour jour.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    ${location.hash === '#tiktok' ? '' : '<div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>'}`],
+  ['2-epique', `${track(1, 335, .1)}${head('RARETÉ 1 / 2', game, SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:100px">Épique</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${C}">Epic · depuis le chapitre 9</div>
+    ${lcard('aurore-6', 80, 380, 400, -3, 3)}${lcard('aurore-206', 600, 380, 400, 3, 4)}
+    ${lbl(70, 420, 965, 'Aurore 6/204<br>dans le set&nbsp;: inhabituelle')}${lbl(590, 420, 965, 'Aurore 206/204<br>l’épique')}
+    ${price(70, 420, 1040, P.aurore6)}${price(590, 420, 1032, P.aurore206, true)}
+    ${src(PRIXSRC + ' Fabuleux, chapitre 9, scans en VF. ' + CRED)}`],
+  ['3-epique-repere', `${track(2, 368, .05)}${head('L’ÉPIQUE, LE REPÈRE', game, SUB)}
+    <div class="abs h" style="left:70px;top:160px;font-size:84px">Même dessin,<br><span style="color:${C}">autre numéro.</span></div>
+    ${mark(400, 'LE NUMÉRO')}${zoom(RL('aurore-206'), NUM, 70, 440, 1.5, -1)}
+    ${mark(400, '').replace('left:70px', 'left:640px').replace('></div>', '>LE SYMBOLE</div>')}${zoom(RL('aurore-206'), SYM, 640, 440, 2.4, 2)}
+    ${line(780, `Après les 204 cartes du set&nbsp;: les numéros <span style="color:${C}">205 à 222</span> (208 à 225 au chapitre 13). 18&nbsp;épiques par chapitre.`)}
+    ${line(905, 'La même illustration que la carte du set, sans cadre, en brillance arc-en-ciel.')}
+    ${line(1030, `Comme l’enchantée, elle prend la place de la carte brillante du booster. Une épique vaut <span style="color:${C}">${E(P.medEpique)}</span> en médiane.`)}
+    ${src('Sources&nbsp;: catalogue de l’appli BoostZ (numéros, 18 épiques par chapitre, médiane des 90 épiques des chapitres 9 à 13), Rare Candy («&nbsp;Lorcana’s New Iconic and Epic Rarities&nbsp;»), lus le 29/12/2026. ' + PRIXSRC + ' ' + CRED)}`],
+  ['4-iconique', `${track(3, 335, .1)}${head('RARETÉ 2 / 2', game, SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:100px">Iconique</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${C}">Iconic · depuis le chapitre 9</div>
+    ${lcard('minnie-5', 80, 380, 400, -3, 3)}${lcard('minnie-241', 600, 380, 400, 3, 4)}
+    ${lbl(70, 420, 965, 'Minnie 5/204<br>dans le set&nbsp;: très rare')}${lbl(590, 420, 965, 'Minnie 241/204<br>l’iconique')}
+    ${price(70, 420, 1040, P.minnie5)}${price(590, 420, 1032, P.minnie241, true)}
+    ${src(PRIXSRC + ' Fabuleux, chapitre 9, scans en VF. ' + CRED)}`],
+  ['5-iconique-repere', `${track(4, 368, .05)}${head('L’ICONIQUE, LE REPÈRE', game, SUB)}
+    <div class="abs h" style="left:70px;top:160px;font-size:84px">Un autre dessin,<br><span style="color:${C}">deux par chapitre.</span></div>
+    ${mark(400, 'LE NUMÉRO')}${zoom(RL('minnie-241'), NUM, 70, 440, 1.5, -1)}
+    ${mark(400, '').replace('left:70px', 'left:640px').replace('></div>', '>LE SYMBOLE</div>')}${zoom(RL('minnie-241'), SYM, 640, 440, 2.4, 2)}
+    ${line(780, `Les numéros <span style="color:${C}">241 et 242</span>, après les épiques et les 18 enchantées (223 à 240). Au chapitre 13&nbsp;: 244 et 245.`)}
+    ${line(905, 'Une illustration inédite sur toute la carte, une brillance à étoiles et une dorure en relief.')}
+    ${line(1030, 'Ravensburger ne publie pas le taux de tirage des épiques ni des iconiques.')}
+    ${src('Sources&nbsp;: disneylorcana.com (Fabuleux, «&nbsp;Nouvelles raretés et mises à jour&nbsp;»), Rare Candy, catalogue de l’appli BoostZ (numéros, 2 iconiques par chapitre), lus le 29/12/2026. Minnie, Adorable princesse 241/204, illustration Alice Pisoni. ' + CRED)}`],
+  ['6-les-prix', `${head('LES 10 PREMIÈRES', game, SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:76px">Les iconiques,<br><span style="color:${C}">chapitres 9 à 13.</span></div>
+    ${ICO.map((it, i) => row(340 + i * 80, it, i)).join('')}
+    <div class="abs ui" style="left:70px;width:940px;top:1150px;font-size:29px;line-height:1.3">La moins chère vaut près de ${RATIO}&nbsp;fois l’épique la plus chère (Elsa, Reine des Neiges 210/204, ${E(P.maxEpique)}).</div>
+    ${src(PRIXSRC + ' ' + CRED)}`],
+  ['7-boostz', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [110, 1120, 70, 4], [920, 1100, 80, -6]])}${head('SUR BOOSTZ', game, SUB)}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:96px">Tu en as déjà<br><span style="color:${C}">tiré une&nbsp;?</span></div>
+    ${back(game, 330, 470, 180, -8, 2)}${back(game, 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>

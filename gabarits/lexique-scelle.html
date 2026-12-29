@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ lexique TCG, épisode 12, les mots du scellé</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-09-10';
+// Lexique TCG, episode 12 (fri. 10/09/2027, 10:00, slug lexique-scelle): the words of sealed products, the 8 games,
+// so yellow (SUN). Copied from lexique-marche.html (episode 11, 22/08/2027): the dictionary cover, one word a slide.
+// Each word is shown on a REAL product photo already in gabarits/assets/ (shop packshots, credited on the slide). No
+// price: the counts below do not age. No app capture (the shots of gabarits/shots/ are out of date).
+// The planned sixth word, « regommé », is not attested by any source we could find (web searches of 29/12/2026): the
+// French listings and forums say « reconditionné » or « recollé » for a resealed pack, so the slide says « Rescellé »
+// and names both.
+// Sources (read on 29/12/2026; pages saved in donnees/pages/lxs-*):
+// - Display: Investcollect, « Display - Lorcana - Chapitre 10 - Lueurs dans les Profondeurs - 24 Boosters - Scellé -
+//   Français » (lxs-investcollect-display-lorcana.html; Play-In says the same through a web search, its page answers 403);
+//   « 12 cartes » per booster is printed on the box (photo item-lo-display.png).
+// - ETB: Poképédia, « Coffret Dresseur d'élite Méga-Évolution » (lxs-pokepedia-etb.html), and Blazing Tail, « ETB
+//   Pokémon Méga-Évolution (ME01) » (lxs-blazingtail-etb.html): 9 boosters, 65 protège-cartes, cartes Énergie (40 for
+//   Poképédia, 45 for Blazing Tail: the count is left out), dice and a storage box.
+// - Bundle: Pokémon « Lot de boosters » Nuit Noire, « contient 6 boosters » printed on the box (item-pk-bundle.jpg,
+//   Blazing Tail photo); Magic « Bundle » Les Secrets de Strixhaven, « contient 9 boosters de jeu » printed on the box
+//   (item-mg-bundle.png), with lands, a foil promo and a storage box (StarCityGames, Secrets of Strixhaven Bundle,
+//   lxs-scg-bundle-strixhaven.html; mtg.wiki « Bundle », lxs-mtgwiki-bundle.html).
+// - Blister: the Méga-Évolution tripack (item-pk-tripack.jpg, Blazing Tail photo): 3 boosters and a promo card
+//   (Psykokwak) under clear plastic, visible on the photo.
+// - Case: TCGplayer, « The Dominance of God Booster Box Case » (product 712902, donnees/scelles/produits.json), its
+//   listing image showing the display « x12 » (cop-op18-case-tcgp.jpg, as on 22/12/2026).
+// - Rescellé: PokéFolio, « Resealed Pokémon Pack Guide: Spot the Scam Before Opening? », 10/04/2026
+//   (lxs-pokefolio-resealed.html: « Was the pack already opened? Were the good cards removed? », the crimp, « the zigzag
+//   seal at the top and bottom of the pack », and glue residue); Automaton West, « Re-shrink-wrapped Pokémon TCG boxes
+//   are now a thing in Japan », 06/11/2025 (lxs-automaton-reshrink.html: 100 Pokémon Center Fukuoka Special Boxes
+//   « opened and then rewrapped, with their exclusive Pikachu promo cards missing »); Dealabs, « Pokémon : La Maison de
+//   la Presse me revend des boosters reconditionnés (recollés) » (lxs-dealabs-recolles.html, the French words). The
+//   advice sticker is ours, and the slide says so. The booster shown is a genuine one, and the slide says so.
+const S = (f) => 'assets/' + f;
+const prodBox = (file, x, y, w, h, r = 0, z = 3, pad = 22) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);background:#FFFFFF;border:6px solid ${INK};border-radius:30px;box-shadow:14px 14px 0 ${SHADOW};z-index:${z};overflow:hidden">
+  <img src="${S(file)}" style="position:absolute;left:${pad}px;top:${pad}px;width:calc(100% - ${2 * pad}px);height:calc(100% - ${2 * pad}px);object-fit:contain"></div>`;
+const tag = (x, y, w, h, text, fill, r, size = 60, ink = DARK) => st(x, y, w, h, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:${size}px;color:${ink};white-space:nowrap">${text}</div>`, { fill, r, z: 6 });
+const lbl = (x, y, w, text, align = 'center', color = '#F5F2FB', size = 28) => `<div class="abs ui" style="left:${x}px;top:${y}px;width:${w}px;text-align:${align};font-size:${size}px;line-height:1.25;z-index:6;color:${color}">${text}</div>`;
+// The cover as a dictionary page (TanPib, 16/12/2026), as in the other episodes.
+const DICO_TABS = ['A B', 'C D', 'E G', 'H K', 'L N', 'O Q', 'R S', 'T Z'];
+const dico = (o) => {
+  const X = 105, Y = o.top || 290, W = 850, H = o.h || 750, hl = o.color || SUN, DK = '#2A2238', size = o.size || 132;
+  const l0 = o.word.normalize('NFD')[0].toUpperCase();
+  const tab = DICO_TABS.findIndex((t) => { const [a, b] = t.split(' '); return l0 >= a && l0 <= b; });
+  const sheet = (dx, dy, fill, z, extra = '') => `<div class="abs" style="left:${X + dx}px;top:${Y + dy}px;width:${W}px;height:${H}px;border:6px solid ${INK};border-radius:30px;background:${fill};transform:rotate(-1.5deg);z-index:${z};${extra}">`;
+  const tabs = DICO_TABS.map((t, i) => `<div class="abs" style="left:${W - 86}px;top:${92 + i * 80}px;width:120px;height:64px;border-radius:32px;background:${i === tab ? hl : DK}"><div class="ui" style="position:absolute;left:16px;top:0;line-height:64px;font-size:20px;color:${i === tab ? DARK : 'rgba(245,242,251,.85)'}">${t.replace(' ', '‑')}</div></div>`).join('');
+  return `${sheet(24, 22, '#B3A9CC', 2, `box-shadow:12px 12px 0 ${SHADOW}`)}</div>${sheet(12, 11, '#D9D2E8', 3)}</div>
+  ${sheet(0, 0, '#F6F4FA', 4, `overflow:hidden;color:${DARK}`)}
+    ${tabs}
+    <div class="abs" style="left:56px;right:130px;top:34px">
+      <div class="lab" style="display:flex;justify-content:space-between;font-size:20px;color:${VIOLET}"><span>${o.word.toUpperCase()}</span><span>${o.run}</span></div>
+      <div style="height:3px;background:${DARK};opacity:.18;margin-top:12px"></div>
+      <div style="margin-top:${o.gap || 18}px;white-space:nowrap"><span class="h" style="position:relative;display:inline-block;font-size:${size}px;letter-spacing:-2px;padding:0 12px;margin-left:-12px"><span style="position:absolute;left:0;right:0;bottom:6%;height:42%;background:${hl};transform:skewX(-8deg) rotate(-1deg);border-radius:6px"></span><span style="position:relative">${o.word}</span></span></div>
+      <div style="display:flex;align-items:baseline;gap:22px;margin-top:14px"><span style="font-family:'DejaVu Sans';font-size:36px;color:${VIOLET}">${o.phon}</span><span class="ui" style="font-size:34px;color:${VIOLET}">${o.cat}</span></div>
+      <div style="font-family:Exo;font-weight:600;font-size:28px;color:#6B6380;margin-top:6px">${o.ety}</div>
+      ${o.defs.map((d, i) => `<div style="display:flex;gap:16px;margin-top:${i ? 12 : 24}px;font-family:Exo;font-weight:600;font-size:35px;line-height:1.26"><span class="ui" style="color:${VIOLET}">${i + 1}.</span><span>${d}</span></div>`).join('')}
+      <div style="height:3px;background:${DARK};opacity:.12;margin-top:28px"></div>
+      <div class="lab" style="font-size:20px;color:${VIOLET};margin-top:20px">VOIR AUSSI</div>
+      <div class="ui" style="font-size:31px;line-height:1.4;margin-top:8px">${o.see.join(', ')}.</div>
+    </div>
+  </div>`;
+};
+const PK = 'Pokémon&nbsp;: ©&nbsp;Pokémon / Nintendo / Creatures / GAME&nbsp;FREAK.';
+// Layout of a word slide: the definition on top, the product photo large on the left, the figures on the right.
+const big = (file, pad = 26) => prodBox(file, 70, 600, 480, 480, -2, 3, pad);
+const fig = (y, text, label, fill, r) => `${tag(610, y, 400, 140, text, fill, r, 96)}${lbl(610, y + 152, 400, label)}`;
+const WORDS = [
+  ['Display', `${big('item-lo-display.png', 18)}${fig(630, '24', 'boosters dans ce display', SUN, -3)}${fig(880, '12', 'cartes par booster', '#F5F2FB', 3)}`,
+    'La boîte de boosters scellée, telle que la boutique la reçoit. On dit aussi «&nbsp;booster box&nbsp;».',
+    'Exemple&nbsp;: le display Lueurs dans les Profondeurs (Lorcana, chapitre 10), d’après Investcollect et la boîte. Photo du produit&nbsp;: fiche d’une boutique en ligne. ©&nbsp;Disney, édité par Ravensburger.'],
+  ['ETB', `${big('item-pk-etb.jpg')}${fig(630, '9', 'boosters', SUN, -3)}${fig(880, '65', 'protège-cartes', '#F5F2FB', 3)}`,
+    'Elite Trainer Box, le Coffret Dresseur d’élite de Pokémon&nbsp;: des boosters et de quoi jouer, dans une boîte de rangement.',
+    'Exemple&nbsp;: le Coffret Dresseur d’élite Méga-Évolution, avec aussi des cartes Énergie et des dés, d’après Poképédia et Blazing Tail. Photo du produit&nbsp;: fiche d’une boutique en ligne. ' + PK],
+  ['Bundle', `${prodBox('item-pk-bundle.jpg', 70, 600, 440, 360, -2, 3, 18)}${prodBox('item-mg-bundle.png', 570, 600, 440, 360, 2, 3, 10)}
+    ${lbl(70, 985, 440, `<span class="h" style="font-size:46px;color:${SUN}">Pokémon&nbsp;: 6&nbsp;boosters</span><br>un simple lot, sans accessoires`)}
+    ${lbl(570, 985, 440, `<span class="h" style="font-size:46px;color:${SUN}">Magic&nbsp;: 9&nbsp;boosters</span><br>de jeu, avec des terrains, une carte promo et une boîte`)}`,
+    'Un lot de boosters. Même mot, pas le même produit d’un jeu à l’autre&nbsp;: lis bien ce qu’il contient.',
+    'Exemples&nbsp;: le lot de boosters Nuit Noire (Pokémon) et le Bundle Les Secrets de Strixhaven (Magic), d’après leurs boîtes et StarCityGames. Photos des produits&nbsp;: fiches de boutiques en ligne. ' + PK + ' Magic&nbsp;: ©&nbsp;Wizards of the Coast.'],
+  ['Blister', `${big('item-pk-tripack.jpg', 18)}${fig(630, '3', 'boosters', SUN, -3)}${fig(880, '+1', 'carte promo, visible', '#F5F2FB', 3)}`,
+    'Des boosters sous une coque en plastique transparent, souvent avec une carte promo. Le «&nbsp;tripack&nbsp;» en a trois.',
+    'Exemple&nbsp;: le tripack Méga-Évolution (Pokémon), 3 boosters et la carte promo Psykokwak. Photo du produit&nbsp;: fiche d’une boutique en ligne. ' + PK],
+  ['Case', `${big('cop-op18-case-tcgp.jpg', 12)}${fig(630, '12', 'displays dans ce case', SUN, -3)}
+    ${lbl(610, 880, 400, 'Pour les boutiques et les gros collectionneurs&nbsp;: on ouvre rarement un case entier.', 'left', '#F5F2FB', 31)}`,
+    'Le carton d’usine scellé qui contient plusieurs displays (ou plusieurs ETB). Le plus gros format du scellé.',
+    'Exemple&nbsp;: le case de The Dominance of God (One Piece, OP18), 12 displays, d’après la fiche TCGplayer. Image&nbsp;: TCGplayer. One Piece&nbsp;: ©&nbsp;Eiichiro Oda / Shueisha, Toei Animation, édité par Bandai.'],
+  ['Rescellé', `${prodBox('item-pk-booster.png', 70, 600, 330, 450, -2, 3, 22)}
+    ${lbl(70, 1070, 330, 'un vrai booster, scellé d’usine', 'center', VSOFT, 24)}
+    ${lbl(450, 610, 560, `<span class="h" style="font-size:40px;color:${SUN}">Au Japon, en 2025</span><br>100 boîtes Pokémon Center Fukuoka ouvertes puis remballées, sans leurs cartes promo.`, 'left', '#F5F2FB', 30)}
+    ${st(450, 830, 560, 250, `<div style="padding:28px 38px;color:${DARK}"><div class="lab" style="font-size:22px;letter-spacing:3px">NOTRE CONSEIL</div><div class="ui" style="font-size:30px;line-height:1.3;margin-top:12px">Regarde les soudures en zigzag des boosters et le film de la boîte. Achète chez un vendeur de confiance.</div></div>`, { fill: '#F5F2FB', r: 1.5, z: 5 })}`,
+    'Ouvert, puis refermé pour passer pour neuf&nbsp;: les meilleures cartes ont pu être retirées. On dit aussi «&nbsp;reconditionné&nbsp;».',
+    'Sources&nbsp;: PokéFolio («&nbsp;Resealed Pokémon Pack Guide&nbsp;», 10/04/2026), Automaton («&nbsp;Re-shrink-wrapped Pokémon TCG boxes&nbsp;», 06/11/2025), Dealabs (boosters «&nbsp;reconditionnés (recollés)&nbsp;»), lus le 29/12/2026. Photo du produit&nbsp;: fiche d’une boutique en ligne. ' + PK],
+];
+const N = WORDS.length;
+const slug = (w) => w.replace(/&nbsp;/g, ' ').toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, '').replace(/ +/g, '-');
+carousel([
+  ['1-couverture', `${track(0, 1182, .2)}${head('LEXIQUE TCG · ÉPISODE 12', 'all')}
+    <div class="abs h" style="left:0;top:156px;width:1080px;text-align:center;font-size:80px">Les mots du scellé</div>
+    ${dico({ word: 'scellé', run: `${N} MOTS`, phon: '[se.le]', cat: 'adj. et n. m.', ety: 'Du latin sigillum, «&nbsp;sceau&nbsp;».', size: 132,
+      defs: ['Fermé par un sceau, intact.', 'TCG&nbsp;: un produit jamais ouvert, dans son emballage d’origine.'],
+      see: ['display', 'ETB', 'bundle', 'blister', 'case', 'rescellé'] })}
+    <div class="abs mut" style="left:0;top:1106px;width:1080px;text-align:center;font-weight:600;font-size:36px">Enregistre-le avant ton prochain achat.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    ${location.hash === '#tiktok' ? '' : '<div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>'}`],
+  ...WORDS.map(([w, visual, def, ex], i) => [`${i + 2}-${slug(w)}`,
+    `${track(i + 1, 1170, .12)}${head(`LEXIQUE · ${i + 1}/${N}`, 'all')}
+    <div class="abs h" style="left:70px;top:190px;width:940px;font-size:104px;line-height:1">${w}</div>
+    <div class="abs" style="left:0;top:0;width:1080px;height:1130px">${visual}</div>
+    ${st(70, 330, 940, 220, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 46px;font-size:36px;line-height:1.3;color:${DARK}">${def}</div>`, { fill: SUN, r: 1, z: 6 })}
+    ${src(ex)}`]),
+  [`${N + 2}-fin`, `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [110, 1110, 64, 4], [930, 1105, 64, -6]])}${track(N + 1, 1250, .3)}${head('LEXIQUE TCG', 'all')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:80px">Display, ETB<br>ou bundle&nbsp;:<br>tu ouvres quoi&nbsp;?<br><span style="color:${SUN}">Dis-le en commentaire.</span></div>
+    ${back('lorcana', 330, 600, 170, -8, 2)}${back('onepiece', 560, 600, 170, 7, 2)}
+    ${closing(900)}`],
+]);
+</script></body></html>

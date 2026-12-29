@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ erreurs Star Wars Unlimited, les numérotées en double</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// Erreurs d'impression (type 20), sun. 12/09/2027, 10:00, slug erreurs-swu-foil, copied from erreurs-tampons-reel.html
+// (31/08/2027): the error at frame 0 (stamped ERREUR), then one scene per step, then the prices.
+// SUBJECT CHANGED. The planned one, « les cartes Star Wars Unlimited mal découpées ou au foil décalé : ce qu'elles
+// valent vraiment », has no usable source: searches of 29/12/2026 found no grader's photo (CGC, PSA, Beckett) of a
+// miscut or shifted-foil SWU card and no dated sale, only one eBay listing (an asking price, a seller's photo,
+// eBay answers 403 to the workflow). The Reel tells instead the one production error Fantasy Flight Games has
+// acknowledged on SWU, with its official notices and images: the serialized « Propagande » cards of Secrets du
+// Pouvoir printed twice.
+// Facts (pages saved in donnees/pages/swe-*, read on 29/12/2026):
+// - FFG, « November 2025: Update Secrets of Power – Carbonite Serialized Card Replacement » (swe-nov.pdf, French text
+//   included): « On Wednesday November 5, our manufacturing partner, Cartamundi, made us aware … duplicates of
+//   serialized "Propaganda" cards which were released in our Secrets of Power Carbonite product … two identical
+//   copies of the affected cards »; « This is an unprecedented moment for us, our community, and the entire TCG
+//   industry »; the exchange is free.
+// - FFG, January 2026 (swe-jan.pdf): « Each card will retain the same serialization number … either a yellow gold or
+//   a rose gold foil version »; « Each of the 21 "Propaganda" cards affected will have their own, unique cracked and
+//   repaired Kintsugi-style pattern », « the Japanese art technique, Kintsugi, which has historically been used on
+//   broken pottery or ceramics »; French text: « Propagande », « or jaune », « or rose ». The two Sly Moore images
+//   shown come from this notice (716 x 1000).
+// - FFG, March 2026 (swe-mar.pdf): the exchange is run by Cartamundi, by email then a prepaid UPS label.
+// - Release of Secrets of Power: 07/11/2025 (TCGplayer, tcgcsv group 24387, releasedOn of its products).
+// - French card names: the app's catalogue (Sly Moore, Témoin du Pouvoir; Sénatrice Chuchi, Porte-Parole des
+//   Sans-Voix; Orn Free Taa, Courtier en Pouvoir Politique). Images: cdn.starwarsunlimited.com (the catalogue's image
+//   URLs), English cards; the original serialized ones are 300 x 419 only, shown small.
+// - Prices: TCGplayer through tcgcsv (swe-tcgcsv-sec-prices.json, prices of 28/12/2026, fetched 29/12): the lowest
+//   listing (lowPrice), English cards: Chuchi serialized (product 661808) 78,50 $, its Gold replacement (685631)
+//   307,20 $; Orn Free Taa serialized (661827) 60,85 $, Gold (685650) 285,00 $. No market price (no recent sale) for
+//   any of the four. NOT the app's CardPrice values: the app shows the replacements at exactly the price of the
+//   originals (e.g. 57,49 € for the three Sly Moore), a copy, while TCGplayer has no price for them.
+//   ECB rate of 28/12/2026: 1 $ = 0,93659 €.
+// Music: Mixkit n° 766 from 45 s (see MUSIQUES.md).
+window.PUB = '2027-09-12';
+const C = GAMES.starwarsunlimited[1];
+const T0 = 4.4, STEP = 7.4;
+const RED = '#F2545B', GOLD = '#F5C93B', ROSE = '#F0A08A';
+const DAY = '2026-12-28';
+const P = { chuchi: 78.50, chuchiG: 307.20, orn: 60.85, ornG: 285.00 };
+const E = Object.fromEntries(Object.entries(P).map(([k, v]) => [k, eurDu(v, DAY)]));
+const RATIO = 1000 / 716;
+const IMG = { sly: 'assets/swe-sly-orig.png', slyG: 'assets/swe-sly-gold.png', slyR: 'assets/swe-sly-rose.png', pack: 'assets/swe-carbonite-pack.jpg',
+  chuchi: 'assets/swe-chuchi-orig.png', chuchiG: 'assets/swe-chuchi-gold.png', orn: 'assets/swe-ornfree-orig.png', ornG: 'assets/swe-ornfree-gold.png' };
+const pc = (img, x, y, w, r, z, attrs) => card(img, x, y, w, r, z, { h: Math.round(w * RATIO), attrs });
+const lbl = (x, y, w, text, color, attrs, size = 28) => `<div class="abs ui" ${attrs} style="left:${x}px;top:${y}px;width:${w}px;text-align:center;font-size:${size}px;color:${color}">${text}</div>`;
+const srcAt = (y, attrs, text) => `<div class="abs" ${attrs} style="left:50px;right:50px;top:${y}px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.5)">${text}</div>`;
+const nb = (s) => s.replace(/ /g, '&nbsp;');
+// The opening (also the hook, accroche.html#erreurs-swu-foil): the same serialized card twice, stamped ERREUR.
+const opening = (a) => `${pc(IMG.sly, 110, 560, 400, -5, 3, a(0, 'stick', -5))}${pc(IMG.sly, 560, 600, 400, 5, 4, a(.25, 'stick', 5))}
+  ${st(330, 1000, 420, 130, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:84px;letter-spacing:6px;color:${INK}">ERREUR</div>`, { fill: RED, r: -6, z: 8, attrs: a(.9, 'stick', -6) })}
+  ${disc(860, 500, 150, C, `<div class="h" style="font-size:66px;color:${DARK}">×2</div>`, 8, a(1.1, 'stick', 8))}`;
+const S = [];
+// Scene 1: November 2025, the duplicates.
+S.push((a) => `${card(IMG.pack, 90, 220, 380, -4, 3, { h: 380, fit: 'contain', attrs: a(0, 'rise', -4) })}
+  ${pc(IMG.sly, 560, 230, 300, 4, 4, a(.3, 'stick', 4))}${pc(IMG.sly, 640, 300, 300, 9, 5, a(.5, 'stick', 9))}
+  ${lbl(80, 640, 400, 'Booster Carbonite', VSOFT, a(.4, 'rise'))}
+  <div class="abs" ${a(.4, 'rise')} style="left:70px;right:70px;top:780px;z-index:5">
+    <div class="lab" style="font-size:26px;letter-spacing:5px;color:${C}">NOVEMBRE 2025 · SECRETS DU POUVOIR</div>
+    <div class="h" style="font-size:70px;margin-top:14px">Une carte unique,<br>imprimée deux fois.</div>
+    <div class="mut" style="font-weight:600;font-size:35px;line-height:1.32;margin-top:18px">Dans les boosters Carbonite, les cartes «&nbsp;Propagande&nbsp;» sont numérotées&nbsp;: chaque numéro n’existe qu’une fois. Le&nbsp;05/11, l’imprimeur Cartamundi signale un problème à Fantasy&nbsp;Flight&nbsp;Games&nbsp;: certaines existent en deux exemplaires&nbsp;identiques.</div></div>
+  ${st(70, 1330, 940, 160, `<div style="display:flex;align-items:center;gap:30px;height:100%;padding:0 40px;color:${DARK}"><div class="h" style="font-size:92px;flex:none">21</div><div class="ui" style="font-size:31px;line-height:1.3">cartes «&nbsp;Propagande&nbsp;» touchées. «&nbsp;Un&nbsp;moment sans précédent&nbsp;», dit l’éditeur.</div></div>`, { fill: C, r: -1, z: 5, attrs: a(.9, 'stick', -1) })}
+  ${srcAt(1560, a(1.2, 'fade'), 'Annonce de Fantasy Flight Games, novembre 2025. Secrets du Pouvoir&nbsp;: sortie le 07/11/2025 (TCGplayer). Visuel officiel de Sly Moore, Témoin du Pouvoir, numérotée&nbsp;; photo du booster&nbsp;:&nbsp;TCGplayer.')}`);
+// Scene 2: the repair, gold or rose gold, kintsugi cracks.
+S.push((a) => `${pc(IMG.sly, 60, 240, 300, -4, 3, a(0, 'rise', -4))}${pc(IMG.slyG, 390, 220, 300, 0, 4, a(.35, 'stick'))}${pc(IMG.slyR, 720, 240, 300, 4, 3, a(.6, 'stick', 4))}
+  ${lbl(50, 690, 320, 'L’originale', VSOFT, a(.3, 'rise'))}${lbl(380, 690, 320, 'Or jaune', GOLD, a(.5, 'rise'))}${lbl(710, 690, 320, 'Or rose', ROSE, a(.7, 'rise'))}
+  <div class="abs" ${a(.4, 'rise')} style="left:70px;right:70px;top:800px;z-index:5">
+    <div class="lab" style="font-size:26px;letter-spacing:5px;color:${C}">JANVIER 2026 · LA RÉPARATION</div>
+    <div class="h" style="font-size:70px;margin-top:14px">Fissurée,<br>puis réparée à l’or.</div>
+    <div class="mut" style="font-weight:600;font-size:35px;line-height:1.32;margin-top:18px">Chaque doublon s’échange gratuitement contre une nouvelle carte au même numéro, en foil or jaune ou or rose, avec ses propres fissures dorées&nbsp;: un clin d’œil au kintsugi, l’art japonais de réparer la céramique.</div></div>
+  ${srcAt(1560, a(1.2, 'fade'), 'Annonces de Fantasy Flight Games, janvier et mars 2026 (échange par Cartamundi). Visuels officiels&nbsp;: Sly Moore, Témoin du Pouvoir, version numérotée et ses deux remplaçantes.')}`);
+// Scene 3: the prices, lowest listings on TCGplayer, original against its gold replacement.
+// imgG null: no reliable official image of that gold card (FFG's « Gold » file of Orn Free Taa, 06371144…Gold, is
+// byte for byte its « Rose Gold » file, checked on 29/12/2026), so only the original is drawn, with a word under it.
+const priceRow = (y, img, imgG, name, k, a, d) => `${pc(img, 70, y, 170, -3, 3, a(d, 'rise', -3))}${imgG ? pc(imgG, 290, y, 170, 3, 4, a(d + .2, 'stick', 3)) : `<div class="abs ui" ${a(d + .2, 'rise')} style="left:262px;top:${y + 60}px;width:226px;text-align:center;font-size:22px;line-height:1.3;color:${VSOFT}">version or&nbsp;:<br>pas de visuel officiel fiable</div>`}
+  <div class="abs" ${a(d + .3, 'rise')} style="left:500px;right:60px;top:${y + 10}px">
+    <div class="lab" style="font-size:22px;letter-spacing:3px;color:${C}">${name}</div>
+    <div class="ui" style="font-size:30px;margin-top:14px;color:${VSOFT}">Originale&nbsp;: ${nb(eur(E[k]))}</div>
+    <div class="h" style="font-size:58px;margin-top:8px;color:${GOLD}">Or&nbsp;: ${nb(eur(E[k + 'G']))}</div>
+    <div class="mut" style="font-weight:600;font-size:24px;margin-top:8px">(${nb(usd(P[k]))} et ${nb(usd(P[k + 'G']))})</div></div>`;
+S.push((a) => `<div class="abs" ${a(0, 'rise')} style="left:70px;right:70px;top:230px;z-index:5">
+    <div class="lab" style="font-size:26px;letter-spacing:5px;color:${C}">CE QU’ELLES VALENT</div>
+    <div class="h" style="font-size:70px;margin-top:14px">La réparée s’affiche<br>plus cher.</div></div>
+  ${priceRow(560, IMG.chuchi, IMG.chuchiG, 'SÉNATRICE CHUCHI', 'chuchi', a, .4)}
+  ${priceRow(960, IMG.orn, null, 'ORN FREE TAA', 'orn', a, .9)}
+  <div class="abs mut" ${a(1.4, 'rise')} style="left:70px;right:70px;top:1360px;text-align:center;font-weight:600;font-size:31px;line-height:1.3">Les annonces les moins chères, pas des ventes&nbsp;: TCGplayer n’a de prix du marché pour aucune de ces quatre cartes.</div>
+  ${srcAt(1560, a(1.6, 'fade'), `TCGplayer (via tcgcsv), annonce la moins chère le ${'28/12/2026'}, cartes anglaises, dollars convertis au taux BCE du 28/12/2026 (1&nbsp;$&nbsp;=&nbsp;0,93659&nbsp;€). Visuels officiels Fantasy&nbsp;Flight&nbsp;Games.`)}`);
+const scene = (f, i) => { const at0 = T0 + i * STEP, out = at0 + STEP - .3; return f((d, kind, r = 0) => A(at0 + d, out, r, kind)); };
+const END = T0 + S.length * STEP;
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[930, 1700, 70, 6], [50, 1700, 60, -8]])}</div>
+  ${reelPath('M-20 1840 C160 1790 300 1900 520 1850 S860 1770 1100 1830')}
+  <div class="abs lab" ${A(-1, T0 - .3, 0, 'rise')} style="left:0;top:290px;width:1080px;text-align:center;font-size:28px;letter-spacing:8px;color:${C}">ERREUR DE FABRICATION · STAR WARS UNLIMITED</div>
+  <div class="abs h" ${A(-1, T0 - .3, 0, 'rise')} style="left:50px;right:50px;top:350px;text-align:center;font-size:84px;line-height:1.08">Des cartes uniques<br><span style="color:${C}">en double&nbsp;!</span></div>
+  ${opening((d, kind, r = 0) => A(d * .3, T0 - .3, r, kind))}
+  <div class="abs" ${A(.8, T0 - .3, 0, 'rise')} style="left:70px;right:70px;top:1250px;text-align:center">
+    <div class="h" style="font-size:52px">Même carte, même numéro&nbsp;:</div>
+    <div class="h" style="font-size:52px;color:${C};margin-top:6px">deux exemplaires.</div></div>
+  ${srcAt(1420, A(1.2, T0 - .3, 0, 'fade'), 'Visuel officiel de la carte, pas une photo des doublons. Annonce de Fantasy Flight Games, novembre 2025.')}
+  ${S.map(scene).join('')}
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:430px;width:1080px;text-align:center;font-size:84px">Une erreur,<br><span style="color:${C}">21 cartes réparées.</span></div>
+  <div class="abs mut" ${A(END + .4, null, 0, 'rise')} style="left:90px;right:90px;top:660px;text-align:center;font-weight:600;font-size:34px;line-height:1.3">Tu as tiré une «&nbsp;Propagande&nbsp;» numérotée&nbsp;?<br>Dis-le en commentaire.</div>
+  <div ${A(END + .8, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(900, 110)}</div>`, END + 3.8);
+</script></body></html>

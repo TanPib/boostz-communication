@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ protéger ses cartes gradées</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-09-17';
+// Protège ta collection (type 18), carousel (fri. 17/09/2027, 18:00, slug protege-slabs): looking after graded cards
+// once they are back in their holder. Copied from protege-cartable.html (02/09/2027): every accessory shown with a
+// maker's REAL packshot, credited « exemples, sans partenariat ». Eight games: yellow.
+// Not the same angle as protege-gradation (18/07/2027: preparing the parcel BEFORE grading) nor the fake holders Reel
+// (28/07/2027: spotting a counterfeit slab): here, the life of a slab at home, from the box to the light.
+// Sources (read on 29/12/2026, saved in donnees/pages/psl-*):
+// - PSA, « Terms and Conditions of the PSA Authenticity and Grade Guarantee » (psacard.com/about/financialguarantee;
+//   psacard.com answers 403 to the Page workflow): « the
+//   Guarantee does not apply to any Item that has been removed from the PSA holder either inadvertently or
+//   intentionally », nor to items whose holder or label shows signs of tampering. The Wayback Machine answered 429 on
+//   29/12/2026, so the page is NOT saved: both points are quoted from a web search of 29/12/2026. PSA, « PSA Security: A
+//   Buyer's Guide »: the holder is tamper-evident through its sonic weld (as quoted in contrefacon-faux-slabs-reel.html); it is
+//   « not the same thing as tamper-proof; it must be possible to safely remove the contents so a re-holder service can be
+//   performed » (web search of 29/12/2026, control): hence « PSA peut le remplacer » on slide 2.
+// - CGC Cards, « CGC Cards Holder and Label » (fsl-cgc-holder.html, saved on 21/12/2026): « ultrasonically-welded case
+//   resists impacts and tampering »; « all CGC Cards holders lock and stack together ».
+// - Ultra PRO Graded Card Box (UP15449, Total Cards, psl-totalcards-up-box.html): « sized to hold 10 PSA or Beckett
+//   graded cards », « archival-safe polypropylene », « write-on strip », « self-locking lid ».
+// - BCW Resealable Graded Card Sleeves (Midwest Cards, psl-midwest-bcw-sleeves.html): « Fits PSA, Beckett and other
+//   popular grading services », « acid-free, archival-quality polypropylene », « keep your cards safe from dust, dirt,
+//   and moisture »; « 3 3/4" x 5 1/2" » printed on the pack.
+// - Ultra PRO Graded Waterproof Card Case (JB Hi-Fi, psl-jbhifi-waterproof.html): « extra-thick ABS hard shell »,
+//   « holds up to 100 graded card slabs », « IP67 waterproof and dustproof ».
+// - Sports Illustrated Collectibles, David Solow, « Sports Cards Are Meant to Be Seen: How to Display Valuable Cards
+//   Safely », 21/09/2026 (psl-si-display.html): « Most standard grading slabs don't provide significant UV
+//   protection »; « Light damage is cumulative and irreversible, and direct sunlight can also heat the display »;
+//   direct sunlight « roughly 30,000 lux », a living room in the evening « about 50 lux » (Phantom Display's figures).
+// « Ne les fais pas glisser… », « un chiffon doux et sec », « pas dans une voiture au soleil » are our advice, and the
+// slides say so. No price. No app capture (the shots of gabarits/shots/ are out of date).
+// Photos: a BGS 10 Pristine Poncho-wearing Pikachu (lg-bgs-poncho.jpg, PokéZentrum, as in lexique-gradation.html) and
+// the PSA 10 « Discard » Lorcana card (Screen Rant, as in erreurs-impression-reel.html); not the CGC Lugia of
+// lexique-gradation: a Lugia V is the Zoom mystère of 15/09/2027. The makers' packshots from the shops' product pages.
+const C = SUN, DOWN = '#F0899A';
+const prod = (file, x, y, w, h, r = 0, z = 3, pad = 28, fit = 'contain', bg = '#FFFFFF') => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);background:${bg};border:6px solid ${INK};border-radius:30px;box-shadow:14px 14px 0 ${SHADOW};z-index:${z};overflow:hidden">
+  <img src="assets/${file}" style="position:absolute;left:${pad}px;top:${pad}px;width:calc(100% - ${2 * pad}px);height:calc(100% - ${2 * pad}px);object-fit:${fit}"></div>`;
+const tip = (y, h, text, fill, r = 1, size = 34) => st(70, y, 940, h, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 46px;font-size:${size}px;line-height:1.3;color:${DARK}">${text}</div>`, { fill, r, z: 3 });
+const title = (html, size = 92) => `<div class="abs h" style="left:70px;top:160px;width:940px;font-size:${size}px">${html}</div>`;
+const num = (n, color, d = 76) => disc(0, 0, d, color, `<div class="h" style="font-size:${d * .53}px;color:${DARK}">${n}</div>`).replace('class="abs" style="left:0px;top:0px;', 'style="position:relative;flex:none;');
+// A numbered point: a disc, a bold line, a lighter explanation.
+const point = (x, y, w, n, what, why, color) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;display:flex;align-items:flex-start;gap:24px;z-index:5">
+  ${num(n, color)}<div><div class="h" style="font-size:40px;line-height:1.08">${what}</div>${why ? `<div class="ui" style="font-size:27px;line-height:1.3;margin-top:6px;color:rgba(245,242,251,.82)">${why}</div>` : ''}</div></div>`;
+const NOPART = 'exemples, sans partenariat';
+const SRC_PSA = 'PSA, conditions de sa garantie (psacard.com)';
+const SRC_CGC = 'CGC Cards, «&nbsp;Holder and Label&nbsp;» (cgccards.com)';
+const SRC_UPB = 'Ultra PRO Graded Card Box, fiche produit (Total Cards)';
+const SRC_BCW = 'BCW Resealable Graded Card Sleeves, fiche produit (Midwest Cards)';
+const SRC_UPC = 'Ultra PRO Graded Waterproof Card Case, fiche produit (JB Hi-Fi)';
+const SRC_SI = 'Sports Illustrated Collectibles, «&nbsp;How to Display Valuable Cards Safely&nbsp;», 21/09/2026';
+const POKE = 'Pikachu&nbsp;: ©&nbsp;Pokémon / Nintendo / Creatures / GAME&nbsp;FREAK.', LORC = 'Lorcana&nbsp;: ©&nbsp;Disney, édité par Ravensburger.';
+carousel([
+  ['1-couverture', `${track(0, 1235, .3)}${head('PROTÈGE TA COLLECTION', 'all')}
+    ${prod('psl-up-graded-box.jpg', 70, 210, 320, 410, -7, 2, 26)}
+    ${prod('lg-bgs-poncho.jpg', 375, 160, 330, 470, 1, 4, 0, 'cover')}
+    ${prod('psl-bcw-sleeves2.jpg', 690, 210, 320, 410, 7, 3, 22)}
+    <div class="abs h" style="left:0;top:690px;width:1080px;text-align:center;font-size:88px">Ta carte est gradée.</div>
+    <div class="abs h" style="left:0;top:795px;width:1080px;text-align:center;font-size:88px;line-height:1.05;color:${C}">Et maintenant&nbsp;?</div>
+    <div class="abs mut" style="left:0;top:935px;width:1080px;text-align:center;font-weight:600;font-size:34px;line-height:1.35">Le boîtier, la boîte, les rayures, la lumière,<br>le transport&nbsp;: 5&nbsp;réflexes.</div>
+    <div class="abs" style="left:70px;top:1140px">${wordmark(46)}</div>
+    ${location.hash === '#tiktok' ? '' : '<div class="abs ui mut" style="right:70px;top:1148px;font-size:30px">Swipe →</div>'}
+    ${src('Photos&nbsp;: PokéZentrum (carte en boîtier Beckett), Ultra PRO, BCW (' + NOPART + '). ' + POKE)}`],
+  ['2-le-boitier', `${head('1 · LE BOÎTIER', 'all')}
+    ${title(`Ne l’ouvre<br><span style="color:${C}">jamais.</span>`)}
+    ${prod('erreur-discard-enchantee-psa10.jpg', 70, 400, 340, 582, -2, 3, 0, 'cover')}
+    ${point(460, 405, 560, 1, 'Il est soudé', 'Les deux coques sont soudées par ultrasons&nbsp;: on ne l’ouvre pas sans le casser.', VSOFT)}
+    ${point(460, 620, 560, 2, 'La garantie s’arrête', 'Une carte sortie de son boîtier PSA, même par accident, n’est plus garantie.', C)}
+    ${point(460, 835, 560, 3, 'Un boîtier fêlé&nbsp;?', 'Ne le recolle pas&nbsp;: un boîtier trafiqué perd aussi la garantie. PSA peut le remplacer.', DONE)}
+    ${tip(1030, 150, 'Notre conseil&nbsp;: garde-le intact, c’est lui qui porte la note.', C)}
+    ${src('Sources&nbsp;: ' + SRC_PSA + ', PSA, «&nbsp;PSA Security: A Buyer’s Guide&nbsp;» (soudure par ultrasons, remplacement du boîtier), ' + SRC_CGC + ', lues le 29/12/2026. Photo&nbsp;: Screen Rant (carte en boîtier PSA). ' + LORC)}`],
+  ['3-la-boite', `${head('2 · LA BOÎTE', 'all')}
+    ${title(`Debout,<br><span style="color:${C}">dans une boîte.</span>`)}
+    ${prod('psl-up-graded-box.jpg', 70, 400, 450, 450, -2, 3, 20)}
+    ${point(570, 405, 450, 1, 'Une boîte à sa taille', 'Ce modèle tient 10 cartes gradées PSA ou Beckett.', VSOFT)}
+    ${point(570, 590, 450, 2, 'Un plastique de conservation', 'Du polypropylène «&nbsp;archival-safe&nbsp;».', C)}
+    ${point(570, 790, 450, 3, 'Un couvercle qui se verrouille', 'Et une bande où écrire ce que la boîte contient.', DONE)}
+    ${tip(1010, 170, 'Notre conseil&nbsp;: serre-les debout, sans jeu, pour qu’ils ne s’entrechoquent pas.', C, -1, 32)}
+    ${src('Photo&nbsp;: Ultra PRO, Graded Card Box (' + NOPART + '). Source&nbsp;: ' + SRC_UPB + ', relevée le 29/12/2026.')}`],
+  ['4-les-rayures', `${head('3 · LES RAYURES', 'all')}
+    ${title(`Une pochette<br><span style="color:${C}">par boîtier.</span>`)}
+    ${prod('psl-bcw-sleeves2.jpg', 70, 400, 400, 520, -2, 3, 18)}
+    ${point(520, 405, 500, 1, 'La bonne taille', 'Faite pour les boîtiers PSA, Beckett et les autres, en polypropylène sans acide.', VSOFT)}
+    ${point(520, 640, 500, 2, 'Contre la poussière', 'Et contre la saleté et l’humidité, d’après son fabricant.', C)}
+    ${point(520, 830, 500, 3, 'Un chiffon doux et sec', 'Notre conseil, pour essuyer le plastique sans le rayer.', DONE)}
+    ${tip(1015, 165, 'Notre conseil&nbsp;: ne fais pas glisser un boîtier sur un autre, le plastique se raye.', C, 1, 32)}
+    ${src('Photo&nbsp;: BCW, Resealable Graded Card Sleeves (' + NOPART + '). Source&nbsp;: ' + SRC_BCW + ', relevée le 29/12/2026.')}`],
+  ['5-la-lumiere', `${head('4 · LA LUMIÈRE', 'all')}
+    ${title(`Le boîtier filtre<br><span style="color:${C}">peu les UV.</span>`)}
+    ${st(70, 410, 440, 300, `<div style="display:flex;flex-direction:column;justify-content:center;height:100%;padding:0 36px;color:${DARK}"><div class="h" style="font-size:80px;line-height:1">30&nbsp;000</div><div class="ui" style="font-size:30px;margin-top:10px">lux environ<br>au soleil direct</div></div>`, { fill: C, r: -2, z: 3 })}
+    ${st(570, 410, 440, 300, `<div style="display:flex;flex-direction:column;justify-content:center;height:100%;padding:0 36px;color:${DARK}"><div class="h" style="font-size:80px;line-height:1">50</div><div class="ui" style="font-size:30px;margin-top:10px">lux environ<br>dans un salon le soir</div></div>`, { fill: '#F5F2FB', r: 2, z: 3 })}
+    <div class="abs ui" style="left:70px;top:770px;width:940px;font-size:33px;line-height:1.35;z-index:5">La plupart des boîtiers de gradation protègent peu des UV. Les dégâts de la lumière s’additionnent, et ne se réparent pas. Le soleil chauffe aussi.</div>
+    ${tip(1010, 170, 'Notre conseil&nbsp;: jamais derrière une vitre au soleil, ni dans une voiture l’été.', C, -1, 32)}
+    ${src('Source&nbsp;: ' + SRC_SI + ' (chiffres de lux du fabricant Phantom Display), lue le 29/12/2026.')}`],
+  ['6-le-transport', `${head('5 · LE TRANSPORT', 'all')}
+    ${title(`Pour sortir,<br><span style="color:${C}">une valise rigide.</span>`)}
+    ${prod('psl-up-waterproof-case-t.jpg', 70, 400, 450, 450, -2, 3, 24)}
+    ${point(570, 405, 450, 1, 'Une coque rigide', 'En plastique ABS épais.', VSOFT)}
+    ${point(570, 580, 450, 2, 'Étanche', 'À l’eau et à la poussière (indice IP67).', C)}
+    ${point(570, 760, 450, 3, 'Jusqu’à 100 boîtiers', 'Pour un salon, un tournoi, un déménagement.', DONE)}
+    ${tip(1010, 170, 'Notre conseil&nbsp;: pour deux ou trois cartes, une boîte bien calée dans ton sac suffit.', C, 1, 32)}
+    ${src('Photo&nbsp;: Ultra PRO, Graded Waterproof Card Case (' + NOPART + '). Source&nbsp;: ' + SRC_UPC + ', relevée le 29/12/2026.')}`],
+  ['7-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(6, 1200, .6)}${head('PROTÈGE TA COLLECTION', 'all')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:92px">Combien de cartes<br><span style="color:${C}">gradées chez toi&nbsp;?</span></div>
+    <div class="abs mut" style="left:0;top:445px;width:1080px;text-align:center;font-weight:600;font-size:36px">Dis-le en commentaire, et enregistre ce post.</div>
+    ${back('pokemon', 330, 520, 180, -8, 2)}${back('starwarsunlimited', 560, 520, 180, 7, 2)}
+    ${closing(820)}`],
+]);
+</script></body></html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ quiz Warcraft 2</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-09-17';
+// « Le quiz TCG » (type 37), Warcraft n° 2, fri. 17/09/2027 10:00, slug quiz-warcraft-2: Azeroth in cards.
+// Copied from quiz-lorcana-2-reel.html (14/08/2027, the latest quiz: masks over the clue, a ring on the
+// answer). Five questions on the places and the figures of Azeroth, each asked on a card of the World of
+// Warcraft TCG, none of quiz n° 1 (25/02: the publisher, El Pollo Grande, the loot cards of Drums of War,
+// Landro Longshot and Baie-du-Butin, Hearthstone): four Location cards of Drums of War (the set that
+// introduced the type, 28/10/2008, warcraft.wiki.gg « Drums of War (TCG) », donnees/pages/wq-p-drums.json),
+// and the Hogger hero card. No loot card (23/08, 02/10 and 06/11), no raid boss (07/08, 11/10), no quest
+// card (15/10), no Thrall (18/10), no card of Alex Horley (15/08) or of Wei Wang (16/09): the artists here
+// are Peter Lee, Matt Gaser and LD Austin. Cards and facts read on warcraft.wiki.gg on 29/12/2026 (pages
+// saved in donnees/pages/qw2-*.json), French place names from Wowhead FR and Blizzard's French news:
+//  1. Thunder Bluff (Drums of War 262, Location — City, Horde, Peter Lee): « Tauren Hero Required »; flavour
+//     « Composed of four towering mesas, Thunder Bluff is the home of the once nomadic tauren » (masked
+//     until the answer). The wiki: « the tauren capital city located in the northern part of the region of
+//     Mulgore on the continent of Kalimdor », founded by Cairne Bloodhoof. French: les Pitons-du-Tonnerre,
+//     Mulgore, Cairne Sabot-de-Sang (Wowhead FR, JudgeHype).
+//  2. Tarren Mill (Drums of War 261, Location — City, Horde, Matt Gaser), flavour « often under fire from
+//     Alliance passersby ». The wiki: a Forsaken town in northern Hillsbrad Foothills, « the staging point
+//     against the Alliance forces of Southshore »; Southshore (Drums of War 258, Alliance, Peter Lee, same set):
+//     « often under siege by the Horde ». French: Moulin-de-Tarren, Austrivage, les Contreforts de Hautebrande
+//     (Wowhead FR, quest 529). Wrong answers: Comté-de-l'Or (Goldshire), Sombre-Comté (Darkshire).
+//  3. Hogger (Hogger Champion Deck 1/29, Hero — Gnoll Warrior, LD Austin): the wiki, « a gnoll found atop
+//     Hogger Hill in southwestern Elwynn Forest », « one of the first elite mobs a human would meet ».
+//     French: Lardeur, la forêt d'Elwynn (Blizzard, « Un gnoll dans le Nexus : Lardeur débarque dans Heroes
+//     of the Storm »).
+//  4. Sen'jin Village (Drums of War 260, Location — City, Horde, Matt Gaser), flavour « Vol'jin relocated his
+//     people to this village on the coast of southern Durotar ». The wiki: « Vol'jin named the fishing village
+//     after his father and former master Sen'jin, who fell while saving his people […] during the Third War ».
+//  5. Hellfire Citadel (Drums of War 265, Location — Objective, Peter Lee): the wiki, « the headquarters of
+//     the fel orcs of Outland », in Hellfire Peninsula. Outland is what is left of Draenor, reached from
+//     Azeroth through the Dark Portal (Blizzard FR, « Retournez en Outreterre… »). French: la Citadelle des
+//     Flammes infernales, l'Outreterre.
+// The right answers are A, B, C, A, B. Music: see MUSIQUES.md and the captions JSON.
+const GAME = 'wow', EPISODE = 'Quiz n° 2', C = GAMES[GAME][1];
+// Scans: warcraft.wiki.gg, 745 x 1040, English (the game's only edition), Image workflow on 29/12/2026.
+const IMG = {
+  bluff: 'assets/qw2-thunder-bluff-dow-262.png', tarren: 'assets/qw2-tarren-dow-261.png', hogger: 'assets/qw2-hogger-champion.png',
+  senjin: 'assets/qw2-senjin-dow-260.png', hellfire: 'assets/qw2-hellfire-dow-265.png',
+};
+// Masks over the clue, in % of the card: [left, top, width, height, font px].
+const MASK = {
+  bluff: [[5, 67.5, 90, 25.6, 44]],   // « Tauren Hero Required » and the flavour « …home of the once nomadic tauren »
+};
+// A ring on the clue the answer explains, shown with the answer.
+const RING = {};
+const SRC_LINE = 'Réponses vérifiées le 29/12/2026 sur warcraft.wiki.gg, Wowhead et le site de Blizzard. Scans&nbsp;: warcraft.wiki.gg, éditions anglaises. World of Warcraft&nbsp;: ©&nbsp;Blizzard Entertainment.';
+// [scan, kind, question, [three answers], index of the right one, full answer, mask, ring]
+const Q = [
+  [IMG.bluff, 'QUELLE CAPITALE ?', 'Les Pitons-du-Tonnerre, sur leurs quatre mesas, sont la capitale…', ['des taurens', 'des nains', 'des elfes de la nuit'], 0,
+    'Des taurens, longtemps nomades, au nord de Mulgore, en Kalimdor. La cité a été fondée par Cairne Sabot-de-Sang.', MASK.bluff, null],
+  [IMG.tarren, 'QUEL VOISIN ?', 'Moulin-de-Tarren, à la Horde, affronte quel village&nbsp;?', ['Comté-de-l’Or', 'Austrivage', 'Sombre-Comté'], 1,
+    'Austrivage, le village de l’Alliance d’à côté, dans les Contreforts de Hautebrande. Sa carte du même set&nbsp;: «&nbsp;souvent assiégé par la Horde&nbsp;».', null, null],
+  [IMG.hogger, 'OÙ LE CROISER ?', 'Lardeur (Hogger en VO), le gnoll qui terrasse les débutants, rôde…', ['dans les Tarides', 'en Durotar', 'dans la forêt d’Elwynn'], 2,
+    'Dans la forêt d’Elwynn, au sud-ouest, sur sa colline. Un des premiers monstres élite qu’un humain croise dans le jeu.', null, null],
+  [IMG.senjin, 'QUEL NOM ?', 'Vol’jin a appelé ce village Sen’jin. Qui était Sen’jin&nbsp;?', ['son père', 'un chef orc', 'un esprit loa'], 0,
+    'Son père et son maître, mort en sauvant les trolls. Vol’jin y a installé son peuple, sur la côte de Durotar.', null, null],
+  [IMG.hellfire, 'OÙ EST-ELLE ?', 'La Citadelle des Flammes infernales se trouve…', ['en Norfendre', 'en Outreterre', 'en Kalimdor'], 1,
+    'En Outreterre, ce qui reste de Draenor, de l’autre côté de la Porte des Ténèbres. Pas sur Azeroth&nbsp;!', null, null],
+];
+const SOURCE = SRC_LINE;
+// Timing (slow enough to read, asked twice): 2.6 s of title, then QD s a
+// question: question and answers by +1.0, 3-2-1 from +1.7 (0.8 s each),
+// the answer at +4.2, the next question at +QD.
+const S0 = 2.6, QD = 6.6, END = S0 + Q.length * QD;
+const CW = 480, CH = Math.round(CW * 1.396), CX = 540 - CW / 2, CY = 380;
+const OY = CY + CH + 52, OH = 104, OG = 22;
+const quiz = ([img, kind, text, answers, right, full, mask, ring], k) => {
+  const s = S0 + k * QD, o = s + QD - .45, rev = s + 4.2;
+  const over = (mask || []).map((m) => `<div ${A(s + .1, rev, 0, 'fade')} style="position:absolute;left:${m[0]}%;top:${m[1]}%;width:${m[2]}%;height:${m[3]}%;background:${DARK};border:3px solid ${C};border-radius:8px;display:flex;align-items:center;justify-content:center"><span class="h" style="font-size:${m[4]}px;color:${C}">?</span></div>`).join('')
+    // A ring on the clue the answer explains (the lore diamonds), shown with the answer.
+    + (ring || []).map((m) => `<div ${A(rev, o, 0, 'fade')} style="position:absolute;left:${m[0]}%;top:${m[1]}%;width:${m[2]}%;height:${m[3]}%;border:7px solid ${C};border-radius:50%;box-shadow:0 0 0 4px ${SHADOW}"></div>`).join('');
+  return `<div class="abs lab" style="left:70px;top:178px;font-size:28px;color:${C}" ${A(s, o, 0, 'fade')}>QUESTION ${k + 1}/5 · ${kind}</div>
+  <div class="abs h" style="left:70px;top:226px;width:940px;font-size:62px;line-height:1.08" ${A(s + .05, o, 0, 'rise')}>${text}</div>
+  ${card(img, CX, CY, CW, k % 2 ? 2 : -2, 3, { h: CH, attrs: A(s + .15, o, k % 2 ? 2 : -2), over })}
+  ${answers.map((a, j) => {
+    const y = OY + j * (OH + OG), ok = j === right;
+    const box = (fill, ink, letter) => `<div style="display:flex;align-items:center;gap:26px;height:100%;padding:0 34px"><span class="h" style="font-size:46px;color:${letter}">${'ABC'[j]}</span><span class="ui" style="font-size:40px;color:${ink}">${a}</span></div>`;
+    return st(110, y, 860, OH, box(), { r: 0, z: 4, attrs: A(s + .5 + j * .15, ok ? rev + .3 : o, 0, 'rise') })
+      + (ok ? st(110, y, 860, OH, box(0, DARK, DARK), { fill: C, r: -1, z: 5, attrs: A(rev, o, -1) })
+        : `<div class="abs" style="left:100px;top:${y - 10}px;width:890px;height:${OH + 20}px;border-radius:40px;background:rgba(11,8,18,.66);z-index:6" ${A(rev + .1, o, 0, 'fade')}></div>`);
+  }).join('')}
+  <div class="abs ui" style="left:90px;top:${OY + 3 * (OH + OG) + 10}px;width:900px;text-align:center;font-size:30px;line-height:1.3;color:${INK}" ${A(rev + .3, o, 0, 'rise')}>${full}</div>
+  ${[3, 2, 1].map((n, i) => `<div class="abs" style="left:${CX + CW - 100}px;top:${CY + 20}px;z-index:8" ${A(s + 1.7 + i * .8, s + 2.45 + i * .8, 0)}><div style="width:170px;height:170px;border-radius:50%;background:${C};border:7px solid ${INK};box-shadow:12px 12px 0 ${SHADOW};display:flex;align-items:center;justify-content:center"><span class="h" style="font-size:104px;color:${DARK}">${n}</span></div></div>`).join('')}`;
+};
+// The ghosts drift right 5 px/s: by the end screen the left one would cross
+// « Dis-le en commentaire » (seen in control, 16/12), so they leave at END.
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[70, 760, 70, -8], [945, 900, 64, 7]])}</div>${head('LE QUIZ TCG', GAME, EPISODE)}
+  <div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(0, S0 - .1, 0, 'fade')}>
+    <div class="abs h" style="left:0;top:520px;width:1080px;text-align:center;font-size:120px">Le quiz<br><span style="color:${C}">Warcraft</span></div>
+    <div class="abs ui" style="left:0;top:810px;width:1080px;text-align:center;font-size:46px;color:${INK}">Azeroth en cartes&nbsp;: 5&nbsp;questions.</div>
+    ${back(GAME, 330, 950, 190, -10, 2)}${back(GAME, 560, 930, 190, 8, 2)}
+  </div>
+  ${Q.map(quiz).join('')}
+  <div class="abs src" style="left:70px;right:70px;bottom:185px;text-align:center;font-size:23px;color:rgba(255,255,255,.5)" ${A(.3, END, 0, 'fade')}>${SOURCE}</div>
+  <div class="abs h" style="left:0;top:500px;width:1080px;text-align:center;font-size:110px" ${A(END + .1, null, 0, 'rise')}>Ton score<br><span style="color:${C}">sur 5 ?</span></div>
+  <div class="abs ui" style="left:0;top:800px;width:1080px;text-align:center;font-size:44px;color:${VSOFT}" ${A(END + .6, null, 0, 'rise')}>Dis-le en commentaire</div>
+  <div class="abs ui mut" style="left:0;top:880px;width:1080px;text-align:center;font-size:36px" ${A(END + .9, null, 0, 'rise')}>Et range tes cartes du JCC dans BoostZ.</div>
+  <div ${A(END + 1.3, null, 0, 'fade')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(1100)}</div>
+  ${reelPath('M-20 1830 C160 1780 300 1890 520 1840 S860 1760 1100 1820')}`, END + 4.5);
+</script></body></html>

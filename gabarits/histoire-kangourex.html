@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ histoire du trophée Kangourex</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "L'histoire d'une carte" (type 22), sat. 11/09/2027, 18:00 (slug histoire-kangourex): the Japanese 1998
+// Kangaskhan trophy card (ガルーラ, Garura), the prize of the Parent/Child tournaments. Copied from
+// histoire-elsa.html (03/06/2027), the latest carousel of the type. No photo of a person (rights): only the
+// card, in the graders' slabs.
+// Facts, read on 29/12/2026 (pages saved in donnees/pages/kgx-*):
+// - CGC Cards, « Another Record! Kangaskhan Parent/Child Promo Graded CGC Pristine 10 Realizes $640,507 in
+//   Goldin Sale », 12/03/2026 (kgx-cgc-15019.html): Goldin's « 2026 Pokémon 151 30th Anniversary Auction »,
+//   ended 08/03/2026, lot 8, « Kangaskhan, Pokémon (1998) Japanese Unnumbered Garura Parent/Child Tournament
+//   Prize Promo » CGC Pristine 10, $640,507; « the highest price for a Kangaskhan promo at auction »; « the
+//   fourth-highest price realized by a trading card certified by CGC », behind the Pikachu Illustrator of
+//   $2 million, « The Swirllustrator » ($672,000, 2022) and the Alpha Black Lotus CGC Pristine 10 ($3 million,
+//   2024); « a side tournament available to parent-child duo teams during the Kamex Mega Battle tournament in
+//   Japan in 1998 », « one parent or guardian team up with their child for 2v2 tag team TCG matches », « The
+//   winner of each tournament received two copies of this promo card — one each for the parent and child »;
+//   « Very few copies … are known to exist »; « the sole-highest-graded in the CGC Cards Population Report as
+//   of March 2026 »; « The exclusive card artwork is drawn by Ken Sugimori »; Garura is « Kangaskhan's name in
+//   Japanese ».
+// - CGC Cards, « CGC Trading Cards Certifies Four Ultra-rare Cards from Japanese Pokémon Tournaments »,
+//   26/01/2023 (kgx-cgc-11213.html): « The top eight teams in this side event received a special Kangaskhan
+//   promo card — the tournament winner received two copies ». Its « only 20 in existence » is not used:
+//   no other source gives a count, and Fanatics writes that « the exact distribution number is unknown ».
+// - CGC Cards, 07/04/2021 (kgx-cgc-9003.html): « the Garura Parent/Child Mega Battle tournament, which was held
+//   in May 1998 »; Fanatics Collect, the lot page (kgx-fanatics-bgs9.html): « The first official Kangaskhan
+//   Parent-Child Tournament took place at the May 1998 Lizardon Mega Battle … also awarded … at the Kamex Mega
+//   Battle later that year », « While the exact distribution number is unknown », « Of the 10 graded by BGS,
+//   only one has earned a higher mark than this Pop 1 BGS 9 », the « Pocket Monsters » logo on the front and
+//   the back of the early cards; « Sold: Jul 25, 2025 $57,600 W/ Buyer's Premium », BGS 9, cert 0012383720.
+//   The sources disagree on which Mega Battle hosted the first one (the Lizardon one in May, or the Kamex
+//   one): the slides say « les Mega Battle de 1998 ».
+// - On the card itself (the photos): おやこポケモン (oyako, « parent et enfant ») under the illustration, and
+//   « Illus. Ken Sugimori », No. 115, HP80, and its Pokédex text: 子どもは、母親のおなかにある袋からほとんど
+//   出てこない (the child hardly ever leaves the pouch on its mother's belly), hence « garde son petit dans sa poche ».
+// - ECB rates (api.frankfurter.app, kgx-bce-*.json): 25/07/2025 1 $ = 0,85295 €; 08/03/2026 was a Sunday,
+//   so the rate of Friday 06/03/2026, 1 $ = 0,86498 €. 57 600 $ = 49 129,92 €; 640 507 $ = 554 025,74 €.
+// Photos: Fanatics Collect (the BGS 9, 921 x 1459, sharp), CGC Cards (the CGC Pristine 10 of 2026, 330 x 558
+// only, shown small; the back of the CGC slab of 2021, 534 x 895).
+// Not in PLANNING.md within six weeks: the 21/08 holo-bleed Reel shows the Jungle Kangourex, another card.
+window.PUB = '2027-09-11';
+const G = 'pokemon', GC = GAMES.pokemon[1];
+const SUB = 'L’histoire d’une carte';
+const PH = {
+  bgs: ['assets/kgx-bgs9-fanatics.jpg', 921, 1459], cgc10: ['assets/kgx-cgc10-fr.jpg', 330, 558],
+  back: ['assets/kgx-cgc2021-rev.jpg', 534, 895],
+};
+// A photo, unrotated unless r is given, w px wide, cropped to [x0, y0, x1, y1] (fractions).
+const pic = ([img, W, H], x, y, w, crop = [0, 0, 1, 1], r = 0, z = 3) => {
+  const [x0, y0, x1, y1] = crop, iw = w / (x1 - x0), ih = iw * H / W, h = Math.round((y1 - y0) * ih);
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;overflow:hidden;border:8px solid ${INK};border-radius:24px;box-shadow:16px 16px 0 ${SHADOW};z-index:${z};background:#000;transform:rotate(${r}deg)">
+    <img src="${img}" style="position:absolute;max-width:none;width:${iw}px;height:${ih}px;left:${-x0 * iw}px;top:${-y0 * ih}px"></div>`;
+};
+const CARD = [.055, .215, .945, .975];
+const DAY1 = '25/07/2025', DAY2 = '08/03/2026';
+const BGS_USD = 57600, BGS_EUR = 49129.92, CGC_USD = 640507, CGC_EUR = 554025.74;
+const CR = 'Pokémon&nbsp;: ©&nbsp;Pokémon / Nintendo / Creatures / GAME FREAK.';
+
+carousel([
+  ['1-couverture', `${ghosts([[720, 860, 80, -6], [890, 900, 80, 8]])}${track(0, 1180, .35)}${head('L’HISTOIRE D’UNE CARTE', G, 'Le trophée Kangourex')}
+    ${pic(PH.bgs, 640, 170, 370, [0, 0, 1, 1], 4, 3)}
+    <div class="abs h" style="left:70px;top:200px;width:560px;font-size:84px;line-height:1.04">La carte qu’on gagnait<br><span style="color:${GC}">en famille.</span></div>
+    <div class="abs mut" style="left:70px;top:520px;width:520px;font-weight:600;font-size:34px;line-height:1.32">Japon, 1998&nbsp;: un tournoi pour les équipes d’un parent et d’un enfant. Le prix&nbsp;: ce Kangourex.</div>
+    ${st(70, 820, 560, 200, `<div style="padding:30px 36px;color:${DARK}"><div class="lab" style="font-size:20px;letter-spacing:3px">SON RECORD · MARS 2026</div><div class="h" style="font-size:66px;margin-top:12px;white-space:nowrap">${eur(CGC_EUR)}</div></div>`, { fill: GC, r: -2, z: 4 })}
+    <div class="abs mut" style="left:70px;top:1050px;width:600px;font-weight:600;font-size:24px;line-height:1.3">Un exemplaire noté CGC Pristine 10&nbsp;: 640&nbsp;507&nbsp;$ convertis au taux BCE du 06/03/2026.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ['2-le-tournoi', `${track(1, 1180, .3)}${head('1998, AU JAPON', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:92px">Un parent,<br><span style="color:${GC}">un enfant.</span></div>
+    <div class="abs ui" style="left:70px;right:70px;top:420px;font-size:37px;line-height:1.4">En 1998, les grands tournois officiels du jeu au Japon, les Mega Battle, accueillent un tournoi à part&nbsp;: des équipes formées d’un parent et de son enfant, qui jouent en deux contre deux.</div>
+    ${[['1998', 'les Mega Battle<br>au Japon'], ['2 contre 2', 'un parent et un<br>enfant par équipe'], ['× 2', 'cartes pour<br>l’équipe gagnante']].map(([n, k], i) =>
+      st(70 + i * 320, 720, 300, 260, `<div style="padding:30px 32px"><div class="h" style="font-size:${[88, 50, 88][i]}px;line-height:${[1.02, 1.75, 1.02][i]};color:${[GC, '#F5F2FB', DONE][i]};white-space:nowrap">${n}</div><div class="ui" style="font-size:27px;line-height:1.2;margin-top:8px">${k}</div></div>`, { r: [-3, 2, -2][i], z: 3 })).join('')}
+    <div class="abs mut" style="left:70px;right:70px;top:1030px;font-weight:600;font-size:28px;line-height:1.35;text-align:center">Les meilleures équipes reçoivent ce Kangourex holo.<br>L’équipe gagnante en reçoit deux&nbsp;: un pour le parent, un pour l’enfant.</div>
+    ${src('Sources&nbsp;: CGC Cards (articles du 26/01/2023 et du 12/03/2026), Fanatics Collect (fiche de la vente du 25/07/2025), relevés le 29/12/2026.')}`],
+  ['3-la-carte', `${track(2, 1192, .15)}${head('LA CARTE', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:88px">Un Pokémon<br><span style="color:${GC}">parent.</span></div>
+    ${pic(PH.bgs, 70, 410, 440, CARD, -2, 3)}
+    <div class="abs" style="left:560px;top:420px;width:450px">
+      <div class="lab" style="font-size:22px;letter-spacing:3px;color:${GC}">SOUS L’ILLUSTRATION</div>
+      <div class="h" style="font-size:56px;margin-top:10px">おやこポケモン</div>
+      <div class="ui" style="font-size:31px;line-height:1.35;margin-top:14px">«&nbsp;oyako&nbsp;», le Pokémon <span style="color:${GC}">parent et enfant</span>&nbsp;: Kangourex garde son petit dans sa poche.</div>
+      <div class="mut" style="font-weight:600;font-size:28px;line-height:1.35;margin-top:30px">Son nom japonais&nbsp;: Garura. Illustration de Ken&nbsp;Sugimori. Pas de numéro de carte&nbsp;: c’est une promo à part.</div></div>
+    ${src('Sources&nbsp;: la carte (catégorie et description du Pokédex imprimées dessus, photo Fanatics Collect, BGS&nbsp;9), CGC Cards (12/03/2026), relevés le 29/12/2026. ' + CR)}`],
+  ['4-combien', `${ghosts([[120, 1060, 70, -6], [890, 1050, 70, 8]])}${track(3, 1190, .2)}${head('COMBIEN ?', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:88px">Personne ne sait<br><span style="color:${GC}">combien il y en a.</span></div>
+    <div class="abs ui" style="left:70px;right:70px;top:420px;font-size:37px;line-height:1.4">Aucun chiffre officiel. Les sources ne s’accordent même pas sur le premier tournoi&nbsp;: celui du Mega Battle Dracaufeu de mai 1998, ou celui du Mega Battle Tortank, plus tard dans l’année.</div>
+    ${st(70, 720, 940, 300, `<div style="padding:38px 46px;color:${DARK}"><div class="lab" style="font-size:22px;letter-spacing:3px">LE SAVAIS-TU ?</div><div class="ui" style="font-size:35px;line-height:1.36;margin-top:14px">Beckett en a noté 10&nbsp;: un seul a mieux que 9 (juillet 2025). Chez CGC, un seul a eu Pristine&nbsp;10, la note la plus haute (mars 2026).</div></div>`, { fill: GC, r: -1.5, z: 3 })}
+    ${src('Sources&nbsp;: CGC Cards (07/04/2021 et 12/03/2026), Fanatics Collect (fiche de la vente du 25/07/2025), relevés le 29/12/2026.')}`],
+  ['5-les-ventes', `${track(4, 1118, .08)}${head('CE QU’ELLE VAUT', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:88px">Le record<br><span style="color:${GC}">des Kangourex.</span></div>
+    ${st(70, 410, 940, 250, `<div style="display:flex;align-items:center;gap:30px;height:100%;padding:0 40px"><div style="width:120px;height:190px;border-radius:10px;overflow:hidden;border:4px solid ${INK};flex:none;position:relative"><img src="${PH.bgs[0]}" style="width:100%;height:100%;object-fit:cover;display:block"></div><div style="flex:1"><div class="lab" style="font-size:19px;letter-spacing:2px;color:${VSOFT}">${DAY1} · FANATICS COLLECT</div><div class="ui" style="font-weight:600;font-size:25px;line-height:1.3;margin-top:8px;color:rgba(245,242,251,.85)">noté BGS 9, ${usd(BGS_USD)}<br>frais acheteur compris</div></div><div class="h" style="font-size:60px;white-space:nowrap">${eur(BGS_EUR)}</div></div>`, { r: .6, z: 3 })}
+    ${st(70, 700, 940, 270, `<div style="display:flex;align-items:center;gap:30px;height:100%;padding:0 40px;color:${DARK}"><div style="width:120px;height:203px;border-radius:10px;overflow:hidden;border:4px solid ${INK};flex:none"><img src="${PH.cgc10[0]}" style="width:100%;height:100%;object-fit:cover;display:block"></div><div style="flex:1"><div class="lab" style="font-size:19px;letter-spacing:2px">${DAY2} · GOLDIN</div><div class="ui" style="font-size:25px;line-height:1.3;margin-top:8px">noté CGC Pristine 10<br>${usd(CGC_USD)}</div></div><div class="h" style="font-size:60px;white-space:nowrap">${eur(CGC_EUR)}</div></div>`, { fill: GC, r: -.8, z: 3 })}
+    <div class="abs mut" style="left:70px;right:70px;top:1012px;font-weight:600;font-size:28px;line-height:1.35;text-align:center">D’après CGC, la vente publique la plus chère<br>de tous les Kangourex.</div>
+    ${src(`Ventes&nbsp;: Fanatics Collect (lot 12) ; Goldin (lot 8), d’après CGC Cards (12/03/2026). Taux BCE du 25/07/2025 (1&nbsp;$&nbsp;=&nbsp;0,85295&nbsp;€) et du 06/03/2026, le dernier avant le dimanche 08/03 (1&nbsp;$&nbsp;=&nbsp;0,86498&nbsp;€). Photos Fanatics Collect et CGC Cards.`)}`],
+  ['6-la-chute', `${ghosts([[100, 1000, 70, -6], [910, 990, 70, 8]])}${track(5, 1190, .2)}${head('LE CLASSEMENT', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:88px">Un prix de famille,<br><span style="color:${GC}">un prix de musée.</span></div>
+    ${disc(70, 430, 300, GC, `<div class="h" style="font-size:150px;color:${DARK}">4<sup style="font-size:.45em">e</sup></div>`, -6)}
+    <div class="abs ui" style="left:420px;right:70px;top:440px;font-size:36px;line-height:1.38">En mars 2026, c’est le 4<sup>e</sup>&nbsp;prix le plus élevé jamais payé pour une carte notée par CGC, tous jeux confondus.</div>
+    <div class="abs mut" style="left:420px;right:70px;top:700px;font-weight:600;font-size:30px;line-height:1.38">Devant lui&nbsp;: un Black Lotus de Magic et deux Pikachu Illustrateur.</div>
+    <div class="abs mut" style="left:70px;right:70px;top:900px;font-weight:600;font-size:30px;line-height:1.38;text-align:center">Une carte gagnée en 1998 par un parent et son enfant.</div>
+    ${src('Source&nbsp;: CGC Cards, «&nbsp;Another Record! Kangaskhan Parent/Child Promo…&nbsp;», 12/03/2026 (classement des ventes de cartes certifiées par CGC à cette date), relevé le 29/12/2026.')}`],
+  ['7-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(6, 1200, .6)}${head('SUR BOOSTZ', G, SUB)}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:92px">Et toi, tu ferais<br><span style="color:${GC}">équipe avec qui&nbsp;?</span></div>
+    ${back(G, 330, 470, 180, -8, 2)}${back(G, 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>

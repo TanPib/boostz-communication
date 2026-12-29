@@ -1197,6 +1197,29 @@ const HOOKS = {
   'combattant-starters-paldea': `${kick('CHOISIS TON STARTER · POKÉMON', GAMES.pokemon[1])}${big(350, 'Ton starter<br><span style="color:' + GAMES.pokemon[1] + '">de Paldea&nbsp;?</span>', 108)}
     ${card('assets/csp-sv01-013-fr.png', 60, 720, 320, -8, 3, { h: 440, attrs: 'data-pop="1.06"' })}${card('assets/csp-sv01-052-fr.png', 700, 720, 320, 8, 3, { h: 440, attrs: 'data-pop="1.06"' })}${card('assets/csp-sv01-036-fr.png', 375, 690, 330, 0, 4, { h: 454, attrs: 'data-pop="1.08"' })}
     ${price(110, 1260, 860, 'Poussacha, Chochodile ou Coiffeton&nbsp;?', GAMES.pokemon[1], -2, 46)}${mark}`,
+  // Choisis ton membre du Chapeau de paille, One Piece (10/09/2027, 18:00, combattant-mugiwara-reel.html): three of
+  // the ten fighters of the Reel, the Super Pre-Release prints of ST-01 (TCGplayer), Luffy in front.
+  'combattant-mugiwara': `${kick('CHOISIS TON COMBATTANT · ONE PIECE', GAMES.onepiece[1])}${big(340, 'Tu es lequel<br><span style="color:' + GAMES.onepiece[1] + '">du Chapeau de paille&nbsp;?</span>', 92)}
+    ${card('assets/cmw-spr-st01-013-zoro.jpg', 60, 720, 320, -8, 3, { h: 447, attrs: 'data-pop="1.06"' })}${card('assets/cmw-spr-st01-007-nami.jpg', 700, 720, 320, 8, 3, { h: 447, attrs: 'data-pop="1.06"' })}${card('assets/lst-st01-001-pre-tcgp.jpg', 375, 690, 330, 0, 4, { h: 461, attrs: 'data-pop="1.08"' })}
+    ${price(140, 1260, 800, 'De Luffy à Jinbe, dix pirates', GAMES.onepiece[1], -2, 50)}${mark}`,
+  // Thème, Journée du parler pirate (19/09/2027, 10:00, theme-pirates-reel.html): three of the nine captains of the
+  // Reel (TCGplayer, ST-01 and ST-02), Luffy in front, and the Reel's anchor in the top band.
+  'theme-pirates': `${(ICONS.ancre = ICONS.ancre || '<circle cx="50" cy="15" r="9" fill="' + SUN + '"/><rect x="44" y="24" width="12" height="62" fill="' + SUN + '"/><rect x="26" y="32" width="48" height="10" rx="5" fill="' + SUN + '"/><path d="M10 54 L26 50 L22 58 Q28 78 50 80 Q72 78 78 58 L74 50 L90 54 L84 62 Q78 92 50 94 Q22 92 16 62 Z" fill="' + SUN + '"/>', deco([['ancre', 935, 28, 100, 10]]))}
+    ${kick('19 SEPTEMBRE · JOURNÉE DU PARLER PIRATE', GAMES.onepiece[1])}${big(350, 'Neuf capitaines,<br><span style="color:' + GAMES.onepiece[1] + '">neuf équipages.</span>', 96)}
+    ${card('assets/tpi-st02-001-kid.jpg', 60, 720, 320, -8, 3, { h: 447, attrs: 'data-pop="1.06"' })}${card('assets/tpi-law-st02-009.jpg', 700, 720, 320, 8, 3, { h: 447, attrs: 'data-pop="1.06"' })}${card('assets/tpi-st01-012-luffy.jpg', 375, 690, 330, 0, 4, { h: 461, attrs: 'data-pop="1.08"' })}
+    ${price(240, 1260, 600, 'Arrr&nbsp;!', GAMES.onepiece[1], -2, 80)}${mark}`,
+  // Zoom mystère n° 26 (Pokémon, 15/09/2027, 18:00, zoom-mystere-lugia-v-reel.html): the Légende step of the
+  // Reel, same scan (pokemontcg.io, 734 x 1024), zoom (3.4) and point (.77, .47), on a 500 px frame (inner 484 x
+  // 675): the swirling sea and the boat's rail only, no name, no HP, no text of the card.
+  'zoom-lugia-v': `${kick('ZOOM MYSTÈRE · ÉPISODE 26', GAMES.pokemon[1])}${big(330, 'Tu la trouves<br><span style="color:' + GAMES.pokemon[1] + '">à quelle étape&nbsp;?</span>', 108)}
+    <div class="abs pop" style="left:290px;top:630px;width:500px;height:691px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-2deg);background:#000"><img src="assets/zml-lugia-v-186-ptcgio.png" style="position:absolute;left:-1025px;top:-741px;width:1646px;height:2295px"></div>
+    ${price(250, 1270, 580, 'Étape 1 · Légende', '#F5C93B', 3, 60)}`,
+  // Le quiz Warcraft n° 2 (17/09/2027, 10:00, quiz-warcraft-2-reel.html): the two Location cards of the Reel
+  // whose face does not give their answer (Tarren Mill, question 2; Hellfire Citadel, question 5), warcraft.wiki.gg scans.
+  'quiz-warcraft-2': `${kick('LE QUIZ TCG · WARCRAFT N°&nbsp;2', GAMES.wow[1])}${big(330, 'Tu connais vraiment<br><span style="color:' + GAMES.wow[1] + '">Azeroth&nbsp;?</span>', 100)}
+    ${card('assets/qw2-tarren-dow-261.png', 100, 680, 380, -7, 3, { h: 530, attrs: 'data-pop="1.06"' })}${card('assets/qw2-hellfire-dow-265.png', 600, 680, 380, 7, 3, { h: 530, attrs: 'data-pop="1.06"' })}
+    <div class="abs pop" style="left:445px;top:1080px;width:190px;height:190px;border-radius:50%;background:${GAMES.wow[1]};border:7px solid ${INK};box-shadow:12px 12px 0 ${SHADOW};display:flex;align-items:center;justify-content:center;z-index:6"><span class="h" style="font-size:130px;color:${DARK}">?</span></div>
+    ${price(240, 1350, 600, '5 questions', GAMES.wow[1], -3, 76)}${mark}`,
   // Zoom mystère n° 25 (Magic, 30/08/2027, 18:00, zoom-mystere-sheoldred-reel.html): the Légende step of the
   // Reel, same scan (Scryfall, 745 x 1040), zoom (3.4) and point (.22, .38), on a 500 px frame (inner 484 x 676):
   // dark ridges and machinery on the left of the art only, no name, no cost, no text of the card.
@@ -1229,6 +1252,19 @@ const HOOKS = {
     ${card('assets/csb-quigon-ic27-079-fr.png', 70, 660, 420, -4, 3, { h: 586, attrs: 'data-pop="1.06"' })}${card('assets/csb-maul-twi-135-swudb.png', 590, 660, 420, 4, 3, { h: 586, attrs: 'data-pop="1.06"' })}
     <div class="abs pop" style="left:470px;top:880px;width:140px;height:140px;border-radius:50%;background:${GAMES.starwarsunlimited[1]};border:7px solid ${INK};box-shadow:10px 10px 0 ${SHADOW};display:flex;align-items:center;justify-content:center;z-index:6;transform:rotate(-8deg)"><span class="h" style="font-size:66px;color:${DARK}">VS</span></div>
     ${price(190, 1340, 700, 'Tu joues quel côté&nbsp;?', GAMES.starwarsunlimited[1], -2, 62)}${mark}`,
+  // Erreurs d'impression, Star Wars Unlimited (12/09/2027, erreurs-swu-foil-reel.html): its opening, the serialized
+  // Sly Moore « Propagande » card twice (FFG's official image, not a photo of the duplicates), stamped ERREUR, ×2.
+  'erreurs-swu-foil': `${kick('ERREUR DE FABRICATION · STAR WARS UNLIMITED', GAMES.starwarsunlimited[1])}${big(340, 'Des cartes uniques<br><span style="color:' + GAMES.starwarsunlimited[1] + '">en double&nbsp;!</span>', 92)}
+    ${card('assets/swe-sly-orig.png', 110, 600, 400, -5, 3, { h: 559, attrs: 'data-pop="1.06"' })}${card('assets/swe-sly-orig.png', 570, 630, 400, 5, 4, { h: 559, attrs: 'data-pop="1.06"' })}
+    ${errStamp(330, 1050, 420, 130, -6)}
+    <div class="abs" data-pop="1.1" style="left:860px;top:540px;width:150px;height:150px;border-radius:50%;background:${GAMES.starwarsunlimited[1]};border:6px solid ${INK};box-shadow:12px 12px 0 ${SHADOW};display:flex;align-items:center;justify-content:center;transform:rotate(8deg);z-index:8"><span class="h" style="font-size:66px;color:${DARK}">×2</span></div>
+    ${price(140, 1300, 800, 'Même numéro, deux fois', GAMES.starwarsunlimited[1], -2, 58)}
+    <div class="abs" style="left:50px;right:50px;top:1500px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.5)">Visuel officiel de la carte, pas une photo des doublons.</div>`,
+  // L'histoire d'une carte, Dragon Noir aux Yeux Rouges (18/09/2027, 18:00, histoire-yeux-rouges-reel.html): the
+  // French LDD-F056 in front, the 1999 Japanese card and the 2026 Ultimate Rare behind, and the span of years.
+  'histoire-yeux-rouges': `${kick('YU-GI-OH! · L’HISTOIRE D’UNE CARTE', GAMES.yugioh[1])}${big(330, 'Le dragon<br><span style="color:' + GAMES.yugioh[1] + '">de Joey.</span>', 112)}
+    ${card('assets/yr-v3-jp.jpg', 70, 720, 330, -9, 3, { h: 481 })}${card('assets/yr-up02-en.png', 680, 720, 330, 9, 3, { h: 481 })}${card('assets/yr-ldd-fr.png', 315, 640, 450, -1, 4, { h: 656, attrs: 'data-pop="1.06"' })}
+    ${price(190, 1360, 700, '1999 → 2026', GAMES.yugioh[1], -3, 80)}`,
 };
 
 const key = location.hash.slice(1);
