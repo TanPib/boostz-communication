@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="fr" class="no-js">
+	<head><script src="/d-Headiction-our-How-and-ther-Lord-That-manly-sp" async></script>
+
+
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-V9L7');</script>
+<!-- End Google Tag Manager -->
+
+
+<link rel="shortcut icon" href="https://assets.pokemon.com/static2/_ui/img/favicon.ico"/>
+<link rel="stylesheet" href="https://assets.pokemon.com/static2/_ui/css/main.css"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;1,400;1,500&subset=latin-ext&display=swap" rel="stylesheet" type="text/css" />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700&subset=latin-ext&display=swap" rel="stylesheet" type="text/css" />
+<link href="//fonts.googleapis.com/css?family=Roboto:400,700" rel="stylesheet" type="text/css" />
+
+<script src="https://assets.pokemon.com/static2/_ui/js/vendor/modernizr.custom.js"></script>
+    <script src="https://www.recaptcha.net/recaptcha/enterprise.js?render=6Lc4P0MoAAAAAAhyCYBhoVfHZUF3HMvFdXSRZ-kO&hl=fr"></script>
+
+
+<script>
+    // TODO: this should be moved to a better place in the application
+    // needed for image deferred loading in sliders
+    window.addEventListener('load', function () {
+        window.loaded = true;
+    });
+</script>
+
+
+<script>
+    window.token = "4irb2DZnTqszXC3dKKW48KmSgGELh60QcW3VrBbRAo5bgwFIfDdCFypAvQvwR2SK";
+    window.mockAPI = false;
+    window.loginURL = 'https://trainer.pokemon.com/profile';
+    window.pokemonUI = window.pokemonUI || {};
+    window.staticAssetsVersionNumber = 'r1.1.8';
+
+
+    window.pokemonUI.recaptcha_key = "6Lc4P0MoAAAAAAhyCYBhoVfHZUF3HMvFdXSRZ-kO";
+    window.pokemonUI.email_signup_api = "https://api.emo.pokemon.com/";
+    window.pokemonUI.countryCode = 'fr';
+    window.pokemonUI.api = {
+        'user-details': 'https://www.pokemon.com/api/users/details',
+        'base-url-secure': 'https://www.pokemon.com',
+
+        'gsa': '/us/search/api/'
+
+    };
+
+    window.pokemonUI.config = {
+        'collection': 'production_pokemon_collection'
+    };
+
+    window.pokemonUI.modals = window.pokemonUI.modals || {};
+    window.pokemonUI.modals = {
+        "season": "Saison",
+        "episode": "Épisode",
+        "legal": "Attention : si vous cliquez sur le lien vers la vidéo YouTube, vous quitterez www.pokemon.fr. The Pokémon Company International décline toute responsabilité quant au contenu des sites Web vers lesquels des liens sont proposés et qu’elle ne gère pas. Veuillez noter que les politiques de sécurité et de protection de la vie privée de ces sites Web peuvent différer des normes appliquées par The Pokémon Company International.",
+
+        "twitchlegal": "Note : si vous cliquez sur la vidéo Twitch ci-dessus, vous quitterez le site web de Pokemon. The Pokémon Company International décline toute responsabilité quant au contenu des sites Web vers lesquels des liens sont proposés et qui ne sont pas gérés par elle. Les politiques de sécurité et de protection de la vie privée de ces sites Web peuvent différer des normes appliquées par The Pokémon Company International.",
+    };
+    window.pokemonUI.dictionary = window.pokemonUI.dictionary || {};
+    window.pokemonUI.dictionary.dashboard = {
+        "youRecentlyPurchased": "Acquisition(s) récente(s)",
+        "shopMore": "Continuer les achats"
+    };
+    window.pokemonUI.global_dictionary = window.pokemonUI.global_dictionary || {};
+    window.pokemonUI.global_dictionary.search = {
+        'searchUrl': '/fr/recherche',
+        'GSALanguageCode': 'fr',
+        'sortBy': 'Trier par :',
+        'filterBy': 'Filtrer par :',
+        'selectCategory': 'Tout voir',
+        'mostRelevant': 'Plus pertinent',
+        'mostRecent': 'Plus récent',
+        'returnedResults': 'XXXXX résultats',
+        'shortQuery': 'Le terme que vous cherchez est trop court.',
+        'recommendedResults': 'Résultats recommandés',
+        'playGame': 'Jouer',
+        'all': {title: 'Tout voir'},
+        'pokedex': {title: 'Pokédex'},
+        'videogames': {title: 'Jeu Vidéo'},
+        'tcg': {title: 'Jeu de Cartes à Collectionner'},
+        'funzone': {title: 'Online Game'},
+        'animation': {title: 'Dessins animés'},
+        'news': {title: 'Actus'},
+        'events': {title: 'Évènements'},
+        'strategy': {title: 'Stratégie'},
+
+        "numberPrefix": "Nº&nbsp;"
+    };
+    window.pokemonUI.global_dictionary.datatables = {
+        'search': 'Rechercher :',
+        'previous': 'Précédent',
+        'next': 'Suivant',
+        'emptyTable': "Aucune donnée n\'est disponible.",
+        'zeroRecords': "Aucun enregistement n\'a été trouvé."
+    };
+    window.pokemonUI.global_dictionary.errorMessages = {
+        'dataError': 'Actuellement indisponible. Veuillez réessayer plus tard.'
+    };
+    window.pokemonUI['ui-path'] = 'https://assets.pokemon.com/static2/_ui/'
+
+    window.pokemonUI.global_api = {
+
+        'gsa': '/us/search/api/',
+
+        'status-indicators': {
+            'game-server-status': '/api/tcg/game_server_status',
+            'tcgo-in-maintenance': '/api/tcg/in_maintenance_status',
+            'notifications': 'https://www.pokemon.com/api/user/notifications/config'
+        }
+    };
+
+    window.pokemonUI.site_search_api = {
+        'url': 'https://api.search.prod.pokemon.com/v1/search'
+    }
+
+    window.pokemonUI.cookie = {
+        set: function (name, value, days) {
+            if (days) {
+                var date = new Date();
+                date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+                var expires = "; expires=" + date.toGMTString();
+            } else var expires = "";
+            document.cookie = name + "=" + value + expires + "; path=/";
+        },
+
+        get: function (name) {
+            var nameEQ = name + '=',
+                ca = document.cookie.split(';'),
+                c, i = 0, ii = 0;
+
+            for (i = 0, ii = ca.length; i < ii; i++) {
+                c = ca[i];
+
+                while (c.charAt(0) === ' ') {
+                    c = c.substring(1, c.length);
+                }
+
+                if (c.indexOf(nameEQ) === 0) {
+                    var value = c.substring(nameEQ.length, c.length);
+                    if (value.charAt(0) == '"' && value.charAt(value.length - 1) == '"') {
+                        value = value.substring(1, value.length - 1);
+                    }
+                    return value;
+                }
+            }
+            return null;
+        }
+    };
+
+    window.enableDashboard = true;
+
+</script>
+
+<script type="module" src="/static-assets/app/static3/pcom-next-footer/pcom-next-footer.js?v=r1.1.8"></script>
+
+                <link rel="alternate" hreflang="fr" href="https://www.pokemon.com/fr/jcc-pokemon/galerie-produits/coffret-saint-valentin" />
+
+<meta charset="utf-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+<meta http-equiv="Content-Language" content="fr"/>
+<meta name="language" content="fr"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+
+<meta name="twitter:card" content="summary" />
+
+    <meta name="pkm-title" content="JCC&amp;nbsp;Pokémon&amp;nbsp;: Coffret Saint-Valentin" />
+    <meta property="og:title" content="JCC&amp;nbsp;Pokémon&amp;nbsp;: Coffret Saint-Valentin" />
+<meta name="twitter:title" content="JCC&amp;nbsp;Pokémon&amp;nbsp;: Coffret Saint-Valentin" />
+
+        <meta name="pkm-image" content="https://www.pokemon.com/static-assets/content-assets/cms2-fr-fr/img/trading-card-game/series/incrementals/2027/valentines-box/valentines-box-169-fr.png"/>
+<meta property="og:image" content="https://www.pokemon.com/static-assets/content-assets/cms2-fr-fr/img/trading-card-game/series/incrementals/2027/valentines-box/valentines-box-169-fr.png" />
+<meta name="twitter:image" content="https://www.pokemon.com/static-assets/content-assets/cms2-fr-fr/img/trading-card-game/series/incrementals/2027/valentines-box/valentines-box-169-fr.png" />
+
+
+
+    <meta name="description" content="Ce coffret comprend 20 boosters de trois cartes, une boîte aux lettres pour recevoir des cadeaux de la Saint-Valentin et des autocollants pleins de tendresse." />
+    <meta property="og:description" content="Ce coffret comprend 20 boosters de trois cartes, une boîte aux lettres pour recevoir des cadeaux de la Saint-Valentin et des autocollants pleins de tendresse." />
+    <meta name="twitter:description" content="Ce coffret comprend 20 boosters de trois cartes, une boîte aux lettres pour recevoir des cadeaux de la Saint-Valentin et des autocollants pleins de tendresse." />
+    <meta name="pkm-description" content="Ce coffret comprend 20 boosters de trois cartes, une boîte aux lettres pour recevoir des cadeaux de la Saint-Valentin et des autocollants pleins de tendresse." />
+
+    <meta name="pkm-modified-date" content="20261201" />
+
+    <link rel="canonical" href="https://www.pokemon.com/fr/jcc-pokemon/galerie-produits/coffret-saint-valentin" />
+
+<link rel="stylesheet" type="text/css" media="all" href="/static-assets/app/static3/pcom-next-footer/pcom-next-footer-reset.css?v=r1.1.8" />
+        <link rel="stylesheet" href="https://assets.pokemon.com/static2/_ui/css/template-d.css" />
+        <link rel="stylesheet" href="/static-assets/app/static3/css/iframe-embed.css" />
+
+        <title>JCC&nbsp;Pokémon&nbsp;: Coffret Saint-Valentin | www.pokemon.fr</title>
+	</head>
+	<body class="fr fluid custom-form-elements">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-V9L7"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+<div class="main-filler"></div>
+
+
+<nav class="main">
+
+    <div class="blocker"></div>
+
+    <div class="content-wrapper">
+
+        <div class="nav-bar" style="display: none;">
+            <a href="#" class="nav-toggle"><span
+                    class="icon icon_hamburger"></span></a>
+
+            <ul class="dashboard-open visible-mobile">
+                <li class="visible-signed-in">
+                    <a href="https://trainer.pokemon.com/profile">
+                        <div class="avatar-icon-wrapper">
+                            <img class="avatar-icon avatar-icon-mobile"
+                                 src="https://assets.pokemon.com/static2/_ui/img/chrome/profile-navigation/profile-nav-avatar.png"
+                                 alt="Voir le profil"/>
+                        </div>
+                    </a>
+                </li>
+
+                <li class="visible-not-signed-in">
+                    <a href="https://trainer.pokemon.com/profile">
+                        <div class="avatar-icon-wrapper">
+                            <img class="avatar-icon avatar-icon-mobile"
+                                src="https://assets.pokemon.com/static2/_ui/img/chrome/profile-navigation/profile-nav-signup.png"
+                                alt="Se connecter/s'inscrire"/>
+                        </div>
+                        <div class="sign-in-text-wrapper sign-in-text-wrapper-mobile">
+                            Connexion
+                        </div>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+
+    </div>
+
+</nav>
+
+        <div class="container">
+
+<section id="template-d-hero">
+    <div class="hero-wrapper">
+        <div >
+                <div class="single-image-wrapper">
+                            <img src="/static-assets/content-assets/cms2-fr-fr/img/trading-card-game/series/incrementals/2027/valentines-box/valentines-box-169-fr.png" alt="JCC Pokémon : Coffret Saint-Valentin" />
+                </div>
+                <span class="notch-bottom-left hidden-mobile"></span>
+        </div>
+    </div>
+</section>
+	        <section class="mosaic section template-d">
+                <div class="column-8 push-1">
+                    <article class="full-article">
+                        <div class="content-block content-block-full">
+
+                            <h1 class="fr-title" >JCC&nbsp;Pokémon&nbsp;: Coffret Saint-Valentin</h1>
+
+
+                            <div class="full-article-body" >
+                                        <div class="date generic-date" style="margin-top: -11px; margin-bottom: 23px;">Date de sortie : 1e trimestre 2027</div>
+<p>La Saint-Valentin, c&rsquo;est encore mieux avec Pok&eacute;mon&nbsp;! Cet ensemble tout-en-un contient 20&nbsp;boosters sp&eacute;ciaux du JCC&nbsp;Pok&eacute;mon &agrave; offrir, ainsi que des &eacute;tiquettes &agrave; coller sur les boosters pour indiquer votre nom et celui de la personne &agrave; qui vous offrez le booster. Le coffret &agrave; l&rsquo;int&eacute;rieur se transforme m&ecirc;me en bo&icirc;te aux lettres dans laquelle vos camarades ou vos proches pourront d&eacute;poser leurs lettres ou cadeaux. Amusez-vous &agrave; la d&eacute;corer avec les autocollants Pok&eacute;mon inclus&nbsp;!</p>
+<div style="text-align: center; padding: 4px 0 8px 0;">
+<div style="display: inline-block; width: 578px; max-width: 100%;"><img style="max-width: 100%; margin: 0; border-radius: 0;" src="/static-assets/content-assets/cms2-fr-fr/img/trading-card-game/series/incrementals/2027/valentines-box/inline/01-fr.png" alt=""></div>
+</div>
+<p>Le Coffret Saint-Valentin du JCC&nbsp;Pok&eacute;mon contient&nbsp;:</p>
+<ul class="list">
+<li>
+<p>20&nbsp;boosters de trois cartes Collection et Partage&nbsp;;</p>
+</li>
+<li>
+<p>2&nbsp;pages d&rsquo;&eacute;tiquettes&nbsp;;</p>
+</li>
+<li>
+<p>une bo&icirc;te aux lettres pour y d&eacute;poser des cadeaux de la Saint-Valentin&nbsp;;</p>
+</li>
+<li>
+<p>3&nbsp;pages d&rsquo;autocollants pour d&eacute;corer la bo&icirc;te aux lettres.</p>
+</li>
+</ul>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="hidden-mobile">
+<div class="column-4 push-9" >
+    <div class="content-block content-block-full more-cards-block">
+        <a class="button button-lightblue" href="/fr/jcc-pokemon/galerie-produits">Retour à la galerie</a>
+    </div>
+
+
+
+</div>
+                </div>
+
+                <div class="loader"></div>
+            </section>
+
+            <div class="visible-mobile">
+<div class="column-4 push-9" >
+    <div class="content-block content-block-full more-cards-block">
+        <a class="button button-lightblue" href="/fr/jcc-pokemon/galerie-produits">Retour à la galerie</a>
+    </div>
+
+
+
+</div>
+            </div>
+
+        </div>
+
+
+  <div id="back-to-top" class="visible-mobile">
+    <span class="offscreen">Haut de la page</span>
+  </div>
+
+  <footer class="global-footer">
+  </footer>
+
+<div id="modal" class="popup">
+    <div class="externalLink">
+        <h6>
+
+            Vous allez quitter un site géré par The Pokémon Company International, Inc.
+
+        </h6>
+        <p>
+
+            The Pokémon Company International décline toute responsabilité quant au contenu des sites Web vers lesquels des liens sont proposés et qui ne sont pas gérés par elle. Les politiques de sécurité et relatives à la vie privée appliquées par ces sites Web peuvent différer des normes utilisées par The Pokémon Company International.
+
+        </p>
+        <div class="buttons-wrapper">
+            <a href="#" class="button button-green arrow-right continueBtn">
+
+                Continuer
+
+            </a>
+            <a href="#" class="button button-darkgray arrow-left closeBtn">
+
+                Annuler
+
+            </a>
+        </div>
+    </div>
+</div>
+
+<div id="pokemon-center-modal" class="popup">
+    <div class="externalLink centerLink">
+        <h6>
+            Cliquez sur Continuer pour visiter PokemonCenter.com, notre boutique en ligne officielle.
+        </h6>
+        <h6>
+            Les politiques de sécurité et de protection de la vie privée sont différentes.
+        </h6>
+        <div class="buttons-wrapper">
+            <a href="#" class="button button-green arrow-right continueBtn">
+
+                Continuer
+
+            </a>
+            <a href="#" class="button button-darkgray arrow-left closeBtn" target="_blank">
+
+                Annuler
+
+            </a>
+        </div>
+    </div>
+</div>
+
+<div id="site-search-modal" class="popup">
+
+	<form id="site-search-widget" class="form-analytics" name="site-search-modal">
+		<span class="search"><input type="search" placeholder="Rechercher" name="search" id="site-search-widget-term" autocomplete="off" /></span>
+		<span class="submit icon icon_search"><input type="submit" value="" id="site-search-widget-submit"/></span>
+        <div id="modal-search-results"></div>
+	</form>
+</div>
+
+<div id='report-screen-name-success-modal' class='popup'>
+  <h6>Rapport de nom d'utilisateur inapproprié</h6>
+
+  <div class='modalBox'>
+    <img src="https://assets.pokemon.com/static2/_ui/img/chrome/external_link_bumper.png" alt="" class="hidden-mobile" />
+
+    <p>
+    Les administrateurs de Pokemon.fr ont été informés et vont s'assurer que ce nom d'utilisateur est conforme aux Conditions d'utilisation.
+    </p>
+
+    <div class='buttons-wrapper'>
+      <a href='#' class='button button-orange closeBtn'>
+        Fermer
+      </a>
+    </div>
+  </div>
+</div>
+
+<div id='report-screen-name-failure-modal' class='popup'>
+  <h6>Rapport de nom d'utilisateur inapproprié</h6>
+
+  <div class='modalBox'>
+    <img src="https://assets.pokemon.com/static2/_ui/img/chrome/external_link_bumper.png" alt="" class="hidden-mobile" />
+
+    <p>
+    Votre demande n'a pas pu être adressée. Veuillez réessayer. Si le problème persiste, veuillez contacter le Service client.
+    </p>
+
+    <div class='buttons-wrapper'>
+      <a href='#' class='button button-orange closeBtn'>
+        Fermer
+      </a>
+    </div>
+  </div>
+</div>
+
+<div id='popupScreen' class="popupScreen"></div>
+
+
+  
+    
+<div id="video-modal" class="popup">
+<span class="watch-token-info"><span class="token_icon"></span><p class="token_verbal">Regarder TV Pokémon vous a permis de gagner <span class="token_amount">0</span> jetons !</p></span>
+    <div class="video-modal-wrapper">
+
+        <header class="video-header">
+            <h4 id="episodeInfo">
+
+            </h4>
+            <!-- HEADLINE -->
+            <h1 id="episodeTitle"></h1>
+        </header>
+
+        <div class="video-container">
+        </div>
+
+        <p class="legal" style="padding-top: 10px"></p>
+
+        <p class="video-summary">
+
+        </p>
+
+        
+
+        <a href="#" class="closeBtn button button-orange no-arrow right"><i class="icon icon_multiply"></i> Fermer</a>
+
+    </div>
+
+</div>
+
+
+<script type="text/javascript">
+    // define waitSeconds above require script tag
+    // to override the default, until main.js loads
+    window.requirejs = {
+        waitSeconds: 30 // when loaded, main.js also sets waitSeconds to 30
+    };
+</script>
+<script data-main="https://assets.pokemon.com/static2/_ui/js/template-d.js"
+        src="https://assets.pokemon.com/static2/_ui/js/vendor/require.js"></script>
+
+<script type="text/javascript">
+if (typeof _satellite !== "undefined") {
+  _satellite.pageBottom();
+}
+</script> 	<script type="text/javascript" src="/_Incapsula_Resource?SWJIYLWA=719d34d31c8e3a6e6fffd425f7e032f3&ns=1&cb=1560044115" async></script></body>
+</html>
