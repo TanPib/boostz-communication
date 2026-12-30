@@ -23,6 +23,8 @@ const GC = GAMES[CARD[3]][1], COTE = '826,18 €';
 // Start on a corner nobody looks at (asked on 08/10/2026: not the centre of
 // the card, which gives it away), then move towards the subject.
 const STEPS = [['LÉGENDE', 3.6, '#F5C93B', .86, .36], ['EXPERT', 3.0, '#C4B5FD', .6, .36], ['INTERMÉDIAIRE', 2.5, '#35C6BC', .38, .32], ['DÉBUTANT', 1.9, '#3AA9FF', .56, .22], ['NOOB', 1, '#F0899A', .5, .5]];
+// The moves (by the index of the step they lead to) that cut through a dip instead of panning.
+const DIP = [2];
 const S0 = 1.4, HOLD = 2.8, MOVE = .6, STEP = HOLD + MOVE, REV = S0 + STEPS.length * STEP - MOVE, END = REV + 2.6;
 // The frame's 8 px border is inside its box (border-box): the scan fills the inner IW x IH, so
 // its bottom line (207/204 · FR · 1) and right edge are not cut.
@@ -48,12 +50,18 @@ reel(`${ghosts([[70, 760, 80, -8], [940, 980, 70, 7]])}
 const base = window.render;
 window.render = (t) => {
   base(t);
-  // Held on each step's zoom, then a slow move to the next one.
-  let [, z, , px, py] = STEPS[0];
-  STEPS.forEach(([, zk, , xk, yk], k) => { if (k) { const a = S0 + k * STEP - MOVE, e = ease((t - a) / MOVE), [, zp, , xp, yp] = STEPS[k - 1];
+  // Held on each step's zoom, then a slow move to the next one. The move from Expert to Intermédiaire
+  // panned up across Elsa's face (eye, lips and profile at 7.8-8.1 s of this page, 9.55-9.85 s of the
+  // final Reel, control of 30/12/2026), more than the Intermédiaire step shows: it dips to black and
+  // jumps instead, as on the tiger page, so nothing between two steps shows more than the next step.
+  let [, z, , px, py] = STEPS[0], dim = 1;
+  STEPS.forEach(([, zk, , xk, yk], k) => { if (k) { const a = S0 + k * STEP - MOVE, r = clamp((t - a) / MOVE), [, zp, , xp, yp] = STEPS[k - 1];
+    const e = DIP.includes(k) ? (r < .5 ? 0 : 1) : ease(r);
+    if (DIP.includes(k) && r > 0 && r < 1) dim = Math.min(dim, Math.abs(2 * r - 1));
     z += (zk - zp) * e; px += (xk - xp) * e; py += (yk - yp) * e; } });
   // The point (px, py) at the centre, the frame never leaving the card.
   const im = document.getElementById('im'), w = IW * z, h = IH * z;
+  im.style.opacity = dim;
   im.style.width = `${w}px`; im.style.height = `${h}px`;
   im.style.left = `${Math.min(0, Math.max(IW - w, IW / 2 - px * w))}px`; im.style.top = `${Math.min(0, Math.max(IH - h, IH / 2 - py * h))}px`;
   const cur = Math.min(STEPS.length - 1, Math.floor((t - S0) / STEP));
