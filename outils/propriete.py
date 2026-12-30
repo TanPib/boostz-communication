@@ -16,6 +16,14 @@ ALL = 'PLMOYDSW'
 # Games and photo credits of the posts already scheduled, by publication date.
 # Add an entry for every new post.
 POSTS = {  # date: (IPs, photo credit or '')
+ '2027-09-24': ('PMLW', 'Images des cartes : TCGdex (Pokémon), Scryfall (Magic) et Ravensburger (Lorcana), éditions françaises ; warcraft.wiki.gg (Warcraft, éditions anglaises). Pocahontas : © Disney.'),
+ '2027-10-02-2': ('S', 'Images des cartes : starwarsunlimited.com (éditions françaises). Liste des bases : swu-db.com.'),
+ '2027-10-03-2': ('P', 'Photos des cartes en boîtier : CGC Cards (guide des erreurs) ; photo du booster : TCGplayer (édition anglaise). CGC et TCGplayer sont des marques de leurs propriétaires.'),
+ '2027-10-04': ('L', 'Images des cartes : Ravensburger (éditions françaises) ; photos des produits : TCGplayer (éditions anglaises). Coco : © Disney/Pixar ; Les Nouveaux Héros, Raya et le Dernier Dragon : © Disney. TCGplayer est une marque de son propriétaire.'),
+ '2027-09-20-2': ('O', 'Photos des produits : TCGplayer (éditions anglaises). TCGplayer est une marque de son propriétaire.'),
+ '2027-09-24-2': ('PLMSY', 'Images des cartes : TCGdex (Pokémon, éditions françaises), Lorcast (Lorcana, éditions anglaises), Scryfall (Magic, éditions françaises), TCGplayer (Star Wars Unlimited et Yu-Gi-Oh!, éditions anglaises) ; photo du classeur : Vault X. Toy Story et Monstres et Cie : © Disney/Pixar. Cardmarket et Vault X sont des marques de leurs propriétaires.'),
+ '2027-09-26-2': ('M', 'Image de la carte : Scryfall (édition anglaise). Cardmarket, PSA, Beckett (BGS), PriceCharting, TCGGraph et Scryfall sont des marques de leurs propriétaires.'),
+ '2027-09-30-2': ('P', 'Images des cartes : TCGdex (éditions japonaises et françaises). Poképédia et Samurai Sword Tokyo sont des marques de leurs propriétaires.'),
  '2027-08-25-2': ('M', 'Images des cartes : Scryfall (éditions anglaises).'),
  '2027-08-26-2': ('P', 'Images des cartes : TCGdex (éditions anglaises et Reptincel japonais) et Limitless TCG (Mimiqui de la Team Rocket et Méga-Darkrai-ex japonais). Cardmarket, TCGplayer et Nerdsnack sont des marques de leurs propriétaires.'),
  '2027-08-28': ('M', 'Images des cartes : Scryfall (éditions anglaises).'),
@@ -47,6 +55,10 @@ POSTS = {  # date: (IPs, photo credit or '')
  '2027-09-12': ('S', "Visuels des cartes : Fantasy Flight Games (starwarsunlimited.com et annonce de janvier 2026, éditions anglaises) ; photo du booster : TCGplayer. Cartamundi et TCGplayer sont des marques de leurs propriétaires."),
  '2027-09-18-2': ('Y', "Images des cartes : Yugipedia (éditions japonaise, américaine, française et anglaises)."),
  '2027-09-19-2': ('P', "Images des cartes : TCGdex (éditions françaises)."),
+ '2027-09-22-2': ('W', "Image de la carte : warcraft.wiki.gg (édition anglaise)."),
+ '2027-09-23-2': ('D', "Images des cartes : photos TCGplayer (éditions anglaises)."),
+ '2027-09-27-2': ('P', "Images des cartes : TCGdex (éditions françaises)."),
+ '2027-09-29-2': ('M', "Image de la carte : Scryfall (édition anglaise). Univers de la carte : ™ Middle-earth Enterprises."),
  '2027-08-04-2': ('Y', "Image de la carte : Yugipedia (édition française)."),
  '2027-08-05': ('M', "Images des cartes : Scryfall (éditions anglaises)."),
  '2027-08-06-2': ('P', "Images des cartes : photos TCGplayer (version anglaise et version japonaise)."),

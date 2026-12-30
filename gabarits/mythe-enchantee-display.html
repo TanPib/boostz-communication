@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ mythe ou réalité, une enchantée par boîte</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Mythe ou réalité" (type 13), Lorcana edition (mon. 04/10/2027, 10:00, slug mythe-enchantee-display):
+// « Il y a une enchantée dans chaque boîte de boosters ». Copied from mythe-japonaise.html (26/08/2027).
+// Verdict: myth. Ravensburger promises no Enchanted per box and publishes no pull rate; the biggest public
+// count finds one Enchanted every three to four boxes, and none is guaranteed even in a sealed case.
+// Facts, read on 30/12/2026 (pages saved in donnees/pages/mee-* and rle-*):
+// - Ravensburger, disneylorcana.com/fr/product/fabled (rle-lorcana-fabled-gb.html): « ce display de 24 boosters.
+//   Avec 12 cartes par paquet, cela signifie que vous aurez un total de 288 cartes ». Ravensburger, « Découvrez
+//   les incroyables cartes Épiques et Iconiques », 08/2025 (rle-lorcana-news-rarities.html): Epics are rarer than
+//   Legendaries « mais pas autant que les cartes Enchantées »; Iconics « bien moins communes que les cartes
+//   Enchantées ». No rate in either page.
+// - La Ligue du Jeu (lxs-investcollect-display-lorcana.html), a French shop's display page: each booster holds
+//   « 1 carte brillante de rareté aléatoire ou 1 carte enchantée ».
+// - ComicBook.com on Into the Inklands (mee-comicbook-inklands.html): « Ravensburger does not formally comment on
+//   pull rates »; Nerdsnack, « Lorcana pull rates », updated 23/12/2026 (mee-nerdsnack-pull-rates.html):
+//   « Ravensburger does not publish official pull rates ».
+// - The Deck Box (a shop in Halifax), public spreadsheet of its Hyperia City opening (mee-deckbox-hyperia.csv):
+//   44 booster boxes, 1,056 packs, 15 Enchanted (0.34 per box, 1.42 % of packs), 1 Iconic; « there is no
+//   guarantee that a sealed case will yield an Enchanted, even if the odds say otherwise ».
+// - Nerdsnack's table of The Deck Box's counts for 11 sets (sets 3 and 5 to 14), 11,232 packs (468 boxes of 24):
+//   114 Enchanted, « one Enchanted per 99 packs, or about one every four boxes »; Winterspell (Givresort, 11):
+//   4 in 1,056 packs (44 boxes); Hyperia City and Wilds Unknown 15, Attack of the Vine 11. 114 / 468 = 0.24.
+// French names: the app's catalogue (Hyperia City, chapitre 14; Givresort, chapitre 11; the three cards below).
+// Scans: Ravensburger's French cards (api.lorcana.ravensburger.com, 1468 x 2048) of three Hyperia City Enchanted:
+// Héctor Rivera - Phénomène mondial 232/204 (Bill Robinson), Baymax - Gonflé à bloc 237/204 (Randy Bishop), Raya -
+// Exploratrice déterminée 240/204 (Lisanne Koeteeuw); none is in another post of PLANNING.md or the captions
+// (grep of 30/12/2026). Control of 30/12/2026: The Deck Box pulled no Héctor 232 (CSV row: 0), so slide 3, which
+// shows the shop's pulls, uses Miguel Rivera - Musicien de rue 224/204 (Omar Lozano, pulled once; scan
+// fm-lo-miguel-set14-224.jpg, also in the 21/06 Reel) with Baymax (pulled twice) and Raya (once); Héctor stays on
+// the cover only. The display and the booster: TCGplayer's photos of the English editions, cut out.
+window.PUB = '2027-10-04';
+const G = 'lorcana', GC = GAMES.lorcana[1];
+const IMG = {
+  box: 'assets/mee-display-hyperia-en-detoure.png', pack: 'assets/mee-booster-hyperia-en-detoure.png',
+  hector: 'assets/mee-lo-hector-set14-232.jpg', baymax: 'assets/mee-lo-baymax-set14-237.jpg', raya: 'assets/mee-lo-raya-set14-240.jpg',
+  miguel: 'assets/fm-lo-miguel-set14-224.jpg',
+};
+const CRED = 'Disney Lorcana&nbsp;: ©&nbsp;Disney, édité par Ravensburger.';
+const verdict = (real, x, y, r) => `<div class="abs" style="left:${x}px;top:${y}px;padding:14px 30px;background:${real ? DONE : PINK};border:6px solid ${INK};border-radius:28px;box-shadow:12px 12px 0 ${SHADOW};transform:rotate(${r}deg);z-index:6"><div class="h" style="font-size:66px;color:${DARK};white-space:nowrap;letter-spacing:0">${real ? 'RÉALITÉ' : 'MYTHE'}</div></div>`;
+const pcard = (img, x, y, w, r, z) => card(img, x, y, w, r, z, { h: Math.round(w * 1.395) });
+const prod = (img, x, y, w, r = 0, z = 2) => `<img class="abs" src="${img}" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg);z-index:${z};filter:drop-shadow(14px 14px 0 ${SHADOW})">`;
+// A big figure and its label, in the game's colour (plain text, no pill).
+const fig = (x, y, w, v, l, c = GC) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;text-align:center"><div class="h" style="font-size:96px;color:${c};white-space:nowrap">${v}</div><div class="ui" style="font-size:27px;line-height:1.25;margin-top:6px">${l}</div></div>`;
+
+carousel([
+  ['1-couverture', `${ghosts([[60, 1010, 60, -6], [960, 1020, 60, 8]])}${track(0, 1170, .3)}${head('MYTHE OU RÉALITÉ ?', G, 'La boîte de boosters')}
+    ${prod(IMG.box, 110, 250, 520, -4, 2)}
+    ${pcard(IMG.hector, 680, 190, 280, 7, 3)}
+    ${disc(560, 470, 170, VIOLET, `<div class="h" style="font-size:112px;color:#fff;line-height:1">?</div>`, -8)}
+    <div class="abs h" style="left:70px;top:720px;width:940px;text-align:center;font-size:64px;line-height:1.1">«&nbsp;Il y a une enchantée<br>dans chaque boîte<br><span style="color:${GC}">de boosters&nbsp;»</span></div>
+    <div class="abs mut" style="left:0;top:990px;width:1080px;text-align:center;font-weight:600;font-size:36px">Vrai ou faux&nbsp;? La réponse, chiffres à l’appui.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    ${location.hash === '#tiktok' ? '' : '<div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>'}`],
+  ['2-ravensburger', `${track(1, 1150, .05)}${head('CE QUE DIT RAVENSBURGER', G, 'Mythe ou réalité ?')}
+    <div class="abs h" style="left:70px;top:166px;width:940px;font-size:76px;white-space:nowrap">Aucune <span style="color:${GC}">promesse.</span></div>
+    ${prod(IMG.box, 70, 330, 470, -3, 2)}${prod(IMG.pack, 640, 300, 220, 6, 3)}
+    <div class="abs ui" style="left:600px;top:720px;width:400px;text-align:center;font-size:26px;line-height:1.3;color:${GC}">1 booster<br>= 12 cartes</div>
+    ${st(70, 830, 940, 300, `<div class="ui" style="display:flex;flex-direction:column;justify-content:center;gap:18px;height:100%;padding:0 44px;font-size:30px;line-height:1.28;font-weight:600;color:${DARK}">
+      <span>Une boîte&nbsp;: <b>24 boosters de 12 cartes</b>, 288 cartes. Dans chaque booster, une carte brillante de rareté au hasard&nbsp;: c’est là que peut tomber une enchantée.</span>
+      <span>Ravensburger ne publie <b>aucun taux</b> et ne promet aucune enchantée par boîte.</span></div>`, { fill: GC, r: -1, z: 6 })}
+    ${src(`288 cartes par boîte&nbsp;: fiche produit Ravensburger (disneylorcana.com, Fabuleux). La carte brillante&nbsp;: fiche display de La Ligue du Jeu. Aucun taux publié&nbsp;: ComicBook.com (2024) et Nerdsnack (23/12/2026). Photos&nbsp;: TCGplayer, édition anglaise d’Hyperia City. ${CRED}`)}`],
+  ['3-compte', `${track(2, 1150, .05)}${head('ON A COMPTÉ', G, 'Mythe ou réalité ?')}
+    <div class="abs h" style="left:70px;top:166px;width:940px;font-size:70px;line-height:1.05">44 boîtes ouvertes,<br><span style="color:${GC}">15 enchantées.</span></div>
+    ${pcard(IMG.miguel, 95, 390, 270, -6, 2)}${pcard(IMG.baymax, 405, 375, 270, 0, 3)}${pcard(IMG.raya, 715, 390, 270, 6, 2)}
+    ${st(70, 830, 940, 300, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 44px;font-size:31px;line-height:1.3;font-weight:600;color:${DARK}"><span>Une boutique canadienne, The Deck Box, a ouvert 44&nbsp;boîtes d’Hyperia City (1&nbsp;056 boosters)&nbsp;: <b>15&nbsp;enchantées</b>, soit 0,34 par boîte. En moyenne, <b>une boîte sur trois</b>.</span></div>`, { fill: GC, r: -1, z: 6 })}
+    ${src(`The Deck Box (Halifax), relevé public de son ouverture d’Hyperia City (chapitre 14), lu le 30/12/2026. Cartes&nbsp;: Miguel Rivera, Musicien de rue (224/204), Baymax, Gonflé à bloc (237/204), Raya, Exploratrice déterminée (240/204), trois des enchantées qu’elle a tirées. Scans&nbsp;: Ravensburger, cartes françaises. ${CRED}`)}`],
+  ['4-onze-sets', `${track(3, 1150, .05)}${head('SUR 11 CHAPITRES', G, 'Mythe ou réalité ?')}
+    <div class="abs h" style="left:70px;top:166px;width:940px;font-size:70px;line-height:1.05">Plutôt <span style="color:${GC}">une boîte sur quatre.</span></div>
+    ${fig(70, 330, 450, '468', 'boîtes ouvertes<br>(11&nbsp;232 boosters)', INK)}${fig(560, 330, 450, '114', 'enchantées')}
+    ${fig(70, 610, 450, '1 / 99', 'une enchantée pour<br>99 boosters en moyenne')}${fig(560, 610, 450, '4', 'enchantées seulement<br>en 44 boîtes de Givresort', PINK)}
+    ${st(70, 900, 940, 230, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 44px;font-size:31px;line-height:1.3;font-weight:600;color:${DARK}"><span>Sur 11 chapitres comptés par la même boutique, environ <b>une enchantée toutes les 4 boîtes</b>. Et d’un chapitre à l’autre, ça varie beaucoup.</span></div>`, { fill: GC, r: -1, z: 6 })}
+    ${src(`The Deck Box, ouvertures des chapitres 3 et 5 à 14 (44 boîtes par chapitre, 42 pour les chapitres 6 et 7, 32 pour le 3), compilées par Nerdsnack («&nbsp;Lorcana pull rates&nbsp;», 23/12/2026). 468 boîtes de 24 boosters&nbsp;: 114 enchantées, 0,24 par boîte. Givresort (chapitre 11)&nbsp;: 4 enchantées en 1&nbsp;056 boosters. ${CRED}`)}`],
+  ['5-verdict', `${ghosts([[90, 160, 70, -6], [950, 150, 70, 8]])}${track(4, 1225, .3)}${head('LE VERDICT', G, 'Mythe ou réalité ?')}
+    ${verdict(false, 380, 160, -3)}
+    <div class="abs" style="left:90px;top:330px;width:900px;text-align:center;font-weight:600;font-size:36px;line-height:1.36;color:rgba(245,242,251,.88)">Rien ne garantit une enchantée par boîte.<br>Chez une boutique qui compte ses ouvertures,<br>il en tombe en moyenne une toutes les 3 à 4&nbsp;boîtes,<br>et même une caisse entière n’en garantit aucune.<br>Si tu en veux une en particulier,<br>compare avec le prix de la carte seule.</div>
+    ${st(95, 680, 890, 120, `<div class="ui" style="display:flex;align-items:center;justify-content:center;height:100%;text-align:center;font-size:30px;padding:0 28px;white-space:nowrap;color:${DARK}">Et toi, ta première enchantée, c’était quand&nbsp;?</div>`, { fill: GC, r: -2, z: 3 })}
+    ${closing(890, 96)}`],
+]);
+</script></body></html>

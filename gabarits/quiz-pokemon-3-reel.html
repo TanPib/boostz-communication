@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ quiz Pokémon n° 3</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-09-27';
+// « Le quiz TCG » (type 37), Quiz Pokémon n° 3 (mon. 27/09/2027, 18:00, slug quiz-pokemon-3): five questions
+// on the illustrators, copied from quiz-pokemon-2-reel.html (13/06/2027: the masks opaque before the card lands,
+// the ghosts gone before the end). Each question shows a French card with its « Illus. » line hidden under a
+// mask until the answer; the illustrator of every card is read on the scan and in TCGdex's French API
+// (donnees/pages/qp3-tcgdex-*.json, 30/12/2026):
+//  1. Mewtwo 10/102, Set de Base (09/01/1999 in TCGdex), « Illus. Ken Sugimori ». English Wikipedia « Ken
+//     Sugimori » (donnees/pages/wp-ken-sugimori-en.html, the source of the 15/02 spotlight): he « drew and
+//     finalized most of the original 151 Pokémon » of the first games (Red and Green, 1996).
+//  2. Joliflor 3/111, Neo Genesis, « Illus. Atsuko Nishida ». Bulbapedia and Wikipedia « Atsuko Nishida » (the
+//     sources of the 04/02 spotlight, zoom-artiste.html): she designed Pikachu.
+//  3. Soporifik 210/198, Écarlate et Violet (2023), Illustration rare, « Illus. Tomokazu Komiya ». His first
+//     cards are in Neo Genesis (2000): TCGdex (neo1 73 Ramoloss, 86 Bandeau…, PTCG-database data_fr/neo1),
+//     Bleeding Cool, « Pokémon TCG Artist Spotlight: Tomokazu Komiya » (the sources of the 01/08 spotlight).
+//     The wrong answers, sowsow and Shibuzoh., signed other Illustration rare cards of the same set (TCGdex:
+//     Toutombe 214, Lestombaile 219).
+//  4. Étourmi 148/198, Écarlate et Violet (2023), « Illus. Yuka Morii »: the Pokémon is a clay figure,
+//     photographed in a real tree. CGC Cards, « Artist Showcase: Yuka Morii » (donnees/pages/qp3-cgc-morii.html):
+//     « Instead of drawings or sketches, Morii sculpts Pokémon out of clay, then photographs them against
+//     arranged scenery or real-world locations »; Bulbapedia « Yuka Morii » (search results, 30/12/2026).
+//     Wrong answers: Kouki Saitou and Akira Komayama, illustrators of the same set (TCGdex).
+//  5. Miraidon-ex 081/198, Écarlate et Violet (2023), Double rare, « Illus. 5ban Graphics ». Bulbapedia « 5ban
+//     Graphics » (search results of 30/12/2026): a group of artists inside Creatures, Inc., who illustrate cards
+//     since Black & White; Art of Pokémon: the card design studio of Creatures, specialised in 3D CG art.
+// The right answers are B, A, C, B, A. The label above each question gives a clue (the first Pokémon,
+// Pikachu, no pencil, 3D) without the name. Every card is a French print, so the masks hide French « Illus. » lines.
+// No card of these five in another post from 16/08 to 08/11/2027 (grep of PLANNING.md and the captions,
+// 30/12/2026); the Soporifik was in the Komiya spotlight of 01/08 (eight weeks earlier) and the Mewtwo of
+// the Set de Base comes back on 30/11 (nine weeks later). Not the questions of quiz n° 1 (24/01: Neo Genesis
+// Lugia, the Base Set Pikachu by Arita, Salamèche 168/165 by miki kudo, Rayquaza VMAX, Méga-Dracaufeu X-ex) or
+// n° 2 (13/06: five cards of 151).
+// Scans: TCGdex's French high-resolution images (assets.tcgdex.net/fr/…/high.png, 600 x 825), Image workflow
+// on 30/12/2026.
+const GAME = 'pokemon', EPISODE = 'Quiz n° 3', C = GAMES[GAME][1];
+const IMG = {
+  mewtwo: 'assets/qp3-mewtwo-base1-10-fr.png', joliflor: 'assets/qp3-joliflor-neo1-3-fr.png', soporifik: 'assets/qp3-soporifik-sv01-210-fr.png',
+  etourmi: 'assets/qp3-etourmi-sv01-148-fr.png', miraidon: 'assets/qp3-miraidon-sv01-081-fr.png',
+};
+// Masks over the « Illus. » line, in % of the card: [left, top, width, height, font px].
+const MASK = {
+  mewtwo: [[4.6, 93.2, 20.6, 3.4, 18]],
+  joliflor: [[2.4, 93.9, 22.6, 3.4, 18]],
+  soporifik: [[4.8, 90.9, 24.2, 3.2, 18]],
+  etourmi: [[4.8, 90.9, 17.8, 3.2, 18]],
+  miraidon: [[4.8, 90.9, 21.2, 3.2, 18]],
+};
+const SRC_LINE = 'Cartes françaises. Illustrateurs lus sur les cartes et vérifiés le 30/12/2026&nbsp;: TCGdex, Bulbapedia, Wikipédia, CGC&nbsp;Cards. Images&nbsp;: TCGdex. Pokémon&nbsp;: ©&nbsp;Pokémon / Nintendo / Creatures / GAME&nbsp;FREAK.';
+// [scan, kind, question, [three answers], index of the right one, full answer, mask or null]
+const Q = [
+  [IMG.mewtwo, 'INDICE : LES PREMIERS POKÉMON', 'Qui a dessiné ce Mewtwo du Set&nbsp;de&nbsp;Base&nbsp;?', ['Mitsuhiro Arita', 'Ken Sugimori', 'Kagemaru Himeno'], 1,
+    'Ken Sugimori&nbsp;: il a dessiné la plupart des 151 Pokémon des premiers jeux, en&nbsp;1996.', MASK.mewtwo],
+  [IMG.joliflor, 'INDICE : ELLE A IMAGINÉ PIKACHU', 'Qui a dessiné ce Joliflor de Neo&nbsp;Genesis&nbsp;?', ['Atsuko Nishida', 'Miki Tanaka', 'Kagemaru Himeno'], 0,
+    'Atsuko Nishida, la créatrice de Pikachu pour les jeux vidéo.', MASK.joliflor],
+  [IMG.soporifik, 'QUI L’A PEINT ?', 'Qui a peint cette fête foraine autour d’un&nbsp;Soporifik&nbsp;?', ['sowsow', 'Shibuzoh.', 'Tomokazu Komiya'], 2,
+    'Tomokazu Komiya, qui signe des cartes depuis Neo&nbsp;Genesis, en&nbsp;2000.', MASK.soporifik],
+  [IMG.etourmi, 'INDICE : PAS DE CRAYON', 'Cet Étourmi est en pâte à modeler. Qui l’a&nbsp;sculpté&nbsp;?', ['Kouki Saitou', 'Yuka Morii', 'Akira Komayama'], 1,
+    'Yuka Morii&nbsp;: elle sculpte ses Pokémon, puis les photographie dans un vrai décor.', MASK.etourmi],
+  [IMG.miraidon, 'INDICE : EN 3D', 'Ce Miraidon-ex en images de synthèse est signé…', ['5ban Graphics', 'Mitsuhiro Arita', 'Ken Sugimori'], 0,
+    '5ban Graphics, le studio 3D de Creatures, qui conçoit le jeu de cartes.', MASK.miraidon],
+];
+const SOURCE = SRC_LINE;
+// Timing (slow enough to read, asked twice): 2.6 s of title, then QD s a
+// question: question and answers by +1.0, 3-2-1 from +1.7 (0.8 s each),
+// the answer at +4.2, the next question at +QD.
+const S0 = 2.6, QD = 6.6, END = S0 + Q.length * QD;
+const CW = 480, CH = Math.round(CW * 1.396), CX = 540 - CW / 2, CY = 380;
+const OY = CY + CH + 52, OH = 104, OG = 22;
+const quiz = ([img, kind, text, answers, right, full, mask, ring], k) => {
+  const s = S0 + k * QD, o = s + QD - .45, rev = s + 4.2;
+  // The mask is already opaque when its card lands (control, 18/12/2026: faded in with
+  // the card, it let « HAN SOLO » and « RANCOR DE BOBA FETT » show for 0.2 s).
+  const over = (mask || []).map((m) => `<div ${A(s - .7, rev, 0, 'fade')} style="position:absolute;left:${m[0]}%;top:${m[1]}%;width:${m[2]}%;height:${m[3]}%;background:${DARK};border:3px solid ${C};border-radius:8px;display:flex;align-items:center;justify-content:center"><span class="h" style="font-size:${m[4]}px;color:${C}">?</span></div>`).join('')
+    // A ring on the clue the answer explains (the copyright line), shown with the answer.
+    + (ring || []).map((m) => `<div ${A(rev, o, 0, 'fade')} style="position:absolute;left:${m[0]}%;top:${m[1]}%;width:${m[2]}%;height:${m[3]}%;border:7px solid ${C};border-radius:50%;box-shadow:0 0 0 4px ${SHADOW}"></div>`).join('');
+  return `<div class="abs lab" style="left:70px;top:178px;font-size:28px;color:${C}" ${A(s, o, 0, 'fade')}>QUESTION ${k + 1}/5 · ${kind}</div>
+  <div class="abs h" style="left:70px;top:226px;width:940px;font-size:62px;line-height:1.08" ${A(s + .05, o, 0, 'rise')}>${text}</div>
+  ${card(img, CX, CY, CW, k % 2 ? 2 : -2, 3, { h: CH, attrs: A(s + .15, o, k % 2 ? 2 : -2), over })}
+  ${answers.map((a, j) => {
+    const y = OY + j * (OH + OG), ok = j === right;
+    const box = (fill, ink, letter) => `<div style="display:flex;align-items:center;gap:26px;height:100%;padding:0 34px"><span class="h" style="font-size:46px;color:${letter}">${'ABC'[j]}</span><span class="ui" style="font-size:40px;color:${ink}">${a}</span></div>`;
+    return st(110, y, 860, OH, box(), { r: 0, z: 4, attrs: A(s + .5 + j * .15, ok ? rev + .3 : o, 0, 'rise') })
+      + (ok ? st(110, y, 860, OH, box(0, DARK, DARK), { fill: C, r: -1, z: 5, attrs: A(rev, o, -1) })
+        : `<div class="abs" style="left:100px;top:${y - 10}px;width:890px;height:${OH + 20}px;border-radius:40px;background:rgba(11,8,18,.66);z-index:6" ${A(rev + .1, o, 0, 'fade')}></div>`);
+  }).join('')}
+  <div class="abs ui" style="left:90px;top:${OY + 3 * (OH + OG) + 10}px;width:900px;text-align:center;font-size:30px;line-height:1.3;color:${INK}" ${A(rev + .3, o, 0, 'rise')}>${full}</div>
+  ${[3, 2, 1].map((n, i) => `<div class="abs" style="left:${CX + CW - 100}px;top:${CY + 20}px;z-index:8" ${A(s + 1.7 + i * .8, s + 2.45 + i * .8, 0)}><div style="width:170px;height:170px;border-radius:50%;background:${C};border:7px solid ${INK};box-shadow:12px 12px 0 ${SHADOW};display:flex;align-items:center;justify-content:center"><span class="h" style="font-size:104px;color:${DARK}">${n}</span></div></div>`).join('')}`;
+};
+// The ghosts drift right 5 px/s: by the end screen the left one would cross
+// « Dis-le en commentaire » (seen in control, 16/12), so they leave at END.
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[60, 600, 70, -8], [945, 960, 64, 7]])}</div>${head('LE QUIZ TCG', GAME, EPISODE)}
+  <div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(0, S0 - .1, 0, 'fade')}>
+    <div class="abs h" style="left:0;top:480px;width:1080px;text-align:center;font-size:120px">Le quiz<br><span style="color:${C}">Pokémon</span></div>
+    <div class="abs ui" style="left:0;top:820px;width:1080px;text-align:center;font-size:46px;color:${INK}">Qui a dessiné ces cartes&nbsp;? 5&nbsp;questions.</div>
+    ${back(GAME, 330, 950, 190, -10, 2)}${back(GAME, 560, 930, 190, 8, 2)}
+  </div>
+  ${Q.map(quiz).join('')}
+  <div class="abs src" style="left:70px;right:70px;bottom:185px;text-align:center;font-size:23px;color:rgba(255,255,255,.5)" ${A(.3, END, 0, 'fade')}>${SOURCE}</div>
+  <div class="abs h" style="left:0;top:500px;width:1080px;text-align:center;font-size:110px" ${A(END + .1, null, 0, 'rise')}>Ton score<br><span style="color:${C}">sur 5 ?</span></div>
+  <div class="abs ui" style="left:0;top:800px;width:1080px;text-align:center;font-size:44px;color:${VSOFT}" ${A(END + .6, null, 0, 'rise')}>Dis-le en commentaire</div>
+  <div class="abs ui mut" style="left:0;top:880px;width:1080px;text-align:center;font-size:36px" ${A(END + .9, null, 0, 'rise')}>Et range tes cartes Pokémon dans BoostZ.</div>
+  <div ${A(END + 1.3, null, 0, 'fade')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(1100)}</div>
+  ${reelPath('M-20 1830 C160 1780 300 1890 520 1840 S860 1760 1100 1820')}`, END + 4.5);
+</script></body></html>

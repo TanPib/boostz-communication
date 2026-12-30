@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ raretés Pokémon japonaises, AR, SR, SAR, UR</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Les raretés, expliquées", Pokémon: the Japanese rarity codes AR, SR, SAR, UR and their French names (thu.
+// 30/09/2027, 18:00, slug raretes-pokemon-japon). Copied from raretes-lorcana-epique-iconique.html (05/09/2027), the
+// latest post of the type. Season 1 (raretes.html#pokemon, 17/11/2026) and season 2 (raretes-pokemon-mega.html,
+// 16/07/2027) read the French symbols; this one puts the SAME card side by side, Japanese (Pokémon Card 151, SV2a)
+// and French (Écarlate et Violet 151, MEW), for each code.
+// Cards chosen to stay clear of PLANNING.md within six weeks: no Mew-ex 205/165 (the 10/11/2027 « Même carte, trois
+// langues »), no Reptincel 169 nor Mimiqui (the 26/08/2027 « Mythe ou réalité » on Japanese prices). Mew-ex SAR
+// 205/165 (Japanese only, not the gold 205/165 of the French set) is shown small, as one of the three cards the French
+// set does not have. No price on purpose: Japanese against French prices was the subject of 26/08.
+// Facts, read on 30/12/2026 (pages saved in donnees/pages/rpj-*):
+// - Poképédia, « Rareté » (rpj-pokepedia-rarete.json), table « Équivalences des raretés entre le Japon et
+//   l'international », since the Écarlate et Violet series: C commune, U peu commune, R rare, RR double rare, AR
+//   illustration rare, SR ultra rare, SAR illustration spéciale rare, UR hyper rare, MUR Méga hyper rare. AR and SAR
+//   « introduites dans VSTARユニバース (S12a) »; SR and UR introduced in BW1, « utilisées depuis pour les cartes
+//   secrètes les moins rares » / « les plus rares ».
+// - TCGdex (api.tcgdex.net, rpj-tcgdex-ja-sv2a.json, rpj-tcgdex-fr-sv035.json; github tcgdex/cards-database,
+//   data-asia/SV/SV2a and data/Scarlet & Violet/151): ポケモンカード151 out 16/06/2023 in Japan, 165 + 45 = 210 cards;
+//   « 151 » (MEW) out 22/09/2023 in French, 165 + 42 = 207 cards. Pairs matched by name and illustrator:
+//   ゼニガメ 170 = Carapuce 170 (Mitsuhiro Arita, AR / illustration rare); カメックスex 186 = Tortank-ex 184 (PLANETA
+//   Yamashita, SR / ultra rare); カメックスex 202 = Tortank-ex 200 (Mitsuhiro Arita, SAR / illustration spéciale rare);
+//   ポケモンいれかえ 209 = Échange 206 (Studio Bora Inc., UR / hyper rare). The Japanese set has 18 AR (166-183), the
+//   French 16 illustration rare (166-181): カビゴン 181 (Ronflex, GOSSAN) and ミュウツー 183 (Mewtwo, Bun Toujo) have
+//   no French twin; 8 SAR (200-207) against 7 (198-204): ミュウex 205 (Mew-ex, Natsumi Yoshida) has none.
+// - What each looks like: Samurai Sword Tokyo, « Japanese Pokemon Card Rarities Explained » (rpj-samurai-rarities.html):
+//   an AR gives « a full illustrated background »; SRs are « usually full-art trainer cards and Pokemon ex »; an SAR
+//   « pairs a unique alternate illustration … the art differs from the regular and SR prints »; UR « gold-finished ».
+// - The markers, read on the scans: « 170/165 AR », « SR », « SAR », « UR » after the Japanese number; on the French
+//   cards one gold star, two silver stars, two gold stars, three gold stars.
+// Scans: TCGdex (assets.tcgdex.net, 600 x 825), Japanese and French, through the Image workflow on 30/12/2026.
+window.PUB = '2027-09-30';
+const game = 'pokemon', C = GAMES[game][1], SUB = 'Les raretés japonaises';
+const IW = 600, IH = 825;
+const RJ = (n) => `rpj-ja-${n}.png`, RF = (n) => `rpj-fr-${n}.png`;
+const PK = '©&nbsp;Pokémon / Nintendo / Creatures / GAME&nbsp;FREAK.';
+const CRED = `Cartes&nbsp;: TCGdex, scans japonais (Pokémon Card 151, SV2a) et français (151, MEW). ${PK}`;
+const pcard = (img, x, y, w, r = 0, z = 3) => card('assets/' + img, x, y, w, r, z, { h: Math.round(w * IH / IW) });
+// The number and rarity line, bottom left of every Scarlet & Violet card.
+const MARK = [94, 768, 120, 36];
+const zoom = (img, [zx, zy, zw, zh], x, y, k, r = 2) => `<div class="abs" style="left:${x}px;top:${y}px;width:${zw * k}px;height:${zh * k}px;border:7px solid ${INK};border-radius:24px;box-shadow:12px 12px 0 ${SHADOW};overflow:hidden;z-index:5;transform:rotate(${r}deg);background:url(assets/${img}) ${-zx * k}px ${-zy * k}px / ${IW * k}px ${IH * k}px no-repeat"></div>`;
+const flag = (x, y, w, t, color = C) => `<div class="abs lab" style="left:${x}px;top:${y}px;width:${w}px;text-align:center;font-size:22px;letter-spacing:5px;color:${color}">${t}</div>`;
+const lbl = (x, w, y, t, size = 26) => `<div class="abs mut" style="left:${x}px;width:${w}px;top:${y}px;font-family:Exo;font-weight:600;font-size:${size}px;text-align:center;line-height:1.25">${t}</div>`;
+// One rarity: [Japanese code, its full name, French name, Japanese scan, French scan, Japanese card, French card,
+// what the French card shows, what the rarity looks like].
+const ITEMS = [
+  ['AR', 'Art Rare', 'Illustration rare', RJ(170), RF(170), 'ゼニガメ 170/165', 'Carapuce 170/165', 'une étoile dorée',
+    'Le Pokémon dans son décor, sur toute la&nbsp;carte.'],
+  ['SR', 'Super Rare', 'Ultra rare', RJ(186), RF(184), 'カメックスex 186/165', 'Tortank-ex 184/165', 'deux étoiles argentées',
+    'Une full art, le plus souvent un Pokémon-ex ou un Dresseur.'],
+  ['SAR', 'Special Art Rare', 'Illustration spéciale rare', RJ(202), RF(200), 'カメックスex 202/165', 'Tortank-ex 200/165', 'deux étoiles dorées',
+    'Une illustration inédite, autre que celle de la SR. Ici, signée Mitsuhiro Arita, comme la Carapuce.'],
+  ['UR', 'Ultra Rare', 'Hyper rare', RJ(209), RF(206), 'ポケモンいれかえ 209/165', 'Échange 206/165', 'trois étoiles dorées',
+    'Toute dorée. Le piège&nbsp;: l’«&nbsp;Ultra Rare&nbsp;» japonaise est l’hyper rare française, pas l’ultra&nbsp;rare.'],
+];
+const N = ITEMS.length;
+const pair = ([code, en, fr, ja, frs, jaName, frName]) => `${flag(70, 330, 440, 'JAPON')}${flag(570, 330, 440, 'FRANCE')}
+    ${pcard(ja, 125, 375, 330, -3, 3)}${pcard(frs, 625, 375, 330, 3, 4)}
+    ${lbl(70, 440, 850, jaName)}${lbl(570, 440, 850, frName)}
+    ${zoom(ja, MARK, 135, 905, 2.6, -1)}${zoom(frs, MARK, 635, 905, 2.6, 1)}`;
+carousel([
+  ['1-couverture', `${ghosts([[70, 1070, 80, -6], [930, 1060, 70, 8]])}${track(0, 1180, .4)}${head('LES RARETÉS · JAPON', game, 'AR, SR, SAR, UR')}
+    ${pcard(RJ(202), 120, 220, 330, -7, 3)}${pcard(RF(200), 620, 220, 330, 7, 4)}
+    ${flag(120, 700, 330, 'JAPON')}${flag(620, 700, 330, 'FRANCE')}
+    <div class="abs h" style="left:0;top:780px;width:1080px;text-align:center;font-size:84px">AR, SR, SAR, UR&nbsp;:<br><span style="color:${C}">et en français&nbsp;?</span></div>
+    <div class="abs mut" style="left:0;top:1010px;width:1080px;text-align:center;font-weight:600;font-size:34px;line-height:1.35">Les codes des cartes japonaises,<br>traduits carte par carte.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    ${location.hash === '#tiktok' ? '' : '<div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>'}`],
+  ['2-le-repere', `${track(1, 1150, .03)}${head('OÙ REGARDER', game, SUB)}
+    <div class="abs h" style="left:70px;top:160px;font-size:84px">Des lettres<br><span style="color:${C}">contre des étoiles.</span></div>
+    <div class="abs lab" style="left:70px;top:395px;font-size:22px;letter-spacing:5px;color:${VSOFT}">CARTE JAPONAISE</div>
+    ${pcard(RJ(170), 70, 440, 200, -3, 3)}${zoom(RJ(170), MARK, 320, 470, 3, -1)}
+    <div class="abs ui" style="left:320px;width:690px;top:600px;font-size:29px;line-height:1.3">Après le numéro, en bas à gauche&nbsp;: la rareté <span style="color:${C}">en lettres</span>.</div>
+    <div class="abs lab" style="left:70px;top:745px;font-size:22px;letter-spacing:5px;color:${VSOFT}">CARTE FRANÇAISE</div>
+    ${pcard(RF(170), 70, 790, 200, 3, 3)}${zoom(RF(170), MARK, 320, 820, 3, 1)}
+    <div class="abs ui" style="left:320px;width:690px;top:950px;font-size:29px;line-height:1.3">Au même endroit, <span style="color:${C}">un symbole</span>&nbsp;: ici, une étoile&nbsp;dorée.</div>
+    <div class="abs mut" style="left:70px;width:940px;top:1080px;font-weight:600;font-size:26px;line-height:1.3;text-align:center">La même Carapuce de Mitsuhiro Arita, dans le set 151.</div>
+    ${src(`Sorties du set 151&nbsp;: TCGdex (16/06/2023 au Japon, 22/09/2023 en français), lu le 30/12/2026. Carapuce 170/165, en japonais et en français. ${CRED}`)}`],
+  ...ITEMS.map((it, i) => [`${i + 3}-${it[0].toLowerCase()}`, `${track(i + 2, 1150, .03)}${head(`RARETÉ ${i + 1} / ${N}`, game, SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:104px;white-space:nowrap">${it[0]} <span style="font-size:.55em;color:#A8A2B8">=</span> <span style="font-size:${it[2].length > 18 ? 58 : 72}px;color:${C}">${it[2].replace(' ', '&nbsp;')}</span></div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:30px;color:${VSOFT}">${it[1]}, au Japon</div>
+    ${pair(it)}
+    <div class="abs ui" style="left:70px;width:940px;top:1040px;font-size:30px;line-height:1.3;text-align:center">${it[8]}</div>
+    ${src(`Équivalence&nbsp;: Poképédia («&nbsp;Rareté&nbsp;»)&nbsp;; aspect&nbsp;: Samurai Sword Tokyo, lus le 30/12/2026. En français&nbsp;: ${it[7]}. ${CRED}`)}`]),
+  ['7-sans-jumelle', `${track(6, 1170, .03)}${head('LE PIÈGE DES NUMÉROS', game, SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:84px">210 cartes au Japon,<br><span style="color:${C}">207 en français.</span></div>
+    ${pcard(RJ(181), 80, 400, 280, -4, 3)}${pcard(RJ(183), 400, 400, 280, 2, 4)}${pcard(RJ(205), 720, 400, 280, 5, 3)}
+    ${lbl(70, 300, 800, 'Ronflex AR<br>181/165')}${lbl(390, 300, 800, 'Mewtwo AR<br>183/165')}${lbl(710, 300, 800, 'Mew-ex SAR<br>205/165')}
+    <div class="abs ui" style="left:70px;width:940px;top:905px;font-size:32px;line-height:1.32">Ces trois cartes n’ont pas de jumelle dans le 151 français. Alors les numéros se décalent&nbsp;: la Tortank-ex ultra rare est <span style="color:${C}">186</span> au Japon, <span style="color:${C}">184</span> chez nous.</div>
+    <div class="abs mut" style="left:70px;width:940px;top:1060px;font-weight:600;font-size:28px;line-height:1.3">Pour savoir si c’est la même carte, compare le nom, l’illustrateur et le dessin, pas le numéro.</div>
+    ${src(`Listes des deux sets&nbsp;: TCGdex (18 AR au Japon contre 16 illustrations rares en français, 8 SAR contre 7), lu le 30/12/2026. Illustrations&nbsp;: GOSSAN, Bun Toujo, Natsumi Yoshida. ${CRED}`)}`],
+  ['8-le-tableau', `${head('À ENREGISTRER', game, SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:84px">Le traducteur<br><span style="color:${C}">des raretés.</span></div>
+    ${st(70, 380, 940, 770, `<div style="padding:34px 46px">${[
+      ['C', 'Commune'], ['U', 'Peu commune'], ['R', 'Rare'], ['RR', 'Double rare'],
+      ['AR', 'Illustration rare'], ['SR', 'Ultra rare'], ['SAR', 'Illustration spéciale rare'], ['UR', 'Hyper rare'], ['MUR', 'Méga hyper rare'],
+    ].map(([j, f], i) => `<div style="display:flex;align-items:center;height:78px;border-top:${i ? '2px solid rgba(255,255,255,.1)' : 'none'}"><span class="h" style="width:190px;font-size:46px;color:${i >= 4 ? C : '#F5F2FB'}">${j}</span><span class="ui" style="font-size:33px">${f}</span>${i === 8 ? '<span class="mut" style="font-weight:600;font-size:24px;margin-left:14px">(ère Méga)</span>' : ''}</div>`).join('')}</div>`, { r: -.6, z: 3 })}
+    ${src('Équivalences depuis la série Écarlate et Violet&nbsp;: Poképédia, «&nbsp;Rareté&nbsp;», lu le 30/12/2026. À gauche le code imprimé sur la carte japonaise, à droite le nom de la rareté en français.')}`],
+  ['9-boostz', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [110, 1120, 70, 4], [920, 1100, 80, -6]])}${head('SUR BOOSTZ', game, SUB)}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:92px">Tu collectionnes<br><span style="color:${C}">en japonais&nbsp;?</span></div>
+    ${back(game, 330, 470, 180, -8, 2)}${back(game, 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>

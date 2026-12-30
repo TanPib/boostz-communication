@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ guide des scellés One Piece 2, decks et Extra Boosters</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// "Le guide des produits scellés" (type 21), One Piece, part 2 (mon. 20/09/2027, 18:00, slug
+// guide-scelles-op-decks): the decks (ST) and the Extra Boosters (EB). Copied from
+// guide-scelles-rarity-collection.html (31/08/2027), the latest post of the type: products cut out with
+// outils/detoure.py, TCGplayer prices of our record converted to euros. Part 1 (produits-scelles.html#onepiece,
+// 16/02/2027) showed the booster, the display, the PRB, one starter deck (ST-29), the Devil Fruits collection and
+// the Learn Together deck set, so this one goes into the families of decks and the Extra Boosters.
+// EB-06 East Blue stays out: it is the subject of the 24/08/2027 « Ça a pris de la valeur » (and of several posts of
+// January and February 2027), and our record of 16/12/2026 has no price for it.
+// Facts, read on 30/12/2026 (pages saved in donnees/pages/gso-*), official site en.onepiece-cardgame.com unless said:
+// - ST-01 to ST-04 Super Pre-Release Version (gso-st01-04-pre-en.html, gso-spr-event-en.html): « Exclusive Leader
+//   Card illustration and first edition gold stamp », Constructed Deck x 1 (51 cards), DON!! Cards x 10, MSRP USD
+//   $11.99, sold only at the Super Pre-Release Event, 30/09 to 06/10/2022, « Player can only purchase up to 1 of each
+//   type »; « The regular edition will be released on Winter 2022 ».
+// - ULTRA DECK -The Three Captains- [ST-10] (gso-st10-en.html): 10/11/2023, USD $29.99, Constructed Deck x1 (51
+//   cards), Alternative Leader Card x2, DON!! x10, playsheet, card case; Leader Card x 3 (Law, Luffy and Kid); « All
+//   cards are holographic »; « the first Red-Purple multicolor Leader card ». ULTRA DECK -The Three Brothers- [ST-13]
+//   (gso-st13-en.html): 19/04/2024, USD $34.99, the same contents plus Bonus Pack x1 (3 cards, 16 types).
+// - STARTER DECK EX -GEAR5- [ST-21] (gso-st21-en.html): 14/03/2025, USD $34.99, Constructed Deck x 1 (51 cards),
+//   DON!! x 10, Playsheet, Sleeve x 70, Bonus Pack x 1 (3 cards, 15 types). ST-30 « DECK DE DÉMARRAGE EX -LUFFY ET
+//   ACE- », 12/06/2026 (French site, gso-decks-fr.html).
+// - French names (fr.onepiece-cardgame.com, gso-decks-fr.html, gso-boosters-fr.html, gso-st37-fr.html): « DECK DE
+//   DÉMARRAGE » (ST-29, ST-37, ST-38), « DECK DE DÉMARRAGE EX » (ST-30), « DECK POUR DÉBUTANT » (ST-31 to ST-36,
+//   31/07/2026), « EXTRA BOOSTER » (EB-03, EB-05, EB-06); ST-37 out 18/12/2026, « Tout le nécessaire pour jouer à
+//   ONE PIECE CARD GAME selon les règles officielles est inclus », « La couverture du tome 22 de ONE PIECE devient une
+//   carte Leader ». The French catalogue starts with these: the older products are shown in English (VO).
+// - EXTRA BOOSTER -MEMORIAL COLLECTION- [EB-01] (gso-eb01-en.html): 03/05/2024, USD $4.49 a pack, 12 cards per pack,
+//   24 packs per box, 61 card types; « 3 all-new multicolor leaders »; « Build exciting new decks with cards from
+//   older sets! Cards that power-up older decks are also included! ». EB02 Anime 25th Collection (gso-eb02-en.html):
+//   09/05/2025, 87 card types, « All cards will feature new illustrations drawn by artists from the TV anime ».
+//   EB-03 Heroines Edition (gso-eb03-en.html): 20/02/2026, « 9 SP cards ». EB-05 Heroines Edition vol.2: 30/10/2026
+//   (French site). « 12 CARDS PER PACK / 24 PACKS PER BOX » is printed on the EB-02 box (TCGplayer photo).
+//   The French site lists the boosters « OP14-EB04 » (30/01/2026) and « OP15-EB04 » (03/04/2026): the code EB-04
+//   has no box of its own here.
+// - Prices: TCGplayer market price, English editions, our record of 16/12/2026 (donnees/scelles/2026-12-16.json;
+//   product ids 288221, 545042, 735362, 502982, 543595, 606575, 692138, 409506, 521161, 594069, 666891, 711385),
+//   converted with the ECB rate of that day (eurDu, 0.93423). ST-18 (165.46 $) is the dearest single regular starter
+//   deck of the record (the Super Pre-Release decks and the sets of several decks aside). They age: to check again on
+//   19/09/2027 (rafraichir).
+// Photos: TCGplayer, 1000 px, Image workflow, 30/12/2026, cut out with outils/detoure.py. None carries « SAMPLE ».
+window.PUB = '2027-09-20';
+const TIKTOK = location.hash === '#tiktok';
+const DAY = '2026-12-16';
+const OC = GAMES.onepiece[1];
+const SUB = 'Les produits scellés';
+const cut = (img) => img.replace(/\.\w+$/, '-detoure.png');
+const shot = (img, x, y, w, h, r, z = 1) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;z-index:${z};display:flex;align-items:center;justify-content:center">
+  <div style="position:relative;display:flex;transform:rotate(${r}deg)">
+    <div class="abs" style="left:-22%;top:-16%;right:-22%;bottom:-16%;background:radial-gradient(closest-side,${OC}66,${OC}22 60%,transparent);filter:blur(8px)"></div>
+    <img src="assets/${cut(img)}" style="position:relative;display:block;max-width:${w}px;max-height:${h}px;filter:drop-shadow(14px 16px 0 rgba(5,4,10,.85)) drop-shadow(0 26px 34px rgba(0,0,0,.55))"></div></div>`;
+const price = (v) => eurDu(v, DAY).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '&nbsp;') + '&nbsp;€';
+const [RATE_DAY] = tauxDu(DAY);
+const RATE_FR = RATE_DAY.split('-').reverse().join('/');
+const usdFr = (v) => v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '&nbsp;') + '&nbsp;$';
+const SRC_PRICE_OF = (...v) => `Prix&nbsp;: TCGplayer, prix de marché, édition anglaise, relevé BoostZ du 16/12/2026&nbsp;: ${v.map(usdFr).join(', ')} convertis au taux BCE du ${RATE_FR}.`;
+const SRC_END = 'Photos&nbsp;: TCGplayer. One Piece&nbsp;: ©&nbsp;Eiichiro Oda / Shueisha, Toei Animation, édité par Bandai.';
+const OFF = 'onepiece-cardgame.com (site officiel)';
+const sticker = (v, label, x = 250, w = 580, r = 1.5, y = 1066) => st(x, y, w, 100, `<div style="height:100%;display:flex;align-items:center;justify-content:center;gap:16px;color:${DARK}"><span class="h" style="font-size:54px;white-space:nowrap">${price(v)}</span><span class="ui" style="font-size:24px;line-height:1.15">${label},<br>édition anglaise</span></div>`, { fill: OC, r, z: 4 });
+const fact = (big, label, top) => `<div style="margin-top:${top}px"><span class="h" style="font-size:64px;color:${OC}">${big}</span><span class="ui" style="font-size:32px;margin-left:14px">${label}</span></div>`;
+const line = (n, label, top = 14, size = 31) => `<div style="margin-top:${top}px;font-size:${size}px;display:flex;line-height:1.2"><span class="h" style="color:${OC};flex:0 0 56px">${n}</span><span>${label}</span></div>`;
+// A product under a deck row: [image, code, name, year, USD].
+const DECKS = [
+  ['gso-st01.jpg', 'ST-01', 'Straw Hat Crew', '2022', 53.62],
+  ['gso-st18.jpg', 'ST-18', 'PURPLE Monkey.D.Luffy', '2024', 165.46],
+  ['gso-st37.jpg', 'ST-37', 'Les Pirates et la Princesse du Désert', '2026', 25.97],
+];
+const deckCol = ([img, code, n, y, v], i) => `${shot(img, 70 + i * 320, 590, 300, 320, [-4, 0, 4][i], 3)}
+  <div class="abs" style="left:${70 + i * 320}px;top:925px;width:300px;text-align:center"><div class="h" style="font-size:40px;color:${OC}">${code}</div><div class="mut" style="font-weight:600;font-size:23px;line-height:1.2;margin-top:4px;height:56px">${n}&nbsp;·&nbsp;${y}</div><div class="h" style="font-size:46px;margin-top:8px;color:${v === 165.46 ? OC : '#F5F2FB'}">${price(v)}</div></div>`;
+// The Extra Booster boxes: [image, code, name, release, USD].
+const EBS = [
+  ['gso-eb01-box.jpg', 'EB-01', 'Memorial Collection', 'mai 2024', 847.59],
+  ['gso-eb02-box.jpg', 'EB-02', 'Anime 25th Collection', 'mai 2025', 651.63],
+  ['gso-eb03-box.jpg', 'EB-03', 'One Piece Heroines Edition', 'févr. 2026', 252.63],
+  ['gso-eb05-box.jpg', 'EB-05', 'One Piece Heroines Edition vol.2', 'oct. 2026', 193.83],
+];
+const ebRows = EBS.map(([img, code, n, d, v], i) => `<div style="display:flex;align-items:center;height:150px;border-top:${i ? '2px solid rgba(255,255,255,.1)' : 'none'}">
+  <div style="width:150px;height:136px;display:flex;align-items:center;justify-content:center"><img src="assets/${cut(img)}" style="max-width:146px;max-height:130px;filter:drop-shadow(6px 6px 0 rgba(5,4,10,.85))"></div>
+  <div style="flex:1;margin-left:24px"><div class="ui" style="font-size:29px;line-height:1.15">${n}</div><div class="mut" style="font-weight:600;font-size:24px;margin-top:4px"><span style="color:${OC}">${code}</span> · ${d}</div></div>
+  <span class="h" style="width:230px;text-align:right;font-size:46px;color:${i ? '#F5F2FB' : OC}">${price(v)}</span></div>`).join('');
+carousel([
+  ['1-couverture', `${ghosts([[60, 1000, 80, -6], [940, 990, 70, 8]])}${track(0, 1180, .4)}${head('LE GUIDE · PARTIE 2', 'onepiece', SUB)}
+    ${shot('gso-st13.jpg', 50, 190, 330, 450, -7, 3)}${shot('gso-eb01-box.jpg', 330, 260, 440, 380, 1, 4)}${shot('gso-st21.jpg', 700, 190, 330, 450, 7, 3)}
+    <div class="abs h" style="left:0;top:690px;width:1080px;text-align:center;font-size:88px">Les decks<br><span style="color:${OC}">et les Extra Boosters</span></div>
+    <div class="abs mut" style="left:0;top:950px;width:1080px;text-align:center;font-weight:600;font-size:36px">Ce qu’il y a dedans,<br>et ce que ça vaut aujourd’hui.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    ${TIKTOK ? '' : '<div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>'}`],
+  ['2-demarrage', `${track(1, 335, .1)}${head('LE DECK DE DÉMARRAGE', 'onepiece', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:88px;white-space:nowrap">Prêt à jouer</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${OC}">Le code ST, du ST-01 (2022) au ST-38 (2026)</div>
+    <div class="abs ui" style="left:70px;right:70px;top:372px;font-size:31px;line-height:1.36">Un deck de 51 cartes, Leader compris, et 10&nbsp;cartes DON!!&nbsp;: tout pour jouer selon les règles officielles. En VF, les ST-31 à ST-36 sont des «&nbsp;decks pour&nbsp;débutant&nbsp;».</div>
+    ${DECKS.map(deckCol).join('')}
+    ${src(`Contenu et noms français&nbsp;: ${OFF}, pages des decks <span style="white-space:nowrap">ST-01</span> à <span style="white-space:nowrap">ST-04</span>, <span style="white-space:nowrap">ST-21</span>, <span style="white-space:nowrap">ST-37</span>, et liste des decks en français. ${SRC_PRICE_OF(...DECKS.map((d) => d[4]))} ${SRC_END}`)}`],
+  ['3-ultra-deck', `${track(2, 335, .1)}${head('L’ULTRA DECK', 'onepiece', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:88px;white-space:nowrap">Trois Leaders</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${OC}">ST-10 (2023) et ST-13 (2024)</div>
+    ${shot('gso-st10.jpg', 40, 350, 470, 470, -4, 2)}${shot('gso-st13.jpg', 560, 350, 470, 470, 4, 2)}
+    <div class="abs ui" style="left:70px;right:70px;top:850px;font-size:31px;line-height:1.36">Le deck de 51 cartes et 2 cartes Leader de plus&nbsp;: 3 Leaders au choix (Law, Luffy et Kid dans le ST-10), une boîte de rangement. Dans les deux, <b style="color:${OC}">toutes les cartes sont brillantes</b>. Le ST-13 ajoute un booster bonus de 3&nbsp;cartes.</div>
+    ${sticker(84.51, 'le ST-10', 70, 450, -1.5, 1090)}${sticker(72.30, 'le ST-13', 560, 450, 1.5, 1090)}
+    ${src(`Contenu&nbsp;: ${OFF}, pages des Ultra Decks ST-10 (sorti le 10/11/2023) et ST-13 (19/04/2024). ${SRC_PRICE_OF(84.51, 72.30)} ${SRC_END}`)}`],
+  ['4-deck-ex', `${track(3, 335, .1)}${head('LE DECK DE DÉMARRAGE EX', 'onepiece', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:88px;white-space:nowrap">Le deck + bonus</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${OC}">GEAR5 (ST-21, 2025), Luffy et Ace (ST-30, 2026)</div>
+    ${shot('gso-st21.jpg', 50, 350, 440, 560, -3)}
+    <div class="abs ui" style="left:540px;top:370px;width:480px">
+      ${fact('51', 'cartes et 10 DON!!', 0)}
+      ${fact('70', 'protège-cartes (ST-21)', 30)}
+      ${fact('3', 'cartes en bonus', 30)}
+      <div class="mut" style="font-weight:600;font-size:27px;line-height:1.3;margin-top:10px">un booster bonus, avec des versions spéciales de cartes du&nbsp;deck.</div></div>
+    ${sticker(54.87, 'le ST-21', 70, 450, -1.5, 1066)}${sticker(23.55, 'le ST-30', 560, 450, 1.5, 1066)}
+    ${src(`Contenu&nbsp;: ${OFF}, page du ST-21 (sorti le 14/03/2025)&nbsp;; ST-30 «&nbsp;Deck de démarrage EX&nbsp;», sorti le 12/06/2026 (site officiel en français). ${SRC_PRICE_OF(54.87, 23.55)} ${SRC_END}`)}`],
+  ['5-avant-premiere', `${track(4, 335, .1)}${head('LE TOUT PREMIER', 'onepiece', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:88px;white-space:nowrap">Super Pre-Release</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${OC}">ST-01 Straw Hat Crew, la version d’avant-première (2022)</div>
+    ${shot('gso-st01-spr.jpg', 50, 350, 430, 560, -3)}
+    <div class="abs ui" style="left:530px;top:370px;width:490px">
+      ${fact('7', 'jours d’événement', 0)}
+      <div class="mut" style="font-weight:600;font-size:26px;line-height:1.3;margin-top:8px">du 30/09 au 06/10/2022, en boutique, à l’avant-première du jeu en anglais. Un seul de chaque deck par joueur.</div>
+      ${fact('11,99&nbsp;$', 'son prix', 30)}
+      <div class="mut" style="font-weight:600;font-size:26px;line-height:1.3;margin-top:8px">Le même deck que le ST-01, avec un Leader au dessin exclusif et un tampon doré «&nbsp;1<sup>re</sup>&nbsp;édition&nbsp;».</div></div>
+    ${sticker(2733.32, 'le deck scellé', 250, 580, 1.5, 1066)}
+    ${src(`Contenu&nbsp;: ${OFF}, pages «&nbsp;STARTER DECKS Super Pre-Release Version&nbsp;» et «&nbsp;Super Pre-Release Event&nbsp;». ${SRC_PRICE_OF(2733.32)} Le ST-01 ordinaire&nbsp;: ${price(53.62)}. ${SRC_END}`)}`],
+  ['6-extra-booster', `${track(5, 335, .1)}${head('L’EXTRA BOOSTER', 'onepiece', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:88px;white-space:nowrap">Un set à part</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${OC}">Le code EB&nbsp;: EB-01 Memorial Collection (2024)</div>
+    ${shot('gso-eb01-box.jpg', 40, 360, 470, 440, -3, 2)}${shot('gso-eb01-pack.jpg', 330, 600, 200, 330, 8, 3)}
+    <div class="abs ui" style="left:560px;top:370px;width:460px">
+      ${fact('12', 'cartes par booster', 0)}
+      ${fact('24', 'boosters par boîte', 26)}
+      ${fact('61', 'cartes différentes', 26)}
+      <div class="mut" style="font-weight:600;font-size:26px;line-height:1.3;margin-top:14px">Un petit set hors de la série OP&nbsp;: 3&nbsp;nouveaux Leaders multicolores et des cartes qui relancent les decks des anciens sets.</div></div>
+    ${sticker(44.41, 'le booster', 70, 450, -1.5, 1066)}${sticker(847.59, 'la boîte', 560, 450, 1.5, 1066)}
+    ${src(`Contenu&nbsp;: ${OFF}, page de l’EB-01 (sorti le 03/05/2024, 4,49&nbsp;$ le booster à sa sortie). ${SRC_PRICE_OF(44.41, 847.59)} ${SRC_END}`)}`],
+  ['7-les-eb', `${head('QUATRE EXTRA BOOSTERS', 'onepiece', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:88px;white-space:nowrap">Le plus vieux,</div>
+    <div class="abs h" style="left:70px;top:240px;font-size:88px;white-space:nowrap;color:${OC}">le plus cher</div>
+    <div class="abs" style="left:70px;top:370px;width:940px">${ebRows}</div>
+    <div class="abs ui" style="left:70px;right:70px;top:990px;font-size:29px;line-height:1.32">La boîte, en anglais. EB-02&nbsp;: 87 cartes dessinées par les artistes de l’anime. EB-03&nbsp;: 9&nbsp;cartes SP. Et EB-04&nbsp;? Pas de boîte à part&nbsp;: il est dans les boosters OP14-EB04 et OP15-EB04.</div>
+    ${src(`Contenu et sorties&nbsp;: ${OFF}, pages des EB-01, EB-02 et EB-03, liste des boosters en français. ${SRC_PRICE_OF(...EBS.map((e) => e[4]))} ${SRC_END}`)}`],
+  ['8-boostz', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [110, 1050, 70, 4], [920, 1040, 80, -6]])}${track(7, 1200, .6)}${head('SUR BOOSTZ', 'onepiece', 'Le guide des produits scellés')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:92px">Deck ou Extra Booster&nbsp;:<br><span style="color:${OC}">tu ouvres quoi&nbsp;?</span></div>
+    ${back('onepiece', 330, 470, 180, -8, 2)}${back('onepiece', 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>

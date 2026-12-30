@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ choisis ta transformation</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-09-23';
+// "Choisis ton combattant", Dragon Ball Super Card Game Masters (thu. 23/09/2027, 18:00, slug
+// combattant-transformations): Super Saiyan, Super Saiyan 4, Super Saiyan Blue or Ultra Instinct? Copied from
+// combattant-illustrateurs-reel.html (27/07/2027, four fighters in one row, 3.6 s each, then the four together).
+// Masters only (the game the app catalogues), never Fusion World. One card per form, each a real TCGplayer scan of
+// the English card with no « SAMPLE » mark: Bandai's visuals and most TCGplayer images of these forms carry one
+// (58 product images of Goku, Vegeta and Gogeta cards in the four forms checked one by one on 30/12/2026, among
+// them every Son Goku SS4 and SSB card with a price in the app; only these four and a few others were clean). Hence
+// a Vegeta card for Super Saiyan Blue (no clean Son Goku SSB scan was found) and the DAIMA Super Saiyan 4 of Goku
+// (Mini) (no clean scan of a GT Super Saiyan 4 card). Cards, names and numbers: the app's catalogue (CatalogCard
+// dragonball, French names, 30/12/2026); power, cost and Era read on the scans:
+//  - Freezer VS Son Goku SS, BT28-143, Concept Rare, UB01 Prismatic Clash: 25000, cost 6, Era « Frieza Saga ».
+//  - Son Goku SS4 (Mini) VS Roi Gomah, BT28-144, Concept Rare, UB01 Prismatic Clash: 25000, cost 4, « DAIMA Saga ».
+//  - Vegeta SSB, Pouvoir de Conviction, BT27-039 SPR, Z10 History of Z: 35000, cost 8, « Universe Survival Saga ».
+//  - Son Goku, Potentiel illimité, BT27-019 SPR, Z10 History of Z: 20000, cost 4, « Universe Survival Saga ».
+// The first and the last were in the Dragon Ball quiz n° 2 of 06/07 (eleven weeks earlier); no other post from
+// 12/08 to 04/11/2027 shows these four cards (grep of PLANNING.md and the captions, 30/12/2026). Not the fusions
+// of 27/10 (Gogeta, Vegetto) nor the Saiyans of 08/11.
+// The forms, from Dragon Ball Wiki (dragonball.fandom.com, French and English, donnees/pages/ctr-wiki-*.json,
+// 30/12/2026): Super Saiyan, first in Dragon Ball Z episode 95 and chapter 317 of the manga, against Freezer
+// (« Super Saïyen » in the French dub); Super Saiyan 4, first in Dragon Ball GT episode 35, an advancement of the
+// Super Saiyan and Golden Great Ape forms with red fur, and an updated version unrelated to the Great Ape in Dragon
+// Ball Daima (episode 18); Super Saiyan Blue (« Super Saiyan Divin Super Saiyan »), first in the film Dragon Ball
+// Z : La Résurrection de ‘F’ and in Dragon Ball Super episode 24; Ultra Instinct (« Ultra Instinct -Sign- », donnees/pages/ctr-wiki-en-ui2.json): reached by Goku « midway
+// through the Tournament of Power » in Dragon Ball Super, it gives « an automatic and instantaneous reaction to any
+// threat ».
+// No prices. Music: see MUSIQUES.md and the captions JSON.
+const C = GAMES.dragonball[1];
+// [image, form, the card, line 1, line 2]
+const FIGHTERS = [
+  ['hqd-bt28-143.jpg', 'Super Saiyan', 'Freezer VS Son Goku SS<br>BT28-143, Concept Rare', 'La première de toutes&nbsp;:<br>Goku face à Freezer.', 'Cheveux dorés, dans Dragon Ball Z<br>et au chapitre 317 du manga.'],
+  ['ctr-ss4-bt28-144.jpg', 'Super Saiyan 4', 'Son Goku SS4 (Mini) VS Roi Gomah<br>BT28-144, Concept Rare', 'Née dans Dragon Ball GT,<br>avec sa fourrure rouge.', 'Revenue dans Dragon Ball Daima&nbsp;:<br>c’est elle sur cette carte.'],
+  ['ctr-ssb-vegeta-bt27-039spr.jpg', 'Super Saiyan Blue', 'Vegeta SSB, Pouvoir de Conviction<br>BT27-039, Special Rare', 'Le Super Saiyan<br>avec la puissance d’un dieu.', 'Apparue au cinéma, dans le film<br>La Résurrection de ‘F’.'],
+  ['hqd-bt27-019spr.jpg', 'Ultra Instinct', 'Son Goku, Potentiel illimité<br>BT27-019, Special Rare', 'Le corps réagit tout seul,<br>sans même y penser.', 'Atteint pendant le Tournoi<br>du Pouvoir, dans Dragon Ball Super.'],
+];
+const S0 = 1.4, D = 3.6, ALL = S0 + FIGHTERS.length * D + .1, ASK = ALL + 4.2, OUT = ASK + 3.4;
+const RATIO = 1000 / 716;
+// The roster: one row of four under the preview; it leaves with the beat on the four, before the end text.
+const RW = 200, RH = Math.round(RW * RATIO), RG = (940 - 4 * RW) / 3, RY = 1070;
+const RX = (i) => 70 + i * (RW + RG);
+const pcard = (img, x, y, w, r, z, attrs) => card(`assets/${img}`, x, y, w, r, z, { h: Math.round(w * RATIO), attrs });
+
+// The preview: the hovered artist's card in large, the name, the card, two facts.
+const preview = ([img, name, cardl, l1, l2], k) => {
+  // Each preview leaves .4 s before the next one comes in (its leave takes .35 s).
+  const s = S0 + k * D, o = s + D - .4;
+  return `${pcard(img, 70, 400, 380, -3, 3, A(s, o, -3))}
+  <div class="abs" style="left:500px;top:400px;width:540px" ${A(s + .12, o, 0, 'rise')}>
+    <div class="h" style="font-size:64px;line-height:1.02">${name.replace(' ', '<br>')}</div>
+    <div class="ui" style="font-size:26px;margin-top:16px;color:${C}">${cardl}</div></div>
+  <div class="abs ui" style="left:500px;top:640px;width:540px;font-size:32px;line-height:1.25" ${A(s + .35, o, 0, 'rise')}>${l1}</div>
+  <div class="abs ui" style="left:500px;top:780px;width:540px;font-size:28px;line-height:1.3;color:rgba(245,242,251,.8)" ${A(s + .55, o, 0, 'rise')}>${l2}</div>`;
+};
+const roster = FIGHTERS.map(([img, name], i) => `${pcard(img, RX(i), RY, RW, 0, 2, A(.5 + i * .08, ALL - .1, 0))}
+  <div class="abs ui" style="left:${RX(i) - 30}px;top:${RY + RH + 24}px;width:${RW + 60}px;text-align:center;font-size:26px;line-height:1.15" ${A(.6 + i * .08, ALL - .1, 0, 'rise')}>${name.replace(' ', '<br>')}</div>`).join('');
+const cursor = FIGHTERS.map((_, k) => `<div class="abs" style="left:${RX(k) - 16}px;top:${RY - 16}px;width:${RW + 32}px;height:${RH + 32}px;border:9px solid ${C};border-radius:24px;z-index:1" ${A(S0 + k * D, S0 + (k + 1) * D - .05, 0, 'fade')}>
+  <div class="ui" style="position:absolute;left:-18px;top:-34px;background:${VIOLET};color:#fff;border:5px solid ${INK};border-radius:16px;padding:2px 14px;font-size:28px;box-shadow:6px 6px 0 ${SHADOW}">P1</div></div>`).join('');
+// The four together: the first sets, 1999 and 2000 in French.
+const TW = 230, TX = (i) => 60 + i * (TW + 13);
+const quatre = `${FIGHTERS.map(([img], i) => pcard(img, TX(i), 440, TW, [-4, -1, 2, 5][i], 3 + i, A(ALL + i * .15, OUT, [-4, -1, 2, 5][i]))).join('')}
+  <div class="abs lab" style="left:0;top:850px;width:1080px;text-align:center;font-size:28px;letter-spacing:7px;color:${C}" ${A(ALL + .6, ASK - .1, 0, 'rise')}>QUATRE FORMES</div>
+  <div class="abs h" style="left:60px;right:60px;top:900px;text-align:center;font-size:58px;line-height:1.14" ${A(ALL + .8, ASK - .1, 0, 'rise')}>Toutes les quatre ont<br><span style="color:${C}">leurs cartes Masters.</span></div>`;
+
+// The ghost outlines sit in the empty band under the roster, and are gone before the end text.
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, OUT - .3, 0, 'fade')}>${ghosts([[120, 1560, 60, -8], [900, 1550, 60, 7]])}</div>
+  ${reelPath('M-20 1840 C160 1790 300 1890 520 1850 S860 1780 1100 1820')}
+  ${head('CHOISIS TON COMBATTANT', 'dragonball', 'Les transformations')}
+  <div class="abs h" style="left:70px;top:190px;width:940px;font-size:84px" ${A(.2, OUT, 0, 'rise')}>Ta transformation,<br><span style="color:${C}">c’est laquelle&nbsp;?</span></div>
+  ${FIGHTERS.map(preview).join('')}
+  ${roster}${cursor}${quatre}
+  ${st(120, 920, 840, 200, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:80px;color:${DARK}">Tu prends laquelle&nbsp;?</div>`, { fill: C, r: -2, z: 6, attrs: A(ASK, OUT, -2) })}
+  <div class="abs mut" style="left:0;top:1160px;width:1080px;text-align:center;font-weight:600;font-size:40px" ${A(ASK + .5, OUT, 0, 'rise')}>SS, SS4, Blue ou Ultra Instinct&nbsp;?</div>
+  <div class="abs" style="left:70px;right:70px;top:1660px;text-align:center;font-family:Exo;font-size:22px;line-height:1.35;color:rgba(255,255,255,.45)" ${A(.6, OUT, 0, 'fade')}>Cartes Dragon Ball Super Card Game Masters, éditions anglaises&nbsp;: BT28-143 et BT28-144 (Prismatic Clash, Concept Rare), BT27-039 et BT27-019 (History of Z, Special Rare). Sources&nbsp;: Dragon Ball Wiki, catalogue BoostZ. Scans&nbsp;: TCGplayer. Dragon Ball Super Card Game&nbsp;: ©&nbsp;Bird Studio / Shueisha, Toei Animation.</div>
+  <div class="abs h" style="left:0;top:500px;width:1080px;text-align:center;font-size:88px" ${A(OUT + .2, null, 0, 'rise')}>Range tes cartes Masters<br><span style="color:${C}">dans ta collection.</span></div>
+  <div ${A(OUT + .7, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, OUT + 3.6);
+</script></body></html>

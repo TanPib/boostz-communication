@@ -243,6 +243,13 @@ const HOOKS = {
     <div class="abs pop" style="left:445px;top:1120px;width:190px;height:190px;border-radius:50%;background:${GAMES.pokemon[1]};border:7px solid ${INK};box-shadow:12px 12px 0 ${SHADOW};display:flex;align-items:center;justify-content:center;z-index:6"><span class="h" style="font-size:130px;color:${DARK}">?</span></div>
     ${price(240, 1350, 600, '5 questions', GAMES.pokemon[1], -3, 76)}
     <div class="abs mut" style="left:0;top:1560px;width:1080px;text-align:center;font-weight:600;font-size:34px">Les Pokémon des cartes</div>`,
+  // Le quiz Pokémon n° 3 (27/09/2027, 18:00, quiz-pokemon-3-reel.html): three of its five cards (TCGdex, French
+  // prints), each « Illus. » line masked as in the quiz, since the illustrators are the answers.
+  'quiz-pokemon-3': `${kick('LE QUIZ TCG · POKÉMON N°&nbsp;3', GAMES.pokemon[1])}${big(330, 'Qui a dessiné<br><span style="color:' + GAMES.pokemon[1] + '">ces cartes&nbsp;?</span>', 100)}
+    ${[['mewtwo-base1-10', 70, 720, 340, -9, 3, [4.6, 93.2, 20.6, 3.4]], ['miraidon-sv01-081', 670, 720, 340, 9, 3, [4.8, 90.9, 21.2, 3.2]], ['etourmi-sv01-148', 360, 680, 360, 0, 4, [4.8, 90.9, 17.8, 3.2]]].map(([n, x, y, w, r, z, m]) => card(`assets/qp3-${n}-fr.png`, x, y, w, r, z, { h: Math.round(w * 825 / 600), over: `<div style="position:absolute;left:${m[0]}%;top:${m[1]}%;width:${m[2]}%;height:${m[3]}%;background:${DARK};border:2px solid ${GAMES.pokemon[1]};border-radius:4px"></div>` })).join('')}
+    <div class="abs pop" style="left:445px;top:1120px;width:190px;height:190px;border-radius:50%;background:${GAMES.pokemon[1]};border:7px solid ${INK};box-shadow:12px 12px 0 ${SHADOW};display:flex;align-items:center;justify-content:center;z-index:6"><span class="h" style="font-size:130px;color:${DARK}">?</span></div>
+    ${price(240, 1350, 600, '5 questions', GAMES.pokemon[1], -3, 76)}
+    <div class="abs mut" style="left:0;top:1560px;width:1080px;text-align:center;font-weight:600;font-size:34px">Les illustrateurs des cartes</div>`,
   // Le quiz Star Wars Unlimited n° 2 (27/05/2027, 18:00, quiz-swu-2-reel.html): three of its five cards,
   // Han's name masked as in the quiz (it is question 1's answer); never the rancor or the TIE (their answers are printed).
   'quiz-swu-2': `${kick('LE QUIZ TCG · STAR WARS UNLIMITED', GAMES.starwarsunlimited[1])}${big(330, 'Tu connais vraiment<br><span style="color:' + GAMES.starwarsunlimited[1] + '">la saga ?</span>', 100)}
@@ -529,6 +536,14 @@ const HOOKS = {
     <div class="abs" style="left:70px;right:70px;top:1470px;text-align:center"><div class="h" style="font-size:52px">4 cartes holo ratées</div><div class="h" style="font-size:52px;color:${GAMES.pokemon[1]};margin-top:6px">à la sortie de l’usine.</div></div>`,
   // Erreurs d'impression (31/08/2027, erreurs-tampons-reel.html): its opening, CGC's Base Set Pikachu with the
   // « Ghost » stamp (CGC 8, 2020 variants article), its half stamp ringed and stamped, CGC's close-up beside it.
+  // Erreurs d'impression, les cartes pincées (03/10/2027, 18:00, erreurs-crimped-reel.html): the Reel's opening, CGC's
+  // photo of the « Crimped & Cut » Porygon2 (Ombres Ardentes 104/147, CGC 4), its cut corner ringed.
+  'erreurscrimped': `${kick('ERREUR D’IMPRESSION · POKÉMON', GAMES.pokemon[1])}${big(350, 'Les cartes<br><span style="color:' + GAMES.pokemon[1] + '">pincées&nbsp;!</span>', 88)}
+    <div class="abs" data-pop="1.06" style="left:90px;top:600px;width:440px;height:744px;overflow:hidden;border:7px solid ${INK};border-radius:22px;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box"><img src="assets/ecr-cgc-porygon2-fr.png" style="width:100%;height:100%;display:block"></div>
+    ${errRing(185, 856, 75, 37, 0)}${errStamp(570, 640, 400, 126, -6, 80)}
+    <div class="abs ui pop" style="left:592px;top:830px;width:430px;font-size:40px;line-height:1.25">Prise dans la machine qui ferme les boosters…</div>
+    <div class="abs ui pop" style="left:592px;top:1010px;width:430px;font-size:44px;line-height:1.2;color:${GAMES.pokemon[1]}">…et coupée&nbsp;!</div>
+    <div class="abs" style="left:70px;right:70px;top:1470px;text-align:center"><div class="h" style="font-size:52px">Pincée en partie, ou pincée et coupée&nbsp;:</div><div class="h" style="font-size:52px;color:${GAMES.pokemon[1]};margin-top:6px">2 cartes certifiées par CGC.</div></div>`,
   'erreurstampons': `${kick('ERREUR D’IMPRESSION · POKÉMON', GAMES.pokemon[1])}${big(350, 'Les tampons<br><span style="color:' + GAMES.pokemon[1] + '">ratés&nbsp;!</span>', 88)}
     <div class="abs" data-pop="1.06" style="left:90px;top:600px;width:440px;height:726px;overflow:hidden;border:7px solid ${INK};border-radius:22px;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box"><img src="assets/etp-cgc-ghost-v1.jpg" style="width:100%;height:100%;display:block"></div>
     ${errRing(185, 1061, 66, 36, 0)}${errStamp(570, 640, 400, 126, -6, 80)}
@@ -544,6 +559,12 @@ const HOOKS = {
     ${card('assets/trn-mg-velomachus-stx-245.png', 80, 690, 330, -7, 3, { h: 461, attrs: 'data-pop="1.06"' })}${card('assets/trn-mg-ral-sos-97.png', 670, 690, 330, 7, 3, { h: 461, attrs: 'data-pop="1.06"' })}
     ${card('assets/trn-pk-chen-base1-88.png', 370, 640, 340, 0, 4, { h: 468, attrs: 'data-pop="1.08"' })}
     <div class="abs mut pop" style="left:0;top:1250px;width:1080px;text-align:center;font-weight:600;font-size:40px">De Strixhaven au Professeur Chen.</div>${mark}`,
+  // Le classeur à thème, page L'automne (24/09/2027, 10:00, classeur-automne-reel.html): the Reel's own rust ground,
+  // no icon; Grovemender Ash'lon's red tree in front of Haydaim and Pocahontas, Voyageuse infatigable.
+  'classeur-automne': `<svg class="abs" width="1080" height="1920" style="left:0;top:0"><defs><linearGradient id="clauBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A1D14"/><stop offset=".55" stop-color="#131020"/><stop offset="1" stop-color="#2E1A12"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#clauBg)"/></svg>
+    ${kick('LE CLASSEUR À THÈME', '#EE8A4A')}${big(380, 'Page <span style="color:#EE8A4A">L’automne</span>', 110)}<div class="abs mut pop" style="left:0;top:640px;width:1080px;text-align:center;font-weight:600;font-size:40px">Des feuilles rousses&nbsp;: 9 cartes, 4 jeux.</div>
+    ${card('assets/aut-pk-haydaim-sv05-017.png', 120, 840, 330, -9, 2, { h: 454, attrs: 'data-pop="1.06"' })}${card('assets/aut-lo-pocahontas-voyageuse-set12-171.jpg', 630, 840, 330, 9, 2, { h: 460, attrs: 'data-pop="1.06"' })}
+    ${card('assets/aut-wow-grovemender-ashlon-sw-178.png', 360, 780, 360, -1, 3, { h: 502, attrs: 'data-pop="1.08"' })}${mark}`,
   // Le classeur à thème, page L'école (03/09/2027, 18:00, classeur-ecole-reel.html): the Reel's own chalkboard ground,
   // no icon; Ichabod Crane in front of Académie de Nuit and Apprenti Magicien.
   'classeur-ecole': `<svg class="abs" width="1080" height="1920" style="left:0;top:0"><defs><linearGradient id="clecbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14302A"/><stop offset=".55" stop-color="#131020"/><stop offset="1" stop-color="#163026"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#clecbg)"/></svg>
@@ -1202,12 +1223,30 @@ const HOOKS = {
   'combattant-mugiwara': `${kick('CHOISIS TON COMBATTANT · ONE PIECE', GAMES.onepiece[1])}${big(340, 'Tu es lequel<br><span style="color:' + GAMES.onepiece[1] + '">du Chapeau de paille&nbsp;?</span>', 92)}
     ${card('assets/cmw-spr-st01-013-zoro.jpg', 60, 720, 320, -8, 3, { h: 447, attrs: 'data-pop="1.06"' })}${card('assets/cmw-spr-st01-007-nami.jpg', 700, 720, 320, 8, 3, { h: 447, attrs: 'data-pop="1.06"' })}${card('assets/lst-st01-001-pre-tcgp.jpg', 375, 690, 330, 0, 4, { h: 461, attrs: 'data-pop="1.08"' })}
     ${price(140, 1260, 800, 'De Luffy à Jinbe, dix pirates', GAMES.onepiece[1], -2, 50)}${mark}`,
+  // Choisis ton combattant, les transformations (Dragon Ball Masters, 23/09/2027, 18:00, combattant-transformations-reel.html):
+  // the Reel's four cards (TCGplayer scans of the English cards, no SAMPLE mark), as in combattant-illustrateurs.
+  'combattant-transformations': `${kick('CHOISIS TON COMBATTANT · DRAGON BALL', GAMES.dragonball[1])}${big(350, 'Ta transformation,<br><span style="color:' + GAMES.dragonball[1] + '">c’est laquelle&nbsp;?</span>', 92)}
+    ${card('assets/hqd-bt28-143.jpg', 70, 730, 300, -10, 2, { h: 419, attrs: 'data-pop="1.06"' })}${card('assets/hqd-bt27-019spr.jpg', 710, 730, 300, 10, 2, { h: 419, attrs: 'data-pop="1.06"' })}
+    ${card('assets/ctr-ss4-bt28-144.jpg', 250, 700, 320, -4, 3, { h: 447, attrs: 'data-pop="1.07"' })}${card('assets/ctr-ssb-vegeta-bt27-039spr.jpg', 510, 700, 320, 4, 4, { h: 447, attrs: 'data-pop="1.08"' })}
+    ${price(110, 1240, 860, 'SS, SS4, Blue ou Ultra Instinct&nbsp;?', GAMES.dragonball[1], -2, 50)}${mark}`,
   // Thème, Journée du parler pirate (19/09/2027, 10:00, theme-pirates-reel.html): three of the nine captains of the
   // Reel (TCGplayer, ST-01 and ST-02), Luffy in front, and the Reel's anchor in the top band.
   'theme-pirates': `${(ICONS.ancre = ICONS.ancre || '<circle cx="50" cy="15" r="9" fill="' + SUN + '"/><rect x="44" y="24" width="12" height="62" fill="' + SUN + '"/><rect x="26" y="32" width="48" height="10" rx="5" fill="' + SUN + '"/><path d="M10 54 L26 50 L22 58 Q28 78 50 80 Q72 78 78 58 L74 50 L90 54 L84 62 Q78 92 50 94 Q22 92 16 62 Z" fill="' + SUN + '"/>', deco([['ancre', 935, 28, 100, 10]]))}
     ${kick('19 SEPTEMBRE · JOURNÉE DU PARLER PIRATE', GAMES.onepiece[1])}${big(350, 'Neuf capitaines,<br><span style="color:' + GAMES.onepiece[1] + '">neuf équipages.</span>', 96)}
     ${card('assets/tpi-st02-001-kid.jpg', 60, 720, 320, -8, 3, { h: 447, attrs: 'data-pop="1.06"' })}${card('assets/tpi-law-st02-009.jpg', 700, 720, 320, 8, 3, { h: 447, attrs: 'data-pop="1.06"' })}${card('assets/tpi-st01-012-luffy.jpg', 375, 690, 330, 0, 4, { h: 461, attrs: 'data-pop="1.08"' })}
     ${price(240, 1260, 600, 'Arrr&nbsp;!', GAMES.onepiece[1], -2, 80)}${mark}`,
+  // Zoom mystère n° 27 (Warcraft, 22/09/2027, 18:00, zoom-mystere-tigre-reel.html): the Légende step of the
+  // Reel, same scan (warcraft.wiki.gg, 745 x 1040), zoom (3.4) and point (.80, .42), on a 500 px frame (inner 484
+  // x 676): dark rocks and blue sparks only, no name, no text, no loot coin of the card.
+  'zoom-tigre': `${kick('ZOOM MYSTÈRE · ÉPISODE 27', GAMES.wow[1])}${big(330, 'Tu la trouves<br><span style="color:' + GAMES.wow[1] + '">à quelle étape&nbsp;?</span>', 108)}
+    <div class="abs pop" style="left:290px;top:630px;width:500px;height:692px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-2deg);background:#000"><img src="assets/lw2-spectral-tiger-loot.png" style="position:absolute;left:-1075px;top:-627px;width:1646px;height:2298px"></div>
+    ${price(250, 1270, 580, 'Étape 1 · Légende', '#F5C93B', 3, 60)}`,
+  // Zoom mystère n° 28 (Magic, 29/09/2027, 18:00, zoom-mystere-anneau-reel.html): a hook unlike episode 27's, a
+  // week earlier: the Reel's round lens at its Légende step, same scan (Scryfall, 744 x 1040), zoom (3.6) and
+  // point (.12, .45), on a 480 px lens (inner 464): purple and orange smoke only, no ring, no name, no text.
+  'zoom-anneau': `${kick('ZOOM MYSTÈRE · ÉPISODE 28', GAMES.magic[1])}${big(330, 'Vu à la loupe,<br><span style="color:' + GAMES.magic[1] + '">tu la reconnais&nbsp;?</span>', 104)}
+    <div class="abs pop" style="left:300px;top:640px;width:480px;height:480px;border:8px solid ${INK};border-radius:50%;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};background:#000;box-sizing:border-box"><img src="assets/zma-one-ring-ltr-380.png" style="position:absolute;left:0px;top:-865px;width:1742px;height:2437px"></div>
+    ${price(250, 1200, 580, 'Étape 1 · Légende', '#F5C93B', -3, 60)}`,
   // Zoom mystère n° 26 (Pokémon, 15/09/2027, 18:00, zoom-mystere-lugia-v-reel.html): the Légende step of the
   // Reel, same scan (pokemontcg.io, 734 x 1024), zoom (3.4) and point (.77, .47), on a 500 px frame (inner 484 x
   // 675): the swirling sea and the boat's rail only, no name, no HP, no text of the card.

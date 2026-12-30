@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ histoire du Juzám Djinn</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "L'histoire d'une carte" (type 22), sun. 26/09/2027, 18:00 (slug histoire-juzam): Juzám Djinn, Arabian Nights
+// (1993). Copied from histoire-kangourex.html (11/09/2027), the latest carousel of the type. Only the card itself
+// (no photo of a person). Not in PLANNING.md within six weeks under any other row.
+// The planned line « une des cartes les plus chères de Magic » is not what the sources say: the slides say « la
+// carte la plus chère du set » (Scryfall's Cardmarket trends of 30/12/2026: Juzám 1 839,74 €, Bazaar of Baghdad
+// 1 453,52 €, Library of Alexandria 1 034,43 €; hj-scryfall-arn-cards.json, the 78 cards of the set).
+// Facts, read on 30/12/2026 (pages saved in donnees/pages/hj-*):
+// - Scryfall (hj-scryfall-arn29.json, hj-scryfall-prints.json, hj-scryfall-arn-set.json): Juzám Djinn, Arabian
+//   Nights #29, released 17/12/1993, {2}{B}{B}, Creature — Djinn, 5/5, « At the beginning of your upkeep, this
+//   creature deals 1 damage to you » (printed: « Juzám Djinn does 1 damage to you during your upkeep »), flavour
+//   « Expect my visit when the darkness comes. The night I think is best for hiding all. » —Ouallada, artist Mark
+//   Tedin, reserved: true; set of 78 cards. Its only other prints: « Oversized 90's Promos » #3 (01/09/1996, an
+//   oversized card) and Masters Edition #74 (10/09/2007, digital, Magic Online). Only in English: no French name.
+//   Price on 30/12/2026: « eur » 1839.74 (Cardmarket trend, Scryfall's source), « usd » 2600.00 (TCGplayer).
+// - TCGGraph (hj-tcggraph.html, prices updated 30/12/2026): Cardmarket, « Average price of copies sold on
+//   Cardmarket per day », all languages and conditions: 22/12/2026 1 755 €, 16/12/2026 1 388 €, 07/10/2026 2 820 €
+//   (median of the 9 days with sales: 1 920 €). Graded index: PSA 10 7 800 $.
+// - tcgTalk, « Most Expensive Magic Arabian Nights Cards 2026 » (hj-tcgtalk-arn.html, data PriceCharting, June
+//   2026): Juzam Djinn second of the set after Bazaar of Baghdad, « the most expensive creature in Arabian Nights »;
+//   « a 5/5 for four black mana … when no creature had ever been that efficient »; Arabian Nights « Magic: The
+//   Gathering's first expansion, released in December 1993 », « artwork inspired by One Thousand and One Nights ».
+// - Graded sales, through web searches of 30/12/2026 (PriceCharting's page answers 403 to our workflow, PSA's too):
+//   PSA 10, 7 800 $, 08/02/2022 (PriceCharting, and PSA's Auction Prices Realized as quoted in the search); BGS 9.5,
+//   10 500 $, 30/08/2022 (PriceCharting, eBay). The highest sale we found, not a verified record: the slide says so.
+// - ECB rates (api.frankfurter.app, hj-bce-*.json): 08/02/2022 1 $ = 0,87658 €; 30/08/2022 1 $ = 0,99661 €.
+//   7 800 $ = 6 837,32 €; 10 500 $ = 10 464,41 €. Today's prices age: to check again on 25/09/2027 (rafraichir).
+// Scan: Scryfall (745 x 1040), Image workflow, 30/12/2026.
+window.PUB = '2027-09-26';
+const G = 'magic', GC = GAMES.magic[1];
+const SUB = 'L’histoire d’une carte';
+const IMG = 'assets/hj-juzam-arn.png', IW = 745, IH = 1040;
+const mcard = (x, y, w, r = 0, z = 3) => card(IMG, x, y, w, r, z, { h: Math.round(w * IH / IW) });
+const zoom = ([zx, zy, zw, zh], x, y, k, r = 2) => `<div class="abs" style="left:${x}px;top:${y}px;width:${zw * k}px;height:${zh * k}px;border:7px solid ${INK};border-radius:24px;box-shadow:12px 12px 0 ${SHADOW};overflow:hidden;z-index:5;transform:rotate(${r}deg);background:url(${IMG}) ${-zx * k}px ${-zy * k}px / ${IW * k}px ${IH * k}px no-repeat"></div>`;
+const DAY = '30/12/2026';
+const CM_TREND = 1839.74, CM_SOLD = 1755, PSA10_USD = 7800, PSA10_EUR = 6837.32, BGS_USD = 10500, BGS_EUR = 10464.41;
+const E = (v) => (Number.isInteger(v) ? String(v) : v.toFixed(2).replace('.', ',')).replace(/\B(?=(\d{3})+(?!\d))/g, '&nbsp;') + '&nbsp;€';
+const U = (v) => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '&nbsp;') + '&nbsp;$';
+const CR = 'Magic&nbsp;: ©&nbsp;Wizards of the Coast. Scan&nbsp;: Scryfall.';
+
+carousel([
+  ['1-couverture', `${ghosts([[720, 900, 80, -6], [900, 940, 80, 8]])}${track(0, 1180, .35)}${head('L’HISTOIRE D’UNE CARTE', G, 'Le Juzám Djinn')}
+    ${mcard(640, 180, 370, 4, 3)}
+    <div class="abs h" style="left:70px;top:190px;width:560px;font-size:78px;line-height:1.04">Le démon qui<br>te fait payer<br><span style="color:${GC}">chaque tour.</span></div>
+    <div class="abs mut" style="left:70px;top:500px;width:540px;font-weight:600;font-size:33px;line-height:1.32">Décembre 1993, la première extension de Magic. Aujourd’hui, la carte la plus chère du set.</div>
+    ${st(70, 820, 560, 200, `<div style="padding:30px 36px;color:${DARK}"><div class="lab" style="font-size:20px;letter-spacing:3px">SA COTE · 30/12/2026</div><div class="h" style="font-size:66px;margin-top:12px;white-space:nowrap">${E(CM_TREND)}</div></div>`, { fill: GC, r: -2, z: 4 })}
+    <div class="abs mut" style="left:70px;top:1050px;width:900px;font-weight:600;font-size:24px;line-height:1.3">Tendance Cardmarket, carte non gradée, en anglais (d’après Scryfall).<br>Devant Bazaar of Baghdad, 1&nbsp;453,52&nbsp;€.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ['2-les-mille-et-une-nuits', `${track(1, 1180, .3)}${head('17/12/1993', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:92px">Les Mille et<br><span style="color:${GC}">Une Nuits.</span></div>
+    <div class="abs ui" style="left:70px;right:70px;top:420px;font-size:37px;line-height:1.4">Quatre mois après l’Alpha, Magic sort sa première extension&nbsp;: Arabian Nights, inspirée des contes des Mille et Une Nuits. Bazars, tapis volants, génies… et ce djinn.</div>
+    ${[['1993', 'la première<br>extension'], ['78', 'cartes dans<br>le set'], ['VO', 'en anglais<br>seulement']].map(([n, k], i) =>
+      st(70 + i * 320, 720, 300, 260, `<div style="padding:30px 32px"><div class="h" style="font-size:88px;line-height:1.02;color:${[GC, '#F5F2FB', DONE][i]};white-space:nowrap">${n}</div><div class="ui" style="font-size:27px;line-height:1.2;margin-top:8px">${k}</div></div>`, { r: [-3, 2, -2][i], z: 3 })).join('')}
+    <div class="abs mut" style="left:70px;right:70px;top:1030px;font-weight:600;font-size:28px;line-height:1.35;text-align:center">Pas de version française&nbsp;: son nom reste «&nbsp;Juzám Djinn&nbsp;».</div>
+    ${src('Sources&nbsp;: Scryfall (Arabian Nights, sorti le 17/12/1993, 78 cartes&nbsp;; Alpha, 05/08/1993), tcgTalk («&nbsp;Most Expensive Magic Arabian Nights Cards 2026&nbsp;»), lus le 30/12/2026.')}`],
+  ['3-la-carte', `${track(2, 1192, .15)}${head('LA CARTE', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:88px">4 manas,<br><span style="color:${GC}">5/5.</span></div>
+    ${mcard(70, 410, 440, -2, 3)}
+    <div class="abs" style="left:560px;top:420px;width:450px">
+      <div class="lab" style="font-size:22px;letter-spacing:3px;color:${GC}">LE PRIX À PAYER</div>
+      <div class="ui" style="font-size:31px;line-height:1.35;margin-top:14px">À chacun de tes tours, il t’inflige <span style="color:${GC}">1&nbsp;blessure</span>.</div>
+      <div class="mut" style="font-weight:600;font-size:28px;line-height:1.35;margin-top:24px">En 1993, aucune créature n’avait encore été aussi efficace pour son&nbsp;coût.</div>
+      <div class="ui" style="font-size:26px;line-height:1.35;margin-top:24px;font-style:italic">«&nbsp;Attends ma visite quand viendra l’obscurité. La nuit, je crois, est la meilleure pour tout&nbsp;cacher.&nbsp;»</div>
+      <div class="mut" style="font-weight:600;font-size:22px;margin-top:8px">son texte d’ambiance, traduit</div></div>
+    ${src(`Sources&nbsp;: la carte (illustration de Mark Tedin), Scryfall, tcgTalk, lus le 30/12/2026. ${CR}`)}`],
+  ['4-jamais-reimprime', `${ghosts([[120, 1060, 70, -6], [890, 1050, 70, 8]])}${track(3, 1190, .2)}${head('LA LISTE RÉSERVÉE', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:88px">Jamais<br><span style="color:${GC}">réimprimé.</span></div>
+    <div class="abs ui" style="left:70px;right:70px;top:420px;font-size:37px;line-height:1.4">Il est sur la liste réservée de Wizards&nbsp;: des cartes que l’éditeur s’est engagé à ne plus réimprimer. En carton, il n’existe que deux versions.</div>
+    ${st(70, 720, 940, 300, `<div style="padding:38px 46px;color:${DARK}"><div class="lab" style="font-size:22px;letter-spacing:3px">LE SAVAIS-TU ?</div><div class="ui" style="font-size:35px;line-height:1.36;margin-top:14px">L’autre version est une carte géante, en promo, de 1996. Il est revenu en 2007, mais seulement en ligne, sur Magic Online.</div></div>`, { fill: GC, r: -1.5, z: 3 })}
+    ${src('Source&nbsp;: Scryfall (toutes les impressions de Juzám Djinn&nbsp;: Arabian Nights, «&nbsp;Oversized 90’s Promos&nbsp;» du 01/09/1996, Masters Edition du 10/09/2007, numérique&nbsp;; «&nbsp;reserved&nbsp;» oui), lu le 30/12/2026.')}`],
+  ['5-les-ventes', `${head('CE QU’IL VAUT', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:88px">Non gradé,<br><span style="color:${GC}">puis gradé.</span></div>
+    ${st(70, 400, 940, 230, `<div style="display:flex;align-items:center;gap:30px;height:100%;padding:0 40px"><div style="flex:1"><div class="lab" style="font-size:19px;letter-spacing:2px;color:${VSOFT}">22/12/2026 · CARDMARKET</div><div class="ui" style="font-weight:600;font-size:25px;line-height:1.3;margin-top:8px;color:rgba(245,242,251,.85)">prix moyen des exemplaires vendus ce jour-là, tous états</div></div><div class="h" style="font-size:60px;white-space:nowrap">${E(CM_SOLD)}</div></div>`, { r: .6, z: 3 })}
+    ${st(70, 660, 940, 230, `<div style="display:flex;align-items:center;gap:30px;height:100%;padding:0 40px"><div style="flex:1"><div class="lab" style="font-size:19px;letter-spacing:2px;color:${VSOFT}">08/02/2022 · NOTÉ PSA 10</div><div class="ui" style="font-weight:600;font-size:25px;line-height:1.3;margin-top:8px;color:rgba(245,242,251,.85)">la note maximale, ${U(PSA10_USD)}</div></div><div class="h" style="font-size:60px;white-space:nowrap">${E(PSA10_EUR)}</div></div>`, { r: -.5, z: 3 })}
+    ${st(70, 920, 940, 230, `<div style="display:flex;align-items:center;gap:30px;height:100%;padding:0 40px;color:${DARK}"><div style="flex:1"><div class="lab" style="font-size:19px;letter-spacing:2px">30/08/2022 · NOTÉ BGS 9.5</div><div class="ui" style="font-size:25px;line-height:1.3;margin-top:8px">vente eBay relevée par PriceCharting, ${U(BGS_USD)}</div></div><div class="h" style="font-size:60px;white-space:nowrap">${E(BGS_EUR)}</div></div>`, { fill: GC, r: -.8, z: 3 })}
+    ${src(`Ventes&nbsp;: Cardmarket d’après TCGGraph (relevé le 30/12/2026)&nbsp;; PriceCharting (ventes eBay) pour les exemplaires gradés, d’après une recherche du 30/12/2026, pas un record vérifié. Taux BCE du 08/02/2022 (1&nbsp;$&nbsp;=&nbsp;0,87658&nbsp;€) et du 30/08/2022 (1&nbsp;$&nbsp;=&nbsp;0,99661&nbsp;€). ${CR}`)}`],
+  ['6-la-chute', `${ghosts([[100, 1000, 70, -6], [910, 990, 70, 8]])}${track(5, 1190, .2)}${head('LE PACTE', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:88px">1 point de vie par tour,<br><span style="color:${GC}">plus de 1&nbsp;800&nbsp;€ la carte.</span></div>
+    ${zoom([60, 85, 620, 470], 70, 440, .75, -3)}
+    <div class="abs ui" style="left:570px;right:70px;top:450px;font-size:35px;line-height:1.38">Près de 34 ans plus tard, le djinn sourit toujours.</div>
+    <div class="abs mut" style="left:570px;right:70px;top:640px;font-weight:600;font-size:29px;line-height:1.38">Le petit personnage dans sa main, c’est peut-être toi, à la fin de la partie.</div>
+    <div class="abs mut" style="left:70px;right:70px;top:900px;font-weight:600;font-size:30px;line-height:1.38;text-align:center">Le pacte du Juzám&nbsp;: tu paies, mais tu gagnes.</div>
+    ${src(`Tendance Cardmarket le 30/12/2026, d’après Scryfall&nbsp;: 1&nbsp;839,74&nbsp;€. Illustration de Mark Tedin. ${CR}`)}`],
+  ['7-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(6, 1200, .6)}${head('SUR BOOSTZ', G, SUB)}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:92px">Et toi, tu signes<br><span style="color:${GC}">le pacte&nbsp;?</span></div>
+    ${back(G, 330, 470, 180, -8, 2)}${back(G, 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>

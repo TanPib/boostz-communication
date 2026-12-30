@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ zoom mystère Warcraft, septembre 2027</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-09-22';
+// "Zoom mystère" episode 27 (type 30), Warcraft, wed. 22/09/2027 18:00, slug zoom-mystere-tigre. Copied
+// from zoom-mystere-lugia-v-reel.html (episode 26, 15/09, the latest episode: portrait frame, the source line
+// at the reveal, the ghosts faded before the end text). The previous Warcraft episode was Thrall (10/05).
+// The card: Spectral Tiger, the loot printing of Fires of Outland (3rd set of the World of Warcraft TCG, Upper
+// Deck Entertainment, 22/08/2007), Loot 3/3, rarity Legendary, art by Raven Mimura (printed on the card;
+// warcraft.wiki.gg « Spectral Tiger (Fires of Outland Loot) » and « Fires of Outland », donnees/pages/lw4-tiger.json
+// and lw4-mounts-fr.json, read on 16/12/2026 and again on 30/12/2026). Its scratch-off code gave the Reins of the
+// Spectral Tiger and the Reins of the Swift Spectral Tiger in the video game (same page; French name of the mount
+// « Tigre spectral »: JudgeHype and Millenium news titles, web search of 30/12/2026, no page saved; the
+// zmt-wowhead-fr pages this line once named were never saved). The game was printed in English only.
+// The card was in the Mythe ou réalité carousel of 20/04 (five months earlier) and in the Lexique of 08/03; the
+// next post that names it is the counterfeit Reel of 21/11/2027 (two months later); no other post from 11/08 to
+// 03/11/2027 shows it (grep of PLANNING.md and the captions, 30/12/2026).
+// Scan: warcraft.wiki.gg (File:Spectral Tiger TCG Loot Card.png, 745 x 1040), already in assets since the
+// Lexique of 08/03 (lw2-spectral-tiger-loot.png). A 500 px frame (inner 484 px): the Légende step is
+// 484 * 3.4 / 745 = 2.2x the scan, as on Sheoldred.
+// No cote: the app's catalogue has the loot printing (Fires of Outland 3, « Loot ») with no price, and only the
+// regular Spectral Tiger 193 has one (9,35 €, checked on 30/12/2026): the type shows a price only when the app
+// has one for the card shown.
+// Music: see MUSIQUES.md and the captions JSON.
+// Steps (a path unlike the 15/09 and 29/09 episodes: from the bottom right up to the head): the dark red rocks
+// and a few blue sparks right of the tiger (Légende), the red sky, the curl of the
+// tail and the fur on the left (Expert), the tail, the left paws and the claws (Intermédiaire), the head and the fangs (Débutant), the
+// whole card (Noob). Before Noob every frame stays in x .05-.95, y .11-.60 of the card: under the name and the
+// cost (y < .085), above the coins of the loot frame (y > .57 on the right edge only, kept out) and the type
+// line « Ally — Spectral Tiger » (y .63): no step shows the name, the type, the text, the code, the artist or
+// the number.
+const CARD = ['assets/lw2-spectral-tiger-loot.png', 0, 0, 'wow', 'Spectral Tiger', 'Carte loot légendaire · Fires of Outland (2007)'];
+const GC = GAMES[CARD[3]][1];
+// Each step: level, zoom, the point of the scan at the centre of the frame.
+// Start on a corner nobody looks at (asked on 08/10/2026: not the centre of
+// the card, which gives it away), then move towards the subject.
+const STEPS = [['LÉGENDE', 3.4, '#F5C93B', .80, .42], ['EXPERT', 3.0, '#C4B5FD', .22, .32], ['INTERMÉDIAIRE', 2.6, '#35C6BC', .32, .37], ['DÉBUTANT', 2.2, '#3AA9FF', .5, .34], ['NOOB', 1, '#F0899A', .5, .5]];
+// The moves (by the index of the step they lead to) that cut through a dip instead of panning.
+const DIP = [1];
+const S0 = 1.4, HOLD = 2.8, MOVE = .6, STEP = HOLD + MOVE, REV = S0 + STEPS.length * STEP - MOVE, END = REV + 2.6;
+// The frame has the card's own ratio (745 x 1040): no squeeze.
+const W = 500, IW = W - 16, IH = Math.round(IW * 1040 / 745), H = IH + 16, X = (1080 - W) / 2, Y = 470, [img, fx, fy, game, name, sub] = CARD;
+// The source line names what identifies the card (set, number, artist, price):
+// it only appears with the reveal and stays to the end (control, 16/12).
+const ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+// The drifting ghost outlines fade out before the end text, as on Tortank and Ahsoka (control, 17/12).
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[70, 760, 80, -8], [940, 980, 70, 7]])}</div>
+  <div class="abs lab" style="left:0;top:140px;width:1080px;text-align:center;font-size:28px;color:${VSOFT}" ${A(0, END, 0, 'fade')}>ZOOM MYSTÈRE · 5 ÉTAPES</div>
+  <div class="abs h" style="left:0;top:190px;width:1080px;text-align:center;font-size:100px" ${A(0, END, 0, 'rise')}>Tu la trouves<br><span style="color:${GC}">à quelle étape&nbsp;?</span></div>
+  <div class="abs" style="left:${X}px;top:${Y}px;width:${W}px;height:${H}px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};background:#000;z-index:3" ${A(.2, END, 0, 'fade')}>
+    <img id="im" src="${img}" style="position:absolute;left:0;top:0;width:${IW}px;height:${IH}px"></div>
+  ${STEPS.map(([lvl, , c], k) => { const s = S0 + k * STEP; return st(250, Y - 50, 580, 100, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:46px;color:${DARK}">Étape ${k + 1} · ${lvl}</div>`, { fill: c, r: k % 2 ? 2 : -2, z: 6, attrs: A(s, s + HOLD, k % 2 ? 2 : -2) }); }).join('')}
+  <div class="abs" style="left:0;top:${Y + H + 50}px;width:1080px;display:flex;justify-content:center;gap:22px;z-index:4" ${A(.3, REV, 0, 'fade')}>${STEPS.map(([, , c], k) => `<div id="d${k}" style="width:150px;height:22px;border-radius:11px;background:rgba(196,181,253,.15)"></div>`).join('')}</div>
+  ${st(140, Y + H - 130, 800, 190, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:${DARK}"><div class="h" style="font-size:64px;white-space:nowrap">${name}</div><div class="ui" style="font-size:28px;white-space:nowrap">${sub}</div></div>`, { fill: GC, r: -2, z: 6, attrs: A(REV + .1, END, -2) })}
+  <div class="abs src" style="left:70px;right:70px;bottom:215px;text-align:center;font-size:24px;color:rgba(255,255,255,.5)" ${A(REV + .7, null, 0, 'fade')}>Image&nbsp;: warcraft.wiki.gg. Fires of Outland (sortie le 22/08/2007), carte loot 3/3, illustration&nbsp;:&nbsp;Raven&nbsp;Mimura. Son code donnait le tigre spectral dans le jeu vidéo. World of Warcraft&nbsp;: ©&nbsp;Blizzard Entertainment.</div>
+  <div class="abs h" style="left:0;top:250px;width:1080px;text-align:center;font-size:92px" ${A(END + .1, null, 0, 'rise')}>Tu l’as trouvée<br><span style="color:${GC}">à quelle étape&nbsp;?</span></div>
+  ${STEPS.map(([lvl, , c], k) => `<div class="abs h" style="left:0;top:${520 + k * 92}px;width:1080px;text-align:center;font-size:56px;color:${c}" ${A(END + .4 + k * .18, null, 0, 'rise')}>${k + 1} · ${lvl}</div>`).join('')}
+  <div class="abs ui" style="left:0;top:1010px;width:1080px;text-align:center;font-size:42px;color:${VSOFT}" ${A(END + 1.4, null, 0, 'rise')}>Dis-le en commentaire 👇</div>
+  <div ${A(END + 1.8, null, 0, 'fade')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(1220, 90)}</div>
+  ${reelPath('M-20 1830 C160 1780 300 1890 520 1840 S860 1760 1100 1820')}`, END + 6);
+const base = window.render;
+window.render = (t) => {
+  base(t);
+  // Held on each step's zoom, then a slow move to the next one. The move from Légende to Expert would pan
+  // straight across the tiger's head and fangs (seen at 1.4 s into that move, control of 30/12/2026): it
+  // dips to black and jumps instead, so nothing between two steps shows more than the next step.
+  let [, z, , px, py] = STEPS[0], dim = 1;
+  STEPS.forEach(([, zk, , xk, yk], k) => { if (k) { const a = S0 + k * STEP - MOVE, r = clamp((t - a) / MOVE), [, zp, , xp, yp] = STEPS[k - 1];
+    const e = DIP.includes(k) ? (r < .5 ? 0 : 1) : ease(r);
+    if (DIP.includes(k) && r > 0 && r < 1) dim = Math.min(dim, Math.abs(2 * r - 1));
+    z += (zk - zp) * e; px += (xk - xp) * e; py += (yk - yp) * e; } });
+  // The point (px, py) at the centre, the frame never leaving the card.
+  const im = document.getElementById('im'), w = IW * z, h = IH * z;
+  im.style.opacity = dim;
+  im.style.width = `${w}px`; im.style.height = `${h}px`;
+  im.style.left = `${Math.min(0, Math.max(IW - w, IW / 2 - px * w))}px`; im.style.top = `${Math.min(0, Math.max(IH - h, IH / 2 - py * h))}px`;
+  const cur = Math.min(STEPS.length - 1, Math.floor((t - S0) / STEP));
+  STEPS.forEach(([, , c], k) => { document.getElementById('d' + k).style.background = t >= S0 && k <= cur ? c : 'rgba(196,181,253,.15)'; });
+};
+window.render(0);
+</script></body></html>

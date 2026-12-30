@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ détail caché, les planètes des bases de Mondes Natals</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-10-02';
+// "Le détail caché" episode 13 (type 31), Star Wars Unlimited, sat. 02/10/2027 18:00 (slug detail-bases-2), copied
+// from detail-bob-ross.html (episode 12, 23/08/2027). Subject: the planets of the saga hidden in the art of the
+// common bases of Mondes Natals (Homeworlds, set 9, out 09/10/2026). No earlier episode about bases exists in
+// PLANNING.md, TYPES.md or gabarits/ (checked 30/12/2026): the slug's « -2 » repeats no page.
+// Bases are landscape cards (1000 x 716 French scans), so every slide draws its card wide and the loupe beside it.
+// Facts, read on 30/12/2026 (pages saved in donnees/pages/dbs-*):
+//  - swu-db, every base of HMW (dbs-swudb-hmw-bases.json): 16 common bases, HMW 019 to 034, four per aspect
+//    (Vigilance, Command, Aggression, Cunning), each with one planet trait, printed as its subtitle: TATOOINE
+//    (Dune Sea 19, Tusken Camp 26, Jundland Wastes 28, Mos Eisley 32), NABOO (Great Grass Plains 20, Theed Palace
+//    25, Bioweapons Lab 27, Otoh Gunga 33), ENDOR (Shield Generator Complex 22, Bright Tree Village 23, Dendroid
+//    Wilds 29, Research Station 9 34), KASHYYYK (Kachirho 21, Origin Tree 24, Shadowlands 30, Kyyyalstaad Swamp
+//    31). Artists from the same answer (also printed on each scan).
+//  - StarWars.com Databank: Tatooine « A harsh desert world orbiting twin suns » (dbs-starwars-tatooine.html);
+//    Theed Royal Palace « Overlooking the beautiful cliffs and waterfalls of Naboo's capital »; N-1 starfighter
+//    « Protecting the skies and space around Naboo… twin radial J-type engines are capped in gleaming chrome »;
+//    Bright Tree Village « Built into the majestic trees high above the lush surface of Endor… Rope bridges and
+//    ladders connect each hut », and on the same page (Paploo) « the shield generator protecting the Death Star in
+//    orbit », « Han's team… attack the facility »; Ewok « The Ewoks helped in the ground battle to destroy the
+//    Imperial shield generator built in their forests »; Kachirho « This coastal city on the planet Kashyyyk was
+//    the site of intense fighting between the Republic forces and Separatists… It's placement on the coast…
+//    making it an optimal landing point for Separatist invaders »; Imperial shuttle « When landing, the wings
+//    fold in ».
+//  - Visible on the scans: the two suns over the Tusken tents (26), the yellow N-1 under the waterfalls (25), the
+//    shield generator's dish and a landed Lambda shuttle (22), Ewoks in the hut (23), the beach and the pier (21),
+//    the planet's name under every illustration.
+// Scans: the official French cards (cdn.starwarsunlimited.com, URLs from the app's catalogue, 1000 x 716).
+// No prices: these commons are worth cents.
+const C = GAMES.starwarsunlimited[1];
+const T = (n) => `assets/dbs-hmw-${String(n).padStart(3, '0')}-fr.png`, R = 1000 / 716;
+// [id, card number, x and y of the detail (fractions of the card), zoom, name, planet, artist, text, source, side]
+const DETAILS = [
+  ['soleils', 26, .774, .267, 2.6, 'Camp Tusken', 'Tatooine', 'Gabriel Gómez Almenzar',
+    'Dans le ciel rose, <b>deux soleils</b>&nbsp;: Tatooine tourne autour de deux soleils. Et sous l’illustration, le nom de la planète, comme sur chaque base du set.', 'Les deux soleils&nbsp;: fiche Tatooine, StarWars.com.', 'l'],
+  ['chasseur', 25, .318, .757, 2.3, 'Palais de Theed', 'Naboo', 'Adrien Girod',
+    'Sous les cascades de Theed, un vaisseau jaune aux moteurs chromés&nbsp;: <b>le chasseur N-1</b>, celui qui protège le ciel de Naboo.', 'Fiches Theed Royal Palace et N-1 starfighter, StarWars.com.', 'r'],
+  ['bouclier', 22, .665, .352, 2.1, 'Complexe du Générateur de Bouclier', 'Endor', 'Marko Fiedler',
+    'La grande antenne au-dessus des arbres&nbsp;: <b>le générateur de bouclier</b> qui protégeait l’Étoile de la Mort en orbite, attaqué par les rebelles et les Ewoks.', 'Le générateur et son attaque&nbsp;: fiches Bright Tree Village et Ewok, StarWars.com.', 'l'],
+  ['ewoks', 23, .285, .57, 2.5, 'Village de Bright Tree', 'Endor', 'Reno',
+    'Dans la hutte de paille, <b>des Ewoks</b>&nbsp;: Bright Tree est leur village, perché dans les arbres d’Endor, ses huttes reliées par des ponts de corde.', 'Fiche Bright Tree Village, StarWars.com.', 'r'],
+  ['plage', 21, .47, .64, 1.9, 'Kachirho', 'Kashyyyk', 'Reno',
+    'Une plage et un ponton au pied de l’arbre-cité&nbsp;: Kachirho est <b>au bord de la mer</b>, et c’est pour ça que les Séparatistes y ont débarqué pendant la guerre des clones.', 'Fiches Kachirho et Kashyyyk, StarWars.com.', 'l'],
+];
+const N = DETAILS.length, CW = 700, D = 400;
+const loupe = (img, fx, fy, z, x, y, d, cw = CW) => `<div class="abs" style="left:${x}px;top:${y}px;width:${d}px;height:${d}px;border-radius:50%;overflow:hidden;border:9px solid ${C};box-shadow:14px 14px 0 ${SHADOW};z-index:5;background:#000">
+      <img src="${img}" style="position:absolute;max-width:none;width:${cw * z * d / D}px;height:${cw / R * z * d / D}px;left:${d / 2 - fx * cw * z * d / D}px;top:${d / 2 - fy * (cw / R) * z * d / D}px"></div>`;
+const SRC = 'Images&nbsp;: cartes françaises officielles (starwarsunlimited.com). Les cercles et les loupes sont les nôtres. Star Wars&nbsp;: ©&nbsp;Lucasfilm Ltd.&nbsp;; Star Wars: Unlimited, ©&nbsp;Fantasy Flight Games.';
+// side 'l': the loupe sits on the left under the card, which is pushed right; 'r' the other way round.
+const slide = ([id, n, fx, fy, z, name, planet, artist, txt, source, side], k) => {
+  const CH = CW / R, cx = side === 'l' ? 300 : 80, cy = 175, rx = cx + fx * CW, ry = cy + fy * CH, rr = D / (2 * z);
+  const ix = side === 'l' ? 70 : 610, iy = 500, tx = side === 'l' ? 510 : 80;
+  const lx = side === 'l' ? ix + D * .85 : ix + D * .15;
+  return [`${k + 2}-${id}`, `${head(`LE DÉTAIL CACHÉ · ${k + 1}/${N}`, 'starwarsunlimited')}
+    ${card(T(n), cx, cy, CW, 0, 2, { h: CH })}
+    <svg class="abs" width="1080" height="1350" style="left:0;top:0;z-index:4;overflow:visible"><line x1="${rx + rr * .7 * (side === 'l' ? -1 : 1)}" y1="${ry + rr * .7}" x2="${lx}" y2="${iy + D * .15}" stroke="${C}" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="${rx}" cy="${ry}" r="${rr}" fill="none" stroke="${C}" stroke-width="9"/></svg>
+    ${loupe(T(n), fx, fy, z, ix, iy, D)}
+    <div class="abs" style="left:${tx}px;top:700px;width:500px">
+      <div class="h" style="font-size:${name.length > 24 ? 38 : 44}px;line-height:1.05">${name}</div><div class="ui" style="font-size:28px;margin-top:10px;color:${C};letter-spacing:2px">${planet.toUpperCase()}</div><div class="ui mut" style="font-size:24px;margin-top:6px;line-height:1.3">Mondes Natals · n°&nbsp;${n}/272<br>Illustration&nbsp;: ${artist}</div></div>
+    ${st(70, 945, 940, 250, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 44px;font-size:31px;line-height:1.28;font-weight:600;color:${DARK}"><span>${txt}</span></div>`, { fill: C, r: -1, z: 6 })}
+    ${src(`${source} ${SRC}`)}`];
+};
+// The 16 bases sorted by planet, one row each, for the recap slide.
+const PLANETS = [['Tatooine', [19, 26, 28, 32]], ['Naboo', [20, 25, 27, 33]], ['Endor', [22, 23, 29, 34]], ['Kashyyyk', [21, 24, 30, 31]]];
+const MW = 200, MH = MW / R, GL = (1080 - 4 * MW - 3 * 18) / 2;
+const grid = PLANETS.map(([p, ns], r) => `<div class="abs ui" style="left:${GL}px;top:${255 + r * 191}px;font-size:24px;letter-spacing:3px;color:${C}">${p.toUpperCase()}</div>
+  ${ns.map((n, i) => `<div class="abs" style="left:${GL + i * (MW + 18)}px;top:${289 + r * 191}px;width:${MW}px;height:${MH}px;border:5px solid ${INK};border-radius:12px;overflow:hidden;box-shadow:8px 8px 0 ${SHADOW};background:#000"><img src="${T(n)}" style="width:100%;height:100%;display:block;object-fit:cover"></div>`).join('')}`).join('');
+const CR = 600, CZ = 2.6, c0 = [26, .774, .267];
+carousel([
+  ['1-couverture', `${ghosts([[90, 285, 80, -6], [930, 280, 80, 8]])}${track(0, 1215, .15)}${head('LE DÉTAIL CACHÉ', 'starwarsunlimited')}
+    <div class="abs h" style="left:0;top:180px;width:1080px;text-align:center;font-size:104px">Tu l’avais<br><span style="color:${C}">déjà vu&nbsp;?</span></div>
+    <div class="abs ui mut" style="left:0;top:425px;width:1080px;text-align:center;font-size:32px;font-weight:600">Les planètes de la saga cachées dans les bases<br>de Mondes Natals</div>
+    ${card(T(c0[0]), 80, 560, CR, -3, 2, { h: CR / R })}
+    <div class="abs" style="left:620px;top:690px;width:380px;height:380px;border-radius:50%;overflow:hidden;border:9px solid ${C};box-shadow:14px 14px 0 ${SHADOW};z-index:5;background:#000">
+      <img src="${T(c0[0])}" style="position:absolute;max-width:none;width:${CR * CZ * 380 / 400}px;left:${190 - c0[1] * CR * CZ * 380 / 400}px;top:${190 - c0[2] * (CR / R) * CZ * 380 / 400}px"></div>
+    <div class="abs" style="left:70px;top:1250px">${wordmark(46)}</div>${location.hash === '#tiktok' ? '' : '<div class="abs ui mut" style="right:70px;top:1258px;font-size:30px">Swipe →</div>'}`],
+  ...DETAILS.map((d, i) => slide(d, i)),
+  ['7-planetes', `${head('LE DÉTAIL CACHÉ · BONUS', 'starwarsunlimited')}
+    <div class="abs h" style="left:70px;top:160px;width:940px;font-size:62px">16 bases, <span style="color:${C}">4 planètes</span></div>
+    ${grid}
+    ${st(70, 1035, 940, 160, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 40px;font-size:29px;line-height:1.28;font-weight:600;color:${DARK}"><span>Les 16 bases communes de Mondes Natals&nbsp;: <b>4 par planète</b>, une par couleur d’aspect (bleu, vert, rouge, jaune). Laquelle tu choisis pour ton deck&nbsp;?</span></div>`, { fill: C, r: -1, z: 6 })}
+    ${src(`Les 16 bases, leur planète et leur aspect&nbsp;: liste des bases du set sur swu-db.com, lue le 30/12/2026. Images&nbsp;: cartes françaises officielles (starwarsunlimited.com). Star Wars&nbsp;: ©&nbsp;Lucasfilm Ltd.&nbsp;; Star Wars: Unlimited, ©&nbsp;Fantasy Flight Games.`)}`],
+  [`8-fin`, `${ghosts([[110, 600, 80, -6], [900, 610, 90, 8]])}${track(6, 1200, .6)}${head('LE DÉTAIL CACHÉ', 'starwarsunlimited')}
+    <div class="abs h" style="left:0;top:220px;width:1080px;text-align:center;font-size:92px">Tu connais un autre<br><span style="color:${C}">détail caché&nbsp;?</span></div>
+    <div class="abs ui mut" style="left:0;top:470px;width:1080px;text-align:center;font-size:38px;line-height:1.3">Dis-le en commentaire,<br>on le met dans le prochain&nbsp;👇</div>
+    ${closing(800)}`],
+]);
+</script></body></html>
