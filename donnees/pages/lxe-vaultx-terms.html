@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="profile" href="https://gmpg.org/xfn/11">
+    <style>
+		:root {
+            /* header heights */
+            --header-height-desktop: 116px;
+            --header-height-tablet: 114px;
+            --header-height-mobile: 60px;
+
+			/* fonts */
+            --base-font-size: 18px;
+            --base-font-family: "Ubuntu", sans-serif;
+            --base-font-line-height: 2;
+
+            /* colours */
+            --base-font-color: #000000;
+			--primary-color: #84bd00;
+			--primary-color-lighter: #98d01f;
+			--secondary-color: #85959b;
+			--secondary-color-lighter: #9aabb1;
+
+            /* container */
+			--max-container-width: 1200px;
+
+            /* section spacing */
+			--section-spacing-desktop: 60px;
+            --section-spacing-tablet: 50px;
+            --section-spacing-mobile: 40px;
+
+            /* shop */
+            --shop-desktop-columns: 4;
+            --shop-desktop-column-width: calc(100% / var(--shop-desktop-columns));
+            --shop-desktop-columns-gap-individual-width: 45px;
+            --shop-desktop-column-gap-count: calc(var(--shop-desktop-columns) - 1);
+            --shop-desktop-columns-gap-total-width: calc(var(--shop-desktop-column-gap-count) *  var( --shop-desktop-columns-gap-individual-width));
+            --shop-desktop-column-width-offset: calc(var(--shop-desktop-columns-gap-total-width) / var(--shop-desktop-columns));
+
+            --shop-tablet-columns: 3;
+            --shop-tablet-column-width: calc(100% / var(--shop-tablet-columns));
+            --shop-tablet-columns-gap-individual-width: 45px;
+            --shop-tablet-column-gap-count: calc(var(--shop-tablet-columns) - 1);
+            --shop-tablet-columns-gap-total-width: calc(var(--shop-tablet-column-gap-count) *  var( --shop-tablet-columns-gap-individual-width));
+            --shop-tablet-column-width-offset: calc(var(--shop-tablet-columns-gap-total-width) / var(--shop-tablet-columns));
+
+            --shop-mobile-columns: 2;
+            --shop-mobile-column-width: calc(100% / var(--shop-mobile-columns));
+            --shop-mobile-columns-gap-individual-width: 30px;
+            --shop-mobile-column-gap-count: calc(var(--shop-mobile-columns) - 1);
+            --shop-mobile-columns-gap-total-width: calc(var(--shop-mobile-column-gap-count) *  var( --shop-mobile-columns-gap-individual-width));
+            --shop-mobile-column-width-offset: calc(var(--shop-mobile-columns-gap-total-width) / var(--shop-mobile-columns));
+
+            /* blog */
+            --blog-desktop-columns: 1;
+            --blog-desktop-column-width: calc(100% / var(--blog-desktop-columns));
+            --blog-desktop-columns-gap-individual-width: 45px;
+            --blog-desktop-column-gap-count: calc(var(--blog-desktop-columns) - 1);
+            --blog-desktop-columns-gap-total-width: calc(var(--blog-desktop-column-gap-count) *  var( --blog-desktop-columns-gap-individual-width));
+            --blog-desktop-column-width-offset: calc(var(--blog-desktop-columns-gap-total-width) / var(--blog-desktop-columns));
+
+            --blog-tablet-columns: 1;
+            --blog-tablet-column-width: calc(100% / var(--blog-tablet-columns));
+            --blog-tablet-columns-gap-individual-width: 45px;
+            --blog-tablet-column-gap-count: calc(var(--blog-tablet-columns) - 1);
+            --blog-tablet-columns-gap-total-width: calc(var(--blog-tablet-column-gap-count) *  var( --blog-tablet-columns-gap-individual-width));
+            --blog-tablet-column-width-offset: calc(var(--blog-tablet-columns-gap-total-width) / var(--blog-tablet-columns));
+
+            --blog-mobile-columns: 1;
+            --blog-mobile-column-width: calc(100% / var(--blog-mobile-columns));
+            --blog-mobile-columns-gap-individual-width: 30px;
+            --blog-mobile-column-gap-count: calc(var(--blog-mobile-columns) - 1);
+            --blog-mobile-columns-gap-total-width: calc(var(--blog-mobile-column-gap-count) *  var( --blog-mobile-columns-gap-individual-width));
+            --blog-mobile-column-width-offset: calc(var(--blog-mobile-columns-gap-total-width) / var(--blog-mobile-columns));
+		}
+	</style>
+	<title>Demystifying TCG Terminology - a complete guide</title>
+<meta name='robots' content='max-image-preview:large' />
+<link rel='dns-prefetch' href='//secure.gravatar.com' />
+<link rel='dns-prefetch' href='//widgets.wp.com' />
+<link rel='dns-prefetch' href='//s0.wp.com' />
+<link rel='dns-prefetch' href='//0.gravatar.com' />
+<link rel='dns-prefetch' href='//1.gravatar.com' />
+<link rel='dns-prefetch' href='//2.gravatar.com' />
+<link rel="alternate" type="application/rss+xml" title="News from The Vault &raquo; Feed" href="https://blog.vaultx.com/feed/" />
+<link rel="alternate" type="application/rss+xml" title="News from The Vault &raquo; Comments Feed" href="https://blog.vaultx.com/comments/feed/" />
+<link rel="alternate" type="application/rss+xml" title="News from The Vault &raquo; Demystifying TCG Terminology &#8211; a complete guide Comments Feed" href="https://blog.vaultx.com/2025/06/06/tcg-terminology/feed/" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://blog.vaultx.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fblog.vaultx.com%2F2025%2F06%2F06%2Ftcg-terminology%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://blog.vaultx.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fblog.vaultx.com%2F2025%2F06%2F06%2Ftcg-terminology%2F&#038;format=xml" />
+<script type="application/ld+json">{"@context":"https:\/\/schema.org","@graph":[{"@type":"Organization","@id":"https:\/\/blog.vaultx.com\/#organization","name":"News from The Vault","url":"https:\/\/blog.vaultx.com\/","description":"Latest updates from Vault X","logo":{"@type":"ImageObject","url":"https:\/\/blog.vaultx.com\/wp-content\/uploads\/2025\/07\/cropped-cropped-favicon.png"}},{"@type":"Person","@id":"https:\/\/blog.vaultx.com\/author\/robina9d7f4d059\/#person","name":"Robin Parkes","image":"https:\/\/secure.gravatar.com\/avatar\/f8e76b1c927f407818ae199932244c86c331414a9bbbe5eede635985ac0f582a?s=512&d=identicon&r=g","url":"http:\/\/robina9d7f4d059.wordpress.com","worksFor":{"@id":"https:\/\/blog.vaultx.com\/#organization"}},{"@type":"Article","headline":"Demystifying TCG Terminology – a complete guide","datePublished":"2025-06-06T12:53:35+00:00","dateModified":"2025-07-28T10:53:15+00:00","mainEntityOfPage":{"@type":"WebPage","@id":"https:\/\/blog.vaultx.com\/2025\/06\/06\/tcg-terminology\/"},"image":"https:\/\/blog.vaultx.com\/wp-content\/uploads\/2025\/06\/LCS-Aug-24-Sat-03-08-24-215.jpg","description":"Unlock the terminology of trading cards! Discover key definitions like Auto, Booster Pack, and Chase card for collectors and players alike.","publisher":{"@id":"https:\/\/blog.vaultx.com\/#organization"},"author":{"@id":"https:\/\/blog.vaultx.com\/author\/robina9d7f4d059\/#person"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https:\/\/blog.vaultx.com\/"},{"@type":"ListItem","position":2,"name":"Demystifying TCG Terminology - a complete guide"}]}]}</script><style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<link rel='stylesheet' id='all-css-681dba5cfa6833f1924fd2763412f82f' href='https://blog.vaultx.com/wp-content/plugins/jetpack/modules/related-posts/related-posts.css?m=1771329624' type='text/css' media='all' />
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#3858e9;--wp-admin-theme-color--rgb:56,88,233;--wp-admin-theme-color-darker-10:#2145e6;--wp-admin-theme-color-darker-10--rgb:33.0384615385,68.7307692308,230.4615384615;--wp-admin-theme-color-darker-20:#183ad6;--wp-admin-theme-color-darker-20--rgb:23.6923076923,58.1538461538,214.3076923077;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}body.admin-color-fresh{--wp-admin-theme-color:#006daa;--wp-admin-theme-color--rgb:0,109,170;--wp-admin-theme-color-darker-10:#005d91;--wp-admin-theme-color-darker-10--rgb:0,92.65,144.5;--wp-admin-theme-color-darker-20:#004c77;--wp-admin-theme-color-darker-20--rgb:0,76.3,119;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){body.admin-color-fresh{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}:root .has-inline-color,:root .has-link-color a,:root .has-text-color{-webkit-text-fill-color:currentColor}.has-fit-text{white-space:nowrap!important}:root :where(.has-rotation:not(.alignwide):not(.alignfull):not(.is-layout-flex>*):not(.is-layout-grid>*):not(.has-fit-text):where(.is-layout-flow>*,.wp-site-blocks>*,.wp-block-media-text__content>*)){width:fit-content}:root .has-text-align-center:where(.has-rotation:not(.alignwide):not(.alignfull):not(.is-layout-flex>*):not(.is-layout-grid>*):not(.has-fit-text):where(.is-layout-flow>*,.wp-site-blocks>*,.wp-block-media-text__content>*)){margin-left:auto!important;margin-right:auto!important}:root .has-text-align-right:where(.has-rotation:not(.alignwide):not(.alignfull):not(.is-layout-flex>*):not(.is-layout-grid>*):not(.has-fit-text):where(.is-layout-flow>*,.wp-site-blocks>*,.wp-block-media-text__content>*)){margin-left:auto!important}:root .has-text-align-left:where(.has-rotation:not(.alignwide):not(.alignfull):not(.is-layout-flex>*):not(.is-layout-grid>*):not(.has-fit-text):where(.is-layout-flow>*,.wp-site-blocks>*,.wp-block-media-text__content>*)){margin-right:auto!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.items-justified-space-around{justify-content:space-around}.items-justified-space-evenly{justify-content:space-evenly}.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal!important;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky,.wp-block-template-part:has(>.is-position-sticky:only-child)){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky,.wp-block-template-part:has(>.is-position-sticky:only-child)){--wp-admin--admin-bar--position-offset:0px}}@supports (not (-webkit-backdrop-filter:blur(1px))) and (not (-moz-appearance:none)){mtd[columnalign=right]{text-align:-webkit-right}mtd[columnalign=left]{text-align:-webkit-left}menclose[notation~=top]{border-top:.065em solid;padding-top:.1em}menclose[notation~=bottom]{border-bottom:.065em solid;padding-bottom:.1em}}@property --wp--style--translate-x{syntax:"<length-percentage>";inherits:false;initial-value:0}@property --wp--style--translate-y{syntax:"<length-percentage>";inherits:false;initial-value:0}
+
+/*# sourceURL=https://blog.vaultx.com/wp-content/plugins/gutenberg/build/styles/block-library/common.min.css */
+</style>
+<style id="wp-block-heading-inline-css">
+h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-background,h3:where(.wp-block-heading).has-background,h4:where(.wp-block-heading).has-background,h5:where(.wp-block-heading).has-background,h6:where(.wp-block-heading).has-background{padding:var(--wp--style--block-background-padding,1.25em 2.375em)}h1.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h1.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h2.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h2.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h3.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h3.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h4.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h4.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h5.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h5.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h6.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h6.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]){rotate:180deg}
+/*# sourceURL=https://blog.vaultx.com/wp-content/plugins/gutenberg/build/styles/block-library/heading/style.min.css */
+</style>
+<style id="wp-block-paragraph-inline-css">
+.is-small-text{font-size:.875em}.is-regular-text{font-size:1em}.is-large-text{font-size:2.25em}.is-larger-text{font-size:3em}.has-drop-cap:first-letter{float:inline-start;font-size:8.4em;font-style:normal;font-weight:100;line-height:.68;margin:.05em 0 0;margin-inline-end:.1em;text-transform:uppercase}p.has-drop-cap.has-background{overflow:hidden}:root :where(p.has-background){padding:var(--wp--style--block-background-padding,1.25em 2.375em)}:where(p.has-text-color:not(.has-link-color)) a{color:inherit}p.has-text-align-left[style*="writing-mode:vertical-lr"],p.has-text-align-right[style*="writing-mode:vertical-rl"]{rotate:180deg}
+/*# sourceURL=https://blog.vaultx.com/wp-content/plugins/gutenberg/build/styles/block-library/paragraph/style.min.css */
+</style>
+<style id="wp-block-library-inline-css-extra">
+.has-text-align-justify{text-align:justify;}
+/*# sourceURL=wp-block-library-inline-css */
+</style>
+
+<style id="classic-theme-styles-inline-css">
+.wp-block-button__link{background-color:#32373c;border-radius:9999px;box-shadow:none;color:#fff;font-size:1.125em;padding:calc(.667em + 2px) calc(1.333em + 2px);text-decoration:none}.wp-block-file__button{background:#32373c;color:#fff}.wp-block-accordion-heading{margin:0}.wp-block-accordion-heading__toggle{background-color:inherit!important;color:inherit!important}.wp-block-accordion-heading__toggle:not(:focus-visible){outline:none}.wp-block-accordion-heading__toggle:focus,.wp-block-accordion-heading__toggle:hover{background-color:inherit!important;border:none;box-shadow:none;color:inherit;padding:var(--wp--preset--spacing--20,1em) 0;text-decoration:none}.wp-block-accordion-heading__toggle:focus-visible{outline:auto;outline-offset:0}.wp-block-tab-list button:not(.has-text-color){color:inherit!important}.wp-block-tab-list button:not(.has-background){background-color:inherit!important}.wp-block-tab-list button:focus,.wp-block-tab-list button:hover{text-decoration:none}.wp-block-tab-list button:focus-visible{outline:auto;outline-offset:0}
+/*# sourceURL=https://blog.vaultx.com/wp-content/plugins/gutenberg/build/styles/block-library/classic.min.css */
+</style>
+
+<link rel='stylesheet' id='all-css-182975a179ef863ffd2e5a9a0e877ece' href='https://blog.vaultx.com/_static/??-eJydzlEOgjAMANALOeuQhO3DeJayFmgcg6wFrq8cwB8O8JJ3rC4txbgYrHkbpSiMFXc0rI7LhCUxQb9JJljRjGtRpxNWpntSvR0XOJPYPzxnp1mIKyDNUgBV2RRI1OBH4LRLdX1e0udyYBc+TvyeX76LXetDbKJ7cBqib9lz4+PwDAG78AWMMGmx' type='text/css' media='all' />
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--font-family--albert-sans: 'Albert Sans', sans-serif;--wp--preset--font-family--alegreya: Alegreya, serif;--wp--preset--font-family--arvo: Arvo, serif;--wp--preset--font-family--bodoni-moda: 'Bodoni Moda', serif;--wp--preset--font-family--bricolage-grotesque: 'Bricolage Grotesque', sans-serif;--wp--preset--font-family--cabin: Cabin, sans-serif;--wp--preset--font-family--chivo: Chivo, sans-serif;--wp--preset--font-family--commissioner: Commissioner, sans-serif;--wp--preset--font-family--cormorant: Cormorant, serif;--wp--preset--font-family--courier-prime: 'Courier Prime', monospace;--wp--preset--font-family--crimson-pro: 'Crimson Pro', serif;--wp--preset--font-family--dm-mono: 'DM Mono', monospace;--wp--preset--font-family--dm-sans: 'DM Sans', sans-serif;--wp--preset--font-family--dm-serif-display: 'DM Serif Display', serif;--wp--preset--font-family--domine: Domine, serif;--wp--preset--font-family--eb-garamond: 'EB Garamond', serif;--wp--preset--font-family--epilogue: Epilogue, sans-serif;--wp--preset--font-family--fahkwang: Fahkwang, sans-serif;--wp--preset--font-family--figtree: Figtree, sans-serif;--wp--preset--font-family--fira-sans: 'Fira Sans', sans-serif;--wp--preset--font-family--fjalla-one: 'Fjalla One', sans-serif;--wp--preset--font-family--fraunces: Fraunces, serif;--wp--preset--font-family--gabarito: Gabarito, system-ui;--wp--preset--font-family--ibm-plex-mono: 'IBM Plex Mono', monospace;--wp--preset--font-family--ibm-plex-sans: 'IBM Plex Sans', sans-serif;--wp--preset--font-family--ibarra-real-nova: 'Ibarra Real Nova', serif;--wp--preset--font-family--instrument-serif: 'Instrument Serif', serif;--wp--preset--font-family--inter: Inter, sans-serif;--wp--preset--font-family--josefin-sans: 'Josefin Sans', sans-serif;--wp--preset--font-family--jost: Jost, sans-serif;--wp--preset--font-family--libre-baskerville: 'Libre Baskerville', serif;--wp--preset--font-family--libre-franklin: 'Libre Franklin', sans-serif;--wp--preset--font-family--literata: Literata, serif;--wp--preset--font-family--lora: Lora, serif;--wp--preset--font-family--merriweather: Merriweather, serif;--wp--preset--font-family--montserrat: Montserrat, sans-serif;--wp--preset--font-family--newsreader: Newsreader, serif;--wp--preset--font-family--noto-sans-mono: 'Noto Sans Mono', sans-serif;--wp--preset--font-family--nunito: Nunito, sans-serif;--wp--preset--font-family--open-sans: 'Open Sans', sans-serif;--wp--preset--font-family--overpass: Overpass, sans-serif;--wp--preset--font-family--pt-serif: 'PT Serif', serif;--wp--preset--font-family--petrona: Petrona, serif;--wp--preset--font-family--piazzolla: Piazzolla, serif;--wp--preset--font-family--playfair-display: 'Playfair Display', serif;--wp--preset--font-family--plus-jakarta-sans: 'Plus Jakarta Sans', sans-serif;--wp--preset--font-family--poppins: Poppins, sans-serif;--wp--preset--font-family--raleway: Raleway, sans-serif;--wp--preset--font-family--roboto: Roboto, sans-serif;--wp--preset--font-family--roboto-slab: 'Roboto Slab', serif;--wp--preset--font-family--rubik: Rubik, sans-serif;--wp--preset--font-family--rufina: Rufina, serif;--wp--preset--font-family--sora: Sora, sans-serif;--wp--preset--font-family--source-sans-3: 'Source Sans 3', sans-serif;--wp--preset--font-family--source-serif-4: 'Source Serif 4', serif;--wp--preset--font-family--space-mono: 'Space Mono', monospace;--wp--preset--font-family--syne: Syne, sans-serif;--wp--preset--font-family--texturina: Texturina, serif;--wp--preset--font-family--urbanist: Urbanist, sans-serif;--wp--preset--font-family--work-sans: 'Work Sans', sans-serif;--wp--preset--text-shadow--light: 0.05em 0.05em 0.1em rgba(0, 0, 0, 0.3);--wp--preset--text-shadow--strong: 0.1em 0.1em 0.25em rgba(0, 0, 0, 0.5);--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-albert-sans-font-family{font-family: var(--wp--preset--font-family--albert-sans) !important;}.has-alegreya-font-family{font-family: var(--wp--preset--font-family--alegreya) !important;}.has-arvo-font-family{font-family: var(--wp--preset--font-family--arvo) !important;}.has-bodoni-moda-font-family{font-family: var(--wp--preset--font-family--bodoni-moda) !important;}.has-bricolage-grotesque-font-family{font-family: var(--wp--preset--font-family--bricolage-grotesque) !important;}.has-cabin-font-family{font-family: var(--wp--preset--font-family--cabin) !important;}.has-chivo-font-family{font-family: var(--wp--preset--font-family--chivo) !important;}.has-commissioner-font-family{font-family: var(--wp--preset--font-family--commissioner) !important;}.has-cormorant-font-family{font-family: var(--wp--preset--font-family--cormorant) !important;}.has-courier-prime-font-family{font-family: var(--wp--preset--font-family--courier-prime) !important;}.has-crimson-pro-font-family{font-family: var(--wp--preset--font-family--crimson-pro) !important;}.has-dm-mono-font-family{font-family: var(--wp--preset--font-family--dm-mono) !important;}.has-dm-sans-font-family{font-family: var(--wp--preset--font-family--dm-sans) !important;}.has-dm-serif-display-font-family{font-family: var(--wp--preset--font-family--dm-serif-display) !important;}.has-domine-font-family{font-family: var(--wp--preset--font-family--domine) !important;}.has-eb-garamond-font-family{font-family: var(--wp--preset--font-family--eb-garamond) !important;}.has-epilogue-font-family{font-family: var(--wp--preset--font-family--epilogue) !important;}.has-fahkwang-font-family{font-family: var(--wp--preset--font-family--fahkwang) !important;}.has-figtree-font-family{font-family: var(--wp--preset--font-family--figtree) !important;}.has-fira-sans-font-family{font-family: var(--wp--preset--font-family--fira-sans) !important;}.has-fjalla-one-font-family{font-family: var(--wp--preset--font-family--fjalla-one) !important;}.has-fraunces-font-family{font-family: var(--wp--preset--font-family--fraunces) !important;}.has-gabarito-font-family{font-family: var(--wp--preset--font-family--gabarito) !important;}.has-ibm-plex-mono-font-family{font-family: var(--wp--preset--font-family--ibm-plex-mono) !important;}.has-ibm-plex-sans-font-family{font-family: var(--wp--preset--font-family--ibm-plex-sans) !important;}.has-ibarra-real-nova-font-family{font-family: var(--wp--preset--font-family--ibarra-real-nova) !important;}.has-instrument-serif-font-family{font-family: var(--wp--preset--font-family--instrument-serif) !important;}.has-inter-font-family{font-family: var(--wp--preset--font-family--inter) !important;}.has-josefin-sans-font-family{font-family: var(--wp--preset--font-family--josefin-sans) !important;}.has-jost-font-family{font-family: var(--wp--preset--font-family--jost) !important;}.has-libre-baskerville-font-family{font-family: var(--wp--preset--font-family--libre-baskerville) !important;}.has-libre-franklin-font-family{font-family: var(--wp--preset--font-family--libre-franklin) !important;}.has-literata-font-family{font-family: var(--wp--preset--font-family--literata) !important;}.has-lora-font-family{font-family: var(--wp--preset--font-family--lora) !important;}.has-merriweather-font-family{font-family: var(--wp--preset--font-family--merriweather) !important;}.has-montserrat-font-family{font-family: var(--wp--preset--font-family--montserrat) !important;}.has-newsreader-font-family{font-family: var(--wp--preset--font-family--newsreader) !important;}.has-noto-sans-mono-font-family{font-family: var(--wp--preset--font-family--noto-sans-mono) !important;}.has-nunito-font-family{font-family: var(--wp--preset--font-family--nunito) !important;}.has-open-sans-font-family{font-family: var(--wp--preset--font-family--open-sans) !important;}.has-overpass-font-family{font-family: var(--wp--preset--font-family--overpass) !important;}.has-pt-serif-font-family{font-family: var(--wp--preset--font-family--pt-serif) !important;}.has-petrona-font-family{font-family: var(--wp--preset--font-family--petrona) !important;}.has-piazzolla-font-family{font-family: var(--wp--preset--font-family--piazzolla) !important;}.has-playfair-display-font-family{font-family: var(--wp--preset--font-family--playfair-display) !important;}.has-plus-jakarta-sans-font-family{font-family: var(--wp--preset--font-family--plus-jakarta-sans) !important;}.has-poppins-font-family{font-family: var(--wp--preset--font-family--poppins) !important;}.has-raleway-font-family{font-family: var(--wp--preset--font-family--raleway) !important;}.has-roboto-font-family{font-family: var(--wp--preset--font-family--roboto) !important;}.has-roboto-slab-font-family{font-family: var(--wp--preset--font-family--roboto-slab) !important;}.has-rubik-font-family{font-family: var(--wp--preset--font-family--rubik) !important;}.has-rufina-font-family{font-family: var(--wp--preset--font-family--rufina) !important;}.has-sora-font-family{font-family: var(--wp--preset--font-family--sora) !important;}.has-source-sans-3-font-family{font-family: var(--wp--preset--font-family--source-sans-3) !important;}.has-source-serif-4-font-family{font-family: var(--wp--preset--font-family--source-serif-4) !important;}.has-space-mono-font-family{font-family: var(--wp--preset--font-family--space-mono) !important;}.has-syne-font-family{font-family: var(--wp--preset--font-family--syne) !important;}.has-texturina-font-family{font-family: var(--wp--preset--font-family--texturina) !important;}.has-urbanist-font-family{font-family: var(--wp--preset--font-family--urbanist) !important;}.has-work-sans-font-family{font-family: var(--wp--preset--font-family--work-sans) !important;}.has-light-text-shadow{text-shadow: var(--wp--preset--text-shadow--light) !important;}.has-strong-text-shadow{text-shadow: var(--wp--preset--text-shadow--strong) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<style id="jetpack-stats-inline-css">
+img#wpstats{display:none}
+/*# sourceURL=jetpack-stats-inline-css */
+</style>
+<link rel='stylesheet' id='all-css-143c11544285dd88f0c6154dd27d093c' href='https://blog.vaultx.com/_static/??-eJydjksOwjAMBS9EsVpUmi4QR0FpPjSQOBF2Grg9AcEOhMTSzzP2K6lREdkgA88mGAIbM2rJLiKhBuKbN2tFtCo/yJQn7xRUFIJ0+MVZZPZ8RVOopGf0t/exWchN8vnokKAkFQPNcDKcpDofFoM6XkBmjkEy15evTZVDqDLBlJ3X8B4ft/dh1w6j6PtOdNtGtK214yA7K4xUm1G3eroDyPN5sw==' type='text/css' media='all' />
+<style id="jetpack_likes-inline-css">
+#jp-post-flair{padding-top:.5em}#content div.sharedaddy,#main div.sharedaddy,div.sharedaddy{clear:both}div.sharedaddy h3.sd-title{display:inline-block;font-size:9pt;font-weight:700;line-height:1.2;margin:0 0 1em}div.sharedaddy h3.sd-title:before{border-top:1px solid #dcdcde;content:"";display:block;margin-bottom:1em;min-width:30px;width:100%}div.jetpack-likes-widget-wrapper{min-height:50px;position:relative;width:100%}div.jetpack-likes-widget-wrapper .sd-link-color{font-size:12px}div.jetpack-comment-likes-widget-wrapper{min-height:31px;position:relative;width:100%}div.jetpack-comment-likes-widget-wrapper iframe{margin-bottom:0}#likes-other-gravatars{background-color:#fff;border:1px solid #dcdcde;border-radius:4px;box-shadow:none;display:none;height:auto;max-height:240px;min-width:220px;overflow:auto;padding:9px 12px 10px;position:absolute;z-index:1000}#likes-other-gravatars *{line-height:normal}#likes-other-gravatars .likes-text{color:#101517;font-size:12px;font-weight:500;padding-bottom:8px}#likes-other-gravatars :is(li,ul){list-style-type:none;margin:0;padding:0;text-indent:0}#likes-other-gravatars li:before{content:""}#likes-other-gravatars ul.wpl-avatars{display:block;max-height:190px;overflow:auto}#likes-other-gravatars ul.wpl-avatars li{float:none;height:28px;margin:0 0 4px;width:196px}#likes-other-gravatars ul.wpl-avatars li a{align-items:center;border-bottom:none!important;display:flex;gap:8px;margin:0 2px 0 0;text-decoration:none}#likes-other-gravatars ul.wpl-avatars li a span{color:#2c3338;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#likes-other-gravatars ul.wpl-avatars li.wpl-likes-remaining{align-items:center;color:#646970;display:flex;font-size:12px}#likes-other-gravatars ul.wpl-avatars li a img{background:none;border:none;border-radius:50%;box-sizing:border-box;margin:0!important;padding:1px!important;position:static}div.sd-box{border-top:1px solid #00000021}.jetpack-likes-widget-loaded iframe,.jetpack-likes-widget-loading .likes-widget-placeholder,.jetpack-likes-widget-unloaded .likes-widget-placeholder{display:block}.jetpack-likes-widget-loaded .likes-widget-placeholder,.jetpack-likes-widget-loading iframe,.jetpack-likes-widget-unloaded iframe{display:none}.comment-likes-widget,.entry-content .post-likes-widget,.post-likes-widget{border-width:0;margin:0}.comment-likes-widget-placeholder,.post-likes-widget-placeholder{border-width:0;margin:0;position:relative}.comment-likes-widget-placeholder{display:flex;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif;height:18px;position:absolute}.comment-likes-widget-placeholder:before{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' d='M0 0h24v24H0z'/%3E%3Cpath fill='%232ea2cc' d='m12 2 2.582 6.953L22 9.257l-5.822 4.602L18.18 21 12 16.89 5.82 21l2.002-7.14L2 9.256l7.418-.304'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:16px 16px;color:#2ea2cc;content:"";display:inline-block;height:16px;padding-right:5px;position:relative;top:3px;width:16px}.post-likes-widget-placeholder .button{display:none}:is(.comment-likes-widget-placeholder,.post-likes-widget-placeholder) .loading{color:#999;font-size:12px}.comment-likes-widget-placeholder .loading{align-self:center;color:#4e4e4e;margin-top:4px;padding-left:5px}div.sharedaddy.sd-like-enabled .sd-like h3{display:none}div.sharedaddy.sd-like-enabled .sd-like .post-likes-widget{float:none;position:absolute;top:0;width:100%}.comment-likes-widget{width:100%}.cs-rating,.pd-rating{display:block!important}.sd-gplus .sd-title{display:none}@media print{.jetpack-likes-widget-wrapper{display:none}}
+/*# sourceURL=https://blog.vaultx.com/wp-content/plugins/jetpack/_inc/build/likes/style.min.css */
+</style>
+<style id="jetpack-global-styles-frontend-style-inline-css">
+:root { --font-headings: unset; --font-base: unset; --font-headings-default: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif; --font-base-default: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif;}
+/*# sourceURL=jetpack-global-styles-frontend-style-inline-css */
+</style>
+<link rel='stylesheet' id='all-css-766e85610589ad948874ea3588083aac' href='https://blog.vaultx.com/_static/??wp-content/plugins/jetpack/modules/sharedaddy/sharing.css,wp-content/plugins/jetpack/_inc/build/social-logos/social-logos.css?m=1797441690-902d5e7f63276fa4af4b' type='text/css' media='all' />
+<!--n2css--><!--n2js--><script id="jetpack_related-posts-js-extra">
+var related_posts_js_options = {"post_heading":"h4"};
+//# sourceURL=jetpack_related-posts-js-extra
+</script>
+<script type='text/javascript'  src='https://blog.vaultx.com/wp-content/plugins/jetpack/_inc/build/related-posts/related-posts.min.js?m=1796835372'></script>
+<script id="jetpack-mu-wpcom-settings-js-before">
+var JETPACK_MU_WPCOM_SETTINGS = {"assetsUrl":"https://blog.vaultx.com/wp-content/mu-plugins/wpcomsh/jetpack_vendor/automattic/jetpack-mu-wpcom/src/build/"};
+//# sourceURL=jetpack-mu-wpcom-settings-js-before
+</script>
+<script id="jquery-core-js" src="https://blog.vaultx.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-core-js-after">
+window.metaslider_jQuery = window.jQuery;
+//# sourceURL=jquery-core-js-after
+</script>
+<script type='text/javascript'  src='https://blog.vaultx.com/wp-includes/js/jquery/jquery-migrate.min.js?m=1790637832'></script>
+<link rel="https://api.w.org/" href="https://blog.vaultx.com/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://blog.vaultx.com/wp-json/wp/v2/posts/7" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://blog.vaultx.com/xmlrpc.php?rsd" />
+
+<link rel="canonical" href="https://blog.vaultx.com/2025/06/06/tcg-terminology/" />
+<link rel='shortlink' href='https://wp.me/pgB7F5-7' />
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet"><link href="https://use.typekit.net/uqa3gkx.css" rel="stylesheet"><link rel="pingback" href="https://blog.vaultx.com/xmlrpc.php"><meta name="description" content="Unlock the terminology of trading cards! Discover key definitions like Auto, Booster Pack, and Chase card for collectors and players alike." />
+<noscript><style>.jetpack-comments{visibility:visible!important}</style></noscript>
+<!-- Jetpack Open Graph Tags -->
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Demystifying TCG Terminology - a complete guide" />
+<meta property="og:url" content="https://blog.vaultx.com/2025/06/06/tcg-terminology/" />
+<meta property="og:description" content="Unlock the terminology of trading cards! Discover key definitions like Auto, Booster Pack, and Chase card for collectors and players alike." />
+<meta property="article:published_time" content="2025-06-06T12:53:35+00:00" />
+<meta property="article:modified_time" content="2025-07-28T10:53:15+00:00" />
+<meta property="og:site_name" content="News from The Vault" />
+<meta property="og:image" content="https://jetpack.com/redirect/?source=sigenerate&#038;query=t%3DeyJpbWciOiJodHRwczpcL1wvYmxvZy52YXVsdHguY29tXC93cC1jb250ZW50XC91cGxvYWRzXC8yMDI1XC8wNlwvTENTLUF1Zy0yNC1TYXQtMDMtMDgtMjQtMjE1LTEwMjR4NjgzLmpwZyIsInR4dCI6IkRlbXlzdGlmeWluZyBUQ0cgVGVybWlub2xvZ3kgJiM4MjExOyBhIGNvbXBsZXRlIGd1aWRlIiwidGVtcGxhdGUiOiJmdWxsc2NyZWVuIiwiYmxvZ19pZCI6MjQ1MjY4OTY3fQ.TBPkE9XkUIy7VFOjbrQaCoZKCbkhlcqG2l4hgykxaI8MQ" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Vault X at a Card Show" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:site" content="@vaultxhq" />
+<meta name="twitter:text:title" content="Demystifying TCG Terminology &#8211; a complete guide" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://jetpack.com/redirect/?source=sigenerate&amp;query=t%3DeyJpbWciOiJodHRwczpcL1wvYmxvZy52YXVsdHguY29tXC93cC1jb250ZW50XC91cGxvYWRzXC8yMDI1XC8wNlwvTENTLUF1Zy0yNC1TYXQtMDMtMDgtMjQtMjE1LTEwMjR4NjgzLmpwZyIsInR4dCI6IkRlbXlzdGlmeWluZyBUQ0cgVGVybWlub2xvZ3kgJiM4MjExOyBhIGNvbXBsZXRlIGd1aWRlIiwidGVtcGxhdGUiOiJmdWxsc2NyZWVuIiwiYmxvZ19pZCI6MjQ1MjY4OTY3fQ.TBPkE9XkUIy7VFOjbrQaCoZKCbkhlcqG2l4hgykxaI8MQ" />
+
+<!-- End Jetpack Open Graph Tags -->
+<link rel="icon" href="https://blog.vaultx.com/wp-content/uploads/2025/07/cropped-cropped-favicon-32x32.png" sizes="32x32" />
+<link rel="icon" href="https://blog.vaultx.com/wp-content/uploads/2025/07/cropped-cropped-favicon-192x192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://blog.vaultx.com/wp-content/uploads/2025/07/cropped-cropped-favicon-180x180.png" />
+<meta name="msapplication-TileImage" content="https://blog.vaultx.com/wp-content/uploads/2025/07/cropped-cropped-favicon-270x270.png" />
+		<!-- Jetpack Google Analytics -->
+		<script async src='https://www.googletagmanager.com/gtag/js?id=G-M4ZCGJ8WKE'></script>
+		<script>
+			window.dataLayer = window.dataLayer || [];
+			function gtag() { dataLayer.push( arguments ); }
+			gtag( 'js', new Date() );
+			gtag( 'config', "G-M4ZCGJ8WKE" );
+					</script>
+		<!-- End Jetpack Google Analytics -->
+		</head>
+<body class="wp-singular post-template-default single single-post postid-7 single-format-standard wp-embed-responsive wp-theme-foundationsnd wp-child-theme-vaultxnewswptheme  header-no-top-bar post-tcg-terminology metaslider-plugin">
+<script id='jetpack-search-theme-token-sampler'>(function(){try{var c=getComputedStyle(document.body),r=document.documentElement,ink=c.color,bg=c.backgroundColor;if(ink){r.style.setProperty('--jp-search-page-ink',ink);}if(bg&&bg!==ink&&bg!=='rgba(0, 0, 0, 0)'&&bg!=='transparent'){r.style.setProperty('--jp-search-page-surface',bg);}}catch(e){}})();</script><div id="page" class="site">
+	<a class="skip-link screen-reader-text" href="#primary">Skip to content</a> 
+
+	
+<header id="masthead" class="site-header style-1 " data-is-scrolled-point="80">
+
+
+	<div class="bottom-wrapper">
+
+	 	<div class="bottom">
+
+			<div class="site-branding">
+				<a href="/" target="_self">
+					<img src="https://blog.vaultx.com/wp-content/uploads/2025/06/logo.jpg" alt="News from The Vault" />
+				</a>
+			</div><!-- .site-branding -->
+
+			<nav id="site-navigation">
+				<button class="overlay-close-btn" id="primary-menu-close-btn"><img src="https://blog.vaultx.com/wp-content/themes/foundationsnd/resources/svg/close-light-icon.svg" alt=""></button>
+                <div class="menu-main-menu-container"><ul id="menu-main-menu" class="menu"><li id="menu-item-30" class="menu-item menu-item-type-taxonomy menu-item-object-category current-post-ancestor current-menu-parent current-post-parent menu-item-30"><a href="https://blog.vaultx.com/category/how-to/">How to</a></li>
+<li id="menu-item-31" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-31"><a href="https://blog.vaultx.com/category/latest-releases/">Latest Releases</a></li>
+<li id="menu-item-32" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-32"><a href="https://blog.vaultx.com/category/news/">News</a></li>
+<li id="menu-item-15" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-15"><a href="https://www.vaultx.com">Vault X Shop</a></li>
+</ul></div>			</nav><!-- #site-navigation -->
+
+            <div id="block-10" class="widget widget_block">
+    <a href="#" class="icon-link icon-search icon-only  trigger-site-search"></a>
+
+</div>
+			<button class="menu-btn" id="primary-menu-btn" aria-label="Navigation Menu"><img src="https://blog.vaultx.com/wp-content/themes/foundationsnd/resources/svg/menu-icon.svg" alt="" /></button>            
+
+		</div>
+
+	</div>	 
+
+</header><!-- #masthead -->
+    <div class="site-overlay site-search-overlay">
+
+        <button class="overlay-close-btn">
+            <img src="https://blog.vaultx.com/wp-content/themes/foundationsnd/resources/svg/close-light-icon.svg" alt="" />
+        </button>
+
+        <form role="search" action="https://blog.vaultx.com/" method="get" class="site-search fnd-form-styles-all">
+            <span class="search-input-wrap">
+                <input type="text" name="s" placeholder="Search..."/>
+                <button type="button" class="search-clear-btn" aria-label="Clear search">&times;</button>
+            </span>
+                        <input type="submit" alt="Search" value="Search" class="primary square-corners" />
+        </form>
+
+    </div>
+
+    
+<main id="primary" class="site-main style-1">
+
+    
+	
+<article id="post-7" class="style-1 single post-7 post type-post status-publish format-standard has-post-thumbnail hentry category-how-to tag-board-games tag-gaming tag-mtg tag-pokemon tag-sports-cards tag-tcg tag-trading-cards">
+	<header>
+
+        <div class="post-header-top">
+            <div class="vx-meta">
+                <ul class="category-list"><li>How to</li></ul><div class="post-meta"><span class="author">Robin Parkes</span><span class="date">6 June 2025</span></div>                
+            </div>
+
+            <h1>Demystifying TCG Terminology &#8211; a complete guide</h1>
+                    </div>
+        <div class="image">
+            <img src="https://blog.vaultx.com/wp-content/uploads/2025/06/LCS-Aug-24-Sat-03-08-24-215-2500x1667.jpg" alt="" />
+        </div>
+
+  
+
+	</header><!-- .entry-header -->
+
+	<div class="entry-content">
+		
+<h2 class="wp-block-heading">What do all the weird and wonderful words mean in the world of trading cards?</h2>
+
+
+
+<p class="wp-block-paragraph"><strong>Auto&nbsp;</strong>&#8211; an autographed card.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Base card</strong>&nbsp;&#8211; the most common type of card.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Base set&nbsp;</strong>&#8211; the first main Pokémon expansion set.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Binder&nbsp;</strong>&#8211; an album to hold your cards.&nbsp;<a href="https://www.vaultx.com/collections/card-binders" rel="noreferrer noopener" target="_blank">You can see the full range of Vault X binders here.</a></p>
+
+
+
+<p class="wp-block-paragraph"><strong>Booster Box</strong>&nbsp;&#8211; a box containing multiple booster packs. Often put on the shelf as a display unit in a shop but can also be bought by collectors. Some booster boxes come with special cards inserted as a promotional gift &#8211; often called a box topper.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Booster Pack</strong>&nbsp;&#8211; a sealed pack of 8-10 extra cards for a TCG.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>CCG&nbsp;</strong>&#8211; Collectible card game</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Chase card</strong>&nbsp;&#8211; the one everybody wants!</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Deck Box</strong>&nbsp;&#8211; a small container to hold the deck of cards you are going to play with.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Dex / Pokédex</strong>&nbsp;&#8211; the full list of every Pokémon.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph"><strong>ETB&nbsp;</strong>&#8211; Elite Trainer Box. Basically a starter kit with everything you need to play Pokémon TCG. But they also come with booster packs which could have rare cards in them so are sought after by collectors. Some people keep their ETBs sealed to retain their value.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Exact fit sleeve</strong>&nbsp;&#8211; a close fitting sleeve to protect your cards. Can then be inserted into a penny sleeve to ‘double sleeve’ your cards and prevent any dust/contaminents getting in.&nbsp;<a href="https://www.vaultx.com/collections/sleeves" rel="noreferrer noopener" target="_blank">Take a look at Vault X Sleeves here.</a></p>
+
+
+
+<p class="wp-block-paragraph"><strong>Full art</strong>&nbsp;&#8211; a card with artwork extending across the full face of the card.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Grading&nbsp;</strong>&#8211; the process of sending a card to be assessed by an expert for its condition and quality for a small fee. You would usually send your sleeved card in a&nbsp;<a href="https://www.vaultx.com/collections/semi-rigid-holders" target="_blank" rel="noreferrer noopener">semi rigid holder</a>&nbsp;to keep it safe in transit. Cards are generally rated from 1 (very poor condition) to 10 (excellent condition and printing quality). Highly rated cards are sometimes worth a lot of money. There are lots of different companies you can use to grade your cards. Some of the most famous are PSA and Becketts.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Illustration rare</strong>&nbsp;&#8211; a Pokémon card rarity level with full art but no texture.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Magnetic card holder</strong>&nbsp;&#8211; a rigid plastic card protector with a magnet to seal it shut.&nbsp;<a href="https://www.vaultx.com/collections/magnetic-card-holders" rel="noreferrer noopener" target="_blank">See Vault X Magnetic Card Holders here.</a></p>
+
+
+
+<p class="wp-block-paragraph"><strong>Parallel&nbsp;</strong>&#8211; a different, rare version of a base card. Often with different artstyle or finish.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>POP Report</strong>&nbsp;&#8211; Population report. The total number of cards that have been graded at a specific level. For example there is only 1x PSA10 Skeledirge (Surging Sparks 031) in existence.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Point (pt) size&nbsp;</strong>&#8211; cardboard thickness measurement. Standard cards like Pokémon, Magic: The Gathering and Yu-Gi-Oh are 35pt thick. But some sports cards (especially those that contain limited edition inserts) can be much thicker, even up to 75pt. Make sure you buy the right sleeves and card holders to fit the thickness of your cards.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>PC</strong>&nbsp;&#8211; Personal collection &#8211; cards you definitely never want to lose!</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Penny sleeve / soft sleeve</strong>&nbsp;&#8211; a sleeve to quickly protect any decent cards you pull.&nbsp;<a href="https://www.vaultx.com/collections/sleeves" rel="noreferrer noopener" target="_blank">Take a look at Vault X Sleeves here.</a></p>
+
+
+
+<p class="wp-block-paragraph"><strong>Playset&nbsp;</strong>&#8211; 4 copies of the same card &#8211; the most you can run in a single deck.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Playmat </strong>&#8211; a nice surface to play cards on, often with special designs. Event-exclusive playmats can be highly sought-after.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Pull&nbsp;</strong>&#8211; you pull cards from a booster pack… but a pull can also refer to finding a rare card.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Pull rate&nbsp;</strong>&#8211; the chance of finding rare cards in a booster pack or box.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Refractor&nbsp;</strong>&#8211; special reflective cards with a rainbow effect. First introduced with Topps 1993 “Baseball’s Finest” set.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>SIR &#8211; Special illustration rare</strong>&nbsp;&#8211;&nbsp; a Pokémon card rarity level with full art and a textured finish.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>TCG&nbsp;</strong>&#8211; Trading Card Game.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Raw&nbsp;</strong>&#8211; a card you’ve just pulled &#8211; not yet graded.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Reverse holo</strong>&nbsp;&#8211; the shiny holographic print is reversed for a striking effect.</p>
+<div class="sharedaddy sd-sharing-enabled"><div class="robots-nocontent sd-block sd-social sd-social-icon sd-sharing"><h3 class="sd-title">Share this:</h3><div class="sd-content"><ul><li class="share-twitter"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-twitter-7"
+				class="share-twitter sd-button share-icon no-text"
+				href="https://blog.vaultx.com/2025/06/06/tcg-terminology/?share=twitter"
+				target="_blank"
+				aria-labelledby="sharing-twitter-7"
+				>
+				<span id="sharing-twitter-7" hidden>Share on X (Opens in new window)</span>
+				<span>X</span>
+			</a></li><li class="share-facebook"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-facebook-7"
+				class="share-facebook sd-button share-icon no-text"
+				href="https://blog.vaultx.com/2025/06/06/tcg-terminology/?share=facebook"
+				target="_blank"
+				aria-labelledby="sharing-facebook-7"
+				>
+				<span id="sharing-facebook-7" hidden>Share on Facebook (Opens in new window)</span>
+				<span>Facebook</span>
+			</a></li><li class="share-threads"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-threads-7"
+				class="share-threads sd-button share-icon no-text"
+				href="https://blog.vaultx.com/2025/06/06/tcg-terminology/?share=threads"
+				target="_blank"
+				aria-labelledby="sharing-threads-7"
+				>
+				<span id="sharing-threads-7" hidden>Share on Threads (Opens in new window)</span>
+				<span>Threads</span>
+			</a></li><li class="share-jetpack-whatsapp"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-whatsapp-7"
+				class="share-jetpack-whatsapp sd-button share-icon no-text"
+				href="https://blog.vaultx.com/2025/06/06/tcg-terminology/?share=jetpack-whatsapp"
+				target="_blank"
+				aria-labelledby="sharing-whatsapp-7"
+				>
+				<span id="sharing-whatsapp-7" hidden>Share on WhatsApp (Opens in new window)</span>
+				<span>WhatsApp</span>
+			</a></li><li class="share-reddit"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-reddit-7"
+				class="share-reddit sd-button share-icon no-text"
+				href="https://blog.vaultx.com/2025/06/06/tcg-terminology/?share=reddit"
+				target="_blank"
+				aria-labelledby="sharing-reddit-7"
+				>
+				<span id="sharing-reddit-7" hidden>Share on Reddit (Opens in new window)</span>
+				<span>Reddit</span>
+			</a></li><li class="share-bluesky"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-bluesky-7"
+				class="share-bluesky sd-button share-icon no-text"
+				href="https://blog.vaultx.com/2025/06/06/tcg-terminology/?share=bluesky"
+				target="_blank"
+				aria-labelledby="sharing-bluesky-7"
+				>
+				<span id="sharing-bluesky-7" hidden>Share on Bluesky (Opens in new window)</span>
+				<span>Bluesky</span>
+			</a></li><li class="share-email"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-email-7"
+				class="share-email sd-button share-icon no-text"
+				href="mailto:?subject=%5BShared%20Post%5D%20Demystifying%20TCG%20Terminology%20-%20a%20complete%20guide&#038;body=https%3A%2F%2Fblog.vaultx.com%2F2025%2F06%2F06%2Ftcg-terminology%2F&#038;share=email"
+				target="_blank"
+				aria-labelledby="sharing-email-7"
+				data-email-share-error-title="Do you have email set up?" data-email-share-error-text="If you&#039;re having problems sharing via email, you might not have email set up for your browser. You may need to create a new email yourself." data-email-share-nonce="c64d6d7a23" data-email-share-track-url="https://blog.vaultx.com/2025/06/06/tcg-terminology/?share=email">
+				<span id="sharing-email-7" hidden>Email a link to a friend (Opens in new window)</span>
+				<span>Email</span>
+			</a></li><li class="share-end"></li></ul></div></div></div><div class='sharedaddy sd-block sd-like jetpack-likes-widget-wrapper jetpack-likes-widget-unloaded' id='like-post-wrapper-245268967-7-6b34a6f18dac8' data-src='https://widgets.wp.com/likes/?ver=16.6-a.3#blog_id=245268967&amp;post_id=7&amp;origin=blog.vaultx.com&amp;obj_id=245268967-7-6b34a6f18dac8' data-name='like-post-frame-245268967-7-6b34a6f18dac8' data-title='Like or Reblog'><h3 class="sd-title">Like this:</h3><div class='likes-widget-placeholder post-likes-widget-placeholder' style='height: 55px;'><span class='button'><span>Like</span></span> <span class="loading"><svg class="jetpack-spinner" width="18" height="18" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="46" fill="none" stroke="#ddd" stroke-width="8"/><path d="M 50 4 A 46 46 0 0 1 96 50" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" dur="1.4s" from="0 50 50" to="360 50 50" repeatCount="indefinite"/></path></svg><span class="screen-reader-text">Loading…</span></span></div><span class='sd-text-color'></span><a class='sd-link-color'></a></div>
+<div id='jp-relatedposts' class='jp-relatedposts' >
+	<h3 class="jp-relatedposts-headline"><em>Related</em></h3>
+</div>	</div><!-- .entry-content -->
+</article><!-- #post-7 -->
+
+</main><!-- #main -->
+
+
+    
+	<footer class="site-footer style-2">
+	<div class="top">
+        <div class="container">
+            <div class="col col-1">
+                <div id="block-7" class="widget widget_block">
+<a href="/" target="_self" class="footer-logo"><img decoding="async" src="https://blog.vaultx.com/wp-content/themes/vaultxnewswptheme/resources/svg/Footer-logo.svg" alt="Vault X - Protect Your World" /></a>
+
+</div>            </div>
+        </div>
+    </div>
+    <div class="bottom">
+        <div class="container">
+            <div class="col col-l">
+                <div id="block-8" class="widget widget_block">
+<span>&copy; Copyright 2026. All rights reserved. Vault X Ltd.</span>
+<span>Company No. 10727815</span>
+<span>VAT No. GB299725045</span>
+
+</div>            </div>
+            <div class="col col-r">
+                <div id="block-9" class="widget widget_block"><span>Follow us</span>
+<div class="social-icons">
+	<a href="https://www.facebook.com/vaultxhq" target="_blank" class="facebook">
+		<img decoding="async" src="https://blog.vaultx.com/wp-content/themes/foundationsnd/resources/svg/facebook-circle-light-icon.svg" alt="Find us on Facebook" />
+	</a>
+	<a href="https://www.instagram.com/vaultxhq" target="_blank" class="instagram">
+		<img decoding="async" src="https://blog.vaultx.com/wp-content/themes/foundationsnd/resources/svg/instagram-circle-light-icon.svg" alt="Follow us on Instagram" />
+	</a>
+	<a href="https://x.com/vaultxhq" target="_blank" class="x">
+		<img decoding="async" src="https://blog.vaultx.com/wp-content/themes/vaultxnewswptheme/resources/svg/x-circle-light-icon.svg" alt="Follow us on X" />
+	</a>
+	<a href="https://www.tiktok.com/@vaultxhq" target="_blank" class="tiktok">
+		<img decoding="async" src="https://blog.vaultx.com/wp-content/themes/foundationsnd/resources/svg/tiktok-circle-light-icon.svg" alt="Follow us on TikTok" />
+	</a>
+</div>
+
+</div>            </div>
+        </div>
+    </div>
+</footer><!-- #colophon -->
+</div><!-- #page -->
+
+
+<!-- wpcom_wp_footer -->
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/vaultxnewswptheme/*","/wp-content/themes/foundationsnd/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<meta id="bilmur" property="bilmur:data" content="" data-customproperties="{&quot;woo_active&quot;:&quot;0&quot;,&quot;logged_in&quot;:&quot;0&quot;,&quot;wptheme&quot;:&quot;vaultxnewswptheme&quot;,&quot;wptheme_is_block&quot;:&quot;0&quot;}" data-provider="wordpress.com" data-service="atomic"  data-site-tz="Europe/London"  >
+<script defer src="https://s0.wp.com/wp-content/js/bilmur.min.js?m=202653"></script>
+
+	<script type="text/javascript">
+		window.WPCOM_sharing_counts = {"https://blog.vaultx.com/2025/06/06/tcg-terminology/":7};
+	</script>
+				<script type='text/javascript'  src='https://blog.vaultx.com/_static/??wp-content/themes/foundationsnd/public/js/main.js,wp-content/themes/vaultxnewswptheme/public/js/main.js?m=1779461992-627dfa06752e7d837bdc'></script>
+<script async data-wp-strategy="async" fetchpriority="low" id="comment-reply-js" src="https://blog.vaultx.com/wp-includes/js/comment-reply.min.js?ver=7.2"></script>
+<script type='text/javascript'  src='https://blog.vaultx.com/wp-content/plugins/jetpack/_inc/build/likes/queuehandler.min.js?m=1793644782'></script>
+<script id="jetpack-stats-js-before">
+_stq = window._stq || [];
+_stq.push([ "view", {"v":"ext","blog":"245268967","post":"7","tz":"0","srv":"blog.vaultx.com","hp":"atomic","ac":"2","amp":"0","j":"1:16.6-a.3"} ]);
+_stq.push([ "clickTrackerInit", "245268967", "7" ]);
+//# sourceURL=jetpack-stats-js-before
+</script>
+<script data-wp-strategy="defer" defer fetchpriority="low" id="jetpack-stats-js" src="https://stats.wp.com/e-202653.js"></script>
+<script id="sharing-js-js-extra">
+var sharing_js_options = {"lang":"en","counts":"1","is_stats_active":"1"};
+//# sourceURL=sharing-js-js-extra
+</script>
+<script id="sharing-js-js" src="https://blog.vaultx.com/wp-content/plugins/jetpack/_inc/build/sharedaddy/sharing.min.js?ver=16.6-a.3"></script>
+<script id="sharing-js-js-after">
+window.WPCOM_sharing_popups = window.WPCOM_sharing_popups || {};
+window.WPCOM_sharing_popups[ "twitter" ] = "menubar=1,resizable=1,width=600,height=350";
+window.WPCOM_sharing_popups = window.WPCOM_sharing_popups || {};
+window.WPCOM_sharing_popups[ "facebook" ] = "menubar=1,resizable=1,width=600,height=400";
+window.WPCOM_sharing_popups = window.WPCOM_sharing_popups || {};
+window.WPCOM_sharing_popups[ "threads" ] = "menubar=1,resizable=1,width=600,height=400";
+window.WPCOM_sharing_popups = window.WPCOM_sharing_popups || {};
+window.WPCOM_sharing_popups[ "bluesky" ] = "menubar=1,resizable=1,width=600,height=400";
+//# sourceURL=sharing-js-js-after
+</script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://blog.vaultx.com/wp-includes/js/wp-emoji-release.min.js?ver=7.2"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const o=JSON.parse(t.text),s=(window._wpemojiSettings=o,"wpEmojiSettingsSupports"),i=["flag","emoji"];function c(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function p(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function f(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\udec8")}}function l(e,t,n,r){let a;if(!(a=("undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0})))throw new Error("Unable to obtain a 2D context for the emoji support tests.");a.textBaseline="top",a.font="600 32px Arial";const o={};return e.forEach(e=>{o[e]=t(a,e,n,r)}),o}function g(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}o.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{var e=function(){try{var e=sessionStorage.getItem(s);if(null===e)return null;var t=JSON.parse(e);if("object"==typeof t&&"number"==typeof t.timestamp&&(new Date).valueOf()<t.timestamp+604800&&"object"==typeof t.supportTests)return t.supportTests}catch(e){}return null}();if(e)t(e);else{if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&"function"==typeof URL.createObjectURL&&"undefined"!=typeof Blob)try{var n="postMessage("+l.toString()+"("+[JSON.stringify(i),u.toString(),p.toString(),f.toString()].join(",")+"));",r=new Blob([n],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{c(e.data),a.terminate(),t(e.data)})}catch(e){}e=l(i,u,p,f);c(e),t(e)}}).then(e=>{for(const a in e){var t=a,n=e[t];o.supports[t]=n,o.supports.everything=o.supports.everything&&n,"flag"!==t&&(o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&n)}var r;o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&!o.supports.flag,o.supports.everything||((r=o.source||{}).concatemoji?g(r.concatemoji):r.wpemoji&&r.twemoji&&(g(r.twemoji),g(r.wpemoji)))});
+//# sourceURL=https://blog.vaultx.com/wp-includes/js/wp-emoji-loader.min.js
+</script>
+	<iframe src='https://widgets.wp.com/likes/master.html?ver=20261230#ver=20261230' scrolling='no' id='likes-master' name='likes-master' style='display:none;'></iframe>
+	<div id='likes-other-gravatars' role="dialog" aria-hidden="true" tabindex="-1"><div class="likes-text"><span>%d</span></div><ul class="wpl-avatars sd-like-gravatars"></ul></div>
+	
+</body>
+</html>
