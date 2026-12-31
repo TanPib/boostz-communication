@@ -133,10 +133,16 @@ Ce dépôt est public exprès : Metricool, qui programme les publications, récu
 | `videos/2027-01-02-story-analyse-op18-shamrock.mp4` | sam. 02/01/2027, 18 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, Mixkit n° 746 |
 | `videos/2027-01-04-histoire-tortue.mp4` | lun. 04/01/2027, 18 h — Instagram, TikTok, Facebook | Reel 9:16, 1080 × 1920, 26,4 s, Mixkit n° 27 intégrée, Instagram : Seasons |
 | `videos/2027-01-04-story-histoire-tortue.mp4` | lun. 04/01/2027, 18 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
-| `videos/2027-01-09-combattant-dragonball.mp4` | sam. 09/01/2027, 13 h — Instagram, TikTok, Facebook | Reel 9:16, 1080 × 1920, Instagram : Peaceful Piano |
-| `videos/2027-01-09-story-combattant-dragonball.mp4` | sam. 09/01/2027, 13 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
+| `images/2027-01-06-mythe-premier-dragonball/` | mer. 06/01/2027, 10 h — Instagram, TikTok, Facebook | carrousel 4:5, 7 JPEG, carrousel photo TikTok sans musique |
+| `videos/2027-01-06-story-mythe-premier-dragonball.mp4` | mer. 06/01/2027, 10 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, Mixkit n° 150 |
+| `videos/2027-01-06-combattant-faction-wow.mp4` | mer. 06/01/2027, 18 h — Instagram, TikTok, Facebook | Reel 9:16, 1080 × 1920, 20,7 s, Mixkit n° 149 intégrée, Instagram : Lazy River |
+| `videos/2027-01-06-story-combattant-faction-wow.mp4` | mer. 06/01/2027, 18 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
 | `images/2027-01-07-details-caches/` | jeu. 07/01/2027, 10 h — Instagram, TikTok, Facebook | carrousel 4:5, 5 JPEG |
 | `videos/2027-01-07-story-details-caches.mp4` | jeu. 07/01/2027, 10 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique originale |
+| `videos/2027-01-07-fonction-alerte.mp4` | jeu. 07/01/2027, 13 h — Instagram, TikTok, Facebook | Reel 9:16, 1080 × 1920, 23,2 s, Mixkit n° 135 intégrée, Instagram : Thanks |
+| `videos/2027-01-07-story-fonction-alerte.mp4` | jeu. 07/01/2027, 13 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
+| `videos/2027-01-09-combattant-dragonball.mp4` | sam. 09/01/2027, 13 h — Instagram, TikTok, Facebook | Reel 9:16, 1080 × 1920, Instagram : Peaceful Piano |
+| `videos/2027-01-09-story-combattant-dragonball.mp4` | sam. 09/01/2027, 13 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
 | `videos/2027-01-10-lancement-j-4.mp4` | dim. 10/01/2027, 10 h — Instagram, TikTok, Facebook | Reel 9:16, 1080 × 1920, 14,3 s, musique originale |
 | `videos/2027-01-10-story-lancement-j-4.mp4` | dim. 10/01/2027, 10 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
 | `images/2027-01-12-raretes-one-piece/` | mar. 12/01/2027, 10 h — Instagram, TikTok, Facebook | carrousel 4:5, 10 JPEG, diaporama TikTok |
