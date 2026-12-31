@@ -131,6 +131,8 @@ Ce dépôt est public exprès : Metricool, qui programme les publications, récu
 | `videos/2027-01-02-story-analyse-op18-shamrock.mp4` | sam. 02/01/2027, 18 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, Mixkit n° 746 |
 | `videos/2027-01-04-histoire-tortue.mp4` | lun. 04/01/2027, 18 h — Instagram, TikTok, Facebook | Reel 9:16, 1080 × 1920, 26,4 s, Mixkit n° 27 intégrée, Instagram : Seasons |
 | `videos/2027-01-04-story-histoire-tortue.mp4` | lun. 04/01/2027, 18 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
+| `videos/2027-01-09-combattant-dragonball.mp4` | sam. 09/01/2027, 13 h — Instagram, TikTok, Facebook | Reel 9:16, 1080 × 1920, Instagram : Peaceful Piano |
+| `videos/2027-01-09-story-combattant-dragonball.mp4` | sam. 09/01/2027, 13 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
 | `images/2027-01-07-details-caches/` | jeu. 07/01/2027, 10 h — Instagram, TikTok, Facebook | carrousel 4:5, 5 JPEG |
 | `videos/2027-01-07-story-details-caches.mp4` | jeu. 07/01/2027, 10 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique originale |
 | `videos/2027-01-10-lancement-j-4.mp4` | dim. 10/01/2027, 10 h — Instagram, TikTok, Facebook | Reel 9:16, 1080 × 1920, 14,3 s, musique originale |
