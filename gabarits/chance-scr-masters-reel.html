@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ 1 chance sur 144 Dragon Ball Masters</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// 1 chance sur N (dim. 03/01/2027, 18 h), Dragon Ball Super Card Game Masters:
+// a Secret Rare (SCR) in a booster of Ultimate Squad (BT17, UW08, June 2022).
+// Copied from chance-one-piece-reel.html (the layout TanPib validated on 22/12/2026).
+//
+// Why Ultimate Squad and not the latest Masters set: searched on 31/12/2026,
+// Bandai publishes no pull rate, and no box-opening tally with a sample size
+// exists for Chromatic Ascension (BT32, 27/11/2026) nor for any Zenkai or
+// Ultra Bout set (retailer listings only give the number of SCR card types,
+// « Secret Rare x3 »). The last documented rate is Bleeding Cool's « Pull Rate
+// Quest » on Ultimate Squad (2022): about 2 SCR per case of 12 displays of 24
+// boosters, consistent with the earlier Unison Warrior sets; its own 5 boxes
+// gave 1 SCR. 2 in 288 boosters = 1 in 144. The Reel says all this on screen.
+// Control (31/12/2026): Bleeding Cool writes « it is expected that there are two
+// SCRs spread out in a booster case of twelve booster boxes » (Theo Dwyer,
+// 17/06/2022): an expectation its 5 boxes cannot confirm, and Card Gamer gives
+// « roughly 1 in 4 booster boxes » without a source. So the screen calls it an
+// estimate (« selon une estimation de 2022 »), never a measured rate.
+// Not pulling one in 144 boosters: (1 - 1/144)^144 = 36.7 %.
+//
+// Prices: TCGplayer market prices, English editions, in dollars, as recorded by
+// BoostZ on 31/12/2026 (CatalogCard.marketPriceUsd, SealedProduct 265312), converted
+// at the latest ECB rate (30/12/2026, 0.94366) with eurDu, to the cent:
+// display (24 boosters) 91.74 $; SCR BT17-149 Serment de Z (product 268994) 72.76 $,
+// BT17-148 Piccolo et Son Gohan, Nouvelle Force (273940) 25.76 $, BT17-147
+// Promesse de l'Envahisseur (271427) 18.37 $.
+// Render: node rendu.mjs chance-scr-masters-reel.html video
+window.PUB = '2027-01-03';
+const DBC = GAMES.dragonball[1];
+const DAY = '2026-12-31';
+const BOX_USD = 91.74, BOXES = 6, STAKE_USD = Math.round(BOX_USD * BOXES * 100) / 100;
+const SCRS = [['BT17-149', 'Serment de Z', 72.76], ['BT17-148', 'Piccolo et Son Gohan, Nouvelle Force', 25.76], ['BT17-147', 'Promesse de l’Envahisseur', 18.37]];
+const ALL_USD = Math.round(SCRS.reduce((s, c) => s + c[2], 0) * 100) / 100;
+const STAKE_EUR = eurDu(STAKE_USD, DAY), ALL_EUR = eurDu(ALL_USD, DAY);
+const TIMES = (STAKE_EUR / ALL_EUR).toFixed(1).replace('.', ',');
+const dmy = (d) => d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4);
+const rateFr = (d) => String(tauxDu(d)[1]).replace('.', ',');
+// Card images: Bandai's official visuals via TCGplayer (English editions, faintly
+// marked « SAMPLE » by Bandai, credited so on screen). BT17-149 and BT17-147 are
+// landscape EXTRA cards: TCGplayer stores them turned a quarter (716 x 1000), so
+// the -paysage copies are the same files turned back (1000 x 716). BT17-148 only
+// exists at 260 x 364 there: it is never shown larger than 260 px.
+const IMG = { 'BT17-149': 'assets/chance-us-bt17-149-tcgp-paysage.jpg', 'BT17-148': 'assets/chance-us-bt17-148-tcgp.jpg', 'BT17-147': 'assets/chance-us-bt17-147-tcgp-paysage.jpg' };
+const LAND = 716 / 1000;
+const BOX_IMG = 'assets/chance-us-display-tcgp.jpg';
+const N = 144, MISS = (100 * Math.pow(1 - 1 / N, N)).toFixed(1).replace('.', ',');
+
+// The timeline (seconds).
+const S2 = 6.6, S3 = 13.4, S4 = 18.0, END = 25.0;
+const TOTAL = END + 3.4;
+const LIT = 4 * 24 + 2 * 6 + 3;   // the one booster that lights up (display 5, row 3, column 4)
+
+const center = (top, size, html, at, out, kind = 'rise', extra = '') => `<div class="abs h" ${A(at, out, 0, kind)} style="left:50px;right:50px;top:${top}px;text-align:center;font-size:${size}px;${extra}">${html}</div>`;
+const mutl = (top, size, html, at, out, extra = '') => `<div class="abs mut" ${A(at, out, 0, 'rise')} style="left:60px;right:60px;top:${top}px;text-align:center;font-weight:600;font-size:${size}px;line-height:1.3;${extra}">${html}</div>`;
+const fine = (top, html, at, out, extra = '') => `<div class="abs" ${A(at, out, 0, 'fade')} style="left:70px;right:70px;top:${top}px;text-align:center;font-family:Exo;font-size:25px;line-height:1.45;color:rgba(255,255,255,.6);${extra}">${html}</div>`;
+
+// The 144 boosters: 6 displays (3 x 2) of 24 boosters (6 x 4 each), drawn flat.
+const PW = 40, PH = 64, PG = 4, DW = 6 * PW + 5 * PG + 16, DH = 4 * PH + 3 * PG + 16, DGX = 24, DGY = 26;
+const GX = (1080 - (3 * DW + 2 * DGX)) / 2, GY = 660;
+const packAt = (i) => { const d = Math.floor(i / 24), k = i % 24; return [GX + (d % 3) * (DW + DGX) + 8 + (k % 6) * (PW + PG), GY + Math.floor(d / 3) * (DH + DGY) + 8 + Math.floor(k / 6) * (PH + PG)]; };
+const displays = Array.from({ length: BOXES }, (_, d) => {
+  const x = GX + (d % 3) * (DW + DGX), y = GY + Math.floor(d / 3) * (DH + DGY);
+  const packs = Array.from({ length: 24 }, (_, k) => { const i = d * 24 + k;
+    return `<div class="pk" data-i="${i}" style="position:absolute;left:${8 + (k % 6) * (PW + PG)}px;top:${8 + Math.floor(k / 6) * (PH + PG)}px;width:${PW - 4}px;height:${PH - 4}px;border-radius:6px;border:2px solid rgba(245,242,251,.55);background:#2A2140;overflow:hidden"><div style="height:14px;background:${DBC}"></div></div>`; }).join('');
+  return `<div class="abs" ${A(S2 + .7 + d * .22, S3 - .3, 0, 'stick')} style="left:${x}px;top:${y}px;width:${DW}px;height:${DH}px;background:#1D1730;border:4px solid ${INK};border-radius:12px;box-shadow:7px 7px 0 ${SHADOW};z-index:3">${packs}</div>`;
+}).join('');
+const [litX, litY] = packAt(LIT);
+
+reel(`<div class="abs" ${A(0, END - .3, 0, 'fade')} style="left:0;top:0;width:1080px;height:1920px">${ghosts([[930, 330, 70, 6]])}</div>
+  ${reelPath('M-20 1850 C160 1810 300 1900 520 1860 S860 1800 1100 1840')}
+  <div class="abs" ${A(.2, END - .3, 0, 'rise')} style="left:70px;top:150px;display:flex;align-items:center;gap:22px;z-index:6">${emblemDisc('dragonball', 84)}<div><div class="lab" style="font-size:26px;letter-spacing:6px;color:${DBC}">DRAGON BALL MASTERS</div><div class="lab" style="font-size:24px;letter-spacing:5px;color:${VSOFT};margin-top:6px">BT17 · ULTIMATE SQUAD (2022)</div></div></div>
+
+  ${center(300, 118, `1 chance<br><span style="color:${DBC}">sur 144.</span>`, .4, S2 - .3)}
+  ${mutl(578, 38, 'de tirer une rare secrète (SCR),<br>selon une estimation de 2022.', 1.6, S2 - .3)}
+  ${card(IMG['BT17-149'], 120, 718, 840, -2, 3, { h: Math.round(840 * LAND), attrs: A(1.2, S2 - .3, -2) })}
+  <div class="abs" ${A(2.0, S2 - .3, 0, 'rise')} style="left:0;top:1350px;width:1080px;text-align:center"><div class="lab" style="font-size:30px;letter-spacing:6px;color:${DBC}">SECRET RARE · BT17-149</div><div class="mut" style="font-weight:600;font-size:36px;margin-top:14px">Serment de Z, la plus chère des 3 du set.</div></div>
+  ${fine(1480, 'Bandai ne publie pas ses taux, et aucune estimation n’a été publiée pour<br>le dernier set, Chromatic Ascension (BT32, 27/11/2026)&nbsp;: la plus récente<br>trouvée porte sur Ultimate Squad.', 2.6, S2 - .3, 'font-size:24px')}
+  ${fine(1640, 'Édition anglaise («&nbsp;Oath of Z&nbsp;»).<br>Image&nbsp;: visuel officiel Bandai (marqué «&nbsp;SAMPLE&nbsp;»), via TCGplayer.', 2.6, S2 - .3, 'font-size:22px;color:rgba(255,255,255,.5)')}
+
+  ${center(300, 100, '144 boosters,', S2, S3 - .3)}
+  ${center(420, 64, `<span style="color:${DBC}">c’est 6 displays de 24.</span>`, S2 + .35, S3 - .3)}
+  ${displays}
+  <div id="lit" class="abs" style="left:${litX + 4 - 9}px;top:${litY + 4 - 9}px;width:${PW + 18}px;height:${PH + 18}px;background:${DBC};border:5px solid ${INK};border-radius:9px;box-shadow:0 0 0 4px ${DBC},0 0 44px ${DBC};z-index:5;opacity:0"></div>
+  ${mutl(1340, 42, `En moyenne, <span style="color:${DBC}">un seul booster</span><br>sur les 144 en contient une.`, S2 + 4.0, S3 - .3, 'color:#fff')}
+
+  ${center(500, 92, 'Et même après<br>144 boosters…', S3, S4 - .3)}
+  ${st(140, 810, 800, 310, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:${DARK}"><div class="h" style="font-size:156px;line-height:1">37 %</div><div class="ui" style="font-size:40px;margin-top:10px">de chances de repartir sans.</div></div>`, { fill: DBC, r: -2, z: 4, attrs: A(S3 + .8, S4 - .3, -2) })}
+  ${mutl(1210, 40, 'Plus d’une fois sur trois.', S3 + 1.5, S4 - .3)}
+  ${fine(1295, `(1 − 1/144)<sup style="font-size:17px">144</sup> = ${MISS} %`, S3 + 1.9, S4 - .3)}
+
+  ${fine(1560, 'Taux estimé par Bleeding Cool («&nbsp;Pull Rate Quest&nbsp;», Ultimate Squad, 2022)&nbsp;:<br>environ 2 rares secrètes par carton de 12 displays de 24 boosters (1 sur 144)&nbsp;;<br>son propre échantillon, 5 displays, n’en a donné qu’une. Bandai ne publie pas ses taux.', S2 + .3, S4 - .3, 'font-size:23px;color:rgba(255,255,255,.5)')}
+
+  ${center(300, 96, `Et en <span style="color:${DBC}">euros&nbsp;?</span>`, S4, END - .3)}
+  <div class="abs" ${A(S4 + .4, END - .3, -2)} style="left:90px;top:480px;width:380px;height:380px;background:#fff;border:8px solid ${INK};border-radius:28px;box-shadow:16px 16px 0 ${SHADOW};overflow:hidden;z-index:3;display:flex;align-items:center;justify-content:center"><img src="${BOX_IMG}" style="width:90%;height:90%;object-fit:contain;display:block"></div>
+  ${disc(375, 430, 140, DBC, `<div class="h" style="font-size:54px;color:${DARK}">×6</div>`, 8, A(S4 + .8, END - .3, 8))}
+  <div class="abs" ${A(S4 + .7, END - .3, 0, 'rise')} style="left:520px;top:520px;width:500px;text-align:center">
+    <div class="lab" style="font-size:26px;letter-spacing:6px;color:${VSOFT}">LA MISE</div>
+    <div class="h" style="font-size:88px;margin-top:8px;white-space:nowrap">${eur(STAKE_EUR)}</div>
+    <div class="ui" style="font-size:30px;margin-top:6px;color:rgba(255,255,255,.8)">6 displays,<br>144 boosters</div></div>
+  ${card(IMG['BT17-148'], 425, 925, 230, 0, 3, { h: 322, attrs: A(S4 + 1.2, END - .3, 0) })}
+  ${card(IMG['BT17-149'], 85, 975, 320, -4, 2, { h: Math.round(320 * LAND), attrs: A(S4 + 1.0, END - .3, -4) })}
+  ${card(IMG['BT17-147'], 675, 975, 320, 4, 2, { h: Math.round(320 * LAND), attrs: A(S4 + 1.4, END - .3, 4) })}
+  <div class="abs" ${A(S4 + 1.6, END - .3, 0, 'rise')} style="left:0;top:1280px;width:1080px;text-align:center">
+    <div class="lab" style="font-size:26px;letter-spacing:6px;color:${DBC}">LES 3 RARES SECRÈTES, ACHETÉES SEULES</div>
+    <div class="h" style="font-size:88px;margin-top:6px;white-space:nowrap;color:${DBC}">${eur(ALL_EUR)}</div></div>
+  ${st(170, 1450, 740, 120, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;text-align:center;font-size:54px;color:${DARK}">${TIMES} fois moins que la mise.</div>`, { fill: DBC, r: -1.5, z: 4, attrs: A(S4 + 2.4, END - .3, -1.5) })}
+  ${fine(1612, `Prix de marché TCGplayer, éditions anglaises, relevés BoostZ du ${dmy(DAY)}&nbsp;: display<br>${usd(BOX_USD)} (× 6 = ${usd(STAKE_USD)}) ; Serment de Z ${usd(SCRS[0][2])}, Piccolo et Son Gohan ${usd(SCRS[1][2])},<br>Promesse de l’Envahisseur ${usd(SCRS[2][2])} (${usd(ALL_USD)}), convertis au taux BCE du ${dmy(tauxDu(DAY)[0])}<br>(${rateFr(DAY)} € pour 1 $). Images&nbsp;: TCGplayer, visuels Bandai marqués «&nbsp;SAMPLE&nbsp;».`, S4 + 2.0, END - .3, 'font-size:22px;color:rgba(255,255,255,.55)')}
+
+  ${center(470, 88, `Avant d’ouvrir,<br><span style="color:${DBC}">regarde sa cote.</span>`, END, null)}
+  <div ${A(END + .5, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, TOTAL);
+
+// The displays dim, and the one booster that holds the card lights up.
+const pks = [...document.querySelectorAll('.pk')];
+const base = window.render;
+window.render = (t) => {
+  base(t);
+  const dim = clamp((t - (S2 + 3.4)) / .6), lit = clamp((t - (S2 + 3.6)) / .4) * (1 - clamp((t - (S3 - .3)) / .35));
+  pks.forEach((p, i) => { p.style.opacity = i === LIT ? 1 : (1 - .78 * dim).toFixed(3); });
+  const el = document.getElementById('lit');
+  el.style.opacity = lit.toFixed(3);
+  el.style.transform = `scale(${(1 + .08 * Math.sin(t * 5) * lit).toFixed(4)})`;
+};
+window.render(0);
+</script></body></html>

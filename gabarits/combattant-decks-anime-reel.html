@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ choisis ton duelliste</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Choisis ton combattant", Yu-Gi-Oh! edition (mon. 04/10/2027, 18:00, slug combattant-decks-anime): « Choisis ton
+// duelliste : le deck de Yugi, de Kaiba, de Joey ou de Jaden ? ». Copied from combattant-transformations-reel.html
+// (23/09/2027: four fighters on one row, the preview, the P1 cursor, a beat on the four, the question, the end).
+// The four decks are the anime duellists' own Decks de Démarrage, in their French printing (Yugipedia, set pages
+// and French set lists, donnees/pages/cda-yp-sd*.json and cda-yp-ysdj*.json, read on 31/12/2026):
+//   Deck de Démarrage : Yugi (DDY-F) and : Kaiba (DDK-F), out in France on 26/03/2003, 46 cards each in the
+//   European printing; : Joey (DDJ-F), May 2004, 50 cards, « cards used by Joey Wheeler in the anime »;
+//   : Jaden Yuki (YSDJ-FR), 25/07/2007, 41 cards, « popular cards from the Yu-Gi-Oh! GX series ».
+// One card per deck, as printed on the French scans (Yugipedia files, 680-687 x 991-1006):
+//   Magicien Sombre DDY-F005 (Ultra Rare, the deck's cover card), Dragon Blanc aux Yeux Bleus DDK-F001 (Ultra
+//   Rare, its cover card), Magicien du Temps DDJ-F015 (Commune, 1re Édition), Bubbleman, Héros Élémentaire
+//   YSDJ-FR017 (Super Rare, 1re Édition). Joey's deck is not shown by its cover card, the Dragon Noir aux Yeux
+//   Rouges, the subject of the 18/09 Reel (two weeks earlier); nor Jaden's by Necroshade, its cover card, which
+//   is not one of Jaden's anime cards: Bubbleman is. ATK, DEF and effects read on the scans (paraphrased).
+// Six weeks: the Magicien Sombre was last in the 18/08 mythe (seven weeks earlier), the Dragon Blanc on 29/04,
+// none of the four cards elsewhere from 23/08 to 15/11 (grep of PLANNING.md and the captions, 31/12/2026).
+// No price: the type shows no cote. Music: Mixkit n° 766 from 45 s (see MUSIQUES.md and the captions JSON).
+window.PUB = '2027-10-04';
+const C = GAMES.yugioh[1];
+// [image, duellist, the card, line 1, line 2]
+const FIGHTERS = [
+  ['cda-magicien-sombre-ddy-fr.jpg', 'Yugi', 'Magicien Sombre<br>DDY-F005, Ultra Rare', 'Le deck de la magie.<br>Son as&nbsp;: le Magicien Sombre.', '2&nbsp;500 ATK. Deck de Démarrage&nbsp;: Yugi, sorti en France le 26/03/2003.'],
+  ['cda-dragon-blanc-ddk-fr.png', 'Kaiba', 'Dragon Blanc aux Yeux Bleus<br>DDK-F001, Ultra Rare', 'Le deck de la force brute.<br>Son as&nbsp;: le Dragon Blanc.', '3&nbsp;000 ATK, le plus fort des quatre. Sorti le même jour que celui de Yugi.'],
+  ['cda-magicien-temps-ddj-fr.jpg', 'Joey', 'Magicien du Temps<br>DDJ-F015, Commune', 'Le deck de la chance.<br>Pile ou face&nbsp;?', 'Gagné&nbsp;: les monstres adverses sont détruits. Perdu&nbsp;: les tiens. Sorti en mai&nbsp;2004.'],
+  ['cda-bubbleman-ysdj-fr.jpg', 'Jaden', 'Bubbleman, Héros Élémentaire<br>YSDJ-FR017, Super Rare', 'Le deck des HÉROS.<br>Il arrive seul, il pioche 2.', 'Seul en main, il s’invoque tout seul. Deck de Démarrage&nbsp;: Jaden Yuki, 25/07/2007.'],
+];
+const S0 = 1.4, D = 3.6, ALL = S0 + FIGHTERS.length * D + .1, ASK = ALL + 4.2, OUT = ASK + 3.4;
+const RATIO = 1000 / 685;
+// The roster: one row of four under the preview; it leaves with the beat on the four, before the end text.
+const RW = 200, RH = Math.round(RW * RATIO), RG = (940 - 4 * RW) / 3, RY = 1070;
+const RX = (i) => 70 + i * (RW + RG);
+const pcard = (img, x, y, w, r, z, attrs) => card(`assets/${img}`, x, y, w, r, z, { h: Math.round(w * RATIO), attrs });
+
+// The preview: the hovered artist's card in large, the name, the card, two facts.
+const preview = ([img, name, cardl, l1, l2], k) => {
+  // Each preview leaves .4 s before the next one comes in (its leave takes .35 s).
+  const s = S0 + k * D, o = s + D - .4;
+  return `${pcard(img, 70, 400, 380, -3, 3, A(s, o, -3))}
+  <div class="abs" style="left:500px;top:400px;width:540px" ${A(s + .12, o, 0, 'rise')}>
+    <div class="h" style="font-size:72px;line-height:1.02">${name}</div>
+    <div class="ui" style="font-size:26px;margin-top:16px;color:${C}">${cardl}</div></div>
+  <div class="abs ui" style="left:500px;top:640px;width:540px;font-size:32px;line-height:1.25" ${A(s + .35, o, 0, 'rise')}>${l1}</div>
+  <div class="abs ui" style="left:500px;top:780px;width:540px;font-size:28px;line-height:1.3;color:rgba(245,242,251,.8)" ${A(s + .55, o, 0, 'rise')}>${l2}</div>`;
+};
+const roster = FIGHTERS.map(([img, name], i) => `${pcard(img, RX(i), RY, RW, 0, 2, A(.5 + i * .08, ALL - .1, 0))}
+  <div class="abs ui" style="left:${RX(i) - 30}px;top:${RY + RH + 24}px;width:${RW + 60}px;text-align:center;font-size:26px;line-height:1.15" ${A(.6 + i * .08, ALL - .1, 0, 'rise')}>${name}</div>`).join('');
+const cursor = FIGHTERS.map((_, k) => `<div class="abs" style="left:${RX(k) - 16}px;top:${RY - 16}px;width:${RW + 32}px;height:${RH + 32}px;border:9px solid ${C};border-radius:24px;z-index:1" ${A(S0 + k * D, S0 + (k + 1) * D - .05, 0, 'fade')}>
+  <div class="ui" style="position:absolute;left:-18px;top:-34px;background:${VIOLET};color:#fff;border:5px solid ${INK};border-radius:16px;padding:2px 14px;font-size:28px;box-shadow:6px 6px 0 ${SHADOW}">P1</div></div>`).join('');
+// The four together: the first sets, 1999 and 2000 in French.
+const TW = 230, TX = (i) => 60 + i * (TW + 13);
+const quatre = `${FIGHTERS.map(([img], i) => pcard(img, TX(i), 440, TW, [-4, -1, 2, 5][i], 3 + i, A(ALL + i * .15, OUT, [-4, -1, 2, 5][i]))).join('')}
+  <div class="abs lab" style="left:0;top:850px;width:1080px;text-align:center;font-size:28px;letter-spacing:7px;color:${C}" ${A(ALL + .6, ASK - .1, 0, 'rise')}>QUATRE DECKS DE DÉMARRAGE</div>
+  <div class="abs h" style="left:60px;right:60px;top:900px;text-align:center;font-size:58px;line-height:1.14" ${A(ALL + .8, ASK - .1, 0, 'rise')}>Un deck à l’image<br><span style="color:${C}">de chaque duelliste.</span></div>`;
+
+// The ghost outlines sit in the empty band under the roster, and are gone before the end text.
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, OUT - .3, 0, 'fade')}>${ghosts([[120, 1560, 60, -8], [900, 1550, 60, 7]])}</div>
+  ${reelPath('M-20 1840 C160 1790 300 1890 520 1850 S860 1780 1100 1820')}
+  ${head('CHOISIS TON COMBATTANT', 'yugioh', 'Les decks des duellistes')}
+  <div class="abs h" style="left:70px;top:190px;width:940px;font-size:84px" ${A(.2, OUT, 0, 'rise')}>Ton duelliste,<br><span style="color:${C}">c’est lequel&nbsp;?</span></div>
+  ${FIGHTERS.map(preview).join('')}
+  ${roster}${cursor}${quatre}
+  ${st(120, 920, 840, 200, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:80px;color:${DARK}">Tu prends lequel&nbsp;?</div>`, { fill: C, r: -2, z: 6, attrs: A(ASK, OUT, -2) })}
+  <div class="abs mut" style="left:0;top:1160px;width:1080px;text-align:center;font-weight:600;font-size:40px" ${A(ASK + .5, OUT, 0, 'rise')}>Yugi, Kaiba, Joey ou Jaden&nbsp;?</div>
+  <div class="abs" style="left:70px;right:70px;top:1660px;text-align:center;font-family:Exo;font-size:22px;line-height:1.35;color:rgba(255,255,255,.45)" ${A(.6, OUT, 0, 'fade')}>Cartes en version française des Decks de Démarrage Yugi et Kaiba (2003), Joey (2004) et Jaden Yuki (2007)&nbsp;: DDY-F005, DDK-F001, DDJ-F015, YSDJ-FR017. Source et images&nbsp;: Yugipedia, relevé le 31/12/2026. Yu-Gi-Oh!&nbsp;: ©&nbsp;Studio Dice / Shueisha, TV Tokyo, Konami.</div>
+  <div class="abs h" style="left:0;top:500px;width:1080px;text-align:center;font-size:88px" ${A(OUT + .2, null, 0, 'rise')}>Range ton deck préféré<br><span style="color:${C}">dans ta collection.</span></div>
+  <div ${A(OUT + .7, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, OUT + 3.6);
+</script></body></html>

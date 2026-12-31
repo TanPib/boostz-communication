@@ -679,6 +679,12 @@ const HOOKS = {
     ${card('assets/carte-op18-031-robin-manga-tcgp.jpg', 320, 660, 440, -3, 3, { h: 614, attrs: 'data-pop="1.06"' })}
     ${price(250, 1305, 580, '1 071,98 €', GAMES.onepiece[1], 3, 96)}
     <div class="abs mut" style="left:0;top:1505px;width:1080px;text-align:center;font-weight:600;font-size:36px">la Nico Robin manga seule, en anglais</div>`,
+  // 1 chance sur N, Dragon Ball Masters, Ultimate Squad BT17 (03/01/2027, 18:00, chance-scr-masters-reel.html):
+  // the Secret Rare Serment de Z (landscape EXTRA card, TCGplayer's 1000 px visual turned back) and the stake.
+  'chancescrmasters': `${kick('DRAGON BALL MASTERS · 1 CHANCE SUR N', GAMES.dragonball[1])}${big(350, '1 chance<br><span style="color:' + GAMES.dragonball[1] + '">sur 144.</span>', 120)}
+    ${card('assets/chance-us-bt17-149-tcgp-paysage.jpg', 150, 690, 780, -2, 3, { h: 558, attrs: 'data-pop="1.06"' })}
+    ${price(250, 1300, 580, '519,43 €', GAMES.dragonball[1], 3, 96)}
+    <div class="abs mut" style="left:0;top:1500px;width:1080px;text-align:center;font-weight:600;font-size:36px">de boosters pour une rare secrète, en moyenne</div>`,
   'pikachu': `${kick('POKÉMON · 1 CHANCE SUR N', GAMES.pokemon[1])}${big(360, '1 chance<br><span style="color:' + GAMES.pokemon[1] + '">sur 1 533.</span>', 124)}
     ${card('assets/carte-pikachu-ex-me025-276.png', 350, 650, 380, -3, 3, { h: 522, attrs: 'data-pop="1.06"' })}
     ${price(260, 1230, 560, eur(830.74), DONE, 3, 92)}`,
@@ -1225,6 +1231,24 @@ const HOOKS = {
     ${price(140, 1260, 800, 'De Luffy à Jinbe, dix pirates', GAMES.onepiece[1], -2, 50)}${mark}`,
   // Choisis ton combattant, les transformations (Dragon Ball Masters, 23/09/2027, 18:00, combattant-transformations-reel.html):
   // the Reel's four cards (TCGplayer scans of the English cards, no SAMPLE mark), as in combattant-illustrateurs.
+  // Choisis ton combattant, les decks des duellistes (Yu-Gi-Oh!, 04/10/2027, 18:00, combattant-decks-anime-reel.html):
+  // the Reel's four cards (Yugipedia scans of the French Decks de Démarrage), as in combattant-transformations.
+  'combattant-decks-anime': `${kick('CHOISIS TON COMBATTANT · YU-GI-OH!', GAMES.yugioh[1])}${big(350, 'Ton duelliste,<br><span style="color:' + GAMES.yugioh[1] + '">c’est lequel&nbsp;?</span>', 92)}
+    ${card('assets/cda-magicien-sombre-ddy-fr.jpg', 70, 730, 300, -10, 2, { h: 438, attrs: 'data-pop="1.06"' })}${card('assets/cda-bubbleman-ysdj-fr.jpg', 710, 730, 300, 10, 2, { h: 438, attrs: 'data-pop="1.06"' })}
+    ${card('assets/cda-magicien-temps-ddj-fr.jpg', 250, 700, 320, -4, 3, { h: 467, attrs: 'data-pop="1.07"' })}${card('assets/cda-dragon-blanc-ddk-fr.png', 510, 700, 320, 4, 4, { h: 467, attrs: 'data-pop="1.08"' })}
+    ${price(110, 1240, 860, 'Yugi, Kaiba, Joey ou Jaden&nbsp;?', GAMES.yugioh[1], -2, 50)}${mark}`,
+  // Zoom mystère n° 29 (Lorcana, 05/10/2027, 10:00, zoom-mystere-lorcana-octobre-reel.html): the Légende step of the
+  // Reel, same scan, zoom (4.0) and point (.86, .40), on a 500 px frame (inner 484 x 675); a dome and clouds only,
+  // no name, no cost, no text of the card.
+  'zoom-dumbo': `${kick('ZOOM MYSTÈRE · ÉPISODE 29', GAMES.lorcana[1])}${big(330, 'Tu la trouves<br><span style="color:' + GAMES.lorcana[1] + '">à quelle étape&nbsp;?</span>', 108)}
+    <div class="abs pop" style="left:290px;top:630px;width:500px;height:691px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-2deg);background:#000"><img src="assets/zml-dumbo-set9-228-fr.jpg" style="position:absolute;left:-1423px;top:-742px;width:1936px;height:2700px"></div>
+    ${price(250, 1270, 580, 'Étape 1 · Légende', '#F5C93B', 3, 60)}`,
+  // Le classeur à thème, page Les cartes dorées (08/10/2027, 18:00, classeur-or-reel.html): the Reel's own gold ground,
+  // no icon; the gold Pikachu-ex in front of the Lotus doré and Surnaliche le Seigneur d'Or.
+  'classeur-or': `<svg class="abs" width="1080" height="1920" style="left:0;top:0"><defs><linearGradient id="clorBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#32260C"/><stop offset=".55" stop-color="#131020"/><stop offset="1" stop-color="#2C210A"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#clorBg)"/></svg>
+    ${kick('LE CLASSEUR À THÈME', '#F2C94C')}${big(360, 'Page<br><span style="color:#F2C94C">Les cartes dorées</span>', 104)}<div class="abs mut pop" style="left:0;top:650px;width:1080px;text-align:center;font-weight:600;font-size:40px">Tout ce qui brille&nbsp;: 9 cartes, 4 jeux.</div>
+    ${card('assets/cor-mg-lotus-dore-dom-215-fr.png', 110, 850, 330, -9, 2, { h: 461, attrs: 'data-pop="1.06"' })}${card('assets/cor-yg-surnaliche-stax-fr.png', 640, 850, 330, 9, 2, { h: 481, attrs: 'data-pop="1.06"' })}
+    ${card('assets/cor-pk-pikachu-ex-sv08-247-fr.png', 360, 790, 360, -1, 3, { h: 495, attrs: 'data-pop="1.08"' })}${mark}`,
   'combattant-transformations': `${kick('CHOISIS TON COMBATTANT · DRAGON BALL', GAMES.dragonball[1])}${big(350, 'Ta transformation,<br><span style="color:' + GAMES.dragonball[1] + '">c’est laquelle&nbsp;?</span>', 92)}
     ${card('assets/hqd-bt28-143.jpg', 70, 730, 300, -10, 2, { h: 419, attrs: 'data-pop="1.06"' })}${card('assets/hqd-bt27-019spr.jpg', 710, 730, 300, 10, 2, { h: 419, attrs: 'data-pop="1.06"' })}
     ${card('assets/ctr-ss4-bt28-144.jpg', 250, 700, 320, -4, 3, { h: 447, attrs: 'data-pop="1.07"' })}${card('assets/ctr-ssb-vegeta-bt27-039spr.jpg', 510, 700, 320, 4, 4, { h: 447, attrs: 'data-pop="1.08"' })}

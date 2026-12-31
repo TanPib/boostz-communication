@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ zoom Eiichiro Oda</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Zoom sur un artiste", One Piece, fri. 08/10/2027 (10:00, slug artiste-oda): Eiichiro Oda, whose manga panels
+// are the background of the Manga Rare cards. Copied from artiste-toriyama.html (21/07/2027): a creator who did not
+// draw the cards themselves; six slides, the cards on the left, the facts on the right.
+// Facts:
+//  - Wikipedia (en), « Eiichiro Oda », through WebSearch on 31/12/2026 (Wikimedia refused the Page workflow, 429):
+//    born on 01/01/1975 in Kumamoto; two pirate one-shots called « Romance Dawn » in 1996 (Akamaru Jump, then
+//    Weekly Shōnen Jump); One Piece serialised in Weekly Shōnen Jump since July 1997 (issue 34).
+//  - Guinness World Records (news of June 2015, « One Piece is most printed comic series by one author ever ») and
+//    The Japan Times (15/06/2015): 320 866 000 copies printed worldwide at the end of December 2014, the record of
+//    the most copies published for the same comic book series by a single author.
+//  - The first set of the card game is « Romance Dawn » (OP-01, tcgcsv group 3188, « OP01: Romance Dawn »).
+//  - A Manga Rare: panels of the published manga in the background, speech bubbles included, and a colour
+//    character that is itself an excerpt of the original work (Gamepedia, « ワンピースカードのコミパラ一覧 », and
+//    torecamap.co.jp, as sourced in mythe-manga-rare.html, 11/06/2027).
+//  - Roger's bubble « WE'LL CALL IT "LAUGH TALE." », read on the card, chapter 967 (ComicBook.com, as in the
+//    détail caché of 24/01 and the mythe of 11/06/2027, four months earlier).
+// Prices: TCGplayer market prices of every One Piece product named « (Manga) », in all 24 sets that have one
+// (tcgcsv, category 68, donnees/pages/oda-tcgcsv-*-prices.json, read on 31/12/2026 at 06:40 UTC), converted at the
+// ECB rate of 30/12/2026, the last one (0,94366 €, donnees/change/usd-eur.json). The top five:
+//   Monkey.D.Luffy (061) (Manga), EB02-061, Anime 25th Collection: 4 308,31 $ -> 4 065,58 €
+//   Shanks (Parallel) (Manga) (Alternate Art), OP01-120, Romance Dawn: 3 998 $ -> 3 772,75 €
+//   Tony Tony.Chopper (EB01-006) (Manga), Premium Booster -The Best- (PRB-01): 3 000 $ -> 2 830,98 €
+//   Roronoa Zoro (Alternate Art) (Manga), OP06-118, Wings of the Captain: 2 500 $ -> 2 359,15 €
+//   Boa Hancock (051) (Parallel) (Manga), OP07-051, 500 Years in the Future: 2 101,77 $ -> 1 983,36 €
+// Gol.D.Roger (Manga) OP09-118 and the two Luffy OP05-119 Manga have no market price (no recent sale): their
+// cheapest listings are 10 000 $, 8 500 $ (OP-05) and 5 000 $ (PRB-01), said in a line, not ranked.
+// The app's own catalogue (CatalogCard) gives the same products, some through optcgapi, whose currency is not
+// stated: the post keeps TCGplayer alone, one source, one day. More than 28 days out: rafraichir in the JSON.
+// Images: Bandai's official visuals (TCGplayer's copies, 600 x 838, Ace 716 x 1000), printed « SAMPLE » by Bandai,
+// as on the mythe of 11/06: no clean scan of these cards was found. No portrait: no freely licensed photo of him
+// on Wikimedia Commons (searched on 31/12/2026).
+// Six weeks: the Shanks OP01-120 Manga is no longer shown (the 13/10 Reel is about the Shanks OP01-120, see TOP); the Zoro OP06-118 Manga is the 23/11 Reel, 46 days later; Roger, Luffy EB02-061, Chopper and
+// Hancock are in no post from 27/08 to 19/11 (grep of PLANNING.md and the captions, 31/12/2026).
+window.PUB = '2027-10-08';
+const G = 'onepiece', GC = GAMES[G][1], SUB = 'Zoom sur un artiste';
+const R = 838 / 600;
+const IMG = {
+  luffy: 'oda-luffy-eb02-061-manga-tcgp.jpg', roger: 'mr-op09-118-roger-p2-off.png', chopper: 'oda-chopper-eb01-006-manga-tcgp.jpg',
+  hancock: 'oda-hancock-op07-051-manga-tcgp.jpg', nami: 'oda-nami-op01-016-manga-prb01-tcgp.jpg', zoro: 'oda-zoro-op06-118-manga-tcgp.jpg', shanks: 'hso-shanks-op01-manga-tcgp.jpg',
+};
+const ocard = (k, x, y, w, r, z) => card(`assets/${IMG[k]}`, x, y, w, r, z, { h: Math.round(w * R) });
+const SAMPLE = 'Visuels officiels Bandai, marqués SAMPLE par Bandai. One&nbsp;Piece&nbsp;Card&nbsp;Game&nbsp;: ©&nbsp;Eiichiro Oda / Shueisha, Toei Animation, Bandai.';
+// A round magnifier on card k: (fx, fy) the centre of the detail as a fraction of the card, z the zoom.
+const loupe = (k, fx, fy, z, x, y, d) => { const W = 600, H = W * R, s = z * d / 440;
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${d}px;height:${d}px;border-radius:50%;overflow:hidden;border:9px solid ${GC};box-shadow:14px 14px 0 ${SHADOW};z-index:5;background:#000">
+    <img src="assets/${IMG[k]}" style="position:absolute;max-width:none;width:${W * s}px;height:${H * s}px;left:${d / 2 - fx * W * s}px;top:${d / 2 - fy * H * s}px"></div>`; };
+const box = (x, y, w, h, kick, text, r = -1.5) => st(x, y, w, h, `<div style="padding:28px 38px;color:${DARK}"><div class="lab" style="font-size:22px;letter-spacing:3px">${kick}</div><div class="ui" style="font-size:30px;line-height:1.32;margin-top:12px">${text}</div></div>`, { fill: GC, r, z: 3 });
+const RATE = 0.94366;
+// [card, name, number and set, USD]
+// The Shanks OP01-120 Manga (rank 2) is left out (quality control, 31/12/2026): the 13/10 Reel is about the
+// Shanks OP01-120, five days later, and a row with the same name, number, set and a price reads as the same card.
+// The real ranks are kept (1, 3, 4, 5, 6) and a line says why 2 is missing. One row per card, its dearest print:
+// the Zoro OP06-118 of OP-06 (2 500 $) before its PRB-01 reprint (2 350 $), the Chopper EB01-006 and the Nami
+// OP01-016 of PRB-01 (the EB01 Chopper has no market price). Rank 6: Nami (OP01-016) (Manga), PRB-01, TCGplayer
+// 587966, 1 957,55 $ (donnees/pages/oda-tcgcsv-prb01-prices.json), image fetched by the Image workflow (TCGplayer).
+const TOP = [
+  [1, 'luffy', 'Monkey.D.Luffy', 'EB02-061 · Anime 25th Collection', 4308.31],
+  [3, 'chopper', 'Tony Tony.Chopper', 'EB01-006 · Premium Booster The Best', 3000],
+  [4, 'zoro', 'Roronoa Zoro', 'OP06-118 · Wings of the Captain', 2500],
+  [5, 'hancock', 'Boa Hancock', 'OP07-051 · 500 Years in the Future', 2101.77],
+  [6, 'nami', 'Nami', 'OP01-016 · Premium Booster The Best', 1957.55],
+];
+const euro = (u) => Math.round(u * RATE * 100) / 100;
+const row = ([n, k, name, sub, u], i) => { const y = 312 + i * 150;
+  return `${ocard(k, 90, y, 100, -2, 3)}
+  <div class="abs h" style="left:224px;top:${y + 34}px;width:60px;font-size:52px;color:${GC}">${n}</div>
+  <div class="abs" style="left:290px;top:${y + 22}px;width:440px"><div class="ui" style="font-size:32px;line-height:1.1;white-space:nowrap">${name}</div><div class="mut" style="font-weight:600;font-size:22px;margin-top:8px;white-space:nowrap">${sub}</div></div>
+  <div class="abs" style="left:700px;top:${y + 18}px;width:310px;text-align:right"><div class="h" style="font-size:46px;color:${GC};white-space:nowrap">${eur(euro(u))}</div><div class="mut" style="font-size:21px;font-weight:600;white-space:nowrap">${usd(u)} convertis au taux BCE</div></div>`; };
+
+carousel([
+  ['1-couverture', `${ghosts([[80, 1010, 70, -6], [930, 1010, 70, 8]])}${track(0, 1180, .4)}${head('ZOOM SUR UN ARTISTE', G, 'Eiichiro Oda')}
+    ${ocard('chopper', 100, 230, 290, -9, 2)}${ocard('hancock', 690, 230, 290, 9, 2)}${ocard('luffy', 380, 190, 320, 0, 3)}
+    <div class="abs h" style="left:0;top:700px;width:1080px;text-align:center;font-size:76px;white-space:nowrap">Eiichiro Oda,<br><span style="color:${GC}">ses planches en cartes.</span></div>
+    <div class="abs mut" style="left:0;top:920px;width:1080px;text-align:center;font-weight:600;font-size:34px">Le créateur de One Piece, derrière chaque Manga&nbsp;Rare.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ['2-qui', `${ghosts([[110, 1040, 64, -6], [910, 1040, 64, 8]])}${track(1, 1185, .3)}${head('QUI EST-CE ?', G, SUB)}
+    <div class="abs h" style="left:70px;top:186px;font-size:76px">Le créateur<br><span style="color:${GC}">de Luffy.</span></div>
+    <div class="abs ui" style="left:70px;right:70px;top:400px;font-size:34px;line-height:1.42">Né le 1<sup>er</sup>&nbsp;janvier&nbsp;1975 à Kumamoto, au Japon. En&nbsp;1996, il signe deux histoires courtes de pirates, <i>Romance&nbsp;Dawn</i>. En juillet&nbsp;1997, <i>One&nbsp;Piece</i> démarre dans le <i>Weekly Shōnen Jump</i>, et la série y paraît toujours.</div>
+    ${box(70, 800, 940, 220, 'LE SAVAIS-TU&nbsp;?', 'En 2015, le Guinness World Records sacre One&nbsp;Piece série de BD la plus imprimée d’un seul auteur&nbsp;: 320&nbsp;866&nbsp;000 exemplaires fin&nbsp;2014.')}
+    ${src('Sources&nbsp;: Wikipédia, «&nbsp;Eiichiro Oda&nbsp;» (en anglais), relevé le 31/12/2026&nbsp;; Guinness World Records et The Japan Times, juin 2015. Pas de portrait&nbsp;: aucune photo de lui sous licence libre.')}`],
+  ['3-planches', `${track(2, 1196, .12)}${head('SES PLANCHES', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;width:940px;font-size:76px">Le manga,<br><span style="color:${GC}">en fond de carte.</span></div>
+    ${ocard('luffy', 90, 410, 400, -3, 2)}
+    <div class="abs ui" style="left:545px;top:420px;width:465px;font-size:30px;line-height:1.38">Une Manga&nbsp;Rare, c’est une carte dont le fond est fait de <b>cases du manga publié</b>, bulles et onomatopées comprises. Le personnage en couleur est lui aussi tiré de l’œuvre.</div>
+    ${box(545, 760, 465, 300, 'LE CLIN D’ŒIL', 'Le tout premier set du jeu s’appelle Romance&nbsp;Dawn (OP-01), comme ses histoires de&nbsp;1996.', 1.5)}
+    ${src(`Sur la photo&nbsp;: Monkey.D.Luffy (EB02-061), Manga Rare de l’Extra Booster Anime 25th Collection. Sources&nbsp;: Gamepedia et torecamap.co.jp (2026). ${SAMPLE}`)}`],
+  ['4-case', `${track(3, 1196, .12)}${head('UNE CASE CÉLÈBRE', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;width:940px;font-size:76px">Lis bien<br><span style="color:${GC}">la bulle.</span></div>
+    ${ocard('roger', 90, 410, 400, -3, 2)}${loupe('roger', .88, .395, 2.7, 545, 360, 380)}
+    <div class="abs ui" style="left:540px;top:775px;width:470px;font-size:30px;line-height:1.38">«&nbsp;WE’LL CALL IT “LAUGH&nbsp;TALE.”&nbsp;»&nbsp;: Gol.D.Roger nomme la dernière île, au <b>chapitre&nbsp;967</b>.</div>
+    ${box(70, 1000, 940, 150, 'DU MANGA À LA CARTE', 'La case d’Oda, telle qu’elle est parue, sur une carte.')}
+    ${src(`Sur la photo&nbsp;: Gol.D.Roger (OP09-118), Manga Rare d’Emperors in the New World (OP-09), bulle lue sur la carte. Chapitre 967&nbsp;: ComicBook.com. ${SAMPLE}`)}`],
+  ['5-cote', `${track(4, 1196, .1)}${head('LES PLUS CHÈRES', G, SUB)}
+    <div class="abs h" style="left:70px;top:150px;width:940px;font-size:66px;line-height:1.06">Ses Manga Rare<br><span style="color:${GC}">les plus chères.</span></div>
+    ${TOP.map(row).join('')}
+    <div class="abs mut" style="left:70px;right:70px;top:1072px;font-weight:600;font-size:22px;line-height:1.3">Une ligne par carte, sa plus chère impression&nbsp;; le n°&nbsp;2 est mis de côté, sa carte a bientôt son propre post. Sans vente récente, pas de prix de marché pour Gol.D.Roger (OP09-118, annonces dès 10&nbsp;000&nbsp;$) ni pour le Luffy OP05-119 (dès 5&nbsp;000&nbsp;$).</div>
+    ${src(`Prix de marché TCGplayer des cartes anglaises, relevé le 31/12/2026, convertis au taux BCE du 30/12/2026 (1&nbsp;$ = 0,94366&nbsp;€). ${SAMPLE}`)}`],
+  ['6-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(5, 1200, .6)}${head('À TOI', G, SUB)}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:84px">Ta Manga Rare<br><span style="color:${GC}">préférée, c’est laquelle&nbsp;?</span></div>
+    ${back(G, 330, 470, 180, -8, 2)}${back(G, 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>
