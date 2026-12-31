@@ -11,8 +11,7 @@
 // pokemon.fr « 1e trimestre 2027 » for both (Coffret Saint-Valentin, Collection
 // Journée Pokémon 2027); pokemon.fr 17/12/2026: Packs Récompense Play! Pokémon
 // Série 10 from 01/01/2027 in participating Play! Pokémon Stores (added on 29/12);
-// dbs-cardgame.com/fw/en/products: ST02 2027.01.15, FS13 and FS14 January 22,
-// 2027; yugioh-card.com/eu/fr: Le Phénix Éternel « Release Date: 28 January
+// yugioh-card.com/eu/fr: Le Phénix Éternel « Release Date: 28 January
 // 2027 »; fr.onepiece-cardgame.com: EB-06 « Date de sortie 29 janvier 2027 » in
 // French (and en.onepiece-cardgame.com: January 29, 2027); wpn.wizards.com/fr:
 // Nauctis « Accès anticipé WPN : 29 janv. 2027 », « Date de sortie: 5 févr. 2027 »;
@@ -23,8 +22,15 @@
 //   « confirmé par Pokémon », French date to come); Poings Fluides prereleases
 //   from 23/01 (TPCi press release via Pokébip, 19/11/2026); Pokémon Day 2027
 //   Collection 29/01 (US date, ICv2 12/11/2026).
-// - Dragon Ball Fusion World: Story Booster 02 [ST02] 15/01, starter decks
-//   FS13 and FS14 22/01 (dbs-cardgame.com, products page, read 16/12/2026).
+// - Dragon Ball: on 31/12/2026 TanPib took the Fusion World products off (Story
+//   Booster 02 on 15/01, starter decks FS13 and FS14 on 22/01): BoostZ only
+//   follows Dragon Ball Super Card Game Masters, and Masters has nothing in
+//   January. Its last set, Chromatic Ascension (B32), came out on 27/11/2026
+//   (release event from 27/11 on dbs-cardgame.com/us-en; TCGplayer group 24807
+//   published 2026-11-27); the next one, Ultimate Saiyan Power (B33), is shown
+//   for « Février 2027 » at the end of Bandai's trailer of 18/12/2026
+//   (LorenZone, 18/12/2026; TCGplayer group 24992 dated 2027-02-19, after the
+//   US distributor, not an official day): « en février », no day.
 // - Yu-Gi-Oh!: Le Phénix Éternel (Immortal Phoenix) 28/01 in Europe, premiere
 //   events 22-24/01 (yugioh-card.com/eu/fr).
 // - One Piece: EB-06 East Blue 29/01 (en.onepiece-cardgame.com; LorenZone
@@ -42,8 +48,6 @@ window.PUB = '2026-12-31';
 const EV = [
   [1, 'pokemon', 'Packs Récompense Série&nbsp;10', 'Distribués en Ligue par les Play!&nbsp;Pokémon Stores participants, pas en&nbsp;vente', ['ag-pk-prize-pack-10.jpg']],
   [15, 'pokemon', 'Le coffret Saint-Valentin', '20 mini-boosters. Date US, en France au premier&nbsp;trimestre', ['ag-pk-saint-valentin.jpg']],
-  [15, 'dragonball', 'Story Booster 02', 'Booster [ST02], en&nbsp;anglais', ['ag-db-st02.jpg', 'ag-db-st02-box.jpg']],
-  [22, 'dragonball', 'Deux decks de démarrage', 'FS13 Son Goku et FS14 Vegeta, en&nbsp;anglais', ['ag-db-fs13.jpg', 'ag-db-fs14.jpg']],
   [22, 'yugioh', 'Avant-premières', 'Le Phénix Éternel, du 22 au 24 en&nbsp;boutique', ['ag-yg-phenix.jpg']],
   [23, 'pokemon', 'Avant-premières', 'Poings Fluides, en boutique, avant le 6&nbsp;février', ['ag-pk-poings-fluides.jpg']],
   [28, 'yugioh', 'Le Phénix Éternel', 'Immortal Phoenix, booster, en&nbsp;Europe', ['ag-yg-phenix.jpg']],
@@ -67,13 +71,15 @@ const visual = (e, x, y, w, h) => {
 const row = (e, y, w, h) => `${visual(e, 70, y, w, h)}
   <div class="abs" style="left:${70 + w + 50}px;top:${y - 4}px;width:${1010 - 70 - w - 50}px">
     <div class="h" style="font-size:66px;color:${col(e[1])}">${e[0] === 1 ? '1<sup style="font-size:.5em">er</sup>' : e[0]} janv.</div>
-    <div class="lab" style="font-size:21px;color:${col(e[1])};margin-top:4px">${label(e[1])}</div>
+    <div class="lab" style="font-size:21px;color:${col(e[1])};margin-top:4px">${e[5] || label(e[1])}</div>
     <div class="h" style="font-size:${e[2].length > 22 ? 38 : 44}px;margin-top:8px">${e[2]}</div>
     <div class="mut" style="font-weight:600;font-size:27px;line-height:1.25;margin-top:6px">${e[3]}</div></div>`;
-const rows = (evs) => { const n = evs.length, h = n > 3 ? 214 : 270, w = n > 3 ? 380 : 450, gap = n > 3 ? 254 : 340, top = n > 3 ? 200 : 220;
+// Two rows (the first two weeks since the Fusion World products left on 31/12/2026)
+// sit a little larger in the middle of the slide rather than leaving its bottom empty.
+const rows = (evs) => { const n = evs.length, h = n > 3 ? 214 : n === 2 ? 285 : 270, w = n > 3 ? 380 : 450, gap = n > 3 ? 254 : n === 2 ? 370 : 340, top = n > 3 ? 200 : n === 2 ? 340 : 220;
   return evs.map((e, j) => row(e, top + j * gap, w, h)).join(''); };
 const WEEKS = [['Du 1er au 17 janvier', EV.filter((e) => e[0] <= 17)], ['Du 18 au 24 janvier', EV.filter((e) => e[0] >= 18 && e[0] <= 24)], ['Du 25 au 31 janvier', EV.filter((e) => e[0] >= 25)]];
-const SRC = src('Dates relevées le 29/12/2026 chez les éditeurs&nbsp;: pokemon.com et pokemon.fr, <span style="white-space:nowrap">dbs-cardgame.com</span>, <span style="white-space:nowrap">yugioh-card.com</span>, <span style="white-space:nowrap">onepiece-cardgame.com</span>, wpn.wizards.com&nbsp;; avant-premières Pokémon&nbsp;: Pokébip. Photos&nbsp;: TCGplayer&nbsp;; Packs Récompense&nbsp;: The Pokémon Company (pokemon.fr).');
+const SRC = src('Dates relevées le 29/12/2026 chez les éditeurs&nbsp;: pokemon.com et pokemon.fr, <span style="white-space:nowrap">yugioh-card.com</span>, <span style="white-space:nowrap">onepiece-cardgame.com</span>, wpn.wizards.com&nbsp;; avant-premières Pokémon&nbsp;: Pokébip. Photos&nbsp;: TCGplayer&nbsp;; Packs Récompense&nbsp;: The Pokémon Company (pokemon.fr).');
 // The Yu-Gi-Oh! premiere runs from 22 to 24/01: its emblem on each of those days.
 const CAL_EXTRA = [[23, 'yugioh'], [24, 'yugioh']];
 // January 2027 starts on a Friday; weeks start on Monday.
@@ -83,11 +89,14 @@ const cal = () => { const X = 85, Y = 290, CW = 130, CH = 132; let h = ['L', 'M'
       <div class="ui" style="position:absolute;left:12px;top:6px;font-size:30px;color:${ev.length ? INK : 'rgba(245,242,251,.45)'}">${d}</div>
       <div style="position:absolute;left:8px;bottom:9px;display:flex;gap:${ev.length > 2 ? 3 : 6}px">${ev.map((e) => { const z = ev.length > 2 ? 31 : 42; return e[1] === 'boostz' ? `<img src="assets/icone-app.png" style="width:${z}px;height:${z}px;border-radius:10px">` : `<div style="width:${z}px;height:${z}px;border-radius:50%;background:${col(e[1])};display:flex;align-items:center;justify-content:center;flex:none">${emblemSvg(e[1], DARK, z * .64)}</div>`; }).join('')}</div></div>`; }
   return h; };
-const legend = () => `<div class="abs" style="left:70px;right:70px;top:1035px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 30px">${['pokemon', 'dragonball', 'yugioh', 'onepiece', 'magic'].map((g) => `<div style="display:flex;align-items:center;gap:10px">${g === 'boostz' ? `<img src="assets/icone-app.png" style="width:34px;height:34px;border-radius:9px">` : `<div style="width:34px;height:34px;border-radius:50%;background:${col(g)};display:flex;align-items:center;justify-content:center">${emblemSvg(g, DARK, 22)}</div>`}<span class="ui" style="font-size:24px;color:${col(g)}">${g === 'boostz' ? 'BoostZ' : { pokemon: 'Pokémon', dragonball: 'Dragon Ball', yugioh: 'Yu-Gi-Oh!', onepiece: 'One Piece', magic: 'Magic' }[g]}</span></div>`).join('')}</div>`;
-// The three games with nothing in January, and when they come back.
+const legend = () => `<div class="abs" style="left:70px;right:70px;top:1035px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 30px">${['pokemon', 'yugioh', 'onepiece', 'magic'].map((g) => `<div style="display:flex;align-items:center;gap:10px">${g === 'boostz' ? `<img src="assets/icone-app.png" style="width:34px;height:34px;border-radius:9px">` : `<div style="width:34px;height:34px;border-radius:50%;background:${col(g)};display:flex;align-items:center;justify-content:center">${emblemSvg(g, DARK, 22)}</div>`}<span class="ui" style="font-size:24px;color:${col(g)}">${g === 'boostz' ? 'BoostZ' : { pokemon: 'Pokémon', dragonball: 'Dragon Ball', yugioh: 'Yu-Gi-Oh!', onepiece: 'One Piece', magic: 'Magic' }[g]}</span></div>`).join('')}</div>`;
+// The four games with nothing in January, and when they come back. Dragon Ball
+// joined them on 31/12/2026 (Masters only: see the header); B33 has no product
+// photo yet (TCGplayer lists none), hence the emblem, as for EB-06.
 const LATER = [
   ['lorcana', 'Entrez en Encresombre', 'Avant-premières le 5 février, sortie le 12&nbsp;février', ['ag-lo-inkdark.jpg']],
   ['starwarsunlimited', 'Legacy of Skywalker', 'Sortie le 12&nbsp;février', ['ag-sw-legacy-box.jpg']],
+  ['dragonball', 'Ultimate Saiyan Power', 'Set B33, annoncé pour février. Le&nbsp;précédent, Chromatic Ascension, est sorti le 27&nbsp;novembre', null, 'DRAGON BALL MASTERS'],
   ['wow', 'Pas de nouvelle extension', 'Le jeu ne sort plus de cartes depuis 2013&nbsp;: place aux collectionneurs', null],
 ];
 // The cover as a real wall calendar (TanPib, 16/12/2026: « La première planche
@@ -127,14 +136,14 @@ const agendaCover = (o) => {
 // calendar of 16/12 (agendaCover) stays for the recap idea and other months.
 // [image(s), day, game, x, y, w, h, rotation, z, fit] (fit 'cover' trims the white
 // margin of a square photo whose product is tall: Phénix, FS13 and FS14)
+// The Dragon Ball Fusion World products (Story Booster 02, FS13 and FS14) left on
+// 31/12/2026 (Masters only): five photos, two on top and three below.
 const PILE = [
-  [['ag-pk-saint-valentin.jpg'], 15, 'pokemon', 62, 505, 360, 265, -5, 3],
-  [['ag-db-st02.jpg'], 15, 'dragonball', 452, 478, 200, 320, 4, 2],
-  [['ag-db-fs13.jpg', 'ag-db-fs14.jpg'], 22, 'dragonball', 685, 515, 325, 235, -3, 3, 'cover'],
-  [['ag-pk-poings-fluides.jpg'], 23, 'pokemon', 66, 845, 190, 330, 4, 2],
-  [['ag-yg-phenix.jpg'], 28, 'yugioh', 282, 865, 210, 315, -3, 3, 'cover'],
-  [['ag-pk-pokemon-day.jpg'], 29, 'pokemon', 520, 850, 235, 290, 3, 2],
-  [['ag-mg-nauctis-avant-premiere.jpg'], 29, 'magic', 778, 870, 240, 270, -4, 3],
+  [['ag-pk-saint-valentin.jpg'], 15, 'pokemon', 80, 500, 520, 375, -5, 3],
+  [['ag-pk-poings-fluides.jpg'], 23, 'pokemon', 700, 482, 250, 400, 4, 2],
+  [['ag-yg-phenix.jpg'], 28, 'yugioh', 82, 925, 250, 260, -3, 3, 'cover'],
+  [['ag-pk-pokemon-day.jpg'], 29, 'pokemon', 400, 920, 255, 265, 3, 2],
+  [['ag-mg-nauctis-avant-premiere.jpg'], 29, 'magic', 728, 925, 275, 260, -4, 3],
 ];
 const pile = () => PILE.map(([fs, d, g, x, y, w, h, r, z, fit = 'contain']) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:#fff;border:7px solid ${INK};border-radius:24px;box-shadow:14px 14px 0 ${SHADOW};transform:rotate(${r}deg);z-index:${z};display:flex;align-items:center;justify-content:center;gap:8px;padding:12px">
     ${fs.map((f) => `<img src="assets/${f}" style="height:100%;${fit === 'cover' ? `width:${100 / fs.length}%` : `max-width:${100 / fs.length}%`};object-fit:${fit};display:block">`).join('')}
@@ -142,7 +151,7 @@ const pile = () => PILE.map(([fs, d, g, x, y, w, h, r, z, fit = 'contain']) => `
 carousel([
   ['1-couverture', `${head('L’AGENDA TCG', 'all')}
     <div class="abs h" style="left:70px;top:140px;font-size:122px;line-height:.98">Janvier 2027<br><span style="color:${SUN}">dans les TCG</span></div>
-    <div class="abs mut" style="left:72px;top:392px;font-weight:600;font-size:34px">10 dates dans 5 jeux, du 1<sup style="font-size:.6em">er</sup> au 29 janvier</div>
+    <div class="abs mut" style="left:72px;top:392px;font-weight:600;font-size:34px">8 dates dans 4 jeux, du 1<sup style="font-size:.6em">er</sup> au 29 janvier</div>
     ${pile()}
     <div class="abs" style="left:70px;top:1218px">${wordmark(46)}</div>${location.hash === '#tiktok' ? '' : '<div class="abs ui mut" style="right:70px;top:1226px;font-size:30px">Swipe →</div>'}
     ${src('Photos des produits&nbsp;: TCGplayer. Dates des éditeurs, relevées le 29/12/2026.')}`],
@@ -150,8 +159,8 @@ carousel([
     ${rows(evs)}${SRC}`]),
   ['5-pas-en-janvier', `${head('L’AGENDA · ET LES AUTRES ?', 'all')}
     <div class="abs h" style="left:70px;top:160px;font-size:84px">Pas en janvier</div>
-    ${LATER.map(([g, t, l, img], j) => row([g === 'wow' ? '' : '', g, t, l, img], 320 + j * 305, 450, 260).replace(/<div class="h" style="font-size:66px[^>]*>[^<]*<\/div>/, '')).join('')}
-    ${src('Sources&nbsp;: disneylorcana.com pour Lorcana&nbsp;; ICv2 (15/12/2026), d’après Fantasy Flight Games, pour Star Wars Unlimited&nbsp;; relevé le 29/12/2026. Photos&nbsp;: TCGplayer (Lorcana), Fantasy Flight Games via ICv2 (Star Wars Unlimited).')}`],
+    ${LATER.map(([g, t, l, img, lab], j) => row(['', g, t, l, img, lab], 285 + j * 226, 360, 194).replace(/<div class="h" style="font-size:66px[^>]*>[^<]*<\/div>/, '')).join('')}
+    ${src('Sources&nbsp;: disneylorcana.com pour Lorcana&nbsp;; ICv2 (15/12/2026), d’après Fantasy Flight Games, pour Star Wars Unlimited&nbsp;; relevé le 29/12/2026. Dragon Ball Masters&nbsp;: dbs-cardgame.com et la <span style="white-space:nowrap">bande-annonce</span> Bandai du 18/12/2026, relevés le 31/12/2026. Photos&nbsp;: TCGplayer (Lorcana), Fantasy Flight Games via ICv2 (Star Wars Unlimited).')}`],
   ['6-recap', `${head('L’AGENDA · JANVIER', 'all')}
     <div class="abs h" style="left:70px;top:160px;font-size:84px">Tout le mois</div>
     ${cal()}${legend()}
