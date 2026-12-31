@@ -18,7 +18,7 @@
 // Scans: TCGplayer product images.
 window.PUB = '2027-01-03';
 const GAME = 'yugioh', GC = GAMES[GAME][1];
-const SET = 'Glorious Victors', DAY = '2026-12-15';
+const SET = 'Les Glorieux Vainqueurs', DAY = '2026-12-15';
 const RATE = tauxDu(DAY)[1];
 const fr = (r) => String(r).replace('.', ',');
 const R = { str: 'Rare Starlight', cr: 'Rare Collector', scr: 'Rare Secrète', ur: 'Ultra Rare', sr: 'Super Rare' };
@@ -54,15 +54,25 @@ const E = (v) => eurDu(v, DAY);
 const SRC = `Prix de marché TCGplayer des cartes en anglais, 1re édition, relevé BoostZ du 16/12/2026 (tcgcsv, prix du 15/12), au taux BCE du 15/12 (1&nbsp;$&nbsp;=&nbsp;${fr(RATE)}&nbsp;€). Images&nbsp;: Konami, via TCGplayer.`;
 const SLIDES = [];
 
-// 1 - The wall: 15 printings, 5 x 3, rank and price in euros.
-const CW = 164, CH = 233, GX = 32;
-SLIDES.push(['1-couverture', `${head('LE MUR DES PRIX', GAME, SET)}
-  <div class="abs h" style="left:70px;top:140px;font-size:70px">Les 15 cartes<br><span style="color:${GC}">les plus chères</span></div>
-  ${WALL.map(([f, , , , m], i) => { const x = 64 + (i % 5) * (CW + GX), y = 316 + Math.floor(i / 5) * 312;
-    return `<div class="abs h" style="left:${x - 10}px;top:${y}px;width:${CW + 20}px;text-align:center;font-size:36px;white-space:nowrap">${eur(E(m))}</div>
-      ${card(img(f), x, y + 52, CW, 0, 2, { h: CH })}
-      <div class="abs h" style="left:${x + CW - 62}px;top:${y + 52 + CH - 60}px;width:66px;height:52px;border-radius:15px;background:${GC};color:${DARK};border:4px solid ${INK};font-size:30px;display:flex;align-items:center;justify-content:center;z-index:4">#${i + 1}</div>`; }).join('')}
-  <div class="src" style="bottom:22px">Sortie en anglais le 03/12/2026 en Europe. ${SRC}</div>`]);
+// 1 - The cover: the set first (TanPib, 31/12/2026: « Il manque le détail de
+// l'extension ici, les cartes les plus chères OK mais de quoi ?? »): its French
+// name (Konami's French page, yugioh-card.com/eu/fr, read on 31/12/2026: « Les
+// Glorieux Vainqueurs », « le booster de 60 cartes du mois de décembre », out on
+// 3 December 2026), its English name (the cards priced are English), its date
+// and its boosters (Konami's visual of the 03/12 Reel, assets/sortie-glorious-
+// victors.webp, cropped to the packs as mur-glvi-boosters.jpg); then the wall:
+// 15 printings, 5 x 3, rank and price in euros.
+const CW = 140, CH = 199, GX = 60, WY = 478;
+SLIDES.push(['1-couverture', `${head('LE MUR DES PRIX', GAME)}
+  <div class="abs h" style="left:70px;top:140px;font-size:84px;color:${GC}">Les Glorieux<br>Vainqueurs</div>
+  <div class="abs" style="left:72px;top:322px;font-weight:600;font-size:28px;line-height:1.3;color:rgba(245,242,251,.8)">Booster Yu-Gi-Oh!, sorti le 03/12/2026<br><span class="mut">Glorious Victors en anglais</span></div>
+  ${card('assets/mur-glvi-boosters.jpg', 768, 132, 246, 4, 3, { h: 285, fit: 'contain' }).replace('background:#000', 'background:#fff')}
+  <div class="abs h" style="left:70px;top:408px;font-size:50px">Ses 15 cartes les plus chères</div>
+  ${WALL.map(([f, , , , m], i) => { const x = 64 + (i % 5) * (CW + GX), y = WY + Math.floor(i / 5) * 258;
+    return `<div class="abs h" style="left:${x - 20}px;top:${y}px;width:${CW + 40}px;text-align:center;font-size:32px;white-space:nowrap">${eur(E(m))}</div>
+      ${card(img(f), x, y + 42, CW, 0, 2, { h: CH })}
+      <div class="abs h" style="left:${x + CW - 50}px;top:${y + 42 + CH - 50}px;width:58px;height:46px;border-radius:13px;background:${GC};color:${DARK};border:4px solid ${INK};font-size:25px;display:flex;align-items:center;justify-content:center;z-index:4">#${i + 1}</div>`; }).join('')}
+  <div class="src" style="bottom:22px">${SRC} Boosters&nbsp;: Konami.</div>`]);
 
 // 2 - The #1 costs more than a whole booster box.
 const [f1, n1, num1, r1, m1] = WALL[0];

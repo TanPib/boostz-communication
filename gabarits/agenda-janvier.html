@@ -119,11 +119,33 @@ const agendaCover = (o) => {
     ${cells}
   </div>${rings}${o.keys ? `<div class="abs" style="left:0;top:${Y + H + 38}px;width:1080px;display:flex;justify-content:center;gap:18px">${o.keys.map((g) => g === 'boostz' ? `<img src="assets/icone-app.png" style="width:66px;height:66px;border-radius:16px;border:4px solid ${INK};box-shadow:8px 8px 0 ${SHADOW}">` : emblemDisc(g, 66)).join('')}</div>` : ''}`;
 };
+// The cover as a post cover (TanPib, 31/12/2026: « Première slide ne va pas en
+// terme de couverture pour un post »): the month as a big title, and the real
+// product photos of the month (the same files as slides 2 to 4), each on a white
+// sticker with its day in its game's colour. EB-06 has no photo yet (every
+// Bandai visual says SAMPLE): it is in the count, not in the pile. The wall
+// calendar of 16/12 (agendaCover) stays for the recap idea and other months.
+// [image(s), day, game, x, y, w, h, rotation, z, fit] (fit 'cover' trims the white
+// margin of a square photo whose product is tall: Phénix, FS13 and FS14)
+const PILE = [
+  [['ag-pk-saint-valentin.jpg'], 15, 'pokemon', 62, 505, 360, 265, -5, 3],
+  [['ag-db-st02.jpg'], 15, 'dragonball', 452, 478, 200, 320, 4, 2],
+  [['ag-db-fs13.jpg', 'ag-db-fs14.jpg'], 22, 'dragonball', 685, 515, 325, 235, -3, 3, 'cover'],
+  [['ag-pk-poings-fluides.jpg'], 23, 'pokemon', 66, 845, 190, 330, 4, 2],
+  [['ag-yg-phenix.jpg'], 28, 'yugioh', 282, 865, 210, 315, -3, 3, 'cover'],
+  [['ag-pk-pokemon-day.jpg'], 29, 'pokemon', 520, 850, 235, 290, 3, 2],
+  [['ag-mg-nauctis-avant-premiere.jpg'], 29, 'magic', 778, 870, 240, 270, -4, 3],
+];
+const pile = () => PILE.map(([fs, d, g, x, y, w, h, r, z, fit = 'contain']) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:#fff;border:7px solid ${INK};border-radius:24px;box-shadow:14px 14px 0 ${SHADOW};transform:rotate(${r}deg);z-index:${z};display:flex;align-items:center;justify-content:center;gap:8px;padding:12px">
+    ${fs.map((f) => `<img src="assets/${f}" style="height:100%;${fit === 'cover' ? `width:${100 / fs.length}%` : `max-width:${100 / fs.length}%`};object-fit:${fit};display:block">`).join('')}
+    <div class="abs" style="right:-26px;top:-26px;width:82px;height:82px;border-radius:50%;background:${GAMES[g][1]};border:5px solid ${DARK};box-shadow:6px 6px 0 ${SHADOW};display:flex;align-items:center;justify-content:center"><span class="ui" style="font-size:36px;color:${DARK}">${d}</span></div></div>`).join('');
 carousel([
   ['1-couverture', `${head('L’AGENDA TCG', 'all')}
-    ${agendaCover({ year: 2027, month: 1, title: 'Janvier', ev: EV.map((e) => [e[0], e[1]]).concat(CAL_EXTRA), keys: ['pokemon', 'dragonball', 'yugioh', 'onepiece', 'magic'] })}
-    <div class="abs mut" style="left:0;top:1098px;width:1080px;text-align:center;font-weight:600;font-size:36px;line-height:1.3">10 dates dans 5 jeux, du 1<sup style="font-size:.6em">er</sup> au 29 janvier.<br>Enregistre-le pour ne rien rater.</div>
-    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>${location.hash === '#tiktok' ? '' : '<div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>'}`],
+    <div class="abs h" style="left:70px;top:140px;font-size:122px;line-height:.98">Janvier 2027<br><span style="color:${SUN}">dans les TCG</span></div>
+    <div class="abs mut" style="left:72px;top:392px;font-weight:600;font-size:34px">10 dates dans 5 jeux, du 1<sup style="font-size:.6em">er</sup> au 29 janvier</div>
+    ${pile()}
+    <div class="abs" style="left:70px;top:1218px">${wordmark(46)}</div>${location.hash === '#tiktok' ? '' : '<div class="abs ui mut" style="right:70px;top:1226px;font-size:30px">Swipe →</div>'}
+    ${src('Photos des produits&nbsp;: TCGplayer. Dates des éditeurs, relevées le 29/12/2026.')}`],
   ...WEEKS.map(([w, evs], i) => [`${i + 2}-semaine-${i + 1}`, `${head(`L’AGENDA · ${w.toUpperCase()}`, 'all')}
     ${rows(evs)}${SRC}`]),
   ['5-pas-en-janvier', `${head('L’AGENDA · ET LES AUTRES ?', 'all')}

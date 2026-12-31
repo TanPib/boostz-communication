@@ -10,13 +10,19 @@
 // Render one game with: node rendu.mjs raretes.html#<game> images
 const game = 'yugioh';
 // Yu-Gi-Oh! edition of 29/12/2026, copied from raretes.html (whose own Yu-Gi-Oh! entry, with Mystic
-// Piper, is the 17/05/2027 post). This one shows one card, Raigeki, in the seven rarities of
-// Rarity Collection 5 (RA05-EN110, 2026), plus the Starlight Rare, and keeps the Common, the Rare
-// and the Quarter Century of the first edition. Scans: TCGplayer (product images, fetched with the
-// Image workflow on 16/12/2026; product ids from tcgcsv, donnees/pages/tcgcsv-2-24555.json).
+// Piper, is the 17/05/2027 post). First version (16/12): one card, Raigeki RA05-EN110, in seven
+// rarities. TanPib, 31/12/2026: « On utilise 7 fois le même visuel de carte ». Second version: one
+// different, well-known card per rarity, each a real TCGplayer scan of that very printing (product
+// ids and rarities from tcgcsv: donnees/pages/tcgcsv-2-23050.json LOB-EN 25th, -23233 RA01, -23891
+// RA04, -24555 RA05; fetched with the Image workflow on 31/12/2026 as rar-yg3-*.jpg). No Raigeki,
+// Pot of Greed, Blue-Eyes, Dark Magician, Exodia or the lexique's cards: all in posts within six weeks.
+// French names: Konami card database (db.yugioh-card.com, request_locale=fr) and Yugipedia, read on
+// 31/12/2026 (donnees/pages/ryg3-*). The scans are English (VO) prints, the labels give the FR name.
 // Rarity looks: Konami, Yugipedia, TCGplayer seller guide « Understanding Yu-Gi-Oh! Rarities »
 // (Starlight: a holographic lattice over most of the card, border included), read on 16/12/2026.
-const RA05 = { size: [703, 1000], zooms: [[36, 46, 440, 68], [80, 180, 550, 150]] };
+// Name zooms end on a word when the whole name would not fit 420 px at a readable size.
+const LOB25 = (w, name) => ({ size: [w, 1000], zooms: [name, [77, 180, 530, 150]] });
+const ART500 = [58, 128, 384, 96];
 const RARETES = {
   yugioh: {
     pub: '2026-12-29',
@@ -27,19 +33,19 @@ const RARETES = {
     zooms: [[20, 28, 310, 62], [58, 128, 384, 96]],
     cover: null,
     items: [
-      ['rar-yg-commune.jpg', 'Commune', 'Common', 'Nom noir ou blanc, sans brillance.', 'Rien ne brille.', null, 'Silver Fang LOB-EN010'],
-      ['rar-yg-rare.jpg', 'Rare', 'Rare', 'Nom argenté.', 'L’illustration ne brille pas.', null, 'Charubin LOB-EN015'],
-      ['rar-yg2-super.jpg', 'Super rare', 'Super Rare', 'Nom normal.', 'L’illustration est holo.', null, 'Raigeki RA05-EN110', '', { size: [678, 1000], zooms: [[35, 46, 424, 68], [77, 180, 530, 150]] }],
-      ['rar-yg2-ultra.jpg', 'Ultra rare', 'Ultra Rare', 'Nom doré.', 'Illustration holo.', null, 'Raigeki RA05-EN110', '', RA05],
-      ['rar-yg2-secrete.jpg', 'Secret rare', 'Secret Rare', 'Nom arc-en-ciel.', 'Illustration holo à reflets en diagonale.', null, 'Raigeki RA05-EN110', '', RA05],
-      ['rar-yg2-ultimate.jpg', 'Ultimate rare', 'Prismatic Ultimate Rare', 'Nom doré.', 'Illustration et contours en relief, à reflets prismatiques.', null, 'Raigeki RA05-EN110', '', RA05],
-      ['rar-yg2-collector.jpg', 'Collector’s rare', 'Prismatic Collector’s Rare', 'Reflets arc-en-ciel sur toute la carte.', 'Une texture qui rappelle une empreinte digitale.', null, 'Raigeki RA05-EN110', '', RA05],
-      ['rar-yg2-platinum.jpg', 'Platinum secret', 'Platinum Secret Rare', 'Nom platine.', 'Brillance platine éclatée, sur toute la carte.', null, 'Raigeki RA05-EN110', '', RA05],
-      ['rar-yg-quarter.jpg', 'Quarter Century', 'Quarter Century Secret Rare', 'Nom or champagne.', 'Toute la carte brille, logo «&nbsp;25th&nbsp;» dans le texte.', null, 'Mystic Piper RA04-EN005'],
-      ['rar-yg2-starlight.jpg', 'Starlight rare', 'Starlight Rare', 'Nom arc-en-ciel.', 'Un quadrillage holo sur toute la carte, bordure comprise.', null, 'Raigeki RA05-EN110', '', RA05],
+      ['rar-yg-commune.jpg', 'Commune', 'Common', 'Nom noir ou blanc, sans brillance.', 'Rien ne brille.', null, 'Croc Argenté<br>LOB-EN010'],
+      ['rar-yg-rare.jpg', 'Rare', 'Rare', 'Nom argenté.', 'L’illustration ne brille pas.', null, 'Charubin le Chevalier de Feu<br>LOB-EN015', '', { zooms: [[20, 28, 452, 62], ART500] }],
+      ['rar-yg3-super.jpg', 'Super rare', 'Super Rare', 'Nom normal.', 'L’illustration est holo.', null, 'Polymérisation<br>LOB-EN059', '', LOB25(680, [30, 46, 450, 68])],
+      ['rar-yg3-ultra.jpg', 'Ultra rare', 'Ultra Rare', 'Nom doré.', 'Illustration holo.', null, 'Dragon Noir aux Yeux Rouges<br>LOB-EN070', '', LOB25(689, [28, 46, 218, 68])],
+      ['rar-yg3-secrete.jpg', 'Secret rare', 'Secret Rare', 'Nom arc-en-ciel.', 'Illustration holo à reflets en diagonale.', null, 'Dragon à Trois Cornes<br>LOB-EN000', '', LOB25(688, [36, 46, 318, 68])],
+      ['rar-yg3-ultimate.jpg', 'Ultimate rare', 'Prismatic Ultimate Rare', 'Nom doré.', 'Illustration et contours en relief, à reflets prismatiques.', null, 'Changement de Cœur<br>RA01-EN050', '', { size: [500, 723], zooms: [[22, 28, 352, 62], ART500] }],
+      ['rar-yg3-collector.jpg', 'Collector’s rare', 'Prismatic Collector’s Rare', 'Reflets arc-en-ciel sur toute la carte.', 'Une texture qui rappelle une empreinte digitale.', null, 'Dragon Rose Noire<br>RA04-EN057', '', { zooms: [[14, 28, 462, 62], ART500] }],
+      ['rar-yg3-platinum.jpg', 'Platinum secret', 'Platinum Secret Rare', 'Nom platine.', 'Brillance platine éclatée, sur toute la carte.', null, 'Slifer, le Dragon Céleste<br>RA04-EN117', '', { zooms: [[16, 28, 462, 62], ART500] }],
+      ['rar-yg-quarter.jpg', 'Quarter Century', 'Quarter Century Secret Rare', 'Nom or champagne.', 'Toute la carte brille, logo «&nbsp;25th&nbsp;» dans le texte.', null, 'Flûtiste Mystique<br>RA04-EN005'],
+      ['rar-yg3-starlight.jpg', 'Starlight rare', 'Starlight Rare', 'Nom arc-en-ciel.', 'Un quadrillage holo sur toute la carte, bordure comprise.', null, 'Monster Reborn<br>RA05-EN108', '', { size: [703, 1000], zooms: [[44, 46, 472, 68], [80, 180, 550, 150]] }],
     ],
     rates: '',
-    sources: 'Sources : Konami, Yugipedia, TCGplayer, relevé le 16/12/2026. Cartes : scans TCGplayer en VO.',
+    sources: 'Sources : Konami, Yugipedia, TCGplayer, relevé le 31/12/2026. Cartes : scans TCGplayer en VO, noms français officiels (Konami).',
     credit: '©&nbsp;Studio Dice / Shueisha, TV TOKYO, KONAMI.',
   },
 };
