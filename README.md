@@ -121,6 +121,8 @@ Ce dépôt est public exprès : Metricool, qui programme les publications, récu
 | `videos/2026-12-30-story-records-2026.mp4` | mer. 30/12/2026, 10 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
 | `videos/2026-12-31-quiz-2026.mp4` | jeu. 31/12/2026, 18 h — Instagram, TikTok, Facebook | Reel 9:16, 1080 × 1920, 50 s, Mixkit n° 786 intégrée, Instagram : Midnight In Tokyo |
 | `videos/2026-12-31-story-quiz-2026.mp4` | jeu. 31/12/2026, 18 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
+| `images/2026-12-31-agenda-janvier/` | jeu. 31/12/2026, 20 h — Instagram, TikTok, Facebook | carrousel 4:5, 7 JPEG, carrousel photo TikTok sans musique |
+| `videos/2026-12-31-story-agenda-janvier.mp4` | jeu. 31/12/2026, 20 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, Mixkit n° 763 |
 | `videos/2027-01-01-bonne-annee.mp4` | ven. 01/01/2027, 10 h — Instagram, TikTok, Facebook | Reel 9:16, 1080 × 1920, 13,9 s, compte à rebours en vraies cartes, musique composée `bonneannee` (refait le 22/12) |
 | `videos/2027-01-01-story-bonne-annee.mp4` | ven. 01/01/2027, 10 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
 | `images/2027-01-01-mur-des-prix-op18/` | ven. 01/01/2027, 18 h — Instagram, TikTok, Facebook | carrousel 4:5, 5 JPEG, carrousel photo TikTok sans musique |
