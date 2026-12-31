@@ -1,0 +1,534 @@
+
+<!DOCTYPE html>
+<html lang="fr" class="no-js">
+	<head><script src="/d-Headiction-our-How-and-ther-Lord-That-manly-sp" async></script>
+
+
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-V9L7');</script>
+<!-- End Google Tag Manager -->
+
+
+<link rel="shortcut icon" href="https://assets.pokemon.com/static2/_ui/img/favicon.ico"/>
+<link rel="stylesheet" href="https://assets.pokemon.com/static2/_ui/css/main.css"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;1,400;1,500&subset=latin-ext&display=swap" rel="stylesheet" type="text/css" />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700&subset=latin-ext&display=swap" rel="stylesheet" type="text/css" />
+<link href="//fonts.googleapis.com/css?family=Roboto:400,700" rel="stylesheet" type="text/css" />
+
+<script src="https://assets.pokemon.com/static2/_ui/js/vendor/modernizr.custom.js"></script>
+    <script src="https://www.recaptcha.net/recaptcha/enterprise.js?render=6Lc4P0MoAAAAAAhyCYBhoVfHZUF3HMvFdXSRZ-kO&hl=fr"></script>
+
+
+<script>
+    // TODO: this should be moved to a better place in the application
+    // needed for image deferred loading in sliders
+    window.addEventListener('load', function () {
+        window.loaded = true;
+    });
+</script>
+
+
+<script>
+    window.token = "4irb2DZnTqszXC3dKKW48KmSgGELh60QcW3VrBbRAo5bgwFIfDdCFypAvQvwR2SK";
+    window.mockAPI = false;
+    window.loginURL = 'https://trainer.pokemon.com/profile';
+    window.pokemonUI = window.pokemonUI || {};
+    window.staticAssetsVersionNumber = 'r1.1.8';
+
+
+    window.pokemonUI.recaptcha_key = "6Lc4P0MoAAAAAAhyCYBhoVfHZUF3HMvFdXSRZ-kO";
+    window.pokemonUI.email_signup_api = "https://api.emo.pokemon.com/";
+    window.pokemonUI.countryCode = 'fr';
+    window.pokemonUI.api = {
+        'user-details': 'https://www.pokemon.com/api/users/details',
+        'base-url-secure': 'https://www.pokemon.com',
+
+        'gsa': '/us/search/api/'
+
+    };
+
+    window.pokemonUI.config = {
+        'collection': 'production_pokemon_collection'
+    };
+
+    window.pokemonUI.modals = window.pokemonUI.modals || {};
+    window.pokemonUI.modals = {
+        "season": "Saison",
+        "episode": "Épisode",
+        "legal": "Attention : si vous cliquez sur le lien vers la vidéo YouTube, vous quitterez www.pokemon.fr. The Pokémon Company International décline toute responsabilité quant au contenu des sites Web vers lesquels des liens sont proposés et qu’elle ne gère pas. Veuillez noter que les politiques de sécurité et de protection de la vie privée de ces sites Web peuvent différer des normes appliquées par The Pokémon Company International.",
+
+        "twitchlegal": "Note : si vous cliquez sur la vidéo Twitch ci-dessus, vous quitterez le site web de Pokemon. The Pokémon Company International décline toute responsabilité quant au contenu des sites Web vers lesquels des liens sont proposés et qui ne sont pas gérés par elle. Les politiques de sécurité et de protection de la vie privée de ces sites Web peuvent différer des normes appliquées par The Pokémon Company International.",
+    };
+    window.pokemonUI.dictionary = window.pokemonUI.dictionary || {};
+    window.pokemonUI.dictionary.dashboard = {
+        "youRecentlyPurchased": "Acquisition(s) récente(s)",
+        "shopMore": "Continuer les achats"
+    };
+    window.pokemonUI.global_dictionary = window.pokemonUI.global_dictionary || {};
+    window.pokemonUI.global_dictionary.search = {
+        'searchUrl': '/fr/recherche',
+        'GSALanguageCode': 'fr',
+        'sortBy': 'Trier par :',
+        'filterBy': 'Filtrer par :',
+        'selectCategory': 'Tout voir',
+        'mostRelevant': 'Plus pertinent',
+        'mostRecent': 'Plus récent',
+        'returnedResults': 'XXXXX résultats',
+        'shortQuery': 'Le terme que vous cherchez est trop court.',
+        'recommendedResults': 'Résultats recommandés',
+        'playGame': 'Jouer',
+        'all': {title: 'Tout voir'},
+        'pokedex': {title: 'Pokédex'},
+        'videogames': {title: 'Jeu Vidéo'},
+        'tcg': {title: 'Jeu de Cartes à Collectionner'},
+        'funzone': {title: 'Online Game'},
+        'animation': {title: 'Dessins animés'},
+        'news': {title: 'Actus'},
+        'events': {title: 'Évènements'},
+        'strategy': {title: 'Stratégie'},
+
+        "numberPrefix": "Nº&nbsp;"
+    };
+    window.pokemonUI.global_dictionary.datatables = {
+        'search': 'Rechercher :',
+        'previous': 'Précédent',
+        'next': 'Suivant',
+        'emptyTable': "Aucune donnée n\'est disponible.",
+        'zeroRecords': "Aucun enregistement n\'a été trouvé."
+    };
+    window.pokemonUI.global_dictionary.errorMessages = {
+        'dataError': 'Actuellement indisponible. Veuillez réessayer plus tard.'
+    };
+    window.pokemonUI['ui-path'] = 'https://assets.pokemon.com/static2/_ui/'
+
+    window.pokemonUI.global_api = {
+
+        'gsa': '/us/search/api/',
+
+        'status-indicators': {
+            'game-server-status': '/api/tcg/game_server_status',
+            'tcgo-in-maintenance': '/api/tcg/in_maintenance_status',
+            'notifications': 'https://www.pokemon.com/api/user/notifications/config'
+        }
+    };
+
+    window.pokemonUI.site_search_api = {
+        'url': 'https://api.search.prod.pokemon.com/v1/search'
+    }
+
+    window.pokemonUI.cookie = {
+        set: function (name, value, days) {
+            if (days) {
+                var date = new Date();
+                date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+                var expires = "; expires=" + date.toGMTString();
+            } else var expires = "";
+            document.cookie = name + "=" + value + expires + "; path=/";
+        },
+
+        get: function (name) {
+            var nameEQ = name + '=',
+                ca = document.cookie.split(';'),
+                c, i = 0, ii = 0;
+
+            for (i = 0, ii = ca.length; i < ii; i++) {
+                c = ca[i];
+
+                while (c.charAt(0) === ' ') {
+                    c = c.substring(1, c.length);
+                }
+
+                if (c.indexOf(nameEQ) === 0) {
+                    var value = c.substring(nameEQ.length, c.length);
+                    if (value.charAt(0) == '"' && value.charAt(value.length - 1) == '"') {
+                        value = value.substring(1, value.length - 1);
+                    }
+                    return value;
+                }
+            }
+            return null;
+        }
+    };
+
+    window.enableDashboard = true;
+
+</script>
+
+<script type="module" src="/static-assets/app/static3/pcom-next-footer/pcom-next-footer.js?v=r1.1.8"></script>
+
+                <link rel="alternate" hreflang="en-gb" href="https://www.pokemon.com/uk/pokemon-tcg/product-gallery/scarlet-violet-prismatic-evolutions-super-premium-collection" />
+                <link rel="alternate" hreflang="es-xl" href="https://www.pokemon.com/el/jcc-pokemon/galeria-de-productos/coleccion-superpremium-de-escarlata-y-purpura-evoluciones-prismaticas" />
+                <link rel="alternate" hreflang="es-do" href="https://www.pokemon.com/el/jcc-pokemon/galeria-de-productos/coleccion-superpremium-de-escarlata-y-purpura-evoluciones-prismaticas" />
+                <link rel="alternate" hreflang="es-py" href="https://www.pokemon.com/el/jcc-pokemon/galeria-de-productos/coleccion-superpremium-de-escarlata-y-purpura-evoluciones-prismaticas" />
+                <link rel="alternate" hreflang="es-cl" href="https://www.pokemon.com/el/jcc-pokemon/galeria-de-productos/coleccion-superpremium-de-escarlata-y-purpura-evoluciones-prismaticas" />
+                <link rel="alternate" hreflang="es-gt" href="https://www.pokemon.com/el/jcc-pokemon/galeria-de-productos/coleccion-superpremium-de-escarlata-y-purpura-evoluciones-prismaticas" />
+                <link rel="alternate" hreflang="es-mx" href="https://www.pokemon.com/el/jcc-pokemon/galeria-de-productos/coleccion-superpremium-de-escarlata-y-purpura-evoluciones-prismaticas" />
+                <link rel="alternate" hreflang="es-hn" href="https://www.pokemon.com/el/jcc-pokemon/galeria-de-productos/coleccion-superpremium-de-escarlata-y-purpura-evoluciones-prismaticas" />
+                <link rel="alternate" hreflang="es-uy" href="https://www.pokemon.com/el/jcc-pokemon/galeria-de-productos/coleccion-superpremium-de-escarlata-y-purpura-evoluciones-prismaticas" />
+                <link rel="alternate" hreflang="es-bo" href="https://www.pokemon.com/el/jcc-pokemon/galeria-de-productos/coleccion-superpremium-de-escarlata-y-purpura-evoluciones-prismaticas" />
+                <link rel="alternate" hreflang="es-ar" href="https://www.pokemon.com/el/jcc-pokemon/galeria-de-productos/coleccion-superpremium-de-escarlata-y-purpura-evoluciones-prismaticas" />
+                <link rel="alternate" hreflang="es-cr" href="https://www.pokemon.com/el/jcc-pokemon/galeria-de-productos/coleccion-superpremium-de-escarlata-y-purpura-evoluciones-prismaticas" />
+                <link rel="alternate" hreflang="es-pe" href="https://www.pokemon.com/el/jcc-pokemon/galeria-de-productos/coleccion-superpremium-de-escarlata-y-purpura-evoluciones-prismaticas" />
+                <link rel="alternate" hreflang="es-co" href="https://www.pokemon.com/el/jcc-pokemon/galeria-de-productos/coleccion-superpremium-de-escarlata-y-purpura-evoluciones-prismaticas" />
+                <link rel="alternate" hreflang="es-pa" href="https://www.pokemon.com/el/jcc-pokemon/galeria-de-productos/coleccion-superpremium-de-escarlata-y-purpura-evoluciones-prismaticas" />
+                <link rel="alternate" hreflang="es-sv" href="https://www.pokemon.com/el/jcc-pokemon/galeria-de-productos/coleccion-superpremium-de-escarlata-y-purpura-evoluciones-prismaticas" />
+                <link rel="alternate" hreflang="es" href="https://www.pokemon.com/es/jcc-pokemon/galeria-de-productos/coleccion-superpremium-de-escarlata-y-purpura-evoluciones-prismaticas" />
+                <link rel="alternate" hreflang="de" href="https://www.pokemon.com/de/pokemon-sammelkartenspiel/Produktgalerie/super-premium-kollektion-karmesin-purpur-prismatische-entwicklungen" />
+                <link rel="alternate" hreflang="en" href="https://www.pokemon.com/us/pokemon-tcg/product-gallery/scarlet-violet-prismatic-evolutions-super-premium-collection" />
+                <link rel="alternate" hreflang="fr" href="https://www.pokemon.com/fr/jcc-pokemon/galerie-produits/collection-super-premium-ecarlate-et-violet-evolutions-prismatiques" />
+                <link rel="alternate" hreflang="it" href="https://www.pokemon.com/it/gcc/galleria-prodotti/collezione-super-premium-dellespansione-scarlatto-e-violetto-evoluzioni-prismatiche" />
+
+<meta charset="utf-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+<meta http-equiv="Content-Language" content="fr"/>
+<meta name="language" content="fr"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+
+<meta name="twitter:card" content="summary" />
+
+    <meta name="pkm-title" content="JCC&amp;nbsp;Pokémon : Collection Super-Premium Écarlate et Violet – Évolutions Prismatiques" />
+    <meta property="og:title" content="JCC&amp;nbsp;Pokémon : Collection Super-Premium Écarlate et Violet – Évolutions Prismatiques" />
+<meta name="twitter:title" content="JCC&amp;nbsp;Pokémon : Collection Super-Premium Écarlate et Violet – Évolutions Prismatiques" />
+
+        <meta name="pkm-image" content="https://www.pokemon.com/static-assets/content-assets/cms2-fr-fr/img/trading-card-game/series/incrementals/2025/sv8pt5-super-premium-collection/sv8pt5-super-premium-collection-169-fr.png"/>
+<meta property="og:image" content="https://www.pokemon.com/static-assets/content-assets/cms2-fr-fr/img/trading-card-game/series/incrementals/2025/sv8pt5-super-premium-collection/sv8pt5-super-premium-collection-169-fr.png" />
+<meta name="twitter:image" content="https://www.pokemon.com/static-assets/content-assets/cms2-fr-fr/img/trading-card-game/series/incrementals/2025/sv8pt5-super-premium-collection/sv8pt5-super-premium-collection-169-fr.png" />
+
+
+
+    <meta name="description" content="La Collection Super-Premium Écarlate et Violet – Évolutions Prismatiques du JCC Pokémon est incroyable !" />
+    <meta property="og:description" content="La Collection Super-Premium Écarlate et Violet – Évolutions Prismatiques du JCC Pokémon est incroyable !" />
+    <meta name="twitter:description" content="La Collection Super-Premium Écarlate et Violet – Évolutions Prismatiques du JCC Pokémon est incroyable !" />
+    <meta name="pkm-description" content="La Collection Super-Premium Écarlate et Violet – Évolutions Prismatiques du JCC Pokémon est incroyable !" />
+
+    <meta name="keywords" content="Pokémon TCG, Scarlet, Violet, Prismatic, Evolutions, Super-Premium, Collection" />
+    <meta name="pkm-modified-date" content="20250225" />
+
+    <link rel="canonical" href="https://www.pokemon.com/fr/jcc-pokemon/galerie-produits/collection-super-premium-ecarlate-et-violet-evolutions-prismatiques" />
+
+<link rel="stylesheet" type="text/css" media="all" href="/static-assets/app/static3/pcom-next-footer/pcom-next-footer-reset.css?v=r1.1.8" />
+        <link rel="stylesheet" href="https://assets.pokemon.com/static2/_ui/css/template-d.css" />
+        <link rel="stylesheet" href="/static-assets/app/static3/css/iframe-embed.css" />
+
+        <title>JCC&nbsp;Pokémon : Collection Super-Premium Écarlate et Violet – Évolutions Prismatiques | www.pokemon.fr</title>
+	</head>
+	<body class="fr fluid custom-form-elements">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-V9L7"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+<div class="main-filler"></div>
+
+
+<nav class="main">
+
+    <div class="blocker"></div>
+
+    <div class="content-wrapper">
+
+        <div class="nav-bar" style="display: none;">
+            <a href="#" class="nav-toggle"><span
+                    class="icon icon_hamburger"></span></a>
+
+            <ul class="dashboard-open visible-mobile">
+                <li class="visible-signed-in">
+                    <a href="https://trainer.pokemon.com/profile">
+                        <div class="avatar-icon-wrapper">
+                            <img class="avatar-icon avatar-icon-mobile"
+                                 src="https://assets.pokemon.com/static2/_ui/img/chrome/profile-navigation/profile-nav-avatar.png"
+                                 alt="Voir le profil"/>
+                        </div>
+                    </a>
+                </li>
+
+                <li class="visible-not-signed-in">
+                    <a href="https://trainer.pokemon.com/profile">
+                        <div class="avatar-icon-wrapper">
+                            <img class="avatar-icon avatar-icon-mobile"
+                                src="https://assets.pokemon.com/static2/_ui/img/chrome/profile-navigation/profile-nav-signup.png"
+                                alt="Se connecter/s'inscrire"/>
+                        </div>
+                        <div class="sign-in-text-wrapper sign-in-text-wrapper-mobile">
+                            Connexion
+                        </div>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+
+    </div>
+
+</nav>
+
+        <div class="container">
+
+
+    <section id="template-d-hero-slider" class="slider-widget preload-images">
+        <div class="slider-wrapper">
+            <div >
+                <ul class="slider">
+                            <li data-analytics-label="/static-assets/content-assets/cms2-fr-fr/img/trading-card-game/series/incrementals/2025/sv8pt5-super-premium-collection/sv8pt5-super-premium-collection-169-fr.png">
+                                <div class="img-wrap">
+                                    <img data-preload-src="/static-assets/content-assets/cms2-fr-fr/img/trading-card-game/series/incrementals/2025/sv8pt5-super-premium-collection/sv8pt5-super-premium-collection-169-fr.png" class="hero preload" alt="JCC Pokémon : Collection Super-Premium Écarlate et Violet – Évolutions Prismatiques" src="/static-assets/content-assets/cms2-fr-fr/img/trading-card-game/series/incrementals/2025/sv8pt5-super-premium-collection/sv8pt5-super-premium-collection-169-fr.png"/>
+                                </div>
+                            </li>
+                            <li data-analytics-label="/static-assets/content-assets/cms2/img/trading-card-game/series/incrementals/2025/sv8pt5-super-premium-collection/slider/01.png">
+                                <div class="img-wrap">
+                                    <img data-preload-src="/static-assets/content-assets/cms2/img/trading-card-game/series/incrementals/2025/sv8pt5-super-premium-collection/slider/01.png" class="hero preload" alt="JCC Pokémon : Collection Super-Premium Écarlate et Violet – Évolutions Prismatiques" src="/static-assets/content-assets/cms2/img/trading-card-game/series/incrementals/2025/sv8pt5-super-premium-collection/slider/01.png"/>
+                                </div>
+                            </li>
+                            <li data-analytics-label="/static-assets/content-assets/cms2/img/trading-card-game/series/incrementals/2025/sv8pt5-super-premium-collection/slider/02.png">
+                                <div class="img-wrap">
+                                    <img data-preload-src="/static-assets/content-assets/cms2/img/trading-card-game/series/incrementals/2025/sv8pt5-super-premium-collection/slider/02.png" class="hero preload" alt="JCC Pokémon : Collection Super-Premium Écarlate et Violet – Évolutions Prismatiques" src="/static-assets/content-assets/cms2/img/trading-card-game/series/incrementals/2025/sv8pt5-super-premium-collection/slider/02.png"/>
+                                </div>
+                            </li>
+                            <li data-analytics-label="/static-assets/content-assets/cms2/img/trading-card-game/series/incrementals/2025/sv8pt5-super-premium-collection/slider/03.png">
+                                <div class="img-wrap">
+                                    <img data-preload-src="/static-assets/content-assets/cms2/img/trading-card-game/series/incrementals/2025/sv8pt5-super-premium-collection/slider/03.png" class="hero preload" alt="JCC Pokémon : Collection Super-Premium Écarlate et Violet – Évolutions Prismatiques" src="/static-assets/content-assets/cms2/img/trading-card-game/series/incrementals/2025/sv8pt5-super-premium-collection/slider/03.png"/>
+                                </div>
+                            </li>
+                </ul>
+
+                <span class="notch-bottom-left hidden-mobile"></span>
+
+            </div>
+        </div>
+
+        <section class="layout-ruler section">
+            <div class="column-8 push-1"></div>
+        </section>
+
+    </section>
+
+	        <section class="mosaic section template-d">
+                <div class="column-8 push-1">
+                    <article class="full-article">
+                        <div class="content-block content-block-full">
+
+                            <h1 class="fr-title" >JCC&nbsp;Pokémon : Collection Super-Premium <em>Écarlate et Violet – Évolutions Prismatiques</em></h1>
+
+
+                            <div class="full-article-body" >
+                                        <div class="date generic-date" style="margin-top: -11px; margin-bottom: 23px;">Date de sortie : 2e trimestre 2025</div>
+<p>&Eacute;voli et ses &Eacute;volutions rayonnent de joie et d&rsquo;amiti&eacute;, et gr&acirc;ce aux adorables accessoires de cette collection, vous rayonnerez tout autant lors de votre prochain grand combat. Vous trouverez &agrave; l&rsquo;int&eacute;rieur une carte promo au style &laquo;&nbsp;illustration sp&eacute;ciale rare&nbsp;&raquo; d&rsquo;&Eacute;voli en tant que Pok&eacute;mon-ex T&eacute;racristal Stellaire, pr&ecirc;t &agrave; &eacute;voluer gr&acirc;ce &agrave; son ADN Arc-en-Ciel.</p>
+<div style="padding: 4px 0 10px 0;">
+<div style="text-align: center; background-color: #f2f2f2; border-radius: 5px; padding: 6px;">
+<div style="width: 245px; display: inline-block; background-color: #646464; margin: 6px; vertical-align: middle; box-shadow: 2px 2px 8px #212121; border-radius: 13px;"><span class="lightbox-image--container"><a class="lightbox-image--a" href="/static-assets/content-assets/cms2-fr-fr/img/cards/full/SVP/SVP_FR_174.png" data-lightbox="66fa4dfc0e7406719f78e76d8d643727"><img class="lightbox-image--image" src="/static-assets/content-assets/cms2-fr-fr/img/cards/web/SVP/SVP_FR_174.png"></a></span></div>
+</div>
+</div>
+<p>Vous obtiendrez &eacute;galement un &eacute;tui pour deck tout doux d&rsquo;&Eacute;voli, un tapis de jeu, un ensemble complet de prot&egrave;ge-cartes magnifiquement illustr&eacute;s d&rsquo;&Eacute;voli et de ses &Eacute;volutions, ainsi que plus d&rsquo;une dizaine de boosters de l&rsquo;extension sp&eacute;ciale <em>&Eacute;carlate et Violet&nbsp;&ndash; &Eacute;volutions Prismatiques</em>.</p>
+<p>La Collection Super-Premium <em>&Eacute;carlate et Violet&nbsp;&ndash; &Eacute;volutions Prismatiques</em> du JCC&nbsp;Pok&eacute;mon contient&nbsp;:</p>
+<ul class="list">
+<li>
+<p>1&nbsp;carte promo brillante enti&egrave;rement illustr&eacute;e d&rsquo;&Eacute;voli-ex&nbsp;;</p>
+</li>
+<li>
+<p>1&nbsp;deck tout doux d&rsquo;&Eacute;voli&nbsp;;</p>
+</li>
+<li>
+<p>1&nbsp;tapis de jeu d&rsquo;&Eacute;voli et de ses &Eacute;volutions&nbsp;;</p>
+</li>
+<li>
+<p>65&nbsp;prot&egrave;ge-cartes au motif d&rsquo;&Eacute;voli et de ses &Eacute;volutions&nbsp;;</p>
+</li>
+<li>
+<p>15&nbsp;boosters <em>&Eacute;carlate et Violet&nbsp;&ndash; &Eacute;volutions Prismatiques</em> du JCC&nbsp;Pok&eacute;mon&nbsp;;</p>
+</li>
+<li>
+<p>1&nbsp;carte &agrave; code pour le <a href="https://tcg.pokemon.com/tcgl"><em>JCC&nbsp;Pok&eacute;mon&nbsp;Live</em></a>.</p>
+</li>
+</ul>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="hidden-mobile">
+<div class="column-4 push-9" >
+    <div class="content-block content-block-full more-cards-block">
+        <a class="button button-lightblue" href="/fr/jcc-pokemon/galerie-produits">Retour à la galerie</a>
+    </div>
+
+
+
+</div>
+                </div>
+
+                <div class="loader"></div>
+            </section>
+
+            <div class="visible-mobile">
+<div class="column-4 push-9" >
+    <div class="content-block content-block-full more-cards-block">
+        <a class="button button-lightblue" href="/fr/jcc-pokemon/galerie-produits">Retour à la galerie</a>
+    </div>
+
+
+
+</div>
+            </div>
+
+        </div>
+
+
+  <div id="back-to-top" class="visible-mobile">
+    <span class="offscreen">Haut de la page</span>
+  </div>
+
+  <footer class="global-footer">
+  </footer>
+
+<div id="modal" class="popup">
+    <div class="externalLink">
+        <h6>
+
+            Vous allez quitter un site géré par The Pokémon Company International, Inc.
+
+        </h6>
+        <p>
+
+            The Pokémon Company International décline toute responsabilité quant au contenu des sites Web vers lesquels des liens sont proposés et qui ne sont pas gérés par elle. Les politiques de sécurité et relatives à la vie privée appliquées par ces sites Web peuvent différer des normes utilisées par The Pokémon Company International.
+
+        </p>
+        <div class="buttons-wrapper">
+            <a href="#" class="button button-green arrow-right continueBtn">
+
+                Continuer
+
+            </a>
+            <a href="#" class="button button-darkgray arrow-left closeBtn">
+
+                Annuler
+
+            </a>
+        </div>
+    </div>
+</div>
+
+<div id="pokemon-center-modal" class="popup">
+    <div class="externalLink centerLink">
+        <h6>
+            Cliquez sur Continuer pour visiter PokemonCenter.com, notre boutique en ligne officielle.
+        </h6>
+        <h6>
+            Les politiques de sécurité et de protection de la vie privée sont différentes.
+        </h6>
+        <div class="buttons-wrapper">
+            <a href="#" class="button button-green arrow-right continueBtn">
+
+                Continuer
+
+            </a>
+            <a href="#" class="button button-darkgray arrow-left closeBtn" target="_blank">
+
+                Annuler
+
+            </a>
+        </div>
+    </div>
+</div>
+
+<div id="site-search-modal" class="popup">
+
+	<form id="site-search-widget" class="form-analytics" name="site-search-modal">
+		<span class="search"><input type="search" placeholder="Rechercher" name="search" id="site-search-widget-term" autocomplete="off" /></span>
+		<span class="submit icon icon_search"><input type="submit" value="" id="site-search-widget-submit"/></span>
+        <div id="modal-search-results"></div>
+	</form>
+</div>
+
+<div id='report-screen-name-success-modal' class='popup'>
+  <h6>Rapport de nom d'utilisateur inapproprié</h6>
+
+  <div class='modalBox'>
+    <img src="https://assets.pokemon.com/static2/_ui/img/chrome/external_link_bumper.png" alt="" class="hidden-mobile" />
+
+    <p>
+    Les administrateurs de Pokemon.fr ont été informés et vont s'assurer que ce nom d'utilisateur est conforme aux Conditions d'utilisation.
+    </p>
+
+    <div class='buttons-wrapper'>
+      <a href='#' class='button button-orange closeBtn'>
+        Fermer
+      </a>
+    </div>
+  </div>
+</div>
+
+<div id='report-screen-name-failure-modal' class='popup'>
+  <h6>Rapport de nom d'utilisateur inapproprié</h6>
+
+  <div class='modalBox'>
+    <img src="https://assets.pokemon.com/static2/_ui/img/chrome/external_link_bumper.png" alt="" class="hidden-mobile" />
+
+    <p>
+    Votre demande n'a pas pu être adressée. Veuillez réessayer. Si le problème persiste, veuillez contacter le Service client.
+    </p>
+
+    <div class='buttons-wrapper'>
+      <a href='#' class='button button-orange closeBtn'>
+        Fermer
+      </a>
+    </div>
+  </div>
+</div>
+
+<div id='popupScreen' class="popupScreen"></div>
+
+
+  
+    
+<div id="video-modal" class="popup">
+<span class="watch-token-info"><span class="token_icon"></span><p class="token_verbal">Regarder TV Pokémon vous a permis de gagner <span class="token_amount">0</span> jetons !</p></span>
+    <div class="video-modal-wrapper">
+
+        <header class="video-header">
+            <h4 id="episodeInfo">
+
+            </h4>
+            <!-- HEADLINE -->
+            <h1 id="episodeTitle"></h1>
+        </header>
+
+        <div class="video-container">
+        </div>
+
+        <p class="legal" style="padding-top: 10px"></p>
+
+        <p class="video-summary">
+
+        </p>
+
+        
+
+        <a href="#" class="closeBtn button button-orange no-arrow right"><i class="icon icon_multiply"></i> Fermer</a>
+
+    </div>
+
+</div>
+
+
+<script type="text/javascript">
+    // define waitSeconds above require script tag
+    // to override the default, until main.js loads
+    window.requirejs = {
+        waitSeconds: 30 // when loaded, main.js also sets waitSeconds to 30
+    };
+</script>
+<script data-main="https://assets.pokemon.com/static2/_ui/js/template-d.js"
+        src="https://assets.pokemon.com/static2/_ui/js/vendor/require.js"></script>
+
+<script type="text/javascript">
+if (typeof _satellite !== "undefined") {
+  _satellite.pageBottom();
+}
+</script> 	<script type="text/javascript" src="/_Incapsula_Resource?SWJIYLWA=719d34d31c8e3a6e6fffd425f7e032f3&ns=2&cb=1117258974" async></script></body>
+</html>
