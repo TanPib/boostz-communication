@@ -62,11 +62,13 @@ const up = [...moves].sort((x, y) => y.v - x.v)[0], down = [...moves].sort((x, y
 const ups = moves.filter((m) => m.v > 0).length, downs = moves.filter((m) => m.v < 0).length;
 const S = [];
 
-// 1 - Cover: three boxes, the question.
+// 1 - Cover: three boxes, the question. The biggest rise in the centre (TanPib,
+// 01/01/2027: « Mets OP15 au centre »), the biggest fall on the left and the
+// second rise on the right, so the boxes show both sides of « 3 hausses, 3 baisses ».
 S.push(['1-couverture', `${mock}${head('LE RADAR DES SCELLÉS', GAME, SUBLINE)}
   <div class="abs h" style="left:0;top:170px;width:1080px;text-align:center;font-size:92px">Le radar<br><span style="color:${GC}">des scellés</span></div>
   <div class="abs mut" style="left:0;top:400px;width:1080px;text-align:center;font-weight:600;font-size:36px">${LINE} · du ${D0} au ${D1}</div>
-  ${box(P[1][0], 70, 560, 420, 420, -8, 2)}${box(P[2][0], 590, 560, 420, 420, 8, 2)}${box(P[0][0], 290, 510, 500, 500, 0, 4)}
+  ${(() => { const side = [...moves].sort((x, y) => y.v - x.v)[1]; return `${box(down.id, 70, 560, 420, 420, -8, 2)}${box(side.id, 590, 560, 420, 420, 8, 2)}${box(up.id, 290, 510, 500, 500, 0, 4)}`; })()}
   ${ups === downs ? st(560, 462, 470, 110, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:44px;color:${DARK};white-space:nowrap">${ups} hausses, ${downs} baisses</div>`, { fill: GC, r: 7, z: 5 })
     : st(620, 462, 400, 110, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:46px;color:${DARK};white-space:nowrap">${downs === 6 ? '6 sur 6 en baisse' : downs > ups ? `${downs} sur 6 en baisse` : `${ups} sur 6 en hausse`}</div>`, { fill: downs > ups ? DOWN : UP, r: 7, z: 5 })}
   <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div><div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`]);
