@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ guide des scellés One Piece 3, Premium Boosters et coffrets</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// "Le guide des produits scellés" (type 21), One Piece, part 3 (sat. 30/10/2027, 10:00, slug guide-scelles-op-premium):
+// the Premium Boosters and the boxed sets. Copied from guide-scelles-op-decks.html (part 2, 20/09/2027): products cut
+// out with outils/detoure.py (the Gift Collection Heroines and the Illustration Box vol.5 with their outline instead, the
+// white of the box touching the white ground), TCGplayer prices of our record converted to euros. Part 1
+// (produits-scelles.html#onepiece, 16/02/2027) showed the PRB in one line; part 2 the decks and the Extra Boosters.
+// Facts, official site en.onepiece-cardgame.com unless said, pages saved in donnees/pages/gsp-* and gsq-*, read on
+// 01/01/2027:
+// - PREMIUM BOOSTER -ONE PIECE CARD THE BEST- [PRB-01] (gsp-prb01-en.html): 08/11/2024, USD $5.49 per pack, 111+30
+//   card types, « Many popular cards from previous booster packs are included! Lots of them are also Alt-Art cards with
+//   brand new illustrations! », a new Sanji Leader card, « 30 brand new Don!! Cards », « Don!! Cards with gold foiling
+//   will also appear!! ». « 10-Card Booster Pack » is printed on the pack (TCGplayer photo).
+// - PRB-02 -THE BEST vol.2- (gsp-prb02-fr.html and -en.html): 03/10/2025, USD $5.49 per pack, « Les boosters PRB-02
+//   contiennent tous au moins 1 carte SR ou plus ! », DON!! cards in parallel and super-parallel versions, « Sanji débarque
+//   en carte super-parallèle », event cards in foil-stamped parallel versions. Card types: the French page says 179+30,
+//   the English one 129+30; the rarity list of both sums to 179 (46+29+41+34+8+6+15), and the pack photo prints
+//   « 179+30 types in total »: 179 is used.
+// - Double Pack Set Vol.12 [DP-12] (gsq-dp12-en.html): 28/08/2026, USD $11.99, Booster Pack [OP-17] x2, DON!! Card x1
+//   (2 types), « the packaging doubles as a card case ». DP-13 has the same contents with OP-18 (gsq-dp13-en.html), but
+//   its only photo carries « SAMPLE »: DP-12 and DP-11 are shown (DP-11, gsq-dp11-en.html: 12/06/2026, OP-16 x2).
+// - Illustration Box Vol.5 (gsq-ib05c-en.html): 16/01/2026, USD $23.99, Booster Pack [PRB-02] x2, Booster Pack [OP-13]
+//   x2, Promotion Card x2 (2 types), « new illustration promo cards and booster packs ». Vol.7 and Vol.9
+//   (gsq-ib07-en.html, gsq-ib09-en.html): the same formula, USD $22.99; their photos carry « SAMPLE ».
+// - Gift Collection -ONE PIECE Heroines- [GC-2026] (gsq-gift-en.html): 20/11/2026, USD $44.99, Booster Pack [EB-05] x2,
+//   Special Sleeves 70 pcs, Promotion Card x10 (10 types). The Gift Collection 2023 (GC-01 printed on its box): price only.
+// - Premium Card Collection -Best Selection Vol.5- (gsq-bestsel5-en.html): « A collection of cards frequently used in
+//   player's decks [...] with new illustrations », « different versions of previously released cards featuring
+//   alternate illustrations », Card x12, Card booklet x1, USD $25.00, delivered February 2026, Premium Bandai.
+// - PEB-01 « Le dessin de vos rêves » (23/04/2027, 16 cards per pack, only foil cards, gsp-peb01-fr.html) is left out:
+//   no product photo and no price on 01/01/2027 (rafraichir: add it if it has both by then).
+// Prices: TCGplayer market price, English editions, our record of 01/01/2027 (donnees/scelles/2027-01-01.json, product
+// ids 545398, 545399, 628451, 628452, 704757, 693364, 669241, 727129, 484943, 657215), converted with the ECB rate of
+// 31/12/2026 (eurDu, 0.94473, the last rate before the record). They age: rafraichir in the captions JSON.
+// Photos: TCGplayer, Image workflow, 01/01/2027, cut out. None carries « SAMPLE ».
+window.PUB = '2027-10-30';
+const TIKTOK = location.hash === '#tiktok';
+const DAY = '2027-01-01';
+const OC = GAMES.onepiece[1];
+const SUB = 'Les produits scellés';
+const cut = (img) => img.replace(/\.\w+$/, '-detoure.png');
+const shot = (img, x, y, w, h, r, z = 1) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;z-index:${z};display:flex;align-items:center;justify-content:center">
+  <div style="position:relative;display:flex;transform:rotate(${r}deg)">
+    <div class="abs" style="left:-22%;top:-16%;right:-22%;bottom:-16%;background:radial-gradient(closest-side,${OC}66,${OC}22 60%,transparent);filter:blur(8px)"></div>
+    <img src="assets/${cut(img)}" style="position:relative;display:block;max-width:${w}px;max-height:${h}px;filter:drop-shadow(14px 16px 0 rgba(5,4,10,.85)) drop-shadow(0 26px 34px rgba(0,0,0,.55))"></div></div>`;
+const price = (v) => eurDu(v, DAY).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '&nbsp;') + '&nbsp;€';
+const [RATE_DAY] = tauxDu(DAY);
+const RATE_FR = RATE_DAY.split('-').reverse().join('/');
+const usdFr = (v) => v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '&nbsp;') + '&nbsp;$';
+const SRC_PRICE_OF = (...v) => `Prix&nbsp;: TCGplayer, prix de marché, édition anglaise, relevé BoostZ du 01/01/2027&nbsp;: ${v.map(usdFr).join(', ')} convertis au taux BCE du ${RATE_FR}.`;
+const SRC_END = 'Photos&nbsp;: TCGplayer. One Piece&nbsp;: ©&nbsp;Eiichiro Oda / Shueisha, Toei Animation, édité par Bandai.';
+const OFF = 'onepiece-cardgame.com (site officiel)';
+const sticker = (v, label, x = 250, w = 580, r = 1.5, y = 1066) => st(x, y, w, 100, `<div style="height:100%;display:flex;align-items:center;justify-content:center;gap:16px;color:${DARK}"><span class="h" style="font-size:54px;white-space:nowrap">${price(v)}</span><span class="ui" style="font-size:24px;line-height:1.15">${label},<br>édition anglaise</span></div>`, { fill: OC, r, z: 4 });
+const fact = (big, label, top) => `<div style="margin-top:${top}px"><span class="h" style="font-size:64px;color:${OC}">${big}</span><span class="ui" style="font-size:32px;margin-left:14px">${label}</span></div>`;
+const note = (t, top = 8) => `<div class="mut" style="font-weight:600;font-size:26px;line-height:1.3;margin-top:${top}px">${t}</div>`;
+carousel([
+  ['1-couverture', `${ghosts([[60, 1000, 80, -6], [940, 990, 70, 8]])}${track(0, 1180, .4)}${head('LE GUIDE · PARTIE 3', 'onepiece', SUB)}
+    ${shot('gsq-prb02-pack.jpg', 60, 190, 300, 460, -7, 3)}${shot('gsq-gift-heroines.jpg', 320, 240, 440, 420, 1, 4)}${shot('gsq-dp12.jpg', 730, 200, 300, 440, 7, 3)}
+    <div class="abs h" style="left:0;top:690px;width:1080px;text-align:center;font-size:88px">Les Premium Boosters<br><span style="color:${OC}">et les coffrets</span></div>
+    <div class="abs mut" style="left:0;top:950px;width:1080px;text-align:center;font-weight:600;font-size:36px">Ce qu’il y a dedans,<br>et ce que ça vaut aujourd’hui.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    ${TIKTOK ? '' : '<div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>'}`],
+  ['2-prb01', `${track(1, 335, .1)}${head('LE PREMIUM BOOSTER', 'onepiece', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:88px;white-space:nowrap">The Best</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${OC}">PRB-01, sorti le 08/11/2024</div>
+    ${shot('gsq-prb01-box.jpg', 30, 370, 490, 480, -3, 2)}${shot('gsq-prb01-pack.jpg', 250, 640, 250, 390, 7, 3)}
+    <div class="abs ui" style="left:560px;top:370px;width:460px">
+      ${fact('10', 'cartes par booster', 0)}
+      ${fact('111', 'cartes + 30 DON!!', 26)}
+      ${note('Les cartes les plus populaires des anciens boosters, souvent en version alternative avec un nouveau dessin, un Leader Sanji inédit et des cartes DON!! dorées.', 14)}</div>
+    ${sticker(28.16, 'le booster', 70, 450, -1.5, 1066)}${sticker(909.05, 'la boîte', 560, 450, 1.5, 1066)}
+    ${src(`Contenu&nbsp;: ${OFF}, page du PRB-01 (5,49&nbsp;$ le booster à sa sortie)&nbsp;; «&nbsp;10-Card Booster Pack&nbsp;» imprimé sur le booster. ${SRC_PRICE_OF(28.16, 909.05)} ${SRC_END}`)}`],
+  ['3-prb02', `${track(2, 335, .1)}${head('LE PREMIUM BOOSTER', 'onepiece', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:88px;white-space:nowrap">The Best vol.2</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${OC}">PRB-02, sorti le 03/10/2025</div>
+    ${shot('gsq-prb02-box.jpg', 30, 370, 490, 480, -3, 2)}${shot('gsq-prb02-pack.jpg', 250, 640, 250, 390, 7, 3)}
+    <div class="abs ui" style="left:560px;top:370px;width:460px">
+      ${fact('1&nbsp;SR', 'minimum par booster', 0)}
+      ${fact('179', 'cartes + 30 DON!!', 26)}
+      ${note('Des cartes DON!! en version parallèle et super-parallèle, Sanji en carte super-parallèle, des cartes Événement parallèles estampées.', 14)}</div>
+    ${sticker(11.83, 'le booster', 70, 450, -1.5, 1066)}${sticker(307.13, 'la boîte', 560, 450, 1.5, 1066)}
+    ${src(`Contenu&nbsp;: ${OFF}, pages du PRB-02 en français et en anglais (5,49&nbsp;$ le booster à sa sortie)&nbsp;; «&nbsp;179+30 types in total&nbsp;» imprimé sur le booster. ${SRC_PRICE_OF(11.83, 307.13)} ${SRC_END}`)}`],
+  ['4-double-pack', `${track(3, 335, .1)}${head('LE DOUBLE PACK SET', 'onepiece', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:88px;white-space:nowrap">Deux boosters</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${OC}">13 volumes, du DP-01 au DP-13</div>
+    ${shot('gsq-dp11.jpg', 20, 380, 300, 450, -5, 2)}${shot('gsq-dp12.jpg', 200, 450, 300, 450, 4, 3)}
+    <div class="abs ui" style="left:560px;top:370px;width:460px">
+      ${fact('2', 'boosters du set', 0)}
+      ${fact('1', 'carte DON!! à part', 26)}
+      ${note('avec l’un des 2 nouveaux dessins. Et la boîte sert ensuite de rangement.', 8)}
+      ${fact('11,99&nbsp;$', 'son prix', 26)}</div>
+    ${sticker(28.09, 'le DP-11', 70, 450, -1.5, 1066)}${sticker(39.39, 'le DP-12', 560, 450, 1.5, 1066)}
+    ${src(`Contenu&nbsp;: ${OFF}, pages des DP-11 (OP-16, sorti le 12/06/2026), DP-12 (OP-17, 28/08/2026) et DP-13 (OP-18, 20/11/2026)&nbsp;; volumes 1 à 13 d’après le relevé. ${SRC_PRICE_OF(28.09, 39.39)} ${SRC_END}`)}`],
+  ['5-illustration-box', `${track(4, 335, .1)}${head('L’ILLUSTRATION BOX', 'onepiece', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:88px;white-space:nowrap">Des dessins inédits</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${OC}">La vol.5, sortie le 16/01/2026</div>
+    ${shot('gsq-ib05.jpg', 30, 390, 500, 560, -3, 2)}
+    <div class="abs ui" style="left:560px;top:370px;width:460px">
+      ${fact('4', 'boosters', 0)}
+      ${note('2 PRB-02 et 2 OP-13.', 8)}
+      ${fact('2', 'cartes promo', 26)}
+      ${note('avec une nouvelle illustration.', 8)}
+      ${fact('23,99&nbsp;$', 'son prix', 26)}</div>
+    ${sticker(94.85, 'la vol.5', 250, 580, 1.5, 1066)}
+    ${src(`Contenu&nbsp;: ${OFF}, page de l’Illustration Box vol.5&nbsp;; les vol.7 et vol.9 suivent la même formule (4&nbsp;boosters, 2&nbsp;cartes promo). ${SRC_PRICE_OF(94.85)} ${SRC_END}`)}`],
+  ['6-gift', `${track(5, 335, .1)}${head('LA GIFT COLLECTION', 'onepiece', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:88px;white-space:nowrap">Le coffret cadeau</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${OC}">ONE PIECE Heroines, sorti le 20/11/2026</div>
+    ${shot('gsq-gift-heroines.jpg', 30, 370, 500, 600, -3, 2)}
+    <div class="abs ui" style="left:560px;top:370px;width:460px">
+      ${fact('10', 'cartes promo', 0)}
+      ${note('10 dessins différents.', 8)}
+      ${fact('2', 'boosters EB-05', 26)}
+      ${fact('70', 'protège-cartes', 26)}
+      ${fact('44,99&nbsp;$', 'son prix', 26)}</div>
+    ${sticker(62.85, 'l’Heroines', 70, 450, -1.5, 1066)}${sticker(398.05, 'la 2023', 560, 450, 1.5, 1066)}
+    ${src(`Contenu&nbsp;: ${OFF}, page du GC-2026. La Gift Collection 2023 (GC-01) en comparaison. ${SRC_PRICE_OF(62.85, 398.05)} ${SRC_END}`)}`],
+  ['7-premium-card', `${track(6, 335, .1)}${head('LA PREMIUM CARD COLLECTION', 'onepiece', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:88px;white-space:nowrap">12 cartes, 1 livret</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${OC}">Best Selection vol.5, vendue par Premium Bandai</div>
+    ${shot('gsq-pcc-best5.jpg', 50, 350, 450, 640, -3)}
+    <div class="abs ui" style="left:540px;top:370px;width:480px">
+      ${fact('12', 'cartes choisies', 0)}
+      ${note('parmi les plus jouées dans les decks, des cartes déjà sorties avec une nouvelle illustration, et un livret.', 8)}
+      ${fact('25&nbsp;$', 'son prix', 30)}</div>
+    ${sticker(82.18, 'la vol.5', 250, 580, 1.5, 1066)}
+    ${src(`Contenu&nbsp;: ${OFF}, page de la Premium Card Collection -Best Selection Vol.5- (livrée en février 2026). ${SRC_PRICE_OF(82.18)} ${SRC_END}`)}`],
+  ['8-boostz', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [110, 1050, 70, 4], [920, 1040, 80, -6]])}${track(7, 1200, .6)}${head('SUR BOOSTZ', 'onepiece', 'Le guide des produits scellés')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:92px">Booster ou coffret&nbsp;:<br><span style="color:${OC}">tu prends quoi&nbsp;?</span></div>
+    ${back('onepiece', 330, 470, 180, -8, 2)}${back('onepiece', 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>

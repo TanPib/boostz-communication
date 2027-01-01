@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ détail caché, les Dresseurs de 151</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Le détail caché" episode 15 (type 31), Pokémon, fri. 29/10/2027 18:00, slug detail-dresseurs-151. Copied from
+// detail-151.html (episode 8, 01/06/2027, the last Pokémon episode), which told the starters' story on the Illustration
+// Rares: this one stays on the Trainer cards of the same set (Écarlate et Violet, 151, MEW, French edition, 22/09/2023).
+// The Kanto Pokémon hidden in Trainer cards, everything read on the French scans themselves (TCGdex, 600 x 825,
+// ddk-fr-*.png, 01/01/2027):
+// - Fossile Dôme Ancien 152/165, Fossile Nautile Ancien 153/165, Vieil Ambre Ancien 154/165: « Objet », « DRESSEUR »,
+//   each drawn by AYUMI ODASHIMA (printed), « Jouez cette carte comme si c'était un Pokémon [incolore] de base avec 60 PV »
+//   (printed); the stone shows the shell of Kabuto and of Amonita, and each card carries a small round portrait of the
+//   Pokémon it becomes, with « Évolue en : Kabuto », « Évolue en : Amonita », « Évolue en : Ptéra ou Ptéra-ex » (printed).
+//   The Pokémon cards say it back: Kabuto 140/165 « Évolution de : Fossile Dôme Ancien », Amonita 138/165 « Évolution de :
+//   Fossile Nautile Ancien », Ptéra 142/165 « Évolution de : Vieil Ambre Ancien » (printed). Card text also in TCGCollector
+//   and Bulbapedia (« Antique Dome Fossil (151 152) », Trainer, Item, « Evolves into Kabuto »), web search of 01/01/2027.
+// - Charisme de Giovanni 204/165 (special illustration rare, Hideki Ishikawa, printed): Giovanni « curled up relaxing with
+//   his Persian » (Bleeding Cool, « Pokémon TCG Reveals Pokémon Card 151: Giovanni Special Illustration »,
+//   donnees/pages/ddk-bc-giovanni.html, read on 01/01/2027); the purple ball marked M on the table (a Master Ball) and
+//   the Poké Ball in his hand are on the scan. Persian 053/165's talent « Appel Rocket » searches the deck for « une carte
+//   Charisme de Giovanni » (printed).
+// No prices. No card of this post is in another post from 15/09 to 31/12/2027 (grep of PLANNING.md and the captions,
+// 01/01/2027).
+window.PUB = '2027-10-29';
+const C = GAMES.pokemon[1];
+const F = (n) => `assets/ddk-fr-${n}.png`;
+const R = 600 / 825;
+// A zoom of a card: crop [x0, y0, x1, y1] in fractions of the scan, shown w wide.
+const zoom = (img, x, y, w, crop, z = 6, rot = 0) => { const iw = w / (crop[2] - crop[0]), ih = iw / R, h = Math.round((crop[3] - crop[1]) * ih);
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;overflow:hidden;border:6px solid ${C};border-radius:18px;box-shadow:10px 10px 0 ${SHADOW};z-index:${z};background:#000;box-sizing:content-box;transform:rotate(${rot}deg)">
+    <img src="${img}" style="position:absolute;max-width:none;width:${iw}px;height:${ih}px;left:${-crop[0] * iw}px;top:${-crop[1] * ih}px"></div>`; };
+const zh = (w, crop) => Math.round((crop[3] - crop[1]) * (w / (crop[2] - crop[0])) / R) + 12;
+// A ring around the crop of a card drawn at (x, y), w wide (8 px border inside).
+const ring = (x, y, w, crop) => { const h = Math.round(w / R), iw = w - 16, ih = h - 16;
+  const x0 = x + 8 + crop[0] * iw - 6, y0 = y + 8 + crop[1] * ih - 6, w0 = (crop[2] - crop[0]) * iw + 12, h0 = (crop[3] - crop[1]) * ih + 12;
+  return `<svg class="abs" width="1080" height="1350" style="left:0;top:0;z-index:5;overflow:visible"><rect x="${x0}" y="${y0}" width="${w0}" height="${h0}" rx="16" fill="none" stroke="${C}" stroke-width="7"/></svg>`; };
+const ccard = (n, x, y, w, r = 0, z = 2) => card(F(n), x, y, w, r, z, { h: Math.round(w / R) });
+// The portrait and « Évolue en » line of a fossil, and the « Évolution de » line of its Pokémon.
+const ICON = [.53, .395, .965, .545], EVO = [.02, .086, .62, .163];
+// [id, fossil number, Pokémon number, title, text]
+const FOSSILS = [
+  ['kabuto', 152, 140, `Fossile Dôme Ancien<br><span style="color:${C}">cache Kabuto</span>`,
+    'La carapace de <b>Kabuto</b> dessinée dans la pierre, et son portrait dans le coin&nbsp;: «&nbsp;Évolue en&nbsp;: Kabuto&nbsp;». Kabuto 140/165 répond «&nbsp;Évolution de&nbsp;: Fossile Dôme Ancien&nbsp;».'],
+  ['amonita', 153, 138, `Fossile Nautile Ancien<br><span style="color:${C}">cache Amonita</span>`,
+    'La coquille en spirale d’<b>Amonita</b> dans la roche, battue par les vagues, et son portrait dans le coin. La carte Amonita 138/165 en est l’évolution.'],
+  ['ptera', 154, 142, `Vieil Ambre Ancien<br><span style="color:${C}">cache Ptéra</span>`,
+    'Rien dans l’ambre… sauf le petit <b>Ptéra</b> dans le coin&nbsp;: «&nbsp;Évolue en&nbsp;: Ptéra ou Ptéra-ex&nbsp;». Ptéra 142/165 en évolue.'],
+];
+const N = FOSSILS.length + 1;
+const FW = 380, PW = 360;
+const SRC_CARDS = 'Images&nbsp;: TCGdex, cartes françaises (Écarlate et Violet, 151). Les cercles et les zooms sont les nôtres. Pokémon&nbsp;: ©&nbsp;Pokémon / Nintendo / Creatures / GAME FREAK.';
+const fossil = ([id, fn, pn, title, txt], i) => { const ICO = fn === 154 ? [.40, .395, .965, .545] : ICON; return [`${i + 2}-${id}`, `${head(`LE DÉTAIL CACHÉ · ${i + 1}/${N}`, 'pokemon')}
+    <div class="abs h" style="left:70px;top:140px;font-size:62px;line-height:1.05">${title}</div>
+    ${ccard(fn, 90, 300, FW, 0, 2)}${ring(90, 300, FW, ICO)}
+    ${ccard(pn, 630, 300, PW, 0, 2)}${ring(630, 300, PW, EVO)}
+    <div class="abs h" style="left:${90 + FW}px;width:${630 - 90 - FW}px;top:500px;text-align:center;font-size:70px;color:${C};z-index:7">›</div>
+    ${zoom(F(fn), 70, 842, 430, ICO, 6, -1.5)}
+    ${zoom(F(pn), 560, 842, 450, EVO, 6, 1.5)}
+    ${st(70, 1075, 940, 140, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 40px;font-size:29px;line-height:1.26;font-weight:600;color:${DARK}"><span>${txt}</span></div>`, { fill: C, r: -1, z: 7 })}
+    ${src(`Une carte Objet, dessinée par Ayumi Odashima&nbsp;: «&nbsp;Jouez cette carte comme si c’était un Pokémon […] de base avec 60&nbsp;PV&nbsp;». ${SRC_CARDS}`)}`]; };
+// Giovanni's special illustration rare: Persian and the Master Ball.
+const GW = 520, GH = Math.round(GW / R);
+const PERSIAN = [.13, .35, .60, .632], BALL = [.725, .395, .805, .46], TALENT = [.03, .505, .97, .63];
+carousel([
+  ['1-couverture', `${ghosts([[60, 1070, 70, -6], [950, 1060, 70, 8]])}${track(0, 1215, .15)}${head('LE DÉTAIL CACHÉ', 'pokemon')}
+    <div class="abs h" style="left:0;top:170px;width:1080px;text-align:center;font-size:104px">Tu l’avais<br><span style="color:${C}">déjà vu&nbsp;?</span></div>
+    <div class="abs ui mut" style="left:0;top:440px;width:1080px;text-align:center;font-size:36px;font-weight:600;line-height:1.3">Des Pokémon de Kanto cachés<br>dans des cartes Dresseur de 151</div>
+    ${ccard(152, 95, 620, 300, -8, 2)}
+    ${ccard(154, 685, 620, 300, 8, 2)}
+    ${ccard(204, 380, 590, 320, 0, 3)}
+    <div class="abs" style="left:70px;top:1250px">${wordmark(46)}</div><div class="abs ui mut" style="right:70px;top:1258px;font-size:30px">Swipe →</div>`],
+  ...FOSSILS.map(fossil),
+  [`5-giovanni`, `${head(`LE DÉTAIL CACHÉ · ${N}/${N}`, 'pokemon')}
+    <div class="abs h" style="left:70px;top:140px;font-size:62px;line-height:1.05">Charisme de Giovanni<br><span style="color:${C}">cache Persian</span></div>
+    ${ccard(204, 70, 300, GW, 0, 2)}${ring(70, 300, GW, PERSIAN)}${ring(70, 300, GW, BALL)}
+    ${zoom(F(204), 640, 300, 370, PERSIAN, 6, 2)}
+    ${ccard('053', 720, 668, 240, 4, 2)}${ring(720, 668, 240, TALENT)}
+    ${st(70, 1045, 940, 160, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 40px;font-size:28px;line-height:1.28;font-weight:600;color:${DARK}"><span>Giovanni se détend avec <b>son Persian</b>, une Master Ball posée sur la table. Et le talent «&nbsp;Appel Rocket&nbsp;» de Persian 053/165 va chercher… une carte Charisme de Giovanni.</span></div>`, { fill: C, r: 1, z: 7 })}
+    ${src(`Illustration spéciale 204/165, par Hideki Ishikawa. Source&nbsp;: Bleeding Cool («&nbsp;Giovanni, qui se détend avec son Persian&nbsp;»). ${SRC_CARDS}`)}`],
+  [`6-fin`, `${ghosts([[110, 600, 80, -6], [900, 610, 90, 8]])}${track(5, 1200, .6)}${head('LE DÉTAIL CACHÉ', 'pokemon')}
+    <div class="abs h" style="left:0;top:220px;width:1080px;text-align:center;font-size:92px">Tu connais un autre<br><span style="color:${C}">détail caché ?</span></div>
+    <div class="abs ui mut" style="left:0;top:470px;width:1080px;text-align:center;font-size:38px;line-height:1.3">Dis-le en commentaire,<br>on le met dans le prochain&nbsp;👇</div>
+    ${closing(800)}`],
+]);
+</script></body></html>

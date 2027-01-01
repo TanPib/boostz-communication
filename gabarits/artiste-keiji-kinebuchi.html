@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ zoom Keiji Kinebuchi</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// "Zoom sur un artiste", Pokémon, sun. 31/10/2027 (10:00): Keiji Kinebuchi (slug artiste-keiji-kinebuchi). Copied from
+// artiste-tomokazu-komiya.html (01/08/2027, the last Pokémon spotlight). Facts read on 01/01/2027:
+//  - Bulbapedia, « Keiji Kinebuchi » (donnees/pages/kin-bulba.html, last edited 07/11/2026): a 3D illustrator, « one of
+//    the few 3D artists » when the TCG was first released, « making his art for the first few expansions instantly
+//    recognizable »; he worked with LightWave 3D; « many of the Pokémon he created images for were composed of very
+//    simple shapes, consisting of basic textures and lighting effects »; « the art for the majority of early Trainer
+//    cards », and Trainer card art « almost exclusively » later on; « He had invited Mitsuhiro Arita to join the project »
+//    (Arita on Twitter); his last illustrations in the Aquapolis expansion; credited on all Basic Energy cards (and a few
+//    Special Energy cards) until Expedition; « Mitsuhiro Arita designed the Energy symbols on the cards, whereas Kinebuchi
+//    designed the Energy cards' layouts » (Arita on Twitter); « In total, Kinebuchi illustrated 107 cards, excluding
+//    reprints ». Paraphrased on the slides, never quoted. Bulbapedia also gives a death « c.2002 » from a blog: left out.
+//  - Every scan shown reads « Illus. Keiji Kinebuchi » (French Wizards-era cards, TCGdex, 600 x 825, kin-*.png,
+//    01/01/2027); TCGdex credits him on 140 French and 219 English entries (kin-tcgdex-fr.json, -en.json).
+// Prices: our own Cotes record (donnees/cotes/pokemon/2027-01-01.json, Cardmarket via TCGdex): the average of the sales
+// of the last 30 days (avg30), all languages, all editions and conditions; the app's CardPrice has no Pokémon rows for
+// these Wizards cards. To check again 28 days before publication (rafraichir in the captions JSON).
+// No portrait: no freely licensed photo of him was found on Wikimedia Commons (its search answered HTTP 429 to our
+// workflow on 01/01/2027; the only known photo, « c. 1997 » on Bulbapedia, comes from a fan-club magazine, not a free
+// licence). None is shown.
+window.PUB = '2027-10-31';
+const G = 'pokemon', GC = GAMES[G][1], SUB = 'Zoom sur un artiste';
+const IMG = (n) => `assets/kin-${n}.png`;
+const CRED = 'Scans&nbsp;: TCGdex (cartes françaises). Pokémon ©&nbsp;Nintendo / Creatures / GAME&nbsp;FREAK.';
+const ccard = (img, x, y, w, r, z) => card(img, x, y, w, r, z, { h: Math.round(w * 1.375) });
+const row = (y, img, name, set, v) => `${ccard(img, 90, y, 140, -3, 3)}
+  <div class="abs" style="left:280px;top:${y + 4}px;width:730px">
+    <div class="ui" style="font-size:36px;white-space:nowrap">${name}</div><div class="mut" style="font-weight:600;font-size:24px;margin-top:2px;white-space:nowrap">${set}</div>
+    <div style="display:flex;align-items:center;gap:22px;margin-top:10px"><span class="h" style="font-size:46px;color:${GC};min-width:230px;white-space:nowrap">${eur(v)}</span><div style="white-space:nowrap"><div class="ui" style="font-size:24px;line-height:1.15">moyenne sur 30 jours</div><div class="mut" style="font-size:20px;font-weight:600;line-height:1.2">Cardmarket, toutes langues</div></div></div></div>`;
+const lbl = (x, w, y, t) => `<div class="abs mut" style="left:${x}px;width:${w}px;top:${y}px;font-weight:600;font-size:24px;text-align:center;line-height:1.25">${t}</div>`;
+const SRC_BP = 'Bulbapedia, «&nbsp;Keiji Kinebuchi&nbsp;» (lu le 01/01/2027)';
+carousel([
+  ['1-couverture', `${ghosts([[80, 1010, 70, -6], [930, 1010, 70, 8]])}${track(0, 1180, .4)}${head('ZOOM SUR UN ARTISTE', G, 'Keiji Kinebuchi')}
+    ${ccard(IMG('magneton-base1-9'), 100, 230, 290, -9, 2)}${ccard(IMG('electrode-base1-21'), 690, 230, 290, 9, 2)}${ccard(IMG('ectoplasma-base3-5'), 380, 190, 320, 0, 3)}
+    <div class="abs h" style="left:0;top:700px;width:1080px;text-align:center;font-size:76px;white-space:nowrap">Keiji Kinebuchi,<br><span style="color:${GC}">le pionnier de la 3D.</span></div>
+    <div class="abs mut" style="left:0;top:920px;width:1080px;text-align:center;font-weight:600;font-size:34px">Ses cartes des années Wizards, du set de base à Aquapolis.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ['2-qui', `${ghosts([[930, 975, 66, 8]])}${track(1, 1140, .15)}${head('QUI EST-CE ?', G, SUB)}
+    <div class="abs h" style="left:70px;top:186px;font-size:76px">Des Pokémon<br><span style="color:${GC}">en images 3D.</span></div>
+    ${ccard(IMG('magneton-base1-9'), 680, 180, 300, 4, 3)}
+    <div class="abs mut" style="left:630px;width:400px;top:610px;font-weight:600;font-size:24px;text-align:center">Magnéton, set de base, 9/102</div>
+    <div class="abs ui" style="left:70px;width:560px;top:400px;font-size:33px;line-height:1.4">À la sortie du jeu, il est l’un des rares artistes à travailler en 3D, sur le logiciel LightWave 3D. C’est lui qui fait entrer Mitsuhiro Arita dans le projet.</div>
+    ${st(70, 700, 940, 250, `<div style="padding:34px 46px;color:${DARK}"><div class="lab" style="font-size:22px;letter-spacing:3px">SON STYLE</div><div class="ui" style="font-size:33px;line-height:1.35;margin-top:14px">Des formes très simples, des textures de base, des jeux de lumière&nbsp;: la 3D de l’époque, qu’on reconnaît au premier coup d’œil.</div></div>`, { fill: GC, r: -1.5, z: 3 })}
+    ${src(`Source&nbsp;: ${SRC_BP}, d’après le Pokémon Card Fan Club et Mitsuhiro Arita. ${CRED}`)}`],
+  ['3-holos', `${track(2, 1200, .15)}${head('SES HOLOS', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:84px">Des Pokémon<br><span style="color:${GC}">comme sculptés.</span></div>
+    ${ccard(IMG('metamorph-base3-3'), 80, 430, 290, -4, 3)}${ccard(IMG('ectoplasma-base3-5'), 395, 410, 290, 0, 4)}${ccard(IMG('raflesia-base2-15'), 710, 430, 290, 4, 3)}
+    ${lbl(40, 360, 860, 'Métamorph<br>Fossile, 3/62')}${lbl(360, 360, 860, 'Ectoplasma<br>Fossile, 5/62')}${lbl(680, 360, 860, 'Raflésia<br>Jungle, 15/64')}
+    <div class="abs ui" style="left:70px;right:70px;top:970px;font-size:35px;line-height:1.35;text-align:center">Trois holos de Jungle et Fossile,<br>trois Pokémon en volume.</div>
+    ${src(`Jungle et Fossile, les deux extensions qui suivent le set de base (sorties anglaises en 1999), édition française. ${CRED}`)}`],
+  ['4-dresseurs', `${track(3, 1205, .15)}${head('LES DRESSEURS', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:84px">Les premiers<br><span style="color:${GC}">Dresseurs, c’est lui.</span></div>
+    ${ccard(IMG('recherche-base1-71'), 80, 430, 290, -4, 3)}${ccard(IMG('peluche-base1-70'), 395, 410, 290, 0, 4)}${ccard(IMG('rafale-base1-93'), 710, 430, 290, 4, 3)}
+    ${lbl(40, 360, 860, 'Recherche informatique<br>set de base, 71/102')}${lbl(360, 360, 860, 'Peluche Mélofée<br>set de base, 70/102')}${lbl(680, 360, 860, 'Rafale de vent<br>set de base, 93/102')}
+    <div class="abs ui" style="left:70px;right:70px;top:970px;font-size:35px;line-height:1.35;text-align:center">Il dessine la plupart des premières cartes Dresseur,<br>puis presque plus que des Dresseurs.</div>
+    ${src(`Source&nbsp;: ${SRC_BP}. Set de base, édition française. ${CRED}`)}`],
+  ['5-energies', `${track(4, 1205, .15)}${head('LES ÉNERGIES', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:84px">Son nom sur<br><span style="color:${GC}">chaque Énergie.</span></div>
+    ${ccard(IMG('energie-feu-base1-98'), 80, 430, 290, -4, 3)}${ccard(IMG('energie-eau-base1-102'), 395, 410, 290, 0, 4)}${ccard(IMG('energie-plante-base1-99'), 710, 430, 290, 4, 3)}
+    ${lbl(40, 360, 860, 'Énergie Feu<br>98/102')}${lbl(360, 360, 860, 'Énergie Eau<br>102/102')}${lbl(680, 360, 860, 'Énergie Plante<br>99/102')}
+    <div class="abs ui" style="left:70px;right:70px;top:970px;font-size:33px;line-height:1.35;text-align:center">Crédité sur toutes les Énergies de base jusqu’à Expedition (2002)&nbsp;: la mise en page est de lui, les symboles d’Arita.</div>
+    ${src(`Source&nbsp;: ${SRC_BP}, d’après Mitsuhiro Arita. Set de base, édition française. ${CRED}`)}`],
+  ['6-cote', `${track(5, 1215, .1)}${head('LEUR COTE', G, SUB)}
+    <div class="abs h" style="left:70px;top:160px;font-size:76px">Ses cartes,<br><span style="color:${GC}">à quel prix&nbsp;?</span></div>
+    ${row(360, IMG('ectoplasma-base3-5'), 'Ectoplasma', 'Fossile, 5/62, holo', 153.02)}
+    ${row(565, IMG('porygon2-neo3-12'), 'Porygon2', 'Neo Revelation, 12/64, holo', 36.72)}
+    ${row(770, IMG('magneton-base1-9'), 'Magnéton', 'Set de base, 9/102, holo', 25.15)}
+    ${row(975, IMG('raflesia-base2-15'), 'Raflésia', 'Jungle, 15/64, holo', 22.36)}
+    ${src('Cotes&nbsp;: moyenne des ventes Cardmarket sur 30&nbsp;jours, toutes langues, toutes éditions et tous états, relevé BoostZ du 01/01/2027 (via TCGdex). En tout, 107 cartes hors réimpressions, d’après Bulbapedia. ' + CRED)}`],
+  ['7-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(6, 1200, .6)}${head('SUR BOOSTZ', G, SUB)}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:96px">Tu as une carte<br><span style="color:${GC}">de Keiji Kinebuchi&nbsp;?</span></div>
+    ${back(G, 330, 470, 180, -8, 2)}${back(G, 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>
