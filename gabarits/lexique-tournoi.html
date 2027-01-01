@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ lexique TCG, épisode 14, les mots du tournoi</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-10-26';
+// Lexique TCG, episode 14 (tue. 26/10/2027, 10:00, slug lexique-tournoi): the words of the tournament, the 8 games,
+// so yellow (SUN). Copied from lexique-echange.html (episode 13, 24/09/2027): the dictionary cover asked for the
+// type (TanPib's remark on template 17, « aspect dictionnaire »), one word a slide, in the order a tournament goes:
+// deck, mulligan, side, méta, rondes suisses, top 8. The cards drawn are the app's own card backs (dos-*.svg): no
+// card is named, so no scan is needed and no card repeats within six weeks. No price, nothing that ages except the
+// rule documents (the Magic Comprehensive Rules change with each set: check 100.2a, 100.4a and 103.5 the day before).
+// Sources (read on 01/01/2027; pages saved in donnees/pages/lxt-*):
+// - Deck: Poképédia « Deck » (lxt-pokepedia-deck.html): « contenant exactement 60 cartes », at most 4 cards of the
+//   same name; Magic Comprehensive Rules of 19/06/2026 (lxt-mtg-cr.txt) 100.2a: « each deck has a minimum deck size
+//   of 60 cards »; Yu-Gi-Oh! Official Rulebook version 10 (lxt-ygo-rulebook.pdf, p. 6): « The Deck must be 40 to 60
+//   cards ».
+// - Mulligan: Magic CR 103.5 (the London mulligan: shuffle, draw seven again, then put as many cards on the bottom
+//   as mulligans taken); Poképédia « Deck »: « Si un des joueurs n'a pas de Pokémon de base parmi ses 7 cartes, il
+//   déclare une « misère » (ou mulligan) : il montre sa main à son adversaire, remélange sa main avec son deck et
+//   repioche 7 cartes [...] À chaque « misère », l'adversaire peut décider de piocher une carte supplémentaire. »
+// - Side: Magic CR 100.4 and 100.4a (« a sideboard may contain no more than fifteen cards », used « between games of
+//   a match »); Yu-Gi-Oh! rulebook v10: Side Deck 0 to 15 cards, swapped after each Duel of a Match, the Deck keeping
+//   exactly the same number of cards.
+// - Méta: the players' usage; no figure, no source claim.
+// - Rondes suisses: Magic Tournament Rules, appendix E (lxt-mtr-appendix-e.html): 33-64 players, 6 Swiss rounds, then
+//   a Top 8; 10.4 (lxt-mtr-10-4.html): « tournaments are assumed to follow the Swiss pairing algorithm »; the
+//   principle (same number of games for all, paired with a close score, never the same opponent twice, nobody
+//   eliminated): Lichess « Tournoi au système suisse », Chess.com « Swiss System » (searches of 01/01/2027).
+// - Top 8: MTR 10.4: playoff « between the top 2, 4, or 8 » after the Swiss rounds, seeded by the final standings,
+//   « the 1st place player plays the 8th place player, the 2nd [...] the 7th, the 3rd [...] the 6th, and the 4th
+//   [...] the 5th ».
+const S = (f) => 'assets/' + f;
+const lbl = (x, y, w, text, align = 'center', color = '#F5F2FB', size = 28) => `<div class="abs ui" style="left:${x}px;top:${y}px;width:${w}px;text-align:${align};font-size:${size}px;line-height:1.25;z-index:6;color:${color}">${text}</div>`;
+// The cover as a dictionary page (TanPib, 16/12/2026), as in the other episodes.
+const DICO_TABS = ['A B', 'C D', 'E G', 'H K', 'L N', 'O Q', 'R S', 'T Z'];
+const dico = (o) => {
+  const X = 105, Y = o.top || 290, W = 850, H = o.h || 750, hl = o.color || SUN, DK = '#2A2238', size = o.size || 132;
+  const l0 = o.word.normalize('NFD')[0].toUpperCase();
+  const tab = DICO_TABS.findIndex((t) => { const [a, b] = t.split(' '); return l0 >= a && l0 <= b; });
+  const sheet = (dx, dy, fill, z, extra = '') => `<div class="abs" style="left:${X + dx}px;top:${Y + dy}px;width:${W}px;height:${H}px;border:6px solid ${INK};border-radius:30px;background:${fill};transform:rotate(-1.5deg);z-index:${z};${extra}">`;
+  const tabs = DICO_TABS.map((t, i) => `<div class="abs" style="left:${W - 86}px;top:${92 + i * 80}px;width:120px;height:64px;border-radius:32px;background:${i === tab ? hl : DK}"><div class="ui" style="position:absolute;left:16px;top:0;line-height:64px;font-size:20px;color:${i === tab ? DARK : 'rgba(245,242,251,.85)'}">${t.replace(' ', '‑')}</div></div>`).join('');
+  return `${sheet(24, 22, '#B3A9CC', 2, `box-shadow:12px 12px 0 ${SHADOW}`)}</div>${sheet(12, 11, '#D9D2E8', 3)}</div>
+  ${sheet(0, 0, '#F6F4FA', 4, `overflow:hidden;color:${DARK}`)}
+    ${tabs}
+    <div class="abs" style="left:56px;right:130px;top:34px">
+      <div class="lab" style="display:flex;justify-content:space-between;font-size:20px;color:${VIOLET}"><span>${o.word.toUpperCase()}</span><span>${o.run}</span></div>
+      <div style="height:3px;background:${DARK};opacity:.18;margin-top:12px"></div>
+      <div style="margin-top:${o.gap || 18}px;white-space:nowrap"><span class="h" style="position:relative;display:inline-block;font-size:${size}px;letter-spacing:-2px;padding:0 12px;margin-left:-12px"><span style="position:absolute;left:0;right:0;bottom:6%;height:42%;background:${hl};transform:skewX(-8deg) rotate(-1deg);border-radius:6px"></span><span style="position:relative">${o.word}</span></span></div>
+      <div style="display:flex;align-items:baseline;gap:22px;margin-top:14px"><span style="font-family:'DejaVu Sans';font-size:36px;color:${VIOLET}">${o.phon}</span><span class="ui" style="font-size:34px;color:${VIOLET}">${o.cat}</span></div>
+      <div style="font-family:Exo;font-weight:600;font-size:28px;color:#6B6380;margin-top:6px">${o.ety}</div>
+      ${o.defs.map((d, i) => `<div style="display:flex;gap:16px;margin-top:${i ? 12 : 24}px;font-family:Exo;font-weight:600;font-size:35px;line-height:1.26"><span class="ui" style="color:${VIOLET}">${i + 1}.</span><span>${d}</span></div>`).join('')}
+      <div style="height:3px;background:${DARK};opacity:.12;margin-top:28px"></div>
+      <div class="lab" style="font-size:20px;color:${VIOLET};margin-top:20px">VOIR AUSSI</div>
+      <div class="ui" style="font-size:31px;line-height:1.4;margin-top:8px">${o.see.join(', ')}.</div>
+    </div>
+  </div>`;
+};
+// A pile of the app's card backs, its top card slightly turned, with a big figure and a label under it.
+const pile = (game, x, y, w, fig, name, sub) => `${[3, 2, 1].map((k) => `<div class="abs" style="left:${x + k * 7}px;top:${y + k * 7}px;width:${w}px;height:${w * 1.4}px;border:5px solid ${INK};border-radius:${w * .07}px;background:#2A2140;z-index:${3 - k}"></div>`).join('')}${back(game, x, y, w, -2, 4)}
+  <div class="abs" style="left:${x - 40}px;top:${y + w * 1.4 + 40}px;width:${w + 80}px;text-align:center;z-index:6"><div class="h" style="font-size:66px;color:${SUN};line-height:1">${fig}</div>
+  <div class="ui" style="font-size:28px;margin-top:8px">${name}</div><div style="font-family:Exo;font-weight:600;font-size:22px;color:${VSOFT};margin-top:4px;line-height:1.25">${sub}</div></div>`;
+// A hand of n card backs in a fan.
+const fan = (game, cx, y, n, w, spread = 11) => Array.from({ length: n }, (_, i) => { const a = (i - (n - 1) / 2) * spread; return `<div class="abs" style="left:${cx - w / 2 + (i - (n - 1) / 2) * w * .42}px;top:${y + Math.abs(i - (n - 1) / 2) * 10}px;width:${w}px;height:${w * 1.4}px;transform:rotate(${a}deg);transform-origin:50% 120%;border:5px solid ${INK};border-radius:${w * .07}px;overflow:hidden;box-shadow:6px 6px 0 ${SHADOW};z-index:${3 + i}"><img src="assets/dos-${game}.svg" style="width:100%;height:100%;display:block;object-fit:cover"></div>`; }).join('');
+const note = (x, y, w, h, html, fill = '#F5F2FB', r = 0, size = 28) => st(x, y, w, h, `<div class="ui" style="padding:26px 32px;font-size:${size}px;line-height:1.3;color:${DARK}">${html}</div>`, { fill, r, z: 6 });
+// The Top 8 bracket: seeds 1-8, 4-5, 2-7, 3-6, then the semi-finals and the final.
+const bracket = (x0, y0) => {
+  const rowH = 62, boxW = 210, pairs = [[1, 8], [4, 5], [2, 7], [3, 6]];
+  const seed = (x, y, n) => `<div class="abs" style="left:${x}px;top:${y}px;width:${boxW}px;height:50px;border:5px solid ${INK};border-radius:16px;background:#F5F2FB;box-shadow:6px 6px 0 ${SHADOW};display:flex;align-items:center;justify-content:center;z-index:5"><span class="ui" style="font-size:26px;color:${DARK}">${n}${n === 1 ? '<sup>er</sup>' : '<sup>e</sup>'}</span></div>`;
+  const box = (x, y, t, fill, h = 50) => `<div class="abs" style="left:${x}px;top:${y}px;width:${boxW}px;height:${h}px;border:5px solid ${INK};border-radius:20px;background:${fill};box-shadow:6px 6px 0 ${SHADOW};display:flex;align-items:center;justify-content:center;z-index:5"><span class="ui" style="font-size:27px;color:${DARK};text-align:center;line-height:1.15">${t}</span></div>`;
+  const line = (x, y, w, h) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${VSOFT};opacity:.75;z-index:4"></div>`;
+  let h = '';
+  pairs.forEach((p, k) => { const y = y0 + k * 2 * rowH; h += seed(x0, y, p[0]) + seed(x0, y + rowH, p[1]); h += line(x0 + boxW, y + 25, 40, 5) + line(x0 + boxW, y + rowH + 25, 40, 5) + line(x0 + boxW + 36, y + 25, 5, rowH + 5); });
+  const x1 = x0 + boxW + 110;
+  [0, 1].forEach((k) => { const yA = y0 + k * 4 * rowH + rowH / 2 + 25, yB = yA + 2 * rowH; h += line(x0 + boxW + 40, yA, 70, 5) + line(x0 + boxW + 40, yB, 70, 5);
+    h += box(x1, yA - 30, 'Demi-finale', '#D9D2E8', yB - yA + 60); });
+  const x2 = x1 + boxW + 110, yF = y0 + 4 * rowH - 20;
+  h += line(x1 + boxW, y0 + rowH * 1.5 + 25, 60, 5) + line(x1 + boxW, y0 + rowH * 5.5 + 25, 60, 5) + line(x1 + boxW + 55, y0 + rowH * 1.5 + 25, 5, rowH * 4 + 5) + line(x1 + boxW + 55, yF + 40, 55, 5);
+  h += box(x2, yF, 'Finale', SUN, 86);
+  return h;
+};
+const WORDS = [
+  ['Deck', `${pile('pokemon', 110, 600, 190, '60', 'Pokémon', 'exactement 60&nbsp;cartes')}${pile('magic', 445, 600, 190, '60+', 'Magic', 'au moins 60&nbsp;cartes')}${pile('yugioh', 780, 600, 190, '40 à 60', 'Yu-Gi-Oh!', 'de 40 à 60 cartes')}`,
+    'Le paquet de cartes que tu construis et que tu joues. Chaque jeu fixe sa taille.',
+    'Poképédia, «&nbsp;Deck&nbsp;»&nbsp;; Magic, règles complètes du 19/06/2026 (100.2a, en tournoi construit)&nbsp;; Yu-Gi-Oh!, livret de règles officiel, version&nbsp;10. Lus le 01/01/2027. Dos de cartes&nbsp;: ceux de l’appli BoostZ.'],
+  ['Mulligan', `${fan('magic', 290, 650, 7, 92, 8)}
+    ${lbl(60, 880, 480, `<span class="h" style="font-size:44px;color:${SUN}">Magic</span><br>Tu remélanges, tu repioches 7&nbsp;cartes, puis tu en mets 1&nbsp;sous ta bibliothèque par mulligan.`, 'center', '#F5F2FB', 27)}
+    ${fan('pokemon', 790, 650, 7, 92, 8)}
+    ${lbl(560, 880, 470, `<span class="h" style="font-size:44px;color:${SUN}">Pokémon</span><br>On dit «&nbsp;misère&nbsp;»&nbsp;: pas de Pokémon de base&nbsp;? Tu montres ta main et tu repioches 7&nbsp;cartes. L’adversaire peut piocher 1&nbsp;carte de plus.`, 'center', '#F5F2FB', 27)}`,
+    'Rejeter sa main de départ pour en piocher une nouvelle. Chaque jeu a sa règle, et son prix.',
+    'Magic, règles complètes du 19/06/2026 (103.5, le «&nbsp;mulligan de Londres&nbsp;»)&nbsp;; Poképédia, «&nbsp;Deck&nbsp;» (mise en place d’une partie). Lus le 01/01/2027.'],
+  ['Side', `${st(70, 600, 560, 470, `<div style="padding:26px 30px;color:${DARK}"><div class="lab" style="font-size:22px;letter-spacing:3px">SIDE · 15 CARTES AU PLUS</div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:18px">${Array.from({ length: 15 }, () => `<div style="border:4px solid ${DARK};border-radius:8px;overflow:hidden;aspect-ratio:5/7"><img src="${S('dos-magic.svg')}" style="width:100%;height:100%;object-fit:cover;display:block"></div>`).join('')}</div></div>`, { fill: '#F5F2FB', r: -1.5, z: 4 })}
+    ${lbl(670, 610, 340, `<span class="h" style="font-size:44px;color:${SUN}">Magic</span><br>le «&nbsp;sideboard&nbsp;»&nbsp;: 15&nbsp;cartes au plus, en tournoi construit.`, 'left', '#F5F2FB', 27)}
+    ${lbl(670, 830, 340, `<span class="h" style="font-size:44px;color:${SUN}">Yu-Gi-Oh!</span><br>le «&nbsp;Side Deck&nbsp;»&nbsp;: de 0 à 15&nbsp;cartes, et ton deck garde le même nombre de cartes.`, 'left', '#F5F2FB', 27)}`,
+    'Les cartes de réserve que tu glisses dans ton deck entre deux parties d’un match, contre le deck d’en face.',
+    'Magic, règles complètes du 19/06/2026 (100.4 et 100.4a)&nbsp;; Yu-Gi-Oh!, livret de règles officiel, version&nbsp;10 («&nbsp;Side Deck&nbsp;»). Lus le 01/01/2027.'],
+  ['Méta', `${back('onepiece', 120, 640, 180, -6, 3)}${back('lorcana', 450, 610, 180, 0, 4)}${back('starwarsunlimited', 780, 640, 180, 6, 3)}
+    ${lbl(70, 920, 300, `<span class="h" style="font-size:38px;color:${SUN}">«&nbsp;Le deck du méta&nbsp;»</span><br>celui que tout le monde joue.`, 'center', '#F5F2FB', 26)}
+    ${lbl(390, 920, 300, `<span class="h" style="font-size:38px;color:${SUN}">«&nbsp;Anti-méta&nbsp;»</span><br>construit pour le battre.`, 'center', '#F5F2FB', 26)}
+    ${lbl(710, 920, 300, `<span class="h" style="font-size:38px;color:${SUN}">«&nbsp;Hors méta&nbsp;»</span><br>un deck que personne n’attend.`, 'center', '#F5F2FB', 26)}`,
+    'Les decks les plus joués et qui gagnent le plus, en ce moment, dans un format. Il bouge à chaque extension.',
+    'Définition&nbsp;: l’usage des joueurs, dans tous les jeux. Aucun chiffre sur cette slide. Dos de cartes&nbsp;: ceux de l’appli BoostZ.'],
+  ['Rondes suisses', `${st(70, 600, 450, 470, `<div style="padding:30px 34px;color:${DARK}"><div class="lab" style="font-size:22px;letter-spacing:3px">EN TOURNOI MAGIC</div>
+      <div class="h" style="font-size:78px;line-height:1;margin-top:16px">33 à 64</div><div class="ui" style="font-size:30px;margin-top:4px">joueurs</div>
+      <div class="h" style="font-size:78px;line-height:1;margin-top:22px">6 rondes</div><div class="ui" style="font-size:30px;margin-top:4px">puis un top&nbsp;8</div></div>`, { fill: SUN, r: -1.5, z: 4 })}
+    ${note(560, 600, 450, 470, `<div class="lab" style="font-size:22px;letter-spacing:3px;color:${VIOLET}">LE PRINCIPE</div><div style="margin-top:14px">Tout le monde joue à chaque ronde.</div><div style="margin-top:12px">Tu affrontes un joueur qui a autant de points que toi, ou presque.</div><div style="margin-top:12px">Jamais deux fois le même, et personne n’est éliminé.</div>`, '#F5F2FB', 1.5, 28)}`,
+    'Des rondes où chacun joue contre un adversaire de son niveau au classement, jusqu’au dernier match.',
+    'Magic, règles de tournoi (MTR), annexe&nbsp;E (nombre de rondes recommandé) et 10.4&nbsp;; principe du système suisse&nbsp;: Lichess et Chess.com. Lus le 01/01/2027.'],
+  ['Top 8', `<div class="abs lab" style="left:60px;top:598px;width:310px;text-align:center;font-size:19px;letter-spacing:3px;color:${VSOFT};white-space:nowrap">QUARTS DE FINALE</div>${bracket(110, 636)}${lbl(740, 986, 290, `<span class="h" style="font-size:40px;color:${SUN}">1 contre 8</span><br>le premier du classement joue le dernier qualifié.`, 'left', '#F5F2FB', 25)}`,
+    'Les 8 premiers après les rondes suisses. Ensuite, élimination directe&nbsp;: une défaite et c’est fini.',
+    'Magic, règles de tournoi (MTR) 10.4&nbsp;: le 1<sup>er</sup> contre le 8<sup>e</sup>, le 2<sup>e</sup> contre le 7<sup>e</sup>, le 3<sup>e</sup> contre le 6<sup>e</sup>, le 4<sup>e</sup> contre le 5<sup>e</sup>, d’après le classement des rondes suisses. Lu le 01/01/2027.'],
+];
+const N = WORDS.length;
+const slug = (w) => w.replace(/&nbsp;/g, ' ').toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, '').replace(/ +/g, '-');
+carousel([
+  ['1-couverture', `${track(0, 1182, .2)}${head('LEXIQUE TCG · ÉPISODE 14', 'all')}
+    <div class="abs h" style="left:0;top:156px;width:1080px;text-align:center;font-size:80px">Les mots du tournoi</div>
+    ${dico({ word: 'tournoi', run: `${N} MOTS`, phon: '[tuʁ.nwa]', cat: 'n. m.', ety: 'De tournoyer.', size: 132,
+      defs: ['Au Moyen Âge, une fête où des chevaliers s’affrontaient.', 'TCG&nbsp;: une compétition où chacun joue son deck, ronde après ronde.'],
+      see: ['deck', 'mulligan', 'side', 'méta', 'rondes suisses', 'top 8'] })}
+    <div class="abs mut" style="left:0;top:1106px;width:1080px;text-align:center;font-weight:600;font-size:36px">Enregistre-le avant ton premier tournoi.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    ${location.hash === '#tiktok' ? '' : '<div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>'}`],
+  ...WORDS.map(([w, visual, def, ex], i) => [`${i + 2}-${slug(w)}`,
+    `${track(i + 1, 1170, .12)}${head(`LEXIQUE · ${i + 1}/${N}`, 'all')}
+    <div class="abs h" style="left:70px;top:190px;width:940px;font-size:${w.length > 12 ? 86 : 104}px;line-height:1;white-space:nowrap">${w}</div>
+    <div class="abs" style="left:0;top:0;width:1080px;height:1130px">${visual}</div>
+    ${st(70, 330, 940, 220, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 46px;font-size:36px;line-height:1.3;color:${DARK}">${def}</div>`, { fill: SUN, r: 1, z: 6 })}
+    ${src(ex)}`]),
+  [`${N + 2}-fin`, `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [110, 1110, 64, 4], [930, 1105, 64, -6]])}${track(N + 1, 1250, .3)}${head('LEXIQUE TCG', 'all')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:80px">Et toi,<br>ton premier tournoi,<br>c’était quand&nbsp;?<br><span style="color:${SUN}">Dis-le en commentaire.</span></div>
+    ${back('dragonball', 330, 600, 170, -8, 2)}${back('wow', 560, 600, 170, 7, 2)}
+    ${closing(900)}`],
+]);
+</script></body></html>

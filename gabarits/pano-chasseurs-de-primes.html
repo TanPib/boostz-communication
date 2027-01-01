@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ classeur panoramique chasseurs de primes</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Classeur panoramique" (type 7), sun. 24/10/2027, 18:00 (slug pano-chasseurs-de-primes): four bounty hunters of
+// Star Wars Unlimited, Boba Fett, Bossk, IG-88 and Cad Bane, on a binder's double page. Copied from
+// pano-spectres.html (19/09/2027): a 3240 x 1350 stage cut into three slides that join when swiped (the spine in
+// the middle of slide 2), then a closing slide. Four pockets a page: on the left each hunter's card of the first
+// sets (2024-2025), on the right the four of them together in Sans Foi Ni Loi (A Lawless Time, 2026).
+// Cards (names and numbers from the app's catalogue, CatalogCard, read on 01/01/2027; traits read on the scans:
+// every one of the eight carries « CHASSEUR DE PRIMES » / « BOUNTY HUNTER »):
+// - left page, English scans from swu-db.com (cdn.swu-db.com/images/cards/<SET>/<n>.png, 1117-1120 x 1560): the
+//   French images of these sets on starwarsunlimited.com are 300 x 419 only, too small for a pocket. Boba Fett,
+//   Désintégrateur (Étincelle de Rébellion 179/252), Bossk, Traqueur mortel (Étincelle de Rébellion 182/252),
+//   IG-88, Phlutdroïde meurtrier (Passage en vitesse lumière 141/262), Cad Bane, Preneur d'otages (Crépuscule de
+//   la République 187/257);
+// - right page, French images from starwarsunlimited.com (716 x 1000, the URLs of the app's catalogue): Boba Fett,
+//   Moyennant finances 214/264, Bossk, Se joint à notre joyeuse bande 31/264, IG-88, Programmé pour tuer 42/264,
+//   Cad Bane, Maintenant c'est à moi 32/264 (Sans Foi Ni Loi).
+// Years (searches of 01/01/2027: TCGIndex, Dexerto, TCGplayer's seller blog): Spark of Rebellion 08/03/2024,
+// Twilight of the Republic November 2024, Jump to Lightspeed March 2025, A Lawless Time 13/03/2026.
+// Facts: The Empire Strikes Back (1980), Vader calls bounty hunters to the Executor's bridge, Boba Fett, Bossk and
+// IG-88 among them (starwars.com, SyFy, IMDb; Wikipedia « Droid (Star Wars) », saved as donnees/pages/pcp-wiki-ig88.html);
+// Cad Bane first appears in The Clone Wars, season 1 finale « Hostage Crisis », aired 20/03/2009 (starwars.com
+// episode guide, Wikipedia « Cad Bane »), and his 2024 card is called « Preneur d'otages » (Hostage Taker).
+// Six-week rule: no Boba Fett, Bossk, IG-88 or Cad Bane card in PLANNING.md or the captions from 13/09 to
+// 05/12/2027 (the Boba Fett zoom is 10/01/2027, Bossk was in the 21/07/2027 Reel). No prices: nothing here ages.
+window.PUB = '2027-10-24';
+const G = 'starwarsunlimited', GC = GAMES[G][1], HUNT = '#E3B26B';
+const IMG = (k) => `assets/pcp-${k}.png`;
+const PW = 340, PH = Math.round(PW * 1000 / 716), GAP = 22, PAD = 28, SP = 40;
+const PAGE_W = 4 * PW + 3 * GAP + 2 * PAD, PAGE_H = PH + 2 * PAD;
+const LX = 1620 - SP / 2 - PAGE_W, RX = 1620 + SP / 2, PY = 270;
+// [file key, French name, the card's subtitle, set and year].
+const LEFT = [['t-boba-sor-179-swudb', 'Boba Fett', 'Désintégrateur', 'Étincelle de Rébellion, 2024'], ['t-bossk-sor-182-swudb', 'Bossk', 'Traqueur mortel', 'Étincelle de Rébellion, 2024'],
+  ['t-ig88-jtl-141-swudb', 'IG-88', 'Phlutdroïde meurtrier', 'Passage en vitesse lumière, 2025'], ['t-cadbane-twi-187-swudb', 'Cad Bane', 'Preneur d’otages', 'Crépuscule de la République, 2024']];
+const RIGHT = [['boba-law-214-fr', 'Boba Fett', 'Moyennant finances', 'Sans Foi Ni Loi, 2026'], ['bossk-law-031-fr', 'Bossk', 'Se joint à notre joyeuse bande', 'Sans Foi Ni Loi, 2026'],
+  ['ig88-law-042-fr', 'IG-88', 'Programmé pour tuer', 'Sans Foi Ni Loi, 2026'], ['cadbane-law-032-fr', 'Cad Bane', 'Maintenant c’est à moi', 'Sans Foi Ni Loi, 2026']];
+const pocketBox = (px, py) => `<div class="abs" style="left:${px}px;top:${py}px;width:${PW}px;height:${PH}px;border-radius:14px;background:rgba(255,255,255,.07);border:3px solid rgba(255,255,255,.25)"></div>`;
+const filled = (k, px, py) => `${pocketBox(px, py)}<div class="abs" style="left:${px + 4}px;top:${py + 4}px;width:${PW - 8}px;height:${PH - 8}px;border-radius:12px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.5)"><img src="${IMG(k)}" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+  <div class="abs" style="left:${px}px;top:${py}px;width:${PW}px;height:${PH}px;border-radius:14px;background:linear-gradient(135deg,rgba(255,255,255,.2),transparent 38%,transparent 72%,rgba(255,255,255,.1))"></div>`;
+const page = (x, list, tint) => `<div class="abs" style="left:${x}px;top:${PY}px;width:${PAGE_W}px;height:${PAGE_H}px;border-radius:26px;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(29,23,48,.94) 45%,${tint});border:6px solid ${INK};box-shadow:16px 16px 0 ${SHADOW};z-index:2">
+  ${list.map((it, i) => filled(it[0], PAD - 6 + i * (PW + GAP), PAD - 6)).join('')}</div>`;
+// Under each pocket: the name, the card's subtitle, and its set and year in the game's colour.
+const names = (x, list) => list.map((it, i) => `<div class="abs" style="left:${x + PAD + i * (PW + GAP) - 8}px;top:${PY + PAGE_H + 16}px;width:${PW + 16}px;text-align:center">
+  <div class="ui" style="font-size:29px">${it[1]}</div><div style="font-family:Exo;font-weight:600;font-size:21px;color:rgba(245,242,251,.72);margin-top:2px;line-height:1.2">${it[2]}</div><div class="ui" style="font-size:20px;color:${HUNT};margin-top:4px">${it[3]}</div></div>`).join('');
+const rings = [0, 1].map((k) => `<div class="abs" style="left:${1620 - 46}px;top:${PY + 130 + k * 250}px;width:92px;height:44px;border-radius:22px;border:9px solid ${INK};background:transparent;box-shadow:6px 6px 0 ${SHADOW};z-index:3"></div>`).join('');
+const quote = (x, r, who, text) => st(x, 985, 940, 170, `<div style="display:flex;align-items:center;gap:30px;height:100%;padding:0 40px;color:${DARK}"><div class="h" style="font-size:38px;line-height:1.04;flex:none;width:300px">${who}</div>
+    <div class="ui" style="font-size:25px;line-height:1.32">${text}</div></div>`, { fill: HUNT, r, z: 4 });
+const STAGE = `<div class="abs" style="left:0;top:0;width:3240px;height:1350px;background:linear-gradient(90deg,#120E22 0%,#131020 45%,#131020 55%,#150E22 100%)"></div>
+  <div class="abs" style="left:-300px;top:220px;width:1700px;height:1000px;background:radial-gradient(ellipse at 50% 50%,rgba(227,178,107,.13),rgba(227,178,107,0) 62%)"></div>
+  <div class="abs" style="left:1840px;top:220px;width:1700px;height:1000px;background:radial-gradient(ellipse at 50% 50%,rgba(169,178,196,.14),rgba(169,178,196,0) 62%)"></div>
+  <div class="abs lab" style="left:70px;top:60px;font-size:24px;letter-spacing:6px;color:${VSOFT}">CLASSEUR PANORAMIQUE</div>
+  <div class="abs h" style="left:70px;top:112px;font-size:92px;line-height:1">Les chasseurs</div>
+  <div class="abs lab" style="left:1080px;top:76px;width:1080px;text-align:center;font-size:24px;letter-spacing:6px;color:${HUNT}">PÈGRE • CHASSEUR DE PRIMES</div>
+  <div class="abs h" style="left:1080px;top:122px;width:1080px;text-align:center;font-size:84px;line-height:1;color:${HUNT}">de primes, de Boba Fett</div>
+  <div class="abs h" style="right:70px;top:112px;font-size:92px;line-height:1">à Cad Bane.</div>
+  ${quote(70, -1, 'L’Empire contre&#8209;attaque <span style="font-size:.7em">(1980)</span>', 'Dark Vador fait appel à des chasseurs de primes sur le pont de l’Exécuteur&nbsp;: Boba Fett, Bossk et IG&#8209;88 en&nbsp;sont.')}
+  ${st(1150, 985, 940, 170, `<div style="display:flex;align-items:center;justify-content:center;gap:26px;height:100%;padding:0 36px;color:${DARK}"><div class="h" style="font-size:96px;line-height:1">8</div><div class="ui" style="font-size:27px;line-height:1.3">cartes, un même trait imprimé&nbsp;: <b>CHASSEUR DE PRIMES</b> (<i>Bounty Hunter</i> en anglais).</div></div>`, { fill: GC, r: .8, z: 4 })}
+  ${quote(2230, 1, 'Cad Bane <span style="font-size:.7em">(2009)</span>', 'Il arrive dans The Clone Wars, à l’épisode «&nbsp;Hostage Crisis&nbsp;»&nbsp;: sa carte de 2024 s’appelle «&nbsp;Preneur d’otages&nbsp;».')}
+  ${page(LX, LEFT, 'rgba(227,178,107,.12)')}${page(RX, RIGHT, 'rgba(169,178,196,.12)')}${rings}
+  ${names(LX, LEFT)}${names(RX, RIGHT)}`;
+const slide = (k) => `<div class="abs" style="left:${-k * 1080}px;top:0;width:3240px;height:1350px">${STAGE}</div>
+  ${k === 0 ? `<div class="abs" style="left:70px;top:1262px;z-index:6">${wordmark(46)}</div>${location.hash === '#tiktok' ? '' : '<div class="abs ui mut" style="right:70px;top:1268px;font-size:30px;z-index:6">Swipe →</div>'}` : ''}
+  ${k === 1 ? `<div class="abs ui mut" style="left:0;width:1080px;text-align:center;top:1262px;font-size:27px;z-index:6">À gauche leurs cartes de 2024-2025, à droite les&nbsp;quatre réunis en&nbsp;2026</div>` : ''}
+  ${k === 0 || k === 2 ? `<div class="abs" style="right:70px;top:46px;display:flex;align-items:center;gap:20px;z-index:6"><div style="text-align:right"><div class="lab" style="font-size:21px;letter-spacing:5px;color:${GC}">${GAMES[G][0]}</div><div style="font-weight:600;font-size:24px;color:rgba(245,242,251,.75);margin-top:2px">Chasseurs de primes</div></div>${emblemDisc(G, 70)}</div>` : ''}
+  ${k === 2 ? src('Cartes&nbsp;: Étincelle de Rébellion 179 et 182, Passage en vitesse lumière 141, Crépuscule de la République 187 (scans anglais, swu-db.com)&nbsp;; Sans Foi Ni Loi 214, 31, 42 et 32 (scans français, starwarsunlimited.com). Scènes&nbsp;: L’Empire contre-attaque (1980), The Clone Wars, «&nbsp;Hostage Crisis&nbsp;» (20/03/2009), d’après starwars.com. ©&nbsp;&amp;&nbsp;™ Lucasfilm Ltd., édité par Fantasy Flight Games.') : ''}`;
+carousel([
+  ['1-couverture', slide(0)],
+  ['2-double-page', slide(1)],
+  ['3-cad-bane', slide(2)],
+  ['4-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(3, 1200, .6)}${head('CLASSEUR PANORAMIQUE', G, 'Chasseurs de primes')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:84px">Ton chasseur de primes,<br><span style="color:${HUNT}">c’est lequel&nbsp;?</span></div>
+    <div class="abs mut" style="left:0;top:445px;width:1080px;text-align:center;font-weight:600;font-size:36px">Dis-le en commentaire.</div>
+    ${back(G, 330, 520, 180, -8, 2)}${back(G, 560, 520, 180, 7, 2)}
+    ${closing(820)}`],
+]);
+</script></body></html>

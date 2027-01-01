@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ fonction pré-estimations, le quota</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-10-25';
+// Fonction à la loupe (mon. 25/10/2027, 10:00, slug fonction-pre-estimation-quota): 3 condition pre-estimations per
+// rolling 30 days without the Pass, 15 with it, and when to use them before sending a card to a grading company.
+// Copied from fonction-alertes-quota.html (19/04/2027), the carousel of the same shape (a cap, then what to spend it
+// on). App-wide (TanPib, 18/12/2026): the kicker « BOOSTZ · FONCTION À LA LOUPE · LES PRÉ-ESTIMATIONS », no game
+// emblem, the brand violet (VSOFT) and the yellow (SUN) for highlight blocks, cards of three games. Words:
+// « pré-estimation » and « bulletin », never the words the offer rules forbid; no value with PSA, PCA or CGC.
+// Only what the app does (TanPib/boostz-mobile at b7765cc7, read on 01/01/2027):
+// - server/src/config/economy.js scan: freePerPeriod 3, passPerPeriod 15 (« It replaces the 3, it does not add to
+//   them »), periodDays 30, « counted BACKWARDS from now rather than reset on the 1st »; « an unused analysis does
+//   not carry over »; a failed scan writes no Scan row, so it costs nothing;
+// - the app's help (constants/wiki/ajouter.js, « cout-de-lanalyse-detat »): « 3 analyses offertes tous les 30 jours
+//   (15 avec le BoostZ Pass) »; « Elles ne reviennent pas le 1er du mois et ne se cumulent pas : chacune revient 30
+//   jours après avoir servi »; « Une analyse qui rate, ou des photos refusées, ne te coûte rien »; the line under the
+//   button gives the return date (« +1 le 12 octobre »); « analyse-etat »: « Ouvre la carte depuis la Vitrine, onglet
+//   « Détails », puis « Scanner ma carte » », the three photo aids « fond uni et sombre, carte à plat hors sleeve,
+//   sans reflet ni flash »;
+// - screens/CardDetailScreen.js: on a graded card the scan button is greyed, « Indisponible sur les cartes déjà
+//   gradées »;
+// - screens/scan/BulletinView.js and lib/rapportEtat.js: « PRÉ-ESTIMATION D'ÉTAT », « Jusqu'à 9 » and the rounds
+//   « au moins » / « au mieux », the phrase « Les coins empêchent le 10 » (SUJETS: centrage, coins, bords,
+//   surface), « Estimation indicative, sans valeur auprès de PSA, PCA, CGC ou d'une autre société de gradation. »,
+//   the stamp « NON OFFICIEL ».
+// The launch offer (CLAUDE.md, 29/10/2026): 3 per rolling 30 days without the Pass, 15 with it. The app's own
+// screens say « analyses d'état »: the slides quote the capture as it is and use « pré-estimations » elsewhere.
+// No capture of the bulletin exists: it is DRAWN after the code and labelled so, values of example. The dates of
+// slide 2 are an example, said so. No price: nothing here ages (the offer is fixed until the launch).
+// Screenshot: shots/app-pass.jpg (the BoostZ Pass sheet, beta), cropped to the table's first three rows (games,
+// alerts, « Analyses d'état 3 / 30 jours · 15 / 30 jours »), the row of the analysis packs left out.
+// Cards (not named on screen; none in another post from 13/09 to 06/12/2027): Mélofée-ex de Lilie (Pokémon, Aventures
+// Ensemble 184/159, TCGdex French scan), Regard plein d'étoiles (Magic, Scryfall French scan), Simba, Roi de retour
+// (Lorcana, Premier Chapitre 215, Ravensburger French scan), the three cards of the pre-estimation Reel (03/06/2027).
+const G = VSOFT;
+const PK = 'nu-pk-melofee-lilie-sv09-184.png', MG = 'nu-mg-regard-etoiles-soa-34.png', LO = 'qz-lor-simba-215.jpg';
+const dcard = (f, x, y, w, r, z = 3, ratio = 1.4) => card(`assets/${f}`, x, y, w, r, z, { h: Math.round(w * ratio) });
+const hdr = (i) => `${head('BOOSTZ · FONCTION À LA LOUPE · LES PRÉ-ESTIMATIONS')}`;
+const shot = (file, sw, sh, [x0, y0, x1, y1], x, y, w, r = 0, rings = []) => {
+  const k = w / (x1 - x0), h = Math.round((y1 - y0) * k);
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};z-index:3;background:#0B0812;box-sizing:content-box">
+    <img src="shots/${file}" style="position:absolute;left:${-x0 * k}px;top:${-y0 * k}px;width:${sw * k}px;height:${sh * k}px;max-width:none">
+    ${rings.map(([rx0, ry0, rx1, ry1]) => `<div style="position:absolute;left:${(rx0 - x0) * k}px;top:${(ry0 - y0) * k}px;width:${(rx1 - rx0) * k}px;height:${(ry1 - ry0) * k}px;border:7px solid ${G};border-radius:20px;box-shadow:0 0 0 4px ${SHADOW}"></div>`).join('')}</div>`;
+};
+const note = (x, y, w, h, html, r = 0, size = 38, fill = G) => st(x, y, w, h, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 44px;font-size:${size}px;line-height:1.28;color:${DARK}">${html}</div>`, { fill, r, z: 5 });
+const noteTop = (x, y, w, h, html, r, size, fill) => st(x, y, w, h, `<div class="ui" style="padding:34px 40px 0;font-size:${size}px;line-height:1.28;color:${DARK}">${html}</div>`, { fill, r, z: 5 });
+const title = (html, size = 96, top = 190) => `<div class="abs h" style="left:70px;top:${top}px;width:940px;font-size:${size}px">${html}</div>`;
+const step = (y, n, html) => `${disc(70, y, 96, G, `<span class="h" style="font-size:52px;color:${DARK}">${n}</span>`, -4)}
+  <div class="abs ui" style="left:200px;top:${y + 6}px;width:810px;font-size:34px;line-height:1.3">${html}</div>`;
+// Three pre-estimation places: a magnifier in each, lit or not.
+const lens = (c) => `<svg width="54" height="54" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.2" fill="none" stroke="${c}" stroke-width="2.6"/><path d="M14.6 14.6 L20 20" stroke="${c}" stroke-width="3" stroke-linecap="round"/></svg>`;
+const places = (x, y, n, lit, size = 96, gap = 18) => `<div class="abs" style="left:${x}px;top:${y}px;display:flex;gap:${gap}px;z-index:4">${Array.from({ length: n }, (_, i) => `<div style="width:${size}px;height:${size}px;border-radius:26px;border:5px solid ${INK};box-shadow:6px 6px 0 ${SHADOW};background:${i < lit ? G : '#2A2140'};display:flex;align-items:center;justify-content:center">${lens(i < lit ? DARK : 'rgba(196,181,253,.35)')}</div>`).join('')}</div>`;
+// Slide 2: a timeline of 30 days, three used, each back 30 days later (example dates).
+const tl = (y) => {
+  const X0 = 90, X1 = 990, d0 = 0, dN = 50; // days 0..50 from 01/10
+  const xd = (d) => X0 + (X1 - X0) * (d - d0) / (dN - d0);
+  const uses = [[1, '02/10', '01/11'], [8, '09/10', '08/11'], [19, '20/10', '19/11']];
+  return `<div class="abs" style="left:${X0}px;top:${y}px;width:${X1 - X0}px;height:8px;border-radius:4px;background:rgba(196,181,253,.35);z-index:3"></div>
+  <div class="abs lab" style="left:${X0}px;top:${y - 60}px;font-size:20px;letter-spacing:3px;color:${VSOFT}">OCTOBRE</div><div class="abs lab" style="left:${xd(31)}px;top:${y - 60}px;font-size:20px;letter-spacing:3px;color:${VSOFT}">NOVEMBRE</div>
+  <div class="abs" style="left:${xd(31) - 3}px;top:${y - 24}px;width:6px;height:56px;background:rgba(196,181,253,.35);z-index:3"></div>
+  ${uses.map(([d, a, b], i) => { const xa = xd(d), xb = xd(d + 30), top = y + 40 + i * 92;
+    return `<div class="abs" style="left:${xa}px;top:${top + 34}px;width:${xb - xa}px;height:6px;background:${i % 2 ? SUN : G};opacity:.85;z-index:3"></div>
+    <div class="abs" style="left:${xa - 14}px;top:${y - 10}px;width:28px;height:28px;border-radius:50%;background:${G};border:4px solid ${INK};z-index:4"></div>
+    <div class="abs ui" style="left:${xa - 80}px;top:${top + 50}px;width:160px;text-align:center;font-size:24px;z-index:4">utilisée le ${a}</div>
+    <div class="abs" style="left:${xb - 34}px;top:${top + 10}px;width:68px;height:56px;border-radius:18px;background:${i % 2 ? SUN : G};border:4px solid ${INK};box-shadow:5px 5px 0 ${SHADOW};display:flex;align-items:center;justify-content:center;z-index:4"><span class="h" style="font-size:30px;color:${DARK}">+1</span></div>
+    <div class="abs ui" style="left:${xb - 100}px;top:${top + 72}px;width:200px;text-align:center;font-size:24px;color:${i % 2 ? SUN : G};z-index:4">le ${b}</div>`; }).join('')}`;
+};
+// Slide 4: the bulletin, drawn after BulletinView (values of example).
+const bulletin = (x, y, w, r) => st(x, y, w, 560, `<div style="padding:30px 34px;color:${DARK}">
+    <div style="display:flex;justify-content:space-between;align-items:center"><div class="lab" style="font-size:19px;letter-spacing:3px;color:#6B6380">PRÉ-ESTIMATION D’ÉTAT</div><div class="ui" style="font-size:18px;color:${VIOLET};border:3px solid ${VIOLET};border-radius:8px;padding:2px 8px;transform:rotate(-4deg)">NON OFFICIEL</div></div>
+    <div class="h" style="font-size:68px;margin-top:14px;line-height:1">Jusqu’à 9</div>
+    <div style="display:flex;gap:14px;margin-top:18px">${[['8', 'au moins', '#E6E1F2'], ['9', 'au mieux', '#E6E1F2'], ['10', 'bloqué', '#F8D7DD']].map(([n, l, f]) => `<div style="flex:1;border:4px solid ${DARK};border-radius:16px;background:${f};text-align:center;padding:8px 0"><div class="h" style="font-size:40px">${n}</div><div class="ui" style="font-size:19px">${l}</div></div>`).join('')}</div>
+    <div class="ui" style="font-size:30px;margin-top:22px;color:#B4233B">Les coins empêchent le 10</div>
+    <div style="margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px">${[['Centrage', 'Net', '#3ADC97'], ['Coins', 'Marqué', '#F0A03C'], ['Bords', 'Léger', '#E8C33A'], ['Surface', 'Net', '#3ADC97']].map(([c, v, col]) => `<div style="display:flex;justify-content:space-between;border-bottom:3px solid rgba(0,0,0,.08);padding:6px 2px"><span class="ui" style="font-size:22px">${c}</span><span class="ui" style="font-size:22px;color:${col}">${v}</span></div>`).join('')}</div>
+    <div style="font-family:Exo;font-weight:600;font-size:17px;line-height:1.3;color:#6B6380;margin-top:16px">Estimation indicative, sans valeur auprès de PSA, PCA, CGC ou d’une autre société de gradation.</div></div>`, { fill: '#F6F4FA', r, z: 5 });
+const DESSIN = 'Bulletin dessiné d’après l’appli BoostZ, valeurs d’exemple.';
+const N = 8;
+carousel([
+  ['1-couverture', `${ghosts([[905, 330, 56, 8]])}${hdr(0)}
+    ${title(`3 pré-estimations<br>par 30 jours.<br><span style="color:${G}">Sur quelles cartes&nbsp;?</span>`, 96, 180)}
+    ${places(70, 560, 3, 3, 96, 18)}<div class="abs ui" style="left:440px;top:578px;width:570px;font-size:32px;line-height:1.3">Sans le Pass, 3&nbsp;tous les 30&nbsp;jours.<br><span style="color:${SUN}">Avec le Pass, 15.</span></div>
+    ${dcard(MG, 110, 720, 270, -8, 2)}${dcard(PK, 405, 700, 270, 0, 3)}${dcard(LO, 700, 720, 270, 8, 2)}
+    <div class="abs" style="left:70px;top:1268px">${wordmark(46)}</div>
+    ${location.hash === '#tiktok' ? '' : '<div class="abs ui mut" style="right:70px;top:1276px;font-size:30px">Swipe →</div>'}`],
+  ['2-trente-jours', `${track(1, 1240, .03)}${hdr(1)}
+    ${title(`30 jours glissants,<br><span style="color:${G}">ça veut dire quoi&nbsp;?</span>`, 88)}
+    <div class="abs ui" style="left:70px;top:420px;width:940px;font-size:32px;line-height:1.35">Chaque pré-estimation revient <span style="color:${SUN}">30&nbsp;jours après avoir servi</span>, pas le 1<sup>er</sup> du mois.</div>
+    <div class="abs lab" style="right:70px;top:540px;font-size:20px;letter-spacing:3px;color:rgba(245,242,251,.5)">EXEMPLE</div>
+    ${tl(620)}
+    ${noteTop(70, 990, 940, 200, '<div>Une pré-estimation pas utilisée ne se garde pas pour plus tard. Une pré-estimation qui échoue, ou des photos refuséesUne analyse qui rate, ou des photos refusées&nbsp;: rien n’est décompté.nbsp;: rien n’est décompté.</div>', -1, 29, SUN)}
+    ${src('D’après l’aide de l’appli BoostZ («&nbsp;Combien coûte une analyse d’état&nbsp;?&nbsp;»), qui affiche aussi la date du retour («&nbsp;+1 le…&nbsp;»). Dates d’exemple.')}`],
+  ['3-plafond', `${track(2, 150, .03)}${hdr(2)}
+    ${title(`3 sans le Pass,<br><span style="color:${G}">15 avec.</span>`, 100)}
+    ${shot('app-pass.jpg', 585, 1266, [28, 918, 557, 1110], 90, 440, 900, 1, [[34, 1064, 551, 1106]])}
+    ${noteTop(70, 800, 450, 270, '<div><div class="h" style="font-size:46px">Sans le Pass</div><div style="margin-top:12px">3&nbsp;pré-estimations tous les 30&nbsp;jours.</div></div>', -2, 32, VSOFT)}
+    ${noteTop(560, 800, 450, 270, '<div><div class="h" style="font-size:46px">Avec le Pass</div><div style="margin-top:12px">15, à la place des 3&nbsp;: pas 18.</div></div>', 2, 32, SUN)}
+    <div class="abs ui" style="left:70px;top:1110px;width:940px;font-size:30px;line-height:1.35">Dans l’appli, elles s’appellent <span style="color:${G}">«&nbsp;analyses d’état&nbsp;»</span>.</div>
+    ${src('L’offre de lancement de BoostZ. Capture réelle de l’appli (feuille du BoostZ Pass, version bêta).')}`],
+  ['4-hesiter', `${track(3, 1240, .03)}${hdr(3)}
+    ${title(`1. La carte que tu<br><span style="color:${G}">hésites à envoyer.</span>`, 92)}
+    ${dcard(PK, 80, 470, 330, -4, 3)}
+    ${bulletin(450, 440, 560, 2)}
+    <div class="abs ui" style="left:70px;top:1050px;width:940px;font-size:31px;line-height:1.35">Avant de payer une gradation, le bulletin te dit <span style="color:${SUN}">quel critère empêche le 10</span>&nbsp;: centrage, coins, bords ou surface.</div>
+    ${src(DESSIN + ' Carte&nbsp;: TCGdex, scan français. ©&nbsp;Pokémon / Nintendo / Creatures / GAME&nbsp;FREAK.')}`],
+  ['5-deux-exemplaires', `${track(4, 1240, .03)}${hdr(4)}
+    ${title(`2. Deux exemplaires,<br><span style="color:${G}">lequel envoyer&nbsp;?</span>`, 92)}
+    ${dcard(MG, 110, 470, 330, -4, 3)}${dcard(MG, 640, 470, 330, 4, 3)}
+    <div class="abs h" style="left:110px;top:950px;width:330px;text-align:center;font-size:44px;color:${G}">Exemplaire A</div>
+    <div class="abs h" style="left:640px;top:950px;width:330px;text-align:center;font-size:44px;color:${SUN}">Exemplaire B</div>
+    <div class="abs h" style="left:470px;top:640px;width:140px;text-align:center;font-size:80px;color:${VSOFT}">?</div>
+    ${note(70, 1040, 940, 150, 'Deux pré-estimations sur tes trois&nbsp;: tu envoies celui qui a le meilleur bulletin.', -1, 30, SUN)}
+    ${src('Carte&nbsp;: Scryfall, scan français. ©&nbsp;Wizards of the Coast.')}`],
+  ['6-avant', `${track(5, 150, .03)}${hdr(5)}
+    ${title(`3. Avant la gradation,<br><span style="color:${G}">pas après.</span>`, 92)}
+    ${step(450, '1', 'Sur une carte déjà gradée, le bouton est grisé&nbsp;: «&nbsp;Indisponible sur les cartes déjà gradées&nbsp;».')}
+    ${step(610, '2', 'Sur la fiche de ta carte, onglet «&nbsp;Détails&nbsp;», touche «&nbsp;Scanner ma carte&nbsp;»&nbsp;: recto, puis verso.')}
+    ${step(770, '3', 'Fond uni et sombre, carte à plat hors sleeve, sans reflet ni flash&nbsp;: tes photos comptent.')}
+    ${dcard(LO, 760, 930, 220, 6, 3)}
+    <div class="abs ui" style="left:70px;top:960px;width:640px;font-size:30px;line-height:1.35;color:${VSOFT}">Une photo refusée ne te coûte rien&nbsp;: reprends-la.</div>
+    ${src('D’après l’aide et la fiche carte de l’appli BoostZ. Carte&nbsp;: Ravensburger, scan français. ©&nbsp;Disney, édité par Ravensburger.')}`],
+  ['7-rappel', `${track(6, 150, .03)}${hdr(6)}
+    ${title(`Une pré-estimation,<br><span style="color:${G}">pas un verdict.</span>`, 92)}
+    ${noteTop(70, 450, 940, 320, `<div><div class="h" style="font-size:44px">Sans valeur auprès de PSA, PCA ou CGC.</div><div style="margin-top:16px">C’est une mesure de tes photos, pour t’aider à choisir. La société de gradation reste la seule à décider.</div></div>`, -1, 32, SUN)}
+    ${noteTop(70, 830, 940, 260, `<div>Avant de lancer l’analyse, l’appli te demande de cocher une case&nbsp;: «&nbsp;Je comprends que ce résultat n’a aucune valeur auprès de PSA, PCA, CGC ou d’une autre société de gradation&nbsp;».</div>`, 1, 30, VSOFT)}
+    ${src('D’après l’écran de confirmation et le bulletin de l’appli BoostZ.')}`],
+  ['8-fin', `${ghosts([[100, 560, 80, -6], [900, 560, 90, 8]])}${track(7, 1230, .35)}${hdr(0)}
+    <div class="abs h" style="left:0;top:180px;width:1080px;text-align:center;font-size:80px">Ta première<br>pré-estimation,<br><span style="color:${G}">sur quelle carte&nbsp;?</span></div>
+    <div class="abs mut" style="left:0;top:470px;width:1080px;text-align:center;font-weight:600;font-size:36px">Dis-le en commentaire.</div>
+    ${back('pokemon', 250, 580, 160, -10, 2)}${back('magic', 460, 565, 160, 0, 3)}${back('lorcana', 670, 580, 160, 10, 2)}
+    ${closing(880)}`],
+]);
+</script></body></html>

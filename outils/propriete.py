@@ -70,6 +70,14 @@ POSTS = {  # date: (IPs, photo credit or '')
  '2027-10-22-2': (ALL, "Photos des produits : Ultimate Guard (ultimateguard.com, JB Hi-Fi) et Gamegenic (Star City Games), exemples, sans partenariat. Ultimate Guard, Gamegenic, JB Hi-Fi et Star City Games sont des marques de leurs propriétaires."),
  '2027-10-23-2': ('P', 'Image de la carte : pokemontcg.io (édition anglaise).'),
  '2027-10-24': ('M', "Photos des cartes en boîtier : CGC Cards (guide des erreurs). Wyvern : © U.S. Games Systems. Harry Potter : personnages, noms et signes associés © & ™ Warner Bros. Entertainment Inc., droits de publication © J.K. Rowling ; le jeu de cartes Harry Potter était édité par Wizards of the Coast. CGC et Magic Untapped sont des marques de leurs propriétaires."),
+ '2027-10-24-2': ('S', "Images des cartes : swu-db.com (éditions anglaises d’Étincelle de Rébellion, de Crépuscule de la République et de Passage en vitesse lumière) et starwarsunlimited.com (éditions françaises de Sans Foi Ni Loi)."),
+ '2027-10-25': ('PML', "Images des cartes : TCGdex (Pokémon), Scryfall (Magic) et Ravensburger (Lorcana), éditions françaises. Capture de l’appli BoostZ (bêta). PSA, PCA et CGC sont des marques de leurs propriétaires."),
+ '2027-10-25-2': ('PMYD', "Images des cartes : TCGdex (Pokémon), Scryfall (Magic) et Yugipedia (Yu-Gi-Oh!), éditions françaises ; totalcards.net (Dragon Ball Super Card Game Masters, édition anglaise). Le Hobbit : ™ Middle-earth Enterprises."),
+ '2027-10-26': (ALL, "Dos de cartes : ceux de l’appli BoostZ. Règles citées : Poképédia, Wizards of the Coast (règles complètes et règles de tournoi de Magic) et KONAMI (livret de règles de Yu-Gi-Oh!). Lichess et Chess.com sont des marques de leurs propriétaires."),
+ '2027-10-26-2': ('PYMOL', "Images des cartes : YGOPRODeck (Crâne Invoqué, édition anglaise), Scryfall (Spectre hypnotiseur, édition française de 1994 ; Valgavoth, édition anglaise de Duskmourn), TCGdex (Méga-Dracaufeu Y-ex, édition française) ; photos des boosters : investcollect.com, blazingtail.fr, chocobonplan.com. Booster et cartes collectionneur imaginés par BoostZ."),
+ '2027-10-27-2': ('D', "Images des cartes : photos TCGplayer (éditions anglaises)."),
+ '2027-10-28': ('O', "Images des cartes : visuels officiels Bandai, marqués « SAMPLE » par Bandai, via TCGplayer et la liste officielle des cartes (éditions anglaises). TCGplayer est une marque de son propriétaire."),
+ '2027-10-29': ('M', "Images des cartes : Scryfall (éditions anglaises et Émérite de l’idéation en français). CGC, CertifiedLink, Cardmarket et Pawn Stars sont des marques de leurs propriétaires."),
  '2027-10-08': ('O', "Images des cartes : visuels officiels Bandai (copies TCGplayer, marqués SAMPLE par Bandai). Prix : TCGplayer. Guinness World Records, TCGplayer et ComicBook.com sont des marques de leurs propriétaires."),
  '2027-10-10-2': ('P', 'Photos des produits : TCGplayer (éditions anglaises). TCGplayer est une marque de son propriétaire.'),
  '2027-10-11': ('W', 'Images des cartes et des boîtes : warcraft.wiki.gg (éditions anglaises). Prix : TCGplayer, une marque de son propriétaire.'),
@@ -395,10 +403,6 @@ POSTS = {  # date: (IPs, photo credit or '')
  '2027-06-04': ('Y', ''),  # Plus cher ou moins cher ?: add the image credits when produced
  '2027-01-07': ('P', "Images des cartes : pokemontcg.io, TCGdex. Collaboration Pokémon × musée Van Gogh, 2023."),
  '2027-03-30': ('W', "Images des cartes : RetroTCG."),
- '2027-10-26-2': ('PYMOL', "Images des cartes : YGOPRODeck (Crâne Invoqué, édition anglaise), Scryfall (Spectre hypnotiseur, édition française de 1994 ; Valgavoth, édition anglaise de Duskmourn), TCGdex (Méga-Dracaufeu Y-ex, édition française) ; photos des boosters : investcollect.com, blazingtail.fr, chocobonplan.com. Booster et cartes collectionneur imaginés par BoostZ."),
- '2027-10-27-2': ('D', "Images des cartes : photos TCGplayer (éditions anglaises)."),
- '2027-10-28': ('O', "Images des cartes : visuels officiels Bandai, marqués « SAMPLE » par Bandai, via TCGplayer et la liste officielle des cartes (éditions anglaises). TCGplayer est une marque de son propriétaire."),
- '2027-10-29': ('M', "Images des cartes : Scryfall (éditions anglaises et Émérite de l’idéation en français). CGC, CertifiedLink, Cardmarket et Pawn Stars sont des marques de leurs propriétaires."),
 }
 def note(date):
     ips, credit = POSTS[date]
