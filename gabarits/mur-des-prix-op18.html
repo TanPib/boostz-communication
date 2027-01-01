@@ -7,12 +7,18 @@
 // cards found in OP-18 The Dominance of God boosters (English release
 // 20/11/2026, Bandai's product page), copied from mur-des-prix-swu.html.
 // Figures: our own TCGplayer record via tcgcsv, donnees/sets/
-// onepiece-the-dominance-of-god-2026-12-30.json (build 29/12/2026 20:06 UTC):
-// market price and lowest listing of the English cards, converted at the ECB
-// rate of 29/12/2026 (1 $ = 0.93791 EUR). First built on the record of 16/12
-// (build 15/12); refreshed on 30/12 (same 15 cards, Gunko's super leader
-// parallel moved from #4 to #3, Franky and Ms. All Sunday swapped). The app has almost no One Piece
-// prices, so the app's cote is not used here.
+// onepiece-the-dominance-of-god-2027-01-01.json (build 31/12/2026 20:06 UTC,
+// so prices of 31/12): market price and lowest listing of the English cards,
+// converted at the ECB rate of 31/12/2026 (1 $ = 0.94473 EUR). First built on
+// the record of 16/12 (build 15/12); refreshed on 30/12 (record of 30/12,
+// build 29/12, ECB 29/12 0.93791: Gunko's super leader parallel moved from #4
+// to #3, Franky and Ms. All Sunday swapped); refreshed again on 01/01/2027 on
+// the record above: same 15 cards, I'll Make the Call (#6) now above Saint
+// Gunko SP (#7), Charlotte Linlin (#11) above Edward.Newgate (#12), Ms. All
+// Sunday (#14) above Franky (#15), cents moves elsewhere (#1 unchanged at
+// 2,395.94 $). The 7th column (19/11 market price) is kept for reference and
+// is not drawn. The app has almost no One Piece prices, so the app's cote is
+// not used here.
 // TCGplayer's OP-18 group also holds the SP and gold cards inserted in OP-18
 // boosters with numbers from other sets (OP13-012, OP17-119...); Bandai's own
 // OP-18 card list shows them too. They are ranked with their own number.
@@ -23,35 +29,37 @@
 // only ones published for these cards).
 window.PUB = '2027-01-01';
 const GAME = 'onepiece', GC = GAMES[GAME][1];
-const SET = 'OP-18 La Domination de Dieu', DAY = '2026-12-29', OLD = '2026-11-19';
+const SET = 'OP-18 La Domination de Dieu', DAY = '2026-12-31', OLD = '2026-11-19';
 const RATE = tauxDu(DAY)[1], RATE0 = tauxDu(OLD)[1];
 const fr = (r) => String(r).replace('.', ',');
 // [file, name, number, version, market USD, lowest listing USD, market USD on 19/11 or null]
 const WALL = [
   ['065-gunko-super', 'Saint Gunko', 'OP18-065', 'super parallèle', 2395.94, 1849.99, null],
-  ['031-robin-manga-1000', 'Nico Robin', 'OP18-031', 'manga', 1026.17, 920, 1500],
-  ['060-gunko-super', 'Saint Gunko', 'OP18-060', 'leader super parallèle', 467.27, 450, null],
-  ['119-shamrock-gold', 'Saint Shamrock', 'OP18-119', 'parallèle dorée', 455.82, 421, null],
-  ['op17-119-loki-gold', 'Loki', 'OP17-119', 'parallèle dorée', 282.86, 218.17, null],
-  ['084-gunko-sp', 'Saint Gunko', 'OP18-084', 'SP', 114.17, 105.36, null],
-  ['096-make-the-call-1000', 'I’ll Make the Call', 'OP18-096', 'parallèle', 113.5, 109.5, 199.99],
-  ['op13-012-vivi-sp', 'Nefeltari Vivi', 'OP13-012', 'SP', 90.01, 89, null],
-  ['st24-004-law-bepo-sp', 'Law & Bepo', 'ST24-004', 'SP', 68.83, 68, null],
-  ['op13-113-lilith-sp', 'Lilith', 'OP13-113', 'SP', 59.56, 58.86, null],
-  ['op17-040-newgate-sp', 'Edward.Newgate', 'OP17-040', 'SP', 47.2, 43, null],
-  ['st34-004-linlin-sp', 'Charlotte Linlin', 'ST34-004', 'SP', 46.67, 44, null],
-  ['060-gunko-aa', 'Saint Gunko', 'OP18-060', 'leader parallèle', 35.9, 35, 132.5],
-  ['021-franky-aa-1000', 'Franky', 'OP18-021', 'leader parallèle', 35.47, 34.25, 147.5],
-  ['041-all-sunday-aa', 'Ms. All Sunday', 'OP18-041', 'leader parallèle', 34.94, 34, 100],
+  ['031-robin-manga-1000', 'Nico Robin', 'OP18-031', 'manga', 1025.71, 899, 1500],
+  ['060-gunko-super', 'Saint Gunko', 'OP18-060', 'leader super parallèle', 465.85, 425, null],
+  ['119-shamrock-gold', 'Saint Shamrock', 'OP18-119', 'parallèle dorée', 455.82, 369.99, null],
+  ['op17-119-loki-gold', 'Loki', 'OP17-119', 'parallèle dorée', 282.86, 215, null],
+  ['096-make-the-call-1000', 'I’ll Make the Call', 'OP18-096', 'parallèle', 112.42, 100, 199.99],
+  ['084-gunko-sp', 'Saint Gunko', 'OP18-084', 'SP', 110.88, 105.36, null],
+  ['op13-012-vivi-sp', 'Nefeltari Vivi', 'OP13-012', 'SP', 90.25, 89.09, null],
+  ['st24-004-law-bepo-sp', 'Law & Bepo', 'ST24-004', 'SP', 68.47, 68, null],
+  ['op13-113-lilith-sp', 'Lilith', 'OP13-113', 'SP', 63.2, 63.97, null],
+  ['st34-004-linlin-sp', 'Charlotte Linlin', 'ST34-004', 'SP', 47.97, 45, null],
+  ['op17-040-newgate-sp', 'Edward.Newgate', 'OP17-040', 'SP', 46.92, 43, null],
+  ['060-gunko-aa', 'Saint Gunko', 'OP18-060', 'leader parallèle', 36.2, 35.67, 132.5],
+  ['041-all-sunday-aa', 'Ms. All Sunday', 'OP18-041', 'leader parallèle', 35.08, 33, 100],
+  ['021-franky-aa-1000', 'Franky', 'OP18-021', 'leader parallèle', 34.76, 32.99, 147.5],
 ];
-// The newest sealed record, named 2026-12-16, is tcgcsv's build of 15/12
-// 20:10 UTC, so its prices are those of 15/12 (same rule as the cards: build
-// day). No newer sealed record on 30/12.
-const BOX_USD = 185.02, BOX_DAY = '2026-12-15', BOX_REC = '16/12';
+// The sealed record donnees/scelles/2027-01-01.json is tcgcsv's build of
+// 31/12/2026 20:06 UTC, so its prices are those of 31/12 (same rule as the
+// cards: build day): booster box (display, product 712901) 176.40 $, converted
+// at the ECB rate of 31/12. Until 01/01 the wall used the record of 16/12
+// (build 15/12: 185.02 $ at the ECB rate of 15/12, 172 EUR, 13 displays).
+const BOX_USD = 176.4, BOX_DAY = '2026-12-31', BOX_REC = '01/01/2027';
 const img = (f) => `assets/mur-op18-${f}.jpg`;
 const E = (v) => eurDu(v, DAY), E0 = (v) => eurDu(v, OLD);
 const short = (v) => v >= 100 ? Math.round(v).toLocaleString('fr-FR').replace(/ /g, ' ') + ' €' : eur(v);
-const SRC = `Prix de marché TCGplayer des cartes en anglais, relevé BoostZ du 30/12/2026 (tcgcsv, prix du 29/12), au taux BCE du 29/12 (1&nbsp;$&nbsp;=&nbsp;${fr(RATE)}&nbsp;€). Images&nbsp;: Bandai, via TCGplayer.`;
+const SRC = `Prix de marché TCGplayer des cartes en anglais, relevé BoostZ du 01/01/2027 (tcgcsv, prix du 31/12/2026), au taux BCE du 31/12 (1&nbsp;$&nbsp;=&nbsp;${fr(RATE)}&nbsp;€). Images&nbsp;: Bandai, via TCGplayer.`;
 const SLIDES = [];
 
 // 1 - The wall: 15 cards, 5 x 3, each with its rank and its price in euros.
@@ -74,7 +82,7 @@ SLIDES.push(['2-numero-1', `${track(1, 1010, .2)}${head('LE NUMÉRO 1', GAME, SE
     <div class="h" style="font-size:40px;margin-top:34px;line-height:1.15">Elle vaut<br><span style="color:${GC}">${BOXES} displays.</span></div></div>
   ${st(70, 880, 940, 270, `<div style="display:flex;height:100%;align-items:center;justify-content:space-around;padding:0 24px">
     ${[['PRIX DU MARCHÉ', E(m1), usd(m1), GC, 70], ['ANNONCE LA MOINS CHÈRE', E(l1), usd(l1), INK, 52], ['LE DISPLAY', eurDu(BOX_USD, BOX_DAY), usd(BOX_USD), INK, 52]].map(([k, v, s, c, z]) => `<div style="text-align:center"><div class="lab mut" style="font-size:18px;letter-spacing:2px">${k}</div><div class="h" style="font-size:${z}px;margin-top:10px;color:${c};white-space:nowrap">${short(v)}</div><div class="mut" style="font-weight:600;font-size:21px;margin-top:8px">${s}</div></div>`).join('')}</div>`, { r: -1, z: 3 })}
-  <div class="src">${SRC} Display de 24 boosters&nbsp;: prix TCGplayer du ${BOX_DAY.slice(8, 10)}/12/2026 (relevé BoostZ des scellés du ${BOX_REC}), au taux BCE du ${tauxDu(BOX_DAY)[0].slice(8, 10)}/12.</div>`]);
+  <div class="src">${SRC} Display de 24 boosters&nbsp;: prix TCGplayer du ${BOX_DAY.slice(8, 10)}/12/2026 (relevé BoostZ des scellés du ${BOX_REC}), ${BOX_DAY === DAY ? 'même taux' : `au taux BCE du ${tauxDu(BOX_DAY)[0].slice(8, 10)}/12`}.</div>`]);
 
 // 3 - Saint Gunko holds four places of the top 15.
 const GUNKO = WALL.map((c, i) => [c, i]).filter(([c]) => c[1] === 'Saint Gunko');
