@@ -23,15 +23,16 @@
 // Not pulling one in 144 boosters: (1 - 1/144)^144 = 36.7 %.
 //
 // Prices: TCGplayer market prices, English editions, in dollars, as recorded by
-// BoostZ on 31/12/2026 (CatalogCard.marketPriceUsd, SealedProduct 265312), converted
-// at the latest ECB rate (30/12/2026, 0.94366) with eurDu, to the cent:
+// BoostZ on 31/12/2026 and read again unchanged on 01/01/2027 (CatalogCard.marketPriceUsd,
+// SealedProduct 265312), converted at the latest ECB rate (31/12/2026, 0.94473) with eurDu,
+// to the cent (519.43 / 110.30 EUR at the 30/12 rate until the 01/01 refresh):
 // display (24 boosters) 91.74 $; SCR BT17-149 Serment de Z (product 268994) 72.76 $,
 // BT17-148 Piccolo et Son Gohan, Nouvelle Force (273940) 25.76 $, BT17-147
 // Promesse de l'Envahisseur (271427) 18.37 $.
 // Render: node rendu.mjs chance-scr-masters-reel.html video
 window.PUB = '2027-01-03';
 const DBC = GAMES.dragonball[1];
-const DAY = '2026-12-31';
+const DAY = '2027-01-01';
 const BOX_USD = 91.74, BOXES = 6, STAKE_USD = Math.round(BOX_USD * BOXES * 100) / 100;
 const SCRS = [['BT17-149', 'Serment de Z', 72.76], ['BT17-148', 'Piccolo et Son Gohan, Nouvelle Force', 25.76], ['BT17-147', 'Promesse de l’Envahisseur', 18.37]];
 const ALL_USD = Math.round(SCRS.reduce((s, c) => s + c[2], 0) * 100) / 100;
