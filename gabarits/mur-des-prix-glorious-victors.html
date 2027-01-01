@@ -7,51 +7,57 @@
 // valuable printings of Glorious Victors (GLVI, « Les Glorieux Vainqueurs » in
 // French; English edition out on 03/12/2026 in Europe, 04/12 in North America,
 // per Yugipedia and ICv2), copied from mur-des-prix-op18.html.
-// Figures: our own TCGplayer record via tcgcsv, recorded for this post on
-// 16/12/2026 by the Cotes workflow (etape set, « yugioh Glorious Victors »):
-// donnees/sets/yugioh-glorious-victors-2026-12-16.json, build 15/12/2026
-// 20:10 UTC, market price of the English 1st Edition cards, converted at the
-// ECB rate of 15/12/2026 (1 $ = 0.93171 EUR). The app has almost no Yu-Gi-Oh!
-// prices, so the app's cote is not used.
-// Booster box: 61.91 $ (TCGplayer, our sealed record of 02/12/2026, product 713238).
+// Figures: our own TCGplayer record via tcgcsv, recorded by the Cotes
+// workflow (etape set, « yugioh Glorious Victors »), redone on 01/01/2027:
+// donnees/sets/yugioh-glorious-victors-2027-01-01.json, build 31/12/2026
+// 20:06 UTC (prices of 31/12), market price of the English 1st Edition cards,
+// converted at the ECB rate of 31/12/2026 (1 $ = 0.94473 EUR). The app has
+// almost no Yu-Gi-Oh! prices, so the app's cote is not used. The first version
+// (16/12) used the record of 15/12; on 31/12 Kulshe, the Beacon of Raise Moon
+// in Collector's Rare (EN020, not listed on 15/12: the record then had 14 of
+// the 15 Collector's Rares Konami announces, it now has all 15) enters at #5
+// and Trirealm Rift Vilvortex CR at #14; Stars of Raise Moon UR and Return
+// Journey to the Light "Zenet" CR leave. Raise Moon still holds 9 places.
+// Booster box: 50.05 $ (TCGplayer market price of 31/12, our sealed record of
+// 01/01/2027, product 713238 « Glorious Victors Booster Box [1st Edition] »).
 // Card names stay English: these are the English cards that are priced.
 // Scans: TCGplayer product images.
 window.PUB = '2027-01-03';
 const GAME = 'yugioh', GC = GAMES[GAME][1];
-const SET = 'Les Glorieux Vainqueurs', DAY = '2026-12-15';
+const SET = 'Les Glorieux Vainqueurs', DAY = '2026-12-31';
 const RATE = tauxDu(DAY)[1];
 const fr = (r) => String(r).replace('.', ',');
 const R = { str: 'Rare Starlight', cr: 'Rare Collector', scr: 'Rare Secrète', ur: 'Ultra Rare', sr: 'Super Rare' };
 // [file, name, number, rarity, market USD]
 const WALL = [
-  ['021-squeeze-str', 'Squeeze, the New Moon of Raise Moon', 'GLVI-EN021', R.str, 96.14],
-  ['022-cielo-nobet-str', 'Cielo, the Night Sky of Raise Moon - No More Bets!', 'GLVI-EN022', R.str, 84.4],
-  ['017-carol-str', 'Carol, the Elegance of Raise Moon', 'GLVI-EN017', R.str, 58.14],
-  ['024-stars-str', 'Stars of Raise Moon', 'GLVI-EN024', R.str, 46.89],
-  ['016-cielo-veil-str', 'Cielo, the Veil of Raise Moon', 'GLVI-EN016', R.str, 44.91],
-  ['001-nefertari-str', 'Zenet Revelator Nefertari', 'GLVI-EN001', R.str, 42.53],
-  ['018-lapi-str', 'Lapi, the Wings of Raise Moon', 'GLVI-EN018', R.str, 40.57],
-  ['023-squeeze-cr', 'Squeeze, the Full Moon of Raise Moon - JACKPOT!', 'GLVI-EN023', R.cr, 28.52],
-  ['019-sharna-cr', 'Sharna, the Blade of Raise Moon', 'GLVI-EN019', R.cr, 28.29],
-  ['036-gorging-cr', 'Trirealm Rift Gorging Gorge', 'GLVI-EN036', R.cr, 26.46],
-  ['007-per-aarkh-str', 'Zenet Per Aarkh', 'GLVI-EN007', R.str, 24.7],
-  ['003-sphinx-str', 'Zenet-Nakhte Sphinx', 'GLVI-EN003', R.str, 23.51],
-  ['035-havocs-cr', 'Trirealm Rift Havocs', 'GLVI-EN035', R.cr, 20.5],
-  ['024-stars-ur', 'Stars of Raise Moon', 'GLVI-EN024', R.ur, 20.3],
-  ['008-return-cr', 'Return Journey to the Light "Zenet"', 'GLVI-EN008', R.cr, 17],
+  ['021-squeeze-str', 'Squeeze, the New Moon of Raise Moon', 'GLVI-EN021', R.str, 87.36],
+  ['022-cielo-nobet-str', 'Cielo, the Night Sky of Raise Moon - No More Bets!', 'GLVI-EN022', R.str, 77.88],
+  ['017-carol-str', 'Carol, the Elegance of Raise Moon', 'GLVI-EN017', R.str, 51.63],
+  ['024-stars-str', 'Stars of Raise Moon', 'GLVI-EN024', R.str, 39.35],
+  ['020-kulshe-cr', 'Kulshe, the Beacon of Raise Moon', 'GLVI-EN020', R.cr, 38.97],
+  ['018-lapi-str', 'Lapi, the Wings of Raise Moon', 'GLVI-EN018', R.str, 37.72],
+  ['016-cielo-veil-str', 'Cielo, the Veil of Raise Moon', 'GLVI-EN016', R.str, 36.43],
+  ['001-nefertari-str', 'Zenet Revelator Nefertari', 'GLVI-EN001', R.str, 35.67],
+  ['019-sharna-cr', 'Sharna, the Blade of Raise Moon', 'GLVI-EN019', R.cr, 31.31],
+  ['036-gorging-cr', 'Trirealm Rift Gorging Gorge', 'GLVI-EN036', R.cr, 30.53],
+  ['023-squeeze-cr', 'Squeeze, the Full Moon of Raise Moon - JACKPOT!', 'GLVI-EN023', R.cr, 26.84],
+  ['003-sphinx-str', 'Zenet-Nakhte Sphinx', 'GLVI-EN003', R.str, 24.66],
+  ['007-per-aarkh-str', 'Zenet Per Aarkh', 'GLVI-EN007', R.str, 24.12],
+  ['039-vilvortex-cr', 'Trirealm Rift Vilvortex', 'GLVI-EN039', R.cr, 23.1],
+  ['035-havocs-cr', 'Trirealm Rift Havocs', 'GLVI-EN035', R.cr, 19.79],
 ];
-// The sealed record named 2026-12-02 is tcgcsv's build of 01/12 20:05 UTC:
-// its prices are those of 01/12, converted at the ECB rate of 01/12.
-const BOX_USD = 61.91, BOX_DAY = '2026-12-01';
+// The sealed record named 2027-01-01 is tcgcsv's build of 31/12 20:06 UTC,
+// the same build as the cards: its prices are those of 31/12.
+const BOX_USD = 50.05, BOX_DAY = '2026-12-31';
 // Same card, another rarity: [name, number, [file, rarity, USD] expensive, [file, rarity, USD] cheap]
 const PAIRS = [
-  ['Squeeze, the New Moon', 'GLVI-EN021', ['021-squeeze-str', R.str, 96.14], ['021-squeeze-scr', R.scr, 14.31]],
-  ['Cielo, the Night Sky', 'GLVI-EN022', ['022-cielo-nobet-str', R.str, 84.4], ['022-cielo-nobet-ur', R.ur, 10.99]],
-  ['Sharna, the Blade', 'GLVI-EN019', ['019-sharna-cr', R.cr, 28.29], ['019-sharna-sr', R.sr, 0.3]],
+  ['Squeeze, the New Moon', 'GLVI-EN021', ['021-squeeze-str', R.str, 87.36], ['021-squeeze-scr', R.scr, 11.69]],
+  ['Cielo, the Night Sky', 'GLVI-EN022', ['022-cielo-nobet-str', R.str, 77.88], ['022-cielo-nobet-ur', R.ur, 11.82]],
+  ['Sharna, the Blade', 'GLVI-EN019', ['019-sharna-cr', R.cr, 31.31], ['019-sharna-sr', R.sr, 0.33]],
 ];
 const img = (f) => `assets/mur-glvi-${f}.jpg`;
 const E = (v) => eurDu(v, DAY);
-const SRC = `Prix de marché TCGplayer des cartes en anglais, 1re édition, relevé BoostZ du 16/12/2026 (tcgcsv, prix du 15/12), au taux BCE du 15/12 (1&nbsp;$&nbsp;=&nbsp;${fr(RATE)}&nbsp;€). Images&nbsp;: Konami, via TCGplayer.`;
+const SRC = `Prix de marché TCGplayer des cartes en anglais, 1re édition, relevé BoostZ du 01/01/2027 (tcgcsv, prix du 31/12/2026), au taux BCE du 31/12 (1&nbsp;$&nbsp;=&nbsp;${fr(RATE)}&nbsp;€). Images&nbsp;: Konami, via TCGplayer.`;
 const SLIDES = [];
 
 // 1 - The cover: the set first (TanPib, 31/12/2026: « Il manque le détail de
@@ -72,7 +78,7 @@ SLIDES.push(['1-couverture', `${head('LE MUR DES PRIX', GAME)}
     return `<div class="abs h" style="left:${x - 20}px;top:${y}px;width:${CW + 40}px;text-align:center;font-size:32px;white-space:nowrap">${eur(E(m))}</div>
       ${card(img(f), x, y + 42, CW, 0, 2, { h: CH })}
       <div class="abs h" style="left:${x + CW - 50}px;top:${y + 42 + CH - 50}px;width:58px;height:46px;border-radius:13px;background:${GC};color:${DARK};border:4px solid ${INK};font-size:25px;display:flex;align-items:center;justify-content:center;z-index:4">#${i + 1}</div>`; }).join('')}
-  <div class="src" style="bottom:22px">${SRC} Boosters&nbsp;: Konami.</div>`]);
+  <div class="src" style="bottom:22px">${SRC} <span style="white-space:nowrap">Boosters&nbsp;: Konami.</span></div>`]);
 
 // 2 - The #1 costs more than a whole booster box.
 const [f1, n1, num1, r1, m1] = WALL[0];
@@ -84,7 +90,7 @@ SLIDES.push(['2-numero-1', `${track(1, 1010, .2)}${head('LE NUMÉRO 1', GAME, SE
     <div class="h" style="font-size:40px;margin-top:30px;line-height:1.15">Plus chère que<br><span style="color:${GC}">le display entier.</span></div></div>
   ${st(70, 900, 940, 250, `<div style="display:flex;height:100%;align-items:center;justify-content:space-around;padding:0 24px">
     ${[['LA CARTE', E(m1), usd(m1), GC, 70], ['LE DISPLAY DE 24 BOOSTERS', eurDu(BOX_USD, BOX_DAY), usd(BOX_USD), INK, 56]].map(([k, v, s, c, z]) => `<div style="text-align:center"><div class="lab mut" style="font-size:19px;letter-spacing:2px">${k}</div><div class="h" style="font-size:${z}px;margin-top:10px;color:${c};white-space:nowrap">${eur(v)}</div><div class="mut" style="font-weight:600;font-size:22px;margin-top:8px">${s}</div></div>`).join('')}</div>`, { r: -1, z: 3 })}
-  <div class="src">${SRC} Display&nbsp;: prix TCGplayer du 01/12/2026 (relevé BoostZ des scellés du 02/12), au taux BCE du 01/12.</div>`]);
+  <div class="src">${SRC} Display&nbsp;: prix TCGplayer du 31/12/2026 (relevé BoostZ des scellés du 01/01/2027), même taux.</div>`]);
 
 // 3 - Same card, another rarity: what the foil is worth.
 SLIDES.push(['3-meme-carte', `${head('MÊME CARTE, AUTRE RARETÉ', GAME, SET)}
