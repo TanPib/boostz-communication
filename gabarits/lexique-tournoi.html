@@ -86,13 +86,13 @@ const WORDS = [
   ['Mulligan', `${fan('magic', 290, 650, 7, 92, 8)}
     ${lbl(60, 880, 480, `<span class="h" style="font-size:44px;color:${SUN}">Magic</span><br>Tu remélanges, tu repioches 7&nbsp;cartes, puis tu en mets 1&nbsp;sous ta bibliothèque par mulligan.`, 'center', '#F5F2FB', 27)}
     ${fan('pokemon', 790, 650, 7, 92, 8)}
-    ${lbl(560, 880, 470, `<span class="h" style="font-size:44px;color:${SUN}">Pokémon</span><br>On dit «&nbsp;misère&nbsp;»&nbsp;: pas de Pokémon de base&nbsp;? Tu montres ta main et tu repioches 7&nbsp;cartes. L’adversaire peut piocher 1&nbsp;carte de plus.`, 'center', '#F5F2FB', 27)}`,
-    'Rejeter sa main de départ pour en piocher une nouvelle. Chaque jeu a sa règle, et son prix.',
+    ${lbl(560, 880, 470, `<span class="h" style="font-size:44px;color:${SUN}">Pokémon</span><br>On dit aussi «&nbsp;misère&nbsp;»&nbsp;: pas de Pokémon de base&nbsp;? Tu montres ta main et tu repioches 7&nbsp;cartes. L’adversaire peut piocher 1&nbsp;carte de plus.`, 'center', '#F5F2FB', 27)}`,
+    'Rejeter sa main de départ pour en piocher une nouvelle. Chaque jeu a sa règle, et&nbsp;son&nbsp;prix.',
     'Magic, règles complètes du 19/06/2026 (103.5, le «&nbsp;mulligan de Londres&nbsp;»)&nbsp;; Poképédia, «&nbsp;Deck&nbsp;» (mise en place d’une partie). Lus le 01/01/2027.'],
   ['Side', `${st(70, 600, 560, 470, `<div style="padding:26px 30px;color:${DARK}"><div class="lab" style="font-size:22px;letter-spacing:3px">SIDE · 15 CARTES AU PLUS</div>
       <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:18px">${Array.from({ length: 15 }, () => `<div style="border:4px solid ${DARK};border-radius:8px;overflow:hidden;aspect-ratio:5/7"><img src="${S('dos-magic.svg')}" style="width:100%;height:100%;object-fit:cover;display:block"></div>`).join('')}</div></div>`, { fill: '#F5F2FB', r: -1.5, z: 4 })}
     ${lbl(670, 610, 340, `<span class="h" style="font-size:44px;color:${SUN}">Magic</span><br>le «&nbsp;sideboard&nbsp;»&nbsp;: 15&nbsp;cartes au plus, en tournoi construit.`, 'left', '#F5F2FB', 27)}
-    ${lbl(670, 830, 340, `<span class="h" style="font-size:44px;color:${SUN}">Yu-Gi-Oh!</span><br>le «&nbsp;Side Deck&nbsp;»&nbsp;: de 0 à 15&nbsp;cartes, et ton deck garde le même nombre de cartes.`, 'left', '#F5F2FB', 27)}`,
+    ${lbl(670, 830, 340, `<span class="h" style="font-size:44px;color:${SUN}">Yu-Gi-Oh!</span><br>le «&nbsp;Side Deck&nbsp;»&nbsp;: de 0 à 15&nbsp;cartes, et ton Side Deck garde le même nombre de cartes.`, 'left', '#F5F2FB', 27)}`,
     'Les cartes de réserve que tu glisses dans ton deck entre deux parties d’un match, contre le deck d’en face.',
     'Magic, règles complètes du 19/06/2026 (100.4 et 100.4a)&nbsp;; Yu-Gi-Oh!, livret de règles officiel, version&nbsp;10 («&nbsp;Side Deck&nbsp;»). Lus le 01/01/2027.'],
   ['Méta', `${back('onepiece', 120, 640, 180, -6, 3)}${back('lorcana', 450, 610, 180, 0, 4)}${back('starwarsunlimited', 780, 640, 180, 6, 3)}
@@ -105,8 +105,8 @@ const WORDS = [
       <div class="h" style="font-size:78px;line-height:1;margin-top:16px">33 à 64</div><div class="ui" style="font-size:30px;margin-top:4px">joueurs</div>
       <div class="h" style="font-size:78px;line-height:1;margin-top:22px">6 rondes</div><div class="ui" style="font-size:30px;margin-top:4px">puis un top&nbsp;8</div></div>`, { fill: SUN, r: -1.5, z: 4 })}
     ${note(560, 600, 450, 470, `<div class="lab" style="font-size:22px;letter-spacing:3px;color:${VIOLET}">LE PRINCIPE</div><div style="margin-top:14px">Tout le monde joue à chaque ronde.</div><div style="margin-top:12px">Tu affrontes un joueur qui a autant de points que toi, ou presque.</div><div style="margin-top:12px">Jamais deux fois le même, et personne n’est éliminé.</div>`, '#F5F2FB', 1.5, 28)}`,
-    'Des rondes où chacun joue contre un adversaire de son niveau au classement, jusqu’au dernier match.',
-    'Magic, règles de tournoi (MTR), annexe&nbsp;E (nombre de rondes recommandé) et 10.4&nbsp;; principe du système suisse&nbsp;: Lichess et Chess.com. Lus le 01/01/2027.'],
+    'Des rondes où chacun affronte un adversaire de son niveau au classement.',
+    'Magic, règles de tournoi (MTR), annexe&nbsp;E (nombre de rondes des tournois Premier) et 10.4&nbsp;; principe du système suisse&nbsp;: Lichess et Chess.com. Lus le 01/01/2027.'],
   ['Top 8', `<div class="abs lab" style="left:60px;top:598px;width:310px;text-align:center;font-size:19px;letter-spacing:3px;color:${VSOFT};white-space:nowrap">QUARTS DE FINALE</div>${bracket(110, 636)}${lbl(740, 986, 290, `<span class="h" style="font-size:40px;color:${SUN}">1 contre 8</span><br>le premier du classement joue le dernier qualifié.`, 'left', '#F5F2FB', 25)}`,
     'Les 8 premiers après les rondes suisses. Ensuite, élimination directe&nbsp;: une défaite et c’est fini.',
     'Magic, règles de tournoi (MTR) 10.4&nbsp;: le 1<sup>er</sup> contre le 8<sup>e</sup>, le 2<sup>e</sup> contre le 7<sup>e</sup>, le 3<sup>e</sup> contre le 6<sup>e</sup>, le 4<sup>e</sup> contre le 5<sup>e</sup>, d’après le classement des rondes suisses. Lu le 01/01/2027.'],
@@ -128,7 +128,7 @@ carousel([
     <div class="abs" style="left:0;top:0;width:1080px;height:1130px">${visual}</div>
     ${st(70, 330, 940, 220, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 46px;font-size:36px;line-height:1.3;color:${DARK}">${def}</div>`, { fill: SUN, r: 1, z: 6 })}
     ${src(ex)}`]),
-  [`${N + 2}-fin`, `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [110, 1110, 64, 4], [930, 1105, 64, -6]])}${track(N + 1, 1250, .3)}${head('LEXIQUE TCG', 'all')}
+  [`${N + 2}-fin`, `${ghosts([[100, 590, 80, -6], [900, 610, 90, 8], [110, 1110, 64, 4], [930, 1105, 64, -6]])}${track(N + 1, 1250, .3)}${head('LEXIQUE TCG', 'all')}
     <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:80px">Et toi,<br>ton premier tournoi,<br>c’était quand&nbsp;?<br><span style="color:${SUN}">Dis-le en commentaire.</span></div>
     ${back('dragonball', 330, 600, 170, -8, 2)}${back('wow', 560, 600, 170, 7, 2)}
     ${closing(900)}`],
