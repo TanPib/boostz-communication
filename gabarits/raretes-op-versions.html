@@ -20,7 +20,8 @@
 //   Type » filter has a « Comic » value (the manga art). The regular Yamato OP16-098 is an SR of OP-16.
 // - The markers, read on the scans (bottom right): regular « OP17-062 SR »; parallel: a white star over « SR »;
 //   manga: a gold star over a gold « SR », the number and the name printed in gold, manga panels behind Kaido;
-//   super parallel: a white star over « SR » and its own full-bleed illustration; SP: a red « SP » before
+//   super parallel: a white star over « SR », the name and type line in gold (control of 01/01/2027: the number and
+//   the rarity stay white, so only the manga has a gold star and number) and its own full-bleed illustration; SP: a red « SP » before
 //   « OP16-098 SR », the old set's number kept.
 // - Names: TCGplayer's product names (tcgcsv, donnees/pages/rov-tcgcsv-68-24736-products.json): « Kaido (062) »,
 //   « (Alternate Art) », « (Super Alternate Art) », « (Manga) », « Yamato (OP16-098) (SP) »; « parallèle » and
@@ -86,7 +87,7 @@ carousel([
     ${src(`Kaido OP17-062, OP-17 The World’s Strongest Warriors&nbsp;: liste officielle des cartes, en.onepiece&#8209;cardgame.com, lue le 01/01/2027. Noms des versions&nbsp;: TCGplayer. ${SRC_PRIX} ${CRED}`)}`],
   ['3-parallele', version(2, 'RARETÉ 1 / 3', 'La parallèle', 'Alternate Art, sur TCGplayer', K.par,
     'Une <span style="color:' + C + '">étoile blanche</span> au-dessus de la rareté.',
-    'Même carte, même texte, une autre illustration. La «&nbsp;super parallèle&nbsp;» garde la même étoile, avec encore un autre&nbsp;dessin.',
+    'Même carte, même texte, une autre illustration. La «&nbsp;super parallèle&nbsp;» a l’étoile blanche et le nom en&nbsp;doré.',
     4.68, K.reg, 'Kaido OP17-062, normale et parallèle, lus sur les visuels.')],
   ['4-manga', version(3, 'RARETÉ 2 / 3', 'La manga', 'Manga, sur TCGplayer · «&nbsp;Comic&nbsp;» chez Bandai', K.man,
     'Une <span style="color:' + C + '">étoile dorée</span>, la rareté, le numéro et le nom <span style="color:' + C + '">en doré</span>.',
@@ -110,7 +111,7 @@ carousel([
     ${st(70, 380, 940, 700, `<div style="padding:30px 44px">${[
       ['Normale', 'le numéro et la rareté, rien d’autre'],
       ['Parallèle', 'une étoile blanche au-dessus de la&nbsp;rareté'],
-      ['Super parallèle', 'la même étoile, une illustration à&nbsp;part'],
+      ['Super parallèle', 'l’étoile blanche, le nom en doré, une illustration à&nbsp;part'],
       ['Manga', 'étoile, rareté, numéro et nom en doré, des cases du manga'],
       ['SP', 'SP en rouge, devant le numéro d’un ancien set'],
     ].map(([a, b], i) => `<div style="display:flex;align-items:center;min-height:124px;border-top:${i ? '2px solid rgba(255,255,255,.1)' : 'none'}"><span class="h" style="width:330px;font-size:42px;line-height:1.05;color:${i ? C : '#F5F2FB'}">${a}</span><span class="ui" style="flex:1;font-size:27px;line-height:1.3;color:#F5F2FB">${b}</span></div>`).join('')}</div>`)}

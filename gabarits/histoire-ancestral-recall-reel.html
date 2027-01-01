@@ -30,6 +30,8 @@
 //   donnees/pages/arc-bce-2023-12-07.json): 1 $ = 0,92842 €, so 35 744,17 €.
 // - Today's prices: Cardmarket trend prices as Scryfall gives them, 01/01/2027: Alpha 20 824,26 €, Beta 9 382,33 €,
 //   Unlimited 2 973,40 € (euros, no conversion); to read again the day before publication (rafraichir).
+// Control of 01/01/2027: the euro figure first (CLAUDE.md, « Prices in euros first »), the dollars it comes from
+// under it; ECB reference rate of 07/12/2023 checked at source (Official Journal of the EU: 1 € = 1,0771 $).
 // Images: Scryfall scans (PNG 745 x 1040), English for the 1993 prints, French for Secrets of Strixhaven. No person.
 // Not in another post of the six weeks around 29/10 (grep of PLANNING.md and the captions, 01/01/2027); the Power
 // Nine Reel is six months earlier. Music: Mixkit n° 443 (« J’adore »), from 0 s (see MUSIQUES.md).
@@ -46,7 +48,7 @@ const BEATS = [
   ['1993', '05/08/1993 · ALPHA', 'Un mana,<br>trois cartes.', 'Dans le tout premier set&nbsp;: «&nbsp;Pioche 3 cartes, ou fais-en piocher 3 à ton adversaire&nbsp;».', IMG.lea, -4, 'Alpha, illustrée par Mark Poole'],
   ['1993', '04/10 BETA · 01/12 UNLIMITED', 'Trois tirages<br>en un an.', 'Puis Beta, puis Unlimited et sa bordure blanche. Rien qu’en anglais.', IMG.ed2, 3, 'Unlimited, bordure blanche'],
   ['1994', 'JANVIER 1994 · LA PREMIÈRE LISTE', 'Restreinte,<br>tout de suite.', 'Une seule par deck en Vintage, dès la toute première liste. Bannie en Legacy.', IMG.leb, -3, 'Beta'],
-  ['2023', 'DÉCEMBRE 2023 · AUX ENCHÈRES', `${fr(usd(SALE_USD))}.`, `Une Alpha notée CGC Pristine&nbsp;10, sortie d’un deck Beta scellé dans <i>Pawn&nbsp;Stars</i>&nbsp;: ${fr(eur(SALE_EUR))}.`, IMG.lea, 4, 'Alpha (scan Scryfall, pas la carte vendue)'],
+  ['2023', 'DÉCEMBRE 2023 · AUX ENCHÈRES', `${fr(eur(SALE_EUR))}.`, `Une Alpha notée CGC Pristine&nbsp;10, trouvée dans un deck Beta scellé de <i>Pawn&nbsp;Stars</i>. Vendue ${fr(usd(SALE_USD)).replace(' $', '&nbsp;$')}, taux BCE du&nbsp;07/12/2023.`, IMG.lea, 4, 'Alpha (scan Scryfall, pas la carte vendue)'],
   ['2026', '24/04/2026 · LES SECRETS DE STRIXHAVEN', 'Enfin<br>en français.', 'Son premier nom français&nbsp;: «&nbsp;Rappel ancestral&nbsp;», le sort d’une créature de 2026.', IMG.sos, -2, 'Émérite de l’idéation, carte française'],
 ];
 const END = T0 + BEATS.length * STEP + .6;
