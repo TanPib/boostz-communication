@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ une carte, deux époques : Thrall</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Une carte, deux époques" (type 38), the fourth one (mon. 18/10/2027, 18:00, slug epoques-thrall): Thrall, his very
+// first card of the World of Warcraft TCG (2006) and his last one (2012), side by side, then what changed, then the
+// Thrall cards in between and the two cotes. Copied from epoques-dragon-blanc.html (episode 2, 29/03/2027).
+//
+// The planned subject said « sa carte de héros de Heroes of Azeroth (2006) et sa dernière carte du JCC (2013) »:
+// both halves were wrong. In Heroes of Azeroth Thrall is an ALLY (Warchief Thrall, 267/361, « Ally — Orc Shaman »,
+// printed on the card), not a hero; and his last card is from 2012 (© 2012 printed on it), the game itself ending
+// in 2013. Facts, read on 01/01/2027 (warcraft.wiki.gg pages saved in donnees/pages/ept-wiki-*.json):
+// - 2006: Warchief Thrall, Heroes of Azeroth 267/361, Epic, Ally, Unique, cost 9, 7 ATK, 8 health, art Michael
+//   Lopez; « Other Horde allies in your party have +3 ATK and +3 health »; flavour « Lok'Tar, friend. Have you come
+//   to serve the Horde? ». Heroes of Azeroth: the first set, Upper Deck Entertainment, 25/10/2006 (ept-wiki-hoa).
+//   The zoom mystère of 10/05/2027 showed this card (five months before: fine for the six-week rule).
+// - 2012: Thrall, hero, Timewalkers 20/30, Uncommon, 28 health, art Arthur Gimaldinov, a two-sided hero: front
+//   « Thrall's Blessing » (flip: heals 3, 2 and 1 damage), back « Thrall's Lightning » (once per game, deals 3, 2 and
+//   1 nature damage); flavour « Let all that you do be done for the Horde. » The 30 Timewalkers heroes came with War
+//   of the Ancients, Cryptozoic, 02/10/2012, 270 cards « 30 Hero » (ICv2, 12/09/2012, ept-icv2-23874.html).
+// - In between (ept-wiki-search.json; the TCG section of « Thrall (disambiguation) », ept-wiki-thrall-disamb.json,
+//   lists exactly these six cards): Thrall, Warchief of the Horde (Icecrown, September
+//   2010), Thrall, Guardian of the Elements (Twilight of the Dragons, July 2011), Thrall the Earth-Warder (master
+//   hero, Tomb of the Forgotten, June 2012), Thrall the World-Shaman (Battle of the Aspects Treasure, August 2012).
+//   None later: Betrayal of the Guardian (02/2013), Caverns of Time (04/2013) and Reign of Fire (23/07/2013, the last
+//   set) have no Thrall card (ept-wiki-reign-of-fire, -botg, -cot). The end was announced on 23/08/2013
+//   (ept-wiki-tcg.json, Blizzard's post of that day).
+// - Cotes: the app's own (CardPrice wow, language '', TCGplayer via tcgcsv, English cards): Warchief Thrall 14,47 €
+//   (31/12/2026), Thrall Timewalkers 1,79 € (01/01/2027). They age: rafraichir.
+// Scans: warcraft.wiki.gg (745 x 1040, English cards; the game was printed in English, the app catalogues the English
+// cards, so the English names stay). The HoA scan has a 30 px black margin: the cropped file (685 x 980) is used.
+window.PUB = '2027-10-18';
+const EP = {
+  game: 'wow',
+  who: 'Thrall',
+  title: 'Thrall,<br><span class="gc">de 2006 à 2012.</span>',
+  sub: 'Sa toute première carte du JCC World of Warcraft,<br>puis sa dernière, six ans plus tard.',
+  a: {
+    year: '2006', img: 'assets/zm-wow-thrall-hoa-267-carte-crop.png', iw: 685, ih: 980,
+    game: 'Heroes of Azeroth', maker: 'Upper Deck',
+    lines: ['Le premier set, le 25/10/2006', 'Allié épique, n° 267/361', 'Illustration&nbsp;: Michael Lopez'],
+    art: [19, 78, 647, 485],
+  },
+  b: {
+    year: '2012', img: 'assets/ept-wow-thrall-tw-recto.png', iw: 745, ih: 1040,
+    game: 'Timewalkers', maker: 'Cryptozoic',
+    lines: ['War of the Ancients, 02/10/2012', 'Héros peu commun, n° 20/30', 'Illustration&nbsp;: Arthur Gimaldinov'],
+    art: [45, 122, 660, 495],
+  },
+  changes: [
+    ['LE TYPE', '<b>Allié</b>&nbsp;: il se bat aux côtés de ton héros, pour 9&nbsp;ressources.', '<b>Héros</b>&nbsp;: c’est toi qui joues Thrall, avec 28&nbsp;points de vie.'],
+    ['LE POUVOIR', 'Les autres alliés de la Horde de ton groupe gagnent <b style="white-space:nowrap">+3&nbsp;ATQ et +3&nbsp;PV</b>.', 'Recto, il <b>soigne</b> trois cibles. Verso, une fois par partie, il les frappe de <b>la foudre</b>.'],
+    ['LA CITATION', '«&nbsp;Lok’Tar, ami. Es-tu venu <b>servir la Horde</b>&nbsp;?&nbsp;»', '«&nbsp;Que tout ce que tu fais soit fait <b>pour la Horde</b>.&nbsp;»'],
+  ],
+  srcFacts: 'Sources&nbsp;: warcraft.wiki.gg (les cartes, Heroes of Azeroth, Timewalkers), ICv2 (War of the Ancients, 12/09/2012), relevé le 01/01/2027. Textes lus sur les cartes et traduits de l’anglais.',
+  srcImg: 'Scans&nbsp;: warcraft.wiki.gg, cartes anglaises. World of Warcraft&nbsp;: ©&nbsp;Blizzard Entertainment.',
+  ask: 'Et toi, tu joues plutôt l’allié ou le héros&nbsp;?',
+};
+
+const G = EP.game, GC = GAMES[G][1];
+document.head.insertAdjacentHTML('beforeend', `<style>.gc{color:${GC}} .chg b{font-family:Poppins;font-weight:700;color:${GC}}</style>`);
+// A scan at its own aspect: width w, height from the scan's size.
+const scan = (c, x, y, w, r = 0, z = 2, img = c.img, iw = c.iw, ih = c.ih) => card(img, x, y, w, r, z, { h: Math.round(w * ih / iw) });
+// A region of a scan [cx, cy, cw, ch] filling a w-wide frame (never redrawn).
+const crop = (img, iw, [cx, cy, cw, ch], x, y, w, r = 0) => { const s = w / cw, h = Math.round(ch * s);
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border:8px solid ${INK};border-radius:28px;box-shadow:14px 14px 0 ${SHADOW};transform:rotate(${r}deg);overflow:hidden;z-index:2;background:url(${img}) ${-cx * s}px ${-cy * s}px/${iw * s}px auto no-repeat"></div>`; };
+const year = (t, x, y, w, color, r = 0, size = 72) => `<div class="abs h" style="left:${x}px;top:${y}px;width:${w}px;text-align:center;font-size:${size}px;color:${color};transform:rotate(${r}deg);z-index:4">${t}</div>`;
+
+// Slide 1: the two cards. The 1999 scan is 412 px wide: never drawn wider.
+const coverCards = () => {
+  const aw = 320, bw = 320, ah = Math.round(aw * EP.a.ih / EP.a.iw), bh = Math.round(bw * EP.b.ih / EP.b.iw), top = 290;
+  return `${scan(EP.a, 150, top, aw, -6, 3)}${scan(EP.b, 1080 - 150 - bw, top + Math.round((ah - bh) / 2), bw, 5, 2)}
+    ${year(EP.a.year, 150, 180, aw, VSOFT, -4)}${year(EP.b.year, 1080 - 150 - bw, 180, bw, GC, 3)}`;
+};
+// Slide 2: one column per card, its identity under it.
+const ident = (c, x, w, color) => `<div class="abs" style="left:${x}px;top:830px;width:${w}px">
+  <div class="h" style="font-size:64px;color:${color}">${c.year}</div>
+  <div class="ui" style="font-size:31px;line-height:1.18;margin-top:10px">${c.game}</div>
+  <div class="lab" style="font-size:20px;letter-spacing:3px;color:${color};margin-top:8px">${c.maker.toUpperCase()}</div>
+  ${c.lines.map((l) => `<div style="font-weight:600;font-size:26px;line-height:1.3;color:rgba(245,242,251,.82);margin-top:8px">${l}</div>`).join('')}</div>`;
+const faceCards = () => {
+  const aw = 400, bw = 400, ah = Math.round(aw * EP.a.ih / EP.a.iw), bh = Math.round(bw * EP.b.ih / EP.b.iw), top = 220;
+  return `${scan(EP.a, 70, top, aw, -3, 3)}${scan(EP.b, 1080 - 70 - bw, top + Math.round((ah - bh) / 2), bw, 3, 2)}
+    ${disc(486, top + ah - 96, 110, VIOLET, `<div class="h" style="font-size:38px;color:#fff">VS</div>`, -6)}
+    ${ident(EP.a, 70, 440, VSOFT)}${ident(EP.b, 1080 - 70 - 440, 440, GC)}`;
+};
+const changeRow = ([label, a, b], y) => `<div class="abs chg" style="left:70px;top:${y}px;width:940px">
+  <div class="lab" style="font-size:22px;letter-spacing:5px;color:${GC}">${label}</div>
+  <div style="display:flex;gap:40px;margin-top:10px">
+    <div style="width:450px;font-weight:600;font-size:28px;line-height:1.3;color:rgba(245,242,251,.85)">${a}</div>
+    <div style="width:450px;font-weight:600;font-size:28px;line-height:1.3;color:#fff">${b}</div></div></div>`;
+// Slide 4: the reprints in between, two figures.
+const stat = (x, y, big, line, fill, r) => st(x, y, 440, 250, `<div style="padding:22px 30px;color:${DARK}"><div class="h" style="font-size:88px;line-height:1">${big}</div><div class="ui" style="font-size:24px;line-height:1.25;margin-top:8px">${line}</div></div>`, { fill, r, z: 3 });
+
+carousel([
+  ['1-couverture', `${track(0, 1180, .2)}${head('UNE CARTE, DEUX ÉPOQUES', G, 'Thrall')}
+    ${coverCards()}
+    <div class="abs h" style="left:40px;top:810px;width:1000px;text-align:center;font-size:66px;line-height:1.06">${EP.title}</div>
+    <div class="abs mut" style="left:0;top:1000px;width:1080px;text-align:center;font-weight:600;font-size:31px;line-height:1.35">${EP.sub}</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ['2-face-a-face', `${track(1, 168, .08)}${head('FACE À FACE', G, 'Une carte, deux époques')}
+    ${faceCards()}
+    <div class="abs" style="left:70px;top:1150px;width:940px;font-weight:600;font-size:26px;line-height:1.3;color:${GC}">Ce qui n’a pas bougé&nbsp;: un orc chaman de la Horde… et son marteau à la main.</div>
+    ${src(`${EP.srcFacts} ${EP.srcImg}`)}`],
+  ['3-ce-qui-a-change', `${track(2, 1158, .06)}${head('CE QUI A CHANGÉ', G, 'Une carte, deux époques')}
+    ${crop(EP.a.img, EP.a.iw, EP.a.art, 110, 170, 360, -2)}${crop(EP.b.img, EP.b.iw, EP.b.art, 610, 170, 360, 2)}
+    ${year(EP.a.year, 110, 455, 360, VSOFT, 0, 54)}${year(EP.b.year, 610, 455, 360, GC, 0, 54)}
+    ${EP.changes.map((c, i) => changeRow(c, 560 + i * 180)).join('')}
+    ${src(`${EP.srcFacts} ${EP.srcImg}`)}`],
+  ['4-entre-les-deux', `${track(3, 1172, .04)}${head('ENTRE LES DEUX', G, 'Une carte, deux époques')}
+    <div class="abs h" style="left:70px;top:158px;width:940px;font-size:66px;line-height:1.05">Six Thrall <span class="gc">en six ans.</span></div>
+    <div class="abs" style="left:70px;top:262px;width:940px">
+      ${[['2006', 'Warchief Thrall', 'Heroes of Azeroth · allié'], ['2010', 'Thrall, Warchief of the Horde', 'Icecrown · allié'], ['2011', 'Thrall, Guardian of the Elements', 'Twilight of the Dragons · allié'],
+         ['2012', 'Thrall the Earth-Warder', 'Tomb of the Forgotten · maître héros'], ['2012', 'Thrall the World-Shaman', 'Battle of the Aspects · allié'], ['2012', 'Thrall', 'Timewalkers · héros']].map(([y, n, w], k) => `
+        <div style="display:flex;align-items:baseline;gap:24px;margin-top:${k ? 10 : 0}px"><div class="h" style="width:104px;font-size:36px;color:${k === 0 || k === 5 ? GC : VSOFT}">${y}</div>
+          <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap"><span class="ui" style="font-size:29px;color:#fff">${n}</span><span style="font-weight:600;font-size:22px;color:rgba(245,242,251,.68)">${w}</span></div></div>`).join('')}</div>
+    <div class="abs mut" style="left:70px;top:648px;width:940px;font-weight:600;font-size:26px">Puis plus aucun&nbsp;: le JCC s’arrête en 2013.</div>
+    ${[[70, '14,47&nbsp;€', 'Warchief Thrall (2006)', -2], [570, '1,79&nbsp;€', 'Thrall, le héros (2012)', 2]].map(([x, v, l, r]) => st(x, 718, 440, 196, `<div style="padding:20px 30px;color:${DARK}"><div class="h" style="font-size:80px;line-height:1">${v}</div><div class="ui" style="font-size:25px;line-height:1.25;margin-top:10px">${l}</div></div>`, { fill: GC, r, z: 3 })).join('')}
+    <div class="abs mut" style="left:70px;top:945px;width:940px;text-align:center;font-weight:600;font-size:24px">Cotes de l’appli BoostZ (TCGplayer, cartes anglaises), le 31/12/2026 et le 01/01/2027.</div>
+    <div class="abs ui" style="left:70px;top:1000px;width:940px;text-align:center;font-size:31px;color:${GC}">${EP.ask}</div>
+    <div class="abs" style="left:70px;top:1062px;display:flex;align-items:center;gap:26px">${wordmark(62)}<div><div class="mut" style="font-weight:600;font-size:26px">${TAGLINE()}</div><div class="ui" style="font-size:26px;color:${VSOFT};margin-top:2px">${CALL()}</div></div></div>
+    ${src('Sources&nbsp;: warcraft.wiki.gg (les cartes de Thrall et leurs sets), relevé le 01/01/2027&nbsp;; cotes de l’appli BoostZ, prix de marché TCGplayer des cartes anglaises. Dernier set du jeu&nbsp;: Reign of Fire, 23/07/2013. ' + EP.srcImg)}`],
+]);
+</script></body></html>

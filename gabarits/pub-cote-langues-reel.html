@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ pub la même carte, trois prix</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-10-21';
+// Pub BoostZ (thu. 21/10/2027, 10:00, slug pub-cote-langues): « La même carte, trois prix : en français, en
+// anglais, toutes langues ». Copied from pub-classeur-reel.html (28/06), the latest Reel of the type. One promise:
+// in BoostZ a card has the cote of its own language, and the label says which. About the app (brand violet and
+// yellow, no game emblem in the header), with one real example card.
+// The app (TanPib/boostz-mobile at b7765cc7, read on 01/01/2027): a cote is always labelled by its scope,
+// « Cote FR », « Cote EN (carte FR) » or « Cote toutes langues » (constants/languages.js, priceScopeLabel); a
+// French card's own cote comes from listings, CardTrader first, else the median of eBay listings whose title says
+// French, and it replaces Cardmarket only when it holds the comparison: at most twice the Cardmarket cote and, for
+// an eBay median, at least five listings; otherwise the sheet shows « Cote toutes langues » and says what it set
+// aside (constants/wiki/sousLeCapot.js, « cote-dans-sa-langue »). Cardmarket publishes no cote per language.
+// The example: Carchacrok-ex de Cynthia, Rivalités Destinées 232/182, illustration spéciale rare (TCGdex,
+// donnees/pages/pcl-tcgdex2-sv10-232.json). The app's three prices (Supabase, SELECT on CardPrice only, tcgdexId
+// sv10-232, read on 01/01/2027): 'fr' 219,10 € (source market: median of 9 eBay France listings, asking prices,
+// 01/01/2027 09:07 UTC), 'en' 142,88 € (TCGplayer market price of the English card, already in euros, 01/01/2027
+// 04:37 UTC), '' 180,39 € (Cardmarket via TCGdex, all languages, 01/01/2027 04:37 UTC). 219,10 is 1,21 times
+// Cardmarket on 9 listings: the French copy does show « Cote FR ». They age: rafraichir. No card or subject
+// within six weeks: Carchacrok is in no other post (grep of PLANNING.md and donnees/calendrier/legendes, 01/01).
+// The 28/10 « Même carte, trois langues » (Pikachu VMAX) is another type and another card, one week later: said in
+// the note to TanPib.
+// Captures: app-cotes-cardmarket.jpg, app-marche-prix-moyen.jpg (the two tabs of a card's sheet), app-invest.jpg
+// (« Répartition par langue ») and app-langues.jpg: real beta captures, labelled « Captures de l’appli BoostZ ».
+// Scans: TCGdex (French and English cards). Music: Mixkit n° 741 (see MUSIQUES.md).
+const P = '#F5C93B', V = VSOFT;
+const FR = 219.10, EN = 142.88, ALL = 180.39, N = 9;
+const eurN = (v) => v.toFixed(2).replace('.', ',') + '&nbsp;€';
+const center = (top, size, html, at, out, kind = 'rise') => `<div class="abs h" ${A(at, out, 0, kind)} style="left:60px;right:60px;top:${top}px;text-align:center;font-size:${size}px;z-index:5;line-height:1.08">${html}</div>`;
+const kick = (text, at, out, color = V) => `<div class="abs lab" ${A(at, out, 0, 'fade')} style="left:0;top:250px;width:1080px;text-align:center;font-size:30px;letter-spacing:8px;color:${color}">${text}</div>`;
+const shot = (file, iw, ih, x, y, w, r, at, out, z = 5) => `<div class="abs" ${A(at, out, r)} style="left:${x}px;top:${y}px;width:${w}px;height:${Math.round(w * ih / iw)}px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};z-index:${z};background:#0B0812"><img src="shots/${file}" style="width:100%;height:100%;display:block;object-fit:cover"></div>`;
+// A band of a tall capture [cy, ch] in its own pixels, shown w wide.
+const shotBand = (file, iw, [cy, ch], x, y, w, r, at, out, z = 5) => { const s = w / iw;
+  return `<div class="abs" ${A(at, out, r)} style="left:${x}px;top:${y}px;width:${w}px;height:${Math.round(ch * s)}px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};z-index:${z};background:url(shots/${file}) 0 ${-cy * s}px/${w}px auto no-repeat #0B0812"></div>`; };
+const flag = (k, w = 64, h = 44) => `<img src="assets/drapeau-${k}.svg" style="width:${w}px;height:${h}px;border-radius:6px;border:3px solid #fff;object-fit:cover;box-shadow:5px 5px 0 ${SHADOW}">`;
+const flags3 = `<span style="display:inline-flex;gap:5px">${['fr', 'en', 'ja'].map((f) => flag(f, 40, 30)).join('')}</span>`;
+// A price sticker: flag, label, figure.
+const tag = (x, y, w, fl, label, v, fill, r, at, out, sub) => st(x, y, w, sub ? 250 : 200, `<div style="padding:22px 30px;${fill ? `color:${DARK}` : ''}">
+  <div style="display:flex;gap:14px;align-items:center">${fl}<span class="lab" style="font-size:22px;letter-spacing:3px">${label}</span></div>
+  <div class="h" style="font-size:76px;line-height:1;margin-top:16px;white-space:nowrap">${eurN(v)}</div>${sub ? `<div style="font:600 23px 'DM Sans';margin-top:12px;${fill ? '' : 'color:#A49BBA'}">${sub}</div>` : ''}</div>`, { fill, r, z: 6, attrs: A(at, out, r) });
+const B1 = .3, B2 = 5.0, B3 = 10.0, B4 = 14.6, END = 19.0;
+const SRC = `Cotes de l’appli BoostZ le 01/01/2027, Carchacrok-ex de Cynthia, Rivalités Destinées 232/182&nbsp;: en français, médiane de ${N} annonces eBay France (des prix demandés)&nbsp;; en anglais, prix de marché TCGplayer&nbsp;; toutes langues, Cardmarket. Images&nbsp;: TCGdex.`;
+reel(`${ghosts([[40, 60, 80, -8], [960, 120, 70, 6]])}
+  ${reelPath('M-20 1885 C160 1835 300 1925 520 1890 S860 1830 1100 1865')}
+  ${kick('BOOSTZ · LA COTE DANS TA LANGUE', .1, END - .2)}
+  ${center(330, 88, 'La même carte,<br><span style="color:' + P + '">trois prix.</span>', B1, B2 - .2)}
+  ${card('assets/pcl-pk-carchacrok-sv10-232-en.png', 600, 600, 330, 7, 2, { h: 454, attrs: A(B1 + .5, B2 - .2, 7) })}
+  ${card('assets/pcl-pk-carchacrok-sv10-232-fr.png', 150, 570, 380, -5, 3, { h: 522, attrs: A(B1 + .2, B2 - .2, -5) })}
+  ${tag(70, 1130, 450, flag('fr'), 'EN FRANÇAIS', FR, P, -3, B1 + 1.2, B2 - .2)}
+  ${tag(560, 1130, 450, flag('en'), 'EN ANGLAIS', EN, null, 3, B1 + 1.8, B2 - .2)}
+  ${tag(300, 1360, 480, flags3, 'TOUTES LANGUES', ALL, null, -1, B1 + 2.4, B2 - .2)}
+  <div class="abs" ${A(B1 + .4, B4 + 4.2, 0, 'fade')} style="left:70px;right:70px;top:1620px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.5);z-index:5">${SRC}</div>
+
+  ${center(330, 84, 'Pourquoi<br><span style="color:' + P + '">trois prix&nbsp;?</span>', B2, B3 - .2)}
+  ${tag(70, 580, 940, flag('fr'), 'COTE FR', FR, P, -1, B2 + .5, B3 - .2, `La médiane de ${N} annonces eBay France&nbsp;: des prix demandés.`)}
+  ${tag(70, 870, 940, flag('en'), 'COTE EN', EN, null, 1, B2 + 1.3, B3 - .2, 'Le prix de marché TCGplayer de la carte anglaise.')}
+  ${tag(70, 1160, 940, flags3, 'TOUTES LANGUES', ALL, null, -1, B2 + 2.1, B3 - .2, 'Cardmarket&nbsp;: des ventes, toutes langues mêlées.')}
+
+  ${center(330, 84, 'Dans BoostZ, ta carte<br><span style="color:' + P + '">a la cote de sa langue.</span>', B3, B4 - .2)}
+  ${shot('app-cotes-cardmarket.jpg', 540, 450, 70, 600, 470, -3, B3 + .4, B4 - .2, 5)}
+  ${shot('app-marche-prix-moyen.jpg', 540, 450, 540, 760, 470, 3, B3 + .9, B4 - .2, 6)}
+  <div class="abs ui" ${A(B3 + 1.6, B4 - .2, 0, 'rise')} style="left:70px;right:70px;top:1250px;text-align:center;font-size:38px;line-height:1.4;z-index:5">Sur sa fiche, la cote Cardmarket<br>et les annonces eBay, <b style="color:${P}">drapeau par drapeau</b>.</div>
+  <div class="abs" ${A(B3 + .4, B4 - .2, 0, 'fade')} style="left:70px;right:70px;top:1440px;text-align:center;font-family:Exo;font-size:24px;color:rgba(255,255,255,.5);z-index:5">Captures de l’appli BoostZ (bêta), sur une autre carte.</div>
+
+  ${center(330, 84, 'Et l’étiquette dit<br><span style="color:' + P + '">toujours laquelle.</span>', B4, END - .2)}
+  ${['Cote FR', 'Cote EN (carte FR)', 'Cote toutes langues'].map((l, i) => st([390, 300, 270][i], 580 + i * 135, [300, 480, 540][i], 104, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:46px;white-space:nowrap;${i ? '' : `color:${DARK}`}">${l}</div>`, { fill: i ? null : P, r: [-3, 2, -1][i], z: 6, attrs: A(B4 + .4 + i * .35, END - .2, [-3, 2, -1][i]) })).join('')}
+  ${shotBand('app-invest.jpg', 585, [672, 330], 240, 1190, 600, -2, B4 + .5, END - .2, 5)}
+  <div class="abs ui" ${A(B4 + 1.6, END - .2, 0, 'rise')} style="left:70px;right:70px;top:1020px;text-align:center;font-size:36px;line-height:1.4;z-index:5">Pas assez d’annonces dans ta langue&nbsp;?<br>La fiche affiche la cote toutes langues,<br><b style="color:${P}">et elle te le dit.</b></div>
+  <div class="abs" ${A(B4 + .4, END - .2, 0, 'fade')} style="left:70px;right:70px;top:1548px;text-align:center;font-family:Exo;font-size:24px;color:rgba(255,255,255,.5);z-index:5">Libellés de l’appli BoostZ&nbsp;; capture (bêta)&nbsp;: la valeur d’une vitrine, par langue.</div>
+  <div class="abs" ${A(END, null, 0, 'rise')} style="left:0;top:0;width:1080px;height:1920px;z-index:5">${closing(620, 120)}
+    <div class="abs h" style="left:60px;right:60px;top:1080px;text-align:center;font-size:56px;line-height:1.2">Ta carte, elle est<br><span style="color:${P}">en quelle langue&nbsp;?</span></div></div>`, END + 4);
+</script></body></html>

@@ -1259,6 +1259,25 @@ const HOOKS = {
     ${kick('LE CLASSEUR À THÈME', '#F2C94C')}${big(360, 'Page<br><span style="color:#F2C94C">Les cartes dorées</span>', 104)}<div class="abs mut pop" style="left:0;top:650px;width:1080px;text-align:center;font-weight:600;font-size:40px">Tout ce qui brille&nbsp;: 9 cartes, 4 jeux.</div>
     ${card('assets/cor-mg-lotus-dore-dom-215-fr.png', 110, 850, 330, -9, 2, { h: 461, attrs: 'data-pop="1.06"' })}${card('assets/cor-yg-surnaliche-stax-fr.png', 640, 850, 330, 9, 2, { h: 481, attrs: 'data-pop="1.06"' })}
     ${card('assets/cor-pk-pikachu-ex-sv08-247-fr.png', 360, 790, 360, -1, 3, { h: 495, attrs: 'data-pop="1.08"' })}${mark}`,
+  // Le classeur à thème, page Halloween (18/10/2027, 10:00, classeur-halloween-reel.html): the Reel's own night
+  // ground, the Citrouille, the Cavalier sans tête and Magirêve in front, the Reel's pumpkin and ghost in the top band.
+  'classeur-halloween': `<svg class="abs" width="1080" height="1920" style="left:0;top:0"><defs><linearGradient id="clhwBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A1240"/><stop offset=".55" stop-color="#131020"/><stop offset="1" stop-color="#2E1608"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#clhwBg)"/></svg>
+    ${deco([['citrouille', 64, 100, 120, -8], ['fantome', 896, 106, 112, 8]])}
+    ${kick('LE CLASSEUR À THÈME', '#F28C28')}${big(360, 'Page<br><span style="color:#F28C28">Halloween</span>', 104)}<div class="abs mut pop" style="left:0;top:650px;width:1080px;text-align:center;font-weight:600;font-size:40px">Fantômes, citrouilles, sorcières&nbsp;: 9 cartes, 4 jeux.</div>
+    ${card('assets/chw-mg-citrouille-mid-254-fr.png', 110, 850, 330, -9, 2, { h: 461, attrs: 'data-pop="1.06"' })}${card('assets/chw-lo-cavalier-sans-tete-set10-125-fr.jpg', 640, 850, 330, 9, 2, { h: 461, attrs: 'data-pop="1.06"' })}
+    ${card('assets/chw-pk-magireve-sv02-212-fr.png', 360, 790, 360, -1, 3, { h: 495, attrs: 'data-pop="1.08"' })}${mark}`,
+  // Thème, le JCC Pokémon a 31 ans (20/10/2027, 10:00, theme-pokemon-31-ans-reel.html): the three Japanese holos of the
+  // 1996 Expansion Pack (Pokellector scans), the date, and the Reel's gift in the top band.
+  'theme-pokemon-31-ans': `${deco([['cadeau', 756, 112, 100, 8]])}${kick('POKÉMON · 20/10/1996 – 20/10/2027', GAMES.pokemon[1])}${big(350, 'Le JCC Pokémon<br><span style="color:' + GAMES.pokemon[1] + '">a 31 ans&nbsp;!</span>', 100)}
+    ${card('assets/tp31-jp-venusaur-exp.png', 80, 720, 310, -9, 2, { h: 432, attrs: 'data-pop="1.06"' })}${card('assets/tp31-jp-alakazam-exp.png', 690, 720, 310, 9, 2, { h: 432, attrs: 'data-pop="1.06"' })}
+    ${card('assets/tp31-jp-blastoise-exp.png', 365, 680, 350, -1, 3, { h: 487, attrs: 'data-pop="1.08"' })}
+    ${price(230, 1250, 620, '20/10/1996', GAMES.pokemon[1], -3, 84)}
+    <div class="abs mut" style="left:0;top:1450px;width:1080px;text-align:center;font-weight:600;font-size:36px">Les premières cartes, au Japon.</div>${mark}`,
+  // Pub BoostZ, la même carte, trois prix (21/10/2027, 10:00, pub-cote-langues-reel.html): Carchacrok-ex de Cynthia
+  // in French and in English (TCGdex), its French cote and its English one (app, 01/01/2027: to refresh with the Reel).
+  'pub-cote-langues': `${kick('BOOSTZ · LA COTE DANS TA LANGUE')}${big(350, 'La même carte,<br><span style="color:#F5C93B">trois prix.</span>', 100)}
+    ${card('assets/pcl-pk-carchacrok-sv10-232-en.png', 590, 700, 350, 7, 2, { h: 481, attrs: 'data-pop="1.06"' })}${card('assets/pcl-pk-carchacrok-sv10-232-fr.png', 140, 680, 390, -5, 3, { h: 536, attrs: 'data-pop="1.06"' })}
+    ${price(90, 1270, 440, '<img src="assets/drapeau-fr.svg" style="width:70px;height:48px;border-radius:6px;border:3px solid #fff;margin-right:18px">219,10&nbsp;€', '#F5C93B', -3, 66)}${price(560, 1270, 440, '<img src="assets/drapeau-en.svg" style="width:70px;height:48px;border-radius:6px;border:3px solid #fff;margin-right:18px">142,88&nbsp;€', INK, 3, 66)}${mark}`,
   'combattant-transformations': `${kick('CHOISIS TON COMBATTANT · DRAGON BALL', GAMES.dragonball[1])}${big(350, 'Ta transformation,<br><span style="color:' + GAMES.dragonball[1] + '">c’est laquelle&nbsp;?</span>', 92)}
     ${card('assets/hqd-bt28-143.jpg', 70, 730, 300, -10, 2, { h: 419, attrs: 'data-pop="1.06"' })}${card('assets/hqd-bt27-019spr.jpg', 710, 730, 300, 10, 2, { h: 419, attrs: 'data-pop="1.06"' })}
     ${card('assets/ctr-ss4-bt28-144.jpg', 250, 700, 320, -4, 3, { h: 447, attrs: 'data-pop="1.07"' })}${card('assets/ctr-ssb-vegeta-bt27-039spr.jpg', 510, 700, 320, 4, 4, { h: 447, attrs: 'data-pop="1.08"' })}
@@ -1281,6 +1300,12 @@ const HOOKS = {
   'zoom-anneau': `${kick('ZOOM MYSTÈRE · ÉPISODE 28', GAMES.magic[1])}${big(330, 'Vu à la loupe,<br><span style="color:' + GAMES.magic[1] + '">tu la reconnais&nbsp;?</span>', 104)}
     <div class="abs pop" style="left:300px;top:640px;width:480px;height:480px;border:8px solid ${INK};border-radius:50%;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};background:#000;box-sizing:border-box"><img src="assets/zma-one-ring-ltr-380.png" style="position:absolute;left:0px;top:-865px;width:1742px;height:2437px"></div>
     ${price(250, 1200, 580, 'Étape 1 · Légende', '#F5C93B', -3, 60)}`,
+  // Zoom mystère n° 31 (Pokémon, 23/10/2027, 18:00, zoom-mystere-ectoplasma-reel.html): the Légende step of the
+  // Reel, same scan (pokemontcg.io, 734 x 1024), zoom (4) and point (.2, .5), on a 500 px frame (inner 484 x 675):
+  // the berry bush on the lower left only, no name, no HP, no text of the card.
+  'zoom-ectoplasma': `${kick('ZOOM MYSTÈRE · ÉPISODE 31', GAMES.pokemon[1])}${big(330, 'Tu la trouves<br><span style="color:' + GAMES.pokemon[1] + '">à quelle étape&nbsp;?</span>', 108)}
+    <div class="abs pop" style="left:290px;top:630px;width:500px;height:691px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-2deg);background:#000"><img src="assets/zmo-ectoplasma-vmax-271-ptcgio.png" style="position:absolute;left:-145px;top:-1013px;width:1936px;height:2701px"></div>
+    ${price(250, 1270, 580, 'Étape 1 · Légende', '#F5C93B', 3, 60)}`,
   // Zoom mystère n° 26 (Pokémon, 15/09/2027, 18:00, zoom-mystere-lugia-v-reel.html): the Légende step of the
   // Reel, same scan (pokemontcg.io, 734 x 1024), zoom (3.4) and point (.77, .47), on a 500 px frame (inner 484 x
   // 675): the swirling sea and the boat's rail only, no name, no HP, no text of the card.

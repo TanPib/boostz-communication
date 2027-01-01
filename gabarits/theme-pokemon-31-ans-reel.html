@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ le JCC Pokémon a 31 ans</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// Thème (type 16), Reel (wed. 20/10/2027, 10:00, slug theme-pokemon-31-ans): the Pokémon TCG is 31 years old, its
+// first set came out in Japan on 20/10/1996. Copied from theme-pokemon-day-reel.html (27/02/2027), same structure,
+// another angle: the cards themselves, Japanese then French. Facts, read on 01/01/2027:
+// - Date, set and publisher: 20/10/1996, the « 拡張パック » (Expansion Pack), 102 cards (Poképédia, « Set de Base »,
+//   infobox « date-japon=20 octobre 1996 », « nbcartes-jap=102 », donnees/pages/pp-setdebase.json); « Pokemon cards
+//   were released and printed by Media Factory in Japan on 20th October 1996 » (Elite Fourum, « A Guide Explaining
+//   Why No Rarity Comes From Packs AND Decks », 01/06/2017, donnees/pages/nr-ef-16617.json). Verified at both.
+// - « Sa composition est identique à celle de la version internationale à l'exception que ses cartes ne sont pas
+//   numérotées » (Poképédia, same page). Read on the scans: the Japanese cards print only the Pokédex number
+//   (« No.009 ») and a rarity star; the French Tortank prints « 2/102 ».
+// - USA 09/01/1999 and France 18/11/1999, Wizards of the Coast (Poképédia infobox: date-amnord, date-france,
+//   éditeur), as in the 27/02 Reel.
+// - Cards produced: « 85 billion » as of the end of March 2026, The Pokémon Company, « Pokémon in Figures »
+//   (corporate.pokemon.co.jp, donnees/pages/tp31-tpc-figures.html); the figure ages: rafraichir (the March 2027
+//   figure should be out by October 2027).
+// Cards: the Japanese Expansion Pack holos Fushigibana (Florizarre, No.003), Kamex (Tortank, No.009) and Foodin
+// (Alakazam, No.065), scans from Pokellector (jp.pokellector.com, 570 x 794); the French Set de Base Tortank 2/102
+// (TCGdex, 600 x 825). Not the Dracaufeu, Pikachu or Mewtwo of the base set: Dracaufeu is in the 14/10, 25/10 and
+// 15/11 posts, Pikachu in the 21/10 and 28/10 ones, the base-set Mewtwo in the 30/11 one (six-week rule). The
+// Florizarre-ex of the 27/02 Reel is another card. One seasonal icon (a gift, for the birthday), in the top band.
+window.PUB = '2027-10-20';
+const C = GAMES.pokemon[1];
+const STEP = 3.8, T0 = 3.4;
+const pcard = (img, x, y, w, r, attrs, ratio = 1.375) => card(img, x, y, w, r, 3, { h: Math.round(w * ratio), attrs });
+const JR = 794 / 570;
+const block = (x, y, w, h, big, small, r, attrs, fill, size = 128) => st(x, y, w, h, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;${fill ? `color:${DARK}` : ''}"><div class="h" style="font-size:${size}px;line-height:1;white-space:nowrap">${big}</div><div class="lab" style="font-size:24px;letter-spacing:4px;margin-top:16px">${small}</div></div>`, { fill, r, z: 4, attrs });
+// A region of a scan [cx, cy, cw, ch] filling a w-wide frame (never redrawn), for the bottom corners.
+const crop = (img, iw, [cx, cy, cw, ch], x, y, w, r, attrs) => { const s = w / cw, h = Math.round(ch * s);
+  return `<div class="abs" ${attrs} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border:8px solid ${INK};border-radius:26px;box-shadow:14px 14px 0 ${SHADOW};transform:rotate(${r}deg);overflow:hidden;z-index:3;background:url(${img}) ${-cx * s}px ${-cy * s}px/${iw * s}px auto no-repeat"></div>`; };
+const BEATS = [
+  { k: '20/10/1996 · JAPON', t: 'Les toutes premières<br>cartes Pokémon.', b: 'Le «&nbsp;拡張パック&nbsp;» (Expansion Pack)&nbsp;:<br>102 cartes, éditées au Japon<br>par Media Factory.',
+    v: (a, o) => block(140, 420, 800, 300, '20/10/1996', 'SORTIE AU JAPON', -2, A(a, o, -2), C) },
+  { k: 'EN JAPONAIS', t: 'Florizarre, Tortank<br>et Alakazam.', b: 'Trois cartes holographiques<br>de cette première extension,<br>avec leurs noms japonais.',
+    v: (a, o) => `${pcard('assets/tp31-jp-venusaur-exp.png', 70, 360, 300, -6, A(a, o, -6), JR)}${pcard('assets/tp31-jp-alakazam-exp.png', 710, 360, 300, 6, A(a + .25, o, 6), JR)}${pcard('assets/tp31-jp-blastoise-exp.png', 380, 330, 320, 0, A(a + .5, o, 0), JR)}` },
+  { k: 'UN DÉTAIL', t: 'Pas de numéro<br>au Japon.', b: 'En bas, seulement le n° du Pokédex.<br>En France, le Set de Base numérote<br>ses cartes&nbsp;: Tortank, c’est la 2/102.',
+    v: (a, o) => `${pcard('assets/tp31-jp-blastoise-exp.png', 90, 330, 300, -4, A(a, o, -4), JR)}${pcard('assets/tp31-fr-tortank-base1-2.png', 690, 330, 300, 4, A(a + .2, o, 4))}
+      ${crop('assets/tp31-jp-blastoise-exp.png', 570, [380, 730, 190, 64], 60, 760, 440, -2, A(a + .6, o, -2))}${crop('assets/tp31-fr-tortank-base1-2.png', 600, [420, 762, 180, 60], 580, 760, 440, 2, A(a + .9, o, 2))}` },
+  { k: 'EN FRANCE', t: 'Trois ans plus tard,<br>le Set de Base.', b: 'Aux États-Unis le 09/01/1999,<br>puis en France le 18/11/1999,<br>édité par Wizards of the Coast.',
+    v: (a, o) => `${block(90, 400, 430, 260, '09/01/1999', 'ÉTATS-UNIS', -3, A(a, o, -3), null, 78)}${block(560, 400, 430, 260, '18/11/1999', 'FRANCE', 3, A(a + .3, o, 3), C, 78)}` },
+  { k: '31 ANS PLUS TARD', t: 'Plus de 85 milliards<br>de cartes.', b: 'Produites dans le monde depuis 1996,<br>d’après The Pokémon Company<br>(chiffre de fin mars 2026).',
+    v: (a, o) => block(240, 400, 600, 300, '31 ans', 'DE CARTES POKÉMON', -2, A(a, o, -2), C) },
+];
+const beat = (e, i) => {
+  const at = T0 + i * STEP, out = at + STEP - .3;
+  return `${e.v(at, out)}
+  <div class="abs lab" ${A(at, out, 0, 'rise')} style="left:0;top:930px;width:1080px;text-align:center;font-size:28px;letter-spacing:7px;color:${C}">${e.k}</div>
+  <div class="abs h" ${A(at + .2, out, 0, 'rise')} style="left:0;top:985px;width:1080px;text-align:center;font-size:84px">${e.t}</div>
+  <div class="abs mut" ${A(at + .8, out, 0, 'rise')} style="left:60px;right:60px;top:1225px;text-align:center;font-weight:600;font-size:40px;line-height:1.35">${e.b}</div>`;
+};
+const END = T0 + BEATS.length * STEP;
+reel(`${ghosts([[920, 150, 80, 6], [50, 1460, 70, -8]])}
+  ${reelPath('M-20 1840 C160 1800 300 1890 520 1850 S860 1790 1100 1830')}
+  <div class="abs" ${A(.2, END - .3, 0, 'rise')} style="left:70px;top:130px;display:flex;align-items:center;gap:22px">${emblemDisc('pokemon', 84)}<div><div class="lab" style="font-size:26px;letter-spacing:6px;color:${C}">POKÉMON</div><div class="lab" style="font-size:24px;letter-spacing:5px;color:${VSOFT};margin-top:6px">LE JCC · 20/10/1996 – 20/10/2027</div></div></div>
+  <div class="abs" ${A(.5, T0 - .3, 0, 'fade')}>${deco([['cadeau', 756, 112, 100, 8]])}</div>
+  ${pcard('assets/tp31-jp-blastoise-exp.png', 370, 300, 340, -3, A(.3, T0 - .3, -3), JR)}
+  <div class="abs h" ${A(.8, T0 - .3, 0, 'rise')} style="left:0;top:850px;width:1080px;text-align:center;font-size:100px">Le JCC Pokémon<br><span style="color:${C}">a 31 ans&nbsp;!</span></div>
+  <div class="abs mut" ${A(1.4, T0 - .3, 0, 'rise')} style="left:0;top:1110px;width:1080px;text-align:center;font-weight:600;font-size:38px">Le 20/10/1996, les premières cartes.</div>
+  ${BEATS.map(beat).join('')}
+  <div class="abs" ${A(.3, END - .3, 0, 'fade')} style="left:70px;right:70px;top:1590px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.45)">Sources&nbsp;: Poképédia (Set de Base), Elite Fourum (01/06/2017), The Pokémon Company («&nbsp;Pokémon in Figures&nbsp;»), relevé le 01/01/2027. Cartes japonaises de l’Expansion Pack&nbsp;: images Pokellector&nbsp;; Tortank du Set de Base&nbsp;: TCGdex. Pokémon&nbsp;: ©&nbsp;Nintendo, Creatures, GAME FREAK, The Pokémon Company.</div>
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:470px;width:1080px;text-align:center;font-size:88px">Et toi, ta plus vieille<br><span style="color:${C}">carte Pokémon&nbsp;?</span></div>
+  <div ${A(END + .5, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, END + 3.6);
+</script></body></html>
