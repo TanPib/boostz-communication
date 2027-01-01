@@ -131,6 +131,8 @@ Ce dépôt est public exprès : Metricool, qui programme les publications, récu
 | `videos/2027-01-02-story-classeur-glace.mp4` | sam. 02/01/2027, 10 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
 | `images/2027-01-02-analyse-op18-shamrock/` | sam. 02/01/2027, 18 h — Instagram, TikTok, Facebook | carrousel 4:5, 6 JPEG, carrousel photo TikTok sans musique |
 | `videos/2027-01-02-story-analyse-op18-shamrock.mp4` | sam. 02/01/2027, 18 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, Mixkit n° 746 |
+| `images/2027-01-04-radar-scelles-op/` | lun. 04/01/2027, 13 h — Instagram, TikTok, Facebook | carrousel 4:5, 5 JPEG, carrousel photo TikTok sans musique |
+| `videos/2027-01-04-story-radar-scelles-op.mp4` | lun. 04/01/2027, 13 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, Mixkit n° 739 |
 | `videos/2027-01-04-histoire-tortue.mp4` | lun. 04/01/2027, 18 h — Instagram, TikTok, Facebook | Reel 9:16, 1080 × 1920, 26,4 s, Mixkit n° 27 intégrée, Instagram : Seasons |
 | `videos/2027-01-04-story-histoire-tortue.mp4` | lun. 04/01/2027, 18 h — story Instagram et Facebook | 9:16, 7 s, couverture animée, musique du post |
 | `images/2027-01-06-mythe-premier-dragonball/` | mer. 06/01/2027, 10 h — Instagram, TikTok, Facebook | carrousel 4:5, 7 JPEG, carrousel photo TikTok sans musique |
