@@ -50,7 +50,7 @@ const EP = {
   },
   changes: [
     ['LE TYPE', '<b>Allié</b>&nbsp;: il se bat aux côtés de ton héros, pour 9&nbsp;ressources.', '<b>Héros</b>&nbsp;: c’est toi qui joues Thrall, avec 28&nbsp;points de vie.'],
-    ['LE POUVOIR', 'Les autres alliés de la Horde de ton groupe gagnent <b style="white-space:nowrap">+3&nbsp;ATQ et +3&nbsp;PV</b>.', 'Recto, il <b>soigne</b> trois cibles. Verso, une fois par partie, il les frappe de <b>la foudre</b>.'],
+    ['LE POUVOIR', 'Les autres alliés de la Horde de ton groupe gagnent <b style="white-space:nowrap">+3&nbsp;ATQ et +3&nbsp;PV</b>.', 'Recto, il <b>soigne</b> jusqu’à trois cibles. Verso, une fois par partie, il&nbsp;<b>foudroie</b> jusqu’à trois cibles.'],
     ['LA CITATION', '«&nbsp;Lok’Tar, ami. Es-tu venu <b>servir la Horde</b>&nbsp;?&nbsp;»', '«&nbsp;Que tout ce que tu fais soit fait <b>pour la Horde</b>.&nbsp;»'],
   ],
   srcFacts: 'Sources&nbsp;: warcraft.wiki.gg (les cartes, Heroes of Azeroth, Timewalkers), ICv2 (War of the Ancients, 12/09/2012), relevé le 01/01/2027. Textes lus sur les cartes et traduits de l’anglais.',
@@ -113,14 +113,14 @@ carousel([
     <div class="abs h" style="left:70px;top:158px;width:940px;font-size:66px;line-height:1.05">Six Thrall <span class="gc">en six ans.</span></div>
     <div class="abs" style="left:70px;top:262px;width:940px">
       ${[['2006', 'Warchief Thrall', 'Heroes of Azeroth · allié'], ['2010', 'Thrall, Warchief of the Horde', 'Icecrown · allié'], ['2011', 'Thrall, Guardian of the Elements', 'Twilight of the Dragons · allié'],
-         ['2012', 'Thrall the Earth-Warder', 'Tomb of the Forgotten · maître héros'], ['2012', 'Thrall the World-Shaman', 'Battle of the Aspects · allié'], ['2012', 'Thrall', 'Timewalkers · héros']].map(([y, n, w], k) => `
+         ['2012', 'Thrall the Earth-Warder', 'Tomb of the Forgotten · maître héros'], ['2012', 'Thrall the World-Shaman', 'Battle of the Aspects Treasure · allié'], ['2012', 'Thrall', 'Timewalkers · héros']].map(([y, n, w], k) => `
         <div style="display:flex;align-items:baseline;gap:24px;margin-top:${k ? 10 : 0}px"><div class="h" style="width:104px;font-size:36px;color:${k === 0 || k === 5 ? GC : VSOFT}">${y}</div>
           <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap"><span class="ui" style="font-size:29px;color:#fff">${n}</span><span style="font-weight:600;font-size:22px;color:rgba(245,242,251,.68)">${w}</span></div></div>`).join('')}</div>
     <div class="abs mut" style="left:70px;top:648px;width:940px;font-weight:600;font-size:26px">Puis plus aucun&nbsp;: le JCC s’arrête en 2013.</div>
     ${[[70, '14,47&nbsp;€', 'Warchief Thrall (2006)', -2], [570, '1,79&nbsp;€', 'Thrall, le héros (2012)', 2]].map(([x, v, l, r]) => st(x, 718, 440, 196, `<div style="padding:20px 30px;color:${DARK}"><div class="h" style="font-size:80px;line-height:1">${v}</div><div class="ui" style="font-size:25px;line-height:1.25;margin-top:10px">${l}</div></div>`, { fill: GC, r, z: 3 })).join('')}
-    <div class="abs mut" style="left:70px;top:945px;width:940px;text-align:center;font-weight:600;font-size:24px">Cotes de l’appli BoostZ (TCGplayer, cartes anglaises), le 31/12/2026 et le 01/01/2027.</div>
+    <div class="abs mut" style="left:70px;top:945px;width:940px;text-align:center;font-weight:600;font-size:24px">Cotes de l’appli BoostZ&nbsp;: TCGplayer, cartes anglaises, converties en euros.</div>
     <div class="abs ui" style="left:70px;top:1000px;width:940px;text-align:center;font-size:31px;color:${GC}">${EP.ask}</div>
     <div class="abs" style="left:70px;top:1062px;display:flex;align-items:center;gap:26px">${wordmark(62)}<div><div class="mut" style="font-weight:600;font-size:26px">${TAGLINE()}</div><div class="ui" style="font-size:26px;color:${VSOFT};margin-top:2px">${CALL()}</div></div></div>
-    ${src('Sources&nbsp;: warcraft.wiki.gg (les cartes de Thrall et leurs sets), relevé le 01/01/2027&nbsp;; cotes de l’appli BoostZ, prix de marché TCGplayer des cartes anglaises. Dernier set du jeu&nbsp;: Reign of Fire, 23/07/2013. ' + EP.srcImg)}`],
+    ${src('Sources&nbsp;: warcraft.wiki.gg (les cartes de Thrall et leurs sets), relevé le 01/01/2027&nbsp;; cotes de l’appli BoostZ au 01/01/2027, prix de marché TCGplayer des cartes anglaises (15,33&nbsp;$ relevés le 31/12/2026, 1,99&nbsp;$ le 29/10/2026) convertis au taux BCE. Dernier set du jeu&nbsp;: Reign of Fire, 23/07/2013. ' + EP.srcImg)}`],
 ]);
 </script></body></html>
