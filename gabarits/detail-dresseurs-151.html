@@ -32,12 +32,16 @@ const zoom = (img, x, y, w, crop, z = 6, rot = 0) => { const iw = w / (crop[2] -
     <img src="${img}" style="position:absolute;max-width:none;width:${iw}px;height:${ih}px;left:${-crop[0] * iw}px;top:${-crop[1] * ih}px"></div>`; };
 const zh = (w, crop) => Math.round((crop[3] - crop[1]) * (w / (crop[2] - crop[0])) / R) + 12;
 // A ring around the crop of a card drawn at (x, y), w wide (8 px border inside).
-const ring = (x, y, w, crop) => { const h = Math.round(w / R), iw = w - 16, ih = h - 16;
+const ring = (x, y, w, crop, sw = 7) => { const h = Math.round(w / R), iw = w - 16, ih = h - 16;
   const x0 = x + 8 + crop[0] * iw - 6, y0 = y + 8 + crop[1] * ih - 6, w0 = (crop[2] - crop[0]) * iw + 12, h0 = (crop[3] - crop[1]) * ih + 12;
-  return `<svg class="abs" width="1080" height="1350" style="left:0;top:0;z-index:5;overflow:visible"><rect x="${x0}" y="${y0}" width="${w0}" height="${h0}" rx="16" fill="none" stroke="${C}" stroke-width="7"/></svg>`; };
+  return `<svg class="abs" width="1080" height="1350" style="left:0;top:0;z-index:5;overflow:visible"><rect x="${x0}" y="${y0}" width="${w0}" height="${h0}" rx="16" fill="none" stroke="${C}" stroke-width="${sw}"/></svg>`; };
 const ccard = (n, x, y, w, r = 0, z = 2) => card(F(n), x, y, w, r, z, { h: Math.round(w / R) });
 // The portrait and « Évolue en » line of a fossil, and the « Évolution de » line of its Pokémon.
 const ICON = [.53, .395, .965, .545], EVO = [.02, .086, .62, .163];
+// The rings sit in the thin gaps between the printed lines (control of 01/01/2027: the first rings crossed the
+// Pokémon's name and the first line of the fossil's text): the « Évolution de » ring starts under the name, the
+// fossil's ring ends above « Jouez cette carte », both with a thinner stroke. The zooms keep the wider crops.
+const RING_EVO = [.02, .096, .62, .163], RING_BOT = .536;
 // [id, fossil number, Pokémon number, title, text]
 const FOSSILS = [
   ['kabuto', 152, 140, `Fossile Dôme Ancien<br><span style="color:${C}">cache Kabuto</span>`,
@@ -52,8 +56,8 @@ const FW = 380, PW = 360;
 const SRC_CARDS = 'Images&nbsp;: TCGdex, cartes françaises (Écarlate et Violet, 151). Les cercles et les zooms sont les nôtres. Pokémon&nbsp;: ©&nbsp;Pokémon / Nintendo / Creatures / GAME FREAK.';
 const fossil = ([id, fn, pn, title, txt], i) => { const ICO = fn === 154 ? [.40, .395, .965, .545] : ICON; return [`${i + 2}-${id}`, `${head(`LE DÉTAIL CACHÉ · ${i + 1}/${N}`, 'pokemon')}
     <div class="abs h" style="left:70px;top:140px;font-size:62px;line-height:1.05">${title}</div>
-    ${ccard(fn, 90, 300, FW, 0, 2)}${ring(90, 300, FW, ICO)}
-    ${ccard(pn, 630, 300, PW, 0, 2)}${ring(630, 300, PW, EVO)}
+    ${ccard(fn, 90, 300, FW, 0, 2)}${ring(90, 300, FW, [ICO[0], ICO[1], ICO[2], RING_BOT], 5)}
+    ${ccard(pn, 630, 300, PW, 0, 2)}${ring(630, 300, PW, RING_EVO, 5)}
     <div class="abs h" style="left:${90 + FW}px;width:${630 - 90 - FW}px;top:500px;text-align:center;font-size:70px;color:${C};z-index:7">›</div>
     ${zoom(F(fn), 70, 842, 430, ICO, 6, -1.5)}
     ${zoom(F(pn), 560, 842, 450, EVO, 6, 1.5)}
@@ -61,7 +65,7 @@ const fossil = ([id, fn, pn, title, txt], i) => { const ICO = fn === 154 ? [.40,
     ${src(`Une carte Objet, dessinée par Ayumi Odashima&nbsp;: «&nbsp;Jouez cette carte comme si c’était un Pokémon […] de base avec 60&nbsp;PV&nbsp;». ${SRC_CARDS}`)}`]; };
 // Giovanni's special illustration rare: Persian and the Master Ball.
 const GW = 520, GH = Math.round(GW / R);
-const PERSIAN = [.13, .35, .60, .632], BALL = [.725, .395, .805, .46], TALENT = [.03, .505, .97, .63];
+const PERSIAN = [.13, .35, .60, .632], BALL = [.725, .395, .805, .46], TALENT = [.03, .539, .97, .676];
 carousel([
   ['1-couverture', `${ghosts([[60, 1070, 70, -6], [950, 1060, 70, 8]])}${track(0, 1215, .15)}${head('LE DÉTAIL CACHÉ', 'pokemon')}
     <div class="abs h" style="left:0;top:170px;width:1080px;text-align:center;font-size:104px">Tu l’avais<br><span style="color:${C}">déjà vu&nbsp;?</span></div>
@@ -75,7 +79,7 @@ carousel([
     <div class="abs h" style="left:70px;top:140px;font-size:62px;line-height:1.05">Charisme de Giovanni<br><span style="color:${C}">cache Persian</span></div>
     ${ccard(204, 70, 300, GW, 0, 2)}${ring(70, 300, GW, PERSIAN)}${ring(70, 300, GW, BALL)}
     ${zoom(F(204), 640, 300, 370, PERSIAN, 6, 2)}
-    ${ccard('053', 720, 668, 240, 4, 2)}${ring(720, 668, 240, TALENT)}
+    ${ccard('053', 705, 666, 260, 0, 2)}${ring(705, 666, 260, TALENT, 5)}
     ${st(70, 1045, 940, 160, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 40px;font-size:28px;line-height:1.28;font-weight:600;color:${DARK}"><span>Giovanni se détend avec <b>son Persian</b>, une Master Ball posée sur la table. Et le talent «&nbsp;Appel Rocket&nbsp;» de Persian 053/165 va chercher… une carte Charisme de Giovanni.</span></div>`, { fill: C, r: 1, z: 7 })}
     ${src(`Illustration spéciale 204/165, par Hideki Ishikawa. Source&nbsp;: Bleeding Cool («&nbsp;Giovanni, qui se détend avec son Persian&nbsp;»). ${SRC_CARDS}`)}`],
   [`6-fin`, `${ghosts([[110, 600, 80, -6], [900, 610, 90, 8]])}${track(5, 1200, .6)}${head('LE DÉTAIL CACHÉ', 'pokemon')}

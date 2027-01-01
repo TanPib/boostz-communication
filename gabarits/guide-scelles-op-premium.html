@@ -36,6 +36,8 @@
 // ids 545398, 545399, 628451, 628452, 704757, 693364, 669241, 727129, 484943, 657215), converted with the ECB rate of
 // 31/12/2026 (eurDu, 0.94473, the last rate before the record). They age: rafraichir in the captions JSON.
 // Photos: TCGplayer, Image workflow, 01/01/2027, cut out. None carries « SAMPLE ».
+// Control of 01/01/2027: the MSRPs are labelled « prix conseillé » (they sat next to the market prices as « son prix »),
+// the PRB-02 source names the French page for 179 (the English one says 129), « à part » became « en plus ».
 window.PUB = '2027-10-30';
 const TIKTOK = location.hash === '#tiktok';
 const DAY = '2027-01-01';
@@ -51,7 +53,7 @@ const [RATE_DAY] = tauxDu(DAY);
 const RATE_FR = RATE_DAY.split('-').reverse().join('/');
 const usdFr = (v) => v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '&nbsp;') + '&nbsp;$';
 const SRC_PRICE_OF = (...v) => `Prix&nbsp;: TCGplayer, prix de marché, édition anglaise, relevé BoostZ du 01/01/2027&nbsp;: ${v.map(usdFr).join(', ')} convertis au taux BCE du ${RATE_FR}.`;
-const SRC_END = 'Photos&nbsp;: TCGplayer. One Piece&nbsp;: ©&nbsp;Eiichiro Oda / Shueisha, Toei Animation, édité par Bandai.';
+const SRC_END = 'Photos&nbsp;: TCGplayer. One&nbsp;Piece&nbsp;: ©&nbsp;Eiichiro Oda / Shueisha, Toei Animation, édité par Bandai.';
 const OFF = 'onepiece-cardgame.com (site officiel)';
 const sticker = (v, label, x = 250, w = 580, r = 1.5, y = 1066) => st(x, y, w, 100, `<div style="height:100%;display:flex;align-items:center;justify-content:center;gap:16px;color:${DARK}"><span class="h" style="font-size:54px;white-space:nowrap">${price(v)}</span><span class="ui" style="font-size:24px;line-height:1.15">${label},<br>édition anglaise</span></div>`, { fill: OC, r, z: 4 });
 const fact = (big, label, top) => `<div style="margin-top:${top}px"><span class="h" style="font-size:64px;color:${OC}">${big}</span><span class="ui" style="font-size:32px;margin-left:14px">${label}</span></div>`;
@@ -72,28 +74,29 @@ carousel([
       ${fact('111', 'cartes + 30 DON!!', 26)}
       ${note('Les cartes les plus populaires des anciens boosters, souvent en version alternative avec un nouveau dessin, un Leader Sanji inédit et des cartes DON!! dorées.', 14)}</div>
     ${sticker(28.16, 'le booster', 70, 450, -1.5, 1066)}${sticker(909.05, 'la boîte', 560, 450, 1.5, 1066)}
-    ${src(`Contenu&nbsp;: ${OFF}, page du PRB-01 (5,49&nbsp;$ le booster à sa sortie)&nbsp;; «&nbsp;10-Card Booster Pack&nbsp;» imprimé sur le booster. ${SRC_PRICE_OF(28.16, 909.05)} ${SRC_END}`)}`],
+    ${src(`Contenu&nbsp;: ${OFF}, page du PRB-01 (5,49&nbsp;$ le booster à sa sortie)&nbsp;; «&nbsp;10&#8209;Card Booster Pack&nbsp;» imprimé sur le booster. ${SRC_PRICE_OF(28.16, 909.05)} ${SRC_END}`)}`],
   ['3-prb02', `${track(2, 335, .1)}${head('LE PREMIUM BOOSTER', 'onepiece', SUB)}
     <div class="abs h" style="left:70px;top:150px;font-size:88px;white-space:nowrap">The Best vol.2</div>
     <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${OC}">PRB-02, sorti le 03/10/2025</div>
     ${shot('gsq-prb02-box.jpg', 30, 370, 490, 480, -3, 2)}${shot('gsq-prb02-pack.jpg', 250, 640, 250, 390, 7, 3)}
     <div class="abs ui" style="left:560px;top:370px;width:460px">
-      ${fact('1&nbsp;SR', 'minimum par booster', 0)}
+      ${fact('1&nbsp;SR', 'ou mieux', 0)}
+      ${note('dans chaque booster.', 8)}
       ${fact('179', 'cartes + 30 DON!!', 26)}
       ${note('Des cartes DON!! en version parallèle et super-parallèle, Sanji en carte super-parallèle, des cartes Événement parallèles estampées.', 14)}</div>
     ${sticker(11.83, 'le booster', 70, 450, -1.5, 1066)}${sticker(307.13, 'la boîte', 560, 450, 1.5, 1066)}
-    ${src(`Contenu&nbsp;: ${OFF}, pages du PRB-02 en français et en anglais (5,49&nbsp;$ le booster à sa sortie)&nbsp;; «&nbsp;179+30 types in total&nbsp;» imprimé sur le booster. ${SRC_PRICE_OF(11.83, 307.13)} ${SRC_END}`)}`],
+    ${src(`Contenu&nbsp;: ${OFF}, page française du PRB-02 (179+30 types, comme sur le booster) et page anglaise (5,49&nbsp;$ le booster à sa sortie). ${SRC_PRICE_OF(11.83, 307.13)} ${SRC_END}`)}`],
   ['4-double-pack', `${track(3, 335, .1)}${head('LE DOUBLE PACK SET', 'onepiece', SUB)}
     <div class="abs h" style="left:70px;top:150px;font-size:88px;white-space:nowrap">Deux boosters</div>
     <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${OC}">13 volumes, du DP-01 au DP-13</div>
     ${shot('gsq-dp11.jpg', 20, 380, 300, 450, -5, 2)}${shot('gsq-dp12.jpg', 200, 450, 300, 450, 4, 3)}
     <div class="abs ui" style="left:560px;top:370px;width:460px">
       ${fact('2', 'boosters du set', 0)}
-      ${fact('1', 'carte DON!! à part', 26)}
+      ${fact('1', 'carte DON!! en plus', 26)}
       ${note('avec l’un des 2 nouveaux dessins. Et la boîte sert ensuite de rangement.', 8)}
-      ${fact('11,99&nbsp;$', 'son prix', 26)}</div>
+      ${fact('11,99&nbsp;$', 'prix conseillé', 26)}</div>
     ${sticker(28.09, 'le DP-11', 70, 450, -1.5, 1066)}${sticker(39.39, 'le DP-12', 560, 450, 1.5, 1066)}
-    ${src(`Contenu&nbsp;: ${OFF}, pages des DP-11 (OP-16, sorti le 12/06/2026), DP-12 (OP-17, 28/08/2026) et DP-13 (OP-18, 20/11/2026)&nbsp;; volumes 1 à 13 d’après le relevé. ${SRC_PRICE_OF(28.09, 39.39)} ${SRC_END}`)}`],
+    ${src(`Contenu&nbsp;: ${OFF}, pages des DP-11 à DP-13 (2026, prix conseillé aux États-Unis)&nbsp;; 13 volumes d’après le relevé. ${SRC_PRICE_OF(28.09, 39.39)} ${SRC_END}`)}`],
   ['5-illustration-box', `${track(4, 335, .1)}${head('L’ILLUSTRATION BOX', 'onepiece', SUB)}
     <div class="abs h" style="left:70px;top:150px;font-size:88px;white-space:nowrap">Des dessins inédits</div>
     <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${OC}">La vol.5, sortie le 16/01/2026</div>
@@ -103,9 +106,9 @@ carousel([
       ${note('2 PRB-02 et 2 OP-13.', 8)}
       ${fact('2', 'cartes promo', 26)}
       ${note('avec une nouvelle illustration.', 8)}
-      ${fact('23,99&nbsp;$', 'son prix', 26)}</div>
+      ${fact('23,99&nbsp;$', 'prix conseillé', 26)}</div>
     ${sticker(94.85, 'la vol.5', 250, 580, 1.5, 1066)}
-    ${src(`Contenu&nbsp;: ${OFF}, page de l’Illustration Box vol.5&nbsp;; les vol.7 et vol.9 suivent la même formule (4&nbsp;boosters, 2&nbsp;cartes promo). ${SRC_PRICE_OF(94.85)} ${SRC_END}`)}`],
+    ${src(`Contenu&nbsp;: ${OFF}, page de l’Illustration Box vol.5 (prix conseillé aux États-Unis)&nbsp;; même formule pour les vol.7 et vol.9. ${SRC_PRICE_OF(94.85)} ${SRC_END}`)}`],
   ['6-gift', `${track(5, 335, .1)}${head('LA GIFT COLLECTION', 'onepiece', SUB)}
     <div class="abs h" style="left:70px;top:150px;font-size:88px;white-space:nowrap">Le coffret cadeau</div>
     <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${OC}">ONE PIECE Heroines, sorti le 20/11/2026</div>
@@ -115,19 +118,19 @@ carousel([
       ${note('10 dessins différents.', 8)}
       ${fact('2', 'boosters EB-05', 26)}
       ${fact('70', 'protège-cartes', 26)}
-      ${fact('44,99&nbsp;$', 'son prix', 26)}</div>
+      ${fact('44,99&nbsp;$', 'prix conseillé', 26)}</div>
     ${sticker(62.85, 'l’Heroines', 70, 450, -1.5, 1066)}${sticker(398.05, 'la 2023', 560, 450, 1.5, 1066)}
-    ${src(`Contenu&nbsp;: ${OFF}, page du GC-2026. La Gift Collection 2023 (GC-01) en comparaison. ${SRC_PRICE_OF(62.85, 398.05)} ${SRC_END}`)}`],
+    ${src(`Contenu&nbsp;: ${OFF}, page du GC-2026 (prix conseillé aux États-Unis). La Gift Collection 2023 (GC-01) en comparaison. ${SRC_PRICE_OF(62.85, 398.05)} ${SRC_END}`)}`],
   ['7-premium-card', `${track(6, 335, .1)}${head('LA PREMIUM CARD COLLECTION', 'onepiece', SUB)}
     <div class="abs h" style="left:70px;top:150px;font-size:88px;white-space:nowrap">12 cartes, 1 livret</div>
     <div class="abs ui" style="left:72px;top:262px;font-size:32px;color:${OC}">Best Selection vol.5, vendue par Premium Bandai</div>
     ${shot('gsq-pcc-best5.jpg', 50, 350, 450, 640, -3)}
     <div class="abs ui" style="left:540px;top:370px;width:480px">
       ${fact('12', 'cartes choisies', 0)}
-      ${note('parmi les plus jouées dans les decks, des cartes déjà sorties avec une nouvelle illustration, et un livret.', 8)}
-      ${fact('25&nbsp;$', 'son prix', 30)}</div>
+      ${note('parmi les plus jouées dans les decks&nbsp;: des cartes déjà sorties, avec une nouvelle illustration.', 8)}
+      ${fact('25&nbsp;$', 'prix conseillé', 30)}</div>
     ${sticker(82.18, 'la vol.5', 250, 580, 1.5, 1066)}
-    ${src(`Contenu&nbsp;: ${OFF}, page de la Premium Card Collection -Best Selection Vol.5- (livrée en février 2026). ${SRC_PRICE_OF(82.18)} ${SRC_END}`)}`],
+    ${src(`Contenu&nbsp;: ${OFF}, page de la Premium Card Collection -Best Selection Vol.5- (livrée en février 2026, prix conseillé aux États-Unis). ${SRC_PRICE_OF(82.18)} ${SRC_END}`)}`],
   ['8-boostz', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [110, 1050, 70, 4], [920, 1040, 80, -6]])}${track(7, 1200, .6)}${head('SUR BOOSTZ', 'onepiece', 'Le guide des produits scellés')}
     <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:92px">Booster ou coffret&nbsp;:<br><span style="color:${OC}">tu prends quoi&nbsp;?</span></div>
     ${back('onepiece', 330, 470, 180, -8, 2)}${back('onepiece', 560, 470, 180, 7, 2)}
