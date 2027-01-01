@@ -17,23 +17,31 @@
 // (+2.9 % against the euro between the two days). No French edition: the
 // TCGplayer records hold English editions only. Refreshed on 26/12/2026 on
 // 16/11 → 16/12 (first version: 16/11 → 02/12), euros to the cent.
-window.PUB = window.PUB || '2026-12-28';
+// Moved to lun. 04/01/2027 at 13:00, and redone on 01/01/2027 on the two
+// latest records, donnees/scelles/2026-12-16.json and 2027-01-01.json. A
+// record's prices are those of its tcgcsv build day (same rule as the cards):
+// the build of 15/12/2026 20:10 UTC and that of 31/12/2026 20:06 UTC, so the
+// slides date the prices 15/12 and 31/12 and each is converted at the ECB rate
+// of that day (0.93171, then 0.94473: the dollar gained 1.4 % on the euro).
+// Three rose and three fell in euros; OP14 and OP13 rose in euros only
+// because of the dollar (in dollars −0.02 % and −0.6 %), which the grid and
+// the captions say.
+window.PUB = window.PUB || '2027-01-04';
 const GAME = 'onepiece', GC = GAMES[GAME][1], UP = '#5FD3A3', DOWN = '#F0899A';
 // Until two records exist the moves are example figures, and every slide says so.
 const MOCK = false;
 const LINE = 'Displays One Piece', SUBLINE = 'OP13 à OP18';
-const D0 = '16/11', D1 = '16/12', DAY0 = '2026-11-16', DAY1 = '2026-12-16';
+const D0 = '15/12', D1 = '31/12', DAY0 = '2026-12-15', DAY1 = '2026-12-31';
 // [TCGplayer productId, short name, set name, price at D0, price at D1] in US
-// dollars: the real records of 16/11/2026 and 16/12/2026 (market prices,
-// tcgcsv builds of 15/11 and 15/12), product 'Booster Box' of each set.
-// OP18 came out in English on 20/11: its 16/11 price is a pre-order price.
+// dollars: the real records of 16/12/2026 and 01/01/2027 (market prices,
+// tcgcsv builds of 15/12 and 31/12), product 'Booster Box' of each set.
 const P = [
-  [712901, 'OP18', 'The Dominance of God', 218.34, 185.02],
-  [704752, 'OP17', 'The World’s Strongest Warriors', 285.47, 254.4],
-  [689336, 'OP16', 'The Time of Battle', 208.77, 186.11],
-  [682057, 'OP15', 'Adventure on Kami’s Island', 239.63, 216.27],
-  [665598, 'OP14', 'The Azure Sea’s Seven', 250.98, 227.35],
-  [628352, 'OP13', 'Carrying On His Will', 413.93, 393.5],
+  [712901, 'OP18', 'The Dominance of God', 185.02, 176.4],
+  [704752, 'OP17', 'The World’s Strongest Warriors', 254.4, 236.03],
+  [689336, 'OP16', 'The Time of Battle', 186.11, 175.14],
+  [682057, 'OP15', 'Adventure on Kami’s Island', 216.27, 244.25],
+  [665598, 'OP14', 'The Azure Sea’s Seven', 227.35, 227.31],
+  [628352, 'OP13', 'Carrying On His Will', 393.5, 390.95],
 ].map(([id, code, set, a, b]) => [id, code, set, eurDu(a, DAY0), eurDu(b, DAY1), a, b]);
 const img = (id) => `assets/scelle-${id}.jpg`;
 // Converted euros to the cent (16/12/2026), and the dollar price they come from.
@@ -42,7 +50,7 @@ const usdTxt = (v) => v.toFixed(2).replace('.', ',') + '\u00a0$';
 const rate = (d) => String(tauxDu(d)[1]).replace('.', ',');
 const pct = (a, b) => { const v = (b - a) / a * 100; return Math.abs(v) < .05 ? '0 %' : (v > 0 ? '+' : '−') + Math.abs(v).toFixed(1).replace('.', ',') + ' %'; };
 const col = (a, b) => Math.abs(b - a) / a < .0005 ? '#C9C3D9' : b > a ? UP : DOWN;
-const SRC = `TCGplayer, prix de marché des éditions anglaises, relevés BoostZ du ${D0} et du ${D1}/2026, en dollars convertis au taux BCE de chaque jour (${rate(DAY0)} puis ${rate(DAY1)} € pour 1 $). Photos : TCGplayer.`;
+const SRC = `TCGplayer, prix de marché des éditions anglaises du ${D0} et du ${D1}/2026 (relevés BoostZ des scellés du 16/12/2026 et du 01/01/2027, via tcgcsv), en dollars convertis au taux BCE de chaque jour (${rate(DAY0)} puis ${rate(DAY1)}&nbsp;€ pour 1&nbsp;$). Photos&nbsp;: TCGplayer.`;
 const mock = MOCK ? `<div class="abs lab" style="left:0;top:118px;width:1080px;text-align:center;font-size:24px;letter-spacing:5px;color:${PINK};z-index:6">MAQUETTE · CHIFFRES D’EXEMPLE</div>` : '';
 // A sealed product: its photo on a white tile, like a shop shelf.
 const box = (id, x, y, w, h, r = 0, z = 3) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);background:#fff;border:7px solid ${INK};border-radius:22px;box-shadow:14px 14px 0 ${SHADOW};z-index:${z};display:flex;align-items:center;justify-content:center;overflow:hidden"><img src="${img(id)}" style="max-width:92%;max-height:92%;object-fit:contain;display:block"></div>`;
@@ -59,13 +67,14 @@ S.push(['1-couverture', `${mock}${head('LE RADAR DES SCELLÉS', GAME, SUBLINE)}
   <div class="abs h" style="left:0;top:170px;width:1080px;text-align:center;font-size:92px">Le radar<br><span style="color:${GC}">des scellés</span></div>
   <div class="abs mut" style="left:0;top:400px;width:1080px;text-align:center;font-weight:600;font-size:36px">${LINE} · du ${D0} au ${D1}</div>
   ${box(P[1][0], 70, 560, 420, 420, -8, 2)}${box(P[2][0], 590, 560, 420, 420, 8, 2)}${box(P[0][0], 290, 510, 500, 500, 0, 4)}
-  ${st(620, 462, 400, 110, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:46px;color:${DARK};white-space:nowrap">${downs === 6 ? '6 sur 6 en baisse' : downs > ups ? `${downs} sur 6 en baisse` : `${ups} sur 6 en hausse`}</div>`, { fill: downs > ups ? DOWN : UP, r: 7, z: 5 })}
+  ${ups === downs ? st(560, 462, 470, 110, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:44px;color:${DARK};white-space:nowrap">${ups} hausses, ${downs} baisses</div>`, { fill: GC, r: 7, z: 5 })
+    : st(620, 462, 400, 110, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:46px;color:${DARK};white-space:nowrap">${downs === 6 ? '6 sur 6 en baisse' : downs > ups ? `${downs} sur 6 en baisse` : `${ups} sur 6 en hausse`}</div>`, { fill: downs > ups ? DOWN : UP, r: 7, z: 5 })}
   <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div><div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`]);
 
 // 2 - The grid to save: six boxes, price now, move, price before.
 S.push(['2-grille', `${mock}${head('LE RADAR DES SCELLÉS', GAME, SUBLINE)}
   <div class="abs h" style="left:70px;top:150px;font-size:58px">${LINE}</div>
-  <div class="abs mut" style="left:70px;top:226px;font-weight:600;font-size:28px">Prix du ${D1}, et l’écart depuis le ${D0}</div>
+  <div class="abs mut" style="left:70px;top:226px;font-weight:600;font-size:28px">Prix du ${D1}, et l’écart en euros depuis le ${D0}${(() => { const d = (tauxDu(DAY1)[1] / tauxDu(DAY0)[1] - 1) * 100; return Math.abs(d) < .5 ? '' : ` (dollar&nbsp;: ${d > 0 ? '+' : '−'}${Math.abs(d).toFixed(1).replace('.', ',')}&nbsp;%)`; })()}</div>
   ${P.map(([id, n, set, a, b], i) => { const x = 70 + (i % 3) * 320, y = 290 + Math.floor(i / 3) * 470;
     return `${box(id, x + 10, y, 270, 270, 0, 3)}
       <div class="abs" style="left:${x}px;top:${y + 284}px;width:290px;text-align:center">
@@ -77,13 +86,13 @@ S.push(['2-grille', `${mock}${head('LE RADAR DES SCELLÉS', GAME, SUBLINE)}
   <div class="src">${SRC}</div>`]);
 
 // 3 and 4 - The biggest rise and the biggest fall: two records, a two-point line.
+// No dashed path here since 01/01/2027: the three-line source line reached its band.
 [[up, ups === 0 ? 'LA PLUS PETITE BAISSE' : ups === 1 ? 'LE SEUL EN HAUSSE' : 'LA PLUS FORTE HAUSSE'], [down, 'LA PLUS FORTE BAISSE']].forEach(([m, k], i) => {
   // The slope follows the move (full height at 10 %), so +0,5 % does not look like a jump.
   const c = col(m.a, m.b), amp = 110 * Math.min(1, Math.max(.08, Math.abs(m.v) / .1)), y0 = 95 + (m.b > m.a ? amp : -amp) / 2, y1 = 95 - (m.b > m.a ? amp : -amp) / 2;
-  S.push([`${i + 3}-${i ? 'baisse' : ups ? 'hausse' : 'resiste'}`, `${mock}${m.id === 712901 ? '' : track(i + 1, 1220, .25)}${head(k, GAME, SUBLINE)}
+  S.push([`${i + 3}-${i ? 'baisse' : ups ? 'hausse' : 'resiste'}`, `${mock}${head(k, GAME, SUBLINE)}
     ${box(m.id, 190, 190, 700, 560, i ? 3 : -3, 3)}
     <div class="abs h" style="left:0;top:790px;width:1080px;text-align:center;font-size:54px">${m.n} · <span style="color:${GC}">${m.set}</span></div>
-    ${m.id === 712901 ? `<div class="abs mut" style="left:0;top:1195px;width:1080px;text-align:center;font-weight:600;font-size:28px">Le ${D0}, c’était un prix de prévente : OP18 est sorti le 20/11.</div>` : ''}
     ${st(70, 900, 940, 270, `<div style="display:flex;align-items:center;justify-content:space-between;height:100%;padding:0 46px">
       <div><div class="lab mut" style="font-size:22px;letter-spacing:3px">LE ${D0}</div><div class="h" style="font-size:60px;margin-top:6px">${dol(m.a)}</div><div class="ui mut" style="font-size:22px;margin-top:4px">${usdTxt(m.ua)}</div></div>
       <svg width="230" height="190" viewBox="0 0 250 190"><line x1="20" y1="${y0}" x2="230" y2="${y1}" stroke="${c}" stroke-width="9" stroke-linecap="round"/><circle cx="20" cy="${y0}" r="14" fill="#1D1730" stroke="${INK}" stroke-width="6"/><circle cx="230" cy="${y1}" r="16" fill="${c}" stroke="${INK}" stroke-width="6"/></svg>

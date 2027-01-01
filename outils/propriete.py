@@ -310,6 +310,7 @@ POSTS = {  # date: (IPs, photo credit or '')
  '2027-01-16': ('L', "Images des cartes : Ravensburger, TCGplayer."),
  '2026-12-25-2': ('LS', "Images des cartes : Lorcast, TCGplayer."),
  '2026-12-28': ('O', "Photos des produits : TCGplayer."),
+ '2027-01-04-3': ('O', "Photos des produits : TCGplayer."),  # radar des scellés n° 2, moved from 28/12
  '2026-12-21': ('PL', ''),
  '2027-01-05-2': ('L', "Image de la carte : Ravensburger."),
  '2027-01-03-2': ('D', "Images des cartes et du display : photos TCGplayer (éditions anglaises). Taux : Bleeding Cool. Bleeding Cool et TCGplayer sont des marques de leurs propriétaires."),
