@@ -23,15 +23,18 @@ window.PUB = '2027-10-23';
 // Music: Mixkit n° 27 (« J'adore »), from 0 s (the n° 741 is on the 21/10 ad Reel).
 // Steps (fractions of the scan): the berry bush on the lower left (Légende), the haunted houses under the moon, top
 // left (Expert), the open mouth and the pink tongue under the eyes (Intermédiaire), the face and the mouth
-// (Débutant, shifted right so the pink « Gigantamax » label stays out), the whole card (Noob). Before Noob every
-// frame stays inside y .09-.64: no step shows the name and the
-// HP (y < .085), the attacks (y > .645), the artist or the number (y > .9).
-const CARD = ['assets/zmo-ectoplasma-vmax-271-ptcgio.png', 0, 0, 'pokemon', 'Ectoplasma VMAX', 'Poing de Fusion (2021) · Magnifique rare'];
+// (Débutant), the whole card (Noob). Before Noob every frame stays inside y .157-.64: no step shows the name and the
+// HP (y < .085), the « Gigantamax » label and the « Single Strike » banner (y < .156, control of 01/01/2027: the
+// Débutant step of 1.85 at (.68, .37) showed the banner, now 2.15 at (.62, .395), y .162-.628), the attacks
+// (y > .64, « Fear and Panic » starts at 655 px of 1024), the artist or the number (y > .9).
+// The rarity under the name: « illustration alternative », not the catalogue's « Magnifique rare » (the French name
+// of the Amazing Rares of Voltage Éclatant, control of 01/01/2027).
+const CARD = ['assets/zmo-ectoplasma-vmax-271-ptcgio.png', 0, 0, 'pokemon', 'Ectoplasma VMAX', 'Poing de Fusion (2021) · illustration alternative'];
 const GC = GAMES[CARD[3]][1], COTE = '271/264';
 // Each step: level, zoom, the point of the scan at the centre of the frame.
 // Start on a corner nobody looks at (asked on 08/10/2026: not the centre of
 // the card, which gives it away), then move towards the subject.
-const STEPS = [['LÉGENDE', 4.0, '#F5C93B', .2, .5], ['EXPERT', 3.4, '#C4B5FD', .28, .31], ['INTERMÉDIAIRE', 2.6, '#35C6BC', .5, .42], ['DÉBUTANT', 1.85, '#3AA9FF', .68, .37], ['NOOB', 1, '#F0899A', .5, .5]];
+const STEPS = [['LÉGENDE', 4.0, '#F5C93B', .2, .5], ['EXPERT', 3.4, '#C4B5FD', .28, .31], ['INTERMÉDIAIRE', 2.6, '#35C6BC', .5, .42], ['DÉBUTANT', 2.15, '#3AA9FF', .62, .395], ['NOOB', 1, '#F0899A', .5, .5]];
 // The moves (by the index of the step they lead to) that cut through a dip instead of panning: all three before
 // Débutant, so nothing between two steps shows more than the next step (the Elsa leak of 30/12/2026).
 const DIP = [1, 2, 3];
