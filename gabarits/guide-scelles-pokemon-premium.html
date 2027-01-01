@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ guide des scellés Pokémon, les grands coffrets</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// "Le guide des produits scellés" (type 21), Pokémon, part 2: the Ultra-Premium, Super-Premium, Premium and
+// special collections (sun. 10/10/2027, 18:00, slug guide-scelles-pokemon-premium). Copied from
+// guide-scelles-pokemon-japon.html (10/03/2027). Part 1 (07/06/2027, produits-scelles.html#pokemon) showed the
+// UPC once among thirteen formats, the Méga-Dracaufeu X-ex one, without a price: this part opens the big boxes.
+// Contents, read on the official site on 31/12/2026 (pages saved in donnees/pages/gsp-*):
+// - Collections Ultra-Premium 30e Anniversaire Journée et Soirée (pokemon.com/fr, gsp-fr-upc30.html): « 1 carte
+//   promo brillante de Pikachu-ex ; 1 carte promo brillante de Mentali-ex ou de Noctali-ex ; 1 tapis de jeu […] ;
+//   65 protège-cartes ; 1 étui pour deck ; 1 pièce métallisée de Mentali ou de Noctali ; 6 dés marqueurs de
+//   dégâts ; 29 boosters 30e Anniversaire du JCC Pokémon ; 1 booster de la Collection Classique […] ; 1 carte à
+//   code ». Out on 06/11/2026 in the US (ICv2, 09/07/2026, gsp-icv2-upc30.html).
+// - Collection Super-Premium Écarlate et Violet – Évolutions Prismatiques (gsp-fr-spc-prisma.html): « 1 carte promo
+//   brillante entièrement illustrée d'Évoli-ex ; 1 deck tout doux d'Évoli [the deck box, « étui pour deck tout
+//   doux » in the page's text] ; 1 tapis de jeu […] ; 65 protège-cartes […] ; 15 boosters […] ; 1 carte à code »;
+//   « Date de sortie : 2e trimestre 2025 » (US page gsp-us-spc.html: 16/05/2025).
+// - Mega Venusaur ex Premium Collection, French name « Collection Premium Méga-Florizarre-ex » (the 2025 French
+//   gallery, gsp-fr-2025.html; the US page gsp-us-florizarre.html, launch 05/12/2025): « 1 foil promo card
+//   featuring Mega Venusaur ex, 1 oversize lenticular promo card featuring Mega Venusaur ex, 1 tech sticker
+//   featuring Mega Venusaur, 8 Pokémon TCG booster packs ».
+// - Charizard ex Special Collection, « Collection spéciale Dracaufeu-ex » (gsp-fr-2025.html; US page
+//   gsp-us-dracaufeu-sc.html, launch 27/06/2025): « 1 etched foil promo card featuring Charizard ex, 2 foil cards
+//   featuring Charmander and Charmeleon, 5 Pokémon TCG booster packs, 1 oversize lenticular card, a code card ».
+// - « Collection Ultra-Premium Célébrations » (2021 French gallery, gsp-fr-2021.html) and « Collection
+//   Ultra-Premium Écarlate et Violet – 151 » (2023 French gallery, gsp-fr-2023.html): only their year and price.
+// Prices: the app's SealedProduct rows (English editions, TCGplayer market price through tcgcsv, priceUpdatedAt
+// 31/12/2026), converted here with eurDu at the ECB rate of 30/12/2026 (0,94366, the last published), which
+// gives the euros the app shows. Product ids 704190, 704191, 245140, 502005, 622770, 654212, 616305.
+// Not shown, on purpose: prices of French editions (eBay France asking prices exist for a few of these boxes in
+// the app, without a sample size we could print), launch prices (dollars only).
+// Photos: TCGplayer, English editions, 900 to 1000 px, fetched with the Image workflow on 31/12/2026. The two
+// 30e Anniversaire lids fill their photo (no ground to remove); the white boxes are cut out along their outline
+// (convex hull of the non-white pixels, so the white faces stay), the others with outils/detoure.py.
+// To check again before 10/10/2027: every price (rafraichir in p-2027-10-10-2.json).
+window.PUB = '2027-10-10';
+const DAY = '2026-12-31';
+const PK = GAMES.pokemon[1];
+const SUB = 'Les grands coffrets';
+const price = (usd) => eur(eurDu(usd, DAY));
+const [RATE_DAY] = tauxDu(DAY);
+const RATE_FR = RATE_DAY.split('-').reverse().join('/');
+const usdFr = (v) => v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '&nbsp;') + '&nbsp;$';
+const SRC_PRICE_OF = (...usd) => `Prix&nbsp;: cote de l’appli BoostZ (TCGplayer, édition anglaise, 31/12/2026)&nbsp;: ${usd.map(usdFr).join(', ')} convertis au taux BCE du ${RATE_FR}.`;
+const SRC_END = 'Photo&nbsp;: TCGplayer. ©&nbsp;Pokémon&nbsp;/ Nintendo&nbsp;/ Creatures&nbsp;/ GAME&nbsp;FREAK.';
+// A product photo, with the game-coloured glow and the hard shadow of the other guides.
+const shot = (img, x, y, w, h, r, z = 1, flat = false) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;z-index:${z};display:flex;align-items:center;justify-content:center">
+  <div style="position:relative;display:flex;transform:rotate(${r}deg)">
+    <div class="abs" style="left:-18%;top:-16%;right:-18%;bottom:-16%;background:radial-gradient(closest-side,${PK}66,${PK}22 60%,transparent);filter:blur(8px)"></div>
+    <img src="assets/${img}" style="position:relative;display:block;max-width:${w}px;max-height:${h}px;${flat ? `border:6px solid ${INK};border-radius:10px;` : ''}filter:drop-shadow(14px 16px 0 rgba(5,4,10,.85)) drop-shadow(0 26px 34px rgba(0,0,0,.55))"></div></div>`;
+const sticker = (usd, label, x = 250, w = 580, r = 1.5, y = 1098) => st(x, y, w, 100, `<div style="height:100%;display:flex;align-items:center;justify-content:center;gap:14px;color:${DARK}"><span class="h" style="font-size:${w < 500 ? 46 : 54}px;white-space:nowrap">${price(usd)}</span><span class="ui" style="font-size:24px;line-height:1.15">${label},<br>édition anglaise</span></div>`, { fill: PK, r, z: 4 });
+const fact = (big, label, top) => `<div style="margin-top:${top}px"><span class="h" style="font-size:64px;color:${PK}">${big}</span><span class="ui" style="font-size:32px;margin-left:14px">${label}</span></div>`;
+const list = (items, top = 26, size = 31) => `<div class="ui" style="font-size:${size}px;line-height:1.3;margin-top:${top}px">${items.map((t, i) => `<div style="${i ? 'margin-top:14px' : ''}">${t}</div>`).join('')}</div>`;
+// The ladder of slide 7: the boosters of each box, as a bar.
+const LADDER = [['Spéciale', 'Dracaufeu‑ex', 5], ['Premium', 'Méga‑Florizarre‑ex', 8], ['Super-Premium', 'Évolutions Prismatiques', 15], ['Ultra-Premium', '30<sup>e</sup>&nbsp;Anniversaire', 30]];
+const bar = ([name, box, n], i) => `<div class="abs" style="left:70px;top:${400 + i * 175}px;width:940px">
+  <div style="display:flex;align-items:baseline;gap:16px"><span class="h" style="font-size:44px">${name}</span><span class="ui mut" style="font-size:26px">${box}</span></div>
+  <div style="display:flex;align-items:center;gap:20px;margin-top:12px"><div style="height:46px;width:${Math.round(n / 30 * 760)}px;background:${PK};border:5px solid ${INK};border-radius:14px;box-shadow:8px 8px 0 ${SHADOW}"></div><span class="h" style="font-size:52px;color:${PK}">${n}</span></div></div>`;
+carousel([
+  ['1-couverture', `${ghosts([[60, 1010, 80, -6], [940, 1000, 70, 8]])}${track(0, 1190, .4)}${head('LE GUIDE · POKÉMON', 'pokemon', 'Les produits scellés, partie 2')}
+    ${shot('gsp-704191.jpg', 60, 200, 430, 300, -6, 3, true)}${shot('gsp-622770-hull.png', 330, 250, 440, 300, 2, 4)}${shot('gsp-616305-detoure.png', 640, 200, 390, 300, 6, 3)}
+    <div class="abs h" style="left:0;top:600px;width:1080px;text-align:center;font-size:96px">Les grands coffrets,<br><span style="color:${PK}">c’est quoi&nbsp;?</span></div>
+    <div class="abs mut" style="left:0;top:860px;width:1080px;text-align:center;font-weight:600;font-size:36px">Ultra-Premium, Super-Premium, Premium, spéciale&nbsp;:<br>ce qu’il y a dedans et ce que ça vaut.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ['2-ultra-premium', `${track(1, 335, .1)}${head('L’ULTRA-PREMIUM', 'pokemon', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:92px;white-space:nowrap">30 boosters</div>
+    <div class="abs ui" style="left:72px;top:258px;font-size:32px;color:${PK}">Collections Ultra-Premium 30<sup>e</sup>&nbsp;Anniversaire, 2026</div>
+    ${shot('gsp-704190.jpg', 60, 360, 470, 300, -3, 2, true)}${shot('gsp-704191.jpg', 60, 650, 470, 300, 2, 3, true)}
+    <div class="abs" style="left:580px;top:370px;width:440px">
+      ${list(['29 boosters 30<sup>e</sup>&nbsp;Anniversaire', '+ 1 booster Collection Classique', `<span style="color:${PK}">2 cartes promo</span>&nbsp;: Pikachu‑ex, et Mentali‑ex (Journée) ou Noctali‑ex (Soirée)`, 'Un tapis de jeu, 65&nbsp;protège‑cartes, un étui pour deck, une pièce, 6&nbsp;dés'], 0, 31)}</div>
+    ${sticker(325.14, 'Journée', 70, 450, -1.5, 1062)}${sticker(372.25, 'Soirée', 560, 450, 1.5, 1062)}
+    ${src(`Contenu&nbsp;: pokemon.com (site officiel). ${SRC_PRICE_OF(325.14, 372.25)} ${SRC_END}`)}`],
+  ['3-ultra-premium-avant', `${track(2, 335, .1)}${head('L’ULTRA-PREMIUM', 'pokemon', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:92px;white-space:nowrap">Et les anciennes&nbsp;?</div>
+    <div class="abs ui" style="left:72px;top:258px;font-size:32px;color:${PK}">Deux UPC d’avant, toujours scellées</div>
+    ${shot('gsp-245140-hull.png', 70, 390, 450, 430, -3, 2)}${shot('gsp-502005-hull.png', 560, 390, 460, 430, 3, 2)}
+    <div class="abs ui" style="left:70px;width:450px;top:860px;text-align:center;font-size:32px;line-height:1.3">Collection Ultra-Premium<br><span style="color:${PK}">Célébrations</span>, 2021</div>
+    <div class="abs ui" style="left:560px;width:460px;top:860px;text-align:center;font-size:32px;line-height:1.3">Collection Ultra-Premium<br><span style="color:${PK}">151</span>, 2023</div>
+    ${sticker(1022.18, 'Célébrations', 70, 450, -1.5, 1010)}${sticker(813.49, '151', 560, 450, 1.5, 1010)}
+    ${src(`Années&nbsp;: la galerie des produits de pokemon.com. ${SRC_PRICE_OF(1022.18, 813.49)} ${SRC_END}`)}`],
+  ['4-super-premium', `${track(3, 335, .1)}${head('LA SUPER-PREMIUM', 'pokemon', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:92px;white-space:nowrap">15 boosters</div>
+    <div class="abs ui" style="left:72px;top:258px;font-size:32px;color:${PK}">Collection Super-Premium Évolutions Prismatiques, 2025</div>
+    ${shot('gsp-622770-hull.png', 70, 360, 940, 440, -2, 2)}
+    <div class="abs" style="left:70px;width:940px;top:820px">
+      ${list([`15 boosters Évolutions Prismatiques et <span style="color:${PK}">1 carte promo Évoli‑ex</span> entièrement illustrée`, 'Un étui pour deck tout doux, un tapis de jeu, 65&nbsp;protège‑cartes'], 0, 32)}</div>
+    ${sticker(243.54, 'la collection', 250, 580, 1.5, 1098)}
+    ${src(`Contenu&nbsp;: pokemon.com (site officiel). ${SRC_PRICE_OF(243.54)} ${SRC_END}`)}`],
+  ['5-premium', `${track(4, 335, .1)}${head('LA PREMIUM', 'pokemon', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:92px;white-space:nowrap">8 boosters</div>
+    <div class="abs ui" style="left:72px;top:258px;font-size:32px;color:${PK}">Collection Premium Méga‑Florizarre‑ex, 2025</div>
+    ${shot('gsp-654212-detoure.png', 60, 360, 560, 520, -3, 2)}
+    <div class="abs" style="left:650px;top:400px;width:370px">
+      ${fact('8', 'boosters', 0)}
+      ${list([`1 carte promo brillante <span style="color:${PK}">Méga‑Florizarre‑ex</span>`, '1 carte promo géante lenticulaire', '1 autocollant'], 24, 31)}</div>
+    ${sticker(66.50, 'la collection', 250, 580, 1.5, 1060)}
+    ${src(`Contenu&nbsp;: pokemon.com (site officiel, page américaine). ${SRC_PRICE_OF(66.50)} ${SRC_END}`)}`],
+  ['6-speciale', `${track(5, 335, .1)}${head('LA SPÉCIALE', 'pokemon', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:92px;white-space:nowrap">5 boosters</div>
+    <div class="abs ui" style="left:72px;top:258px;font-size:32px;color:${PK}">Collection spéciale Dracaufeu‑ex, 2025</div>
+    ${shot('gsp-616305-detoure.png', 60, 360, 560, 520, -3, 2)}
+    <div class="abs" style="left:650px;top:400px;width:370px">
+      ${fact('5', 'boosters', 0)}
+      ${list([`1 carte promo <span style="color:${PK}">Dracaufeu‑ex</span> gravée`, '2 cartes brillantes&nbsp;: Salamèche et Reptincel', '1 carte géante lenticulaire'], 24, 31)}</div>
+    ${sticker(40.85, 'la collection', 250, 580, 1.5, 1060)}
+    ${src(`Contenu&nbsp;: pokemon.com (site officiel, page américaine). ${SRC_PRICE_OF(40.85)} ${SRC_END}`)}`],
+  ['7-echelle', `${track(6, 1210, .2)}${head('EN RÉSUMÉ', 'pokemon', SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:88px;line-height:1.05">Du plus petit<br><span style="color:${PK}">au plus grand</span></div>
+    ${LADDER.map(bar).join('')}
+    <div class="abs ui mut" style="left:70px;width:940px;top:1110px;font-size:28px;line-height:1.35">Le nombre de boosters des coffrets de ce guide. Chaque coffret a aussi ses cartes promo et ses accessoires.</div>
+    ${src('Contenus&nbsp;: pokemon.com (site officiel).')}`],
+  ['8-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [110, 1050, 70, 4], [920, 1040, 80, -6]])}${track(7, 1200, .6)}${head('SUR BOOSTZ', 'pokemon', 'Le guide des produits scellés')}
+    <div class="abs h" style="left:0;top:180px;width:1080px;text-align:center;font-size:84px">Tu l’ouvres,<br><span style="color:${PK}">ou tu le gardes fermé&nbsp;?</span></div>
+    <div class="abs mut" style="left:0;top:405px;width:1080px;text-align:center;font-weight:600;font-size:34px">Tes scellés ont une cote aussi, dans ta collection.</div>
+    ${back('pokemon', 330, 500, 180, -8, 2)}${back('pokemon', 560, 500, 180, 7, 2)}
+    ${closing(820)}`],
+]);
+</script></body></html>

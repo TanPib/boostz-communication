@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ choisis ton camp Lorcana</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Choisis ton combattant", Lorcana edition (sun. 17/10/2027, 10:00, slug combattant-heros-mechants): which side,
+// the heroes or the villains? Copied from combattant-princesses-reel.html (12/05/2027): the select screen, a
+// roster row with a P1 cursor (here P1 on the hero, P2 on the villain), one fighter per beat.
+// Four duels, each a hero against the villain of the same film, both cards in their French edition, Ravensburger's
+// own scans (1468 x 2048, the app catalogue's image URLs; Peter Pan and Crochet already in assets as hjr-*, the
+// others fetched with the Image workflow on 31/12/2026 as chm-*). Read on each card: name, version, number,
+// set number, and the classification line « … • Héros » or « … • Méchant »:
+// - Peter Pan, Fléau des pirates (Les Terres d'Encres 120/204, Floodborn • Héros) against Capitaine Crochet,
+//   Maître épéiste (Les Terres d'Encres 105/204, Dreamborn • Méchant • Pirate • Capitaine). Printed: Crochet's
+//   « COMBAT SINGULIER : Les personnages Peter Pan perdent Insaisissable » ; Peter Pan's « AU SUIVANT ! Ce
+//   personnage ne subit pas de dommage lorsqu'il défie un personnage Pirate ».
+// - Raiponce, Guérit les blessures (Premier Chapitre 18/204, Storyborn • Héros • Princesse) against Mère Gothel,
+//   Manipulatrice égoïste (Premier Chapitre 90/204, Storyborn • Méchant). Printed flavour text of Gothel:
+//   « Parfait. C'est encore moi qui passe pour la méchante. »
+// - Robin des Bois, Archer sans égal (Premier Chapitre 157/204, Storyborn • Héros) against Prince Jean, Le plus
+//   cupide de tous (L'Ascension des Floodborn 89/204, Dreamborn • Méchant • Prince). Printed flavour texts:
+//   Robin « Nous autres… Nous empruntons à ceux qui ont trop de fortune. », Jean « Les taxes ! Les taxes !
+//   Magnifiques taxes ! »
+// - Tiana, Propriétaire de restaurant (La Mer Azurite 16/204, Storyborn • Héros • Princesse) against Dr. Facilier,
+//   Étrange gentleman (Premier Chapitre 39/204, Storyborn • Méchant • Mage). Printed flavour text of Tiana:
+//   « Le seul moyen d'obtenir un jour tout ce qu'on souhaite, c'est le travail. »
+// The count: in the app's catalogue (CatalogCard game lorcana, 17 sets up to Quête des Illumineurs : Vol au
+// Palais, read on 31/12/2026), character cards whose classification holds « Héros »: 725 different cards
+// (name + version) for 135 different characters; « Méchant »: 324 cards for 85 characters; no card holds both.
+// The slide gives the cards, not the characters (control, 31/12/2026): counting characters by the part of the name
+// before « - » counted Hades and Hadès, three spellings of Winnie, Mickey and Mickey Mouse, and every duo card
+// (« Lilo & Stitch ») as separate characters, and Morgana and Picsou on both sides. Cards (name + version) with
+// the catalogue's case and accent variants merged: 720 Héros, 322 Méchant (raw distinct names 725 and 324).
+// Ages with each new set: rafraichir in the captions JSON.
+// Not in any other post between 03/09 and 28/11/2027 (grep of PLANNING.md and the caption drafts, 31/12/2026);
+// the villains of the 01/12 Reel (Maléfique, Ursula, Jafar, Scar, Hadès) are left out on purpose.
+// Music: Mixkit n° 737 (« J'adore »), from 5 s.
+window.PUB = '2027-10-17';
+const C = GAMES.lorcana[1], VIL = PINK;
+const RATIO = 2048 / 1468;
+// [hero image, hero name, hero version, villain image, villain name, villain version, film, printed line]
+const DUELS = [
+  ['hjr-peter-fleau-set3-120.jpg', 'Peter Pan', 'Fléau des pirates', 'hjr-crochet-epeiste-set3-105.jpg', 'Capitaine Crochet', 'Maître épéiste', 'Peter Pan',
+    'Crochet retire l’Insaisissable des Peter&nbsp;Pan&nbsp;; Peter Pan ne prend aucun dommage en défiant un&nbsp;Pirate.'],
+  ['chm-raiponce-set1-18.jpg', 'Raiponce', 'Guérit les blessures', 'chm-gothel-set1-90.jpg', 'Mère Gothel', 'Manipulatrice égoïste', 'Raiponce',
+    'Ce que dit la carte de Gothel&nbsp;: «&nbsp;Parfait. C’est encore moi qui passe pour la&nbsp;méchante.&nbsp;»'],
+  ['chm-robin-set1-157.jpg', 'Robin des Bois', 'Archer sans égal', 'chm-jean-set2-89.jpg', 'Prince Jean', 'Le plus cupide de tous', 'Robin des Bois',
+    'Robin&nbsp;: «&nbsp;Nous autres… Nous empruntons à ceux qui ont trop de fortune.&nbsp;» Jean&nbsp;: «&nbsp;Les taxes&nbsp;! Les taxes&nbsp;! Magnifiques&nbsp;taxes&nbsp;!&nbsp;»'],
+  ['chm-tiana-set6-16.jpg', 'Tiana', 'Propriétaire de restaurant', 'chm-facilier-set1-39.jpg', 'Dr. Facilier', 'Étrange gentleman', 'La Princesse et la Grenouille',
+    'Ce que dit la carte de Tiana&nbsp;: «&nbsp;Le seul moyen d’obtenir un jour tout ce qu’on souhaite, c’est le&nbsp;travail.&nbsp;»'],
+];
+const S0 = 1.4, D = 3.4, STATS = S0 + DUELS.length * D, ASK = STATS + 3.4, OUT = ASK + 3.4;
+const pcard = (img, x, y, w, r, z, attrs) => card(`assets/${img}`, x, y, w, r, z, { h: Math.round(w * RATIO), attrs });
+// The roster: heroes on the left, villains on the right, a gap in the middle; it leaves with the question.
+const RW = 96, RH = Math.round(RW * RATIO), RY = 1300;
+const RX = (i) => (i < 4 ? 70 + i * (RW + 14) : 1010 - (8 - i) * (RW + 14) + 14);
+const CW = 380, CH = Math.round(CW * RATIO), CY = 420;
+const duel = ([hi, hn, hv, vi, vn, vv, film, line], k) => {
+  const s = S0 + k * D, o = s + D - .05;
+  return `${pcard(hi, 70, CY, CW, -4, 3, A(s, o, -4))}${pcard(vi, 630, CY, CW, 4, 3, A(s + .15, o, 4))}
+  ${disc(470, CY + 180, 140, VIOLET, `<div class="h" style="font-size:58px;color:#fff;line-height:1">VS</div>`, -6, A(s + .3, o, -6))}
+  <div class="abs" style="left:60px;top:${CY + CH + 30}px;width:420px;text-align:center" ${A(s + .2, o, 0, 'rise')}>
+    <div class="lab" style="font-size:22px;letter-spacing:4px;color:${C}">HÉROS</div>
+    <div class="h" style="font-size:${hn.length > 10 ? 50 : 58}px;line-height:1.05;margin-top:4px;white-space:nowrap">${hn}</div>
+    <div class="ui" style="font-size:26px;margin-top:4px;color:rgba(245,242,251,.8)">${hv}</div></div>
+  <div class="abs" style="left:600px;top:${CY + CH + 30}px;width:420px;text-align:center" ${A(s + .3, o, 0, 'rise')}>
+    <div class="lab" style="font-size:22px;letter-spacing:4px;color:${VIL}">MÉCHANT</div>
+    <div class="h" style="font-size:${vn.length > 12 ? 48 : 58}px;line-height:1.05;margin-top:4px;white-space:nowrap">${vn}</div>
+    <div class="ui" style="font-size:26px;margin-top:4px;color:rgba(245,242,251,.8)">${vv}</div></div>
+  ${st(90, 1470, 900, 150, `<div class="ui" style="display:flex;flex-direction:column;justify-content:center;height:100%;padding:0 34px;color:${DARK}"><div class="lab" style="font-size:19px;letter-spacing:3px">DUEL ${k + 1} / 4 · ${film.toUpperCase()}</div><div style="font-size:${line.length > 150 ? 24 : 27}px;line-height:1.25;font-weight:600;margin-top:6px">${line}</div></div>`, { fill: C, r: k % 2 ? 1 : -1, z: 6, attrs: A(s + .5, o, k % 2 ? 1 : -1) })}`;
+};
+const ORDERED = [...DUELS.map((d) => d[0]), ...DUELS.map((d) => d[3])];
+const roster = ORDERED.map((img, i) => pcard(img, RX(i), RY, RW, 0, 2, A(.5 + i * .06, ASK, 0))).join('');
+const cursor = DUELS.map((_, k) => [[k, 'P1', C], [k + 4, 'P2', VIL]].map(([i, p, c]) => `<div class="abs" style="left:${RX(i) - 10}px;top:${RY - 10}px;width:${RW + 20}px;height:${RH + 20}px;border:7px solid ${c};border-radius:18px;z-index:1" ${A(S0 + k * D, S0 + (k + 1) * D - .05, 0, 'fade')}>
+  <div class="ui" style="position:absolute;left:-14px;top:-30px;background:${VIOLET};color:#fff;border:4px solid ${INK};border-radius:14px;padding:0 10px;font-size:22px;box-shadow:5px 5px 0 ${SHADOW}">${p}</div></div>`).join('')).join('');
+// The count, after the four duels: how many heroes and villains Lorcana has printed.
+const count = (x, r, lab, n, sub, c, at) => st(x, 520, 440, 330, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:${DARK}"><div class="lab" style="font-size:24px;letter-spacing:4px">${lab}</div><div class="h" style="font-size:150px;line-height:1;margin-top:6px">${n}</div><div class="ui" style="font-size:28px;font-weight:600;margin-top:6px">${sub}</div></div>`, { fill: c, r, z: 6, attrs: A(at, ASK, r) });
+
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, OUT - .3, 0, 'fade')}>${ghosts([[70, 1170, 54, -8], [900, 1165, 54, 7]])}</div>
+  ${reelPath('M-20 1850 C160 1800 300 1895 520 1855 S860 1790 1100 1830')}
+  ${head('CHOISIS TON CAMP', 'lorcana', 'Les héros et les méchants de Lorcana')}
+  <div class="abs h" style="left:70px;top:190px;width:940px;font-size:84px" ${A(.2, OUT, 0, 'rise')}>Les héros<br><span style="color:${VIL}">ou les méchants&nbsp;?</span></div>
+  ${DUELS.map(duel).join('')}
+  <div class="abs" style="left:${RX(3) + RW + 4}px;top:${RY + 20}px;width:${RX(4) - RX(3) - RW - 8}px;text-align:center" ${A(.8, ASK, 0, 'fade')}><div class="h" style="font-size:34px;color:${VSOFT}">VS</div></div>
+  ${roster}${cursor}
+  <div class="abs lab" style="left:0;top:450px;width:1080px;text-align:center;font-size:26px;letter-spacing:5px;color:${VSOFT}" ${A(STATS, ASK, 0, 'rise')}>DANS LORCANA, SUR LES CARTES PERSONNAGE</div>
+  ${count(80, -3, 'HÉROS', 720, 'cartes', C, STATS + .15)}${count(560, 3, 'MÉCHANTS', 322, 'cartes', VIL, STATS + .4)}
+  <div class="abs ui" style="left:90px;width:900px;top:900px;text-align:center;font-size:30px;line-height:1.35;color:rgba(245,242,251,.85)" ${A(STATS + .8, ASK, 0, 'rise')}>La mention <b style="color:${C}">Héros</b> ou <b style="color:${VIL}">Méchant</b> est imprimée sous le nom de la carte. Certains personnages n’ont ni l’une ni&nbsp;l’autre.</div>
+  ${st(120, 560, 840, 200, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:84px;color:${DARK}">Ton camp&nbsp;?</div>`, { fill: C, r: -2, z: 6, attrs: A(ASK, OUT, -2) })}
+  <div class="abs mut" style="left:0;top:820px;width:1080px;text-align:center;font-weight:600;font-size:40px" ${A(ASK + .5, OUT, 0, 'rise')}>Héros ou méchants, en commentaire</div>
+  <div class="abs" style="left:70px;right:70px;top:1660px;text-align:center;font-family:Exo;font-size:21px;line-height:1.35;color:rgba(255,255,255,.45)" ${A(.6, OUT, 0, 'fade')}>Cartes en version française&nbsp;: Les Terres d’Encres (Peter Pan 120, Capitaine Crochet 105), Premier Chapitre (Raiponce 18, Mère Gothel 90, Robin des Bois 157, Dr. Facilier 39), L’Ascension des Floodborn (Prince Jean 89), La Mer Azurite (Tiana 16). Héros et méchants&nbsp;: cartes personnage différentes (nom et version), catalogue BoostZ le 31/12/2026 (17 sets). Images&nbsp;: Ravensburger.</div>
+  <div class="abs h" style="left:0;top:500px;width:1080px;text-align:center;font-size:88px" ${A(OUT + .2, null, 0, 'rise')}>Range tes héros<br><span style="color:${C}">(et tes méchants).</span></div>
+  <div ${A(OUT + .7, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, OUT + 3.6);
+</script></body></html>

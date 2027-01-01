@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ mythe ou réalité Star Wars Unlimited</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Mythe ou réalité", Star Wars Unlimited edition (sun. 17/10/2027, 18:00, slug mythe-swu-fantasy-flight), copied
+// from mythe-yugioh.html (21/12/2026): five received ideas, each with its verdict and its dated source, plus a
+// third verdict, « À MOITIÉ », for the first one. Facts searched on 31/12/2026 (WebSearch):
+// 1. « Fait par les créateurs de Star Wars: Destiny »: half true. Same publisher: Fantasy Flight Games made Star
+//    Wars: Destiny (out in November 2016, Wikipedia; its end announced by FFG on 14/01/2020, « The Saga
+//    Concludes », fantasyflightgames.com, and ICv2) and makes Star Wars: Unlimited (launched on 08/03/2024,
+//    Asmodee North America press release; « © LFL © FFG » is printed on every card shown here). Not the same
+//    lead designers: Destiny's was Lukas Litzsinger (FFG press page; Litzsinger and Corey Konieczka credited
+//    as designers, Wikipedia), Unlimited's is Danny Schaefer (« Lead Designer at Fantasy Flight Games »,
+//    Brands Untapped interviews; Tyler Parrott and Jeremy Zwirn also named among its designers).
+// 2. « On gagne en détruisant la base adverse »: true. Comprehensive Rules (starwarsunlimited.com, v8.0): a
+//    player loses when the damage on their base equals or exceeds its HP. Château des Kryze: 30 HP, printed.
+// 3. « Un deck, c'est 60 cartes »: myth. Premier format: exactly 1 leader, 1 base and a deck of at least 50
+//    cards, at most 3 copies of a card (FFG tournament regulations v1.4, French and German PDFs on
+//    cdn.starwarsunlimited.com; official article « Three Decks, One Duel »).
+// 4. « Ça n'existe qu'en anglais »: myth. Printed in five languages at launch: English, French, German, Italian
+//    and Spanish (GamesRadar, before the launch); French two-player starter of Spark of Rebellion dated
+//    08/03/2024 (Face to Face Games listing); every card of this post is a French card from starwarsunlimited.com.
+// 5. « Ça ne se joue qu'à deux »: myth. Twin Suns, the official multiplayer format for 3 or 4 players
+//    (starwarsunlimited.com, « Twin Suns 101 »): two leaders sharing Héroïsme or Infâmie, at least 80 cards,
+//    one copy of each card (« Twin Suns: Initiating Phase 2 »; FFG tournament regulations).
+// Cards (French, Cendres de l'Empire, ASH, official images 1000 x 716 from cdn.starwarsunlimited.com, the app
+// catalogue's URLs, Image workflow on 31/12/2026): Grand Amiral Thrawn (leader, ASH 4), Château des Kryze (base,
+// ASH 22), Empereur Palpatine (leader, ASH 15), Salle du Trône de l'Empereur (base, ASH 21), Bo-Katan Kryze
+// (leader, ASH 10), Sabine Wren (leader, ASH 6) and Ezra Bridger (leader, ASH 13), both Héroïsme (printed aspect,
+// catalogue). None of them in another post between 03/09 and 28/11/2027 (grep of PLANNING.md and the caption
+// drafts, 31/12/2026). Deliberately left out: the eras of the saga (the 18/11 « Choisis ta trilogie » Reel) and
+// the Showcase odds (the 30/10 « 1 chance sur N » Reel).
+window.PUB = '2027-10-17';
+const G = 'starwarsunlimited', GC = GAMES.starwarsunlimited[1];
+const IMG = {
+  thrawn: 'assets/mswu-thrawn-ash-004.png', kryze: 'assets/mswu-kryze-ash-022.png', palpatine: 'assets/mswu-palpatine-ash-015.png',
+  trone: 'assets/mswu-trone-ash-021.png', bokatan: 'assets/mswu-bokatan-ash-010.png', sabine: 'assets/mswu-sabine-ash-006.png', ezra: 'assets/mswu-ezra-ash-013.png',
+};
+const CRED = 'Cartes&nbsp;: starwarsunlimited.com, éditions françaises. Star Wars&nbsp;: Unlimited&nbsp;: ©&nbsp;&amp;&nbsp;™&nbsp;Lucasfilm Ltd., édité par Fantasy Flight Games.';
+const V = { real: ['RÉALITÉ', DONE], myth: ['MYTHE', PINK], half: ['À MOITIÉ', SUN] };
+const verdict = (k, x, y, r) => `<div class="abs" style="left:${x}px;top:${y}px;padding:14px 30px;background:${V[k][1]};border:6px solid ${INK};border-radius:28px;box-shadow:12px 12px 0 ${SHADOW};transform:rotate(${r}deg);z-index:6"><div class="h" style="font-size:66px;color:${DARK};white-space:nowrap;letter-spacing:0">${V[k][0]}</div></div>`;
+// Leaders and bases are landscape cards (1000 x 716).
+const lcard = (img, x, y, w, r, z = 2) => card(img, x, y, w, r, z, { h: Math.round(w * .716) });
+const myth = (k, { claim, size = 64, visual, v, name, body, box, source }) => [`${k + 1}-${{ real: 'realite', myth: 'mythe', half: 'a-moitie' }[v]}`,
+  `${track(k, 1180, .2)}${head(`IDÉE REÇUE ${k} / 5`, G, 'Mythe ou réalité ?')}
+  <div class="abs h" style="left:70px;top:160px;width:940px;font-size:${size}px;line-height:1.08">${claim}</div>
+  ${visual}
+  ${verdict(v, 500, 395, -4)}
+  <div class="abs ui" style="left:60px;top:1078px;width:410px;text-align:center;font-weight:600;font-size:24px;color:rgba(245,242,251,.7)">${name}</div>
+  <div class="abs ui" style="left:500px;top:550px;width:510px;font-size:30px;line-height:1.36">${body}</div>
+  ${st(500, 862, 510, 190, `<div style="padding:26px 32px;color:${DARK}"><div class="lab" style="font-size:20px;letter-spacing:3px">${box[0]}</div><div class="ui" style="font-size:27px;line-height:1.3;margin-top:10px">${box[1]}</div></div>`, { fill: GC, r: 1.5, z: 3 })}
+  ${src(source)}`];
+
+carousel([
+  ['1-couverture', `${ghosts([[90, 990, 70, -6], [930, 985, 70, 8]])}${track(0, 1175, .35)}${head('MYTHE OU RÉALITÉ ?', G, '5 idées reçues')}
+    ${lcard(IMG.palpatine, 70, 250, 470, -6, 2)}${lcard(IMG.thrawn, 540, 230, 470, 5, 3)}
+    ${disc(470, 470, 140, VIOLET, `<div class="h" style="font-size:100px;color:#fff;line-height:1">?</div>`, -8)}
+    <div class="abs h" style="left:0;top:660px;width:1080px;text-align:center;font-size:70px;line-height:1.1">«&nbsp;Fait par les créateurs<br><span style="color:${GC}">de Star Wars: Destiny&nbsp;»</span></div>
+    <div class="abs mut" style="left:0;top:880px;width:1080px;text-align:center;font-weight:600;font-size:36px">5 idées reçues sur Star Wars Unlimited,<br>vraies ou fausses.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  myth(1, {
+    claim: '« Star Wars Unlimited est fait par les créateurs de Star&nbsp;Wars:&nbsp;Destiny.&nbsp;»', size: 54,
+    visual: lcard(IMG.thrawn, 60, 560, 410, -3), v: 'half', name: 'Grand Amiral Thrawn, leader',
+    body: 'Même éditeur&nbsp;: <b>Fantasy Flight Games</b>, qui sort Destiny fin 2016 et Unlimited le 08/03/2024. Pas le même concepteur principal&nbsp;: Lukas Litzsinger pour Destiny, <b>Danny Schaefer</b> pour Unlimited.',
+    box: ['LE SAVAIS-TU ?', 'Fantasy Flight a annoncé la fin de Destiny le 14/01/2020, quatre ans avant&nbsp;Unlimited.'],
+    source: `Sources : Fantasy Flight Games (annonce du 14/01/2020), Wikipédia (Star Wars: Destiny), Brands Untapped (entretiens avec Danny Schaefer), Asmodee (lancement du 08/03/2024), relevé le 31/12/2026. ${CRED}` }),
+  myth(2, {
+    claim: '« Pour gagner, il faut détruire la base de l’adversaire. »',
+    visual: lcard(IMG.kryze, 60, 560, 410, -3), v: 'real', name: 'Château des Kryze, base',
+    body: 'En duel, c’est la seule façon de gagner&nbsp;: quand les dégâts sur une base égalent ses <b>points de vie</b>, son joueur a perdu. Les unités, elles, ne comptent pas.',
+    box: ['SUR LA CARTE', 'Le chiffre en haut à gauche&nbsp;: 30 points de vie à faire tomber.'],
+    source: `Source : règles complètes de Star Wars Unlimited (starwarsunlimited.com), relevé le 31/12/2026. ${CRED}` }),
+  myth(3, {
+    claim: '« Un deck, c’est 60 cartes, comme à Magic. »',
+    visual: `${back(G, 90, 470, 170, -8, 2)}${back(G, 230, 480, 170, 6, 2)}${lcard(IMG.palpatine, 60, 750, 270, -4, 3)}${lcard(IMG.trone, 195, 845, 270, 3, 4)}`,
+    v: 'myth', name: '1 leader, 1 base et le deck',
+    body: 'En format Premier, il faut <b>au moins 50 cartes</b>, plus 1&nbsp;leader et 1&nbsp;base, à côté du deck. Et pas plus de 3 exemplaires d’une même carte.',
+    box: ['EN TOURNOI', '10 cartes de réserve en plus, à échanger entre deux parties.'],
+    source: `Sources : règlement des tournois de Fantasy Flight Games (v1.4, en français), article officiel « Three Decks, One Duel » (starwarsunlimited.com), relevé le 31/12/2026. ${CRED}` }),
+  myth(4, {
+    claim: '« Star Wars Unlimited n’existe qu’en anglais.&nbsp;»',
+    visual: lcard(IMG.bokatan, 60, 560, 410, -3), v: 'myth', name: 'Bo-Katan Kryze, carte française',
+    body: 'Fantasy Flight l’annonce dès 2023 en <b>cinq langues</b>&nbsp;: anglais, français, allemand, italien et espagnol. Le deck de démarrage français sort le jour du lancement, le&nbsp;08/03/2024.',
+    box: ['DANS CE POST', 'Toutes les cartes sont des cartes françaises.'],
+    source: `Sources : GamesRadar (les cinq langues annoncées, 2023), Face to Face Games (deck de démarrage deux joueurs français, 08/03/2024), starwarsunlimited.com, relevé le 31/12/2026. ${CRED}` }),
+  myth(5, {
+    claim: '« Star Wars Unlimited ne se joue qu’à deux. »',
+    visual: `${lcard(IMG.sabine, 60, 520, 380, -5, 2)}${lcard(IMG.ezra, 90, 760, 380, 3, 3)}`,
+    v: 'myth', name: 'Sabine Wren et Ezra Bridger, leaders Héroïsme',
+    body: 'Le format officiel <b>Twin Suns</b> se joue à 3 ou 4. Chacun prend deux leaders du même camp (Héroïsme ou Infâmie) et un deck d’au moins 80 cartes.',
+    box: ['LA RÈGLE', 'En Twin Suns, une seule copie de chaque carte dans le&nbsp;deck.'],
+    source: `Sources : articles officiels « Twin Suns 101 » et « Twin Suns: Initiating Phase 2 » (starwarsunlimited.com), relevé le 31/12/2026. ${CRED}` }),
+  ['7-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(6, 1200, .6)}${head('LE SCORE', G, 'Mythe ou réalité ?')}
+    <div class="abs h" style="left:0;top:180px;width:1080px;text-align:center;font-size:84px">1 réalité, 3 mythes,<br>1 à moitié.<br><span style="color:${GC}">Tu en croyais combien ?</span></div>
+    ${back(G, 330, 520, 180, -8, 2)}${back(G, 560, 520, 180, 7, 2)}
+    ${closing(850)}`],
+]);
+</script></body></html>

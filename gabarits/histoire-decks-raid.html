@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ histoire des decks de raid</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// "L'histoire d'une carte" (type 22), mon. 11/10/2027, 10:00 (slug histoire-decks-raid): World of Warcraft TCG,
+// the raid decks, Onyxia's Lair (le Repaire d'Onyxia) and Molten Core (le Cœur du Magma): one player is the boss,
+// the others raid together. Copied from histoire-juzam.html (26/09/2027).
+// Facts, read on 31/12/2026 (pages saved in donnees/pages/):
+// - Upper Deck's press release « Onyxia's Lair Raid Deck », dated « CARLSBAD, Ca. (November 30, 2006) », archived
+//   on web.archive.org (hdr-ud-onyxia-pr.html): « Limited-Edition Onyxia's Lair Raid Decks Are Now Available »;
+//   « the first World of Warcraft TCG expansion set »; « players can take on the role of Onyxia and battle up to
+//   five players »; « a sealed Treasure Pack with 10 unique TCG cards (exclusive to the Raid Deck) that represent
+//   Onyxia's treasure for those who defeat her »; « the Molten Core Raid Deck in May ».
+// - Onyxia's Lair Rulebook (warcraft.wiki.gg transcription, hdr-wiki-onyxia-rules.json): the box holds a 60-card
+//   raid deck (2 copies of 30 cards), a 30-card event deck, a 10-card treasure pack, « 3 two-sided oversize Onyxia
+//   hero cards (one for each stage) », 20 Whelp tokens; the raiders' heroes « must all belong to the same faction,
+//   either Horde or Alliance »; the raiders win when the Stage 3 Onyxia takes fatal damage, « even those who fell
+//   before the Dragon was defeated »; « Each Onyxia hero card has a flip power that the Onyxia player can use once
+//   ». Three to five raiders: wiki page « Onyxia's Lair (TCG) » (wiki-lxw-onyxia-lair.json), citing the rulebook.
+// - The three Onyxia cards (scans, and hdr-wiki-onyxia-1/-3.json): health 20, 30, 50; Stage 3 front « (20), Flip
+//   Onyxia → Destroy all opposing heroes. »
+// - Molten Core (hdr-wiki-molten-core.json, hdr-wiki-mc-rules.json): « the second TCG Raid Deck, released in May
+//   2007 »; « 10 two-sided oversized Hero cards (one for each Boss) »; standard game: Lucifron, three rune Bosses
+//   chosen at random, Majordomo Executus, Ragnaros; « full clear » mode: all ten in order; three to five raiders.
+//   Ragnaros (card scan, Molten Core Raid 10/53): « Untargetable. Ragnaros can't be dealt damage. […] At the start of
+//   your turn, flip Ragnaros. » (tag « Submerged »).
+// - Treasure packs: Onyxia's (hdr-wiki-onyxia-treasure.json): « The 10-card pack contains 5 Uncommons, 3 Rares,
+//   and 2 Epics »; Molten Core's (hdr-wiki-mc-treasure.json): « all are playable in a traditional game ».
+// Prices: the app's own (CardPrice language '', TCGplayer market price through tcgcsv, English cards; SealedProduct
+// for the deck), recorded on 30/12/2026, converted by the app at the ECB rate of 29/12/2026 (0,93791, the last
+// published at the time of the record): Onyxia's Lair Raid Deck 35,00 $ → 32,83 €; Sulfuras, Hand of Ragnaros
+// (Molten Core Treasure 30/30) 14,32 $ → 13,43 €. To check again before 11/10/2027 (rafraichir).
+// Not used: the Onyxia stage 1 card is in the JCC history Reel of 29/07/2027 (ten weeks earlier, allowed); the
+// boss cards of the « détail caché » of 07/08/2027 are other cards.
+// Images: warcraft.wiki.gg (the oversized Onyxia cards 1299 x 1831, front and back; the two raid deck boxes 500 and
+// 485 px; the Molten Core treasure pack 1280 px; Sulfuras 600 x 838, the app's catalogue copy). Ragnaros only
+// exists at 220 x 308: drawn at that size.
+window.PUB = '2027-10-11';
+const G = 'wow', GC = GAMES.wow[1];
+const SUB = 'L’histoire d’une carte';
+const RATE = '2026-12-29';
+const E = (v) => eur(v).replace(' €', '&nbsp;€');
+const conv = (usd) => E(eurDu(usd, RATE));
+const usdFr = (v) => v.toFixed(2).replace('.', ',') + '&nbsp;$';
+const OH = (w) => Math.round(w * 1831 / 1299);
+const oc = (img, x, y, w, r = 0, z = 3) => card(`assets/${img}`, x, y, w, r, z, { h: OH(w) });
+const box = (img, x, y, w, r = 0, z = 3) => `<img class="abs" src="assets/${img}" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg);z-index:${z};filter:drop-shadow(14px 16px 0 rgba(5,4,10,.85)) drop-shadow(0 22px 30px rgba(0,0,0,.5))">`;
+const fact = (x, y, w, big, small, r, color) => st(x, y, w, 270, `<div style="padding:26px 26px"><div class="h" style="font-size:54px;line-height:1.02;color:${color};white-space:nowrap">${big}</div><div class="ui" style="font-size:25px;line-height:1.25;margin-top:10px">${small}</div></div>`, { r, z: 3 });
+const CR = 'World of Warcraft&nbsp;: ©&nbsp;Blizzard Entertainment&nbsp;; JCC édité par Upper Deck. Images&nbsp;: warcraft.wiki.gg (cartes anglaises).';
+const PRICE_SRC = (what, usd, eurv) => `${what}&nbsp;: cote de l’appli BoostZ du 30/12/2026 (TCGplayer, édition anglaise), ${usdFr(usd)} convertis au taux BCE du 29/12/2026, soit ${E(eurv)}.`;
+carousel([
+  ['1-couverture', `${ghosts([[720, 860, 70, 8]])}${track(0, 1185, .3)}${head('L’HISTOIRE D’UNE CARTE', G, 'Les decks de raid')}
+    ${oc('jw-onyxia-raid.png', 640, 170, 360, 4, 3)}${box('hdr-w-deck-onyxia.png', 500, 520, 250, -6, 4)}
+    <div class="abs h" style="left:70px;top:180px;width:560px;font-size:80px;line-height:1.04">Un dragon<br>contre toute<br><span style="color:${GC}">la table.</span></div>
+    <div class="abs mut" style="left:70px;top:480px;width:440px;font-weight:600;font-size:32px;line-height:1.32">Les decks de raid du JCC World of Warcraft&nbsp;: un joueur est le boss, les autres font équipe.</div>
+    ${st(70, 820, 560, 190, `<div style="padding:28px 36px;color:${DARK}"><div class="lab" style="font-size:20px;letter-spacing:3px">LE DECK D’ONYXIA SCELLÉ,<br>ÉDITION ANGLAISE</div><div class="h" style="font-size:66px;margin-top:10px;white-space:nowrap">${conv(35)}</div></div>`, { fill: GC, r: -2, z: 4 })}
+    <div class="abs mut" style="left:70px;top:1040px;width:940px;font-weight:600;font-size:23px;line-height:1.3">Cote de l’appli BoostZ du 30/12/2026 (TCGplayer, édition anglaise)&nbsp;: 35,00&nbsp;$ convertis au taux BCE du 29/12/2026.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`],
+  ['2-le-premier', `${track(1, 1185, .3)}${head('NOVEMBRE 2006', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:88px">Le Repaire<br><span style="color:${GC}">d’Onyxia.</span></div>
+    ${box('hdr-w-deck-onyxia.png', 700, 150, 320, 5, 2)}
+    <div class="abs ui" style="left:70px;width:620px;top:430px;font-size:35px;line-height:1.4">Fin novembre 2006, Upper Deck sort <span style="color:${GC}">Onyxia’s Lair</span>, la première extension du jeu. Dans la boîte, pas des boosters&nbsp;: le deck du dragon, prêt à jouer.</div>
+    ${fact(70, 760, 300, '1 vs 3 à 5', 'un joueur est Onyxia,<br>les autres font<br>le raid', -3, GC)}
+    ${fact(390, 760, 300, 'Un camp', 'les raideurs, tous Horde<br>ou tous Alliance', 2, '#F5F2FB')}
+    ${fact(710, 760, 300, '60 + 30', 'les cartes du dragon<br>et ses événements', -2, DONE)}
+    ${src('Sources&nbsp;: communiqué d’Upper Deck du 30/11/2006 («&nbsp;now available&nbsp;», «&nbsp;the first World of Warcraft TCG expansion set&nbsp;»), archivé par web.archive.org&nbsp;; livret de règles du deck, d’après warcraft.wiki.gg, lus le 31/12/2026. Boîte&nbsp;: warcraft.wiki.gg. World of Warcraft&nbsp;: ©&nbsp;Blizzard Entertainment.')}`],
+  ['3-trois-phases', `${track(2, 1192, .15)}${head('LE COMBAT', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:88px">Trois phases,<br><span style="color:${GC}">trois cartes.</span></div>
+    ${oc('jw-onyxia-raid.png', 70, 420, 290, -3, 3)}${oc('hdr-x-onyxia-2.png', 395, 410, 290, 1, 4)}${oc('hdr-x-onyxia-3.png', 720, 420, 290, 3, 5)}
+    ${[['1', '20&nbsp;PV'], ['2', '30&nbsp;PV'], ['3', '50&nbsp;PV']].map(([n, pv], i) => `<div class="abs" style="left:${70 + i * 325}px;width:290px;top:860px;text-align:center"><span class="lab" style="font-size:22px;letter-spacing:3px;color:${GC}">PHASE ${n}</span><div class="h" style="font-size:52px;margin-top:4px">${pv}</div></div>`).join('')}
+    <div class="abs ui" style="left:70px;right:70px;top:1010px;font-size:31px;line-height:1.38;text-align:center">Quand une Onyxia tombe, la suivante prend sa place. Si la phase&nbsp;3 tombe, tout le raid gagne, même ceux qui sont tombés avant.</div>
+    ${src(`Source&nbsp;: les cartes Onyxia Raid 1, 2 et 3 (illustrations de Mauro Cascioli et Dave Kendall) et le livret de règles, d’après warcraft.wiki.gg, lus le 31/12/2026. ${CR}`)}`],
+  ['4-la-carte-retournee', `${ghosts([[880, 1060, 70, 8]])}${track(3, 1190, .2)}${head('LE COUP FATAL', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:88px">On la<br><span style="color:${GC}">retourne.</span></div>
+    ${oc('hdr-x-onyxia-3.png', 70, 410, 380, -3, 3)}${oc('hdr-x-onyxia-3-dos.png', 300, 470, 330, 4, 4)}
+    <div class="abs" style="left:670px;top:420px;width:340px">
+      <div class="lab" style="font-size:22px;letter-spacing:3px;color:${GC}">UNE SEULE FOIS</div>
+      <div class="ui" style="font-size:31px;line-height:1.35;margin-top:14px">Chaque Onyxia a un pouvoir qu’on n’utilise qu’une fois&nbsp;: on paie, et on retourne la carte.</div>
+      <div class="ui" style="font-size:29px;line-height:1.35;margin-top:24px;font-style:italic">«&nbsp;(20), retourne Onyxia → détruis tous les héros adverses.&nbsp;»</div>
+      <div class="mut" style="font-weight:600;font-size:22px;margin-top:8px">la phase 3, traduite</div></div>
+    ${src(`Source&nbsp;: la carte Onyxia Raid 3, recto et verso, et le livret de règles («&nbsp;flip power&nbsp;»), d’après warcraft.wiki.gg, lus le 31/12/2026. ${CR}`)}`],
+  ['5-coeur-du-magma', `${track(4, 1150, .15)}${head('MAI 2007', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:88px">Le Cœur<br><span style="color:${GC}">du Magma.</span></div>
+    ${box('hdr-w-deck-mc.png', 680, 150, 330, 4, 2)}
+    <div class="abs ui" style="left:70px;width:600px;top:430px;font-size:34px;line-height:1.4">Le deuxième deck de raid&nbsp;: <span style="color:${GC}">dix boss</span>, de Lucifron à Ragnaros. Lucifron, trois boss tirés au hasard, Majordomo Executus, puis Ragnaros. Les plus courageux font les dix d’affilée.</div>
+    ${card('assets/hdr-ragnaros.jpg', 760, 500, 220, 3, 4, { h: 308 })}
+    ${st(70, 860, 940, 230, `<div style="padding:32px 40px;color:${DARK}"><div class="lab" style="font-size:20px;letter-spacing:3px">LE SAVAIS-TU&nbsp;?</div><div class="ui" style="font-size:31px;line-height:1.36;margin-top:12px">Ragnaros commence sous la lave&nbsp;: impossible de le blesser. Au début de son tour, la carte se retourne… et il sort.</div></div>`, { fill: GC, r: -1.5, z: 3 })}
+    ${src(`Sources&nbsp;: warcraft.wiki.gg («&nbsp;Molten Core (TCG)&nbsp;», sorti en mai 2007, son livret de règles et la carte Ragnaros, Molten Core Raid 10/53), lus le 31/12/2026. ${CR}`)}`],
+  ['6-le-butin', `${track(5, 1170, .12)}${head('LE BUTIN', G, SUB)}
+    <div class="abs h" style="left:70px;top:170px;font-size:88px">10 cartes<br><span style="color:${GC}">de trésor.</span></div>
+    ${box('hdr-x-mc-pack.jpg', 70, 410, 520, -3, 2)}${card('assets/hdr-sulfuras.jpg', 640, 380, 340, 4, 4, { h: 475 })}
+    <div class="abs ui" style="left:70px;width:540px;top:740px;font-size:31px;line-height:1.38">Chaque boîte cache un paquet de 10&nbsp;cartes, le trésor du boss. Celui d’Onyxia&nbsp;: 5&nbsp;peu communes, 3&nbsp;rares et 2&nbsp;épiques. Celles du Cœur du Magma se jouent aussi en partie normale.</div>
+    ${st(640, 890, 370, 220, `<div style="padding:24px 30px;color:${DARK}"><div class="lab" style="font-size:18px;letter-spacing:2px">SULFURAS,<br>HAND OF RAGNAROS</div><div class="h" style="font-size:58px;margin-top:6px;white-space:nowrap">${conv(14.32)}</div><div class="ui" style="font-size:22px;margin-top:2px;white-space:nowrap">carte anglaise, 30/12/2026</div></div>`, { fill: GC, r: 2, z: 5 })}
+    ${src(`Sources&nbsp;: warcraft.wiki.gg (les trésors d’Onyxia et du Cœur du Magma), lus le 31/12/2026. ${PRICE_SRC('Sulfuras (Molten Core Treasure 30/30)', 14.32, eurDu(14.32, RATE))} World of Warcraft&nbsp;: ©&nbsp;Blizzard Entertainment. Images&nbsp;: warcraft.wiki.gg.`)}`],
+  ['7-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(6, 1200, .6)}${head('SUR BOOSTZ', G, SUB)}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:88px">Et toi, tu prends le boss<br><span style="color:${GC}">ou tu raides&nbsp;?</span></div>
+    ${back(G, 330, 470, 180, -8, 2)}${back(G, 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>

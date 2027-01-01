@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ classeur panoramique les guerriers Z</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Classeur panoramique" (type 7), tue. 12/10/2027, 18:00 (slug pano-guerriers-z): Dragon Ball Super Card Game
+// MASTERS (the game BoostZ catalogues; no Fusion World card here), the Z warriors Piccolo, Krillin, Tenshinhan
+// and Yamcha, three cards each, on a binder's double page. Copied from pano-chapeau-de-paille.html (24/03/2027):
+// a 3240 x 1350 stage cut into three slides that join when swiped (the spine in the middle of slide 2), then a
+// closing slide. One row per warrior, each row in set order.
+// Subject fixed: « Ten Shin Han » is written « Tenshinhan » on the French cards (the app's catalogue, read on
+// 31/12/2026), so the post writes Tenshinhan.
+// The twelve cards, read in the app's catalogue (CatalogCard, game dragonball, French names, and CatalogSet
+// releaseDate for the years) on 31/12/2026:
+//   Piccolo: BT18-065_SPR « Piccolo, Gardien de la Terre » (Z01 Dawn of the Z-Legends, 02/09/2022),
+//            BT28-012_SPR « Piccolo, Renaissance » (UB01 Prismatic Clash, 05/09/2025),
+//            BT31-032_PR « Piccolo, Mauvais Acteur » (UB04 Impact Beyond Dimensions, 03/07/2026);
+//   Krillin: BT10-070 « Krillin, Potentiel débloqué » (UW01 Rise of the Unison Warrior, 17/07/2020),
+//            BT28-013_SPR « Krillin, Effet de Surprise » (UB01, 2025), BT29-001_PR « Krillin », LEADER
+//            (UB02 Fearsome Rivals, 02/01/2026);
+//   Tenshinhan: BT28-056_PR « Tenshinhan », LEADER (UB01, 2025), BT28-145 « Tenshinhan VS Son Goku » (UB01,
+//            2025), BT31-061_SPR « Tenshinhan, Défi » (UB04, 2026);
+//   Yamcha:  BT5-009_SPR « Yamcha à bloc » (Série 5 Miraculous Revival, 09/11/2018), BT10-009 « Yamcha, l'Hyène
+//            du Désert » (UW01, 2020), BT30-021 « Yamcha, Loup affamé du Vent » (UB03 Three Glorious Fighters,
+//            27/03/2026).
+// The two LEADER cards: cardType « LEADER » in the catalogue. None of these cards elsewhere in PLANNING.md or
+// donnees/calendrier/legendes within six weeks (grep of 31/12/2026).
+// Images: Bandai's official French card images (dbs-cardgame.com/europe-fr, the very images of the app's
+// catalogue), 260 x 363, drawn at their own size (pockets 268 px, the image 260 px inside); Bandai prints a faint
+// « SAMPLE » across most of them, the source line says so (TCGplayer's English scans carry it too). No prices:
+// nothing here ages.
+window.PUB = '2027-10-12';
+const G = 'dragonball', GC = GAMES[G][1];
+const IMG = (n) => `assets/pgzf-${n}.png`;
+// Pockets: 3 columns x 2 rows per page, at the images' own width.
+const PW = 268, PH = 374, GAP = 22, PAD = 30, SP = 40;
+const PAGE_W = 3 * PW + 2 * GAP + 2 * PAD, PAGE_H = 2 * PH + GAP + 2 * PAD;
+const LX = 1620 - SP / 2 - PAGE_W, RX = 1620 + SP / 2, PY = 300;
+const LEFT = ['bt18-065-spr', 'bt28-012-spr', 'bt31-032-pr', 'bt10-070', 'bt28-013-spr', 'bt29-001-pr'];
+const RIGHT = ['bt28-056-pr', 'bt28-145', 'bt31-061-spr', 'bt5-009-spr', 'bt10-009', 'bt30-021'];
+const page = (x, list, tint) => `<div class="abs" style="left:${x}px;top:${PY}px;width:${PAGE_W}px;height:${PAGE_H}px;border-radius:26px;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(29,23,48,.94) 45%,${tint});border:6px solid ${INK};box-shadow:16px 16px 0 ${SHADOW};z-index:2">
+  ${list.map((n, i) => { const px = PAD - 6 + (i % 3) * (PW + GAP), py = PAD - 6 + Math.floor(i / 3) * (PH + GAP);
+    return `<div class="abs" style="left:${px}px;top:${py}px;width:${PW}px;height:${PH}px;border-radius:14px;background:rgba(255,255,255,.07);border:3px solid rgba(255,255,255,.25)"></div>
+    <div class="abs" style="left:${px + 4}px;top:${py + 4}px;width:${PW - 8}px;height:${PH - 8}px;border-radius:11px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.5)"><img src="${IMG(n)}" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+    <div class="abs" style="left:${px}px;top:${py}px;width:${PW}px;height:${PH}px;border-radius:14px;background:linear-gradient(135deg,rgba(255,255,255,.2),transparent 38%,transparent 72%,rgba(255,255,255,.1))"></div>`; }).join('')}</div>`;
+const rings = [0, 1, 2].map((k) => `<div class="abs" style="left:${1620 - 46}px;top:${PY + 100 + k * 280}px;width:92px;height:44px;border-radius:22px;border:9px solid ${INK};background:transparent;box-shadow:6px 6px 0 ${SHADOW};z-index:3"></div>`).join('');
+// The name of each row, at the outer edge of its page.
+const rowName = (x, y, name, align) => `<div class="abs h" style="left:${x}px;top:${y}px;width:300px;text-align:${align};font-size:52px;line-height:1;color:${GC}">${name}</div>`;
+const ROW1 = PY + PAD + PH / 2 - 26, ROW2 = ROW1 + PH + GAP;
+const STAGE = `<div class="abs" style="left:0;top:0;width:3240px;height:1350px;background:linear-gradient(90deg,#1E1508 0%,#131020 40%,#131020 60%,#0E1426 100%)"></div>
+  <div class="abs" style="left:-300px;top:200px;width:1600px;height:1000px;background:radial-gradient(ellipse at 50% 50%,rgba(245,166,35,.14),rgba(245,166,35,0) 62%)"></div>
+  <div class="abs" style="left:1940px;top:200px;width:1600px;height:1000px;background:radial-gradient(ellipse at 50% 50%,rgba(58,169,255,.12),rgba(58,169,255,0) 62%)"></div>
+  <div class="abs lab" style="left:70px;top:66px;font-size:24px;letter-spacing:6px;color:${VSOFT}">CLASSEUR PANORAMIQUE</div>
+  <div class="abs h" style="left:70px;top:124px;font-size:100px;line-height:1">Les guerriers Z</div>
+  <div class="abs lab" style="left:1080px;top:96px;width:1080px;text-align:center;font-size:24px;letter-spacing:6px;color:${GC}">PICCOLO, KRILLIN, TENSHINHAN, YAMCHA</div>
+  <div class="abs h" style="left:1080px;top:132px;width:1080px;text-align:center;font-size:88px;line-height:1;color:${GC}">trois cartes chacun</div>
+  <div class="abs h" style="right:70px;top:124px;font-size:100px;line-height:1">sur une double page.</div>
+  <div class="abs" style="left:2180px;top:30px;width:990px;display:flex;justify-content:flex-end;align-items:center;gap:20px"><div style="text-align:right"><div class="lab" style="font-size:21px;letter-spacing:5px;color:${GC}">${GAMES[G][0]}</div><div style="font-weight:600;font-size:24px;color:rgba(245,242,251,.75);margin-top:2px">Masters, 2018-2026</div></div>${emblemDisc(G, 76)}</div>
+  ${rowName(LX - 330, ROW1, 'Piccolo', 'right')}${rowName(LX - 330, ROW2, 'Krillin', 'right')}
+  ${rowName(RX + PAGE_W + 30, ROW1, 'Tenshinhan', 'left')}${rowName(RX + PAGE_W + 30, ROW2, 'Yamcha', 'left')}
+  ${st(70, 930, 440, 270, `<div style="padding:30px 32px;color:${DARK}"><div class="lab" style="font-size:20px;letter-spacing:4px">DEUX LEADERS</div>
+    <div class="ui" style="font-size:28px;line-height:1.35;margin-top:12px">Krillin et Tenshinhan ont chacun leur carte Leader, qui porte juste leur&nbsp;nom.</div></div>`, { fill: GC, r: -2, z: 4 })}
+  ${st(2740, 960, 430, 230, `<div style="padding:30px 32px;color:${DARK}"><div class="lab" style="font-size:20px;letter-spacing:4px">LA PLUS ANCIENNE</div>
+    <div class="ui" style="font-size:28px;line-height:1.35;margin-top:12px">Yamcha à bloc, de la Série&nbsp;5, sortie en novembre 2018.</div></div>`, { fill: GC, r: 2, z: 4 })}
+  ${page(LX, LEFT, 'rgba(245,166,35,.12)')}${page(RX, RIGHT, 'rgba(58,169,255,.12)')}${rings}`;
+const slide = (k) => `<div class="abs" style="left:${-k * 1080}px;top:0;width:3240px;height:1350px">${STAGE}</div>
+  ${k === 0 ? `<div class="abs" style="left:70px;top:1262px;z-index:6">${wordmark(46)}</div>${location.hash === '#tiktok' ? '' : '<div class="abs ui mut" style="right:70px;top:1268px;font-size:30px;z-index:6">Swipe →</div>'}` : ''}
+  ${k === 1 ? `<div class="abs ui mut" style="left:0;width:1080px;text-align:center;top:1268px;font-size:28px;z-index:6">Chaque rangée dans l’ordre de sortie des extensions</div>` : ''}
+  ${k === 2 ? src('Cartes&nbsp;: Dragon Ball Super Card Game Masters, de la Série&nbsp;5 (2018) à UB04 (2026), d’après le catalogue de l’appli BoostZ. Images officielles Bandai (dbs-cardgame.com, cartes françaises), marquées SAMPLE par Bandai. Dragon Ball&nbsp;: ©&nbsp;Bird Studio&nbsp;/ Shueisha, Toei Animation&nbsp;; jeu édité par Bandai.') : ''}`;
+carousel([
+  ['1-couverture', slide(0)],
+  ['2-double-page', slide(1)],
+  ['3-yamcha', slide(2)],
+  ['4-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(3, 1200, .6)}${head('CLASSEUR PANORAMIQUE', G, 'Masters')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:88px">Ton guerrier Z préféré,<br><span style="color:${GC}">c’est lequel&nbsp;?</span></div>
+    <div class="abs mut" style="left:0;top:445px;width:1080px;text-align:center;font-weight:600;font-size:36px">Dis-le en commentaire.</div>
+    ${back(G, 330, 520, 180, -8, 2)}${back(G, 560, 520, 180, 7, 2)}
+    ${closing(820)}`],
+]);
+</script></body></html>

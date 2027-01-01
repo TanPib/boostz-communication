@@ -1240,6 +1240,16 @@ const HOOKS = {
   // Zoom mystère n° 29 (Lorcana, 05/10/2027, 10:00, zoom-mystere-lorcana-octobre-reel.html): the Légende step of the
   // Reel, same scan, zoom (4.0) and point (.86, .40), on a 500 px frame (inner 484 x 675); a dome and clouds only,
   // no name, no cost, no text of the card.
+  // Zoom mystère n° 30 (14/10/2027, 18:00, zoom-mystere-exodia-reel.html): the Légende step's crop (the right swirl),
+  // nothing that names the card; Yu-Gi-Oh!'s colour.
+  'zoom-exodia': `${kick('ZOOM MYSTÈRE · ÉPISODE 30', GAMES.yugioh[1])}${big(330, 'Tu la trouves<br><span style="color:' + GAMES.yugioh[1] + '">à quelle étape&nbsp;?</span>', 108)}
+    <div class="abs pop" style="left:290px;top:610px;width:500px;height:742px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-2deg);background:#000"><img src="assets/zme-exodia-ldd-fc-1e-cadre.png" style="position:absolute;left:-1326px;top:-1320px;width:1936px;height:2902px"></div>
+    ${price(250, 1290, 580, 'Étape 1 · Légende', '#F5C93B', 3, 60)}`,
+  // Choisis ton camp, Lorcana (17/10/2027, combattant-heros-mechants-reel.html): Peter Pan against Capitaine Crochet,
+  // the first duel of the Reel, the VS disc between them; Lorcana's colour for the heroes, pink for the villains.
+  'combattant-heros-mechants': `${kick('CHOISIS TON CAMP · LORCANA', GAMES.lorcana[1])}${big(350, 'Les héros<br><span style="color:' + PINK + '">ou les méchants&nbsp;?</span>', 100)}
+    ${card('assets/hjr-peter-fleau-set3-120.jpg', 80, 730, 370, -6, 2, { h: 516, attrs: 'data-pop="1.06"' })}${card('assets/hjr-crochet-epeiste-set3-105.jpg', 630, 730, 370, 6, 2, { h: 516, attrs: 'data-pop="1.06"' })}
+    ${disc(475, 910, 130, VIOLET, '<div class="h" style="font-size:54px;color:#fff;line-height:1">VS</div>', -6)}${mark}`,
   'zoom-dumbo': `${kick('ZOOM MYSTÈRE · ÉPISODE 29', GAMES.lorcana[1])}${big(330, 'Tu la trouves<br><span style="color:' + GAMES.lorcana[1] + '">à quelle étape&nbsp;?</span>', 108)}
     <div class="abs pop" style="left:290px;top:630px;width:500px;height:691px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-2deg);background:#000"><img src="assets/zml-dumbo-set9-228-fr.jpg" style="position:absolute;left:-1423px;top:-742px;width:1936px;height:2700px"></div>
     ${price(250, 1270, 580, 'Étape 1 · Légende', '#F5C93B', 3, 60)}`,
