@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ les types de collectionneurs, Halloween</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// « Les types de collectionneurs » (type 28), Halloween episode (tue. 26/10/2027, 18:00, slug
+// collectionneurs-halloween): the one who only collects cards that are scary, the one who opens his boosters at
+// midnight, the one whose prices frighten him.
+// Why no drawn characters: TanPib rejected the drawn kids twice on 22/12/2026 (« Look affreux des personnages »
+// on version 1, then « ça va pas du tout » on version 2, collectionneurs-v2.js), and the type's base-template
+// remark is « A revoir niveau animation et explications, ça fait ultra cheap ». Of the five directions without
+// a person proposed on 22/12 (directions-collectionneurs-noel.html), this episode builds direction 5, « La carte
+// collectionneur »: a BoostZ booster opened on screen at midnight, each type a collector card with its power,
+// its line and two stats. What answers « cheap » (as collectionneurs.js listed it): every move is keyframed with
+// easing, anticipation and follow-through (the booster shakes before it tears, the strip flies off and spins,
+// each card rises, flips from the BoostZ back, lands with an overshoot and a damped wobble, a holo sheen
+// sweeps it, its stat bars fill while the figures count); each type is explained twice, in plain words under
+// the card (the type itself) and on the card (the gag, word by word); nothing cuts: the cards slide off to the
+// side and come back fanned at the end.
+// Real images only: the scary cards are real scans (Crâne Invoqué, Yu-Gi-Oh!, English card from YGOPRODeck;
+// Spectre hypnotiseur, Magic, French black-bordered card of 1994 (© 1994 on the scan), Scryfall; Valgavoth, Magic,
+// English card of Duskmourn, Scryfall), the boosters are shop packshots (Pokémon
+// Méga-Évolution: investcollect.com / blazingtail.fr; One Piece OP-13: chocobonplan.com; Lorcana Chapitre 10:
+// investcollect.com), the chase card is Méga-Dracaufeu Y-ex 294 (TCGdex, French), the card back is the app's
+// own (dos-boostz.svg) and the booster and the collector cards are drawn by BoostZ (said on screen).
+// No price, no figure: the stats are jokes, on a scale of 10, and say so by their labels.
+// Not in a post of the six weeks around 26/10 (grep of PLANNING.md and the captions, 01/01/2027): the nine
+// cards of the Halloween binder page (18/10) and the Ectoplasma VMAX (23/10) are other cards.
+// Seasonal icons: the pumpkin and the ghost, in the top band only (two, the maximum).
+// Music: Mixkit n° 741 (« J’adore »), from 0 s (see MUSIQUES.md).
+window.PUB = '2027-10-26';
+const HC = { scare: '#F58A4E', night: '#B189E8', fear: '#5FD3A3' };
+const HE = {
+  out: (u) => 1 - Math.pow(1 - u, 3),
+  in: (u) => u * u * u,
+  io: (u) => (u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2),
+  back: (u) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2); },
+};
+const hp = (t, a, b) => clamp((t - a) / (b - a));
+const hkf = (t, keys) => {
+  if (t <= keys[0][0]) return keys[0][1];
+  for (let i = 1; i < keys.length; i++) {
+    const [t1, v1, e = 'io'] = keys[i];
+    if (t <= t1) { const [t0, v0] = keys[i - 1]; return v0 + (v1 - v0) * HE[e](clamp((t - t0) / (t1 - t0 || 1))); }
+  }
+  return keys[keys.length - 1][1];
+};
+const hwob = (t, t0, amp = 1, f = 2.4, d = 5) => (t < t0 ? 0 : amp * Math.exp(-d * (t - t0)) * Math.sin(2 * Math.PI * f * (t - t0)));
+const $ = (id) => document.getElementById(id);
+
+// Timing: intro (midnight, the booster), three cards of D s each, the end.
+const T1 = 3.5, D = 6.2, TE = T1 + 3 * D, TOT = TE + 4.6;
+
+// A cut-out photo with the hard sticker shadow.
+const cut = (f, x, y, w, r = 0, z = 3) => `<img src="assets/${f}" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg);filter:drop-shadow(10px 12px 0 rgba(5,4,10,.85));z-index:${z}">`;
+const scan = (f, x, y, w, r = 0, z = 3) => `<img src="assets/${f}" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${Math.round(w * 1.4)}px;object-fit:cover;border-radius:${w * .045}px;border:4px solid ${INK};transform:rotate(${r}deg);box-shadow:10px 12px 0 rgba(5,4,10,.85);z-index:${z}">`;
+
+// The vignette of each type, in a 640 x 470 box.
+const VIGN = [
+  // Three scary cards, fanned.
+  `${scan('aly-crane-invoque-ygopro.jpg', 60, 66, 220, -12, 3)}${scan('imp-spectre-fbb-115.png', 210, 40, 220, 0, 4)}${scan('carte-valgavoth-dsk-407.jpg', 360, 66, 220, 12, 5)}`,
+  // Three real boosters under a midnight clock.
+  `<div class="h" style="position:absolute;left:0;top:20px;width:640px;text-align:center;font-size:120px;letter-spacing:4px;color:${HC.night};text-shadow:6px 6px 0 ${SHADOW}">00:00</div>
+   ${cut('item-pk-booster-detoure.png', 96, 170, 130, -14, 3)}${cut('item-op-booster-detoure.png', 250, 150, 150, 2, 4)}${cut('item-lo-booster-detoure.png', 420, 170, 130, 14, 3)}`,
+  // The chase card in its toploader, and the app's icon, face to face.
+  `${scan('gmh-dracaufeu-y-me025-294-fr.png', 90, 40, 270, -6, 3)}
+   <img src="assets/icone-app.png" style="position:absolute;left:400px;top:150px;width:170px;height:170px;border-radius:38px;border:5px solid ${INK};box-shadow:10px 12px 0 rgba(5,4,10,.85);transform:rotate(8deg);z-index:4">`,
+];
+// [name, kicker, power, gag (word by word), stats [[label, value]], the type in plain words, colour]
+const TYPES = [
+  ['L’amateur<br>d’épouvante', 'COLLECTIONNEUR · HALLOWEEN · 1/3', 'Classeur hanté', 'Les cartes mignonnes&nbsp;? Jamais dans son classeur.',
+    [['Frissons', 10], ['Cartes mignonnes', 0]], 'Il ne collectionne que<br>les cartes qui font peur.', HC.scare],
+  ['L’ouvreur<br>de minuit', 'COLLECTIONNEUR · HALLOWEEN · 2/3', 'Minuit pile', 'Il attend minuit pour ouvrir. Il dit que ça porte chance.',
+    [['Patience', 9], ['Sommeil', 0]], 'Il ouvre ses boosters<br>à minuit pile.', HC.night],
+  ['Le froussard<br>des cotes', 'COLLECTIONNEUR · HALLOWEEN · 3/3', 'Entre les doigts', 'Il ouvre la cote de sa carte… et la regarde entre ses doigts.',
+    [['Courage', 1], ['Frayeurs', 10]], 'Ses propres prix<br>lui font peur.', HC.fear],
+];
+const CW = 700, CH = 980, CX = 190, CY = 330, SC = CW / 760;
+// One collector card: a front (the type) and a back (the app's own), flipped by scaleX.
+const ccard = ([name, kick, power, gag, stats, , c], k, fix = false, vi = k) => `<div id="cc${k}" class="abs" style="left:${CX}px;top:${CY}px;width:${CW}px;height:${CH}px;z-index:${10 + k};transform-origin:50% 60%">
+  <div id="cb${k}" style="position:absolute;inset:0;border-radius:40px;overflow:hidden;border:8px solid ${INK};box-shadow:20px 22px 0 rgba(5,4,10,.85);background:#1D1730">
+    <img src="assets/dos-boostz.svg" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+  <div id="cf${k}" style="position:absolute;left:0;top:0;width:760px;height:1064px;transform:scale(${SC});transform-origin:0 0">
+    <div style="position:absolute;inset:0;border-radius:44px;background:linear-gradient(140deg,${c},#fff 40%,${c} 70%,#8B3DFF);box-shadow:22px 24px 0 rgba(5,4,10,.85)"></div>
+    <div style="position:absolute;left:24px;top:24px;right:24px;bottom:24px;border-radius:28px;background:linear-gradient(180deg,#1D1730,#0F0B1A);overflow:hidden">
+      <div id="sh${k}" style="position:absolute;left:-400px;top:0;width:300px;height:1100px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-18deg)"></div></div>
+    <div class="h" style="position:absolute;left:60px;top:52px;width:640px;font-size:60px;line-height:1;color:#fff">${name}</div>
+    <div class="lab" style="position:absolute;left:62px;top:186px;font-size:21px;letter-spacing:4px;color:${c}">${kick}</div>
+    <div style="position:absolute;left:60px;top:228px;width:640px;height:470px;border-radius:20px;overflow:hidden;background:radial-gradient(400px 300px at 50% 55%,${c}55,#0B0812 80%);border:5px solid ${c}">${VIGN[vi]}
+      <div id="vs${k}" style="position:absolute;left:-300px;top:0;width:220px;height:480px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg);z-index:9"></div></div>
+    <div class="h" id="pw${k}" style="position:absolute;left:60px;top:724px;font-size:44px;color:${c}">${power}</div>
+    <div class="ui" style="position:absolute;left:60px;top:782px;width:640px;font-size:31px;font-weight:600;line-height:1.28;color:#fff">${gag.split(' ').map((w, i) => `<span id="g${k}w${i}" style="display:inline-block;margin-right:.28em">${w}</span>`).join('')}</div>
+    ${stats.map(([a, v], i) => `<div class="ui" style="position:absolute;left:60px;top:${906 + i * 52}px;font-size:26px;font-weight:600;color:#CFC8E0">${a}</div>
+      <div style="position:absolute;left:330px;top:${916 + i * 52}px;width:300px;height:20px;border-radius:10px;background:rgba(255,255,255,.12);overflow:hidden"><div id="b${k}${i}" style="width:${fix ? 30 * v : 0}px;height:20px;border-radius:10px;background:${c}"></div></div>
+      <div class="h" id="n${k}${i}" data-v="${v}" style="position:absolute;left:640px;top:${902 + i * 52}px;width:60px;text-align:right;font-size:32px;color:#fff">${fix ? v : 0}</div>`).join('')}
+  </div></div>`;
+const GAGW = TYPES.map((x) => x[3].split(' ').length);
+
+// The BoostZ Halloween booster (drawn), its top strip torn off on its own.
+const BW = 540, BH = 870, BX = 270, BY = 690;
+const zig = (w, top) => Array.from({ length: 21 }, (_, i) => `${i * w / 20}px ${top + (i % 2 ? 0 : 18)}px`).join(',');
+const boosterBody = `<div id="bz" class="abs" style="left:${BX}px;top:${BY}px;width:${BW}px;height:${BH}px;z-index:6;transform-origin:50% 90%;filter:drop-shadow(20px 24px 0 rgba(5,4,10,.85))">
+  <div style="position:absolute;inset:0;clip-path:polygon(${zig(BW, 110)},${Array.from({ length: 21 }, (_, i) => `${BW - i * BW / 20}px ${BH - (i % 2 ? 0 : 20)}px`).join(',')});background:linear-gradient(160deg,#3A1A5E,#1D1730 45%,#5A2A12);overflow:hidden">
+    <div style="position:absolute;inset:0;background:linear-gradient(150deg,rgba(245,138,78,.5),rgba(139,61,255,0) 38%,rgba(58,169,255,0) 62%,rgba(177,137,232,.5))"></div>
+    <div id="bsh" style="position:absolute;left:-300px;top:0;width:220px;height:${BH}px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);transform:skewX(-16deg)"></div>
+    <div style="position:absolute;left:0;top:190px;width:${BW}px;display:flex;justify-content:center">${wordmark(104)}</div>
+    <div class="lab" style="position:absolute;left:0;top:322px;width:${BW}px;text-align:center;font-size:25px;letter-spacing:7px;color:#fff">ÉDITION HALLOWEEN</div>
+    <div class="h" style="position:absolute;left:0;top:420px;width:${BW}px;text-align:center;font-size:200px;line-height:1;color:${HC.scare};text-shadow:10px 10px 0 ${SHADOW}">?</div>
+    <div class="h" style="position:absolute;left:0;top:${BH - 250}px;width:${BW}px;text-align:center;font-size:52px;color:#fff">Les types de<br>collectionneurs</div>
+    <div class="lab" style="position:absolute;left:0;top:${BH - 110}px;width:${BW}px;text-align:center;font-size:22px;letter-spacing:6px;color:#fff">3 CARTES · À OUVRIR À MINUIT</div></div></div>`;
+const boosterTop = `<div id="bt" class="abs" style="left:${BX}px;top:${BY}px;width:${BW}px;height:140px;z-index:7;transform-origin:85% 60%;filter:drop-shadow(14px 16px 0 rgba(5,4,10,.85))">
+  <div style="position:absolute;inset:0;clip-path:polygon(0px 20px,${Array.from({ length: 21 }, (_, i) => `${i * BW / 20}px ${i % 2 ? 0 : 20}px`).join(',')},${BW}px 128px,${Array.from({ length: 21 }, (_, i) => `${BW - i * BW / 20}px ${110 + (i % 2 ? 18 : 0)}px`).join(',')});background:linear-gradient(160deg,#4A2270,#2A1A44)">
+    <div style="position:absolute;left:0;top:64px;width:${BW}px;border-top:4px dashed rgba(255,255,255,.75)"></div></div></div>`;
+
+// The clock: 23:59 rolls to 00:00.
+const clock = `<div id="clk" class="abs" style="left:0;top:500px;width:1080px;height:120px;display:flex;justify-content:center;gap:6px;z-index:5">
+  ${['2', '3', ':', '5', '9'].map((d, i) => d === ':' ? `<div class="h" style="font-size:96px;line-height:120px;color:${HC.night}">:</div>`
+    : `<div style="width:74px;height:120px;overflow:hidden;position:relative"><div id="dg${i}" class="h" style="position:absolute;left:0;top:0;width:74px;text-align:center;font-size:96px;line-height:120px;color:${HC.night}">${d}<br>0</div></div>`).join('')}</div>`;
+
+// The end: the three cards fanned (copies, small), the question.
+const FAN = [[80, 640, -11], [340, 600, 0], [590, 640, 11]];
+const fan = TYPES.map((x, k) => `<div id="fn${k}" class="abs" style="left:${FAN[k][0]}px;top:${FAN[k][1]}px;width:400px;height:560px;z-index:${20 + k};opacity:0">
+  <div style="transform:scale(${400 / CW});transform-origin:0 0;width:${CW}px;height:${CH}px;position:relative">${ccard(x, 100 + k, true, k).replace(/ id="[^"]+"/g, '').replace(`left:${CX}px;top:${CY}px;`, 'left:0;top:0;')}</div></div>`).join('');
+
+const SRC = 'Cartes&nbsp;: YGOPRODeck (Crâne Invoqué, édition anglaise), Scryfall (Spectre hypnotiseur, édition française de 1994&nbsp;; Valgavoth, édition anglaise), TCGdex (Méga-Dracaufeu Y-ex, édition française). Boosters&nbsp;: photos de boutiques (investcollect.com, blazingtail.fr, chocobonplan.com). Booster et cartes collectionneur imaginés par BoostZ.';
+
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px;background:radial-gradient(900px 700px at 50% 45%,rgba(139,61,255,.22),transparent 70%)"></div>
+  <div id="gh" class="abs" style="left:0;top:0;width:1080px;height:1920px">${ghosts([[60, 1420, 70, -8], [950, 1400, 70, 7]])}</div>
+  ${reelPath('M-20 1840 C160 1790 300 1890 520 1850 S860 1780 1100 1820')}
+  ${deco([['citrouille', 800, 150, 110, 8], ['fantome', 170, 165, 96, -8]])}
+  <div class="abs lab" style="left:0;top:120px;width:1080px;text-align:center;font-size:25px;letter-spacing:6px;color:${VSOFT}" ${A(.1, null, 0, 'rise')}>LES TYPES DE COLLECTIONNEURS</div>
+  <div id="ttl" class="abs h" style="left:0;top:250px;width:1080px;text-align:center;font-size:104px;line-height:1.02">Le booster<br><span style="color:${HC.scare}">de minuit.</span></div>
+  ${clock}${boosterBody}${boosterTop}
+  <div id="kick" class="abs lab" style="left:0;top:250px;width:1080px;text-align:center;font-size:26px;letter-spacing:6px;color:${VSOFT};opacity:0">CARTE 1/3</div>
+  ${TYPES.map(ccard).join('')}
+  ${TYPES.map((x, k) => `<div id="ln${k}" class="abs h" style="left:60px;right:60px;top:${CY + CH + 60}px;text-align:center;font-size:60px;line-height:1.08;opacity:0">${x[5].replace(/(peur|minuit pile|peur\.)/, `<span style="color:${x[6]}">$1</span>`)}</div>`).join('')}
+  <div id="srcl" class="abs" style="left:70px;right:70px;top:1590px;text-align:center;font-family:Exo;font-size:20px;line-height:1.38;color:rgba(255,255,255,.45);opacity:0">${SRC}</div>
+  ${fan}
+  <div id="endq" class="abs h" style="left:0;top:330px;width:1080px;text-align:center;font-size:92px;line-height:1.04;opacity:0">Et toi, tu as tiré<br><span style="color:${HC.scare}">laquelle&nbsp;?</span></div>
+  <div id="endt" class="abs ui" style="left:0;top:1300px;width:1080px;text-align:center;font-size:46px;color:${SUN};opacity:0">Tague celui qui se reconnaît</div>
+  <div id="endc" class="abs" style="left:0;top:0;width:1080px;height:1920px;opacity:0">${closing(1400, 90)}</div>`, TOT);
+
+const base = window.render;
+window.render = (t) => {
+  base(t);
+  // Intro: the title leaves before the first card; the clock rolls at 1.5 s; the booster lands, shakes, tears.
+  const ti = $('ttl').style; ti.opacity = hkf(t, [[0, 0], [.35, 1], [T1 - .5, 1], [T1 - .1, 0]]);
+  ti.transform = `translateY(${hkf(t, [[0, 40], [.45, 0, 'out'], [T1 - .5, 0], [T1 - .1, -40, 'in']])}px)`;
+  const ck = $('clk').style; ck.opacity = hkf(t, [[.3, 0], [.7, 1], [T1 - .6, 1], [T1 - .2, 0]]);
+  for (const i of [0, 1, 3, 4]) {
+    const roll = hkf(t, [[1.45 + i * .04, 0], [1.85 + i * .04, -120, 'back']]);
+    $('dg' + i).style.top = roll + 'px';
+  }
+  ck.transform = `scale(${1 + .12 * Math.exp(-6 * Math.max(0, t - 1.85)) * (t > 1.85 ? 1 : 0)})`;
+  const land = hkf(t, [[.35, 1300], [1.0, 0, 'back']]);
+  const shake = t > 1.9 && t < 2.7 ? Math.sin((t - 1.9) * 38) * 4 * Math.sin(Math.PI * (t - 1.9) / .8) : 0;
+  const sink = hkf(t, [[2.85, 0], [3.5, 900, 'in']]);
+  const bz = $('bz').style;
+  bz.transform = `translateY(${land + sink}px) rotate(${shake + hwob(t, 1.0, 3, 2, 5)}deg) scale(${1 + hwob(t, 1.0, .04, 2.6, 6)}, ${1 - hwob(t, 1.0, .05, 2.6, 6)})`;
+  bz.opacity = hkf(t, [[3.1, 1], [3.5, 0]]);
+  $('bsh').style.left = hkf(t, [[1.0, -300], [1.8, 700, 'io']]) + 'px';
+  // The strip: pulled a little (anticipation), then torn off to the top right, spinning.
+  const bt = $('bt').style, tear = hp(t, 2.6, 3.4);
+  bt.transform = `translateY(${land}px) translate(${hkf(t, [[2.45, 0], [2.6, -14, 'out'], [3.4, 900, 'in']])}px, ${hkf(t, [[2.6, 0], [3.4, -180, 'in']])}px) rotate(${shake + hkf(t, [[2.45, 0], [2.6, -4], [3.4, 70, 'in']])}deg)`;
+  bt.opacity = 1 - HE.in(tear);
+  // Each card: rises out of the booster as its back, flips, lands, sheens, fills; then slides off.
+  TYPES.forEach((x, k) => {
+    const at = T1 + k * D, lt = t - at, on = lt > -.6 && lt < D - .5;
+    const cc = $('cc' + k).style;
+    if (!on) { cc.opacity = 0; $('ln' + k).style.opacity = 0; return; }
+    const rise = hkf(lt, [[-.55, 1100], [.25, -30, 'out'], [.5, 0, 'io']]);
+    const flip = hkf(lt, [[.35, 1], [.6, 0, 'in'], [.9, 1, 'out']]);
+    const front = lt > .6;
+    const leaveX = hkf(lt, [[D - 1.25, 0], [D - 1.1, 30, 'out'], [D - .6, -1300, 'in']]);
+    const leaveR = hkf(lt, [[D - 1.1, 0], [D - .6, -18, 'in']]);
+    const sq = hwob(lt, .9, .035, 2.4, 5);
+    cc.opacity = hkf(lt, [[-.55, 0], [-.35, 1]]);
+    cc.transform = `translate(${leaveX}px, ${rise}px) rotate(${leaveR + hwob(lt, .9, 2.5, 1.8, 4)}deg) scale(${Math.max(.001, flip) * (1 + sq)}, ${1 - sq})`;
+    $('cb' + k).style.opacity = front ? 0 : 1;
+    $('cf' + k).style.opacity = front ? 1 : 0;
+    $('sh' + k).style.left = hkf(lt, [[.9, -400], [1.9, 900, 'io']]) + 'px';
+    $('vs' + k).style.left = hkf(lt, [[1.1, -300], [2.0, 760, 'io']]) + 'px';
+    $('pw' + k).style.opacity = hkf(lt, [[1.0, 0], [1.3, 1]]);
+    $('pw' + k).style.transform = `translateY(${hkf(lt, [[1.0, 20], [1.35, 0, 'out']])}px)`;
+    for (let i = 0; i < GAGW[k]; i++) {
+      const u = hp(lt, 1.3 + i * .09, 1.3 + i * .09 + .3), w = $(`g${k}w${i}`).style;
+      w.opacity = HE.out(u); w.transform = `translateY(${18 * (1 - HE.out(u))}px)`;
+    }
+    x[4].forEach(([, v], i) => {
+      const u = HE.out(hp(lt, 2.6 + i * .35, 3.5 + i * .35));
+      $(`b${k}${i}`).style.width = (30 * v * u) + 'px';
+      $(`n${k}${i}`).textContent = Math.round(v * u);
+    });
+    // The type in plain words, under the card.
+    const ln = $('ln' + k).style;
+    ln.opacity = hkf(lt, [[.7, 0], [1.1, 1], [D - 1.35, 1], [D - 1.0, 0]]);
+    ln.transform = `translateY(${hkf(lt, [[.7, 36], [1.15, 0, 'out'], [D - 1.35, 0], [D - 1.0, -24, 'in']])}px)`;
+  });
+  const kk = $('kick'), kIdx = Math.max(0, Math.min(2, Math.floor((t - T1) / D)));
+  kk.textContent = `CARTE ${kIdx + 1}/3`;
+  kk.style.opacity = t < T1 - .2 || t > TE - .3 ? 0 : Math.min(hkf(t - T1 - kIdx * D, [[-.2, 0], [.3, 1]]), hkf(t - T1 - kIdx * D, [[D - 1.3, 1], [D - 1.0, 0]]));
+  $('srcl').style.opacity = hkf(t, [[T1 + .8, 0], [T1 + 1.3, 1], [TE - .5, 1], [TE - .1, 0]]);
+  // The end: the three cards come back fanned, one by one, then the question and the closing.
+  TYPES.forEach((x, k) => {
+    const lt = t - TE - k * .18, f = $('fn' + k).style;
+    f.opacity = hkf(lt, [[0, 0], [.15, 1]]);
+    f.transform = `translateY(${hkf(lt, [[0, 900], [.5, -20, 'out'], [.7, 0, 'io']])}px) rotate(${FAN[k][2] + hkf(lt, [[0, -14], [.6, 0, 'out']]) + hwob(lt, .6, 2, 2, 4)}deg)`;
+  });
+  $('endq').style.opacity = hkf(t, [[TE + .5, 0], [TE + .9, 1]]);
+  $('endq').style.transform = `translateY(${hkf(t, [[TE + .5, 30], [TE + .95, 0, 'out']])}px)`;
+  $('endt').style.opacity = hkf(t, [[TE + 1.2, 0], [TE + 1.6, 1]]);
+  $('endc').style.opacity = hkf(t, [[TE + 1.7, 0], [TE + 2.2, 1]]);
+  // The ghost outlines leave before the end text.
+  $('gh').style.opacity = hkf(t, [[TE - .6, 1], [TE - .1, 0]]);
+};
+window.render(0);
+// #fan: the three cards fanned alone, on a transparent ground (the hook's image: assets/types-cartes-halloween.png).
+if (location.hash === '#fan') {
+  const full = window.render;
+  document.body.style.background = 'transparent'; document.getElementById('stage').style.background = 'transparent';
+  window.render = () => { full(TE + 3); [...document.getElementById('stage').children].forEach((el) => { if (!/^fn/.test(el.id || '')) el.style.visibility = 'hidden'; }); };
+  window.render(0);
+}
+</script></body></html>

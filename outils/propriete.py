@@ -395,6 +395,10 @@ POSTS = {  # date: (IPs, photo credit or '')
  '2027-06-04': ('Y', ''),  # Plus cher ou moins cher ?: add the image credits when produced
  '2027-01-07': ('P', "Images des cartes : pokemontcg.io, TCGdex. Collaboration Pokémon × musée Van Gogh, 2023."),
  '2027-03-30': ('W', "Images des cartes : RetroTCG."),
+ '2027-10-26-2': ('PYMOL', "Images des cartes : YGOPRODeck (Crâne Invoqué, édition anglaise), Scryfall (Spectre hypnotiseur, édition française de 1994 ; Valgavoth, édition anglaise de Duskmourn), TCGdex (Méga-Dracaufeu Y-ex, édition française) ; photos des boosters : investcollect.com, blazingtail.fr, chocobonplan.com. Booster et cartes collectionneur imaginés par BoostZ."),
+ '2027-10-27-2': ('D', "Images des cartes : photos TCGplayer (éditions anglaises)."),
+ '2027-10-28': ('O', "Images des cartes : visuels officiels Bandai, marqués « SAMPLE » par Bandai, via TCGplayer et la liste officielle des cartes (éditions anglaises). TCGplayer est une marque de son propriétaire."),
+ '2027-10-29': ('M', "Images des cartes : Scryfall (éditions anglaises et Émérite de l’idéation en français). CGC, CertifiedLink, Cardmarket et Pawn Stars sont des marques de leurs propriétaires."),
 }
 def note(date):
     ips, credit = POSTS[date]

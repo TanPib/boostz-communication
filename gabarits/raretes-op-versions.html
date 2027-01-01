@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ raretés One Piece, parallèle, manga et SP</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// "Les raretés, expliquées", season 2, One Piece (thu. 28/10/2027, 10:00, slug raretes-op-versions): the parallel, the
+// manga and the SP, how to tell them apart. Copied from raretes-pokemon-japon.html (30/09/2027), the latest post of
+// the type: the same card side by side, a zoom cropped from the same scan on the marker.
+// Season 1 (raretes-one-piece.html, 12/01/2027) showed OP-01 with the three Shanks OP01-120; this one takes a recent
+// set, OP-17 The World's Strongest Warriors (English edition, TCGplayer group 24736, published 28/08/2026), and one
+// card in four versions, Kaido OP17-062. Not the OP-18 cards of the 01/01 and 02/01/2027 posts (Saint Gunko, Saint
+// Shamrock, the OP-18 top 15), nor the Manga Rares of the Oda spotlight of 08/10/2027 (Luffy EB02-061, Chopper
+// EB01-006, Zoro OP06-118, Hancock OP07-051, Nami OP01-016, Shanks OP01-120); no Kaido or Yamato card in another
+// post of the six weeks around 28/10 (grep of PLANNING.md and the captions, 01/01/2027).
+// Facts, read on 01/01/2027:
+// - Bandai's English card list of OP-17 (en.onepiece-cardgame.com/cardlist/?series=569117, saved as
+//   donnees/pages/rov-op-cardlist-op17.html): Kaido exists as OP17-062, OP17-062_p1, _p2 and _p3, all four
+//   « OP17-062 | SR | CHARACTER » with the same text; Yamato OP16-098_p2 is « OP16-098 | SP CARD | CHARACTER »,
+//   « Information Obtained: BOOSTER PACK -THE WORLD'S STRONGEST WARRIORS- [OP-17] »; the list's « Illustration
+//   Type » filter has a « Comic » value (the manga art). The regular Yamato OP16-098 is an SR of OP-16.
+// - The markers, read on the scans (bottom right): regular « OP17-062 SR »; parallel: a white star over « SR »;
+//   manga: a gold star over a gold « SR », the number and the name printed in gold, manga panels behind Kaido;
+//   super parallel: a white star over « SR » and its own full-bleed illustration; SP: a red « SP » before
+//   « OP16-098 SR », the old set's number kept.
+// - Names: TCGplayer's product names (tcgcsv, donnees/pages/rov-tcgcsv-68-24736-products.json): « Kaido (062) »,
+//   « (Alternate Art) », « (Super Alternate Art) », « (Manga) », « Yamato (OP16-098) (SP) »; « parallèle » and
+//   « super parallèle » are the French collectors' words (season 1 and the 01/01 post).
+// - Prices: TCGplayer market prices of the English cards (tcgcsv, OP-17 group 24736 and OP-16 group 24664, built
+//   2026-12-31T20:06 UTC, prices of 31/12/2026; donnees/pages/rov-tcgcsv-*.json), converted at the ECB rate of
+//   31/12/2026 with eurDu() (donnees/change/usd-eur.json). Kaido 0,37 $, parallel 4,68 $, super parallel 100,33 $,
+//   manga 817,30 $; Yamato OP16-098 0,72 $ (OP-16), SP 157,82 $ (OP-17). To check again the day before.
+// - No pull rate: none is published by Bandai for these versions, and the figures found online are unverified
+//   (TCGTalk's rarity guide says so); the one pull fact kept is official: the SP Yamato comes in OP-17 boosters.
+// Images: Bandai's official visuals, marked « SAMPLE » by Bandai, via TCGplayer (600 x 838): every image of these
+// cards found (TCGplayer, Bandai's card list) carries it, as on the OP-18 posts of 01/01 and 02/01/2027.
+window.PUB = '2027-10-28';
+const game = 'onepiece', C = GAMES[game][1], SUB = 'Les raretés, saison 2';
+const IW = 600, IH = 838, DAY = '2026-12-31';
+const K = { reg: 'rov-kaido-062-tcgp.jpg', par: 'rov-kaido-062-p1-tcgp.jpg', sup: 'rov-kaido-062-saa-tcgp.jpg', man: 'rov-kaido-062-manga-tcgp.jpg',
+  sp: 'rov-yamato-op16-098-sp-tcgp.jpg', old: 'rov-op16-098-off.png' };
+const fr = (s) => s.replace(/(\d) (?=\d{3})/g, '$1&nbsp;');
+const P = (v) => fr(eur(eurDu(v, DAY)));
+const ud = (v) => fr(usd(v));
+const TAUX = `taux BCE du 31/12/2026 (1&nbsp;$&nbsp;=&nbsp;${String(tauxDu(DAY)[1]).replace('.', ',')}&nbsp;€)`;
+const CRED = 'Visuels officiels Bandai («&nbsp;SAMPLE&nbsp;»), via TCGplayer. ©&nbsp;Eiichiro Oda / Shueisha, Toei&nbsp;Animation.';
+const pcard = (img, x, y, w, r = 0, z = 3) => card('assets/' + img, x, y, w, r, z, { h: Math.round(w * IH / IW) });
+// The number and rarity corner, bottom right of the card.
+const CORNER = [420, 772, 180, 60];
+const zoom = (img, [zx, zy, zw, zh], x, y, k, r = 2) => `<div class="abs" style="left:${x}px;top:${y}px;width:${zw * k}px;height:${zh * k}px;border:7px solid ${INK};border-radius:24px;box-shadow:12px 12px 0 ${SHADOW};overflow:hidden;z-index:5;transform:rotate(${r}deg);background:url(assets/${img}) ${-zx * k}px ${-zy * k}px / ${IW * k}px ${IH * k}px no-repeat"></div>`;
+const flag = (x, y, w, t, color = C) => `<div class="abs lab" style="left:${x}px;top:${y}px;width:${w}px;text-align:center;font-size:22px;letter-spacing:5px;color:${color}">${t}</div>`;
+const lbl = (x, w, y, t, size = 26) => `<div class="abs mut" style="left:${x}px;width:${w}px;top:${y}px;font-family:Exo;font-weight:600;font-size:${size}px;text-align:center;line-height:1.25">${t}</div>`;
+const priceL = (x, w, y, v, col = '#F5F2FB') => `<div class="abs h" style="left:${x}px;width:${w}px;top:${y}px;text-align:center;font-size:44px;color:${col}">${P(v)}</div>`;
+const SRC_PRIX = `Prix de marché TCGplayer des cartes anglaises le 31/12/2026 (relevé BoostZ du 01/01/2027), ${TAUX}.`;
+const VERS = [
+  [K.reg, 'Normale', 'OP17-062 SR', 0.37],
+  [K.par, 'Parallèle', 'Alternate Art', 4.68],
+  [K.sup, 'Super parallèle', 'Super Alternate Art', 100.33],
+  [K.man, 'Manga', 'Manga', 817.30],
+];
+// One version slide: [kicker, title, subtitle, the card, its marker line, what to look for, price, the regular one to compare]
+const version = (n, kick, title, sub, img, mark, look, v, cmp, srcExtra) => `${track(n, 1158, .03)}${head(kick, game, SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:96px;white-space:nowrap">${title}</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:30px;color:${VSOFT}">${sub}</div>
+    ${pcard(img, 70, 335, 390, -3, 3)}
+    ${flag(540, 345, 470, 'LE REPÈRE')}
+    ${zoom(img, CORNER, 555, 390, 2.45, 1)}
+    ${cmp ? `${flag(540, 565, 470, 'LA NORMALE', '#A8A2B8')}${zoom(cmp, CORNER, 555, 608, 2.45, -1)}` : ''}
+    <div class="abs ui" style="left:545px;width:465px;top:${cmp ? 785 : 580}px;font-size:29px;line-height:1.3">${mark}</div>
+    <div class="abs ui" style="left:70px;width:940px;top:905px;font-size:29px;line-height:1.3">${look}</div>
+    <div class="abs lab" style="left:70px;top:1035px;font-size:22px;letter-spacing:4px;color:${VSOFT}">SA COTE, ÉDITION ANGLAISE</div>
+    <div class="abs h" style="left:70px;top:1064px;font-size:54px;color:${C}">${P(v)}</div>
+    ${src(`${srcExtra} ${SRC_PRIX} ${CRED}`)}`;
+
+carousel([
+  ['1-couverture', `${ghosts([[70, 1030, 70, -6], [940, 1020, 70, 8]])}${track(0, 1190, .4)}${head('LES RARETÉS · ONE PIECE', game, 'Parallèle, manga, SP')}
+    ${pcard(K.reg, 60, 250, 250, -9, 3)}${pcard(K.par, 290, 225, 250, -3, 4)}${pcard(K.sup, 520, 225, 250, 3, 5)}${pcard(K.man, 750, 250, 250, 9, 6)}
+    <div class="abs h" style="left:0;top:660px;width:1080px;text-align:center;font-size:84px">Parallèle, manga, SP&nbsp;:<br><span style="color:${C}">comment les reconnaître&nbsp;?</span></div>
+    <div class="abs mut" style="left:0;top:890px;width:1080px;text-align:center;font-weight:600;font-size:34px;line-height:1.35">Quatre fois le même Kaido,<br>de ${P(0.37)} à ${P(817.30)}.</div>
+    <div class="abs" style="left:70px;top:1250px">${wordmark(46)}</div>
+    ${location.hash === '#tiktok' ? '' : '<div class="abs ui mut" style="right:70px;top:1258px;font-size:30px">Swipe →</div>'}`],
+  ['2-meme-numero', `${track(1, 1125, .03)}${head('LE PIÈGE', game, SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:84px">Un seul numéro,<br><span style="color:${C}">quatre cartes.</span></div>
+    ${VERS.map(([img, n, s, v], i) => `${pcard(img, 60 + i * 245, 400, 225, [-3, -1, 1, 3][i], 3 + i)}
+      ${lbl(45 + i * 245, 255, 735, `<span style="color:#F5F2FB">${n}</span>`, 27)}${priceL(45 + i * 245, 255, 775, v, i === 3 ? C : '#F5F2FB')}`).join('')}
+    <div class="abs ui" style="left:70px;width:940px;top:880px;font-size:31px;line-height:1.32">Dans la liste officielle de Bandai, les quatre sont <span style="color:${C}">OP17-062, SR</span>, avec le même texte. Pour savoir laquelle tu tiens, regarde le coin en bas à droite, et&nbsp;le&nbsp;dessin.</div>
+    ${src(`Kaido OP17-062, OP-17 The World’s Strongest Warriors&nbsp;: liste officielle des cartes, en.onepiece&#8209;cardgame.com, lue le 01/01/2027. Noms des versions&nbsp;: TCGplayer. ${SRC_PRIX} ${CRED}`)}`],
+  ['3-parallele', version(2, 'RARETÉ 1 / 3', 'La parallèle', 'Alternate Art, sur TCGplayer', K.par,
+    'Une <span style="color:' + C + '">étoile blanche</span> au-dessus de la rareté.',
+    'Même carte, même texte, une autre illustration. La «&nbsp;super parallèle&nbsp;» garde la même étoile, avec encore un autre&nbsp;dessin.',
+    4.68, K.reg, 'Kaido OP17-062, normale et parallèle, lus sur les visuels.')],
+  ['4-manga', version(3, 'RARETÉ 2 / 3', 'La manga', 'Manga, sur TCGplayer · «&nbsp;Comic&nbsp;» chez Bandai', K.man,
+    'Une <span style="color:' + C + '">étoile dorée</span>, la rareté, le numéro et le nom <span style="color:' + C + '">en doré</span>.',
+    'Derrière le personnage, des cases du manga. La plus chère des quatre Kaido, de loin.',
+    817.30, K.reg, 'Kaido OP17-062, normale et manga, lus sur les visuels&nbsp;; type d’illustration «&nbsp;Comic&nbsp;» dans la liste officielle.')],
+  ['5-sp', `${track(4, 1158, .03)}${head('RARETÉ 3 / 3', game, SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:96px;white-space:nowrap">La SP</div>
+    <div class="abs ui" style="left:72px;top:262px;font-size:30px;color:${VSOFT}">«&nbsp;SP CARD&nbsp;» chez Bandai</div>
+    ${pcard(K.sp, 70, 335, 390, -3, 4)}
+    ${flag(540, 345, 470, 'LE REPÈRE')}
+    ${zoom(K.sp, [380, 772, 220, 60], 555, 390, 2.0, 1)}
+    <div class="abs ui" style="left:545px;width:465px;top:540px;font-size:29px;line-height:1.3">Un <span style="color:${C}">SP rouge</span> devant le numéro. Et ce numéro vient d’un <span style="color:${C}">ancien set</span>&nbsp;: OP16-098.</div>
+    ${pcard(K.old, 560, 700, 130, 4, 3)}
+    <div class="abs mut" style="left:720px;width:290px;top:735px;font-family:Exo;font-weight:600;font-size:25px;line-height:1.3">La Yamato d’origine, SR d’OP-16, à <span style="color:#F5F2FB">${P(0.72)}</span></div>
+    <div class="abs ui" style="left:70px;width:940px;top:905px;font-size:29px;line-height:1.3">Une carte d’un ancien set, redessinée et glissée dans les boosters d’un nouveau&nbsp;: ici, la Yamato d’OP-16 dans OP-17.</div>
+    <div class="abs lab" style="left:70px;top:1035px;font-size:22px;letter-spacing:4px;color:${VSOFT}">SA COTE, ÉDITION ANGLAISE</div>
+    <div class="abs h" style="left:70px;top:1064px;font-size:54px;color:${C}">${P(157.82)}</div>
+    ${src(`Yamato OP16-098&nbsp;: «&nbsp;SP CARD&nbsp;», obtenue dans le booster OP-17 (liste officielle Bandai, lue le 01/01/2027). ${SRC_PRIX} ${CRED}`)}`],
+  ['6-a-retenir', `${head('À ENREGISTRER', game, SUB)}
+    <div class="abs h" style="left:70px;top:150px;font-size:84px">Le coin<br><span style="color:${C}">qui dit tout.</span></div>
+    ${st(70, 380, 940, 700, `<div style="padding:30px 44px">${[
+      ['Normale', 'le numéro et la rareté, rien d’autre'],
+      ['Parallèle', 'une étoile blanche au-dessus de la&nbsp;rareté'],
+      ['Super parallèle', 'la même étoile, une illustration à&nbsp;part'],
+      ['Manga', 'étoile, rareté, numéro et nom en doré, des cases du manga'],
+      ['SP', 'SP en rouge, devant le numéro d’un ancien set'],
+    ].map(([a, b], i) => `<div style="display:flex;align-items:center;min-height:124px;border-top:${i ? '2px solid rgba(255,255,255,.1)' : 'none'}"><span class="h" style="width:330px;font-size:42px;line-height:1.05;color:${i ? C : '#F5F2FB'}">${a}</span><span class="ui" style="flex:1;font-size:27px;line-height:1.3;color:#F5F2FB">${b}</span></div>`).join('')}</div>`)}
+    ${src('Repères lus sur les visuels officiels de Kaido OP17-062 (quatre versions) et de Yamato OP16-098 (normale et SP)&nbsp;; versions et raretés&nbsp;: liste officielle Bandai (en.onepiece&#8209;cardgame.com), lue le 01/01/2027.')}`],
+  ['7-boostz', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8], [110, 1120, 70, 4], [920, 1100, 80, -6]])}${head('SUR BOOSTZ', game, SUB)}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:92px">Tu as tiré<br><span style="color:${C}">une parallèle&nbsp;?</span></div>
+    ${back(game, 330, 470, 180, -8, 2)}${back(game, 560, 470, 180, 7, 2)}
+    ${closing(800)}`],
+]);
+</script></body></html>

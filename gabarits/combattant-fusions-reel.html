@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ choisis ta fusion</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Choisis ton combattant", Dragon Ball Super Card Game Masters (wed. 27/10/2027, 18:00, slug combattant-fusions):
+// Gogeta or Vegetto? Copied from combattant-heros-mechants-reel.html (17/10/2027, the duel layout: two cards, P1
+// and P2, a VS disc) with one fighter per beat, then both, then the question. Masters only (the game the app
+// catalogues), never Fusion World.
+// The cards: the app's catalogue (CatalogCard dragonball, French names, 01/01/2027), both from Z10 Booster
+// -HISTORY OF Z- (BT27); scans: TCGplayer product images of the English cards (Image workflow, 01/01/2027).
+// - Gogeta SS, Arrivée intrépide, BT27-007, Super Rare (Z-Battle, power 20000, Era « Janemba Saga », read on the
+//   scan: the saga of the film Fusions).
+// - Vegetto SSB, la Force de Résister au Désespoir, BT27-138, Secret Rare (power 40000, Era « Future Trunks
+//   Saga », read on the scan: the saga of Zamasu in Dragon Ball Super).
+// Why these two: of the 47 product images of Gogeta and Vegetto Masters cards looked at one by one on 01/01/2027
+// (every Secret, God and Concept Rare, the SPR and the leaders with a price in the app), all but a handful carry
+// Bandai's « SAMPLE » mark (often only its outline, faint, across the art); BT27-138 is the only clean Vegetto, and
+// BT27-007, BT5-038 SPR and P-286 the only clean Gogeta. BT27-007 keeps the pair in one set.
+// Facts, from Dragon Ball Wiki (dragonball.fandom.com, English and French, donnees/pages/fus-wiki-*.json, read on
+// 01/01/2027):
+// - Gogeta: « the Metamoran fusion of Goku and Vegeta when they perform the Fusion Dance properly »; « first
+//   debuted in Fusion Reborn » (French title « Dragon Ball Z : Fusions », French wiki; released in Japan on
+//   04/03/1995, Toei Animation's film page via search); « returned in Dragon Ball GT as a Super Saiyan 4 »; « his
+//   canonical debut in Broly ». The Fusion Dance is « a technique invented by the Metamorans ».
+// - Vegetto: « the resulting fusion between Goku and Vegeta by the use of the Potara earrings »; the Potara are
+//   « earrings worn by Supreme Kais » (Kaïoshin in French); French wiki: « Première apparition Manga : Dragon Ball
+//   chapitre 503 », anime DBZ episode 268, « Son nom est la contraction des noms Vegeta et Kakarotto », first
+//   against Super Buu (Boo in French); « His debut in Dragon Ball Super … to fight … Fused Zamasu ».
+// No price. Not in another post from 15/09 to 08/12/2027 (grep of PLANNING.md and the captions, 01/01/2027); the
+// Saiyans Reel of 08/11 will take other cards.
+// Music: Mixkit n° 766 (« J’adore »), from 45 s (see MUSIQUES.md).
+window.PUB = '2027-10-27';
+const C = GAMES.dragonball[1], C2 = '#3AA9FF';
+const RATIO = 1000 / 716;
+// [image, name, technique, line 1, line 2, the card, colour]
+const FIGHTERS = [
+  ['fus-db-bt27-007-tcgp.jpg', 'Gogeta', 'LA DANSE DE LA FUSION', 'Son Goku et Vegeta font la danse de la fusion, une technique des Métamors.',
+    'Né au cinéma en 1995, dans le film <i>Fusions</i>. Revu dans GT, puis dans <i>Dragon Ball Super&nbsp;: Broly</i>.', 'Gogeta SS, Arrivée intrépide<br>BT27-007, Super Rare', C],
+  ['fus-db-bt27-138-tcgp.jpg', 'Vegetto', 'LES BOUCLES POTARA', 'Une boucle d’oreille Potara chacun, l’objet des Kaïoshin&nbsp;: la fusion est faite.',
+    'Né au chapitre 503 du manga, face à Boo. Revenu dans <i>Dragon Ball Super</i>, contre Zamasu.', 'Vegetto SSB, la Force de Résister au Désespoir<br>BT27-138, Secret Rare', C2],
+];
+const S0 = 1.4, D = 5.2, BOTH = S0 + 2 * D, ASK = BOTH + 3.6, OUT = ASK + 3.4;
+const CW = 420, CH = Math.round(CW * RATIO), CY = 430, XS = [70, 590];
+const pcard = (img, x, y, w, r, z, attrs) => card(`assets/${img}`, x, y, w, r, z, { h: Math.round(w * RATIO), attrs });
+// The two cards stay on screen from the start to the question; the one not picked dims (custom render below).
+const cards = FIGHTERS.map(([img], i) => `<div id="fc${i}" class="abs" style="left:0;top:0;width:1080px;height:1920px">${pcard(img, XS[i], CY, CW, i ? 3 : -3, 3, A(.45 + i * .15, ASK - .1, i ? 3 : -3))}</div>`).join('');
+const cursor = FIGHTERS.map((f, k) => `<div class="abs" style="left:${XS[k] - 18}px;top:${CY - 18}px;width:${CW + 36}px;height:${CH + 36}px;border:10px solid ${f[6]};border-radius:30px;transform:rotate(${k ? 3 : -3}deg);z-index:2" ${A(S0 + k * D, S0 + (k + 1) * D - .05, k ? 3 : -3, 'fade')}>
+  <div class="ui" style="position:absolute;left:-20px;top:-38px;background:${VIOLET};color:#fff;border:5px solid ${INK};border-radius:16px;padding:2px 16px;font-size:30px;box-shadow:6px 6px 0 ${SHADOW}">P${k + 1}</div></div>`).join('');
+const vs = disc(470, CY + 230, 140, VIOLET, `<div class="h" style="font-size:58px;color:#fff;line-height:1">VS</div>`, -6, A(BOTH, ASK - .1, -6));
+// The beat of each fighter: its name, how the fusion is done, where it was born, its card.
+const beat = ([, name, tech, l1, l2, cardl, c], k) => {
+  const s = S0 + k * D, o = s + D - .4;
+  return `<div class="abs lab" style="left:70px;top:${CY + CH + 50}px;font-size:25px;letter-spacing:5px;color:${c}" ${A(s + .1, o, 0, 'rise')}>P${k + 1} · ${tech}</div>
+  <div class="abs h" style="left:70px;top:${CY + CH + 92}px;font-size:96px;line-height:1" ${A(s + .2, o, 0, 'rise')}>${name}</div>
+  <div class="abs ui" style="left:70px;width:940px;top:${CY + CH + 206}px;font-size:34px;line-height:1.28" ${A(s + .45, o, 0, 'rise')}>${l1}</div>
+  <div class="abs ui" style="left:70px;width:940px;top:${CY + CH + 310}px;font-size:29px;line-height:1.32;font-weight:600;color:rgba(245,242,251,.8)" ${A(s + .75, o, 0, 'rise')}>${l2}</div>
+  <div class="abs ui" style="left:70px;width:940px;top:${CY + CH + 414}px;font-size:24px;line-height:1.3;color:${c}" ${A(s + 1.0, o, 0, 'rise')}>${cardl}</div>`;
+};
+const both = `<div class="abs lab" style="left:0;width:1080px;top:${CY + CH + 60}px;text-align:center;font-size:25px;letter-spacing:5px;color:${VSOFT}" ${A(BOTH + .2, ASK - .1, 0, 'rise')}>LE MÊME SET MASTERS&nbsp;: Z10 HISTORY OF Z</div>
+  <div class="abs h" style="left:60px;right:60px;top:${CY + CH + 110}px;text-align:center;font-size:66px;line-height:1.08" ${A(BOTH + .4, ASK - .1, 0, 'rise')}>Danse de la fusion<br><span style="color:${C2}">ou boucles Potara&nbsp;?</span></div>`;
+
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, OUT - .3, 0, 'fade')}>${ghosts([[300, 1545, 50, -8], [760, 1535, 50, 7]])}</div>
+  ${reelPath('M-20 1850 C160 1800 300 1895 520 1855 S860 1790 1100 1830')}
+  ${head('CHOISIS TA FUSION', 'dragonball', 'Gogeta ou Vegetto')}
+  <div class="abs h" style="left:70px;top:190px;width:940px;font-size:84px" ${A(.2, OUT, 0, 'rise')}>Ta fusion,<br><span style="color:${C}">c’est laquelle&nbsp;?</span></div>
+  ${cards}${cursor}${vs}
+  ${FIGHTERS.map(beat).join('')}${both}
+  ${st(120, 1130, 840, 200, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:80px;color:${DARK}">Tu prends laquelle&nbsp;?</div>`, { fill: C, r: -2, z: 6, attrs: A(ASK, OUT, -2) })}
+  <div class="abs mut" style="left:0;top:1370px;width:1080px;text-align:center;font-weight:600;font-size:40px" ${A(ASK + .5, OUT, 0, 'rise')}>Gogeta ou Vegetto, en commentaire</div>
+  <div class="abs" style="left:70px;right:70px;top:1700px;text-align:center;font-family:Exo;font-size:21px;line-height:1.35;color:rgba(255,255,255,.45)" ${A(.6, OUT, 0, 'fade')}>Cartes Dragon Ball Super Card Game Masters, éditions anglaises&nbsp;: BT27-007 et BT27-138 (Z10 History of Z). Sources&nbsp;: Dragon Ball Wiki, catalogue BoostZ. Scans&nbsp;: TCGplayer. Dragon Ball Super Card Game&nbsp;: ©&nbsp;Bird Studio / Shueisha, Toei Animation.</div>
+  <div class="abs h" style="left:0;top:500px;width:1080px;text-align:center;font-size:88px" ${A(OUT + .2, null, 0, 'rise')}>Range tes fusions<br><span style="color:${C}">dans ta collection.</span></div>
+  <div ${A(OUT + .7, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(820, 110)}</div>`, OUT + 3.6);
+
+// The fighter not picked dims and sinks a little; both come back for the VS.
+const base = window.render;
+window.render = (t) => {
+  base(t);
+  FIGHTERS.forEach((_, i) => {
+    const el = document.getElementById('fc' + i);
+    const other = (t >= S0 && t < S0 + D && i === 1) || (t >= S0 + D && t < BOTH && i === 0);
+    const d = other ? out3(clamp((t - (i ? S0 : S0 + D)) / .35)) : 0;
+    el.style.opacity = 1 - .55 * d;
+    el.style.transform = `translateY(${18 * d}px) scale(${1 - .04 * d})`;
+    el.style.transformOrigin = `${XS[i] + CW / 2}px ${CY + CH / 2}px`;
+    el.style.filter = d > 0 ? `saturate(${1 - .6 * d})` : '';
+  });
+};
+window.render(0);
+</script></body></html>

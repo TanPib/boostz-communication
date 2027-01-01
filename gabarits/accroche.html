@@ -1378,6 +1378,22 @@ const HOOKS = {
   'histoire-yeux-rouges': `${kick('YU-GI-OH! · L’HISTOIRE D’UNE CARTE', GAMES.yugioh[1])}${big(330, 'Le dragon<br><span style="color:' + GAMES.yugioh[1] + '">de Joey.</span>', 112)}
     ${card('assets/yr-v3-jp.jpg', 70, 720, 330, -9, 3, { h: 481 })}${card('assets/yr-up02-en.png', 680, 720, 330, 9, 3, { h: 481 })}${card('assets/yr-ldd-fr.png', 315, 640, 450, -1, 4, { h: 656, attrs: 'data-pop="1.06"' })}
     ${price(190, 1360, 700, '1999 → 2026', GAMES.yugioh[1], -3, 80)}`,
+  // Les types de collectionneurs, Halloween (26/10/2027, 18:00, collectionneurs-halloween-reel.html): the three
+  // collector cards drawn by the Reel's page (#fan, assets/types-cartes-halloween.png), its title and its two icons
+  // at the Reel's own places (pumpkin 800/150, ghost 170/165), clear of the ghost outlines.
+  'collectionneurs-halloween': `${deco([['citrouille', 800, 150, 110, 8], ['fantome', 170, 165, 96, -8]])}${kick('LES TYPES DE COLLECTIONNEURS · HALLOWEEN')}${big(360, 'Le booster de minuit&nbsp;:<br><span style="color:#F58A4E">tu es quelle carte&nbsp;?</span>', 86)}
+    <img class="abs pop" src="assets/types-cartes-halloween.png" style="left:0;top:660px;width:1080px">${mark}`,
+  // Choisis ton combattant, les fusions (Dragon Ball Masters, 27/10/2027, 18:00, combattant-fusions-reel.html): the
+  // Reel's two cards face to face (TCGplayer scans of BT27-007 and BT27-138, the only clean ones), the VS and the question.
+  'combattant-fusions': `${kick('CHOISIS TA FUSION · DRAGON BALL', GAMES.dragonball[1])}${big(350, 'Gogeta<br><span style="color:#3AA9FF">ou Vegetto&nbsp;?</span>', 120)}
+    ${card('assets/fus-db-bt27-007-tcgp.jpg', 90, 700, 420, -5, 3, { h: 586, attrs: 'data-pop="1.06"' })}${card('assets/fus-db-bt27-138-tcgp.jpg', 570, 700, 420, 5, 3, { h: 586, attrs: 'data-pop="1.06"' })}
+    ${disc(470, 920, 140, VIOLET, '<div class="h" style="font-size:58px;color:#fff;line-height:1">VS</div>', -6, 'data-pop="1.12"')}
+    ${price(140, 1330, 800, 'Fusion ou Potara&nbsp;?', GAMES.dragonball[1], -2, 66)}${mark}`,
+  // L'histoire d'une carte, Ancestral Recall (29/10/2027, 10:00, histoire-ancestral-recall-reel.html): the Alpha card in
+  // front (Scryfall), the 1993 Unlimited and the 2026 French « Rappel ancestral » behind, and the Reel's opening line.
+  'histoire-ancestral-recall': `${kick('MAGIC · L’HISTOIRE D’UNE CARTE', GAMES.magic[1])}${big(330, 'Un mana.<br><span style="color:#5AA8E8">Trois cartes.</span>', 112)}
+    ${card('assets/arc-2ed.png', 70, 720, 330, -9, 3, { h: 461 })}${card('assets/arc-sos-fr.png', 680, 720, 330, 9, 3, { h: 461 })}${card('assets/arc-lea.png', 315, 640, 450, -1, 4, { h: 628, attrs: 'data-pop="1.06"' })}
+    ${price(190, 1340, 700, '1993 → 2026', GAMES.magic[1], -3, 80)}`,
 };
 
 const key = location.hash.slice(1);
