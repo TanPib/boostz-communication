@@ -73,13 +73,16 @@ SLIDES.push(['1-couverture', `${head('LE MUR DES PRIX', GAME, SET)}
   <div class="src" style="bottom:22px">Cartes des boosters OP-18 La Domination de Dieu (The Dominance of God en anglais, sortie le 20/11/2026). ${SRC}</div>`]);
 
 // 2 - The #1, worth more than a dozen booster boxes.
-const [f1, n1, num1, v1, m1, l1] = WALL[0], BOXES = Math.round(E(m1) / eurDu(BOX_USD, BOX_DAY));
+// The ratio is said as it is: 13.58 on 01/01 reads « près de 14 », never a
+// flat « 14 displays » that the #1 could not actually buy (control, 01/01/2027).
+const [f1, n1, num1, v1, m1, l1] = WALL[0], RB = E(m1) / eurDu(BOX_USD, BOX_DAY), BOXES = Math.round(RB);
+const BOXQ = RB < BOXES - 0.05 ? 'près de' : RB > BOXES + 0.05 ? 'plus de' : '';
 SLIDES.push(['2-numero-1', `${track(1, 1010, .2)}${head('LE NUMÉRO 1', GAME, SET)}
   ${card(img(f1), 70, 180, 450, -3)}
   ${disc(600, 190, 180, GC, `<div class="h" style="font-size:96px;color:${DARK}">#1</div>`, 6)}
   <div class="abs" style="left:600px;top:410px;width:420px"><div class="h" style="font-size:60px">${n1}</div>
     <div class="mut" style="font-weight:600;font-size:28px;margin-top:10px;line-height:1.3">${num1} · ${v1}</div>
-    <div class="h" style="font-size:40px;margin-top:34px;line-height:1.15">Elle vaut<br><span style="color:${GC}">${BOXES} displays.</span></div></div>
+    <div class="h" style="font-size:40px;margin-top:34px;line-height:1.15">Elle vaut${BOXQ ? '&nbsp;' + BOXQ : ''}<br><span style="color:${GC}">${BOXES} displays.</span></div></div>
   ${st(70, 880, 940, 270, `<div style="display:flex;height:100%;align-items:center;justify-content:space-around;padding:0 24px">
     ${[['PRIX DU MARCHÉ', E(m1), usd(m1), GC, 70], ['ANNONCE LA MOINS CHÈRE', E(l1), usd(l1), INK, 52], ['LE DISPLAY', eurDu(BOX_USD, BOX_DAY), usd(BOX_USD), INK, 52]].map(([k, v, s, c, z]) => `<div style="text-align:center"><div class="lab mut" style="font-size:18px;letter-spacing:2px">${k}</div><div class="h" style="font-size:${z}px;margin-top:10px;color:${c};white-space:nowrap">${short(v)}</div><div class="mut" style="font-weight:600;font-size:21px;margin-top:8px">${s}</div></div>`).join('')}</div>`, { r: -1, z: 3 })}
   <div class="src">${SRC} Display de 24 boosters&nbsp;: prix TCGplayer du ${BOX_DAY.slice(8, 10)}/12/2026 (relevé BoostZ des scellés du ${BOX_REC}), ${BOX_DAY === DAY ? 'même taux' : `au taux BCE du ${tauxDu(BOX_DAY)[0].slice(8, 10)}/12`}.</div>`]);
