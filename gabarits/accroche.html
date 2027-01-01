@@ -544,6 +544,14 @@ const HOOKS = {
     <div class="abs ui pop" style="left:592px;top:830px;width:430px;font-size:40px;line-height:1.25">Prise dans la machine qui ferme les boosters…</div>
     <div class="abs ui pop" style="left:592px;top:1010px;width:430px;font-size:44px;line-height:1.2;color:${GAMES.pokemon[1]}">…et coupée&nbsp;!</div>
     <div class="abs" style="left:70px;right:70px;top:1470px;text-align:center"><div class="h" style="font-size:52px">Pincée en partie, ou pincée et coupée&nbsp;:</div><div class="h" style="font-size:52px;color:${GAMES.pokemon[1]};margin-top:6px">2 cartes certifiées par CGC.</div></div>`,
+  // Erreurs d'impression, les mauvais dos de Magic (24/10/2027, erreurs-dos-decale-reel.html): the Reel's opening,
+  // CGC's photo of the Symbiotic Beast with a Harry Potter back (Onslaught 287/350, CGC 6), the logo ringed, stamped.
+  'erreursdosmagic': `${kick('ERREUR D’IMPRESSION · MAGIC', GAMES.magic[1])}${big(350, 'Les mauvais<br><span style="color:' + GAMES.magic[1] + '">dos&nbsp;!</span>', 88)}
+    <div class="abs" data-pop="1.06" style="left:90px;top:600px;width:440px;height:744px;overflow:hidden;border:7px solid ${INK};border-radius:22px;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box"><img src="assets/edd-cgc-symbiotic-verso.jpg" style="width:100%;height:100%;display:block"></div>
+    ${errRing(317, 979, 176, 104, 0)}${errStamp(570, 640, 400, 126, -6, 80)}
+    <div class="abs ui pop" style="left:592px;top:830px;width:430px;font-size:40px;line-height:1.25">Une carte Magic…</div>
+    <div class="abs ui pop" style="left:592px;top:920px;width:430px;font-size:44px;line-height:1.2;color:${GAMES.magic[1]}">…avec le dos de Harry Potter&nbsp;!</div>
+    <div class="abs" style="left:70px;right:70px;top:1470px;text-align:center"><div class="h" style="font-size:52px">Le dos d’un autre jeu, ou à l’envers&nbsp;:</div><div class="h" style="font-size:52px;color:${GAMES.magic[1]};margin-top:6px">3 cartes certifiées par CGC.</div></div>`,
   'erreurstampons': `${kick('ERREUR D’IMPRESSION · POKÉMON', GAMES.pokemon[1])}${big(350, 'Les tampons<br><span style="color:' + GAMES.pokemon[1] + '">ratés&nbsp;!</span>', 88)}
     <div class="abs" data-pop="1.06" style="left:90px;top:600px;width:440px;height:726px;overflow:hidden;border:7px solid ${INK};border-radius:22px;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box"><img src="assets/etp-cgc-ghost-v1.jpg" style="width:100%;height:100%;display:block"></div>
     ${errRing(185, 1061, 66, 36, 0)}${errStamp(570, 640, 400, 126, -6, 80)}

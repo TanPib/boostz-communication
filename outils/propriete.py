@@ -65,6 +65,7 @@ POSTS = {  # date: (IPs, photo credit or '')
  '2027-10-21-2': ('P', "Photos des cartes en boîtier : Goldin (via Polkastarter et Wargamer), Card Ladder (via Sports Illustrated), CGC Cards, et l’archive Omeka de l’iSchool de l’Université de Toronto. PSA, CGC, Goldin, Card Ladder et Polkastarter sont des marques de leurs propriétaires."),
  '2027-10-22-2': (ALL, "Photos des produits : Ultimate Guard (ultimateguard.com, JB Hi-Fi) et Gamegenic (Star City Games), exemples, sans partenariat. Ultimate Guard, Gamegenic, JB Hi-Fi, Noble Knight Games et Star City Games sont des marques de leurs propriétaires."),
  '2027-10-23-2': ('P', 'Image de la carte : pokemontcg.io (édition anglaise).'),
+ '2027-10-24': ('M', "Photos des cartes en boîtier : CGC Cards (guide des erreurs). Wyvern : © U.S. Games Systems. Harry Potter : © Warner Bros. Entertainment / J.K. Rowling. CGC et Magic Untapped sont des marques de leurs propriétaires."),
  '2027-10-08': ('O', "Images des cartes : visuels officiels Bandai (copies TCGplayer, marqués SAMPLE par Bandai). Prix : TCGplayer. Guinness World Records, TCGplayer et ComicBook.com sont des marques de leurs propriétaires."),
  '2027-10-10-2': ('P', 'Photos des produits : TCGplayer (éditions anglaises). TCGplayer est une marque de son propriétaire.'),
  '2027-10-11': ('W', 'Images des cartes et des boîtes : warcraft.wiki.gg (éditions anglaises). Prix : TCGplayer, une marque de son propriétaire.'),

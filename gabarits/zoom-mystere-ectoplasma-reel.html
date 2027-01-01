@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ zoom mystère épisode 31</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+window.PUB = '2027-10-23';
+// "Zoom mystère" episode 31 (type 30), Pokémon, sat. 23/10/2027 18:00 (slug zoom-mystere-ectoplasma), copied from
+// zoom-mystere-exodia-reel.html (episode 30, 14/10): the dip to black on every move before the Noob step, the Noob
+// label arriving with the zoom-out, the source line at the reveal, the ghosts faded before the end text, the number
+// sticker in place of a cote.
+// The card: Ectoplasma VMAX (Gengar VMAX), Épée et Bouclier – Poing de Fusion (Fusion Strike, out on 12/11/2021 in
+// French and English), 271/264, « Magnifique rare » in the app's catalogue (CatalogCard swsh8-271), art by sowsow
+// (« illus. sowsow » and « 271/264 » printed on the scan; Poképédia's card page, search of 01/01/2027).
+// Scan: pokemontcg.io, swsh8/271_hires.png, 734 x 1024, the English card (TCGdex's French scan, the app's image, is
+// 600 x 825, too soft for the Légende step), Image workflow on 01/01/2027; the reveal gives the French name.
+// A 560 px frame (inner 544 px): the Légende step is 544 * 4 / 734 = 2.96x the scan, as on the Lugia V episode.
+// No cote: the app's CardPrice has no row for this card and its CatalogCard price dates from 08/09/2026 (839,21 EUR,
+// read on 01/01/2027), too old to print; a dated price of a card ten months ahead would need a refresh anyway. The end
+// sticker gives its number.
+// Not in another post within six weeks: PLANNING.md and the caption drafts (grep of 01/01/2027) show Ectoplasma VMAX
+// 271/264 only on 16/12/2027 (its history carousel, eight weeks later); the 21/08 holo-bleed Reel shows the Fossil
+// Ectoplasma 5/62, another card. The last Pokémon zoom: Lugia V 186/195 (15/09).
+// Music: Mixkit n° 27 (« J'adore »), from 0 s (the n° 741 is on the 21/10 ad Reel).
+// Steps (fractions of the scan): the berry bush on the lower left (Légende), the haunted houses under the moon, top
+// left (Expert), the open mouth and the pink tongue under the eyes (Intermédiaire), the face and the mouth
+// (Débutant, shifted right so the pink « Gigantamax » label stays out), the whole card (Noob). Before Noob every
+// frame stays inside y .09-.64: no step shows the name and the
+// HP (y < .085), the attacks (y > .645), the artist or the number (y > .9).
+const CARD = ['assets/zmo-ectoplasma-vmax-271-ptcgio.png', 0, 0, 'pokemon', 'Ectoplasma VMAX', 'Poing de Fusion (2021) · Magnifique rare'];
+const GC = GAMES[CARD[3]][1], COTE = '271/264';
+// Each step: level, zoom, the point of the scan at the centre of the frame.
+// Start on a corner nobody looks at (asked on 08/10/2026: not the centre of
+// the card, which gives it away), then move towards the subject.
+const STEPS = [['LÉGENDE', 4.0, '#F5C93B', .2, .5], ['EXPERT', 3.4, '#C4B5FD', .28, .31], ['INTERMÉDIAIRE', 2.6, '#35C6BC', .5, .42], ['DÉBUTANT', 1.85, '#3AA9FF', .68, .37], ['NOOB', 1, '#F0899A', .5, .5]];
+// The moves (by the index of the step they lead to) that cut through a dip instead of panning: all three before
+// Débutant, so nothing between two steps shows more than the next step (the Elsa leak of 30/12/2026).
+const DIP = [1, 2, 3];
+// The Noob label (and its dot) come in with the zoom-out that leads to it, not after it.
+const S0 = 1.4, HOLD = 2.8, MOVE = .6, STEP = HOLD + MOVE, REV = S0 + STEPS.length * STEP - MOVE, END = REV + 2.6;
+// The frame has the crop's own ratio (1174 x 1760): no squeeze.
+const W = 560, IW = W - 16, IH = Math.round(IW * 1024 / 734), H = IH + 16, X = (1080 - W) / 2, Y = 470, [img, fx, fy, game, name, sub] = CARD;
+// The source line names what identifies the card (set, number, artist, price):
+// it only appears with the reveal and stays to the end (control, 16/12).
+const ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+// The drifting ghost outlines fade out before the end text, as on Tortank and Ahsoka (control, 17/12).
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[70, 760, 80, -8], [940, 980, 70, 7]])}</div>
+  <div class="abs lab" style="left:0;top:140px;width:1080px;text-align:center;font-size:28px;color:${VSOFT}" ${A(0, END, 0, 'fade')}>ZOOM MYSTÈRE · 5 ÉTAPES</div>
+  <div class="abs h" style="left:0;top:190px;width:1080px;text-align:center;font-size:100px" ${A(0, END, 0, 'rise')}>Tu la trouves<br><span style="color:${GC}">à quelle étape&nbsp;?</span></div>
+  <div class="abs" style="left:${X}px;top:${Y}px;width:${W}px;height:${H}px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};background:#000;z-index:3" ${A(.2, END, 0, 'fade')}>
+    <img id="im" src="${img}" style="position:absolute;left:0;top:0;width:${IW}px;height:${IH}px"></div>
+  ${STEPS.map(([lvl, , c], k) => { const s = S0 + k * STEP - (k === STEPS.length - 1 ? MOVE : 0); return st(250, Y - 50, 580, 100, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:46px;color:${DARK}">Étape ${k + 1} · ${lvl}</div>`, { fill: c, r: k % 2 ? 2 : -2, z: 6, attrs: A(s, S0 + k * STEP + HOLD, k % 2 ? 2 : -2) }); }).join('')}
+  <div class="abs" style="left:0;top:${Y + H + 50}px;width:1080px;display:flex;justify-content:center;gap:22px;z-index:4" ${A(.3, REV, 0, 'fade')}>${STEPS.map(([, , c], k) => `<div id="d${k}" style="width:150px;height:22px;border-radius:11px;background:rgba(196,181,253,.15)"></div>`).join('')}</div>
+  ${st(140, Y + H - 130, 800, 190, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:${DARK}"><div class="h" style="font-size:64px;white-space:nowrap">${name}</div><div class="ui" style="font-size:25px;white-space:nowrap">${sub}</div></div>`, { fill: GC, r: -2, z: 6, attrs: A(REV + .1, END, -2) })}
+  ${st(280, Y + H + 110, 520, 150, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%"><div class="lab mut" style="font-size:20px;letter-spacing:3px">SON NUMÉRO</div><div class="h" style="font-size:64px;margin-top:2px">${COTE}</div></div>`, { r: 2, z: 6, attrs: A(REV + .7, END, 2) })}
+  <div class="abs src" style="left:56px;right:56px;bottom:215px;text-align:center;font-size:24px;color:rgba(255,255,255,.5)" ${A(REV + .7, null, 0, 'fade')}>Image&nbsp;: pokemontcg.io (édition anglaise, Gengar VMAX). Épée et Bouclier – Poing de Fusion (sortie le 12/11/2021), 271/264, illustration&nbsp;:&nbsp;sowsow. Pokémon&nbsp;: ©&nbsp;Pokémon / Nintendo / Creatures / GAME&nbsp;FREAK.</div>
+  <div class="abs h" style="left:0;top:250px;width:1080px;text-align:center;font-size:92px" ${A(END + .1, null, 0, 'rise')}>Tu l’as trouvée<br><span style="color:${GC}">à quelle étape&nbsp;?</span></div>
+  ${STEPS.map(([lvl, , c], k) => `<div class="abs h" style="left:0;top:${520 + k * 92}px;width:1080px;text-align:center;font-size:56px;color:${c}" ${A(END + .4 + k * .18, null, 0, 'rise')}>${k + 1} · ${lvl}</div>`).join('')}
+  <div class="abs ui" style="left:0;top:1010px;width:1080px;text-align:center;font-size:42px;color:${VSOFT}" ${A(END + 1.4, null, 0, 'rise')}>Dis-le en commentaire 👇</div>
+  <div ${A(END + 1.8, null, 0, 'fade')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(1220, 90)}</div>
+  ${reelPath('M-20 1830 C160 1780 300 1890 520 1840 S860 1760 1100 1820')}`, END + 6);
+const base = window.render;
+window.render = (t) => {
+  base(t);
+  // Held on each step's zoom, then a move to the next one: the moves of DIP dip to black and jump (no pan across
+  // the illustration), the last one zooms out to the whole card.
+  let [, z, , px, py] = STEPS[0], dim = 1;
+  STEPS.forEach(([, zk, , xk, yk], k) => { if (k) { const a = S0 + k * STEP - MOVE, r = clamp((t - a) / MOVE), [, zp, , xp, yp] = STEPS[k - 1];
+    const e = DIP.includes(k) ? (r < .5 ? 0 : 1) : ease(r);
+    if (DIP.includes(k) && r > 0 && r < 1) dim = Math.min(dim, Math.abs(2 * r - 1));
+    z += (zk - zp) * e; px += (xk - xp) * e; py += (yk - yp) * e; } });
+  // The point (px, py) at the centre, the frame never leaving the card.
+  const im = document.getElementById('im'), w = IW * z, h = IH * z;
+  im.style.opacity = dim;
+  im.style.width = `${w}px`; im.style.height = `${h}px`;
+  im.style.left = `${Math.min(0, Math.max(IW - w, IW / 2 - px * w))}px`; im.style.top = `${Math.min(0, Math.max(IH - h, IH / 2 - py * h))}px`;
+  // The zoom-out to the whole card already belongs to the Noob step: its label and dot come with it, so no
+  // frame shows the name under the Débutant label.
+  const cur = t >= S0 + (STEPS.length - 1) * STEP - MOVE ? STEPS.length - 1 : Math.min(STEPS.length - 1, Math.floor((t - S0) / STEP));
+  STEPS.forEach(([, , c], k) => { document.getElementById('d' + k).style.background = t >= S0 && k <= cur ? c : 'rgba(196,181,253,.15)'; });
+};
+window.render(0);
+</script></body></html>
