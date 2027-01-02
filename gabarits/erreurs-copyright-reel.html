@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ erreurs la ligne du bas des cartes de 1999</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="change-donnees.js"></script>
+</head><body><script>
+// Erreurs d'impression (type 20), thu. 11/11/2027, 18:00 (slug erreurs-copyright), copied from
+// erreurs-dos-decale-reel.html (24/10/2027): the opening of the redesigned type 20 (the error at frame 0, stamped
+// ERREUR, ringed), then one scene per card. Subject: the copyright line at the bottom of the Wizards cards
+// (1999-2000): a typo in it, then the date that tells the 4th print of the Base Set, which changes the price.
+// Facts:
+// - Bulbapedia, « Error cards (TCG) » (donnees/pages/ecr-bulbapedia-error-cards.json, saved on 30/12/2026): Dark
+//   Arbok, Team Rocket, holo 2 and rare 19, « (1st & Normal Edition): Dark Arbok was printed with the number 3
+//   accidentally inserted into 2000, resulting in the copyright date reading "©1999-23000 Wizards" » (so every
+//   English copy has it: no version without the typo, no premium for it); Vulpix 68: « The 1st Edition, Shadowless,
+//   and unlimited prints have their HP printed as "HP 50" instead of "50 HP". This was only corrected in the UK
+//   released 1999-2000 4th print run ». Bulbapedia, « Base Set (TCG) » (web search of 02/01/2027, the page itself
+//   answers 403 to the Page workflow): the fourth print mirrors the Unlimited print, its only difference the
+//   copyright date, « 1999-2000 », released outside North America.
+// - French names: Arbok obscur (Poképédia, « Arbok obscur (Team Rocket 2) » and « (Team Rocket 19) », web search of
+//   02/01/2027), Leveinard, Goupix, Florizarre.
+// - Prices: PriceCharting, « Pokemon Base Set » console (donnees/pages/prodc-pc-base-*.json, saved on 20/12/2026
+//   13:57 UTC), ungraded column (price1) of « Chansey #3 » 14,75 $, « Chansey [1999-2000] #3 » 100,84 $, « Vulpix
+//   #68 » 1,09 $, « Vulpix [1999-2000] #68 » 17,99 $, « Venusaur #15 » 88,41 $, « Venusaur [1999-2000] #15 »
+//   64,19 $; converted at the ECB rate of 18/12/2026 (0,93423, the last one before the 20th, a Sunday; eurDu()).
+//   Ratios on the dollar figures: 100,84 / 14,75 = 6,84; 17,99 / 1,09 = 16,5; 64,19 / 88,41 - 1 = -27,4 %.
+//   PriceCharting answers 403 to the workflows since 02/01/2027: the figures stay those of 20/12/2026, dated on
+//   the Reel (rafraichir in the captions JSON).
+// - Photos: PriceCharting's listing photos of each card (1600 px where they exist: storage.googleapis.com, Image
+//   workflow, 02/01/2027), each showing its own copyright line (read on the photo); Dark Arbok: pokemontcg.io
+//   (base5 2 and 19, 1st Edition English scans, 600 x 825: the line reads « ©1999-23000 Wizards. »).
+// The copyright line of the Unlimited cards reads « ©1995, 96, 98 Nintendo, Creatures, GAMEFREAK. ©1999 Wizards. »
+// and that of the 4th print « … ©1999-2000 Wizards. » (both read on the photos).
+window.PUB = '2027-11-11';
+const C = GAMES.pokemon[1];
+const RED = '#F2545B', GREEN = '#5FD3A3';
+const T0 = 4.4, STEP = 6.8;
+const DAY = '2026-12-18';
+const E = (usd) => eur(eurDu(usd, DAY));
+// [file, width, height, y0, y1 of the copyright line (fractions), x0, x1 of the date « ©1999… Wizards »]
+const IMG = {
+  arbok: ['assets/ecp-dark-arbok-ptcgio.png', 600, 825, .952, .982, .633, .833],
+  arbok19: ['assets/ecp-dark-arbok-19-ptcgio.png', 600, 825, .952, .982, .633, .833],
+  chU: ['assets/ecp-pc-chansey-unl.jpg', 1157, 1600, .925, .953, .64, .805],
+  ch2: ['assets/ecp-pc-chansey-2000.jpg', 524, 737, .941, .969, .658, .826],
+  // Goupix: the HP corner instead of the copyright line (« HP 50 » on the Unlimited photo, « 50 HP » on the 4th print).
+  vuU: ['assets/ecp-pc-vulpix-unl.jpg', 350, 495, .05, .13, .665, .83],
+  vu2: ['assets/ecp-pc-vulpix-2000.jpg', 730, 1031, .06, .138, .67, .845],
+  veU: ['assets/ecp-pc-venusaur-unl.jpg', 600, 825, .945, .972, .68, .81],
+  ve2: ['assets/ecp-pc-venusaur-2000.jpg', 724, 1009, .933, .96, .668, .83],
+};
+const H = ([, W, Hh], w) => Math.round(w * Hh / W);
+const cardPic = ([img], x, y, w, h, attrs = '', r = 0, border = INK) => `<div ${attrs} class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;overflow:hidden;border:7px solid ${border};border-radius:22px;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box;transform:rotate(${r}deg)">
+    <img src="${img}" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover"></div>`;
+// The end of the copyright line of a card (« GAMEFREAK. ©1999… Wizards. »), cut out and enlarged to w px wide.
+const span = ([, , , , , d0, d1]) => [Math.max(0, d0 - .26), Math.min(1, d1 + .035)];
+const strip = (card, x, y, w, attrs = '', border = INK) => {
+  const [img, W, Hh, y0, y1] = card, [x0, x1] = span(card), iw = w / (x1 - x0), ih = iw * Hh / W, h = Math.round((y1 - y0) * ih);
+  return `<div ${attrs} class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;overflow:hidden;border:6px solid ${border};border-radius:16px;box-shadow:10px 10px 0 ${SHADOW};z-index:5;background:#000;box-sizing:content-box">
+    <img src="${img}" style="position:absolute;max-width:none;width:${iw}px;height:${ih}px;left:${-x0 * iw}px;top:${-y0 * ih}px"></div>`;
+};
+const stripH = (card, w) => { const [, W, Hh, y0, y1] = card, [x0, x1] = span(card); return Math.round((y1 - y0) * (w / (x1 - x0)) * Hh / W); };
+// A ring around the date of a strip drawn at (x, y, w).
+const ringDate = (card, x, y, w, color, attrs = '') => {
+  const [, , , , , d0, d1] = card, [x0, x1] = span(card), sx = (f) => x + 6 + (f - x0) / (x1 - x0) * w, h = stripH(card, w);
+  const cx = (sx(d0) + sx(d1)) / 2, rx = (sx(d1) - sx(d0)) / 2 + 18, cy = y + 6 + h / 2, ry = h / 2 + 12;
+  return `<svg ${attrs} class="abs" width="${2 * rx + 60}" height="${2 * ry + 60}" style="left:${cx - rx - 30}px;top:${cy - ry - 30}px;overflow:visible;z-index:7;filter:drop-shadow(5px 5px 0 ${SHADOW})">${[[INK, 13], [color, 7]].map(([c, sw]) => `<ellipse cx="${rx + 30}" cy="${ry + 30}" rx="${rx}" ry="${ry}" fill="none" stroke="${c}" stroke-width="${sw}"/>`).join('')}</svg>`;
+};
+const ring = (cx, cy, rx, ry, color, attrs = '') => `<svg ${attrs} class="abs" width="${2 * rx + 60}" height="${2 * ry + 60}" style="left:${cx - rx - 30}px;top:${cy - ry - 30}px;overflow:visible;z-index:7;filter:drop-shadow(5px 5px 0 ${SHADOW})">${[[INK, 13], [color, 7]].map(([c, sw]) => `<ellipse cx="${rx + 30}" cy="${ry + 30}" rx="${rx}" ry="${ry}" fill="none" stroke="${c}" stroke-width="${sw}"/>`).join('')}</svg>`;
+const tag = (x, y, w, text, fill, r, attrs, size = 56) => st(x, y, w, 100, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:${size}px;color:${DARK};white-space:nowrap">${text}</div>`, { fill, r, z: 8, attrs });
+const lbl = (x, y, w, text, color, attrs) => `<div class="abs lab" ${attrs} style="left:${x}px;top:${y}px;width:${w}px;text-align:center;font-size:24px;letter-spacing:4px;color:${color};z-index:6">${text}</div>`;
+const note = (attrs, text, top = 1560) => `<div class="abs" ${attrs} style="left:50px;right:50px;top:${top}px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.5);z-index:5">${text}</div>`;
+const titleB = (a, title, text, top) => `<div class="abs" ${a(.6, 'rise')} style="left:70px;right:70px;top:${top}px;z-index:5">
+    <div class="h" style="font-size:62px;line-height:1.08">${title}</div>
+    <div class="mut" style="font-weight:600;font-size:33px;line-height:1.3;margin-top:12px">${text}</div></div>`;
+const PC = 'Cotes PriceCharting, cartes anglaises non gradées, relevées le 20/12/2026, converties au taux BCE du 18/12/2026.';
+
+// The opening (the type-20 remark: the error obvious at frame 0): Arbok obscur's copyright line, « 23000 » ringed.
+const OW = 360, OH = H(IMG.arbok, OW), SW = 940;
+const opening = (a) => `${cardPic(IMG.arbok, 90, 560, OW, OH, a(0, 'stick', -3), -3)}
+  ${st(520, 600, 470, 126, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:80px;letter-spacing:6px;color:${INK}">ERREUR</div>`, { fill: RED, r: -5, z: 8, attrs: a(.2, 'stick', -5) })}
+  <div class="abs ui" ${a(.5, 'rise')} style="left:540px;top:790px;width:470px;font-size:42px;line-height:1.25">Une carte de l’an…</div>
+  <div class="abs h" ${a(.8, 'rise')} style="left:540px;top:860px;width:470px;font-size:96px;line-height:1;color:${RED}">23000&nbsp;?</div>
+  ${strip(IMG.arbok, 70, 1110, SW, a(.3, 'stick'))}${ringDate(IMG.arbok, 70, 1110, SW, RED, a(.6, 'fade'))}`;
+
+const S = [];
+// Arbok obscur: the typo on every English copy.
+S.push((a) => {
+  const w = 330, h = H(IMG.arbok, w);
+  return `${cardPic(IMG.arbok, 110, 330, w, h, a(0, 'rise', -3), -3)}${cardPic(IMG.arbok19, 620, 330, w, h, a(.3, 'rise', 3), 3)}
+  ${lbl(110, 330 + h + 30, w, 'HOLO · 2/82', 'rgba(245,242,251,.7)', a(.5, 'rise'))}${lbl(620, 330 + h + 30, w, 'RARE · 19/82', 'rgba(245,242,251,.7)', a(.6, 'rise'))}
+  ${strip(IMG.arbok19, 70, 900, SW, a(.8, 'rise'))}${ringDate(IMG.arbok19, 70, 900, SW, RED, a(1.2, 'fade'))}
+  ${titleB(a, `Arbok obscur,<br><span style="color:${C}">l’an 23000.</span>`, 'Team Rocket, 2000&nbsp;: un 3 en trop dans la date, sur toutes les cartes anglaises, 1<sup>re</sup> édition comprise. Pas de version sans la faute&nbsp;: elle ne change pas le prix.', 1040)}
+  ${note(a(1.4, 'fade'), 'Dark Arbok (Arbok obscur), Team Rocket 2/82 et 19/82, cartes anglaises 1<sup>re</sup> édition. Photos&nbsp;: pokemontcg.io. D’après Bulbapedia, «&nbsp;Error cards (TCG)&nbsp;», lu le 30/12/2026.')}`;
+});
+// Two prints of one card: the two lines, the two prices.
+const pair = (a, U, D, title, text, pu, pd, big, bigFill, src, labU = 'LE TIRAGE «&nbsp;©1999&nbsp;»', labD = 'LE 4<sup>e</sup> TIRAGE «&nbsp;©1999-2000&nbsp;»', sw = 940) => {
+  const w = 300, hU = H(U, w), hD = H(D, w), sx = (1080 - sw) / 2;
+  const y1 = 880, y2 = y1 + stripH(U, sw) + 95, bottom = y2 + stripH(D, sw) + 12;
+  return `${cardPic(U, 130, 320, w, hU, a(0, 'rise', -3), -3)}${cardPic(D, 650, 320, w, hD, a(.3, 'rise', 3), 3, RED)}
+  ${tag(150, 320 + hU - 40, 260, pu, '#F5F2FB', -3, a(1.0, 'stick', -3))}${tag(670, 320 + hD - 40, 260, pd, C, 3, a(1.2, 'stick', 3))}
+  ${lbl(70, y1 - 40, 940, labU, GREEN, a(.5, 'rise'))}${strip(U, sx, y1, sw, a(.5, 'rise'))}${ringDate(U, sx, y1, sw, GREEN, a(.9, 'fade'))}
+  ${lbl(70, y2 - 40, 940, labD, RED, a(.7, 'rise'))}${strip(D, sx, y2, sw, a(.7, 'rise'), RED)}${ringDate(D, sx, y2, sw, RED, a(1.1, 'fade'))}
+  ${st(700, bottom + 24, 310, 110, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:62px;color:${DARK}">${big}</div>`, { fill: bigFill, r: -4, z: 8, attrs: a(1.5, 'stick', -4) })}
+  ${titleB(a, title, text, bottom + 140)}
+  ${note(a(1.4, 'fade'), src, 1650)}`;
+};
+S.push((a) => pair(a, IMG.chU, IMG.ch2, `Leveinard,<br><span style="color:${C}">une date en plus.</span>`, 'Le 4<sup>e</sup> tirage du set de base, imprimé pour le Royaume-Uni&nbsp;: la même carte, seule la date change.', E(14.75), E(100.84), '×6,8', SUN,
+  `Chansey (Leveinard) 3/102, set de base. ${PC} Photos&nbsp;: PriceCharting. 4<sup>e</sup> tirage&nbsp;: Bulbapedia.`));
+S.push((a) => pair(a, IMG.vuU, IMG.vu2, `Goupix,<br><span style="color:${C}">«&nbsp;HP&nbsp;50&nbsp;».</span>`, 'Les premiers tirages écrivent «&nbsp;HP&nbsp;50&nbsp;» au lieu de «&nbsp;50&nbsp;HP&nbsp;». Seul le tirage 1999-2000 corrige la faute.', E(1.09), E(17.99), '×16,5', SUN,
+  `Vulpix (Goupix) 68/102, set de base. ${PC} Photos&nbsp;: PriceCharting. La faute et sa correction&nbsp;: Bulbapedia, «&nbsp;Error cards (TCG)&nbsp;», lu le 30/12/2026.`, 'LES PREMIERS TIRAGES&nbsp;: «&nbsp;HP&nbsp;50&nbsp;»', 'LE 4<sup>e</sup> TIRAGE, «&nbsp;©1999-2000&nbsp;»&nbsp;: «&nbsp;50&nbsp;HP&nbsp;»', 500));
+S.push((a) => pair(a, IMG.veU, IMG.ve2, `Florizarre,<br><span style="color:${C}">pas toujours plus cher.</span>`, 'Même ligne, même date en plus… et cette fois, le 4<sup>e</sup> tirage vaut moins que l’autre.', E(88.41), E(64.19), '−27,4&nbsp;%', '#F0899A',
+  `Venusaur (Florizarre) 15/102, set de base. ${PC} Photos&nbsp;: PriceCharting.`));
+
+const scene = (f, i) => { const at0 = T0 + i * STEP, out = at0 + STEP - .3; return f((d, kind, r = 0) => A(at0 + d, out, r, kind)); };
+const END = T0 + S.length * STEP;
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[930, 1760, 70, 6], [50, 1760, 60, -8]])}</div>
+  ${reelPath('M-20 1870 C160 1820 300 1920 520 1876 S860 1800 1100 1856')}
+  <div class="abs lab" ${A(-1, T0 - .3, 0, 'rise')} style="left:0;top:290px;width:1080px;text-align:center;font-size:28px;letter-spacing:8px;color:${C}">ERREUR D’IMPRESSION · POKÉMON</div>
+  <div class="abs h" ${A(-1, T0 - .3, 0, 'rise')} style="left:50px;right:50px;top:350px;text-align:center;font-size:88px;line-height:1.08">Lis la ligne <span style="color:${C}">du&nbsp;bas&nbsp;!</span></div>
+  ${opening((d, kind, r = 0) => A(d * .3, T0 - .3, r, kind))}
+  <div class="abs" ${A(.8, T0 - .3, 0, 'rise')} style="left:70px;right:70px;top:1290px;text-align:center">
+    <div class="h" style="font-size:50px">Une coquille, une date, une faute&nbsp;:</div>
+    <div class="h" style="font-size:50px;color:${C};margin-top:6px">4 cartes de 1999-2000.</div></div>
+  ${S.map(scene).join('')}
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:400px;width:1080px;text-align:center;font-size:84px">La ligne du bas,<br><span style="color:${C}">lis-la en premier.</span></div>
+  <div class="abs mut" ${A(END + .4, null, 0, 'rise')} style="left:90px;right:90px;top:630px;text-align:center;font-weight:600;font-size:33px;line-height:1.32">Tu as des cartes du set de base&nbsp;?<br>Lis la date avant «&nbsp;Wizards&nbsp;».<br>Tu as un 1999-2000&nbsp;? Dis-le en commentaire.</div>
+  <div ${A(END + .9, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(960, 110)}</div>`, END + 4);
+</script></body></html>

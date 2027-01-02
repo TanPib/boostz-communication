@@ -35,6 +35,18 @@ const errStamp = (x, y, w, h, r, size = 84) => st(x, y, w, h, `<div class="h" st
 
 const qzMask = (list) => list.map((m) => `<div style="position:absolute;left:${m[0]}%;top:${m[1]}%;width:${m[2]}%;height:${m[3]}%;background:${DARK};border:3px solid ${GAMES.starwarsunlimited[1]};border-radius:6px;display:flex;align-items:center;justify-content:center"><span class="h" style="font-size:${m[4]}px;color:${GAMES.starwarsunlimited[1]}">?</span></div>`).join('');
 const HOOKS = {
+  // Erreurs d'impression, la ligne du bas des cartes de 1999-2000 (11/11/2027, 18:00, erreurs-copyright-reel.html):
+  // the Reel's opening, Arbok obscur (Team Rocket 2/82, pokemontcg.io scan, 600 x 825), stamped, and the end of its
+  // copyright line enlarged (x .373-.868, y .952-.982 of the scan) with « ©1999-23000 Wizards » ringed.
+  'erreurs-copyright': `${kick('ERREUR D’IMPRESSION · POKÉMON', GAMES.pokemon[1])}${big(350, 'Une carte<br><span style="color:' + GAMES.pokemon[1] + '">de l’an 23000&nbsp;?</span>', 96)}
+    ${card('assets/ecp-dark-arbok-ptcgio.png', 110, 610, 400, -3, 3, { h: 550, attrs: 'data-pop="1.06"' })}
+    ${errStamp(560, 660, 420, 130, -6)}
+    <div class="abs ui pop" style="left:580px;top:860px;width:440px;font-size:40px;line-height:1.25">Lis la ligne du bas…</div>
+    <div class="abs ui pop" style="left:580px;top:1010px;width:440px;font-size:44px;line-height:1.2;color:${GAMES.pokemon[1]}">…un 3 en trop&nbsp;!</div>
+    <div class="abs" data-pop="1.04" style="left:70px;top:1250px;width:940px;height:78px;overflow:hidden;border:6px solid ${INK};border-radius:16px;box-shadow:10px 10px 0 ${SHADOW};z-index:5;background:#000;box-sizing:content-box"><img src="assets/ecp-dark-arbok-ptcgio.png" style="position:absolute;max-width:none;width:1899px;height:2611px;left:-708px;top:-2486px"></div>
+    ${errRing(793, 1295, 225, 52, 0)}
+    <div class="abs" style="left:70px;right:70px;top:1440px;text-align:center"><div class="h" style="font-size:50px">Et parfois, cette ligne</div><div class="h" style="font-size:50px;color:${GAMES.pokemon[1]};margin-top:6px">change le prix.</div></div>
+    <div class="abs" style="left:50px;right:50px;top:1645px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.5)">Dark Arbok (Arbok obscur), Team Rocket 2/82, 1<sup>re</sup> édition anglaise. Image&nbsp;: pokemontcg.io.</div>`,
   // Erreurs d'impression, le set de base japonais sans symbole de rareté (09/07/2027, 18:00,
   // erreurs-no-rarity-reel.html): the Reel's opening, the no-rarity Dracaufeu CGC 10 with its empty corner
   // ringed, the standard one beside it (green ring). Photos CGC Cards (nr-cgc-cz10-std.jpg is the
@@ -842,6 +854,13 @@ const HOOKS = {
     <div class="abs pop" style="left:160px;top:640px;width:760px;height:722px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-1.5deg);background:#0B0812"><img src="shots/app-marche-annonces.jpg" style="position:absolute;left:-17.7px;top:-103.1px;width:795.3px;max-width:none"></div>
     ${price(200, 1290, 680, 'Les vraies annonces', SUN, 2, 64)}${mark}
     <div class="abs" style="left:70px;right:70px;top:1648px;text-align:center;font-family:Exo;font-size:24px;color:rgba(255,255,255,.5)">Capture réelle de l’appli BoostZ (bêta, septembre 2026), annonces eBay France</div>`,
+  // Fonction à la loupe, l'échange entre membres (09/11/2027, 18:00, fonction-echange-op-reel.html): app-wide,
+  // brand violet; the real conversation capture (release notes of 05/10/2026, demo accounts), the three gestures
+  // and the 18+ rule of the Reel.
+  'fonction-echange-op': `${kick('BOOSTZ · FONCTION À LA LOUPE · L’ÉCHANGE')}${big(340, 'Échanger avec<br><span style="color:' + VSOFT + '">un membre&nbsp;?</span>', 100)}
+    <div class="abs pop" style="left:170px;top:620px;width:740px;height:752px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};transform:rotate(-1.5deg);background:#0B0812"><img src="shots/app-echange-conversation.jpg" style="position:absolute;left:0;top:0;width:740px;max-width:none"></div>
+    ${price(120, 1290, 840, 'Propose · Compare · Discute', SUN, 2, 56)}${price(330, 1110, 420, 'Dès 18 ans', VSOFT, -4, 64)}${mark}
+    <div class="abs" style="left:70px;right:70px;top:1648px;text-align:center;font-family:Exo;font-size:24px;color:rgba(255,255,255,.5)">Capture réelle de l’appli BoostZ (bêta, comptes de démo)</div>`,
   // Fonction à la loupe, l'aide dans l'appli (05/03/2027, 18:00, fonction-aide-reel.html): the real
   // capture of the guide's five blocks (release note of 10/09/2026, count line cropped out) and the
   // number of answers counted in constants/wiki on 18/12/2026.
@@ -1314,6 +1333,12 @@ const HOOKS = {
   'zoom-anneau': `${kick('ZOOM MYSTÈRE · ÉPISODE 28', GAMES.magic[1])}${big(330, 'Vu à la loupe,<br><span style="color:' + GAMES.magic[1] + '">tu la reconnais&nbsp;?</span>', 104)}
     <div class="abs pop" style="left:300px;top:640px;width:480px;height:480px;border:8px solid ${INK};border-radius:50%;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};background:#000;box-sizing:border-box"><img src="assets/zma-one-ring-ltr-380.png" style="position:absolute;left:0px;top:-865px;width:1742px;height:2437px"></div>
     ${price(250, 1200, 580, 'Étape 1 · Légende', '#F5C93B', -3, 60)}`,
+  // Zoom mystère n° 33 (Magic, 10/11/2027, 18:00, zoom-mystere-jace-reel.html): the Reel's round lens at its
+  // Légende step, same scan (Scryfall wwk 31, 745 x 1040), zoom (3.6) and point (.78, .195), on a 480 px lens
+  // (inner 464): clouds and the top of the cape only, no face, no name, no text.
+  'zoom-jace': `${kick('ZOOM MYSTÈRE · ÉPISODE 33', GAMES.magic[1])}${big(330, 'Un bout de ciel.<br><span style="color:' + GAMES.magic[1] + '">Tu la reconnais&nbsp;?</span>', 104)}
+    <div class="abs pop" style="left:300px;top:640px;width:480px;height:480px;border:8px solid ${INK};border-radius:50%;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};background:#000;box-sizing:border-box"><img src="assets/zmj-jace-wwk31.png" style="position:absolute;left:-1127px;top:-243px;width:1742px;height:2434px"></div>
+    ${price(250, 1200, 580, 'Étape 1 · Légende', '#F5C93B', 3, 60)}`,
   // Zoom mystère n° 31 (Pokémon, 23/10/2027, 18:00, zoom-mystere-ectoplasma-reel.html): the Légende step of the
   // Reel, same scan (pokemontcg.io, 734 x 1024), zoom (4) and point (.2, .5), on a 500 px frame (inner 484 x 675):
   // the berry bush on the lower left only, no name, no HP, no text of the card.

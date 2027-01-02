@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ lexique TCG, épisode 15, les mots des ouvertures en ligne</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-11-11';
+// Lexique TCG, episode 15 (thu. 11/11/2027, 10:00, slug lexique-break): the words of online openings, the 8 games,
+// so yellow (SUN). Copied from lexique-tournoi.html (episode 14, 26/10/2027): the dictionary cover asked for the
+// type (TanPib's remark on template 17, « aspect dictionnaire »), one word a slide, in the order an opening goes:
+// rip, pull, live, break, case break, then a slide of advice before buying a place. « Pull » was in episode 2
+// (19/12/2026, the words of the opening): here it is the card pulled on a live, with its own example.
+// The visuals are drawn (a booster, a phone with a live, the places of a break) or the app's own card backs: no card
+// or product is named, except the One Piece OP18 case (cop-op18-case-tcgp.jpg), whose 12 displays come from its
+// TCGplayer listing, as in episode 12 (10/09/2027). No price, nothing that ages.
+// Definitions: the usage of collectors and sellers, in all the games (the words are English: « to rip », to tear;
+// « to pull », to draw; « break », from « box break », breaking open a box). No legal claim: breaks are questioned
+// as lotteries in lawsuits in the United States (Whatnot, Fanatics Live, 2025-2026, no ruling found on 02/01/2027),
+// which is not settled and would age; the post only says what a break is and what to check before paying.
+// The advice slide is ours, and it says so.
+const S = (f) => 'assets/' + f;
+const lbl = (x, y, w, text, align = 'center', color = '#F5F2FB', size = 28) => `<div class="abs ui" style="left:${x}px;top:${y}px;width:${w}px;text-align:${align};font-size:${size}px;line-height:1.25;z-index:6;color:${color}">${text}</div>`;
+// The cover as a dictionary page (TanPib, 16/12/2026), as in the other episodes.
+const DICO_TABS = ['A B', 'C D', 'E G', 'H K', 'L N', 'O Q', 'R S', 'T Z'];
+const dico = (o) => {
+  const X = 105, Y = o.top || 290, W = 850, H = o.h || 750, hl = o.color || SUN, DK = '#2A2238', size = o.size || 132;
+  const l0 = o.word.normalize('NFD')[0].toUpperCase();
+  const tab = DICO_TABS.findIndex((t) => { const [a, b] = t.split(' '); return l0 >= a && l0 <= b; });
+  const sheet = (dx, dy, fill, z, extra = '') => `<div class="abs" style="left:${X + dx}px;top:${Y + dy}px;width:${W}px;height:${H}px;border:6px solid ${INK};border-radius:30px;background:${fill};transform:rotate(-1.5deg);z-index:${z};${extra}">`;
+  const tabs = DICO_TABS.map((t, i) => `<div class="abs" style="left:${W - 86}px;top:${92 + i * 80}px;width:120px;height:64px;border-radius:32px;background:${i === tab ? hl : DK}"><div class="ui" style="position:absolute;left:16px;top:0;line-height:64px;font-size:20px;color:${i === tab ? DARK : 'rgba(245,242,251,.85)'}">${t.replace(' ', '‑')}</div></div>`).join('');
+  return `${sheet(24, 22, '#B3A9CC', 2, `box-shadow:12px 12px 0 ${SHADOW}`)}</div>${sheet(12, 11, '#D9D2E8', 3)}</div>
+  ${sheet(0, 0, '#F6F4FA', 4, `overflow:hidden;color:${DARK}`)}
+    ${tabs}
+    <div class="abs" style="left:56px;right:130px;top:34px">
+      <div class="lab" style="display:flex;justify-content:space-between;font-size:20px;color:${VIOLET}"><span>${o.word.toUpperCase()}</span><span>${o.run}</span></div>
+      <div style="height:3px;background:${DARK};opacity:.18;margin-top:12px"></div>
+      <div style="margin-top:${o.gap || 18}px;white-space:nowrap"><span class="h" style="position:relative;display:inline-block;font-size:${size}px;letter-spacing:-2px;padding:0 12px;margin-left:-12px"><span style="position:absolute;left:0;right:0;bottom:6%;height:42%;background:${hl};transform:skewX(-8deg) rotate(-1deg);border-radius:6px"></span><span style="position:relative">${o.word}</span></span></div>
+      <div style="display:flex;align-items:baseline;gap:22px;margin-top:14px"><span style="font-family:'DejaVu Sans';font-size:36px;color:${VIOLET}">${o.phon}</span><span class="ui" style="font-size:34px;color:${VIOLET}">${o.cat}</span></div>
+      <div style="font-family:Exo;font-weight:600;font-size:28px;color:#6B6380;margin-top:6px">${o.ety}</div>
+      ${o.defs.map((d, i) => `<div style="display:flex;gap:16px;margin-top:${i ? 12 : 24}px;font-family:Exo;font-weight:600;font-size:35px;line-height:1.26"><span class="ui" style="color:${VIOLET}">${i + 1}.</span><span>${d}</span></div>`).join('')}
+      <div style="height:3px;background:${DARK};opacity:.12;margin-top:28px"></div>
+      <div class="lab" style="font-size:20px;color:${VIOLET};margin-top:20px">VOIR AUSSI</div>
+      <div class="ui" style="font-size:31px;line-height:1.4;margin-top:8px">${o.see.join(', ')}.</div>
+    </div>
+  </div>`;
+};
+// A booster, drawn (no real product), as in episode 2.
+const booster = (x, y, w, r, z = 2, torn = false) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${w * 1.55}px;transform:rotate(${r}deg);z-index:${z};filter:drop-shadow(14px 14px 0 ${SHADOW})">
+  <svg width="100%" height="100%" viewBox="0 0 100 155" style="overflow:visible"><path d="M8 ${torn ? 30 : 6} L92 ${torn ? 30 : 6} L92 125 L96 133 L92 141 L96 149 L8 149 L4 141 L8 133 L4 125 Z" fill="${VIOLET}" stroke="${INK}" stroke-width="3"/>
+  ${torn ? `<path d="M8 30 L20 24 L31 31 L44 23 L56 31 L69 24 L81 31 L92 25 L92 30 L8 30 Z" fill="${VIOLET}" stroke="${INK}" stroke-width="3"/><path d="M6 -2 L94 -2 L96 6 L92 14 L80 9 L68 16 L55 9 L42 16 L30 9 L18 16 L6 10 Z" fill="${VIOLET}" stroke="${INK}" stroke-width="3" transform="translate(14 -26) rotate(14 50 6)"/>` : `<rect x="8" y="22" width="84" height="8" fill="${INK}" opacity=".9"/>`}
+  <rect x="8" y="125" width="84" height="8" fill="${INK}" opacity=".9"/>
+  <circle cx="50" cy="78" r="22" fill="none" stroke="${INK}" stroke-width="4"/><path d="M28 78 H72" stroke="${INK}" stroke-width="4"/></svg></div>`;
+// A phone with a live opening, drawn: the LIVE badge, the viewers, a few comments. An illustration, said on the slide.
+const phone = (x, y, w, h) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border:8px solid ${INK};border-radius:46px;background:#0B0812;box-shadow:14px 14px 0 ${SHADOW};overflow:hidden;z-index:3">
+  <div style="position:absolute;left:0;right:0;top:0;bottom:0;background:linear-gradient(160deg,#2A1E48,#131020)"></div>
+  <div style="position:absolute;left:24px;top:26px;display:flex;gap:12px;align-items:center"><span class="h" style="background:#F2545B;color:#fff;font-size:24px;padding:4px 14px;border-radius:10px">LIVE</span><span class="ui" style="font-size:22px;color:#F5F2FB">👁 1 204</span></div>
+  ${back('pokemon', w / 2 - 115, 90, 130, -6, 2)}${back('onepiece', w / 2 - 15, 100, 130, 8, 3)}
+  <div style="position:absolute;left:22px;right:22px;bottom:26px;display:flex;flex-direction:column;gap:10px">
+    ${['Ouvre le suivant&nbsp;!', 'Allez, une SIR 🙏', 'GG pour ce pull&nbsp;!'].map((t, i) => `<div class="ui" style="align-self:flex-start;background:rgba(245,242,251,${.9 - i * .05});color:${DARK};font-size:23px;padding:8px 16px;border-radius:16px">${t}</div>`).join('')}</div></div>`;
+// The places of a break: n spots, a few taken, one highlighted.
+const spots = (x, y, cols, rows, size, gap, taken, mine) => `<div class="abs" style="left:${x}px;top:${y}px;display:grid;grid-template-columns:repeat(${cols},${size}px);gap:${gap}px;z-index:4">${Array.from({ length: cols * rows }, (_, i) => {
+  const t = taken.includes(i), m = i === mine;
+  return `<div style="height:${size}px;border:5px solid ${INK};border-radius:20px;background:${m ? SUN : t ? VSOFT : 'rgba(196,181,253,.16)'};box-shadow:6px 6px 0 ${SHADOW};display:flex;align-items:center;justify-content:center"><span class="h" style="font-size:${size * .36}px;color:${m || t ? DARK : 'rgba(245,242,251,.6)'}">${m ? 'Toi' : i + 1}</span></div>`; }).join('')}</div>`;
+const note = (x, y, w, h, html, fill = '#F5F2FB', r = 0, size = 28) => st(x, y, w, h, `<div class="ui" style="padding:26px 32px;font-size:${size}px;line-height:1.3;color:${DARK}">${html}</div>`, { fill, r, z: 6 });
+const prodBox = (file, x, y, w, h, r = 0, z = 3, pad = 22) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);background:#FFFFFF;border:6px solid ${INK};border-radius:30px;box-shadow:14px 14px 0 ${SHADOW};z-index:${z};overflow:hidden">
+  <img src="${S(file)}" style="position:absolute;left:${pad}px;top:${pad}px;width:calc(100% - ${2 * pad}px);height:calc(100% - ${2 * pad}px);object-fit:contain"></div>`;
+const fig = (x, y, big, small, fill, r) => st(x, y, 380, 200, `<div style="display:flex;flex-direction:column;justify-content:center;height:100%;padding:0 30px;color:${DARK}"><div class="h" style="font-size:80px;line-height:1">${big}</div><div class="ui" style="font-size:28px;margin-top:6px">${small}</div></div>`, { fill, r, z: 6 });
+const WORDS = [
+  ['Rip', `${booster(170, 640, 210, -8, 2, true)}${booster(440, 650, 200, 4)}${booster(700, 640, 200, 10)}
+    ${lbl(70, 1000, 940, `<span class="h" style="font-size:42px;color:${SUN}">«&nbsp;On rip un display ce soir&nbsp;»</span><br>on ouvre ses boosters, un par un.`, 'center', '#F5F2FB', 30)}`,
+    'Ouvrir un booster, en déchirant son emballage. De l’anglais «&nbsp;to rip&nbsp;», déchirer.',
+    'Définition&nbsp;: l’usage des collectionneurs, dans tous les jeux. Boosters dessinés, aucun produit réel.'],
+  ['Pull', `${booster(110, 620, 210, -10, 2, true)}${back('lorcana', 360, 600, 250, 6, 4)}
+    ${st(660, 640, 350, 260, `<div style="padding:28px 30px;color:${DARK}"><div class="lab" style="font-size:20px;letter-spacing:3px">EN LIVE</div><div class="h" style="font-size:44px;line-height:1.1;margin-top:10px">«&nbsp;Quel pull&nbsp;!&nbsp;»</div><div class="ui" style="font-size:26px;margin-top:10px;line-height:1.25">la carte qu’on vient de tirer.</div></div>`, { fill: SUN, r: 2, z: 6 })}
+    ${lbl(660, 940, 350, 'Le verbe aussi&nbsp;: «&nbsp;j’ai pull l’alt art&nbsp;».', 'left', '#F5F2FB', 28)}`,
+    'La carte que tu tires d’un booster, surtout une rare. De l’anglais «&nbsp;to pull&nbsp;», tirer.',
+    'Définition&nbsp;: l’usage des collectionneurs, dans tous les jeux. Dos de carte&nbsp;: celui de l’appli BoostZ.'],
+  ['Live', `${phone(110, 600, 420, 500)}
+    ${lbl(580, 640, 430, `<span class="h" style="font-size:42px;color:${SUN}">En direct</span><br>sur TikTok, Twitch ou YouTube&nbsp;: chaque carte sort devant tout le monde.`, 'left', '#F5F2FB', 29)}
+    ${lbl(580, 880, 430, `<span class="h" style="font-size:42px;color:${SUN}">Le chat</span><br>réagit à chaque pull, au moment où il sort.`, 'left', '#F5F2FB', 29)}`,
+    'Une ouverture filmée en direct, que le public suit et commente en même temps.',
+    'Définition&nbsp;: l’usage des collectionneurs. Écran de live dessiné, commentaires d’exemple.'],
+  ['Break', `${spots(100, 630, 4, 3, 112, 18, [0, 1, 3, 4, 6, 8, 9, 11], 5)}
+    ${lbl(700, 630, 320, `<span class="h" style="font-size:42px;color:${SUN}">Une place</span><br>un «&nbsp;spot&nbsp;»&nbsp;: tu paies pour en être.`, 'left', '#F5F2FB', 28)}
+    ${lbl(700, 850, 320, `<span class="h" style="font-size:42px;color:${SUN}">La règle</span><br>annoncée avant&nbsp;: au hasard, par type, par couleur…`, 'left', '#F5F2FB', 28)}`,
+    'Une boîte ouverte en live pour plusieurs acheteurs&nbsp;: chacun paie sa place, puis les cartes sont partagées selon&nbsp;la&nbsp;règle.',
+    'Définition&nbsp;: l’usage des collectionneurs et des vendeurs. Places dessinées, aucun chiffre réel.'],
+  ['Case break', `${prodBox('cop-op18-case-tcgp.jpg', 70, 600, 540, 470, -2, 3, 12)}${fig(650, 620, '12', 'displays<br>dans ce case', SUN, -3)}
+    ${lbl(650, 860, 370, 'Le même partage, à l’échelle d’un carton entier&nbsp;: plus de places, plus de boîtes.', 'left', '#F5F2FB', 29)}`,
+    'Un break où l’on ouvre tout un case, le carton qui contient plusieurs displays scellés.',
+    'Exemple&nbsp;: le case de The Dominance of God (One Piece, OP18), 12 displays, d’après la fiche TCGplayer. Image&nbsp;: TCGplayer. One Piece&nbsp;: ©&nbsp;Eiichiro Oda / Shueisha, Toei Animation, édité par Bandai.'],
+];
+const N = WORDS.length;
+const slug = (w) => w.replace(/&nbsp;/g, ' ').toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, '').replace(/ +/g, '-');
+const ADVICE = [['La règle', 'Lis comment les cartes sont réparties, avant de payer ta place.'], ['La boîte', 'Regarde qu’elle est scellée, et ouverte devant la caméra.'], ['Le prix', 'Tu paies une place, pas une carte&nbsp;: tu peux recevoir moins que ce que tu as payé.']];
+carousel([
+  ['1-couverture', `${track(0, 1182, .2)}${head('LEXIQUE TCG · ÉPISODE 15', 'all')}
+    <div class="abs h" style="left:0;top:156px;width:1080px;text-align:center;font-size:64px">Les mots des ouvertures en ligne</div>
+    ${dico({ word: 'break', run: `${N} MOTS`, phon: '[bʁɛk]', cat: 'n. m.', ety: 'De l’anglais «&nbsp;box break&nbsp;», ouvrir une boîte.', size: 132,
+      defs: ['En anglais, une pause ou une cassure.', 'TCG&nbsp;: une boîte ouverte en live, partagée entre plusieurs acheteurs.'],
+      see: ['rip', 'pull', 'live', 'case break'] })}
+    <div class="abs mut" style="left:0;top:1106px;width:1080px;text-align:center;font-weight:600;font-size:36px">Enregistre-le avant ton prochain live.</div>
+    <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+    ${location.hash === '#tiktok' ? '' : '<div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>'}`],
+  ...WORDS.map(([w, visual, def, ex], i) => [`${i + 2}-${slug(w)}`,
+    `${track(i + 1, 1170, .12)}${head(`LEXIQUE · ${i + 1}/${N}`, 'all')}
+    <div class="abs h" style="left:70px;top:190px;width:940px;font-size:104px;line-height:1;white-space:nowrap">${w}</div>
+    <div class="abs" style="left:0;top:0;width:1080px;height:1130px">${visual}</div>
+    ${st(70, 330, 940, 220, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 46px;font-size:36px;line-height:1.3;color:${DARK}">${def}</div>`, { fill: SUN, r: 1, z: 6 })}
+    ${src(ex)}`]),
+  [`${N + 2}-avant-un-break`, `${track(N + 1, 1170, .12)}${head('LEXIQUE TCG · AVANT UN BREAK', 'all')}
+    <div class="abs h" style="left:70px;top:190px;width:940px;font-size:88px;line-height:1.05">Avant de payer<br><span style="color:${SUN}">ta place</span></div>
+    ${ADVICE.map(([t, d], i) => note(70, 450 + i * 215, 940, 190, `<div style="display:flex;gap:30px;align-items:center;height:138px"><span class="h" style="font-size:72px;color:${VIOLET};flex:none;width:60px">${i + 1}</span><div><div class="h" style="font-size:40px">${t}</div><div style="margin-top:6px">${d}</div></div></div>`, i === 1 ? SUN : '#F5F2FB', i % 2 ? 1 : -1, 30)).join('')}
+    ${src('Nos conseils, pas une règle officielle&nbsp;: chaque vendeur fixe les siennes. Lis-les avant de payer.')}`],
+  [`${N + 3}-fin`, `${ghosts([[100, 590, 80, -6], [900, 610, 90, 8], [110, 1110, 64, 4], [930, 1105, 64, -6]])}${track(N + 2, 1250, .3)}${head('LEXIQUE TCG', 'all')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:80px">Et toi,<br>ton plus beau pull<br>en live&nbsp;?<br><span style="color:${SUN}">Dis-le en commentaire.</span></div>
+    ${back('magic', 330, 600, 170, -8, 2)}${back('yugioh', 560, 600, 170, 7, 2)}
+    ${closing(900)}`],
+]);
+</script></body></html>

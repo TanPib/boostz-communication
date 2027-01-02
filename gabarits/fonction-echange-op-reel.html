@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ fonction l'échange entre membres</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+window.PUB = '2027-11-09';
+// Fonction à la loupe (type 12), tue. 09/11/2027 18:00, slug fonction-echange-op: the exchange between members,
+// in three gestures (propose, compare, discuss before accepting), and the 18+ rule. Copied from
+// fonction-echange-reel.html (13/02/2027, the scale with real cotes), made different: the three gestures are the
+// spine of the Reel, the 18+ lock opens it, the values are example values on the app's own card backs (TYPES.md,
+// type 12: « aucune cote ; des valeurs d'exemple »), so no card is named and no price ages.
+// Brand colours (violet, yellow for a block), no game in the kicker (TanPib, 18/12/2026).
+// Every behaviour read in TanPib/boostz-mobile at 48299050 (main, 01/01/2027), on 02/01/2027:
+// - mobile/src/constants/wiki/echanges.js: « proposer-un-echange » (from Communauté › Échanges › Parcourir: a
+//   thumbnail, then « Proposer un échange »; or a long press in a member's « Proposé à l'échange »; choose what you
+//   give, « Lancer l'échange »), « envoyer-ma-proposition » (the sheet « Un mot pour … », optional, « Envoyer la
+//   proposition »; the word is the first message of the conversation), « balance-de-lechange » (15 %, 1,50 € at
+//   least, never blocks sending), « discuter-dans-un-echange » (a message with a grossièreté, a phone number, an
+//   e-mail address or an IBAN does not leave; a sent message can be neither edited nor deleted; messaging 18+),
+//   « accepter-et-fixer-le-rdv » (only the member asked accepts: « Refuser » / « Accepter », then « Où et quand ? »:
+//   a partner shop or « Autre lieu convenu », a day on the calendar and an hour between 8 h and 19 h),
+//   « confirmer-lechange » (« C'est fait » on both sides), « echanges-reserves-aux-majeurs » (the lock covers
+//   everything: looking, writing, listing an item);
+// - server/src/routes/exchanges.js: every route requireAdult; POST / checks that the member receiving the
+//   proposal is an adult too (CGU art. 4.2); POST /:id/messages works whatever the status (messages before
+//   accepting, as in the capture), with the forum filter (scanFields);
+// - mobile/src/lib/exchangeStatus.js tradeBalance (tolerance max(1,50 ; 15 %), « Correcte » down to 10 € short,
+//   « missing » = asked - tolerance - offered), components/exchange/TradeScale.js (« Il manque X € » / label,
+//   « Équilibrée · +X € » / « C'est le moment », readerGap = formatBalanceDiff(-diff));
+// - constants/wiki/boosties.js: « Conclure un échange : 15 Boosties pour chacun des deux membres, quand les deux
+//   ont confirmé la rencontre. »
+// Example: asked 40,00 €, offered 30,00 €: tolerance 6, diff -10, missing 40 - 6 - 30 = 4 -> « Il manque 4,00 € »,
+// « Correcte » (diff >= -10); with a second card of 8,00 €: 38,00 €, diff -2 -> « Équilibrée · +2,00 € ».
+// Captures: shots/app-echange-conversation.jpg (release notes of 05/10/2026, demo accounts) and
+// shots/app-fiche-echange18.jpg (release notes of 13/09/2026, the locked « Échange 18+ » button). The scale has
+// no capture: drawn after TradeScale.js, labelled.
+const C = VSOFT, RED = '#F0899A', GREEN = DONE;
+const ASK = 40, O1 = 30, O2 = 8;
+const TOL = Math.max(1.5, ASK * .15);
+const r2 = (v) => Math.round(v * 100) / 100;
+const MISS = r2(ASK - TOL - O1), GAP = r2(ASK - (O1 + O2));
+const tilt = (diff) => { const t = Math.min(1, Math.pow(Math.abs(diff) / TOL / 10, Math.log(.2) / Math.log(.1))); return (diff < 0 ? -t : t) * 7; };
+const e2 = (v) => v.toFixed(2).replace('.', ',') + '&nbsp;€';
+const T1 = 5.6, T2 = 11.8, T3 = 18.4, T4 = 24.6, END = 29.4;
+const title = (html, at, out, size = 92, top = 270) => `<div class="abs h" ${A(at, out, 0, 'rise')} style="left:70px;top:${top}px;width:940px;font-size:${size}px;line-height:1.05">${html}</div>`;
+const lab = (x, y, w, html, at, out, size = 26, color = '#C9C2D9') => `<div class="abs ui" ${A(at, out, 0, 'fade')} style="left:${x}px;top:${y}px;width:${w}px;text-align:center;font-size:${size}px;line-height:1.25;color:${color};z-index:6">${html}</div>`;
+const line = (y, html, at, out, size = 38) => `<div class="abs ui" ${A(at, out, 0, 'rise')} style="left:70px;right:70px;top:${y}px;font-size:${size}px;line-height:1.35;text-align:center;z-index:6">${html}</div>`;
+const step = (n, word, at, out) => st(70, 190, 300, 92, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:46px;color:${DARK};white-space:nowrap">${n} · ${word}</div>`, { fill: SUN, r: -2, z: 7, attrs: A(at, out, -2) });
+const SRC = (t, at, out, top = 1650) => `<div class="abs" ${A(at, out, 0, 'fade')} style="left:70px;right:70px;top:${top}px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.45);z-index:5">${t}</div>`;
+const btn = (x, y, w, text, fill, color, at, out, r = 0, size = 38) => st(x, y, w, 96, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:${size}px;color:${color};white-space:nowrap">${text}</div>`, { fill, r, z: 7, attrs: A(at, out, r) });
+const bubble = (x, y, w, html, fill, color, at, out, r = 0) => `<div class="abs ui" ${A(at, out, r, 'rise')} style="left:${x}px;top:${y}px;width:${w}px;padding:22px 30px;border:5px solid ${INK};border-radius:30px;background:${fill};color:${color};font-size:32px;line-height:1.3;box-shadow:10px 10px 0 ${SHADOW};z-index:6;box-sizing:border-box">${html}</div>`;
+// The scale, drawn after TradeScale.js: the two totals, the beam leaning by tradeTilt, the pill.
+const scale = (y, offered, deg, big, small, fill, at, out) => `<div class="abs" ${A(at, out, 0, 'rise')} style="left:70px;top:${y}px;width:940px;height:370px;z-index:6">
+  ${st(0, 0, 940, 370, `<div style="position:relative;height:100%">
+    <div style="position:absolute;left:40px;top:30px"><div class="lab" style="font-size:22px;color:${C}">TU DEMANDES</div><div class="h" style="font-size:56px;margin-top:6px">${e2(ASK)}</div></div>
+    <div style="position:absolute;right:40px;top:30px;text-align:right"><div class="lab" style="font-size:22px;color:${C}">TU PROPOSES</div><div class="h" style="font-size:56px;margin-top:6px">${e2(offered)}</div></div>
+    <div style="position:absolute;left:150px;top:170px;width:640px;height:14px;border-radius:7px;background:#F5F2FB;transform:rotate(${deg}deg)"></div>
+    <svg style="position:absolute;left:452px;top:176px" width="36" height="22" viewBox="0 0 22 13"><path d="M11 0 L21 12 Q11 9 1 12 Z" fill="#F5F2FB"/></svg>
+    <div style="position:absolute;left:150px;right:150px;top:212px;height:124px;border-radius:26px;background:${fill};border:5px solid ${INK};display:flex;flex-direction:column;align-items:center;justify-content:center">
+      <div class="h" style="font-size:50px;color:${DARK};white-space:nowrap">${big}</div><div class="ui" style="font-size:28px;color:${DARK};margin-top:2px">${small}</div></div></div>`, { r: 0, z: 6 })}</div>`;
+const shot = (file, iw, ih, [x0, y0, x1, y1], x, y, w, r, at, out, z = 5) => {
+  const k = w / (x1 - x0), h = Math.round((y1 - y0) * k);
+  return `<div class="abs" ${A(at, out, r)} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border:8px solid ${INK};border-radius:30px;overflow:hidden;box-shadow:16px 16px 0 ${SHADOW};z-index:${z};background:#0B0812">
+    <img src="shots/${file}" style="position:absolute;left:${-x0 * k}px;top:${-y0 * k}px;width:${iw * k}px;height:${ih * k}px;max-width:none"></div>`;
+};
+// A card back of the app with a price tag under it (example values, never a named card).
+const priced = (game, x, y, w, r, v, at, out, z = 3) => `${back(game, x, y, w, r, z, A(at, out, r))}${st(x + w / 2 - 125, y + w * 1.4 - 30, 250, 84, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:44px;color:${DARK};white-space:nowrap">${e2(v)}</div>`, { fill: '#F5F2FB', r: -r, z: z + 4, attrs: A(at + .3, out, -r) })}`;
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .6, 0, 'fade')}>${ghosts([[950, 40, 70, 6], [40, 1500, 70, -8]])}</div>
+  ${reelPath('M-20 1880 C160 1830 300 1920 520 1884 S860 1820 1100 1856')}
+  <div class="abs lab" ${A(.2, END - .4, 0, 'rise')} style="left:70px;top:130px;font-size:24px;letter-spacing:5px;color:${C}">BOOSTZ · FONCTION À LA LOUPE · L’ÉCHANGE</div>
+
+  ${title(`Échanger avec<br>un membre&nbsp;?<br><span style="color:${C}">Trois gestes.</span>`, .3, T1 - .2, 96, 220)}
+  ${btn(70, 600, 300, '1 · Propose', SUN, DARK, .8, T1 - .2, -2, 44)}${btn(390, 600, 300, '2 · Compare', C, DARK, 1.1, T1 - .2, 2, 44)}${btn(710, 600, 300, '3 · Discute', '#7CC4FF', DARK, 1.4, T1 - .2, -2, 44)}
+  ${st(70, 800, 940, 250, `<div style="display:flex;align-items:center;height:100%;padding:0 46px;gap:36px;color:${DARK}"><svg width="96" height="110" viewBox="0 0 24 28" style="flex:none"><rect x="2" y="12" width="20" height="15" rx="3" fill="${DARK}"/><path d="M7 12 V8 a5 5 0 0 1 10 0 V12" fill="none" stroke="${DARK}" stroke-width="3"/></svg><div><div class="h" style="font-size:60px">Dès 18 ans.</div><div class="ui" style="font-size:32px;line-height:1.3;margin-top:8px">Avant, tout est fermé&nbsp;:<br>regarder, écrire, proposer.</div></div></div>`, { fill: SUN, r: 1, z: 6, attrs: A(2.0, T1 - .2, 1) })}
+  ${shot('app-fiche-echange18.jpg', 540, 210, [0, 70, 540, 142], 160, 1120, 760, -1, 2.6, T1 - .2)}
+  ${lab(70, 1250, 940, 'Sur la fiche d’une carte, avant 18&nbsp;ans&nbsp;: le bouton reste verrouillé.', 2.8, T1 - .2, 28)}
+
+  ${step(1, 'Propose', T1 + .1, T2 - .2)}
+  ${title(`Tu repères<br><span style="color:${C}">sa carte.</span>`, T1 + .2, T2 - .2, 92, 320)}
+  ${lab(90, 560, 400, 'SA CARTE', T1 + .5, T2 - .2, 28, C)}${lab(590, 560, 400, 'TA CARTE', T1 + .9, T2 - .2, 28, C)}
+  ${back('magic', 160, 615, 280, -4, 3, A(T1 + .6, T2 - .2, -4))}${back('lorcana', 660, 615, 280, 4, 3, A(T1 + 1.0, T2 - .2, 4))}
+  <svg class="abs" ${A(T1 + 1.2, T2 - .2, 0, 'fade')} width="120" height="80" viewBox="0 0 60 40" style="left:480px;top:780px;z-index:6"><path d="M4 14 H50 L42 6 M56 26 H10 L18 34" fill="none" stroke="${SUN}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  ${line(1060, 'Dans Communauté › Échanges, touche sa carte, puis<br><b style="color:' + C + '">«&nbsp;Proposer un échange&nbsp;»</b>. Tu choisis ce que tu donnes.', T1 + 1.6, T2 - .2, 34)}
+  ${btn(290, 1250, 500, 'Lancer l’échange', C, DARK, T1 + 2.6, T2 - .2, -1, 42)}
+  ${line(1400, 'Un petit mot, si tu veux&nbsp;: il ouvre la conversation.', T1 + 3.2, T2 - .2, 32)}
+
+  ${step(2, 'Compare', T2 + .1, T3 - .2)}
+  ${title(`La balance<br><span style="color:${C}">pèse les deux côtés.</span>`, T2 + .2, T3 - .2, 88, 320)}
+  <div class="abs lab" ${A(T2 + .3, T3 - .2, 0, 'fade')} style="left:70px;top:540px;width:940px;text-align:right;font-size:22px;letter-spacing:4px;color:${SUN};z-index:6">VALEURS D’EXEMPLE</div>
+  ${priced('magic', 110, 600, 210, -3, ASK, T2 + .5, T3 - .2)}${priced('lorcana', 500, 600, 210, 3, O1, T2 + .8, T3 - .2)}${priced('pokemon', 800, 640, 180, 6, O2, T2 + 3.0, T3 - .2, 4)}
+  ${scale(1000, O1, tilt(O1 - ASK).toFixed(2), `Il manque ${e2(MISS)}`, 'Correcte', RED, T2 + 1.3, T2 + 2.9)}
+  ${scale(1000, r2(O1 + O2), tilt(O1 + O2 - ASK).toFixed(2), `Équilibrée · +${e2(GAP)}`, 'C’est le moment', GREEN, T2 + 3.4, T3 - .2)}
+  ${line(1420, `Un écart de 15&nbsp;% est accepté.<br><b style="color:${C}">Et c’est toujours toi qui décides.</b>`, T2 + 3.9, T3 - .2, 36)}
+
+  ${step(3, 'Discute', T3 + .1, T4 - .2)}
+  ${title(`Vous parlez<br><span style="color:${C}">avant d’accepter.</span>`, T3 + .2, T4 - .2, 88, 320)}
+  ${shot('app-echange-conversation.jpg', 600, 1217, [0, 0, 600, 610], 70, 560, 520, -1.5, T3 + .5, T4 - .2)}
+  ${bubble(630, 580, 380, '<b>Numéro, e-mail, IBAN&nbsp;?</b> Le message ne part pas.', '#F5F2FB', DARK, T3 + 1.2, T4 - .2, 2)}
+  ${bubble(630, 830, 380, 'Seul celui à qui tu demandes sa carte peut <b>accepter</b>.', C, DARK, T3 + 1.8, T4 - .2, -2)}
+  ${line(1180, `Il touche «&nbsp;Accepter&nbsp;» et fixe<br><b style="color:${C}">le lieu, le jour et l’heure.</b>`, T3 + 2.6, T4 - .2, 36)}
+  ${btn(150, 1330, 360, 'Refuser', '#F5F2FB', DARK, T3 + 3.2, T4 - .2, -2, 40)}${btn(570, 1330, 360, 'Accepter', C, DARK, T3 + 3.4, T4 - .2, 2, 40)}
+
+  ${title(`Et le jour<br><span style="color:${C}">du rendez-vous&nbsp;?</span>`, T4 + .1, END - .4, 92, 250)}
+  ${shot('app-echange-conversation.jpg', 600, 1217, [0, 975, 600, 1125], 120, 560, 840, -1, T4 + .4, END - .4)}
+  ${st(70, 900, 940, 210, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 46px;font-size:36px;line-height:1.3;color:${DARK}">«&nbsp;C’est fait&nbsp;» des deux côtés,<br>et 15&nbsp;Boosties pour chacun.</div>`, { fill: SUN, r: -1, z: 6, attrs: A(T4 + 1.0, END - .4, -1) })}
+  ${line(1190, 'Un problème&nbsp;? Touche<br>«&nbsp;Un souci avec l’échange&nbsp;?&nbsp;» dans la conversation.', T4 + 1.8, END - .4, 32)}
+
+  ${SRC('Captures de l’appli BoostZ (bêta, comptes de démo). Balance dessinée d’après l’appli, valeurs d’exemple. Dos de cartes&nbsp;: ceux de l’appli.', .2, END - .4)}
+
+  <div class="abs" ${A(END - .4, null, 0, 'fade')} style="left:0;top:0;width:1080px;height:1920px;background:#131020;z-index:20"></div>
+  <div class="abs h" ${A(END - .1, null, 0, 'rise')} style="left:0;top:480px;width:1080px;text-align:center;font-size:92px;z-index:21">Ton prochain échange,<br><span style="color:${C}">ce serait quoi&nbsp;?</span></div>
+  <div class="abs" ${A(END + .4, null, 0, 'rise')} style="left:0;top:0;width:1080px;height:1920px;z-index:21">${closing(820)}</div>`, END + 4);
+</script></body></html>
