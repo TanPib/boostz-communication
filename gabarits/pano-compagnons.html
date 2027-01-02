@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ classeur panoramique les compagnons</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// "Classeur panoramique" (type 7), fri. 05/11/2027, 18:00 (slug pano-compagnons): the companions of four Disney
+// heroes in Lorcana, Polochon (Ariel), Abu (Aladdin), Zazu (Mufasa and Simba) and Pascal (Raiponce), on a binder's
+// double page. Copied from pano-chasseurs-de-primes.html (24/10/2027): a 3240 x 1350 stage cut into three slides that
+// join when swiped (the spine in the middle of slide 2), then a closing slide. Four pockets a page, in the order of
+// the films: on the left each companion's first card, on the right a later one.
+// Cards (French scans from Ravensburger, api.lorcana.ravensburger.com/images/fr/…, 1468 x 2048, the URLs of the
+// app's catalogue, CatalogCard, read on 02/01/2027; names, numbers, types and texts read on the scans):
+// - left: Polochon, La voix de la raison (Premier Chapitre 145/204, Brian Weisz), Abu, Singe malicieux (Premier
+//   Chapitre 103/204, Oleg Yurkov), Zazu, Intendant de la Terre des Lions (Les Terres d'Encres 93/204, Ron Baird; no
+//   Zazu in the Premier Chapitre), Pascal, Compagnon de Raiponce (Premier Chapitre 53/204, Brian Weisz);
+// - right: Polochon, Compagnon de la collectionneuse (Le Retour d'Ursula 144/204, James C Mulligan), Abu, Apparition
+//   pachydermique (Le Règne de Jafar 50/204, Grace Tran), Zazu, Conseiller de Mufasa (Ciel Scintillant 72/204, Kuya
+//   Jaypi), Pascal, Animal de compagnie curieux (Le Retour d'Ursula 151/204, Noukah).
+// Years: release dates of the sets in the app's catalogue (CatalogSet.releaseDate, French releases): Premier
+// Chapitre 2023, Terres d'Encres, Retour d'Ursula and Ciel Scintillant 2024, Règne de Jafar 2025.
+// Facts on screen: all eight carry the classification « Allié » (read on the scans); Polochon 144's ability
+// « JE NE SUIS PAS UN POISSON-LUNE » makes him cost 1 less with an Ariel in play (printed text, paraphrased); the
+// four films (the « story » field of the catalogue, years from Wikipédia): La Petite Sirène (1989), Aladdin (1992),
+// Le Roi lion (1994), Raiponce (2010).
+// Six-week rule: none of these eight cards in PLANNING.md or the captions from 24/09 to 17/12/2027 (grep of
+// 02/01/2027; Polochon 144 was on the « La mer » page of 25/05/2027, 23 weeks earlier). No prices: nothing ages.
+window.PUB = '2027-11-05';
+const G = 'lorcana', GC = GAMES[G][1], WARM = '#F6C177';
+const IMG = (k) => `assets/pcm-${k}-fr.jpg`;
+const PW = 340, PH = Math.round(PW * 2048 / 1468), GAP = 22, PAD = 28, SP = 40;
+const PAGE_W = 4 * PW + 3 * GAP + 2 * PAD, PAGE_H = PH + 2 * PAD;
+const LX = 1620 - SP / 2 - PAGE_W, RX = 1620 + SP / 2, PY = 270;
+// [file key, French name, the card's subtitle, set and year].
+const LEFT = [['polochon-set1-145', 'Polochon', 'La voix de la raison', 'Premier Chapitre, 2023'], ['abu-set1-103', 'Abu', 'Singe malicieux', 'Premier Chapitre, 2023'],
+  ['zazu-set3-93', 'Zazu', 'Intendant de la Terre des Lions', 'Les Terres d’Encres, 2024'], ['pascal-set1-53', 'Pascal', 'Compagnon de Raiponce', 'Premier Chapitre, 2023']];
+const RIGHT = [['polochon-set4-144', 'Polochon', 'Compagnon de la collectionneuse', 'Le Retour d’Ursula, 2024'], ['abu-set8-50', 'Abu', 'Apparition pachydermique', 'Le Règne de Jafar, 2025'],
+  ['zazu-set5-72', 'Zazu', 'Conseiller de Mufasa', 'Ciel Scintillant, 2024'], ['pascal-set4-151', 'Pascal', 'Animal de compagnie curieux', 'Le Retour d’Ursula, 2024']];
+const pocketBox = (px, py) => `<div class="abs" style="left:${px}px;top:${py}px;width:${PW}px;height:${PH}px;border-radius:14px;background:rgba(255,255,255,.07);border:3px solid rgba(255,255,255,.25)"></div>`;
+const filled = (k, px, py) => `${pocketBox(px, py)}<div class="abs" style="left:${px + 4}px;top:${py + 4}px;width:${PW - 8}px;height:${PH - 8}px;border-radius:12px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.5)"><img src="${IMG(k)}" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+  <div class="abs" style="left:${px}px;top:${py}px;width:${PW}px;height:${PH}px;border-radius:14px;background:linear-gradient(135deg,rgba(255,255,255,.2),transparent 38%,transparent 72%,rgba(255,255,255,.1))"></div>`;
+const page = (x, list, tint) => `<div class="abs" style="left:${x}px;top:${PY}px;width:${PAGE_W}px;height:${PAGE_H}px;border-radius:26px;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(29,23,48,.94) 45%,${tint});border:6px solid ${INK};box-shadow:16px 16px 0 ${SHADOW};z-index:2">
+  ${list.map((it, i) => filled(it[0], PAD - 6 + i * (PW + GAP), PAD - 6)).join('')}</div>`;
+// Under each pocket: the name, the card's subtitle, and its set and year in the game's colour.
+const names = (x, list) => list.map((it, i) => `<div class="abs" style="left:${x + PAD + i * (PW + GAP) - 8}px;top:${PY + PAGE_H + 16}px;width:${PW + 16}px;text-align:center">
+  <div class="ui" style="font-size:29px">${it[1]}</div><div style="font-family:Exo;font-weight:600;font-size:21px;color:rgba(245,242,251,.72);margin-top:2px;line-height:1.2">${it[2]}</div><div class="ui" style="font-size:20px;color:${GC};margin-top:4px">${it[3]}</div></div>`).join('');
+const rings = [0, 1].map((k) => `<div class="abs" style="left:${1620 - 46}px;top:${PY + 130 + k * 250}px;width:92px;height:44px;border-radius:22px;border:9px solid ${INK};background:transparent;box-shadow:6px 6px 0 ${SHADOW};z-index:3"></div>`).join('');
+const quote = (x, r, who, text, fill = WARM) => st(x, 985, 940, 170, `<div style="display:flex;align-items:center;gap:30px;height:100%;padding:0 40px;color:${DARK}"><div class="h" style="font-size:38px;line-height:1.04;flex:none;width:280px">${who}</div>
+    <div class="ui" style="font-size:25px;line-height:1.32">${text}</div></div>`, { fill, r, z: 4 });
+const STAGE = `<div class="abs" style="left:0;top:0;width:3240px;height:1350px;background:linear-gradient(90deg,#120E22 0%,#131020 45%,#131020 55%,#150E22 100%)"></div>
+  <div class="abs" style="left:-300px;top:220px;width:1700px;height:1000px;background:radial-gradient(ellipse at 50% 50%,rgba(53,198,188,.13),rgba(53,198,188,0) 62%)"></div>
+  <div class="abs" style="left:1840px;top:220px;width:1700px;height:1000px;background:radial-gradient(ellipse at 50% 50%,rgba(246,193,119,.12),rgba(246,193,119,0) 62%)"></div>
+  <div class="abs lab" style="left:70px;top:60px;font-size:24px;letter-spacing:6px;color:${VSOFT}">CLASSEUR PANORAMIQUE</div>
+  <div class="abs h" style="left:70px;top:112px;font-size:92px;line-height:1">Les compagnons</div>
+  <div class="abs lab" style="left:1080px;top:76px;width:1080px;text-align:center;font-size:24px;letter-spacing:6px;color:${GC}">STORYBORN • ALLIÉ</div>
+  <div class="abs h" style="left:1080px;top:122px;width:1080px;text-align:center;font-size:84px;line-height:1;color:${GC}">des héros Disney,</div>
+  <div class="abs h" style="right:70px;top:112px;font-size:92px;line-height:1">de Polochon à&nbsp;Pascal.</div>
+  ${quote(70, -1, 'Quatre films, quatre amis', 'La Petite Sirène (1989), Aladdin (1992), Le&nbsp;Roi&nbsp;lion (1994) et Raiponce&nbsp;(2010)&nbsp;: un&nbsp;ami à&nbsp;nageoires, à&nbsp;poils, à&nbsp;plumes et à&nbsp;écailles.')}
+  ${st(1150, 985, 940, 170, `<div style="display:flex;align-items:center;justify-content:center;gap:26px;height:100%;padding:0 36px;color:${DARK}"><div class="h" style="font-size:96px;line-height:1">8</div><div class="ui" style="font-size:27px;line-height:1.3">cartes, un même mot imprimé sous leur nom&nbsp;: <b>ALLIÉ</b> (<i>Ally</i> en anglais).</div></div>`, { fill: GC, r: .8, z: 4 })}
+  ${quote(2230, 1, 'Polochon <span style="font-size:.7em">(2024)</span>', 'Sa carte du Retour d’Ursula coûte 1&nbsp;encre de moins si tu as une Ariel en&nbsp;jeu&nbsp;: «&nbsp;Je ne suis pas un poisson-lune&nbsp;».')}
+  ${page(LX, LEFT, 'rgba(53,198,188,.12)')}${page(RX, RIGHT, 'rgba(246,193,119,.12)')}${rings}
+  ${names(LX, LEFT)}${names(RX, RIGHT)}`;
+const slide = (k) => `<div class="abs" style="left:${-k * 1080}px;top:0;width:3240px;height:1350px">${STAGE}</div>
+  ${k === 0 ? `<div class="abs" style="left:70px;top:1262px;z-index:6">${wordmark(46)}</div>${location.hash === '#tiktok' ? '' : '<div class="abs ui mut" style="right:70px;top:1268px;font-size:30px;z-index:6">Swipe →</div>'}` : ''}
+  ${k === 1 ? `<div class="abs ui mut" style="left:0;width:1080px;text-align:center;top:1262px;font-size:27px;z-index:6">À gauche leur première carte, à droite une carte plus&nbsp;récente</div>` : ''}
+  ${k === 0 || k === 2 ? `<div class="abs" style="right:70px;top:46px;display:flex;align-items:center;gap:20px;z-index:6"><div style="text-align:right"><div class="lab" style="font-size:21px;letter-spacing:5px;color:${GC}">${GAMES[G][0]}</div><div style="font-weight:600;font-size:24px;color:rgba(245,242,251,.75);margin-top:2px">Les compagnons</div></div>${emblemDisc(G, 70)}</div>` : ''}
+  ${k === 2 ? src('Cartes françaises&nbsp;: Premier Chapitre 145, 103 et 53, Les Terres d’Encres 93, Le Retour d’Ursula 144 et 151, Ciel Scintillant 72, Le Règne de Jafar 50 (scans Ravensburger, relevés le 02/01/2027). Années des films&nbsp;: Wikipédia. Disney Lorcana&nbsp;: ©&nbsp;Disney, édité par Ravensburger.') : ''}`;
+carousel([
+  ['1-couverture', slide(0)],
+  ['2-double-page', slide(1)],
+  ['3-pascal', slide(2)],
+  ['4-fin', `${ghosts([[100, 520, 80, -6], [900, 540, 90, 8]])}${track(3, 1200, .6)}${head('CLASSEUR PANORAMIQUE', G, 'Les compagnons')}
+    <div class="abs h" style="left:0;top:200px;width:1080px;text-align:center;font-size:84px">Ton compagnon préféré,<br><span style="color:${GC}">c’est lequel&nbsp;?</span></div>
+    <div class="abs mut" style="left:0;top:445px;width:1080px;text-align:center;font-weight:600;font-size:36px">Dis-le en commentaire.</div>
+    ${back(G, 330, 520, 180, -8, 2)}${back(G, 560, 520, 180, 7, 2)}
+    ${closing(820)}`],
+]);
+</script></body></html>

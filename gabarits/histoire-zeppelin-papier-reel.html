@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ histoire de Paper Airplane</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// L'histoire d'une carte (type 22), Reel (sat. 06/11/2027, 18:00, slug histoire-zeppelin-papier): Paper Airplane, the
+// loot card of March of the Legion (2007) that gave paper flying machines to throw in World of Warcraft, and the paper
+// zeppelin it was announced with. Copied from histoire-ancestral-recall-reel.html (29/10/2027: a big counter, each
+// image landing on a pile, the headline and its line under it, the card's cote at the end).
+// The planned subject, « Le Zeppelin en papier, la carte loot », does not exist: the Paper Zeppelin Kit is sold by toy
+// vendors (Dalaran, Stormwind, Orgrimmar) and no loot card gives it (warcraft.wiki.gg « Paper Zeppelin Kit », « Loot
+// card », saved as donnees/pages/hzp-*.txt on 02/01/2027). The loot card of the same family is Paper Airplane, whose kit
+// was first described as making a paper flying machine or a paper zeppelin: that is the story told here.
+// Facts (warcraft.wiki.gg, read on 02/01/2027):
+//  - « March of the Legion (TCG) »: the fourth set of the TCG, Upper Deck Entertainment, 21/11/2007, 319 cards; it
+//    « increased the booster-pack drop rate for Loot cards » and had three: Paper Airplane, Robotic Homing Chicken, Kiting.
+//  - « Paper Airplane (March of the Legion Loot) »: Ability, cost 1, loot 1/3, « Redeem at www.ude.com/loot », art
+//    Boros-Szikszai; the regular card is the rare 130/319 (« Whee! », Zoltan Boros & Gabor Szikszai). Both read on the scans.
+//  - « Loot card »: a scratch-off hides a 25-digit code; the item is collected from Landro Longshot in Booty Bay
+//    (Baie-du-Butin in the French game).
+//  - « Paper Flying Machine Kit »: the card's odds « around 1/121 booster packs » (the wiki gives no source: « d'après
+//    warcraft.wiki.gg »); added in patch 2.3.0 (13/11/2007, « Patch 2.3.0 » page), eight days before the set; in the
+//    Toy Box since patch 6.0.2; Landro Longshot can also list it on the Black Market Auction House, opening bid 15 000 gold.
+//  - « Paper Flying Machine »: the kit makes them one at a time, up to 5 in the bags (unique 5), they last 30 minutes; thrown at a friendly player
+//    « if they have free room in their pack they will catch it »; « Originally the Paper Flying Machine Kit was described
+//    as creating either a Paper Flying Machine or Paper Zeppelin when used (50% chance of either) but when released, does
+//    not work this way (only creates Paper Flying Machines) ».
+//  - In-game image: File:Paper Airplane.jpg (« Paper zeppelins and airplanes », 550 x 532, warcraft.wiki.gg): paper flying
+//    machines and, bottom right, a paper zeppelin.
+// The cote: the app's CardPrice for the loot printing (game wow, catalogCardId cmsdagjce02asriao0znrtkez, TCGplayer via
+// tcgcsv, product 27248, English card), 9,82 $ = 9,28 € at the ECB rate of 31/12/2026 (0,94473), updated 01/01/2027
+// 14:20 UTC. The regular printing has no price in the app. TO CHECK AGAIN before 06/11/2027 (rafraichir of the post).
+// The game was printed in English only: card and item names stay in English. Not the X-51 Nether-Rocket loot of the
+// zoom mystère of 03/11 (another set, another card); grep of PLANNING.md and the captions, 02/01/2027.
+window.PUB = '2027-11-06';
+const C = GAMES.wow[1], SKY = '#8FD0F5';
+const STEP = 4.6, T0 = 3.6;
+const IMG = { loot: 'assets/hzp-loot-card.png', rare: 'assets/hzp-carte-normale.png', jeu: 'assets/hzp-avions-jeu.jpg' };
+const CW = 450, CH = Math.round(CW * 1040 / 745), CX = 315, CY = 530;
+const USD = 9.82, EURO = 9.28, PDAY = '01/01/2027', RDAY = '31/12/2026';
+const fr = (s) => s.replace(/(\d) (?=\d{3})/g, '$1&nbsp;');
+// The in-game picture, in a sticker frame where the card stands (550 x 532 shown at 450 x 435, 0.82x).
+const shot = (attrs, ring) => `<div class="abs" ${attrs} style="left:${CX}px;top:${CY + 60}px;width:${CW}px;height:435px;border:7px solid ${INK};border-radius:26px;overflow:hidden;box-shadow:14px 14px 0 ${SHADOW};z-index:9;box-sizing:content-box;background:#000"><img src="${IMG.jeu}" style="width:100%;height:100%;display:block">
+  ${ring ? `<div style="position:absolute;left:${CW * .665}px;top:${435 * .39}px;width:${CW * .3}px;height:${435 * .45}px;border:7px solid ${C};border-radius:50%;box-sizing:border-box;box-shadow:0 0 0 4px ${SHADOW}"></div>` : ''}</div>`;
+// [big counter, label, headline, line, image ('loot', 'rare', 'jeu' or 'jeu-ring'), rotation, note under the image]
+const BEATS = [
+  ['2007', '21/11/2007 · MARCH OF THE LEGION', 'Une carte<br>à gratter.', 'Le 4<sup>e</sup> set du JCC World of Warcraft cache 3&nbsp;cartes loot&nbsp;: sous la case, un code pour le jeu&nbsp;vidéo.', 'loot', -4, 'Paper Airplane, LEGION LOOT 1/3'],
+  ['130', 'LA RARE 130/319 DU MÊME SET', 'La même,<br>en rare.', 'Même dessin, sans case ni code. La loot, elle, sort environ une fois sur 121&nbsp;boosters.', 'rare', 3, 'Paper Airplane, rare 130/319'],
+  ['5', 'JUSQU’À 5 DANS TES SACS · EN JEU LE 13/11/2007', 'Des avions<br>à lancer.', 'Le kit les fabrique un par un. Lance-en un à un autre joueur&nbsp;: il l’attrape s’il a de la place dans ses sacs.', 'jeu', 0, 'Dans World of Warcraft (warcraft.wiki.gg)'],
+  ['50 %', 'ANNONCÉ&nbsp;: UN AVION OU UN ZEPPELIN', 'Et le<br>zeppelin&nbsp;?', 'Le kit devait donner, une fois sur deux, un zeppelin en papier. À la sortie&nbsp;: que des avions.', 'jeu-ring', 0, 'Le zeppelin en papier, lui, vient d’un autre kit'],
+  ['15&nbsp;000', 'AU MARCHÉ NOIR, EN PIÈCES D’OR', 'Sans la<br>carte&nbsp;?', 'Landro Longshot peut aussi le mettre aux enchères du marché noir. Mise de départ&nbsp;: 15&nbsp;000 pièces d’or.', 'loot', 4, 'La carte, à échanger à Baie-du-Butin'],
+];
+const END = T0 + BEATS.length * STEP + .6;
+const beat = ([big, k, t, b, img, r, note], i) => {
+  const at = T0 + i * STEP, out = i === BEATS.length - 1 ? END - .3 : at + STEP - .3;
+  const pic = img.startsWith('jeu') ? shot(A(at, out, 0), img === 'jeu-ring') : card(IMG[img], CX + [0, 14, 0, 0, 18][i], CY + i * 4, CW, r, 3 + i, { h: CH, attrs: A(at, END - .3, r) });
+  return `${pic}
+  <div class="abs h" ${A(at, out, 0, 'rise')} style="left:0;top:240px;width:1080px;text-align:center;font-size:170px;line-height:1;color:${C}">${big}</div>
+  <div class="abs lab" ${A(at + .1, out, 0, 'rise')} style="left:40px;right:40px;top:440px;text-align:center;font-size:25px;letter-spacing:4px;color:${VSOFT}">${k}</div>
+  <div class="abs ui" ${A(at + .4, out, 0, 'fade')} style="left:0;top:${CY + CH + 40}px;width:1080px;text-align:center;font-size:22px;color:rgba(245,242,251,.55)">${note}</div>
+  <div class="abs h" ${A(at + .3, out, 0, 'rise')} style="left:70px;width:440px;top:${CY + CH + 92}px;font-size:60px;line-height:1.05">${t}</div>
+  <div class="abs mut" ${A(at + .7, out, 0, 'rise')} style="left:540px;right:60px;top:${CY + CH + 96}px;font-weight:600;font-size:30px;line-height:1.34">${b}</div>`;
+};
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[70, 700, 70, -8], [930, 760, 70, 7]])}</div>
+  ${reelPath('M-20 1840 C160 1800 300 1890 520 1850 S860 1790 1100 1830')}
+  <div class="abs" ${A(.2, END - .3, 0, 'rise')} style="left:70px;top:110px;display:flex;align-items:center;gap:22px">${emblemDisc('wow', 84)}<div><div class="lab" style="font-size:26px;letter-spacing:6px;color:${C}">WARCRAFT</div><div class="lab" style="font-size:24px;letter-spacing:5px;color:${VSOFT};margin-top:6px">L’HISTOIRE D’UNE CARTE</div></div></div>
+  ${card(IMG.loot, 290, 330, 500, -3, 3, { h: Math.round(500 * 1040 / 745), attrs: A(.3, T0 - .3, -3) })}
+  <div class="abs h" ${A(.8, T0 - .3, 0, 'rise')} style="left:0;top:1090px;width:1080px;text-align:center;font-size:96px;line-height:1.06">Un zeppelin en papier&nbsp;?<br><span style="color:${SKY}">Presque.</span></div>
+  <div class="abs mut" ${A(1.4, T0 - .3, 0, 'rise')} style="left:80px;right:80px;top:1320px;text-align:center;font-weight:600;font-size:38px;line-height:1.3">Paper Airplane, la carte loot<br>de March of the Legion (2007).</div>
+  ${BEATS.map(beat).join('')}
+  <div class="abs" ${A(T0, END - .3, 0, 'fade')} style="left:70px;right:70px;top:1590px;text-align:center;font-family:Exo;font-size:21px;line-height:1.4;color:rgba(255,255,255,.45)">Sources&nbsp;: warcraft.wiki.gg (le set, les cartes, la carte loot, le kit, les machines volantes, le patch 2.3.0&nbsp;; la chance par booster est celle du wiki), relevé le 02/01/2027. Images&nbsp;: warcraft.wiki.gg (cartes anglaises, capture du jeu). World of Warcraft&nbsp;: ©&nbsp;Blizzard Entertainment.</div>
+  <div class="abs h" ${A(END, null, 0, 'rise')} style="left:0;top:330px;width:1080px;text-align:center;font-size:80px;line-height:1.08">Et aujourd’hui&nbsp;?<br><span style="color:${C}">Sa cote.</span></div>
+  ${card(IMG.loot, 390, 560, 300, -3, 3, { h: Math.round(300 * 1040 / 745), attrs: A(END + .4, null, -3) })}
+  ${st(290, 1010, 500, 160, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:96px;color:${DARK}">${eur(EURO)}</div>`, { fill: C, r: -2, z: 6, attrs: A(END + .8, null, -2) })}
+  <div class="abs mut" ${A(END + 1.1, null, 0, 'rise')} style="left:70px;right:70px;top:1195px;text-align:center;font-weight:600;font-size:30px;line-height:1.35">La version loot, carte anglaise&nbsp;: ${usd(USD).replace(' $', '&nbsp;$')} sur TCGplayer,<br>convertis au taux BCE du ${RDAY}.<br>Cote de l’appli BoostZ, le&nbsp;${PDAY}.</div>
+  <div ${A(END + 1.4, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(1440, 100)}</div>`, END + 4.4);
+</script></body></html>

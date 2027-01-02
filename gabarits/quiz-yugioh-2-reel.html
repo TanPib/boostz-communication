@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ quiz Yu-Gi-Oh! n° 2</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script><script src="propals2.js"></script>
+</head><body><script>
+// « Le quiz TCG » (type 37), Yu-Gi-Oh! n° 2: the duellists of the anime and their cards, thu. 04/11/2027 18:00,
+// id 2027-11-04-2, slug quiz-yugioh-2. Copied from quiz-2026-reel.html (31/12/2026), the direction « Sur le tapis »
+// TanPib chose on 24/12/2026 after rejecting the sticker quiz (« le look dégueulasse et peu travaillé »): the real
+// cards in sleeves on a playmat seen from above, text on soft shadows, the card back of the game while a question
+// runs, the real card dropped onto the mat with the answer. Only the questions, the opening cards and the end change.
+// The hook is accroche.html#quiz-yugioh-2-tapis, on the same mat.
+//
+// The five questions, one per series, in order (Yugipedia pages saved as donnees/pages/qyg2-*.json, read on
+// 02/01/2027; French names of the cards as printed, of the characters as in the French dub):
+//  1. Duel Monsters: Mai Valentine plays the Harpie Ladies (Yugipedia « Mai Valentine »: deck « Harpie/Amazoness »;
+//     « she believed her "Harpie Lady" cards were the closest she would ever have to friends »). Wrong answers:
+//     Téa Gardner and Ishizu Ishtar, who play no Harpie. Card: Dame Harpie DPBC&#8209;FR037, 1re Édition (Yugipedia,
+//     543 x 800).
+//  2. Duel Monsters, Battle City: Le Dragon Ailé de Râ is Marik Ishtar's (Yugipedia « Marik Ishtar »: his Rare Hunters
+//     uncovered Ra, Odion played a counterfeit Ra for him; « The Winged Dragon of Ra (anime) », decks: Odion, Yami
+//     Marik, Yugi Muto, Yami Yugi: it ends in Yugi's deck). Wrong answers: Bakura and Pegasus. Card: Le Dragon Ailé de
+//     Râ SBCB&#8209;FR203 (the scan of the 09/03 zoom, Yugipedia, 686 x 1000), last shown on 02/08/2027, 13 weeks earlier.
+//  3. GX: as a child, Jaden Yuki won a KaibaCorp card design contest with the Neo-Spacians and Neos, and « the cards
+//     he designed were launched into space to be imbued with space waves » (Yugipedia « Jaden Yuki », episode 62).
+//     Card: Néos, HÉROS Élémentaire POTD&#8209;FR001, 1re Édition (Yugipedia, 875 x 1257); its text reads « Un nouvel Héros
+//     Élémentaire a émergé du Néo-Space ! ».
+//  4. 5D's: Jack Atlas, King of Turbo Duels, and Red Dragon Archfiend (Yugipedia « Jack Atlas »: infobox image
+//     « Jack alongside Red Dragon Archfiend », « both he and his Red Dragon Archfiend card have their own action
+//     figures »; Stardust Dragon is Yusei's, Black Rose Dragon Akiza's: « Akiza alongside Black Rose Dragon »). The
+//     two wrong answers are named only, not shown (both were on the « Les dragons » page of 25/10/2027). Card: Dragon
+//     Rouge Archdémon TDGS&#8209;FR041, 1re Édition (Yugipedia, 693 x 997).
+//  5. ARC-V: Yuya Sakaki performs the first Pendulum Summons, in episode 1, with Odd-Eyes Pendulum Dragon (Yugipedia
+//     « Yuya Sakaki »: « He is the pioneer of Pendulum Summoning », « Yuya performed the first Pendulum Summons »).
+//     Wrong answers: Yuma Tsukumo (ZEXAL) and Yusei Fudo (5D's). Card: Dragon Pendule aux Yeux Impairs DUEA&#8209;FR004,
+//     Rare Secrète, 1re Édition (Yugipedia, 546 x 800).
+// The right answers are B, C, A, B, A. Nothing gives an answer away before its reveal: the BoostZ Yu-Gi-Oh! card back
+// while a question runs; the real card, the explanation and the source line come with the answer.
+// The opening cards answer nothing: Gardien Celte DDY&#8209;F008, Jugement Solennel MRD&#8209;F127, Pot de Cupidité DPKB-FR029
+// (French scans of the quiz n° 1 of 11/04/2027, seven months earlier).
+// Six-week rule: not the cards of « Choisis ton duelliste » (04/10: Magicien Sombre, Dragon Blanc aux Yeux Bleus,
+// Magicien du Temps, Bubbleman), of the « Les dragons » page (25/10: Slifer, Dragon Poussière d'Étoile, Dragon Rose
+// Noire), Exodia (14/10) or the Halloween page (18/10); grep of PLANNING.md and the captions, 02/01/2027.
+// No price: nothing here ages. No launch date: closing() says « bientôt ».
+window.PUB = '2027-11-04';
+const TAIL = ' Réponses vérifiées le&nbsp;02/01/2027.';
+// [game, question, [answers], right, full answer, image, w, h, source, image on the mat while the question runs]
+const YGO = 'Yu&#8209;Gi&#8209;Oh!&nbsp;: ©&nbsp;Studio Dice / Shueisha, TV TOKYO, KONAMI.';
+// [game, question, [answers], right, full answer, image, w, h, source, image on the mat while the question runs, series]
+const Q = [
+  ['yugioh', 'Dans l’anime, quelle duelliste joue les Dames&nbsp;Harpies&nbsp;?',
+    ['Téa Gardner', 'Mai Valentine', 'Ishizu Ishtar'], 1,
+    'Mai Valentine. Au début, elle voit même ses cartes Dame Harpie comme ses seules&nbsp;amies.',
+    'assets/qyg2-harpie-dpbc-fr.png', 543, 800,
+    'Source&nbsp;: Yugipedia (Mai Valentine). Carte&nbsp;: Dame Harpie DPBC&#8209;FR037 (Yugipedia). ' + YGO, null, 'DUEL MONSTERS'],
+  ['yugioh', 'À Bataille-Ville, à qui appartient Le Dragon Ailé de&nbsp;Râ&nbsp;?',
+    ['Bakura', 'Pegasus', 'Marik Ishtar'], 2,
+    'À Marik Ishtar. À la fin du tournoi, la carte passe dans le deck de&nbsp;Yugi.',
+    'assets/zm-ygo-ra-sbcb-fr203.png', 686, 1000,
+    'Sources&nbsp;: Yugipedia (Marik Ishtar, Le Dragon Ailé de Râ dans l’anime). Carte&nbsp;: SBCB&#8209;FR203 (Yugipedia). ' + YGO, null, 'DUEL MONSTERS'],
+  ['yugioh', 'Enfant, Jaden Yuki dessine Néos pour KaibaCorp. Où ses cartes partent&#8209;elles&nbsp;?',
+    ['Dans l’espace', 'Au fond de la mer', 'Dans une pyramide'], 0,
+    'Dans l’espace, pour recevoir des «&nbsp;ondes cosmiques&nbsp;». Sa carte le dit&nbsp;: il vient du Néo&#8209;Space.',
+    'assets/qyg2-neos-potd-fr.png', 875, 1257,
+    'Source&nbsp;: Yugipedia (Jaden Yuki, épisode 62 de GX). Carte&nbsp;: Néos, HÉROS Élémentaire POTD&#8209;FR001 (Yugipedia). ' + YGO, null, 'GX'],
+  ['yugioh', 'Dans 5D’s, quel dragon accompagne Jack Atlas, le Roi des Turbo&nbsp;Duels&nbsp;?',
+    ['Dragon Poussière d’Étoile', 'Dragon Rouge Archdémon', 'Dragon Rose Noire'], 1,
+    'Le Dragon Rouge Archdémon. Poussière d’Étoile est celui de Yusei, Rose Noire celui d’Akiza.',
+    'assets/qyg2-archdemon-tdgs-fr.jpg', 693, 997,
+    'Sources&nbsp;: Yugipedia (Jack Atlas, Akiza Izinski). Carte&nbsp;: Dragon Rouge Archdémon TDGS&#8209;FR041 (Yugipedia). ' + YGO, null, '5D’S'],
+  ['yugioh', 'Dans ARC-V, qui réalise la toute première Invocation&nbsp;Pendule&nbsp;?',
+    ['Yuya Sakaki', 'Yuma Tsukumo', 'Yusei Fudo'], 0,
+    'Yuya Sakaki, dès l’épisode&nbsp;1, avec son Dragon Pendule aux Yeux&nbsp;Impairs.',
+    'assets/qyg2-yeux-impairs-duea-fr.png', 546, 800,
+    'Source&nbsp;: Yugipedia (Yuya Sakaki). Carte&nbsp;: Dragon Pendule aux Yeux Impairs DUEA&#8209;FR004 (Yugipedia). ' + YGO, null, 'ARC-V'],
+];
+const OPEN = [['assets/qyg-celte-ddy-fr.png', 1174, 1700], ['assets/qyg-pot-dpkb-fr.png', 705, 1000], ['assets/qyg-jugement-mrd-fr.png', 600, 870]];
+const OPEN_SRC = 'Cartes&nbsp;: Gardien Celte DDY&#8209;F008, Pot de Cupidité DPKB&#8209;FR029, Jugement Solennel MRD&#8209;F127 (Yugipedia).';
+const S0 = 3.0, QD = 8.0, END = S0 + Q.length * QD, TOT = END + 5.0;
+const TQ = (k) => { const s = S0 + k * QD; return { s, o: s + QD - .45, rev: s + 4.7 }; };
+window.KEY = [1.4, ...Q.map((_, k) => +(TQ(k).s + 3.0).toFixed(2)), ...Q.map((_, k) => +(TQ(k).rev + 1.6).toFixed(2)), +(END + 3.8).toFixed(2)];
+const fitSize = (iw, ih, W, H) => { const r = Math.min(W / iw, H / ih); return [Math.round(iw * r), Math.round(ih * r)]; };
+const seen = (t) => t.replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, ' ').length;
+const SRCCSS = (c) => `font-family:Exo;font-size:23px;line-height:1.35;color:${c};text-align:center`;
+
+const MAT = 'assets/quiz-tapis-fond-ia.jpg';
+const layer = (attrs, html, z = 8) => `<div class="abs" style="left:0;top:0;width:1080px;height:1920px;z-index:${z}" ${attrs}>${html}</div>`;
+// A card back (or the question's own card) dealt onto the mat: it slides in from the right at t0,
+// and slides away to the left at t1 (when the real card drops), or fades at t1 if it stays.
+const DEAL = (t0, t1, away = 1) => `data-deal="${t0},${t1},${away}"`;
+// A real card dropped onto the mat at t0: it falls from above (larger, its shadow wide and soft),
+// lands, settles, and leaves with the scene at t1.
+const DROP = (t0, t1) => `data-drop="${t0},${t1}"`;
+
+// The scrims and the wordmark stay for the whole Reel (one layer, never faded):
+// per-scene copies left the bare, brighter mat for 0.3 s at every change of scene
+// (contrôle qualité, 24/12/2026). No AI mention on screen (TanPib, 24/12/2026: « plus de mention IA »). The scrims' extent eases from one scene's layout to the next.
+const CHROME = `<div class="abs" id="scrT" style="left:0;top:0;width:1080px;height:700px;background:linear-gradient(rgba(0,0,0,.8),rgba(0,0,0,.56) 60%,rgba(0,0,0,0));z-index:8"></div>
+  <div class="abs" id="scrB" style="left:0;top:1250px;width:1080px;height:670px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.645) 28%,rgba(0,0,0,.86));z-index:8"></div>
+  ${box(60, 70, 400, wordmark(54), 'z-index:10')}`;
+// [time, top scrim height, bottom scrim top]: the intro (= the hook's layout), the questions, the end.
+const SCR = [[S0 - .45, 700, 1250], [S0 + .05, 620, 1150], [END - .45, 620, 1150], [END + .05, 640, 1180]];
+
+// The three opening cards are on the mat from the first frame, where the hook left them
+// (accroche.html#quiz-2026-tapis keeps them, with the scrims, the wordmark and both credit lines,
+// through the dissolve): no card vanishes and drops again. Dedenne 093/088 (Équilibre Parfait,
+// 27/03/2026, French print, TCGdex) replaces the Pikachu 047/128, which is answer 2's card.
+const intro = () => `${box(60, 175, 960, '<div class="h" style="font-size:100px;color:#fff;line-height:1">5 questions,<br>3 secondes chacune</div>', 'z-index:10', A(.25, S0 - .45, 0, 'rise'))}
+  ${box(60, 400, 960, '<div class="ui" style="font-size:46px;color:#fff;line-height:1.2">Puis la vraie carte tombe sur le tapis.</div>', 'z-index:10', A(.55, S0 - .45, 0, 'rise'))}
+  ${photoCard(OPEN[0][0], 100, 640, 380, 529, -9, A(-1, S0 - .45, 0, 'fade'), { sleeve: true })}${photoCard(OPEN[2][0], 600, 600, 380, 531, 8, A(-1, S0 - .45, 0, 'fade'), { sleeve: true })}${photoCard(OPEN[1][0], 330, 960, 400, 550, -2, A(-1, S0 - .45, 0, 'fade'), { sleeve: true, z: 7 })}
+  ${box(60, 1790, 960, OPEN_SRC, SRCCSS('rgba(255,255,255,.7)') + ';z-index:10', A(-1, S0 - .45, 0, 'fade'))}`;
+
+const question = ([g, text, ans, right, full, img, iw, ih, srcT, pre, series], k) => {
+  const { s, o, rev } = TQ(k), GC = GAMES[g][1], [cw, ch] = pre ? fitSize(iw, ih, 420, 600) : fitSize(iw, ih, 520, 620);
+  const cx = pre ? 590 : 540 - cw / 2, cy = pre ? 540 : 520, rot = k % 2 ? 4 : -4;
+  return `${box(700, 82, 320, `<div class="ui" style="text-align:right;font-size:40px;color:#fff">${k + 1}/5</div>`, '', A(s, o, 0, 'fade'))}
+  ${box(60, 160, 960, `<span class="lab" style="font-size:34px;letter-spacing:5px;color:${GC}">QUESTION ${k + 1} · ${series}</span>`, '', A(s, o, 0, 'fade'))}
+  ${box(60, 215, 960, `<div class="h" style="font-size:${text.length > 110 ? 58 : 64}px;line-height:1.08;color:#fff">${text}</div>`, '', A(s + .05, o, 0, 'rise'))}
+  ${pre ? photoCard(pre[0], 40, 600, 540, 387, -7, DEAL(s + .25, o, 0), { sleeve: true, z: 5 }) : photoCard(`assets/dos-${g}.svg`, 110, 560, 440, 616, rot, DEAL(s + .25, rev), { sleeve: true, glare: false })}
+  ${photoCard(img, cx, cy, cw, ch, pre ? 6 : rot, DROP(rev, o), { sleeve: true, z: 7, bg: '#111' })}
+  ${[3, 2, 1].map((n, i) => box(600, pre ? 610 : 680, 440, `<div class="h" style="text-align:center;font-size:320px;line-height:1;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.6)">${n}</div>`, 'z-index:12', A(s + 2.2 + i * .8, s + 2.95 + i * .8, 0))).join('')}
+  ${ans.map((a, j) => { const y = 1250 + j * 98, ok = j === right, fs = seen(a) > 30 ? 40 : seen(a) > 24 ? 44 : 48;
+    return box(60, y, 960, `<div style="display:flex;align-items:center;gap:24px;height:86px;padding:0 24px"><span class="h" style="font-size:50px;color:${GC}">${'ABC'[j]}</span><span class="ui" style="font-size:${fs}px;color:#fff">${a}</span></div>`, '', A(s + .5 + j * .15, rev + (ok ? 0 : .1), 0, 'rise'))
+      + (ok ? box(60, y, 960, `<div style="display:flex;align-items:center;gap:24px;height:86px;padding:0 24px;background:${GC};border-radius:14px"><span class="h" style="font-size:50px;color:${INKD}">${'ABC'[j]}</span><span class="ui" style="font-size:${fs}px;color:${INKD};flex:1;white-space:nowrap">${a}</span>${tick(54)}</div>`, 'z-index:11', A(rev, o, 0, 'fade'))
+        : box(60, y, 960, `<div style="display:flex;align-items:center;gap:24px;height:86px;padding:0 24px;opacity:.4"><span class="h" style="font-size:50px;color:#fff">${'ABC'[j]}</span><span class="ui" style="font-size:${fs}px;color:#fff;text-decoration:line-through;text-decoration-thickness:4px">${a}</span></div>`, 'z-index:11', A(rev + .4, o, 0, 'fade'))); }).join('')}
+  ${box(60, 1560, 960, `<div class="ui" style="font-size:40px;line-height:1.25;color:#fff">${full}</div>`, '', A(rev + .3, o, 0, 'rise'))}
+  ${box(60, 1745, 960, srcT + TAIL, SRCCSS('rgba(255,255,255,.75)'), A(rev + .4, o, 0, 'fade'))}`;
+};
+
+// The end: the four real answer cards dropped in a fan, the score call, then the closing.
+const end = () => `${[[Q[0][5], 100, 650, -10], [Q[2][5], 280, 605, -4], [Q[3][5], 460, 615, 5], [Q[4][5], 640, 660, 10]].map(([im, x, y, r], i) => photoCard(im, x, y, 300, 418, r, DROP(END + .1 + i * .2, null), { sleeve: true, z: 5 + i })).join('')}
+  ${box(60, 150, 960, `<div class="h" style="font-size:118px;line-height:1;color:#fff">Ton score<br><span style="color:${GAMES.yugioh[1]}">sur 5&nbsp;?</span></div><div class="ui" style="margin-top:26px;font-size:46px;color:#fff;line-height:1.25">Dis-le en commentaire.</div>`, '', A(END + 1.0, null, 0, 'rise'))}
+  ${layer(A(END + 1.8, null, 0, 'rise'), closing(1320, 120), 10)}`;
+
+reel2(`${bleed(MAT, '', '', `0,${TOT},1,1.06`)}${CHROME}${intro()}${Q.map(question).join('')}${end()}`, TOT);
+document.head.insertAdjacentHTML('beforeend', '<style>.reel{background:#2B2B2E}</style>');
+
+// The two card moves of the direction, on top of reel()'s entrances.
+{
+  const deals = [...document.querySelectorAll('[data-deal]')].map((el) => [el, ...el.dataset.deal.split(',').map(Number)]);
+  const drops = [...document.querySelectorAll('[data-drop]')].map((el) => { const [a, b] = el.dataset.drop.split(','); return [el, el.firstElementChild, +a, b === 'null' ? Infinity : +b]; });
+  const ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+  const base = window.render;
+  window.render = (t) => {
+    base(t);
+    const scrT = document.getElementById('scrT'), scrB = document.getElementById('scrB');
+    let i = 0; while (i < SCR.length - 1 && t >= SCR[i + 1][0]) i++;
+    const [ta, ha, ya] = SCR[i], [tb, hb, yb] = SCR[Math.min(i + 1, SCR.length - 1)];
+    const u = t <= ta ? 0 : tb > ta ? ease((t - ta) / (tb - ta)) : 1;
+    scrT.style.height = (ha + (hb - ha) * u) + 'px';
+    const y = ya + (yb - ya) * u; scrB.style.top = y + 'px'; scrB.style.height = (1920 - y) + 'px';
+    for (const [el, t0, t1, away] of deals) {
+      const p = out3((t - t0) / .6), q = ease((t - t1) / .5);
+      const x = 760 * (1 - p) - (away ? 1000 * q : 0), r = 14 * (1 - p) - (away ? 10 * q : 0);
+      el.style.opacity = t < t0 ? 0 : away ? 1 : 1 - out3((t - t1) / .35);
+      el.style.transform = `translate(${x}px, ${-40 * (1 - p)}px) rotate(${r}deg)`;
+    }
+    for (const [el, inner, t0, t1] of drops) {
+      const p = clamp((t - t0) / .42), f = p * p, h = 1 - f, settle = clamp((t - t0 - .42) / .25);
+      const lv = out3((t - t1) / .35);
+      el.style.opacity = clamp(p / .25) * (1 - lv);
+      el.style.transform = `translateY(${-34 * h - 30 * lv}px) scale(${1.16 - .16 * f - .015 * Math.sin(Math.PI * settle)})`;
+      inner.style.boxShadow = `0 ${34 + 90 * h}px ${46 + 110 * h}px rgba(0,0,0,${(.42 - .2 * h).toFixed(3)}),0 ${6 + 30 * h}px ${12 + 40 * h}px rgba(0,0,0,${(.35 - .25 * h).toFixed(3)})`;
+    }
+  };
+  window.render(0);
+}
+</script></body></html>

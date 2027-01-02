@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ repère les faux Pikachu Illustrateur</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// Repère la contrefaçon (type 19), Pokémon (fri. 05/11/2027, 10:00, slug contrefacon-replicas): the fake Pikachu
+// Illustrator and the « replicas » sold online. Copied from contrefacon-coffrets-pokemon-reel.html (18/06/2027: one
+// sign per scene, rings on the photo, a note sticker, a source line).
+// Photos: CGC Cards, « Counterfeit Card Alert: Pokémon Illustrator » (cgccards.com/news/article/11934, 10/08/2023,
+// saved in donnees/pages/czr-cgc-11934.html, read on 02/01/2027): a real counterfeit submitted to CGC for grading
+// and rejected, photographed next to a genuine copy, in four pairs: the front (330 x 457), a close-up of the art
+// (550 x 310), under ultraviolet (330 x 464) and under infrared (550 x 305). These are the only sizes CGC serves
+// (thumbnails « _tb »): shown at 1.27 to 1.33x, never more. Left = counterfeit, right = genuine, as in the article.
+// What CGC says, in its order: the fake's font is different and smaller; its set symbol (bottom right) is larger; the
+// « s » and the « A » of « Illus Atsuko » are too close; its colours are duller and the holo pattern is different;
+// under UV the genuine foil reflects much of the light, the fake's looks much darker; under infrared the fake's art
+// sits lower (Pikachu's paintbrush short of the top of the art box) and its holofoil looks grey and washed out.
+// Also from the article: 39 winners of CoroCoro art contests (1997 and 1998) received the card, 2 more were released
+// later by someone involved in the creation of the TCG: 41 known.
+// The « replicas »: Rorz Cards, « Fake Pikachu Cards » (rorzcards.com/fake-pokemon-cards/pikachu, published
+// 19/09/2026, saved in donnees/pages/czr-rorz-pikachu.html): « any "Illustrator" offered outside a major auction house
+// is a replica »; it only sells graded, at auction. No photo of a replica listing is shown (sellers' photos, no
+// consent): the replicas are named, not pictured.
+// The record: Logan Paul's PSA 10, 16 492 000 $ at Goldin on 16/02/2026 (Guinness World Records, CNN: the sources of
+// the 08/05/2027 story of the card and of the « records 2026 » post), 13 911 429,78 € at the ECB rate of that day
+// (1,1855 $ for 1 €, the rate used in records-2026.html): « plus de 13,9 millions d'euros ».
+// The card was last in a post on 08/05/2027 (its story), 26 weeks earlier; grep of PLANNING.md, 02/01/2027.
+window.PUB = '2027-11-05';
+const C = GAMES.pokemon[1], FAKE = '#F2545B';
+const IMG = {
+  ff: ['assets/czr-cgc-fausse-face.jpg', 330, 457], vf: ['assets/czr-cgc-vraie-face.jpg', 330, 459],
+  fz: ['assets/czr-cgc-fausse-zoom.jpg', 550, 312], vz: ['assets/czr-cgc-vraie-zoom.jpg', 550, 310],
+  fu: ['assets/czr-cgc-fausse-uv.jpg', 330, 464], vu: ['assets/czr-cgc-vraie-uv.jpg', 330, 463],
+  fi: ['assets/czr-cgc-fausse-ir.jpg', 550, 305], vi: ['assets/czr-cgc-vraie-ir.jpg', 550, 303],
+};
+const T0 = 4.4, STEP = 5.8;
+// A region [x0, y0, x1, y1] of a photo (its pixels), w px wide, in a sticker frame of the given colour.
+const crop = ([img, iw, ih], [x0, y0, x1, y1], x, y, w, r, attrs, b = INK) => {
+  const k = w / (x1 - x0), h = Math.round((y1 - y0) * k);
+  return `<div ${attrs} class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);border:8px solid ${b};border-radius:24px;overflow:hidden;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box">
+    <img src="${img}" style="position:absolute;left:${-x0 * k}px;top:${-y0 * k}px;width:${iw * k}px;height:${ih * k}px;max-width:none"></div>`;
+};
+const whole = (p, x, y, w, r, attrs, b) => crop(p, [0, 0, p[1], p[2]], x, y, w, r, attrs, b);
+const ring = (cx, cy, rx, ry, attrs = '', c = C) => `<svg ${attrs} class="abs" width="${2 * rx + 60}" height="${2 * ry + 60}" style="left:${cx - rx - 30}px;top:${cy - ry - 30}px;overflow:visible;z-index:7;filter:drop-shadow(6px 6px 0 ${SHADOW})">${[[INK, 17], [c, 9]].map(([cc, w]) => `<ellipse cx="${rx + 30}" cy="${ry + 30}" rx="${rx}" ry="${ry}" fill="none" stroke="${cc}" stroke-width="${w}"/>`).join('')}</svg>`;
+const tag = (x, y, w, text, color, attrs, align = 'center') => `<div ${attrs} class="abs ui" style="left:${x}px;top:${y}px;width:${w}px;text-align:${align};font-size:30px;letter-spacing:3px;color:${color}">${text}</div>`;
+const note = (y, h, html, r, attrs, size = 38) => st(70, y, 940, h, `<div class="ui" style="display:flex;align-items:center;height:100%;padding:0 48px;font-size:${size}px;line-height:1.28;color:${DARK}"><div>${html}</div></div>`, { fill: C, r, z: 6, attrs });
+const SRC = 'Photos d’une vraie contrefaçon (à gauche) et d’une vraie carte (à droite)&nbsp;: CGC Cards, «&nbsp;Counterfeit Card Alert: Pokémon Illustrator&nbsp;» (10/08/2023), relevé le 02/01/2027.';
+// Two fronts side by side: 440 px wide (1.33x), the fake on the left.
+const FW = 440, FY = 380, FK = FW / 330, FX = [70, 570];
+const atF = (s, x, y) => [FX[s] + 8 + x * FK, FY + 8 + y * FK];
+// Two close-ups stacked: 700 px wide (1.27x), the fake on top.
+const ZW = 700, ZX = 190, ZY = [370, 850];
+const pairF = (a, b, d) => `${tag(FX[0], FY - 56, FW + 16, 'LA FAUSSE', FAKE, d(.1, 'fade'))}${tag(FX[1], FY - 56, FW + 16, 'LA VRAIE', DONE, d(.1, 'fade'))}
+  ${whole(a, FX[0], FY, FW, -1.5, d(.15, 'rise', -1.5), FAKE)}${whole(b, FX[1], FY, FW, 1.5, d(.3, 'rise', 1.5), DONE)}`;
+const pairZ = (a, b, d) => `${tag(ZX, ZY[0] - 52, ZW + 16, 'LA FAUSSE', FAKE, d(.1, 'fade'))}${tag(ZX, ZY[1] - 52, ZW + 16, 'LA VRAIE', DONE, d(.35, 'fade'))}
+  ${whole(a, ZX, ZY[0], ZW, 0, d(.15), FAKE)}${whole(b, ZX, ZY[1], ZW, 0, d(.4), DONE)}`;
+
+const SIGNS = [
+  { t: 'Le texte', v: (d) => `${pairF(IMG.ff, IMG.vf, d)}
+      ${[0, 1].map((s) => ring(...atF(s, 42, 434), 62, 24, d(1 + s * .2, 'fade'))).join('')}${[0, 1].map((s) => ring(...atF(s, 315, 423), 30, 26, d(1.5 + s * .2, 'fade'))).join('')}`,
+    ny: 1040, nh: 250, n: 'Sur la fausse, une <b>police plus petite</b>, un <b>symbole plus grand</b> en bas à droite, et le «&nbsp;s&nbsp;» et le «&nbsp;A&nbsp;» de «&nbsp;Illus&nbsp;Atsuko&nbsp;» <b>trop serrés</b>.', size: 36 },
+  { t: 'Les couleurs', v: (d) => pairZ(IMG.fz, IMG.vz, d),
+    ny: 1330, nh: 200, n: 'Des couleurs <b>plus ternes</b> sur la fausse, et un <b>motif holo</b> qui n’a rien à voir avec celui de la&nbsp;vraie.', size: 36 },
+  { t: 'Sous les UV', v: (d) => pairF(IMG.fu, IMG.vu, d),
+    ny: 1040, nh: 220, n: 'Sous une lampe ultraviolette, le foil de la vraie <b>renvoie la lumière</b>. Celui de la fausse reste <b>bien plus sombre</b>.', size: 38 },
+  { t: 'Sous infrarouge', v: (d) => pairZ(IMG.fi, IMG.vi, d),
+    ny: 1330, nh: 200, n: 'L’illustration de la fausse est <b>placée plus bas</b>, et son holo paraît <b>gris et délavé</b>. Sur la vraie, il reste sombre.', size: 36 },
+];
+const scene = (e, i) => {
+  const at = T0 + i * STEP, out = at + STEP - .3, d = (x, kind = 'rise', r = 0) => A(at + x, out, r, kind);
+  const rr = [-1.5, 1, -1, 1.5][i];
+  return `<div ${d(0)} class="abs h" style="left:70px;top:170px;font-size:92px"><span style="color:${C}">${i + 1}.</span> ${e.t}</div>
+  ${e.v(d)}
+  ${note(e.ny, e.nh, e.n, rr, d(.9, 'rise', rr), e.size)}`;
+};
+// The fifth scene: the replicas, with no photo of one (only the genuine card, small).
+const R0 = T0 + SIGNS.length * STEP, R1 = R0 + 7.0, RO = R1 - .3;
+const replicas = `<div ${A(R0, RO, 0, 'rise')} class="abs h" style="left:70px;top:170px;font-size:92px"><span style="color:${C}">5.</span> Les répliques</div>
+  ${tag(70, 330, 940, 'LA VRAIE, VUE PAR CGC', DONE, A(R0 + .1, RO, 0, 'fade'))}
+  ${whole(IMG.vf, 360, 390, 360, 2, A(R0 + .15, RO, 2), DONE)}
+  ${st(70, 930, 940, 210, `<div style="display:flex;align-items:center;gap:30px;height:100%;padding:0 44px;color:${DARK}"><div class="h" style="font-size:118px;line-height:1">41</div><div class="ui" style="font-size:34px;line-height:1.28">exemplaires connus&nbsp;: 39 gagnés aux concours de dessin CoroCoro de 1997 et 1998, 2 sortis plus tard.</div></div>`, { fill: C, r: -1.5, z: 6, attrs: A(R0 + .7, RO, -1.5) })}
+  <div ${A(R0 + 1.4, RO, 0, 'rise')} class="abs ui" style="left:70px;top:1190px;width:940px;text-align:center;font-size:44px;line-height:1.28;color:${INK}">Le record&nbsp;: <span style="color:${C}">plus de 13,9&nbsp;millions d’euros</span>, en&nbsp;PSA&nbsp;10, chez Goldin (16/02/2026).</div>
+  <div ${A(R0 + 2.2, RO, 0, 'rise')} class="abs ui" style="left:70px;top:1355px;width:940px;text-align:center;font-size:40px;line-height:1.28;color:${FAKE}">Une «&nbsp;Illustrateur&nbsp;» vendue en ligne, hors d’une grande maison d’enchères&nbsp;?<br>C’est une réplique.</div>
+  <div ${A(R0 + .4, RO, 0, 'fade')} class="abs" style="left:60px;right:60px;top:1560px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.5)">16&nbsp;492&nbsp;000&nbsp;$ convertis au taux BCE du 16/02/2026 (1,1855&nbsp;$ pour 1&nbsp;€). Sources&nbsp;: CGC Cards (10/08/2023), Guinness World Records, Rorz Cards (septembre 2026). Photo&nbsp;: CGC Cards.</div>`;
+const END = R1;
+const OUT0 = T0 - .3;
+reel(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px" ${A(-1, END - .3, 0, 'fade')}>${ghosts([[950, 110, 70, 7]])}</div>
+  ${reelPath('M-20 1840 C160 1790 300 1900 520 1860 S860 1780 1100 1830')}
+  <div ${A(-1, OUT0, 0, 'fade')} class="abs lab" style="left:0;top:200px;width:1080px;text-align:center;font-size:28px;letter-spacing:8px;color:${C}">REPÈRE LA CONTREFAÇON · POKÉMON</div>
+  <div ${A(-1, OUT0, 0, 'fade')} class="abs h" style="left:70px;right:70px;top:255px;text-align:center;font-size:90px;line-height:1.02">Pikachu Illustrateur&nbsp;:<br><span style="color:${C}">l’une est fausse.</span></div>
+  ${whole(IMG.ff, 70, 520, 440, -2, A(-1, OUT0, -2), INK)}${whole(IMG.vf, 570, 520, 440, 2, A(-1, OUT0, 2), INK)}
+  ${st(240, 1200, 600, 150, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:64px;color:${DARK};white-space:nowrap">Laquelle&nbsp;?</div>`, { fill: C, r: -3, z: 8, attrs: A(-1, OUT0, -3) })}
+  <div ${A(-1, OUT0, 0, 'fade')} class="abs" style="left:60px;right:60px;top:1400px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.5)">Une vraie contrefaçon refusée par CGC Cards à la certification,<br>et une vraie carte. Photos&nbsp;: CGC Cards (10/08/2023).</div>
+  ${SIGNS.map(scene).join('')}
+  <div class="abs" ${A(T0, R0 - .3, 0, 'fade')} style="left:60px;right:60px;top:1590px;text-align:center;font-family:Exo;font-size:23px;line-height:1.4;color:rgba(255,255,255,.45)">${SRC}<br>Pokémon&nbsp;: ©&nbsp;Pokémon / Nintendo / Creatures / GAME&nbsp;FREAK.</div>
+  ${replicas}
+  <div ${A(END, null, 0, 'rise')} class="abs h" style="left:0;top:380px;width:1080px;text-align:center;font-size:84px">Une carte rare&nbsp;?<br><span style="color:${C}">Achète-la gradée.</span></div>
+  <div ${A(END + .4, null, 0, 'rise')} class="abs ui" style="left:70px;top:620px;width:940px;text-align:center;font-size:44px;line-height:1.3;color:${INK}">Et vérifie le numéro du boîtier<br>sur le site de la société de gradation.</div>
+  <div ${A(END + .9, null, 0, 'rise')} class="abs" style="left:0;top:0;width:1080px;height:1920px">${closing(900, 110)}</div>`, END + 3.8);
+</script></body></html>

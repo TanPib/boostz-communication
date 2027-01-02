@@ -508,6 +508,12 @@ const HOOKS = {
     <div class="abs" data-pop="1.06" style="left:70px;top:640px;width:940px;height:705px;transform:rotate(-2deg);overflow:hidden;border:8px solid #F2545B;border-radius:24px;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box"><img src="assets/cfc-cm-boxtin.jpg" style="width:100%;height:100%;display:block"></div>
     ${price(240, 1290, 600, '5 signes à vérifier', GAMES.pokemon[1], -3, 72)}
     <div class="abs" style="left:60px;right:60px;top:1590px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.5)">Deux vrais faux scellés Pokémon de la série Évolutions.<br>Photo Cardmarket (help.cardmarket.com).</div>`,
+  // Repère la contrefaçon, les faux Pikachu Illustrateur (05/11/2027, contrefacon-replicas-reel.html): the Reel's
+  // opening, a real counterfeit refused by CGC Cards (left) next to a genuine copy (right), which one is not said.
+  'contrefacon-replicas': `${kick('REPÈRE LA CONTREFAÇON · POKÉMON', GAMES.pokemon[1])}${big(340, 'Pikachu Illustrateur&nbsp;:<br><span style="color:' + GAMES.pokemon[1] + '">l’une est fausse.</span>', 90)}
+    ${[['czr-cgc-fausse-face', 70, -2], ['czr-cgc-vraie-face', 570, 2]].map(([f, x, r]) => `<div class="abs" data-pop="1.05" style="left:${x}px;top:590px;width:440px;height:611px;transform:rotate(${r}deg);overflow:hidden;border:8px solid ${INK};border-radius:24px;box-shadow:14px 14px 0 ${SHADOW};z-index:4;background:#000;box-sizing:content-box"><img src="assets/${f}.jpg" style="width:100%;height:100%;display:block"></div>`).join('')}
+    ${price(240, 1250, 600, 'Laquelle&nbsp;?', GAMES.pokemon[1], -3, 64)}
+    <div class="abs" style="left:60px;right:60px;top:1460px;text-align:center;font-family:Exo;font-size:24px;line-height:1.4;color:rgba(255,255,255,.5)">Une vraie contrefaçon refusée par CGC Cards à la certification,<br>et une vraie carte. Photos&nbsp;: CGC Cards (10/08/2023).</div>`,
   // Erreurs d'impression, le Pikachu aux joues rouges (16/06/2027, 18:00, erreurs-pikachu-joues-rouges-reel.html):
   // the Reel's opening, the 1st Edition red-cheeked print ringed (PriceCharting photo), the yellow one beside it.
   // Erreurs d'impression, Jungle sans symbole (15/01/2027, 18:00, erreurs-jungle-sans-symbole-reel.html):
@@ -1215,6 +1221,22 @@ const HOOKS = {
     <div class="abs ui pop" style="left:60px;top:1580px;width:960px;font-size:44px;color:#fff;text-align:center;z-index:10">La réponse tombe après chaque question</div>
     ${srcLine(1790, 'Cartes&nbsp;: Smaug le magnifique (Scryfall), Dedenne 093/088 (TCGdex), Chewbacca HMW&nbsp;009 (api.swu-db.com).')}`;
   })(),
+  // Le quiz Yu-Gi-Oh! n° 2 (04/11/2027, 18:00, quiz-yugioh-2-reel.html): the « Sur le tapis » hook of quiz-2026-tapis, with
+  // the Reel's three opening cards (which answer nothing) left on the mat through the handover (class « fond »).
+  'quiz-yugioh-2-tapis': (() => {
+    const sleeve = (img, x, y, w, h, r, z = 6) => `<div class="abs fond" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;z-index:${z}"><div style="width:100%;height:100%;transform:rotate(${r}deg);border-radius:${w * .045}px;overflow:hidden;background:#111;box-shadow:0 34px 46px rgba(0,0,0,.42),0 6px 12px rgba(0,0,0,.35);outline:14px solid rgba(255,255,255,.16)"><img src="${img}" style="width:100%;height:100%;display:block;object-fit:cover"><div style="position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 32%,rgba(255,255,255,0) 70%,rgba(255,255,255,.08) 100%)"></div></div></div>`;
+    const srcLine = (y, txt) => `<div class="abs fond" style="left:60px;top:${y}px;width:960px;font-family:Exo;font-size:23px;line-height:1.35;color:rgba(255,255,255,.7);text-align:center;z-index:10">${txt}</div>`;
+    return `<div class="abs fond" style="left:0;top:0;width:1080px;height:1920px;background:url('assets/quiz-tapis-fond-ia.jpg') center/cover;z-index:0"></div>
+    <div class="abs fond" style="left:0;top:0;width:1080px;height:700px;background:linear-gradient(rgba(0,0,0,.8),rgba(0,0,0,.56) 60%,rgba(0,0,0,0));z-index:8"></div>
+    <div class="abs fond" style="left:0;top:1250px;width:1080px;height:670px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.645) 28%,rgba(0,0,0,.86));z-index:8"></div>
+    <div class="abs fond" style="left:60px;top:70px;width:400px;z-index:10">${wordmark(54)}</div>
+    <div class="abs lab pop" style="left:60px;top:245px;width:960px;font-size:34px;letter-spacing:5px;color:${GAMES.yugioh[1]};z-index:10">LE QUIZ YU-GI-OH! N° 2</div>
+    <div class="abs h pop" style="left:60px;top:292px;width:960px;font-size:100px;line-height:1;color:#fff;z-index:10">Les duellistes<br>et leurs <span style="color:${GAMES.yugioh[1]}">cartes</span></div>
+    <div class="abs ui pop" style="left:60px;top:500px;width:960px;font-size:44px;color:#fff;z-index:10">De Duel Monsters à ARC-V. 5 questions.</div>
+    ${sleeve('assets/qyg-celte-ddy-fr.png', 100, 640, 380, 529, -9)}${sleeve('assets/qyg-jugement-mrd-fr.png', 600, 600, 380, 531, 8)}${sleeve('assets/qyg-pot-dpkb-fr.png', 330, 960, 400, 550, -2, 7)}
+    <div class="abs ui pop" style="left:60px;top:1580px;width:960px;font-size:44px;color:#fff;text-align:center;z-index:10">Ton score sur 5&nbsp;?</div>
+    ${srcLine(1790, 'Cartes&nbsp;: Gardien Celte DDY&#8209;F008, Pot de Cupidité DPKB&#8209;FR029, Jugement Solennel MRD&#8209;F127 (Yugipedia).')}`;
+  })(),
   // Rappel de la bêta (10/01/2027, rappel-beta-janvier-reel.html): no capture of the app (TanPib, 23/12/2026:
   // the captures are older than the app), the app icon, both phones, the address. No store badge, no Apple logo.
   'rappel-beta-janvier': `${kick('BÊTA BOOSTZ · OUVERTE', PINK)}${big(330, 'Rejoins la bêta<br><span style="color:' + VSOFT + '">BoostZ</span>', 118)}
@@ -1425,6 +1447,12 @@ const HOOKS = {
   'histoire-ancestral-recall': `${kick('MAGIC · L’HISTOIRE D’UNE CARTE', GAMES.magic[1])}${big(330, 'Un mana.<br><span style="color:#5AA8E8">Trois cartes.</span>', 112)}
     ${card('assets/arc-2ed.png', 70, 720, 330, -9, 3, { h: 461 })}${card('assets/arc-sos-fr.png', 680, 720, 330, 9, 3, { h: 461 })}${card('assets/arc-lea.png', 315, 640, 450, -1, 4, { h: 628, attrs: 'data-pop="1.06"' })}
     ${price(190, 1340, 700, '1993 → 2026', GAMES.magic[1], -3, 80)}`,
+  // L'histoire d'une carte, Paper Airplane (06/11/2027, 18:00, histoire-zeppelin-papier-reel.html): the loot card in front
+  // (warcraft.wiki.gg), the in-game paper flying machines and paper zeppelin behind, and the Reel's opening line.
+  'histoire-zeppelin-papier': `${kick('WARCRAFT · L’HISTOIRE D’UNE CARTE', GAMES.wow[1])}${big(336, 'Un zeppelin<br>en papier&nbsp;?<br><span style="color:#8FD0F5">Presque.</span>', 82)}
+    <div class="abs" style="left:560px;top:690px;width:440px;height:425px;transform:rotate(6deg);border:7px solid ${INK};border-radius:26px;overflow:hidden;box-shadow:14px 14px 0 ${SHADOW};z-index:3;box-sizing:content-box;background:#000"><img src="assets/hzp-avions-jeu.jpg" style="width:100%;height:100%;display:block"></div>
+    ${card('assets/hzp-loot-card.png', 110, 660, 450, -4, 4, { h: 628, attrs: 'data-pop="1.06"' })}
+    ${price(190, 1380, 700, 'La carte loot de 2007', GAMES.wow[1], -3, 62)}`,
 };
 
 const key = location.hash.slice(1);
@@ -1434,7 +1462,7 @@ const key = location.hash.slice(1);
 const TERMINAL = new Set(['langues', 'langues-janvier']);
 // The « bare » hooks draw their own full-bleed ground (class « fond », which stays through the handover):
 // no ghost outlines or dashed path, so the dissolve lands on the same picture as the video.
-const BARE = new Set(['rappel-beta-pov', 'quiz-2026-tapis']);
+const BARE = new Set(['rappel-beta-pov', 'quiz-2026-tapis', 'quiz-yugioh-2-tapis']);
 document.body.innerHTML = BARE.has(key) ? `<div class="reel" id="stage" style="background:#000">${HOOKS[key]}</div>`
   : TERMINAL.has(key)
   ? `<div class="reel" id="stage" style="background:#0B0812;background-image:linear-gradient(rgba(196,181,253,.06) 2px,transparent 2px),linear-gradient(90deg,rgba(196,181,253,.06) 2px,transparent 2px);background-size:72px 72px">${HOOKS[key]}</div>`
