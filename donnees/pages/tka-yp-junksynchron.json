@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html class="client-nojs" lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<title>MediaWiki API result - Yugipedia</title>
+<script>document.documentElement.className="client-js";RLCONF={"wgBreakFrames":false,"wgSeparatorTransformTable":["",""],"wgDigitTransformTable":["",""],"wgDefaultDateFormat":"dmy","wgMonthNames":["","January","February","March","April","May","June","July","August","September","October","November","December"],"wgRequestId":"988dbc641837216c008a5415","wgCanonicalNamespace":"Special","wgCanonicalSpecialPageName":"ApiHelp","wgNamespaceNumber":-1,"wgPageName":"Special:ApiHelp","wgTitle":"ApiHelp","wgCurRevisionId":0,"wgRevisionId":0,"wgArticleId":0,"wgIsArticle":false,"wgIsRedirect":false,"wgAction":"view","wgUserName":null,"wgUserGroups":["*"],"wgCategories":[],"wgPageViewLanguage":"en","wgPageContentLanguage":"en","wgPageContentModel":"wikitext","wgRelevantPageName":"Special:ApiHelp","wgRelevantArticleId":0,"wgIsProbablyEditable":false,"wgRelevantPageIsProbablyEditable":false,"sdgDownArrowImage":"/extensions/SemanticDrilldown/skins/down-arrow.png","sdgRightArrowImage":"/extensions/SemanticDrilldown/skins/right-arrow.png","wgPageFormsTargetName":null,"wgPageFormsAutocompleteValues":[],"wgPageFormsAutocompleteOnAllChars":false,"wgPageFormsFieldProperties":[],"wgPageFormsCargoFields":[],"wgPageFormsDependentFields":[],"wgPageFormsCalendarValues":[],"wgPageFormsCalendarParams":[],"wgPageFormsCalendarHTML":null,"wgPageFormsGridValues":[],"wgPageFormsGridParams":[],"wgPageFormsContLangYes":null,"wgPageFormsContLangNo":null,"wgPageFormsContLangMonths":[],"wgPageFormsHeightForMinimizingInstances":800,"wgPageFormsDelayReload":false,"wgPageFormsShowOnSelect":[],"wgPageFormsScriptPath":"/extensions/PageForms","edgValues":[],"wgPageFormsEDSettings":null,"wgAmericanDates":false,"wgCiteReferencePreviewsActive":false,"wgMFDisplayWikibaseDescriptions":{"search":false,"watchlist":false,"tagline":false},"wgMediaViewerOnClick":true,"wgMediaViewerEnabledByDefault":true};
+RLSTATE={"mediawiki.apipretty":"ready","ext.pygments":"ready","mediawiki.skinning.interface":"ready"};</script>
+<link rel="stylesheet" href="/load.php?lang=en&amp;modules=ext.pygments%7Cmediawiki.apipretty%7Cmediawiki.skinning.interface&amp;only=styles&amp;skin=apioutput">
+<script async="" src="/load.php?lang=en&amp;modules=startup&amp;only=scripts&amp;raw=1&amp;safemode=1&amp;skin=apioutput"></script>
+<meta name="generator" content="MediaWiki 1.43.14">
+<meta name="robots" content="noindex,nofollow,max-image-preview:standard">
+<meta name="format-detection" content="telephone=no">
+<meta name="revisit-after" content="2 days">
+<meta name="google-site-verification" content="jjoneDUI5qk8y6B15j63yJaOoUMYT5AdLgzzJjz0V68">
+<meta name="twitter:site" content="@yugipedia">
+<meta name="viewport" content="width=1120">
+<link rel="icon" href="https://img.yugipedia.com/6/64/Favicon.ico">
+<link rel="search" type="application/opensearchdescription+xml" href="/rest.php/v1/search" title="Yugipedia (en)">
+<link rel="EditURI" type="application/rsd+xml" href="https://yugipedia.com/api.php?action=rsd">
+<link rel="canonical" href="https://yugipedia.com/wiki/Special:ApiHelp">
+<link rel="license" href="/wiki/Yugipedia:Licensing">
+<link rel="alternate" type="application/atom+xml" title="Yugipedia Atom feed" href="/index.php?title=Special:RecentChanges&amp;feed=atom">
+<link rel="dns-prefetch" href="https://yugipedia.com/">
+<link rel="dns-prefetch" href="https://img.yugipedia.com/">
+<link rel="prefetch" href="https://yugipedia.com/load.php?debug=false&lang=en&modules=ext.echo.badgeicons%7Cext.echo.styles.badge%7Cmediawiki.legacy.commonPrint%2Cshared%7Cmediawiki.sectionAnchor%7Cmediawiki.skinning.interface%7Cskins.vector.styles&only=styles&skin=vector">
+<link rel="prefetch" href="https://yugipedia.com/load.php?debug=false&lang=en&modules=ext.smw.style%7Cext.smw.tooltip.styles&only=styles&skin=vector">
+<script type="application/ld+json"> { "@context": "http://schema.org", "@type": "Organization", "name": "Yugipedia", "alternateName": "Yu-Gi-Oh! Wiki", "url": "https://yugipedia.com/wiki/Yugipedia", "logo": "https://img.yugipedia.com/b/bc/Wiki.png" } </script>
+<script type="application/ld+json"> { "@context": "http://schema.org/", "@type": "WebSite", "name": "Yugipedia", "alternateName": "Yu-Gi-Oh! Wiki", "url": "https://yugipedia.com/wiki/Yugipedia", "potentialAction": { "@type": "SearchAction", "target": "https://yugipedia.com/index.php?title=Special:Search&search={search_term_string}", "query-input": "required name=search_term_string" } } </script>
+  <script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};</script>
+<script data-cfasync="false" async src="https://s.nitropay.com/ads-118.js"></script>
+<script>
+window['nitroAds'].createAd('nitro-ads-sidebar', {
+  "sizes": [
+    [
+      "160",
+      "600"
+    ]
+  ],
+  "report": {
+    "enabled": true,
+    "icon": true,
+    "wording": "Report Ad",
+    "position": "top-right"
+  },
+});
+</script>
+<script>
+window['nitroAds'].createAd('nitro-ads-bottom-anchor', {
+  "format": "anchor-v2",
+  "anchor": "bottom",
+  "anchorBgColor": "rgb(0 0 0 / 80%)",
+  "anchorClose": true,
+  "anchorPersistClose": false,
+  "anchorStickyOffset": 0,
+  "mediaQuery": "(min-width: 0px)",
+  "report": {
+    "enabled": true,
+    "icon": true,
+    "wording": "Report Ad",
+    "position": "top-right"
+  }
+});
+</script>
+<script>
+window['nitroAds'].createAd('floating-outstream-desktop', {
+  "format": "floating",
+  "report": {
+    "enabled": true,
+    "icon": true,
+    "wording": "Report Ad",
+    "position": "top-left"
+  },
+  "mediaQuery": "(min-width: 1025px)"
+});
+</script>
+
+<script>
+window['nitroAds'].createAd('nitro-floating-video-mobile', {
+  "format": "floating",
+  "report": {
+    "enabled": true,
+    "icon": true,
+    "wording": "Report Ad",
+    "position": "top-left"
+  },
+  "mediaQuery": "(min-width: 768px) and (max-width: 1024px), (min-width: 320px) and (max-width: 767px)"
+});
+</script>
+<script>
+window['nitroAds'].createAd('nitro-ads-banner-top', {
+  "sizes": [
+    [
+      "970",
+      "90"
+    ]
+  ],
+  "report": {
+    "enabled": true,
+    "icon": true,
+    "wording": "Report Ad",
+    "position": "bottom-right"
+  }
+});
+</script>
+<script>
+window['nitroAds'].createAd('nitro-ads-banner-bottom', {
+  "sizes": [
+    [
+      "970",
+      "250"
+    ]
+  ],
+  "report": {
+    "enabled": true,
+    "icon": true,
+    "wording": "Report Ad",
+    "position": "bottom-right"
+  }
+});
+</script>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9BDGT7Z3VE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9BDGT7Z3VE');
+</script>
+</head>
+<body class="mediawiki ltr sitedir-ltr mw-hide-empty-elt ns--1 ns-special mw-special-ApiHelp page-Special_ApiHelp rootpage-Special_ApiHelp skin-apioutput action-view"><div class="mw-body" role="main">
+	<h1 id="firstHeading">MediaWiki API result</h1>
+	<div class="mw-body-content">
+		<div id="mw-content-text" class="mw-body-content"><div id="nitro-ads-banner-top"></div><div class="api-pretty-header"><p>This is the HTML representation of the JSON format. HTML is good for debugging, but is unsuitable for application use.
+</p><p>Specify the <var>format</var> parameter to change the output format. To see the non-HTML representation of the JSON format, set <a rel="nofollow" class="external text" href="https://yugipedia.com/api.php?action=query&amp;list=allimages&amp;aiprefix=JunkSynchron-&amp;ailimit=200&amp;aiprop=url&amp;format=json"><kbd>format=json</kbd></a>.
+</p><p>See the <a href="https://www.mediawiki.org/wiki/API" class="extiw" title="mw:API">complete documentation</a>, or the <a href="/api.php?action=help&amp;modules=main">API help</a> for more information.
+</p></div><div dir="ltr"><div class="mw-highlight mw-highlight-lang-javascript mw-content-ltr" dir="ltr"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="s2">"batchcomplete"</span><span class="o">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"query"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"allimages"</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-20AP-JP-NPR.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/b/b0/JunkSynchron-20AP-JP-NPR.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-20AP-JP-NPR.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=493349"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-20AP-JP-NPR.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-20AP-KR-NPR-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/3/3a/JunkSynchron-20AP-KR-NPR-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-20AP-KR-NPR-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=444668"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-20AP-KR-NPR-1E.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-20TH-JP-NPR.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/b/be/JunkSynchron-20TH-JP-NPR.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-20TH-JP-NPR.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=585007"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-20TH-JP-NPR.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-5DS1-DE-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/9/9c/JunkSynchron-5DS1-DE-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-5DS1-DE-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=468231"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-5DS1-DE-C-1E.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-5DS1-EN-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/6/6d/JunkSynchron-5DS1-EN-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-5DS1-EN-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=37774"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-5DS1-EN-C-1E.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-5DS1-EN-C-UE.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/c/cf/JunkSynchron-5DS1-EN-C-UE.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-5DS1-EN-C-UE.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=273749"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-5DS1-EN-C-UE.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-5DS1-FR-C-UE.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/e/e8/JunkSynchron-5DS1-FR-C-UE.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-5DS1-FR-C-UE.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=468229"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-5DS1-FR-C-UE.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-5DS1-IT-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/9/93/JunkSynchron-5DS1-IT-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-5DS1-IT-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=422564"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-5DS1-IT-C-1E.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-5DS1-SP-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/b/b9/JunkSynchron-5DS1-SP-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-5DS1-SP-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=451642"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-5DS1-SP-C-1E.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-5DS2-DE-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/a/a5/JunkSynchron-5DS2-DE-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-5DS2-DE-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=458300"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-5DS2-DE-C-1E.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-5DS2-EN-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/7/74/JunkSynchron-5DS2-EN-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-5DS2-EN-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=98468"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-5DS2-EN-C-1E.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-5DS2-EN-C-UE.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/4/45/JunkSynchron-5DS2-EN-C-UE.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-5DS2-EN-C-UE.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=1253717"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-5DS2-EN-C-UE.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-5DS2-IT-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/7/7b/JunkSynchron-5DS2-IT-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-5DS2-IT-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=422237"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-5DS2-IT-C-1E.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-5DS2-SP-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/1/1a/JunkSynchron-5DS2-SP-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-5DS2-SP-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=529741"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-5DS2-SP-C-1E.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-5DS3-DE-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/1/12/JunkSynchron-5DS3-DE-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-5DS3-DE-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=256507"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-5DS3-DE-C-1E.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-5DS3-EN-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/c/cb/JunkSynchron-5DS3-EN-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-5DS3-EN-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=383809"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-5DS3-EN-C-1E.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-5DS3-IT-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/3/30/JunkSynchron-5DS3-IT-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-5DS3-IT-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=305566"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-5DS3-IT-C-1E.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-5DS3-SP-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/0/07/JunkSynchron-5DS3-SP-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-5DS3-SP-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=520125"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-5DS3-SP-C-1E.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-AC11-DE-SR-LE.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/7/7c/JunkSynchron-AC11-DE-SR-LE.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-AC11-DE-SR-LE.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=180811"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-AC11-DE-SR-LE.jpg"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-CHBI-KR-NPR-UE.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/9/9d/JunkSynchron-CHBI-KR-NPR-UE.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-CHBI-KR-NPR-UE.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=597502"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-CHBI-KR-NPR-UE.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-CR01-AE-UE-OP.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/0/00/JunkSynchron-CR01-AE-UE-OP.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-CR01-AE-UE-OP.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=1133660"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-CR01-AE-UE-OP.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-CRDU-EN-VG.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/b/bb/JunkSynchron-CRDU-EN-VG.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-CRDU-EN-VG.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=871939"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-CRDU-EN-VG.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-DAR-EN-VG.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/b/b4/JunkSynchron-DAR-EN-VG.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-DAR-EN-VG.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=323994"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-DAR-EN-VG.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-DAR.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/4/41/JunkSynchron-DAR.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-DAR.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=317636"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-DAR.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-DE03-JP-OP.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/a/a3/JunkSynchron-DE03-JP-OP.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-DE03-JP-OP.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=309723"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-DE03-JP-OP.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-DE03-JP-ScR.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/4/44/JunkSynchron-DE03-JP-ScR.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-DE03-JP-ScR.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=371528"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-DE03-JP-ScR.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-DL12-DE-R-UE-Blue.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/d/df/JunkSynchron-DL12-DE-R-UE-Blue.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-DL12-DE-R-UE-Blue.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=1145617"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-DL12-DE-R-UE-Blue.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-DL12-EN-R-UE-Blue.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/9/91/JunkSynchron-DL12-EN-R-UE-Blue.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-DL12-EN-R-UE-Blue.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=359006"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-DL12-EN-R-UE-Blue.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-DL12-EN-R-UE-Green.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/9/96/JunkSynchron-DL12-EN-R-UE-Green.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-DL12-EN-R-UE-Green.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=224085"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-DL12-EN-R-UE-Green.jpg"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-DL12-EN-R-UE-Purple.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/2/2f/JunkSynchron-DL12-EN-R-UE-Purple.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-DL12-EN-R-UE-Purple.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=204629"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-DL12-EN-R-UE-Purple.jpg"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-DL12-EN-R-UE-Red.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/d/d4/JunkSynchron-DL12-EN-R-UE-Red.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-DL12-EN-R-UE-Red.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=224086"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-DL12-EN-R-UE-Red.jpg"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-DL12-IT-R-UE-Purple.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/e/e9/JunkSynchron-DL12-IT-R-UE-Purple.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-DL12-IT-R-UE-Purple.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=1210887"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-DL12-IT-R-UE-Purple.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-DL12-SP-R-UE-Green.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/e/e0/JunkSynchron-DL12-SP-R-UE-Green.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-DL12-SP-R-UE-Green.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=347861"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-DL12-SP-R-UE-Green.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-DP08-DE-C-1E.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/0/00/JunkSynchron-DP08-DE-C-1E.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-DP08-DE-C-1E.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=97989"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-DP08-DE-C-1E.jpg"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-DP08-EN-C-1E.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/6/60/JunkSynchron-DP08-EN-C-1E.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-DP08-EN-C-1E.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=97570"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-DP08-EN-C-1E.jpg"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-DP08-EN-C-UE.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/2/2f/JunkSynchron-DP08-EN-C-UE.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-DP08-EN-C-UE.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=657936"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-DP08-EN-C-UE.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-DP08-FR-C-1E.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/5/59/JunkSynchron-DP08-FR-C-1E.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-DP08-FR-C-1E.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=174729"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-DP08-FR-C-1E.jpg"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-DP08-IT-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/c/c7/JunkSynchron-DP08-IT-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-DP08-IT-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=432568"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-DP08-IT-C-1E.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-DP08-JP-C.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/7/79/JunkSynchron-DP08-JP-C.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-DP08-JP-C.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=50077"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-DP08-JP-C.jpg"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-DP08-KR-C-UE.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/8/8a/JunkSynchron-DP08-KR-C-UE.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-DP08-KR-C-UE.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=487967"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-DP08-KR-C-UE.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-DPCT-DE-UR-LE.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/7/78/JunkSynchron-DPCT-DE-UR-LE.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-DPCT-DE-UR-LE.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=194385"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-DPCT-DE-UR-LE.jpg"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-DPCT-EN-UR-LE.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/2/2e/JunkSynchron-DPCT-EN-UR-LE.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-DPCT-EN-UR-LE.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=140910"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-DPCT-EN-UR-LE.jpg"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-DPCT-FR-UR-LE.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/5/58/JunkSynchron-DPCT-FR-UR-LE.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-DPCT-FR-UR-LE.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=171461"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-DPCT-FR-UR-LE.jpg"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-DPCT-IT-UR-LE.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/e/e6/JunkSynchron-DPCT-IT-UR-LE.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-DPCT-IT-UR-LE.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=434550"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-DPCT-IT-UR-LE.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-DPCT-SP-UR-LE.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/9/91/JunkSynchron-DPCT-SP-UR-LE.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-DPCT-SP-UR-LE.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=552363"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-DPCT-SP-UR-LE.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-DT-EN-VG-NC-2.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/9/94/JunkSynchron-DT-EN-VG-NC-2.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-DT-EN-VG-NC-2.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=275291"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-DT-EN-VG-NC-2.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-DT-EN-VG-NC.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/7/79/JunkSynchron-DT-EN-VG-NC.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-DT-EN-VG-NC.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=275290"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-DT-EN-VG-NC.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-DT-JP-VG-NC.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/2/24/JunkSynchron-DT-JP-VG-NC.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-DT-JP-VG-NC.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=256651"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-DT-JP-VG-NC.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-DT03-EN-DRPR-DT.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/9/98/JunkSynchron-DT03-EN-DRPR-DT.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-DT03-EN-DRPR-DT.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=157011"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-DT03-EN-DRPR-DT.jpg"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-DT05-JP-DRPR-DT.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/3/3b/JunkSynchron-DT05-JP-DRPR-DT.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-DT05-JP-DRPR-DT.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=94730"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-DT05-JP-DRPR-DT.jpg"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-DULI-EN-VG-NC.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/f/f1/JunkSynchron-DULI-EN-VG-NC.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-DULI-EN-VG-NC.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=895961"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-DULI-EN-VG-NC.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-DULI-EN-VG.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/d/dc/JunkSynchron-DULI-EN-VG.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-DULI-EN-VG.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=585754"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-DULI-EN-VG.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-DULI-JP-VG.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/1/1a/JunkSynchron-DULI-JP-VG.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-DULI-JP-VG.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=626360"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-DULI-JP-VG.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-DUSA-EN-UR-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/7/72/JunkSynchron-DUSA-EN-UR-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-DUSA-EN-UR-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=485230"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-DUSA-EN-UR-1E.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-DUSA-FR-UR-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/8/8f/JunkSynchron-DUSA-FR-UR-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-DUSA-FR-UR-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=485742"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-DUSA-FR-UR-1E.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-DUSA-PT-UR-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/8/8d/JunkSynchron-DUSA-PT-UR-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-DUSA-PT-UR-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=521116"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-DUSA-PT-UR-1E.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-EN-Anime-5D.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/d/d8/JunkSynchron-EN-Anime-5D.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-EN-Anime-5D.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=45472"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-EN-Anime-5D.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-EN-SAMPLE.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/4/49/JunkSynchron-EN-SAMPLE.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-EN-SAMPLE.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=321680"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-EN-SAMPLE.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-HC01-JP-NPR.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/9/99/JunkSynchron-HC01-JP-NPR.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-HC01-JP-NPR.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=855789"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-HC01-JP-NPR.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-HC01-JP-ScR.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/c/cf/JunkSynchron-HC01-JP-ScR.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-HC01-JP-ScR.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=991574"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-HC01-JP-ScR.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-HC01-JP-UtR.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/0/05/JunkSynchron-HC01-JP-UtR.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-HC01-JP-UtR.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=1064427"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-HC01-JP-UtR.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-JP-Anime-5D-NC.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/4/42/JunkSynchron-JP-Anime-5D-NC.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-JP-Anime-5D-NC.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=574859"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-JP-Anime-5D-NC.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-JP-Anime-5D.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/a/a1/JunkSynchron-JP-Anime-5D.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-JP-Anime-5D.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=28782"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-JP-Anime-5D.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-JP-Anime-AV.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/f/fd/JunkSynchron-JP-Anime-AV.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-JP-Anime-AV.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=322552"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-JP-Anime-AV.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-JP-Anime-MOV2-NC.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/a/aa/JunkSynchron-JP-Anime-MOV2-NC.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-JP-Anime-MOV2-NC.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=226062"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-JP-Anime-MOV2-NC.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-JP-Anime-MOV2.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/a/aa/JunkSynchron-JP-Anime-MOV2.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-JP-Anime-MOV2.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=356265"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-JP-Anime-MOV2.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-JP-Manga-DZ-NC.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/9/94/JunkSynchron-JP-Manga-DZ-NC.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-JP-Manga-DZ-NC.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=332275"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-JP-Manga-DZ-NC.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-JP-Manga-DZ.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/5/57/JunkSynchron-JP-Manga-DZ.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-JP-Manga-DZ.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=332271"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-JP-Manga-DZ.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-JP-Manga-OS-NC.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/8/8c/JunkSynchron-JP-Manga-OS-NC.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-JP-Manga-OS-NC.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=1141567"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-JP-Manga-OS-NC.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-L5DD-EN-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/8/8e/JunkSynchron-L5DD-EN-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-L5DD-EN-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=1157967"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-L5DD-EN-C-1E.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-LC5D-EN-ScR-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/0/00/JunkSynchron-LC5D-EN-ScR-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-LC5D-EN-ScR-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=326948"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-LC5D-EN-ScR-1E.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-LC5D-EN-UE-OP.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/8/8b/JunkSynchron-LC5D-EN-UE-OP.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-LC5D-EN-UE-OP.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=335421"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-LC5D-EN-UE-OP.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-LC5D-PT-ScR-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/f/f7/JunkSynchron-LC5D-PT-ScR-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-LC5D-PT-ScR-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=377428"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-LC5D-PT-ScR-1E.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-LD-EN-VG.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/8/80/JunkSynchron-LD-EN-VG.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-LD-EN-VG.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=631699"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-LD-EN-VG.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-LOD2-JP-VG-artwork.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/7/70/JunkSynchron-LOD2-JP-VG-artwork.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-LOD2-JP-VG-artwork.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=844153"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-LOD2-JP-VG-artwork.jpg"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-MADU-EN-VG-artwork.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/d/d2/JunkSynchron-MADU-EN-VG-artwork.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-MADU-EN-VG-artwork.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=881655"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-MADU-EN-VG-artwork.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-MP25-EN-UR-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/5/5e/JunkSynchron-MP25-EN-UR-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-MP25-EN-UR-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=1144698"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-MP25-EN-UR-1E.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-OP17-DE-C-UE.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/f/fb/JunkSynchron-OP17-DE-C-UE.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-OP17-DE-C-UE.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=1113660"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-OP17-DE-C-UE.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-OP17-EN-C-UE.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/a/ad/JunkSynchron-OP17-EN-C-UE.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-OP17-EN-C-UE.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=866063"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-OP17-EN-C-UE.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-OW.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/c/c1/JunkSynchron-OW.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-OW.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=312680"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-OW.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-QCCU-JP-QCScR.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/b/b8/JunkSynchron-QCCU-JP-QCScR.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-QCCU-JP-QCScR.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=1046889"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-QCCU-JP-QCScR.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-QCCU-JP-SR.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/5/56/JunkSynchron-QCCU-JP-SR.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-QCCU-JP-SR.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=1047924"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-QCCU-JP-SR.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-QCCU-JP-ScR.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/0/01/JunkSynchron-QCCU-JP-ScR.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-QCCU-JP-ScR.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=1047088"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-QCCU-JP-ScR.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-RA03-EN-PlScR-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/3/3d/JunkSynchron-RA03-EN-PlScR-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-RA03-EN-PlScR-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=1094621"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-RA03-EN-PlScR-1E.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-RA03-EN-QCScR-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/4/44/JunkSynchron-RA03-EN-QCScR-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-RA03-EN-QCScR-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=1098280"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-RA03-EN-QCScR-1E.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-SD28-JP-C.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/d/de/JunkSynchron-SD28-JP-C.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-SD28-JP-C.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=383152"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-SD28-JP-C.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-SD48-JP-C.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/2/21/JunkSynchron-SD48-JP-C.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-SD48-JP-C.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=1144369"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-SD48-JP-C.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-SDSE-DE-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/1/1c/JunkSynchron-SDSE-DE-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-SDSE-DE-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=404506"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-SDSE-DE-C-1E.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-SDSE-EN-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/c/ca/JunkSynchron-SDSE-EN-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-SDSE-EN-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=397374"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-SDSE-EN-C-1E.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-SDSE-FR-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/9/97/JunkSynchron-SDSE-FR-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-SDSE-FR-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=447189"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-SDSE-FR-C-1E.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-SDSE-IT-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/8/8d/JunkSynchron-SDSE-IT-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-SDSE-IT-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=415778"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-SDSE-IT-C-1E.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-SDSE-PT-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/5/54/JunkSynchron-SDSE-PT-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-SDSE-PT-C-1E.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=377429"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-SDSE-PT-C-1E.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-TF04-EN-VG-info.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/4/46/JunkSynchron-TF04-EN-VG-info.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-TF04-EN-VG-info.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=1213321"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-TF04-EN-VG-info.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-TF05-EN-VG-info.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/2/2a/JunkSynchron-TF05-EN-VG-info.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-TF05-EN-VG-info.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=1215498"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-TF05-EN-VG-info.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-TF05-JP-VG-artwork.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/3/3a/JunkSynchron-TF05-JP-VG-artwork.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-TF05-JP-VG-artwork.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=822398"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-TF05-JP-VG-artwork.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-TF06-JP-VG-info.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/f/f0/JunkSynchron-TF06-JP-VG-info.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-TF06-JP-VG-info.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=1225610"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-TF06-JP-VG-info.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-WB01-EN-VG.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/4/4b/JunkSynchron-WB01-EN-VG.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-WB01-EN-VG.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=281383"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-WB01-EN-VG.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-WB01-JP-VG.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/b/b9/JunkSynchron-WB01-JP-VG.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-WB01-JP-VG.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=1078248"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-WB01-JP-VG.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-WC10-EN-VG-NC.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/b/ba/JunkSynchron-WC10-EN-VG-NC.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-WC10-EN-VG-NC.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=1092333"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-WC10-EN-VG-NC.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-WC11-EN-VG-NC.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/1/1a/JunkSynchron-WC11-EN-VG-NC.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-WC11-EN-VG-NC.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=1092334"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-WC11-EN-VG-NC.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-YCPC-JP-C.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/5/57/JunkSynchron-YCPC-JP-C.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-YCPC-JP-C.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=583175"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-YCPC-JP-C.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-YCPC-JP-MLR.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/0/0e/JunkSynchron-YCPC-JP-MLR.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-YCPC-JP-MLR.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=582754"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-YCPC-JP-MLR.png"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-YGOO-EN-VG.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/2/2c/JunkSynchron-YGOO-EN-VG.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-YGOO-EN-VG.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=133810"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-YGOO-EN-VG.jpg"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-YSD3-JP-C.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/c/c2/JunkSynchron-YSD3-JP-C.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-YSD3-JP-C.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=79116"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-YSD3-JP-C.jpg"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-YSD3-KR-C-1E.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/8/84/JunkSynchron-YSD3-KR-C-1E.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-YSD3-KR-C-1E.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=93012"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-YSD3-KR-C-1E.jpg"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-YSD4-JP-C.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/0/0b/JunkSynchron-YSD4-JP-C.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-YSD4-JP-C.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=60931"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-YSD4-JP-C.jpg"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-YSD5-JP-C.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/4/4e/JunkSynchron-YSD5-JP-C.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-YSD5-JP-C.jpg"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=119595"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-YSD5-JP-C.jpg"</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"JunkSynchron-YSD5-JP-OP.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://img.yugipedia.com/b/b9/JunkSynchron-YSD5-JP-OP.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionurl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/wiki/File:JunkSynchron-YSD5-JP-OP.png"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"descriptionshorturl"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://yugipedia.com/index.php?curid=309712"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"ns"</span><span class="o">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"title"</span><span class="o">:</span><span class="w"> </span><span class="s2">"File:JunkSynchron-YSD5-JP-OP.png"</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div></div>
+<div class="printfooter" data-nosnippet="">Retrieved from "<a dir="ltr" href="https://yugipedia.com/wiki/Special:ApiHelp">https://yugipedia.com/wiki/Special:ApiHelp</a>"</div></div>
+	</div>
+</div>
+<script>(RLQ=window.RLQ||[]).push(function(){mw.log.warn("This page is using the deprecated ResourceLoader module \"mediawiki.skinning.interface\".\n[1.43] The use of the `interface-message-box` feature with SkinModule is deprecated in favor of CodexModule. Please remove this feature.More information can be found at [[mw:Manual:ResourceLoaderSkinModule]]. ");mw.config.set({"wgBackendResponseTime":344});});</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"9d9b2725251c414fb363fe3bbd99663f","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
