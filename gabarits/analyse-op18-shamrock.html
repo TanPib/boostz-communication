@@ -11,21 +11,22 @@
 // filled blocks take One Piece's colour.
 // Figures (all real, TCGplayer market prices of the English edition, in
 // dollars, from our records donnees/sets/onepiece-the-dominance-of-god-*.json,
-// tcgcsv builds of 19/11 20:04 UTC, 15/12 20:10 UTC and 31/12 20:06 UTC, so
-// prices of 19/11, 15/12 and 31/12, dated on the slides by that day, as on
-// the 01/01 price wall), each converted at the ECB rate of its own day (eurDu):
-// - 01/01 record (prices of 31/12, rate 0,94473): gold Amano 455,82 $ (lowest
-//   listing 369,99 $), Amano alt art 30,83 $, regular SEC 12,65 $, Loki gold
-//   (OP17-119, Amano) 282,86 $.
+// tcgcsv builds of 19/11 20:04 UTC, 15/12 20:10 UTC and 01/01 20:05 UTC, so
+// prices of 19/11, 15/12 and 01/01, dated on the slides by that day, as on
+// the 01/01 price wall), each converted at the latest ECB rate of its day (eurDu):
+// - 02/01 record (prices of 01/01/2027; no ECB rate on 01/01, a holiday, so
+//   the 31/12 rate 0,94473): gold Amano 449,63 $ (lowest listing 369,99 $),
+//   Amano alt art 30,69 $, regular SEC 11,96 $, Loki gold (OP17-119, Amano)
+//   282,86 $.
 // - 16/12 record (prices of 15/12, rate 0,93171): gold Amano 486,31 $. The
 //   gold version had no market price on 20/11: two records, a two-point line.
-// - The ten dearest cards of the 20/11 record are all still down on 31/12,
-//   from -31,6 % (Nico Robin manga, 1 500 $ -> 1 025,71 $) to -78,4 % (Vivi
-//   alt art, 45 $ -> 9,73 $, up from 8,08 $ on 15/12 and 9,32 $ on 30/12).
-// - Ranking on 31/12: 4th dearest card of the set, after Saint Gunko 065
-//   super alt art (2 395,94 $), the Robin manga (1 025,71 $) and Saint Gunko
+// - The ten dearest cards of the 20/11 record are all still down on 01/01,
+//   from -31,9 % (Nico Robin manga, 1 500 $ -> 1 020,95 $) to -81,2 % (Vivi
+//   alt art, 45 $ -> 8,48 $, after 9,73 $ on 31/12).
+// - Ranking on 01/01: 4th dearest card of the set, after Saint Gunko 065
+//   super alt art (2 345,14 $), the Robin manga (1 020,95 $) and Saint Gunko
 //   060 super leader alt art (465,85 $). It was 3rd on 15/12.
-// Refreshed on 31/12/2026 and on 01/01/2027 (rafraichir of p-2027-01-02-2.json).
+// Refreshed on 31/12/2026, 01/01 and 02/01/2027 (rafraichir of p-2027-01-02-2.json).
 // - Amano drew Saint Shamrock and Loki for OP18, each in an alt art and a
 //   gold alt art (Siliconera, « Yoshitaka Amano drew One Piece Trading Card
 //   Game art », and Samurai Sword Tokyo's OP18 parallel list). Bandai
@@ -36,9 +37,9 @@
 // out on 20/11 too), as on the 01/01 price wall (quality control, 31/12/2026).
 window.PUB = '2027-01-02';
 const GAME = 'onepiece', GC = GAMES[GAME][1];
-const DAY0 = '2026-11-19', DAY1 = '2026-12-15', DAY = '2026-12-31';
+const DAY0 = '2026-11-19', DAY1 = '2026-12-15', DAY = '2027-01-01';
 const IMG_OR = 'assets/carte-op18-119-shamrock-or-tcgp.jpg', IMG_AA = 'assets/carte-op18-119-shamrock-aa-tcgp.jpg', IMG_SEC = 'assets/carte-op18-119-shamrock-tcgp.jpg', IMG_LOKI = 'assets/carte-op17-119-loki-or-tcgp.jpg';
-const OR = { usd: 455.82, low: 369.99, usd1: 486.31 }, AA = { usd: 30.83 }, SEC = { usd: 12.65, usd0: 25.22 }, LOKI = { usd: 282.86 };
+const OR = { usd: 449.63, low: 369.99, usd1: 486.31 }, AA = { usd: 30.69 }, SEC = { usd: 11.96, usd0: 25.22 }, LOKI = { usd: 282.86 };
 [OR, AA, SEC, LOKI].forEach((x) => { x.eur = eurDu(x.usd, DAY); });
 OR.lowEur = eurDu(OR.low, DAY);
 OR.eur1 = eurDu(OR.usd1, DAY1); // the 16/12 record, at the rate of its own day
@@ -49,12 +50,12 @@ const e0 = (v) => Math.round(v).toLocaleString('fr-FR').replace(/ /g, ' ') + '
 const ec = (v) => v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €';
 const frR = (r) => String(r).replace('.', ',');
 const pc = (v) => v.toFixed(1).replace('-', '−').replace('.', ',') + '&nbsp;%';
-const TAUX = `au taux BCE du ${rd.slice(8, 10)}/${rd.slice(5, 7)} (1 $ = ${frR(rr)} €)`;
+const TAUX = `au taux BCE du ${rd.slice(8, 10)}/${rd.slice(5, 7)}/${rd.slice(0, 4)}, le dernier publié (1 $ = ${frR(rr)} €)`;
 const ud = (v) => v.toFixed(2).replace('.', ',') + '&nbsp;$';
-const SRC_COTE = `Prix de marché TCGplayer de la version anglaise (via tcgcsv) : 486,31 $ le 15/12 (relevé BoostZ du 16/12/2026, taux BCE du 15/12 : 1 $ = ${frR(rr1)} €) et ${ud(OR.usd)} le 31/12, plus bas prix affiché ${ud(OR.low)} (relevé du 01/01/2027, taux BCE du 31/12 : 1 $ = ${frR(rr)} €). Classement : relevé du 01/01/2027. Visuel officiel Bandai (« SAMPLE »), via TCGplayer.`;
-const SRC_VERS = `Prix de marché TCGplayer des versions anglaises le 31/12/2026 (relevé BoostZ du 01/01/2027) : ${ud(SEC.usd)}, ${ud(AA.usd)} et ${ud(OR.usd)}, ${TAUX}. Visuels officiels Bandai, via TCGplayer.`;
-const SRC_AMANO = `Illustrations : Siliconera (« Yoshitaka Amano Drew One Piece Trading Card Game Art ») et la liste des parallèles d’OP18 de Samurai Sword Tokyo. Loki OP17-119 doré : ${ud(LOKI.usd)} (TCGplayer, version anglaise, 31/12/2026), ${TAUX}. Visuels officiels Bandai, via TCGplayer.`;
-const SRC_VERDICT = 'Les 10 cartes les plus chères d’OP18 au relevé BoostZ du 20/11/2026 (prix du 19/11, veille de la sortie anglaise), comparées au relevé du 01/01/2027 (prix du 31/12) : prix de marché TCGplayer, versions anglaises, en dollars. Nico Robin manga OP18-031 : 1&nbsp;500&nbsp;$ → 1&nbsp;025,71&nbsp;$. Vivi alternative OP18-011 : 45&nbsp;$ → 9,73&nbsp;$. Bandai ne publie pas ses taux de tirage.';
+const SRC_COTE = `Prix de marché TCGplayer de la version anglaise (via tcgcsv) : 486,31 $ le 15/12 (relevé BoostZ du 16/12/2026, taux BCE du 15/12 : 1 $ = ${frR(rr1)} €) et ${ud(OR.usd)} le 01/01/2027, plus bas prix affiché ${ud(OR.low)} (relevé du 02/01/2027, taux BCE du 31/12/2026, le dernier publié : 1 $ = ${frR(rr)} €). Classement : relevé du 02/01/2027. Visuel officiel Bandai (« SAMPLE »), via TCGplayer.`;
+const SRC_VERS = `Prix de marché TCGplayer des versions anglaises le 01/01/2027 (relevé BoostZ du 02/01/2027) : ${ud(SEC.usd)}, ${ud(AA.usd)} et ${ud(OR.usd)}, ${TAUX}. Visuels officiels Bandai, via TCGplayer.`;
+const SRC_AMANO = `Illustrations : Siliconera (« Yoshitaka Amano Drew One Piece Trading Card Game Art ») et la liste des parallèles d’OP18 de Samurai Sword Tokyo. Loki OP17-119 doré : ${ud(LOKI.usd)} (TCGplayer, version anglaise, 01/01/2027), ${TAUX}. Visuels officiels Bandai, via TCGplayer.`;
+const SRC_VERDICT = 'Les 10 cartes les plus chères d’OP18 au relevé BoostZ du 20/11/2026 (prix du 19/11, veille de la sortie anglaise), comparées au relevé du 02/01/2027 (prix du 01/01/2027) : prix de marché TCGplayer, versions anglaises, en dollars. Nico Robin manga OP18-031 : 1&nbsp;500&nbsp;$ → 1&nbsp;020,95&nbsp;$. Vivi alternative OP18-011 : 45&nbsp;$ → 8,48&nbsp;$. Bandai ne publie pas ses taux de tirage.';
 const S = [];
 
 // 1 - Cover: the gold card stuck on, its name, the question.
@@ -72,12 +73,12 @@ S.push(['a1-couverture', `${ghosts([[70, 330, 80, -6], [930, 800, 90, 8]])}${tra
 const CW = 560, CH = 225, cx = (i) => 110 + i * (CW - 220), lo = 380, hi = 480, cy = (v) => 72 + (CH - 125) * (1 - (v - lo) / (hi - lo));
 S.push(['a2-la-cote', `${track(1, 652, .1)}${head('LA COTE', GAME, 'OP18 · La Domination de Dieu')}
   ${card(IMG_OR, 70, 180, 300, -5)}
-  ${st(420, 185, 590, 345, `<div style="padding:32px 40px"><div class="lab mut" style="font-size:21px;letter-spacing:3px">VERSION ANGLAISE · LE 31/12</div><div class="h" style="font-size:108px;margin-top:10px;white-space:nowrap">${ec(OR.eur)}</div><div class="ui mut" style="font-size:26px;font-weight:600;margin-top:6px">prix de marché TCGplayer</div><div class="ui mut" style="font-size:24px;font-weight:600;margin-top:10px;white-space:nowrap">plus bas prix affiché&nbsp;: <span style="color:#fff">${ec(OR.lowEur)}</span></div></div>`, { r: 2, z: 3 })}
-  ${st(70, 705, 610, 300, `<div style="padding:26px 36px 0"><div class="lab mut" style="font-size:20px;letter-spacing:3px">DU 15/12 AU 31/12 · <span style="color:${PINK}">${pc(MOVE)}</span></div></div>
+  ${st(420, 185, 590, 345, `<div style="padding:32px 40px"><div class="lab mut" style="font-size:21px;letter-spacing:3px">VERSION ANGLAISE · LE 01/01</div><div class="h" style="font-size:108px;margin-top:10px;white-space:nowrap">${ec(OR.eur)}</div><div class="ui mut" style="font-size:26px;font-weight:600;margin-top:6px">prix de marché TCGplayer</div><div class="ui mut" style="font-size:24px;font-weight:600;margin-top:10px;white-space:nowrap">plus bas prix affiché&nbsp;: <span style="color:#fff">${ec(OR.lowEur)}</span></div></div>`, { r: 2, z: 3 })}
+  ${st(70, 705, 610, 300, `<div style="padding:26px 36px 0"><div class="lab mut" style="font-size:20px;letter-spacing:3px">DU 15/12 AU 01/01 · <span style="color:${PINK}">${pc(MOVE)}</span></div></div>
     <svg width="${CW}" height="${CH}" style="display:block;margin:4px 0 0 24px">
       <line x1="${cx(0)}" x2="${cx(1)}" y1="${CH - 40}" y2="${CH - 40}" stroke="#2A2140" stroke-width="3"/>
       <line x1="${cx(0)}" x2="${cx(1)}" y1="${cy(OR.eur1)}" y2="${cy(OR.eur)}" stroke="${GC}" stroke-width="8" stroke-linecap="round"/>
-      ${[[0, OR.eur1, '15/12'], [1, OR.eur, '31/12']].map(([i, v, le]) => `<circle cx="${cx(i)}" cy="${cy(v)}" r="14" fill="${i ? GC : INK}" stroke="${INK}" stroke-width="4"/>
+      ${[[0, OR.eur1, '15/12'], [1, OR.eur, '01/01']].map(([i, v, le]) => `<circle cx="${cx(i)}" cy="${cy(v)}" r="14" fill="${i ? GC : INK}" stroke="${INK}" stroke-width="4"/>
         <text x="${cx(i)}" y="${cy(v) - 32}" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="44" fill="${INK}">${ec(v)}</text>
         <text x="${cx(i)}" y="${CH - 4}" text-anchor="middle" font-family="DM Sans" font-weight="700" font-size="26" fill="#A8A2B8">${le}</text>`).join('')}
     </svg>`, { r: -1.5, z: 3 })}
@@ -109,8 +110,8 @@ S.push(['a4-pourquoi', `${track(3, 368, .03)}${head('POURQUOI ELLE EST RECHERCH�
 // 5 - The verdict: in OP18's first month, every top card fell.
 S.push(['a5-le-verdict', `${ghosts([[60, 930, 70, -6], [950, 930, 70, 6]])}${track(4, 1150, .05)}${head('LE VERDICT', GAME)}
   <div class="abs h" style="left:0;top:160px;width:1080px;text-align:center;font-size:100px">Tu la veux&nbsp;?<br><span style="color:${GC}">Prends ton temps.</span></div>
-  ${st(170, 440, 740, 370, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:${DARK};text-align:center"><div class="lab" style="font-size:22px;letter-spacing:3px">DU 19/11 AU 31/12</div><div class="h" style="font-size:150px;line-height:1;margin-top:10px">10 sur 10</div><div class="ui" style="font-size:31px;margin-top:12px;line-height:1.25">des cartes les plus chères d’OP18<br>ont baissé</div></div>`, { fill: GC, r: -2, z: 3 })}
-  <div class="abs" style="left:100px;top:880px;width:880px;text-align:center;font-weight:600;font-size:36px;line-height:1.4;color:rgba(245,242,251,.85)">De −31,6&nbsp;% pour la Nico Robin manga<br>à −78,4&nbsp;% pour la Vivi alternative.<br><b class="ui" style="color:#fff">Un set neuf, ça bouge&nbsp;:<br>suis sa cote avant d’acheter.</b></div>
+  ${st(170, 440, 740, 370, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:${DARK};text-align:center"><div class="lab" style="font-size:22px;letter-spacing:3px">DU 19/11 AU 01/01</div><div class="h" style="font-size:150px;line-height:1;margin-top:10px">10 sur 10</div><div class="ui" style="font-size:31px;margin-top:12px;line-height:1.25">des cartes les plus chères d’OP18<br>ont baissé</div></div>`, { fill: GC, r: -2, z: 3 })}
+  <div class="abs" style="left:100px;top:880px;width:880px;text-align:center;font-weight:600;font-size:36px;line-height:1.4;color:rgba(245,242,251,.85)">De −31,9&nbsp;% pour la Nico Robin manga<br>à −81,2&nbsp;% pour la Vivi alternative.<br><b class="ui" style="color:#fff">Un set neuf, ça bouge&nbsp;:<br>suis sa cote avant d’acheter.</b></div>
   ${src(SRC_VERDICT)}`]);
 
 // 6 - Follow it on BoostZ.
