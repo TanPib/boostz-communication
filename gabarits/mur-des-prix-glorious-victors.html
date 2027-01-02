@@ -8,42 +8,47 @@
 // French; English edition out on 03/12/2026 in Europe, 04/12 in North America,
 // per Yugipedia and ICv2), copied from mur-des-prix-op18.html.
 // Figures: our own TCGplayer record via tcgcsv, recorded by the Cotes
-// workflow (etape set, « yugioh Glorious Victors »), redone on 01/01/2027:
-// donnees/sets/yugioh-glorious-victors-2027-01-01.json, build 31/12/2026
-// 20:06 UTC (prices of 31/12), market price of the English 1st Edition cards,
-// converted at the ECB rate of 31/12/2026 (1 $ = 0.94473 EUR). The app has
+// workflow (etape set, « yugioh Glorious Victors »), redone on 02/01/2027:
+// donnees/sets/yugioh-glorious-victors-2027-01-02.json, build 01/01/2027
+// 20:05 UTC (prices of 01/01), market price of the English 1st Edition cards,
+// converted at the ECB rate of 31/12/2026 (1 $ = 0.94473 EUR; the ECB
+// published no rate on 01/01). The app has
 // almost no Yu-Gi-Oh! prices, so the app's cote is not used. The first version
 // (16/12) used the record of 15/12; on 31/12 Kulshe, the Beacon of Raise Moon
 // in Collector's Rare (EN020, not listed on 15/12: the record then had 14 of
 // the 15 Collector's Rares Konami announces, it now has all 15) enters at #5
 // and Trirealm Rift Vilvortex CR at #14; Stars of Raise Moon UR and Return
 // Journey to the Light "Zenet" CR leave. Raise Moon still holds 9 places.
+// On 02/01 (record of 01/01) the 15 and their order are unchanged, only the
+// prices move (#1 Squeeze 82.53 -> 82.31 EUR; Sharna SR 0.33 -> 0.26 $).
 // Booster box: 50.05 $ (TCGplayer market price of 31/12, our sealed record of
-// 01/01/2027, product 713238 « Glorious Victors Booster Box [1st Edition] »).
+// 01/01/2027, product 713238 « Glorious Victors Booster Box [1st Edition] »;
+// the app's SealedProduct row, read on 02/01, still holds 50.05 $, updated
+// 01/01 13:56 UTC, before tcgcsv's build of 01/01: no newer box price).
 // Card names stay English: these are the English cards that are priced.
 // Scans: TCGplayer product images.
 window.PUB = '2027-01-03';
 const GAME = 'yugioh', GC = GAMES[GAME][1];
-const SET = 'Les Glorieux Vainqueurs', DAY = '2026-12-31';
+const SET = 'Les Glorieux Vainqueurs', DAY = '2026-12-31'; // ECB rate day
 const RATE = tauxDu(DAY)[1];
 const fr = (r) => String(r).replace('.', ',');
 const R = { str: 'Rare Starlight', cr: 'Rare Collector', scr: 'Rare Secrète', ur: 'Ultra Rare', sr: 'Super Rare' };
 // [file, name, number, rarity, market USD]
 const WALL = [
-  ['021-squeeze-str', 'Squeeze, the New Moon of Raise Moon', 'GLVI-EN021', R.str, 87.36],
-  ['022-cielo-nobet-str', 'Cielo, the Night Sky of Raise Moon - No More Bets!', 'GLVI-EN022', R.str, 77.88],
-  ['017-carol-str', 'Carol, the Elegance of Raise Moon', 'GLVI-EN017', R.str, 51.63],
-  ['024-stars-str', 'Stars of Raise Moon', 'GLVI-EN024', R.str, 39.35],
-  ['020-kulshe-cr', 'Kulshe, the Beacon of Raise Moon', 'GLVI-EN020', R.cr, 38.97],
-  ['018-lapi-str', 'Lapi, the Wings of Raise Moon', 'GLVI-EN018', R.str, 37.72],
-  ['016-cielo-veil-str', 'Cielo, the Veil of Raise Moon', 'GLVI-EN016', R.str, 36.43],
+  ['021-squeeze-str', 'Squeeze, the New Moon of Raise Moon', 'GLVI-EN021', R.str, 87.13],
+  ['022-cielo-nobet-str', 'Cielo, the Night Sky of Raise Moon - No More Bets!', 'GLVI-EN022', R.str, 78.93],
+  ['017-carol-str', 'Carol, the Elegance of Raise Moon', 'GLVI-EN017', R.str, 50.12],
+  ['024-stars-str', 'Stars of Raise Moon', 'GLVI-EN024', R.str, 39.39],
+  ['020-kulshe-cr', 'Kulshe, the Beacon of Raise Moon', 'GLVI-EN020', R.cr, 38.52],
+  ['018-lapi-str', 'Lapi, the Wings of Raise Moon', 'GLVI-EN018', R.str, 37.82],
+  ['016-cielo-veil-str', 'Cielo, the Veil of Raise Moon', 'GLVI-EN016', R.str, 36.25],
   ['001-nefertari-str', 'Zenet Revelator Nefertari', 'GLVI-EN001', R.str, 35.67],
-  ['019-sharna-cr', 'Sharna, the Blade of Raise Moon', 'GLVI-EN019', R.cr, 31.31],
-  ['036-gorging-cr', 'Trirealm Rift Gorging Gorge', 'GLVI-EN036', R.cr, 30.53],
+  ['019-sharna-cr', 'Sharna, the Blade of Raise Moon', 'GLVI-EN019', R.cr, 30.95],
+  ['036-gorging-cr', 'Trirealm Rift Gorging Gorge', 'GLVI-EN036', R.cr, 30.28],
   ['023-squeeze-cr', 'Squeeze, the Full Moon of Raise Moon - JACKPOT!', 'GLVI-EN023', R.cr, 26.84],
-  ['003-sphinx-str', 'Zenet-Nakhte Sphinx', 'GLVI-EN003', R.str, 24.66],
+  ['003-sphinx-str', 'Zenet-Nakhte Sphinx', 'GLVI-EN003', R.str, 24.78],
   ['007-per-aarkh-str', 'Zenet Per Aarkh', 'GLVI-EN007', R.str, 24.12],
-  ['039-vilvortex-cr', 'Trirealm Rift Vilvortex', 'GLVI-EN039', R.cr, 23.1],
+  ['039-vilvortex-cr', 'Trirealm Rift Vilvortex', 'GLVI-EN039', R.cr, 22.45],
   ['035-havocs-cr', 'Trirealm Rift Havocs', 'GLVI-EN035', R.cr, 19.79],
 ];
 // The sealed record named 2027-01-01 is tcgcsv's build of 31/12 20:06 UTC,
@@ -51,13 +56,13 @@ const WALL = [
 const BOX_USD = 50.05, BOX_DAY = '2026-12-31';
 // Same card, another rarity: [name, number, [file, rarity, USD] expensive, [file, rarity, USD] cheap]
 const PAIRS = [
-  ['Squeeze, the New Moon', 'GLVI-EN021', ['021-squeeze-str', R.str, 87.36], ['021-squeeze-scr', R.scr, 11.69]],
-  ['Cielo, the Night Sky', 'GLVI-EN022', ['022-cielo-nobet-str', R.str, 77.88], ['022-cielo-nobet-ur', R.ur, 11.82]],
-  ['Sharna, the Blade', 'GLVI-EN019', ['019-sharna-cr', R.cr, 31.31], ['019-sharna-sr', R.sr, 0.33]],
+  ['Squeeze, the New Moon', 'GLVI-EN021', ['021-squeeze-str', R.str, 87.13], ['021-squeeze-scr', R.scr, 11.1]],
+  ['Cielo, the Night Sky', 'GLVI-EN022', ['022-cielo-nobet-str', R.str, 78.93], ['022-cielo-nobet-ur', R.ur, 11.8]],
+  ['Sharna, the Blade', 'GLVI-EN019', ['019-sharna-cr', R.cr, 30.95], ['019-sharna-sr', R.sr, 0.26]],
 ];
 const img = (f) => `assets/mur-glvi-${f}.jpg`;
 const E = (v) => eurDu(v, DAY);
-const SRC = `Prix de marché TCGplayer des cartes en anglais, 1re édition, relevé BoostZ du 01/01/2027 (tcgcsv, prix du 31/12/2026), au taux BCE du 31/12 (1&nbsp;$&nbsp;=&nbsp;${fr(RATE)}&nbsp;€). Images&nbsp;: Konami, via TCGplayer.`;
+const SRC = `Prix de marché TCGplayer des cartes en anglais, 1re édition, relevé BoostZ du 02/01/2027 (tcgcsv, prix du 01/01/2027), au taux BCE du 31/12/2026 (1&nbsp;$&nbsp;=&nbsp;${fr(RATE)}&nbsp;€). Images&nbsp;: Konami, via TCGplayer.`;
 const SLIDES = [];
 
 // 1 - The cover: the set first (TanPib, 31/12/2026: « Il manque le détail de
