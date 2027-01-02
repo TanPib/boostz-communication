@@ -333,6 +333,8 @@ POSTS = {  # date: (IPs, photo credit or '')
  '2027-01-04-3': ('O', "Photos des produits : TCGplayer."),  # radar des scellés n° 2, moved from 28/12
  '2026-12-21': ('PL', ''),
  '2027-01-05-2': ('L', "Image de la carte : Ravensburger."),
+ '2027-01-04': ('MT', "Images des cartes : Scryfall (éditions françaises quand la version chiffrée existe en français, sinon anglaises). Prix : TCGplayer, relevés par Scryfall (instantanés rarebox-data). Marvel Super Heroes, Docteur Fatalis : © MARVEL. Scryfall et TCGplayer sont des marques de leurs propriétaires."),
+ '2027-01-05': ('DO', "Images des cartes : photos TCGplayer (éditions anglaises), la Nami marquée SAMPLE par Bandai. TCGplayer est une marque de son propriétaire."),
  '2027-01-03-2': ('D', "Images des cartes et du display : photos TCGplayer (éditions anglaises). Taux : Bleeding Cool. Bleeding Cool et TCGplayer sont des marques de leurs propriétaires."),
  '2027-01-06': ('D', "Images des cartes et des produits : visuels officiels Bandai (dbs-cardgame.com, et via TCGplayer), scan TCGplayer de la carte Panini."),
  '2027-01-13-2': ('Y', "Images : Yugipedia (scans du Perfect Master BOOK et de la réimpression de 2024), visuel Konami via Yugipedia."),

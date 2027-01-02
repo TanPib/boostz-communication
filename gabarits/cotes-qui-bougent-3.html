@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ cotes qui bougent n° 3 Magic</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+<!-- window.TOP: donnees/cotes/magic/top-2027-01-01.json wrapped as `window.TOP = {...};`. -->
+<script src="cotes-donnees-magic-3.js"></script>
+</head><body><script>
+// "Les 10 cotes qui bougent", edition 3 (lun. 04/01/2027), Magic: a cover,
+// the countdown from 10th to 1st, a recap. Copied from cotes-qui-bougent.html
+// (edition 2) and switched to euros first: TCGplayer market prices of the
+// English editions, as Scryfall reports them, in rarebox-data's daily
+// snapshots of 16/12/2026 (18:17 UTC) and 01/01/2027 (16:01 UTC), converted
+// at the ECB rate of each day (01/01 has none: the 31/12 rate). Each slide
+// keeps the two dollar prices under the euros. Filters and method in the
+// top file. Images: Scryfall, the French scan when the priced version exists
+// in French, else the English scan of that exact version.
+window.PUB = window.PUB || '2027-01-04';
+const T = window.TOP;
+const UP = '#5FD3A3', DOWN = '#F0899A', GAME = 'magic', GC = GAMES[GAME][1];
+const money = (v, cur) => v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ' + cur;
+const pct = (v) => (v > 0 ? '+' : '−') + Math.abs(v).toFixed(1).replace('.', ',') + ' %';
+const day = (iso) => iso.slice(8, 10) + '/' + iso.slice(5, 7);
+const DAYS = Math.round((new Date(T.fin) - new Date(T.debut)) / 864e5);
+const PERIOD = `du ${day(T.debut)} au ${day(T.fin)}`;
+const SRC = `Prix de marché TCGplayer des éditions anglaises relevés par Scryfall (instantanés rarebox-data du 16/12/2026 et du 01/01/2027), convertis en euros au taux BCE du jour (16/12 : 0,93423 ; 01/01, sans taux : celui du 31/12, 0,94473). Cartes à 10 € ou plus le 16/12 qui se vendent souvent (prix changé au moins 15 fois du 17/11 au 31/12), sans saut isolé le dernier jour. Images : Scryfall.`;
+const RANKED = T.mouvements;
+const SLIDES = [];
+const sub = (c) => `${c.set}<br>n° ${c.numero} · ${c.rarete}${c.version ? '<br>' + c.version : ''}`;
+
+// 1 - Cover: the three biggest moves stuck on, the title, the period.
+SLIDES.push(['01-couverture', `${ghosts([[80, 1110, 80, -6], [930, 1080, 80, 8]])}${track(0, 1180, .5)}${head('LES COTES QUI BOUGENT', GAME, 'N° 3 · TCGplayer')}
+  <div class="abs h" style="left:0;top:170px;width:1080px;text-align:center;font-size:92px">Les 10 cotes<br><span style="color:${GC}">qui ont le plus bougé</span></div>
+  <div class="abs mut" style="left:0;top:395px;width:1080px;text-align:center;font-weight:600;font-size:36px">en ${DAYS} jours, ${PERIOD}, en euros</div>
+  ${card(RANKED[2].image, 150, 520, 290, -10)}${card(RANKED[1].image, 640, 520, 290, 10)}${card(RANKED[0].image, 380, 480, 320, 0, 3)}
+  ${st(690, 450, 300, 110, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:56px;color:${DARK}">${pct(RANKED[0].evolution)}</div>`, { fill: RANKED[0].evolution > 0 ? UP : DOWN, r: 7, z: 4 })}
+  <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div>
+  <div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`]);
+
+// 2 to 11 - The countdown, 10th to 1st: the card, then the two prices and the move.
+RANKED.map((c, i) => [c, i + 1]).reverse().forEach(([c, rank], k) => {
+  const col = c.evolution > 0 ? UP : DOWN;
+  const delta = c.apres - c.avant;
+  // A two-point slope: the honest chart for two records, nothing invented in between.
+  const y0 = c.evolution > 0 ? 128 : 36, y1 = c.evolution > 0 ? 36 : 128;
+  const nameSize = c.nom.length > 26 ? 42 : c.nom.length > 16 ? 50 : 60;
+  SLIDES.push([`${String(12 - rank).padStart(2, '0')}-rang-${rank}`, `${track(k + 1, 840, .3)}${head('LES 10 COTES QUI BOUGENT', GAME, 'Édition anglaise · TCGplayer')}
+    ${card(c.image, 70, 190, 420, -3)}
+    ${disc(560, 200, 190, GC, `<div class="h" style="font-size:118px;color:${DARK};line-height:1">${rank}</div>`, 6)}
+    <div class="abs" style="left:560px;top:430px;width:450px">
+      <div class="h" style="font-size:${nameSize}px;line-height:1.08;text-wrap:balance">${c.nom}</div>
+      <div class="mut" style="font-weight:600;font-size:27px;margin-top:14px;line-height:1.32;text-wrap:balance">${sub(c)}</div>
+    </div>
+    ${st(70, 880, 940, 300, `<div style="padding:30px 46px">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between">
+        <div><div class="lab mut" style="font-size:22px;letter-spacing:3px">LE ${day(T.debut)}</div><div class="h" style="font-size:54px;margin-top:6px">${money(c.avant, '€')}</div><div class="ui mut" style="font-size:22px;margin-top:2px">${money(c.avant_usd, '$')}</div></div>
+        <svg width="230" height="190" viewBox="0 0 250 190" style="margin-top:-8px"><line x1="20" y1="${y0}" x2="230" y2="${y1}" stroke="${col}" stroke-width="9" stroke-linecap="round"/><circle cx="20" cy="${y0}" r="14" fill="#1D1730" stroke="${INK}" stroke-width="6"/><circle cx="230" cy="${y1}" r="16" fill="${col}" stroke="${INK}" stroke-width="6"/></svg>
+        <div style="text-align:right"><div class="lab mut" style="font-size:22px;letter-spacing:3px">LE ${day(T.fin)}</div><div class="h" style="font-size:54px;margin-top:6px;color:${col}">${money(c.apres, '€')}</div><div class="ui mut" style="font-size:22px;margin-top:2px">${money(c.apres_usd, '$')}</div></div>
+      </div>
+      <div style="display:flex;align-items:baseline;gap:24px;margin-top:-22px"><span class="h" style="font-size:80px;color:${col}">${c.evolution > 0 ? '▲' : '▼'} ${pct(c.evolution)}</span><span class="ui mut" style="font-size:32px">${delta > 0 ? '+' : '−'}${money(Math.abs(delta), '€')}</span></div>
+    </div>`, { r: -1, z: 3 })}
+    <div class="src">${SRC}</div>`]);
+});
+
+// 12 - The whole list on one slide (the one people save), then BoostZ.
+SLIDES.push(['12-recap', `${head('LE RÉCAP', GAME, 'Édition anglaise · TCGplayer')}
+  <div class="abs h" style="left:70px;top:150px;font-size:64px">Les 10 cotes qui bougent</div>
+  <div class="abs mut" style="left:70px;top:232px;font-weight:600;font-size:30px">Magic · prix TCGplayer en euros · ${PERIOD}</div>
+  ${st(70, 300, 940, 700, `<div style="padding:18px 34px">${RANKED.map((c, i) => `<div style="display:flex;align-items:center;gap:22px;height:66px;${i < 9 ? 'border-bottom:2px solid rgba(255,255,255,.08)' : ''}">
+    <span class="h" style="width:56px;font-size:40px;color:${GC}">${i + 1}</span>
+    <span class="ui" style="flex:1;font-size:27px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c.nom} <span class="mut" style="font-weight:600;font-size:20px">· ${c.set_court}</span></span>
+    <span class="h" style="font-size:36px;color:${c.evolution > 0 ? UP : DOWN}">${c.evolution > 0 ? '▲' : '▼'} ${pct(c.evolution)}</span></div>`).join('')}</div>`, { z: 3 })}
+  ${closing(1012, 60)}
+  <div class="src" style="bottom:20px;font-size:17px">${SRC}</div>`]);
+
+carousel(SLIDES);
+</script></body></html>

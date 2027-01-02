@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>BoostZ tu preferes n° 2</title>
+<link rel="stylesheet" href="fonts/local.css">
+<script src="posts-emblems.js"></script><script src="stickers.js"></script>
+</head><body><script>
+// « Tu préfères ? » (type 14), episode 2 (mar. 05/01/2027, 10 h), copied from
+// tu-preferes.html (episode 1): two Bandai games, a Dragon Ball Super Card
+// Game Masters secret rare against a One Piece SP, within 10 % of each other.
+// Yellow: the post covers two games. No seasonal icon.
+// Prices: TCGplayer market prices of the English editions, one source and one
+// day for both, recorded through tcgcsv by outils/scelles.py (step « set » of
+// the Cotes workflow) on 02/01/2027, tcgcsv build of 01/01/2027 20:05 UTC, so
+// the prices of 01/01: Son Goku, Adventure BT27-139 459,00 $
+// (donnees/sets/dragonball-history-of-z-2027-01-02.json, product 615446),
+// Nami (SP) OP01-016 469,11 $ (donnees/sets/onepiece-awakening-of-the-new-era-
+// 2027-01-02.json, product 527035). Converted at the ECB rate of the day
+// (01/01 has none: the 31/12 one, 0,94473): 433,63 € and 443,18 €, the same
+// figures as the app's own cotes (CardPrice, tcgcsv, read on 02/01).
+// Gap 9,55 €, 2,2 % of the Goku. Images: TCGplayer photos (English editions);
+// the Nami carries Bandai's SAMPLE, TCGplayer has no clean image of the SP.
+window.PUB = window.PUB || '2027-01-05';
+const CA = { game: 'dragonball', img: 'assets/tp-db-bt27-139-tcgp2.jpg', nom: 'Son Goku', titre: 'Aventure',
+  set: 'History of Z (Masters)', rar: 'BT27-139 · rare secrète', prix: 433.63, usd: 459.00, le: '01/01' };
+const CB = { game: 'onepiece', img: 'assets/tp-op-nami-sp-tcgp2.jpg', nom: 'Nami', titre: 'Version SP',
+  set: 'Awakening of the New Era', rar: 'OP01-016 · SP', prix: 443.18, usd: 469.11, le: '01/01' };
+const GAP = Math.abs(CA.prix - CB.prix), GAPPCT = GAP / Math.min(CA.prix, CB.prix) * 100;
+const SRC = `Prix de marché TCGplayer des éditions anglaises le ${CB.le}/2027 (relevé tcgcsv, comme les cotes de l’appli BoostZ) : Son Goku 459,00 $, Nami 469,11 $, convertis au taux BCE du 31/12 (0,94473 ; pas de taux le 01/01). Images : TCGplayer, la Nami marquée SAMPLE par Bandai.`;
+// Header: the kicker on the left, both games' emblems on the right.
+const hdr = (k) => `<div class="abs lab" style="left:70px;top:66px;font-size:24px;letter-spacing:6px;color:${VSOFT}">${k}</div>
+  <div class="abs" style="right:70px;top:46px;display:flex;align-items:center;gap:16px;z-index:5">${emblemDisc(CA.game, 76)}<span class="h" style="font-size:34px;color:${SUN}">×</span>${emblemDisc(CB.game, 76)}</div>`;
+// The yellow diagonal the two cards stand on, outlined like a sticker.
+const band = (y, rot, h = 120) => `<div class="abs" style="left:-200px;top:${y}px;width:1480px;height:${h}px;background:${SUN};border-top:6px solid ${INK};border-bottom:6px solid ${INK};box-shadow:0 14px 0 ${SHADOW};transform:rotate(${rot}deg);z-index:1"></div>`;
+const vs = (x, y, d) => disc(x, y, d, SUN, `<span class="h" style="font-size:${d * .42}px;color:${DARK}">VS</span>`, -6);
+const gameLab = (g, align = 'left') => `<div class="lab" style="font-size:21px;letter-spacing:4px;color:${GAMES[g][1]};text-align:${align}">${GAMES[g][0]}</div>`;
+const S = [];
+
+// 1 - Cover: both cards on the diagonal, VS between them.
+S.push(['1-couverture', `${hdr('N° 2 · DEUX JEUX BANDAI')}
+  <div class="abs h" style="left:70px;top:150px;font-size:112px">Tu préfères<span style="color:${SUN}">&nbsp;?</span></div>
+  ${band(690, -24)}
+  ${card(CA.img, 80, 380, 420, -7, 3)}
+  ${card(CB.img, 580, 560, 420, 6, 3)}
+  ${vs(445, 640, 190)}
+  <div class="abs" style="left:70px;top:1240px">${wordmark(46)}</div><div class="abs ui mut" style="right:70px;top:1248px;font-size:30px">Swipe →</div>`]);
+
+// 2 - The question: what each card is, then the choice.
+const who = (c, x, r) => `${card(c.img, x + 50, 330, 360, r, 3)}
+  <div class="abs" style="left:${x}px;top:870px;width:460px;text-align:center">
+    ${gameLab(c.game, 'center')}
+    <div class="h" style="font-size:54px;margin-top:10px">${c.nom}</div>
+    <div class="ui" style="font-size:28px;margin-top:4px">${c.titre}</div>
+    <div class="mut" style="font-weight:600;font-size:24px;margin-top:8px;line-height:1.35">${c.set}<br>${c.rar}</div></div>`;
+S.push(['2-question', `${hdr('TU PRÉFÈRES ? · N° 2')}
+  <div class="abs h" style="left:0;top:150px;width:1080px;text-align:center;font-size:66px">Presque le même prix.<br><span style="color:${SUN}">Tu gardes laquelle&nbsp;?</span></div>
+  ${who(CA, 50, -4)}${who(CB, 570, 4)}
+  ${vs(470, 560, 140)}
+  ${st(170, 1130, 740, 120, `<div class="h" style="display:flex;align-items:center;justify-content:center;height:100%;font-size:44px;color:${DARK};white-space:nowrap">${CA.nom} ou ${CB.nom}&nbsp;?</div>`, { fill: SUN, r: -2, z: 4 })}
+  <div class="abs ui mut" style="left:0;top:1280px;width:1080px;text-align:center;font-size:28px">Les prix, slide suivante →</div>`]);
+
+// 3 - The answer: both prices, the gap, the source, then BoostZ.
+const price = (c, x, r) => `${card(c.img, x + 95, 330, 270, r, 3)}
+  ${st(x + 20, 740, 420, 190, `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:${DARK}">
+    <div class="lab" style="font-size:20px;letter-spacing:3px">${c.nom.toUpperCase()} · LE ${c.le}</div><div class="h" style="font-size:80px;margin-top:6px;white-space:nowrap">${eur(c.prix)}</div></div>`, { fill: SUN, r: r / 2, z: 4 })}`;
+S.push(['3-reponse', `${hdr('LA RÉPONSE')}
+  <div class="abs h" style="left:0;top:150px;width:1080px;text-align:center;font-size:76px">${eur(Math.round(GAP * 100) / 100)} d’écart,<br><span style="color:${SUN}">à peine ${GAPPCT.toFixed(1).replace('.', ',')}&nbsp;%.</span></div>
+  ${price(CA, 50, -4)}${price(CB, 570, 4)}
+  <div class="abs mut" style="left:0;top:975px;width:1080px;text-align:center;font-weight:600;font-size:30px">Les deux en édition anglaise. Et toi, tu préfères laquelle&nbsp;?</div>
+  <div class="abs" style="left:0;top:1060px;width:1080px;display:flex;justify-content:center">${wordmark(60)}</div>
+  <div class="abs mut" style="left:0;top:1142px;width:1080px;text-align:center;font-weight:600;font-size:30px">${TAGLINE()}</div>
+  <div class="abs ui" style="left:0;top:1190px;width:1080px;text-align:center;font-size:28px;color:${VSOFT}">${CALL()}</div>
+  <div class="src" style="text-align:center">${SRC}</div>`]);
+
+carousel(S);
+</script></body></html>
