@@ -15,7 +15,8 @@
 // Nami (SP) OP01-016 469,11 $ (donnees/sets/onepiece-awakening-of-the-new-era-
 // 2027-01-02.json, product 527035). Converted at the ECB rate of the day
 // (01/01 has none: the 31/12 one, 0,94473): 433,63 € and 443,18 €, the same
-// figures as the app's own cotes (CardPrice, tcgcsv, read on 02/01).
+// figure as the app's own cote for the Goku (CardPrice, tcgcsv, read on
+// 02/01); the app has no price for this Nami SP (product 527035).
 // Gap 9,55 €, 2,2 % of the Goku. Images: TCGplayer photos (English editions);
 // the Nami carries Bandai's SAMPLE, TCGplayer has no clean image of the SP.
 window.PUB = window.PUB || '2027-01-05';
@@ -24,7 +25,7 @@ const CA = { game: 'dragonball', img: 'assets/tp-db-bt27-139-tcgp2.jpg', nom: 'S
 const CB = { game: 'onepiece', img: 'assets/tp-op-nami-sp-tcgp2.jpg', nom: 'Nami', titre: 'Version SP',
   set: 'Awakening of the New Era', rar: 'OP01-016 · SP', prix: 443.18, usd: 469.11, le: '01/01' };
 const GAP = Math.abs(CA.prix - CB.prix), GAPPCT = GAP / Math.min(CA.prix, CB.prix) * 100;
-const SRC = `Prix de marché TCGplayer des éditions anglaises le ${CB.le}/2027 (relevé tcgcsv, comme les cotes de l’appli BoostZ) : Son Goku 459,00 $, Nami 469,11 $, convertis au taux BCE du 31/12 (0,94473 ; pas de taux le 01/01). Images : TCGplayer, la Nami marquée SAMPLE par Bandai.`;
+const SRC = `Prix de marché TCGplayer des éditions anglaises le ${CB.le}/2027 (relevé tcgcsv) : Son Goku 459,00 $, Nami 469,11 $, convertis au taux BCE du 31/12 (0,94473 ; pas de taux le 01/01). Images : TCGplayer, la Nami marquée SAMPLE par Bandai.`;
 // Header: the kicker on the left, both games' emblems on the right.
 const hdr = (k) => `<div class="abs lab" style="left:70px;top:66px;font-size:24px;letter-spacing:6px;color:${VSOFT}">${k}</div>
   <div class="abs" style="right:70px;top:46px;display:flex;align-items:center;gap:16px;z-index:5">${emblemDisc(CA.game, 76)}<span class="h" style="font-size:34px;color:${SUN}">×</span>${emblemDisc(CB.game, 76)}</div>`;
@@ -64,10 +65,10 @@ const price = (c, x, r) => `${card(c.img, x + 95, 330, 270, r, 3)}
 S.push(['3-reponse', `${hdr('LA RÉPONSE')}
   <div class="abs h" style="left:0;top:150px;width:1080px;text-align:center;font-size:76px">${eur(Math.round(GAP * 100) / 100)} d’écart,<br><span style="color:${SUN}">à peine ${GAPPCT.toFixed(1).replace('.', ',')}&nbsp;%.</span></div>
   ${price(CA, 50, -4)}${price(CB, 570, 4)}
-  <div class="abs mut" style="left:0;top:975px;width:1080px;text-align:center;font-weight:600;font-size:30px">Les deux en édition anglaise. Et toi, tu préfères laquelle&nbsp;?</div>
-  <div class="abs" style="left:0;top:1060px;width:1080px;display:flex;justify-content:center">${wordmark(60)}</div>
-  <div class="abs mut" style="left:0;top:1142px;width:1080px;text-align:center;font-weight:600;font-size:30px">${TAGLINE()}</div>
-  <div class="abs ui" style="left:0;top:1190px;width:1080px;text-align:center;font-size:28px;color:${VSOFT}">${CALL()}</div>
+  <div class="abs mut" style="left:0;top:962px;width:1080px;text-align:center;font-weight:600;font-size:30px">Les deux en édition anglaise. Et toi, tu préfères laquelle&nbsp;?</div>
+  <div class="abs" style="left:0;top:1032px;width:1080px;display:flex;justify-content:center">${wordmark(60)}</div>
+  <div class="abs mut" style="left:0;top:1112px;width:1080px;text-align:center;font-weight:600;font-size:30px">${TAGLINE()}</div>
+  <div class="abs ui" style="left:0;top:1158px;width:1080px;text-align:center;font-size:28px;color:${VSOFT}">${CALL()}</div>
   <div class="src" style="text-align:center">${SRC}</div>`]);
 
 carousel(S);

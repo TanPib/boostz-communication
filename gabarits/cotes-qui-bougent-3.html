@@ -12,8 +12,9 @@
 // snapshots of 16/12/2026 (18:17 UTC) and 01/01/2027 (16:01 UTC), converted
 // at the ECB rate of each day (01/01 has none: the 31/12 rate). Each slide
 // keeps the two dollar prices under the euros. Filters and method in the
-// top file. Images: Scryfall, the French scan when the priced version exists
-// in French, else the English scan of that exact version.
+// top file. Images: Scryfall, the English scan of the exact priced version
+// (the control of 02/01 swapped the four French scans: the price is the
+// English edition's, and two of them were low resolution).
 window.PUB = window.PUB || '2027-01-04';
 const T = window.TOP;
 const UP = '#5FD3A3', DOWN = '#F0899A', GAME = 'magic', GC = GAMES[GAME][1];
@@ -65,11 +66,11 @@ RANKED.map((c, i) => [c, i + 1]).reverse().forEach(([c, rank], k) => {
 SLIDES.push(['12-recap', `${head('LE RÉCAP', GAME, 'Édition anglaise · TCGplayer')}
   <div class="abs h" style="left:70px;top:150px;font-size:64px">Les 10 cotes qui bougent</div>
   <div class="abs mut" style="left:70px;top:232px;font-weight:600;font-size:30px">Magic · prix TCGplayer en euros · ${PERIOD}</div>
-  ${st(70, 300, 940, 700, `<div style="padding:18px 34px">${RANKED.map((c, i) => `<div style="display:flex;align-items:center;gap:22px;height:66px;${i < 9 ? 'border-bottom:2px solid rgba(255,255,255,.08)' : ''}">
+  ${st(70, 300, 940, 640, `<div style="padding:16px 34px">${RANKED.map((c, i) => `<div style="display:flex;align-items:center;gap:22px;height:60px;${i < 9 ? 'border-bottom:2px solid rgba(255,255,255,.08)' : ''}">
     <span class="h" style="width:56px;font-size:40px;color:${GC}">${i + 1}</span>
     <span class="ui" style="flex:1;font-size:27px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c.nom} <span class="mut" style="font-weight:600;font-size:20px">· ${c.set_court}</span></span>
     <span class="h" style="font-size:36px;color:${c.evolution > 0 ? UP : DOWN}">${c.evolution > 0 ? '▲' : '▼'} ${pct(c.evolution)}</span></div>`).join('')}</div>`, { z: 3 })}
-  ${closing(1012, 60)}
+  ${closing(975, 56)}
   <div class="src" style="bottom:20px;font-size:17px">${SRC}</div>`]);
 
 carousel(SLIDES);
